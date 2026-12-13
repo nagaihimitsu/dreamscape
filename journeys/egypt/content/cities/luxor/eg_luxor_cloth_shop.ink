@@ -119,6 +119,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     # speaker: eg_luxor_cloth_seller
     七百？　……八百五十
     # speaker: narrator
+    # photo: eg_album_l133 # photo_caption: 横目で、じっと
     彼女は白いのを胸に当てたまま、主人の顔を、横目でじっと見ている。
     # speaker: heroine
     # emotion: teasing
@@ -128,6 +129,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     # speaker: eg_luxor_cloth_seller
     七百。白は売れ残る色だからな
     # speaker: narrator
+    # photo: eg_album_l135 # photo_caption: 黙って、紙に包む
     主人は黙って、白いガラベーヤを紙に包んだ。布の重さの話は、もう出てこなかった。
     # speaker: heroine
     # emotion: worried
@@ -142,6 +144,7 @@ bought_line: 白って、汚したらどうしようって思っちゃう。…�
     # voice: eg_luxor_cloth_shop_haggle_004
     わたし？
     # speaker: narrator
+    # photo: eg_album_l136 # photo_caption: 白がいいです
     彼女は色のついた棚を一度見て、それから白い一着に目を戻した。
     # speaker: heroine
     # emotion: serious

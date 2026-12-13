@@ -78,6 +78,7 @@ INCLUDE modules.ink
 # voice: eg_luxor_temple_walk_009
 片割れが、ずっと遠い所に立ってるんだね
 # speaker: narrator
+# photo: eg_album_l141 # photo_caption: 片割れは、ずっと遠い所に
 {heroine_name}は、胸のバッグの上から、舟に手を当てた。それから、首をそらしたまま、塔門の上へ目を移した。そこで、ぴたりと止まった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
@@ -113,6 +114,7 @@ INCLUDE modules.ink
 # person: eg_captain_mahmoud
 # background: eg_bg_luxor_temple
 # speaker: narrator
+# photo: eg_album_l143 # photo_caption: ちょうどの小銭
 船長は先に立って塔門をくぐった。入場券は、ラシードが自分の分だけ、ちょうどの小銭で払った。
 # speaker: eg_rashid
 正しい値段だった
@@ -122,6 +124,7 @@ INCLUDE modules.ink
 # introduce: eg_captain_mahmoud
 マフムード。船長だ。……案内人は、答えを知ってる。知ってる人に聞いても、退屈だ。黙ってな
 # speaker: eg_hazem
+# photo: eg_album_l144 # photo_caption: 「……書き直したのに」
 ……書き直したのに
 # speaker: narrator
 # photo: eg_album_l145 # photo_caption: 宙に浮いた扉
@@ -155,6 +158,7 @@ wrong: 扉が高いのは、モスクが神殿を埋めていた土と瓦礫の�
     # voice: eg_luxor_finale_battle_019
     モスクは、土に埋まってた神殿の上に建って……あとから、神殿だけ掘り出された
     # speaker: eg_captain_mahmoud
+    # photo: eg_album_l146 # photo_caption: ここは、土が引いた
     そうだ。……川と同じだ。水が引くと、岸の家の戸口が、高い所に残る。ここは、土が引いたんだ
 - else:
     # speaker: eg_captain_mahmoud
@@ -162,6 +166,7 @@ wrong: 扉が高いのは、モスクが神殿を埋めていた土と瓦礫の�
     # speaker: eg_captain_mahmoud
     百何十年か前に、掘り出す人が来て、まわりの土だけ掘った
     # speaker: eg_captain_mahmoud
+    # photo: eg_album_l146 # photo_caption: ここは、土が引いた
     モスクは残った。……川と同じだ。水が引くと、岸の家の戸口が、高い所に残る
 }
 # speaker: narrator
@@ -192,9 +197,11 @@ wrong: この1本の所有を正式に手放したのはフランスでした。
     # voice: eg_luxor_finale_battle_021
     フランス、ですよね。ここに立ってたのに、ずっとフランスの物で……千九百八十一年に、フランスの大統領が手放した
     # speaker: eg_captain_mahmoud
+    # photo: eg_album_l147 # photo_caption: ここに立ってるのに、よその国の物
     そうだ。ここに立ってるのに、よその国の物だった。百五十年近く
 - else:
     # speaker: eg_captain_mahmoud
+    # photo: eg_album_l147 # photo_caption: ここに立ってるのに、よその国の物
     フランスだ。ここに立ってたのに、百五十年近く、フランスの物だった。千九百八十一年に、フランスの大統領が手放すまで
 }
 { cond("done eg_cairo_main_citadel_battle"):
@@ -304,6 +311,7 @@ wrong: 浮彫が語る本当の父は、トトメス4世の姿に化けたアメ
 # speaker: heroine
 # emotion: teasing
 # voice: eg_luxor_finale_battle_028
+# photo: eg_album_l151 # photo_caption: お茶をこぼしたのは
 お茶をこぼしたのは、ハーゼムさんですよね
 # speaker: eg_hazem
 ……そうだった
@@ -361,6 +369,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
     ほとんど、わたしがしゃべった。……それでいい。聞きながら、ずっと顔が動いてた。退屈してない客は、分かる客だ
 }
 # speaker: eg_captain_mahmoud
+# photo: eg_album_l154 # photo_caption: 舟の話は、川の上で
 さて。舟の話をしよう。……川の上で
 -> END
 
@@ -460,6 +469,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 # voice: eg_luxor_finale_keel_008
 フルン？
 # speaker: eg_captain_mahmoud
+# photo: eg_album_l160 # photo_caption: フルン
 窯だ。パンを焼く窯も、焼き物を焼く窯も、フルンという
 # speaker: eg_hazem
 窯！　……金は、窯？　どこの？
@@ -479,6 +489,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 # voice: eg_luxor_finale_keel_010
 えっ。でも、船長さんの帰り道でしょう
 # speaker: eg_captain_mahmoud
+# photo: eg_album_l162 # photo_caption: 片割れは、片割れのところへ
 二艘とも行ってしまったら、わたしが帰れない。一艘なら、帰れる。……片割れは、片割れのところへ行くのがいい
 * [「三百ポンドで、譲ってください」 # option: buy_boat]
     # money: -300
@@ -486,6 +497,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
     # speaker: eg_captain_mahmoud
     ただでいいと言ってるのに。……なら、三百。縁起の分は、おまけだ
     # speaker: eg_rashid
+    # photo: eg_album_l163 # photo_caption: 三百、正しい値段
     三百。……正しい値段だ
 * [「ありがとうございます」と受け取る # option: take_gift]
     # item: eg_luxor_down_boat
@@ -510,6 +522,7 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
     あなたの舟だね。わたしのは上りで、あなたのは下り
 - else:
     # speaker: narrator
+    # photo: eg_album_l165 # photo_caption: 二艘が、また並んだ
     船長は、ほどいた舟を、日よけの屋根の縁の、もとの場所に結び直した。二艘が、また並んだ。
 }
 # speaker: narrator

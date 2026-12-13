@@ -49,6 +49,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: teasing
 # voice: eg_luxor_valley_rashid_004
+# photo: eg_album_l041 # photo_caption: 汗も、ただですね
 汗も、ただですね
 # speaker: eg_rashid
 汗も、ただだ。……王の墓を見に来たのではない。墓を掘った手を、見に来た
@@ -71,9 +72,11 @@ INCLUDE modules.ink
     # unnamed
     ……邪魔じゃない。数字を写してるだけだ。毎日、同じ墓の、同じ数字を
     # speaker: narrator
+    # photo: eg_album_l043 # photo_caption: 黙っていた男が、動く
     男が、初めて記録簿から顔を上げた。ラシードではなく、こちらを見ている。
 * [「墓を掘った人たちのこと、知りたいです」 # option: workers]
     # speaker: narrator
+    # photo: eg_album_l043 # photo_caption: 黙っていた男が、動く
     作業着の男の鉛筆が止まった。
     # speaker: eg_hasan
     # unnamed
@@ -88,6 +91,7 @@ INCLUDE modules.ink
     # unnamed
     しない
     # speaker: narrator
+    # photo: eg_album_l043 # photo_caption: 黙っていた男が、動く
     乾いた、短い声だった。
     # speaker: eg_hasan
     # unnamed
@@ -109,6 +113,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 聞いたかね。谷の中で、だそうだ
 # speaker: narrator
+# photo: eg_album_l045 # photo_caption: 膝と値段の相談
 ラシードは膝に手をついて、ゆっくり立ち上がった。
 # speaker: eg_rashid
 膝が、値上げを言いだしている。……聞かなかったことにする
@@ -303,6 +308,7 @@ wrong: その日の日誌に書かれたのは「Yes, it is wonderful」でし�
 {heroine_name}は、少し考えてから言った。
 # speaker: heroine
 # voice: eg_luxor_main_valley_of_kings_battle_003
+# photo: eg_album_l051 # photo_caption: 言葉が追いつかなくて
 その日は、それしか言えなかったんだと思う。見たものに、言葉が追いつかなくて
 # speaker: eg_rashid
 言葉が、追いつかない。……値段が追いつかない品なら、わたしも何度か見た。そういうときは、黙って財布をしまう
@@ -335,6 +341,7 @@ wrong: 省の解説によれば、王たちは盗掘を知っていて、目立�
 }
 # speaker: heroine
 # voice: eg_luxor_main_valley_of_kings_battle_004
+# photo: eg_album_l052 # photo_caption: 隠れてるのに、目印
 でも、上にはあの山がある。……隠れてるのに、目印みたい
 # speaker: eg_hasan
 神さまの作ったピラミッドだと、昔の人は見た。人の作ったのより、盗まれにくい
@@ -401,6 +408,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # voice: eg_luxor_main_valley_of_kings_battle_006
 だから、呪いの話はしないんですね。誰が作ったお墓か、知ってるから
 # speaker: narrator
+# photo: eg_album_l054 # photo_caption: 呪いの話をしない人
 ハサンは答えずに、記録簿に次の数字を書いた。
 # speaker: eg_rashid
 ……今の話には、値段がつけられない。黙って、聞いておく
