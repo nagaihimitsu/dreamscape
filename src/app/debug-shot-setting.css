@@ -1,0 +1,44 @@
+/*
+ * Debug's 撮影の形 (DebugShotSetting.tsx): in ≡メニュー → ゲームの設定 after 「Debugモード」 and in Debug's 場面の確認. Loaded with it
+ * (never by the title page). The checkbox's whole row is its label, 44 px or more, across the width; it wraps at 320 px.
+ * No thick left border (AGENTS.md).
+ */
+.debug-shot-setting {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-4);
+}
+.debug-shot-setting h2,
+.debug-shot-setting h3 {
+  margin: 0;
+}
+.debug-shot-setting h2 {
+  font-size: var(--ds-text-large);
+  letter-spacing: 0;
+}
+.debug-shot-setting p {
+  margin: 0;
+}
+.debug-panel .debug-shot-row,
+.debug-shot-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: var(--ds-press-small);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+  cursor: pointer;
+}
+.debug-shot-row input[type="checkbox"] {
+  flex: none;
+  width: var(--ds-icon);
+  height: var(--ds-icon);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.debug-shot-setting [role="alert"] {
+  color: var(--ds-danger);
+  font-size: var(--ds-text-note);
+  line-height: var(--ds-leading-body);
+}
