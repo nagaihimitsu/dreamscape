@@ -2,6 +2,8 @@
 
 [video_kawae_culture.md](video_kawae_culture.md) の話題と、[kawae-checks.md](kawae-checks.md) の確かめに合わせて、使えるライセンスの画像を探した一覧。画像のファイルはダウンロードしていない（大きさを見るために、数件の URL に HEAD だけ送った）。
 
+コモンズ以外の所蔵で探した2回目は [image-candidates-2.md](image-candidates-2.md)。
+
 ## この資料について
 
 - 使えるライセンス：CC0・PD・CC BY・CC BY-SA（[FREE_ASSETS_GUIDE.md](../../../../../authoring/FREE_ASSETS_GUIDE.md)）。NC・ND の付いた物は、この一覧に「使えない」として書いた。
