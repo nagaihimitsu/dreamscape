@@ -210,7 +210,7 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 
 // 道中交流「切れた三本目」（knot の名前 mi_milano_duomo_string が交流のID）。
 // ドゥオモの場所（milano_duomo）の本筋の後（# priority: +1）：ドゥオモのバトルの結果を閉じた後と、散歩のデート（mi_milano_walk_01）の後。ドゥオモを終えた後だけ。
-// 完了すると青いピックをもらう（# on_done: item mi_milano_blue_pick）。「場所を空ける」は「また今度」で、散歩のデートの後にまた会える。
+// 完了すると青いピックをもらう（# on_done: item mi_milano_blue_pick）。
 // ピックの行き先：城でピックのないティノにもう会っていれば（flag mi_milano_tino_needs_pick）ダルセナを教え、まだならノラは「城の中庭の子に」と言う。
 // 尖塔の上に人物像が立つことは scenes/catalog.json の出典。リヴィオの話には頼らない（デートの後にも読める）。
 === mi_milano_duomo_string ===
@@ -255,16 +255,6 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
     # speaker: narrator
     それから、二枚のピックのうち一枚をこちらへ押し戻した。
     -> mi_milano_duomo_string_pick
-
-* [少し場所を空けます。 # option: leave]
-    # later
-    # speaker: narrator
-    {heroine_name}がギターを返すと、ノラはそれをケースに寝かせ、やっと両手を空けた。
-    # speaker: mi_milano_nora
-    場所も助かる。また弾いてるときにね
-    # speaker: heroine
-    今度ここを通ったら、弦が戻ったか聴いてみよう
-    -> END
 
 === mi_milano_duomo_string_pick ===
 # speaker: mi_milano_nora

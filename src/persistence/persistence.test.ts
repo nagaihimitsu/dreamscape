@@ -281,9 +281,9 @@ describe("save format v44 (docs/07: one format per version, no migration)", () =
       return state;
     };
     // Milan from its start (each landmark's quiz is a scene, seen and done before the scenes after it: docs/17 stage 2c-2); the
-    // Duomo's string put off, then taken (seen once, completed), the pick given at the Castello (its use names the encounter and
-    // option), and tram rides counted.
-    let state = play(play(play(cityStart("milano"), "mi_milano_duomo_string", "leave"), "mi_milano_duomo_string", "case"), "mi_milano_castello_pick", "give");
+    // Duomo's string taken (seen once, completed), the pick given at the Castello (its use names the encounter and option), and
+    // tram rides counted.
+    let state = play(play(cityStart("milano"), "mi_milano_duomo_string", "case"), "mi_milano_castello_pick", "give");
     expect(state.seenSceneIds).toEqual(["mi_milano_duomo_01", "mi_milano_duomo_string", "mi_milano_castello_01", "mi_milano_castello_pick"]);
     expect(state.doneSceneIds).toEqual(["mi_milano_duomo_01", "mi_milano_duomo_string", "mi_milano_castello_01", "mi_milano_castello_pick"]);
     expect(state.itemUses).toEqual({ mi_milano_blue_pick: { sceneId: "mi_milano_castello_pick", optionId: "give" } });

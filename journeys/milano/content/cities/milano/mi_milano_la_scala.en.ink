@@ -216,7 +216,7 @@ Not this chair's history, but the “always” part. What record, for which seat
 
 // 道中交流「喉飴を噛む人」（knot の名前 mi_milano_scala_mint が交流のID）。
 // スカラ座の場所（milano_scala）の本筋の後（# priority: +1）：スカラ座の推理クイズ（特殊戦B）の結果を閉じた後と、スカラ座のデートの後。特殊戦を遊んだ後だけ。
-// 「飴は遠慮する」は「また今度」で、スカラ座のデートの後にまた会える。小袋は2ユーロ。
+// 小袋は2ユーロ。
 // 前の劇場が焼け、その桟敷の持ち主たちが新しい劇場の建設費を出したことは scenes/catalog.json の出典。推理クイズの答え（桟敷の内装・平土間の椅子・瓦礫の中の演奏）には触れない。
 // デートの後にも読めるように、アダの椅子の件を前提にしない。
 === mi_milano_scala_mint ===
@@ -266,7 +266,6 @@ Oops. I just added fuel to the fire.
     -> END
 
 * [No sweets for me, thanks. # option: leave]
-    # later
     # speaker: narrator
     The sweet seller pointed at you.
     # speaker: mi_milano_la_scala_candy_seller

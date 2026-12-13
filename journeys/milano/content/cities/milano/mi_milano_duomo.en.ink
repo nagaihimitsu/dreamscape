@@ -210,7 +210,7 @@ The red record button stayed on her phone. She could still press it at the next 
 
 // 道中交流「切れた三本目」（knot の名前 mi_milano_duomo_string が交流のID）。
 // ドゥオモの場所（milano_duomo）の本筋の後（# priority: +1）：ドゥオモのバトルの結果を閉じた後と、散歩のデート（mi_milano_walk_01）の後。ドゥオモを終えた後だけ。
-// 完了すると青いピックをもらう（# on_done: item mi_milano_blue_pick）。「場所を空ける」は「また今度」で、散歩のデートの後にまた会える。
+// 完了すると青いピックをもらう（# on_done: item mi_milano_blue_pick）。
 // ピックの行き先：城でピックのないティノにもう会っていれば（flag mi_milano_tino_needs_pick）ダルセナを教え、まだならノラは「城の中庭の子に」と言う。
 // 尖塔の上に人物像が立つことは scenes/catalog.json の出典。リヴィオの話には頼らない（デートの後にも読める）。
 === mi_milano_duomo_string ===
@@ -255,16 +255,6 @@ I'll hold the guitar. ...It's not as light as I thought.
     # speaker: narrator
     Then she pushed one of the two picks back to you.
     -> mi_milano_duomo_string_pick
-
-* [I'll give you some room. # option: leave]
-    # later
-    # speaker: narrator
-    When {heroine_name} gave the guitar back, Nora laid it in its case and finally had both hands free.
-    # speaker: mi_milano_nora
-    The space helps too. Come back while I'm playing.
-    # speaker: heroine
-    Next time we pass here, let's listen and see if the string is back.
-    -> END
 
 === mi_milano_duomo_string_pick ===
 # speaker: mi_milano_nora
