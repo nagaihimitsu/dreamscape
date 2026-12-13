@@ -1,16 +1,5 @@
-/* 「オフラインで遊ぶ」 (OfflinePlayDialog): one size in its list and its confirmations, as 古い保存データの整理
-   (styles.css dialog.old-data): the title band on top, the text under it (only it scrolls), a confirmation's two
-   answers at the foot. Rows are told apart by their heading and a hairline; no edge at the left. */
-dialog.offline-play {
-  /* A dialog of rows (.is-framed), as tall as it may be up to this (the dialog's own cap, styles.css .modal). */
-  height: 720px;
-}
-.offline-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
-}
+/* 「オフラインで遊ぶ」 (OfflinePlayDialog): a dialog of rows (.is-framed, its .modal-body and .modal-foot), one size in
+   its list and its confirmations. Rows are told apart by their heading and a hairline; no edge at the left. */
 .offline-body > p {
   margin: 0 0 var(--ds-space-2);
   font-size: var(--ds-text-body);
@@ -19,15 +8,6 @@ dialog.offline-play {
 .offline-body > .fine-print {
   font-size: var(--ds-text-small);
   line-height: var(--ds-leading-reading);
-}
-.offline-answers {
-  flex: none;
-  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
-  border-top: var(--ds-edge-thin) solid var(--ds-line);
-}
-.offline-answers .modal-answers {
-  margin-top: 0;
-  grid-auto-rows: minmax(var(--ds-press-large), auto);
 }
 /* A row: a journey (or the kept journeys' newer build) under its heading, its state line, its buttons. */
 .offline-row {

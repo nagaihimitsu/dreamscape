@@ -564,10 +564,26 @@ h3 {
   .modal.is-framed {
     --modal-pad-top: 0;
     --modal-pad-inline: 0;
+    height: 760px;
     padding: 0;
     overflow: hidden;
   }
   .modal.is-framed[open] { display: flex; flex-direction: column; }
+  /* Its body, under the band: it alone scrolls; 8 px under the band (as in every dialog), the dialog's 16 px at its sides
+     and foot. */
+  .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Its foot, under the body: it stays, a hairline over it, the dialog's 16 px at its sides and foot. */
+  .modal-foot {
+    flex: none;
+    padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
+    border-top: var(--ds-edge-thin) solid var(--ds-line);
+  }
 
   /* The light frosted glass, the look alone (2026-11-25 user decision: every pane over a scene in the one immersive look):
      88% white over the blurred scene, the glass's ink. On it a card's, a row's and a press's ground, the chosen ground, the
@@ -756,6 +772,17 @@ h3 {
     color: var(--ds-ink);
     font-size: var(--ds-text-body);
   }
+  /* A select: the field with its own chevron (⌄) in the ink near its end, its words clear of it (the system's box and
+     arrow give way). */
+  .ds-field.is-select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: var(--ds-space-8);
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
 }
 /* The parts' states: under the pointer a light press takes the chosen ground; one that cannot be pressed now is flat
    (docs/14 「押せない物の形」). */
@@ -933,17 +960,10 @@ h3 {
   width: 100%;
   min-width: 0;
 }
-/* Debug's password: the field's look written out (Debug's own form), its words 16 px so phones do not zoom into it. */
+/* Debug's password: the field (.ds-field) across the form. */
 .debug-mode-password input {
   width: 100%;
   min-width: 0;
-  min-height: var(--ds-press);
-  background: var(--ds-field);
-  border: var(--ds-edge-thin) solid var(--ds-field-edge);
-  border-radius: var(--ds-radius-control);
-  padding: var(--ds-space-2) var(--ds-space-4);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-body);
 }
 .name-form .primary {
   margin-top: var(--ds-space-2);
@@ -1229,6 +1249,11 @@ footer span {
   gap: var(--ds-space-2);
   margin-top: var(--ds-space-4);
 }
+/* In a dialog of rows' foot (.modal-foot) the answers are its first thing, each a large press's height. */
+.modal-foot .modal-answers {
+  margin-top: 0;
+  grid-auto-rows: minmax(var(--ds-press-large), auto);
+}
 .modal-answers > :is(button, a) {
   width: 100%;
   min-height: var(--ds-press);
@@ -1254,14 +1279,14 @@ footer span {
 }
 .modal .translation-setting input {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: var(--ds-icon);
+  height: var(--ds-icon);
   margin: var(--ds-space-1) 0 0;
 }
 /* Checkboxes in the dark of the pressables (the native box keeps its size and focus). */
 input[type="checkbox"] { accent-color: var(--ds-dark-2); }
-/* The text speed select fills its 44 px row instead of the browser's ~19 px box (field look, stage 2.3). */
-.modal .translation-setting select { min-height: var(--ds-press-small); margin: -10px 0; padding: 0 var(--ds-space-2); border: var(--ds-edge-thin) solid var(--ds-field-edge); border-radius: var(--ds-radius-control); background: var(--ds-field); color: var(--ds-ink); }
+/* The text speed select (.ds-field.is-select, 48 px) reaches past its row's room above and below, centred on its words. */
+.modal .translation-setting select { margin: calc(-1 * var(--ds-space-3)) 0; }
 /* 「声の大きさ」 and 「効果音の大きさ」: the slider fills its 44 px row between its label and its value (the row's input rule sizes checkboxes). */
 .modal .volume-setting { align-items: center; }
 .modal .volume-setting input[type="range"] { flex: 1 1 auto; width: auto; min-width: 0; height: var(--ds-press-small); margin: -10px 0; accent-color: var(--ds-dark-2); }
@@ -1295,7 +1320,7 @@ dialog.modal.settings-dialog > .modal-title-bar + [role="status"] + h3 {
   border-top: 0;
 }
 dialog.modal.settings-dialog .name-form .secondary { margin-top: 0; }
-/* A checkbox's note and a sound's volume sit under its label (past the 18-px box and its 10-px gap), so each reads as part
+/* A checkbox's note and a sound's volume sit under its label (past the 20-px box and its 8-px gap), so each reads as part
    of the setting above it. */
 dialog.modal.settings-dialog .setting-note {
   margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-2) var(--ds-space-8);
@@ -1750,29 +1775,10 @@ img { -webkit-user-drag: none; }
   min-height: var(--ds-press-small);
   margin-top: var(--ds-space-1);
 }
-/* 「古い保存データの整理」 keeps one size in both steps (the list and its confirmation): the shared title band
-   on top, the text under it (only it scrolls), the buttons side by side at its foot. 「消去せず戻る」 appears exactly
+/* 「古い保存データの整理」 keeps one size in both steps (the list and its confirmation): a dialog of rows (.is-framed,
+   its .modal-body and .modal-foot), the buttons side by side at its foot. 「消去せず戻る」 appears exactly
    where 「選んだデータを消去する」 was (the left half) and 「消去する」 where the line of what is chosen was, so a second
    tap at the same place never reaches 「消去する」. */
-dialog.old-data {
-  /* A dialog of rows (.is-framed), as tall as it may be up to this (the dialog's own cap, styles.css .modal). */
-  height: 760px;
-}
-.old-data-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  padding: var(--ds-space-3) var(--ds-space-4);
-}
-.old-data-actions {
-  flex: none;
-  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
-  border-top: var(--ds-edge-thin) solid var(--ds-line);
-}
-.old-data-actions .modal-answers {
-  margin-top: 0;
-  grid-auto-rows: minmax(var(--ds-press-large), auto);
-}
 .old-data-list {
   list-style: none;
   margin: var(--ds-space-3) 0;

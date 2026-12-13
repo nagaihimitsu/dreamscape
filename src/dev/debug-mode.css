@@ -79,6 +79,6 @@
 .debug-flag-list h3 { margin: 0 0 var(--ds-space-1); font-size: var(--ds-text-body); }
 .debug-flag-list ul { display: grid; gap: var(--ds-space-1); margin: 0; padding: 0; list-style: none; }
 .debug-panel .debug-flag, .debug-flag { display: flex; align-items: flex-start; gap: var(--ds-space-2); min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-1); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); cursor: pointer; }
-.debug-flag input[type="checkbox"] { flex: none; width: 22px; height: 22px; min-height: 0; margin: 0; padding: 0; }
+.debug-flag input[type="checkbox"] { flex: none; width: var(--ds-icon); height: var(--ds-icon); min-height: 0; margin: 0; padding: 0; }
 .debug-flag code { display: block; color: var(--debug-mode-debug-flag-ink); font-size: var(--ds-text-small); overflow-wrap: anywhere; }
 .debug-edit-refusal { margin: var(--ds-space-2) 0 0; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-control); background: var(--debug-mode-debug-panel-ground); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }

@@ -84,6 +84,7 @@ export function DebugModeSetting({ debugMode }: { debugMode: ReturnType<typeof u
             パスワード
             <input
               ref={field}
+              className="ds-field"
               type="text"
               value={password}
               onChange={(event) => setPassword(event.target.value)}

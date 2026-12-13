@@ -3,17 +3,6 @@
   --notebook-case-image-placeholder-ground: color-mix(in srgb, var(--ds-gray-1) 88%, transparent);
   --notebook-case-image-ground: var(--ds-gray-2);
 }
-dialog.modal.clue-notebook {
-  /* The wide dialog of rows (.is-wide.is-framed), as tall as it may be up to this (the dialog's own cap, styles.css
-     .modal). */
-  height: 880px;
-}
-/* The notebook's title bar (ModalTitle) is the dialog of rows' band (styles.css .modal.is-framed > .modal-title-bar). */
-.clue-notebook .cluebook-header h2 {
-  font-size: var(--ds-text-heading);
-  line-height: var(--ds-leading-tight);
-  margin: 0;
-}
 .case-context {
   flex-shrink: 0;
   padding: var(--ds-space-2) var(--ds-space-4);
@@ -36,12 +25,9 @@ dialog.modal.clue-notebook {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+/* The body (.modal-body) keeps room for a clue however tall the context above it. */
 .clue-notebook .cluebook-body {
-  flex: 1;
   min-height: 100px;
-  padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-4);
-  overflow: auto;
-  overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
 .clue-navigation {
@@ -109,12 +95,6 @@ dialog.modal.clue-notebook {
 }
 .case-image .fine-print,
 .clue-image-unavailable { margin: var(--ds-space-1) 0 0; font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
-.case-footer {
-  flex-shrink: 0;
-  padding: var(--ds-space-2) var(--ds-space-4) max(var(--ds-space-2), var(--ds-safe-bottom));
-  background: var(--ds-surface);
-  border-top: var(--ds-edge-thin) solid var(--ds-line);
-}
 .case-footer-actions { display: flex; gap: var(--ds-space-2); align-items: stretch; }
 .case-footer-actions > button { flex: 1 1 0; min-width: 0; }
 .case-footer p {
@@ -129,17 +109,6 @@ dialog.modal.clue-notebook {
   line-height: var(--ds-leading-body);
 }
 .case-footer .primary { margin: 0; }
-@media (max-width: 480px) {
-  /* On a phone the clue book is a sheet from the screen's foot. */
-  dialog.modal.clue-notebook {
-    max-width: 100%;
-    height: 96dvh;
-    max-height: 96dvh;
-    margin: auto 0 0;
-    border-radius: var(--ds-radius-pane) var(--ds-radius-pane) 0 0;
-  }
-  .clue-notebook .cluebook-body { padding-bottom: var(--ds-space-1); }
-}
 /* In a reasoning battle the pill already says where the clue came from; the heading of its form stays for screen readers.
    (A clue heard in conversation has no such heading next to its pill 「会話で聞いた」: ClueNotebook leaves it out.) */
 .case-notebook .cluebook-header { padding-top: var(--ds-space-1); padding-bottom: var(--ds-space-1); }

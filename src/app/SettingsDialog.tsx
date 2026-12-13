@@ -59,7 +59,7 @@ export function SettingsDialog({ game, display, vibrationAvailable, names, creat
     <h3>{t("文字と演出")}</h3>
     <label className="translation-setting">
       {t("文字送り")} {" "}
-      <select aria-label={t("文字送り")} value={value.dialogueSpeed} disabled={locked}
+      <select className="ds-field is-select" aria-label={t("文字送り")} value={value.dialogueSpeed} disabled={locked}
         onChange={(event) => update({ dialogueSpeed: Number(event.target.value) })}>
         <option value={45}>{t("ゆっくり")}</option>
         <option value={25}>{t("ふつう")}</option>
