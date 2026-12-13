@@ -144,6 +144,7 @@ description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継
 # speaker: eg_nour
 女王！
 # speaker: eg_wael
+# photo: eg_album_l058 # photo_caption: まだ、半分
 ……まだ、半分なんだけどね
 
 ::: quiz eg_luxor_hatshepsut_senenmut
@@ -175,6 +176,7 @@ wrong: 女王の父トトメス1世でも、女王ひとりでもありません
 # speaker: eg_nour
 次は、わたしが読む。パパより速く読む
 # speaker: narrator
+# photo: eg_album_l059 # photo_caption: 結局、父と同じ速さ
 ヌールが案内書を取り上げた。速く読もうとして、二回つかえて、結局、父と同じ速さになった。
 
 ::: quiz eg_luxor_hatshepsut_punt
@@ -207,6 +209,7 @@ wrong: クレタやペルシャではありません。中段の柱廊の壁に�
 # speaker: eg_nour
 お姉さんも、そう思うでしょ？　女の人なら
 # speaker: narrator
+# photo: eg_album_l061 # photo_caption: 女王のために怒っている目
 まっすぐな目だった。女王のために怒っている九歳の目だ。
 # speaker: heroine
 # emotion: serious
@@ -238,6 +241,7 @@ wrong: クレタやペルシャではありません。中段の柱廊の壁に�
 # speaker: eg_nour
 首と、腰と、ひざ。……折れやすい所？
 # speaker: narrator
+# photo: eg_album_l062 # photo_caption: 腕が、少しほどけた
 ヌールの組んでいた腕が、少しほどけた。
 # speaker: eg_wael
 じゃあ、ヌール。……どうして、そんな割り方をしたんだと思う
@@ -275,6 +279,7 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 # speaker: eg_wael
 いたかもしれない。いなかったかもしれない
 # speaker: narrator
+# photo: eg_album_l063 # photo_caption: 答えが、半分だけ
 ヌールは口をとがらせた。答えが、半分しか手に入らなかった顔だった。
 # speaker: eg_wael
 ……悪いやつがいたせい、なら、話に終わりがあるからね。パパも、子どものころは、そういう話が好きだった
@@ -312,6 +317,7 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 # speaker: narrator
 ワーエルは、すぐには答えなかった。二回読むときの顔で、娘の問題を、頭の中でもう一度読んでいるようだった。
 # speaker: narrator
+# photo: eg_album_l065 # photo_caption: 声にしなかった
 {heroine_name}の口が、一度だけ動いた。けれど、声にはしなかった。
 # speaker: eg_wael
 ……その答えは、パパにも、まだ分からない。ヌールは、どう思う？
@@ -416,6 +422,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 # speaker: eg_luxor_beard_seller
 まあ、外国の人は、買っても着けないけどね。着けても、上に着く前に外す
 # speaker: narrator
+# photo: eg_album_l070 # photo_caption: 口もとが、もう半分笑っている
 彼女は、籠のひげと、長い坂を順番に見た。口もとが、もう半分笑っている。
 # speaker: heroine
 # emotion: teasing
@@ -467,6 +474,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         # voice: eg_luxor_date_hatshepsut_035
         やめるの？　……言い出したの、わたしなのに。五十ポンドのひげ、旅の後、どこに飾るんだろう
         # speaker: narrator
+        # photo: eg_album_l072 # photo_caption: 五十ポンドのひげ
         それでも彼女は、受け取ったひげを、そっとあごに当ててみた。
     - else:
         # speaker: heroine
@@ -638,9 +646,11 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         # voice: eg_luxor_date_hatshepsut_055
         はい。言い出したのは、わたしですから
         # speaker: narrator
+        # photo: eg_album_l082 # photo_caption: 指を二本立てて
         ひげを返すと、彼女は角の売店の前に立ち、自分から指を二本立てて、冷たいカルカデを頼んだ。
     - else:
         # speaker: narrator
+        # photo: eg_album_l082 # photo_caption: 指を二本立てて
         坂の下の角の売店で、彼女は自分から指を二本立てて、冷たいカルカデを頼んだ。
     }
 * [「僕にも、何か命令して」 # option: second_doubt]

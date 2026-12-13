@@ -57,6 +57,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 # voice: eg_luxor_date_balloon_003
 ばれました。……怖い。でも、やってみたい
 # speaker: narrator
+# photo: eg_album_l122 # photo_caption: 起き上がる気球
 ふくらんだ気球が起き上がり、下のかごが、まっすぐに立った。乗りこむ番だ。
 * [手を差し出す # option: first_hand]
     # profile: bold
@@ -152,6 +153,7 @@ description: まだ暗い原っぱで鳴った火と、数える声。西の岸�
 # speaker: eg_manar
 だから、声に出して数えるの。うちの娘に「空は大丈夫」って言うとき、うそにならないように
 # speaker: narrator
+# photo: eg_album_l126 # photo_caption: 怖がってるからじゃなくて
 彼女は少し考えてから、マナールの横顔を見た。
 # speaker: heroine
 # voice: eg_luxor_date_balloon_014

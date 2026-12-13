@@ -61,6 +61,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 # cutin: name
 ガマール。ここで、お茶を売っている。……ノートは売り物じゃない。書いてもらうものだ
 # speaker: narrator
+# photo: eg_album_l108 # photo_caption: テープで貼り直した表紙
 表紙は、何度もテープで貼り直してあった。めくると、いろいろな国の字で、名前と、日付と、短い一言が並んでいる。
 # speaker: heroine
 # emotion: surprised
@@ -103,6 +104,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 # speaker: eg_gamal
 同じだ。わしのノートは、あの足の続きだ
 # speaker: narrator
+# photo: eg_album_l110 # photo_caption: 聞こえた、が三人
 戻ってきた彼女に、ガマールはノートの最初のページを開いて見せた。太い字で、数が二つ書いてある。
 # speaker: eg_gamal
 聞こえた、が三人。一人は、わしのいとこ。一人は、耳の遠い人。一人は、うそつきだ。……残りは、みんな、聞こえなかった
@@ -187,6 +189,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 -
 // 代償。ガマールは本気で怒る。笑って許す人にしない。彼女は自分の言葉で謝り、二度目の沈黙を守る。
 # speaker: narrator
+# photo: eg_album_l112 # photo_caption: 片目だけ
 ガマールが、片目だけを開けていた。
 # speaker: eg_gamal
 ……ストラボンの書いたとおりだ。近くにいた誰かが、鳴らした
@@ -203,6 +206,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 # voice: eg_luxor_date_memnon_039
 ……ごめんなさい。ガマールさんのノートは、本当にあったことを書くためのものなのに。わたし、ふざけました
 # speaker: narrator
+# photo: eg_album_l113 # photo_caption: 両手で返して、頭を下げる
 彼女はグラスとスプーンを両手で返して、頭を下げた。ガマールは、しばらく何も言わなかった。
 # speaker: eg_gamal
 ……もう一度、聞きなさい。今度は、何も鳴らさずに
@@ -308,6 +312,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 いい行だ。ストラボンより、正直だ
 { cond("stage >= 3"):
     # speaker: narrator
+    # photo: eg_album_l119 # photo_caption: 木の下を離れるとき
     道へ戻りかけて、彼女は木の下のノートのほうを、何度か振り返った。
     # speaker: heroine
     # emotion: teasing
@@ -318,6 +323,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     探すのは、わたし。あなたは、お茶を二つ頼んでおいて
 - else:
     # speaker: narrator
+    # photo: eg_album_l119 # photo_caption: 木の下を離れるとき
     木の下を離れるとき、巨像は、トラックをまた一台見送った。
     # speaker: heroine
     # emotion: smile
