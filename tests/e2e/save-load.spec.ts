@@ -258,9 +258,8 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   // Progress after the manual save is not stored. Switching journeys asks first; やめる keeps this scene.
   await ops.readGuide(page);
   await expect(page.getByTestId("scene-observation")).toBeVisible();
-  const otherJourney = journeyCatalog().journeys.find((journey) => journey.id !== "milano")!.id;
   const slots = await ops.openSaveLoad(page);
-  await slots.getByLabel("旅行編").selectOption(otherJourney);
+  await slots.getByLabel("旅行編").selectOption(OTHER);
   const switching = page.getByRole("dialog", { name: "旅行編を切り替える" });
   await expect(switching).toContainText("手動セーブしていない進行は失われます。");
   await switching.getByRole("button", { name: "やめる", exact: true }).click();
@@ -524,19 +523,18 @@ test("an unreadable save that another tab replaces before the start is kept, and
 // neither a start nor deletion; when the storage area cannot be read both stay disabled.
 test("the title offers no start or deletion over another journey's save, and disables both when storage cannot be read", { tag: tier.gate }, async ({ page }) => {
   await ops.startJourney(page);
-  const otherJourney = journeyCatalog().journeys.find((journey) => journey.id !== "milano" && journey.status === "available")!.id;
   // A Milano save copied into the other journey's slot; Milano's own slot is emptied so the title opens.
   await page.evaluate(([from, to]) => {
     localStorage.setItem(to, localStorage.getItem(from)!);
     localStorage.removeItem(from);
-  }, [saveKey(), saveKey(otherJourney)]);
+  }, [saveKey(), saveKey(OTHER)]);
   await page.reload();
-  await ops.chooseJourney(page, otherJourney);
+  await ops.chooseJourney(page, OTHER);
   await expect(page.getByRole("alert")).toContainText("保存先の旅行編と現在地の旅行編が一致しないか、現在地を確認できません。元のデータは変更せず保護しています。");
   await expect(page.getByLabel("主人公の名前")).toHaveCount(0);
   await expect(ops.startButton(page)).toHaveCount(0);
   await expect(page.getByRole("button", { name: "保存データを消去する" })).toHaveCount(0);
-  const copied = (await allStorage(page))[saveKey(otherJourney)];
+  const copied = (await allStorage(page))[saveKey(OTHER)];
   expect(copied).toContain('"currentCityId":"milano"');
 
   // The storage area cannot be read (e.g. blocked site data): the title of the journey last opened
@@ -553,7 +551,7 @@ test("the title offers no start or deletion over another journey's save, and dis
   await ops.fillNames(page);
   await expect(ops.startButton(page)).toBeDisabled();
   await expect(page.getByRole("button", { name: "保存データを消去する" })).toBeDisabled();
-  expect((await allStorage(page))[saveKey(otherJourney)]).toBe(copied);
+  expect((await allStorage(page))[saveKey(OTHER)]).toBe(copied);
 });
 
 // AGENTS.md: 未知の新しい版は破損と区別して案内し、削除は対象キーと影響範囲を示し明示確認のうえで行う.

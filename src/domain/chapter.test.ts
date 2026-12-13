@@ -38,7 +38,7 @@ function playDate(
 
 describe("integrated tourism, quiz scenes, and free time", () => {
   it.each([0, 1, 2, 3])(
-    "completes an actual landmark's scene with %i correct, without a mock chapter button",
+    "plays an actual landmark's map scene through with %i correct, and free time and a date stay open",
     (score) => {
       let state = createGame("航", "澪");
       expect(canAccessFreeTime(state)).toBe(true);
