@@ -286,6 +286,10 @@ const partErrors = (css: string, path: string) => {
 /** The steps of a scale defined in styles.css: its custom properties with this prefix. */
 const stepsOf = (root: string, prefix: string) => [...new Set([...root.matchAll(new RegExp(`(${prefix}[\\w-]*)\\s*:`, "g"))].map(([, name]) => name))];
 
+/** A mini-game's own drawing (its skin.css): the shapes, shadows, sizes and moves of a picture keep their own; its frame
+ * (host.css, engines/*.css: the start card, the result card, the presses) is the screens' UI and keeps the rules. */
+const drawing = (path: string) => /^src\/minigames\/[\w-]+\/skin\.css$/.test(path);
+
 describe("the design's rules", () => {
   // Six patterns at most of each (2026-11-28 user decision), with 0, white and black.
   it("keeps each scale to six steps at most", () => {
@@ -463,10 +467,10 @@ describe("the design's rules", () => {
   for (const path of STYLESHEETS) {
     it(`${path} takes its type, room, edges, corners, shadows and layers from the rules`, () => {
       const css = read(path);
-      const wrong = typeErrors(css, path.startsWith("src/minigames/"));
+      const wrong = typeErrors(css, drawing(path));
       for (const [, name] of css.matchAll(/var\((--ds-[\w-]+)/g)) if (!defined.has(name)) wrong.push(`${name} (not defined in styles.css)`);
       wrong.push(...alphaErrors(css), ...mediaErrors(css));
-      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css, /scene-atmosphere\.css$|character-portrait\.css$/.test(path)), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css), ...partErrors(css, path));
+      if (!drawing(path)) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css, /scene-atmosphere\.css$|character-portrait\.css$/.test(path)), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css), ...partErrors(css, path));
       expect(wrong).toEqual([]);
     });
   }

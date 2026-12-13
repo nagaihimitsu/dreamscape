@@ -5,9 +5,6 @@
   -webkit-user-select: none;
   cursor: pointer;
 }
-/* How to play, right above the meter it speaks of (the body size; the note size where a line would not fit). */
-.mg-engine-cue-tap .mg-cue-tap-hint { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-body); }
-@media (max-width: 360px) { .mg-engine-cue-tap .mg-cue-tap-hint { font-size: var(--ds-text-note); } }
 /* The meter: its needle crosses it from the thing's start to the end of the play; white where it arrives. The clean zone is
    brighter, narrower and glows (not told by colour alone). */
 .mg-engine-cue-tap .mg-cue-tap-meter {
