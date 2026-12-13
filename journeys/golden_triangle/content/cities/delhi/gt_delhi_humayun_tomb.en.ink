@@ -58,7 +58,6 @@ Saying that, she looked back at the third tree once more.
 -> gt_delhi_humayun_tomb_guide ->
 # background: gt_bg_delhi_humayun_tomb
 # speaker: narrator
-# leave: enemy
 In the shade of a tree by the water channel, while {heroine_name} was looking up at the tomb's dome, someone grabbed her arm.
 # speaker: narrator
 It was a girl about twenty. Next to her was a young man of the same age. Both of them had gone pale.

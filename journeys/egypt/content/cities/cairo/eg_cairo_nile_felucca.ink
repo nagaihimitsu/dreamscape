@@ -403,7 +403,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 船はまた南へ傾いて走りだす。
 ->->
 
-// ───── 告白のデート（kind: confession。彼女から。DESIGN 6章「告白のデート」・11章、SCENE_PLAN 7章）。romance/date_catalog.json の eg_cairo_date_confession。
+// ───── 告白のデート（場面の頭の # confession。彼女から。DESIGN 6章「告白のデート」・11章、SCENE_PLAN 7章）。場面 eg_cairo_date_confession。
 // 地図に出るのは、ルクソールのクリアの後、すり替えの朝を見た後、まだ恋人でないとき（頭の # when:）。一度だけ（repeatable: false）。
 // 場所は、帰りのカイロのナイルのファルーカ。北風で帆が南へふくらむ（行き）、帆を下ろして流れで北へ戻る（帰り）。
 // 返事（confession_result）は、デートを始めたときの関係の状態で決まる（乱数なし）。告白のデートなので # profile: とミニゲームを書かない。決まった増減 # rel: は書ける。

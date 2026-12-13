@@ -1,7 +1,7 @@
 INCLUDE modules.ink
 -> DONE
 
-// メンフィスとダハシュールの日帰りツアー（tours/eg_cairo_tour_dahshur.json）の行程の場面。7場面。
+// メンフィスとダハシュールの日帰りツアー（cairo.data.json の tours の eg_cairo_tour_dahshur）の行程の場面。7場面。
 // 札の書き方は authoring/CONTENT_GUIDE.md の「ツアー」。手本はインド編の gt_agra_tour_fatehpur_sikri.ink。
 // 見学の行程は dahshur の一つだけ（地図の出来事 eg_cairo_main_dahshur_battle。案内とクイズは eg_cairo_dahshur.ink）。
 // メンフィスは見学の行程にせず、行きの区間（out）の後と、次の区間（to_dahshur）の語りで語る（2026-11-29、メインの会話の決定）。
