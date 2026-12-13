@@ -216,16 +216,10 @@
 }
 .hud-menu-panel[hidden] { display: none; }
 .hud-menu-panel button {
+  /* The small light press (.secondary.is-small), a list's item: its mark before its words. */
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
-  width: 100%;
-  min-height: var(--ds-press-small);
-  margin: 0;
-  /* The light pane to press (.secondary), a list's item. */
-  padding: 0 var(--ds-space-3);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-tight);
   text-align: left;
 }
 .hud-menu-panel .icon { width: var(--ds-icon); height: var(--ds-icon); color: var(--ds-ink); }

@@ -441,6 +441,25 @@ describe("the design's rules", () => {
 
   it("finds the stylesheets", () => expect(STYLESHEETS.length).toBeGreaterThan(50));
 
+  // The shared parts (2026-12-12 user decision: one look for the same kind of thing): what styles.css's layer ds-parts
+  // draws is what docs/14 「共通の部品」 lists, so a part is never added, renamed or dropped in one place only.
+  it("draws in the layer ds-parts the shared parts that docs/14 lists, and no other", () => {
+    const css = read("src/app/styles.css");
+    const start = css.indexOf("@layer ds-parts {");
+    let end = start;
+    for (let depth = 0, at = css.indexOf("{", start); at < css.length; at++) {
+      if (css[at] === "{") depth++;
+      else if (css[at] === "}" && --depth === 0) { end = at; break; }
+    }
+    const classes = (text: string) => [...text.matchAll(/\.([a-z][\w-]*)/g)].map(([, name]) => name);
+    const drawn = new Set([...css.slice(start, end).matchAll(/([^{}]+)\{/g)].flatMap(([, selector]) => classes(selector)));
+    const doc = readFileSync(new URL("../../docs/14_DESIGN_RULES.md", import.meta.url), "utf8");
+    const section = doc.slice(doc.indexOf("## 共通の部品"), doc.indexOf("\n## ", doc.indexOf("## 共通の部品") + 1));
+    const listed = new Set([...section.matchAll(/`(\.[^`]+)`/g)].flatMap(([, code]) => classes(code)));
+    expect([...drawn].filter((name) => !listed.has(name))).toEqual([]);
+    expect([...listed].filter((name) => name.startsWith("ds-") && !drawn.has(name))).toEqual([]);
+  });
+
   for (const path of STYLESHEETS) {
     it(`${path} takes its type, room, edges, corners, shadows and layers from the rules`, () => {
       const css = read(path);

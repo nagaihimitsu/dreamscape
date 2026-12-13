@@ -130,10 +130,7 @@ dialog.modal.travel-map-modal .travel-map-frame { height: clamp(180px, calc(100s
   justify-content: center;
   width: auto;
   min-width: 96px;
-  min-height: var(--ds-press);
   margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-4);
-  font-weight: var(--ds-weight-bold);
 }
 @media (max-height: 500px) and (orientation: landscape) {
   dialog.modal.travel-map-modal .travel-map-frame { height: max(120px, 36dvh); }

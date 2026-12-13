@@ -217,7 +217,7 @@ function WayPicker({ cityId, placeId, eventId, routes, isCurrent, selected, api,
     {!several && quietGo && !isCurrent && <p className={`place-card-way${way ? "" : " is-unavailable"}`}>
       {label(route.mode)}<span className="place-card-mode-cost"> {cost(route)}</span>
     </p>}
-    {go && <button type="button" className={`primary place-card-go${quietGo ? " is-quiet" : ""}`} data-testid={`travel-go-${eventId}`} data-mode={route.mode}
+    {go && <button type="button" className={`primary is-compact place-card-go${quietGo ? " is-quiet" : ""}`} data-testid={`travel-go-${eventId}`} data-mode={route.mode}
       disabled={!way || !selected} onKeyDown={ignoreRepeat}
       onClick={(click) => { if (way) api.pressRoute(placeId, eventId, way.route.mode, pressKindOf(click), scope); }}>
       <span>{isCurrent ? t("ここで始める") : several ? t("行く") : t("{mode}で行く", { mode: label(route.mode) })}</span>
@@ -283,7 +283,7 @@ export function PlaceGoBar({ game, entry, api, plan }: { game: GameState; entry:
       <span className="map-go-bar-name">{placeDisplayName(game, place)}</span>
       <span className={`map-go-bar-detail${way ? "" : " is-unavailable"}`}>{detail}</span>
     </p>
-    <button type="button" className="primary map-go-bar-go" data-testid={`travel-go-${event.event.id}`} data-mode={route.mode}
+    <button type="button" className="primary is-compact map-go-bar-go" data-testid={`travel-go-${event.event.id}`} data-mode={route.mode}
       disabled={!way || !selected} onKeyDown={ignoreRepeat}
       onClick={(click) => { if (way) api.pressRoute(place.id, event.event.id, way.route.mode, pressKindOf(click), "dialog"); }}>
       {isCurrent ? t("ここで始める") : t("行く")}
@@ -305,7 +305,7 @@ export function StayGoBar({ game, api, picked }: { game: GameState; api: TravelS
       <span className="map-go-bar-name">{t("ホテル")}</span>
       {detail && <span className={`map-go-bar-detail${way ? "" : " is-unavailable"}`}>{detail}</span>}
     </p>
-    <button type="button" className="primary map-go-bar-go" data-testid="travel-sleep-go" data-mode={way?.route.mode}
+    <button type="button" className="primary is-compact map-go-bar-go" data-testid="travel-sleep-go" data-mode={way?.route.mode}
       disabled={!way || !selected} onKeyDown={ignoreRepeat}
       onClick={(click) => { if (way) api.pressSleepRoute(way.route.mode, way.route.viaPlaceId ?? null, pressKindOf(click), "dialog"); }}>
       {t("休む")}
@@ -374,7 +374,7 @@ export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", h
           label: sleepWayJa(game, route, true), cost: cost(route), available: plan.ok,
         }))} />}
         {way && usesAssistance(way.plan) && <p className="fine-print">{t("この帰り方では、宿泊費の不足分が補助されます。")}</p>}
-        {go && <button type="button" className={`primary place-card-go${quietGo ? " is-quiet" : ""}`} data-testid="travel-sleep-go" data-mode={way?.route.mode}
+        {go && <button type="button" className={`primary is-compact place-card-go${quietGo ? " is-quiet" : ""}`} data-testid="travel-sleep-go" data-mode={way?.route.mode}
           disabled={!way || !selected} onKeyDown={ignoreRepeat}
           onClick={(click) => { if (way) api.pressSleepRoute(way.route.mode, way.route.viaPlaceId ?? null, pressKindOf(click), scope); }}>
           <span>{t("休む")}</span>
@@ -420,7 +420,7 @@ export function WaitCard({ game, options, wait, onPick, onAgain, onWait, heading
       <CardOptions label={t("待ち方")} chosenKey={chosenKey} onPick={onPick} onAgain={onAgain} options={options.map((option) => ({
         key: waitKey(option), testId: `travel-wait-option-${waitKey(option)}`, label: options.length === 1 ? waitLineJa(option, game.travel.minute) : waitLabelJa(option), cost: null, available: option.available,
       }))} />
-      <button type="button" className={`primary place-card-go${quietGo ? " is-quiet" : ""}`} data-testid="travel-wait-go" disabled={!wait}
+      <button type="button" className={`primary is-compact place-card-go${quietGo ? " is-quiet" : ""}`} data-testid="travel-wait-go" disabled={!wait}
         onKeyDown={ignoreRepeat} onClick={() => { if (wait) onWait(wait); }}>
         <span>{t("待つ")}</span>
         {wait && <span className="place-card-go-cost">{t("{time}まで", { time: formatTravelTime(game.travel.minute + wait.minutes) })}</span>}

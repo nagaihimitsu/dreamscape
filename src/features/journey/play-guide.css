@@ -146,6 +146,6 @@
 /* The talk's three tools, one under another. */
 .play-guide-tools.is-row { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-2); }
 /* The way on, its arrow alone, at the foot's right beside the page's count. */
-.play-guide-next { width: auto; min-width: var(--ds-size-5); min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-4); }
+.play-guide-next { width: auto; min-width: var(--ds-size-5); }
 .play-guide.is-reduced .play-guide-card,
 .reduce-motion .play-guide-card { animation: none; }

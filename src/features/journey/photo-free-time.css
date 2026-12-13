@@ -667,10 +667,7 @@
 .place-card .place-card-go {
   flex-wrap: wrap;
   gap: var(--ds-space-1) var(--ds-space-2);
-  min-height: var(--ds-press);
   margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-4);
-  font-weight: var(--ds-weight-bold);
 }
 .place-card-go > span { min-width: 0; overflow-wrap: anywhere; }
 .place-card-go-cost { margin-left: auto; font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); }
@@ -745,15 +742,12 @@
 .shop-card .shop-outfit-action {
   flex-wrap: wrap;
   gap: var(--ds-space-1) var(--ds-space-2);
-  min-height: var(--ds-press-small);
   margin: var(--ds-space-1) 0 0;
-  padding: var(--ds-space-2) var(--ds-space-4);
-  font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-body);
 }
 .shop-outfit-price { margin-left: auto; font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); }
 .shop-outfit-state { margin: var(--ds-space-1) 0 0; color: var(--ds-here); font-size: var(--ds-text-note); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
 /* A talking shop: 「店に入る」 under her words, and what the shop first asks for each outfit not owned (the price is
    agreed inside). */
-.shop-card .shop-enter { min-height: var(--ds-press); margin: var(--ds-space-2) 0 var(--ds-space-2); font-weight: var(--ds-weight-bold); }
+.shop-card .shop-enter { margin: var(--ds-space-2) 0 var(--ds-space-2); }
 .shop-outfit-asking { margin: var(--ds-space-1) 0 0; color: var(--ds-ink-muted); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
