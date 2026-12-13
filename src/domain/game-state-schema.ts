@@ -100,6 +100,9 @@ export const gameStateSchema = z.object({
   // 旅の図鑑 (2026-11-13, an optional field of save v23; src/domain/glossary.ts): the terms the lines' # term: named, each
   // once, in the order met. A save written before it has none (nothing met yet); a new game starts it empty.
   glossary: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ言葉が旅の図鑑に2つあります。").optional(),
+  // 旅の展示室 (2026-12-13, an optional field of save v44; src/domain/exhibits.ts): the exhibits the lines' # exhibit: showed,
+  // each once, in the order met. A save written before it has none (nothing met yet); a new game starts it empty.
+  exhibits: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ展示が旅の展示室に2つあります。").optional(),
   // 旅の記録's times (2026-11-19, an optional field; src/domain/lived-times.ts): when each 話 was first done and each
   // date first finished (the city's day and minute), in that order. Absent in a save written before it.
   livedTimes: livedTimesSchema.optional(),

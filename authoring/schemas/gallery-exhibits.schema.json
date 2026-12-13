@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dreamscape: 旅の展示室の展示（gallery/exhibits.json）",
+  "$comment": "npm run schemas:build が zod のスキーマから作ります。手で直さないでください。入力の補助だけで、検査は npm run content:build です。",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "exhibits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "nameJa": {
+            "type": "string",
+            "minLength": 1,
+            "language": "ja"
+          },
+          "placeJa": {
+            "type": "string",
+            "minLength": 1,
+            "language": "ja"
+          },
+          "descriptionJa": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "language": "ja"
+            }
+          },
+          "photoNoteJa": {
+            "type": "string",
+            "minLength": 1,
+            "language": "ja"
+          },
+          "imageId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        },
+        "required": [
+          "id",
+          "nameJa",
+          "placeJa",
+          "descriptionJa",
+          "imageId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
