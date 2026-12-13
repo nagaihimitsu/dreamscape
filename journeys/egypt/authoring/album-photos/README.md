@@ -15,6 +15,23 @@
 | `07_album_krea2_redo2.txt` | 05 の届いた絵のうち、もう一度作り直す10枚の依頼（下の「07」）。届いた絵は下の「届いた絵：07 の10枚」 |
 | `08_unselected_heroine_only_krea2.txt` | 03 に選ばれなかった場面のうち、ヒロインだけが写る62件（カイロ46・ルクソール16）の依頼（下の「08・09」）。届いた絵は下の「届いた絵：選ばれなかった場面のヒロインだけの62枚」 |
 | `09_unselected_no_protagonist_krea2_cairo.txt`・`09_unselected_no_protagonist_krea2_luxor.txt` | 03 に選ばれなかった場面のうち、主人公の出ない256件（カイロ188・ルクソール68）の依頼（下の「08・09」）。届いたルクソールの68枚は下の「届いた絵：09 のルクソールの68枚」 |
+| `10_redo_heroine_only_krea2.txt`・`10_redo_no_protagonist_krea2_cairo.txt`・`10_redo_no_protagonist_krea2_luxor.txt` | 08・09 のうちヒロインの写る270枚（08 の62・09 のカイロ154・ルクソール54）の作り直しの依頼。髪とバッグの文だけを直した（下の「10」） |
+
+## 10：08・09 のヒロインの写る270枚の作り直しの依頼（2026-12-13）
+
+ユーザーの言葉「先ほど渡したすべてのアルバムの写真が　ヒロインの髪型の指定がない　ヒロインのバッグが05で直す前の sling bag の書き方だった　という致命的なものでした　修正依頼をください」。
+
+- 何が起きたか：08・09 は、手引きの5.2の決まった文と `00_characters.txt` のヒロインの文を写して書いた。その2つは、05 でバッグの文を替えた後も前の `sling bag` の文のままだった（05・06 の「まだ直していない」）。そのため、08・09 のヒロインの写る270件は、どれも前のバッグの文だった。髪は、`00_characters.txt` の布の文の注「髪の所は「The young woman has warm amber-brown eyes, and wears」にする」のとおり、布の7件（`C-266`・`C-269`・`C-272`・`C-276`・`C-278`・`C-279`・`C-280`）で髪の文がなかった。ほかの263件には、あごまでのボブの文がある。
+- 依頼ファイル：08・09 の項目のうち、ヒロインの写るものを全部、同じ順で入れた。08 の62件 → [10_redo_heroine_only_krea2.txt](10_redo_heroine_only_krea2.txt)、09 のカイロ154件 → [10_redo_no_protagonist_krea2_cairo.txt](10_redo_no_protagonist_krea2_cairo.txt)、09 のルクソール54件 → [10_redo_no_protagonist_krea2_luxor.txt](10_redo_no_protagonist_krea2_luxor.txt)。ヒロインの写らない48件（カイロ34・ルクソール14）は入れていない。ファイル名は前と同じ（届いたら差し替える。台本の札は変えない）。
+- 直した所（ほかは 08・09 の文のまま）：
+  - 身につけるバッグ（226件）：`a small slim black crossbody sling bag worn high across her chest`（立った腰から上の絵の `, its strap crossing her collarbone and the bag resting just below her collar` も）を、05 の `a small black fabric fanny pack worn crossbody, its flat black strap running from her left shoulder diagonally down across her chest and the slim curved pouch with a zip along its top resting on the right side of her chest` にした。
+  - 置くバッグ（44件）：`her small slim black sling bag` を、05 の `her small black fabric fanny pack, a slim curved zipped pouch on a flat black strap,` にした（置く所は 08・09 のまま）。`L-157` の `lies open on the cushion` は `lies on the cushion beside her, its zip pulled open` にした（05 の `L-201` の書き方）。
+  - 髪：布の7件に、05 の `C-265b`・`C-267` と同じく、髪の文（あごまでのボブ）を入れ、その後に布の文を続けた。
+  - 決め手の文の胸のバッグ（`C-144`・`C-431`・`C-477`・`L-002`・`L-005`）：`the bag at her chest` を `the pouch at her chest` にした。外見の文が袋を `pouch` と呼ぶので、2つ目の鞄に読まれないように（こちらの判断）。
+- 機械で確かめたこと：270件そろう。`sling` は0件。どの項目もバッグの文は1度だけ、髪の文がある。08・09 の文との違いは、上の直した所だけ（語の比べで確かめた）。
+- 同じ原因が残らないように：手引きの5.2の決まった文と座る絵の書き方、`00_characters.txt` のヒロインの文（いつもの服・エジプトの服）を、fanny pack の文にした。`00_characters.txt` の布の注は、髪の所を残す書き方にし、手引きの5.2の服の表に「髪を覆う布」の行を足した（2026-12-11 のユーザーの言葉「髪の指定を入れた上で、髪を覆う布の文を入れた方がいいかもしれない」）。
+- 直していないもの（08・09 の点検で挙げた、バッグと髪のほかの所。直すかはユーザーが決める）：付けひげの `braided`（`L-070`・`L-072`・`L-074`・`L-077`・`L-078`・`L-081`・`L-082`。05 では外した語）、エル・クルンの `pyramid-shaped peak`（`L-047`・`L-052`。05 の `L-049` では `pyramid` の語を外した）、舟の帆・字・後ろ姿などの小さいずれ。
+- 届いたら見る所：バッグが横長の丸いポーチの形で1つだけか（置く絵で身につけたものと2つにならないか）、布の7枚で布の下から長い髪が出ていないか。
 
 ## 08・09 選ばれなかった場面の依頼（2026-12-12）
 
@@ -256,7 +273,7 @@
   - ヒロインのバッグ：下の「05」と同じ文にした。身につける絵は斜め掛けの fanny pack の文、座って置く絵は `her small black fabric fanny pack, a slim curved zipped pouch on a flat black strap, lies on …`。
   - 布の絵（スカーフの道）：下の「05」と同じく、髪の文（あごまでのボブ）の後に布の文。
 - 機械で確かめたこと：263枚そろう。直した8人の文が、その人の写る項目に入っている。ヒロインの写る224枚で、バッグの文は1度だけ。前のバッグの文（`sling bag`）は0件。否定の語は0件。
-- まだ直していないもの：手引きの 5.2 の決まった文と、`00_characters.txt` のヒロインの服の文のバッグは、前の文のまま（下の「05」と同じ）。杖のラシードの立ち絵はまだ届いていないが、杖は 04 のとおり決め手の文に書いてある。
+- まだ直していないもの：手引きの 5.2 の決まった文と、`00_characters.txt` のヒロインの服の文のバッグは、前の文のまま（下の「05」と同じ）。→ 2026-12-13 に直した（上の「10」）。杖のラシードの立ち絵はまだ届いていないが、杖は 04 のとおり決め手の文に書いてある。
 - 届いたら見る所：ハーゼムの上着の色、エドマンドの眼鏡（目に掛けているか）、マナールのベスト。
 
 ## 届いた絵：ヒロインだけの59枚（2026-12-11）
@@ -366,7 +383,7 @@
 - 7枚（`C-267b`・`C-359`・`C-372`・`C-515`・`L-049`・`L-080`・`L-168`）は、上の「作り直しのプロンプトの見直し」の案で書き直した。`L-075` の付けひげ（`a slim braided black false beard at her chin`）は、ひげが出て髪も変わらなかったので、そのままにした。
 - 否定の語・`sling`・`braided`（`L-075` のほかに）がないこと、バッグを1度だけ書いたことを、機械で確かめた。
 
-まだ直していない所：04 のほかの項目（ほかの人物が写る絵）、手引きの 5.2 の決まった文、`00_characters.txt` の布の文は、前のバッグの文と、髪のない布の文のまま。新しいバッグの文で斜め掛けの fanny pack が出るのを確かめてから、同じに直す（こちらの案）。
+まだ直していない所：04 のほかの項目（ほかの人物が写る絵）、手引きの 5.2 の決まった文、`00_characters.txt` の布の文は、前のバッグの文と、髪のない布の文のまま。新しいバッグの文で斜め掛けの fanny pack が出るのを確かめてから、同じに直す（こちらの案）。→ 手引きの 5.2 と `00_characters.txt` は、2026-12-13 に直した（上の「10」）。
 
 ## 04 の依頼ファイル（2026-12-11）
 
