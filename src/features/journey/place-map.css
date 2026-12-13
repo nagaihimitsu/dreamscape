@@ -79,7 +79,7 @@ dialog.modal.travel-map-modal {
   overflow: hidden;
 }
 dialog.modal.travel-map-modal[open] { display: flex; flex-direction: column; }
-.travel-map-modal .modal-title-bar { flex: none; margin-bottom: var(--ds-space-2); }
+.travel-map-modal .modal-title-bar { flex: none; }
 .travel-map-modal-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .travel-map-modal-map { position: sticky; z-index: 1; top: 0; padding-bottom: var(--ds-space-2); background: var(--ds-surface); isolation: isolate; }
 .travel-map-modal-body > .travel-map-legend { margin-top: var(--ds-space-1); }

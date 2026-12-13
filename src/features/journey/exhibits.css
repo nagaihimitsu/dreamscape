@@ -6,7 +6,6 @@
 .exhibits-grid { margin-top: var(--ds-space-2); }
 
 /* An exhibit opened larger: 「閉じる」 in the title bar, which stays at the top while the dialog scrolls. */
-.exhibit-entry .modal-title-bar { margin-bottom: var(--ds-space-2); }
 .exhibit-viewport {
   position: relative;
   width: 100%;

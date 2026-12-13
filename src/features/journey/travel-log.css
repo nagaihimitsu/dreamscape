@@ -1,7 +1,5 @@
 /* 旅の記録 (TravelLog.tsx): the shared frame, the 「SNS｜写真」 switch at its top (SnsView.tsx, sns.css) and the photos in a
    close grid (no side accents). Every pressable is 44 px. */
-.travel-log .modal-title-bar { margin-bottom: var(--ds-space-2); }
-.travel-log-empty { margin: var(--ds-space-1) 0 var(--ds-space-2); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
 /* 「SNS｜写真」: tabs (.ds-tab) side by side, the one shown the smoked glass, as the note's pages (one form of
    switch; it was a grey groove with the shown one raised white). */
 .travel-log-axes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-3); }
@@ -51,7 +49,6 @@
 /* The photo opened larger (the wide dialog, .is-wide): the whole picture, its time and place, 「前の写真」「次の写真」 at the foot with more than one. The frame is the
    picture's own shape (2026-11-13 user decision: no empty band around a wide picture on a phone held upright), as wide as
    the dialog and no taller than its share of the screen; a picture taller than that keeps its shape, narrower. */
-.album-photo-viewer .modal-title-bar { margin-bottom: var(--ds-space-2); }
 /* Sideways moves of a finger turn the photos (albumSwipeStep: far enough, or a quick flick); upright ones still scroll,
    and pinch still zooms. The picture goes along with the finger (useSwipe's --swipe-dx, on `translate` so that it stays
    apart from the coming-in's `transform`) and goes back when let go short; the photo turned to comes in from the side it

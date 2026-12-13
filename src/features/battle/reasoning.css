@@ -5,11 +5,6 @@
   font-size: var(--ds-text-heading);
   margin: var(--ds-space-2) 0 var(--ds-space-4);
 }
-.reasoning-claim {
-  background: var(--ds-surface-chosen);
-  padding: var(--ds-space-3) var(--ds-space-4);
-  border-radius: var(--ds-radius-control);
-}
 .reasoning-claim .fine-print {
   margin: 0 0 var(--ds-space-1);
 }
@@ -81,7 +76,6 @@
   .reasoning-panel { margin-bottom: var(--ds-space-2); }
   .reasoning-panel > .eyebrow { margin: var(--ds-space-1) 0; }
   .reasoning-panel h2 { font-size: var(--ds-text-large); margin: var(--ds-space-1) 0 var(--ds-space-2); }
-  .reasoning-claim { padding: var(--ds-space-2) var(--ds-space-2); }
   .reasoning-claim blockquote { line-height: var(--ds-leading-body); }
   .reasoning-help { margin: var(--ds-space-2) 0; line-height: var(--ds-leading-body); }
   .reasoning-press-notes { margin: var(--ds-space-1) 0; }
@@ -104,7 +98,6 @@
   .reasoning-prompt { grid-column: 1; grid-row: 1 / span 4; min-width: 0; }
   .reasoning-panel h2 { font-size: var(--ds-text-large); margin: 0 0 var(--ds-space-1); }
   .reasoning-help { margin: 0 0 var(--ds-space-1); line-height: var(--ds-leading-body); }
-  .reasoning-claim { padding: var(--ds-space-2) var(--ds-space-2); }
   .reasoning-claim blockquote { line-height: var(--ds-leading-body); }
   .reasoning-press-notes { margin: 0; }
   .selected-evidence { grid-column: 2; grid-row: 1; margin: 0; padding: var(--ds-space-1) var(--ds-space-2); }

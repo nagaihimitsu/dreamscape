@@ -369,6 +369,13 @@ body {
   a {
     color: inherit;
   }
+  /* Headings and paragraphs start with no room of their own; in this layer, so a part's room (.ds-empty) wins over it. */
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
 }
 button,
 a,
@@ -413,12 +420,6 @@ h1[tabindex="-1"]:focus-visible:not([data-quiet-focus]) {
   outline: var(--ds-edge-thick) solid var(--ds-focus);
   outline-offset: var(--ds-focus-offset);
   box-shadow: var(--ds-focus-halo);
-}
-h1,
-h2,
-h3,
-p {
-  margin: 0;
 }
 h1,
 h2 {
@@ -596,6 +597,22 @@ h3 {
     border: 0;
     border-radius: var(--ds-radius-pane);
     box-shadow: var(--ds-shadow);
+  }
+  /* A pane or a card kept close (a list's items, a line in place of a row, a short or a compact card): 8 px 12 px. */
+  :is(.ds-pane, .ds-card).is-tight { padding: var(--ds-space-2) var(--ds-space-3); }
+  /* A note set inside a pane (a claim, a clue's explanation, her memo, an old save's line): the chosen ground, 8 px 12 px. */
+  .ds-note {
+    padding: var(--ds-space-2) var(--ds-space-3);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-surface-chosen);
+    color: var(--ds-ink);
+  }
+  /* The line a page shows while it has nothing yet (「まだ写真はありません。」): the words' size, 8 px above and under. */
+  .ds-empty {
+    margin: var(--ds-space-2) 0;
+    color: var(--ds-ink);
+    font-size: var(--ds-text-body);
+    line-height: var(--ds-leading-body);
   }
   /* A notice under the header (an item, a clue, a photo's card, a save): a card one line high, a phone's card wide. */
   .ds-toast {
@@ -1006,16 +1023,6 @@ h3 {
   margin-top: var(--ds-space-6);
   text-align: center;
 }
-/* A display-only label (§2.3): a flat dark pill without an edge. */
-.pill {
-  font-size: var(--ds-text-small);
-  letter-spacing: var(--ds-tracking-3);
-  background: var(--ds-dark-2);
-  color: var(--ds-on-dark);
-  padding: var(--ds-space-1) var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-}
-
 footer {
   text-align: center;
   font-family: var(--ds-font-sans);
@@ -1162,7 +1169,7 @@ footer span {
 }
 /* The title bar: a display-only band of the glass, nearly opaque (--ds-glass-bar, so what scrolls under it does not
    show through), with a hairline under it, that stays at the top while the dialog scrolls; the heading wraps, the
-   close keeps its 44 px. */
+   close keeps its 44 px. Under it, one room in every dialog: 8 px. */
 .modal-title-bar {
   position: sticky;
   /* Chrome and Safari hold a sticky box inside the scroller's padding: reach its edge. */
@@ -1173,7 +1180,7 @@ footer span {
   justify-content: space-between;
   gap: var(--ds-space-2) var(--ds-space-3);
   min-height: var(--ds-press-large);
-  margin: calc(-1 * var(--modal-pad-top, 0px)) calc(-1 * var(--modal-pad-inline, 0px)) var(--ds-space-4);
+  margin: calc(-1 * var(--modal-pad-top, 0px)) calc(-1 * var(--modal-pad-inline, 0px)) var(--ds-space-2);
   padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) max(var(--ds-space-4), var(--modal-pad-inline, 0px));
   background: var(--ds-glass-bar);
   -webkit-backdrop-filter: var(--ds-glass-blur);
@@ -1260,9 +1267,6 @@ input[type="checkbox"] { accent-color: var(--ds-dark-2); }
 .modal .volume-setting input[type="range"] { flex: 1 1 auto; width: auto; min-width: 0; height: var(--ds-press-small); margin: -10px 0; accent-color: var(--ds-dark-2); }
 .volume-value { flex: none; min-width: 3em; text-align: end; }
 @media (max-width: 600px) {
-  dialog.modal.settings-dialog .modal-title-bar {
-    margin-bottom: var(--ds-space-2);
-  }
   dialog.modal.settings-dialog .name-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--ds-space-2) var(--ds-space-2);
@@ -1775,10 +1779,7 @@ dialog.old-data {
   padding: 0;
 }
 .old-data-list > li {
-  padding: var(--ds-space-2) var(--ds-space-3);
   margin-bottom: var(--ds-space-2);
-  background: var(--ds-surface-chosen);
-  border-radius: var(--ds-radius-control);
 }
 .old-data-list .translation-setting {
   align-items: center;
@@ -1887,7 +1888,6 @@ dialog.old-data .old-data-notice:focus {
 }
 
 /* A complete view of the photograph, including details hidden by portraits. */
-dialog.date-background-viewer .modal-title-bar { margin-bottom: var(--ds-space-2); }
 dialog.date-background-viewer > img {
   display: block;
   width: 100%;

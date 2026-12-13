@@ -461,7 +461,7 @@ function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime, onDebugBudge
       >
         <Icon name="menu" /><span className="hud-tool-word">{t("メニュー")}</span>
       </button>
-      <div id="hud-menu-panel" className="hud-menu-panel ds-glass ds-card" data-testid="hud-menu-panel" ref={panel} hidden={!open} onKeyDown={moveWithArrows}>
+      <div id="hud-menu-panel" className="hud-menu-panel ds-glass ds-card is-tight" data-testid="hud-menu-panel" ref={panel} hidden={!open} onKeyDown={moveWithArrows}>
         {onScreenCredits && <button type="button" className="secondary is-small" onClick={choose(onScreenCredits)}><Icon name="credit" />{t("画面の出典")}</button>}
         <button type="button" className="secondary is-small" onClick={choose(onSettings)}><Icon name="sliders" />{t("ゲームの設定")}</button>
         {/* Last, apart from the items of normal play; it opens a confirmation that settles presses. */}

@@ -130,7 +130,7 @@ function SnsTop({ game, openPostId, actions, onOpen }: { game: GameState; openPo
       <Faces faces={met.slice(-4).reverse()} size="sm" />
       <Icon name="chevron-right" />
     </button>}
-    {days.length === 0 && <p className="sns-empty" data-testid="sns-empty">{t("まだ投稿はありません。")}</p>}
+    {days.length === 0 && <p className="ds-empty sns-empty" data-testid="sns-empty">{t("まだ投稿はありません。")}</p>}
     {days.map((day) => <section key={`${day.cityId}:${day.day}`} className="sns-day" aria-labelledby={`sns-day-${day.cityId}-${day.day}`}>
       <DayHead day={day} onMet={() => onOpen({ kind: "people", day })} />
       {day.heroine.length > 0 && <SnsCard posts={day.heroine} startPostId={openPostId} actions={actions} />}
@@ -377,7 +377,7 @@ function PersonPage({ game, personId, actions, onPost }: { game: GameState; pers
   const heroine = { id: SNS_HEROINE, nameJa: game.heroineName, characterId: "heroine" };
   return <article aria-label={t("{name}のページ", { name: page.face.nameJa })} data-testid="sns-person-page">
     <PageHead face={page.face} introJa={page.introJa} />
-    {noteJa && <aside className="sns-note" aria-label={t("{name}のメモ", { name: game.heroineName })}>
+    {noteJa && <aside className="ds-note sns-note" aria-label={t("{name}のメモ", { name: game.heroineName })}>
       <p className="sns-note-head"><Face face={heroine} size="xs" />{t("{name}のメモ", { name: game.heroineName })}</p>
       <p className="sns-note-text">{noteJa}</p>
     </aside>}

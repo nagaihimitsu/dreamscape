@@ -24,7 +24,7 @@ export function SourceNotes({ sources }: { sources: readonly SourceNote[] }) {
     <ul className="source-notes">
       {sources.map((source, index) => (
         <li key={`${source.url}:${index}`}>
-          <span className="pill">{claimLabels[source.claimType]}</span>
+          <span className="ds-chip is-dark">{claimLabels[source.claimType]}</span>
           <p>{source.claimJa}</p>
           <a href={source.url} target="_blank" rel="noreferrer">
             {source.publisher} · {source.title}

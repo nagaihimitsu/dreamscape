@@ -57,10 +57,9 @@
 }
 .reduce-motion .free-time-tint { transition: none; }
 .photo-menu { display: flex; flex-direction: column; gap: var(--ds-space-2); }
-/* A line in place of the row (.ds-glass.ds-pane.is-feathered), kept close as a note's. */
+/* A line in place of the row, kept close (.ds-glass.ds-pane.is-feathered.is-tight). */
 .photo-menu-note {
   margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-3);
   font-size: var(--ds-text-note);
   line-height: var(--ds-leading-body);
 }
@@ -640,14 +639,7 @@
   top: var(--ds-space-2);
   left: var(--ds-space-2);
   margin: 0;
-  padding: 0 var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-surface);
   box-shadow: var(--ds-shadow-small);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-small);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
   pointer-events: none;
 }
 /* The top-right corner when a mark is in the top-left one (PlaceCard's DirectionPill). */

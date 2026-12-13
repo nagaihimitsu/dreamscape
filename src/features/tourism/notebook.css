@@ -64,19 +64,8 @@ dialog.modal.clue-notebook {
 .clue-notebook .notebook-clue h3 { line-height: var(--ds-leading-body); }
 .clue-notebook .claim-types { margin-top: var(--ds-space-1); }
 .clue-notebook .cluebook-body .clue-description { margin: var(--ds-space-1) 0 var(--ds-space-2); line-height: var(--ds-leading-body); }
-/* Display-only labels of a clue: pills (§2.3). */
-.case-provenance {
-  display: inline-block;
-  padding: var(--ds-space-1) var(--ds-space-2);
-  margin-bottom: var(--ds-space-2);
-  font-size: var(--ds-text-small);
-  background: var(--ds-surface-chosen);
-  color: var(--ds-ink);
-  border-radius: var(--ds-radius-pill);
-}
-.case-selected .case-provenance {
-  background: var(--ds-surface-chosen);
-}
+/* Where a clue came from: the light chip (.ds-chip). */
+.case-provenance { margin-bottom: var(--ds-space-2); }
 /* Choosing a clue as evidence: a list's row (.ds-row), its chosen look the row's (aria-pressed); its words
    centred, as the 「推理に戻る」 beside it. */
 .case-select { text-align: center; }

@@ -128,7 +128,7 @@ describe("the clue book for a clue heard in conversation", () => {
     renderToStaticMarkup(createElement(ClueBookPage, { discoveredIds: [RAIN], onClose: () => {}, ...props }));
   const reasoning = { caseClueIds: [RAIN, "smp_obs_mihon_market_timer", "smp_obs_mihon_market_rows"], claimText: "",
     selectedIds: [], maxSelections: 1 as const, selectionEnabled: true, canToggle: () => true, onSelect: () => {} };
-  const provenance = (markup: string) => [...markup.matchAll(/class="case-provenance">([^<]*)</gu)].map((match) => match[1]);
+  const provenance = (markup: string) => [...markup.matchAll(/class="ds-chip case-provenance">([^<]*)</gu)].map((match) => match[1]);
 
   it("says 「会話で聞いた」 in a reasoning quiz, with no landmark photo; an observed clue keeps its words", () => {
     const observedCase = book({ landmarkId: MARKET, reasoning });

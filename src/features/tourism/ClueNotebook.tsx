@@ -133,7 +133,7 @@ export function ClueBookPage({
             : t("見つけたことは、何度でも読み返せます。")}
         </p>
         {clues.length === 0 ? (
-          <p className="empty-clues">
+          <p className="ds-empty empty-clues">
             {t("まだ手がかりはありません。")}
           </p>
         ) : (
@@ -144,7 +144,7 @@ export function ClueBookPage({
               key={current.id}
             >
               {reasoning && (
-                <p className="case-provenance">{caseProvenanceLabel(discoveredIds.includes(current.id), heard)}</p>
+                <p className="ds-chip case-provenance">{caseProvenanceLabel(discoveredIds.includes(current.id), heard)}</p>
               )}
               {unreadDocument ? <>
                 <h3><FitText text={current.titleJa} /></h3>
