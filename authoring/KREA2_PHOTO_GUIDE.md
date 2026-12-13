@@ -130,16 +130,18 @@
 
 > 2026-11-29：髪とバッグの所を、ユーザーが送った立ち絵に合わせて直した。前の文の `shoulder-length … bob hair with slightly wavy tips`（肩までの長さ・毛先が波打つ）と `with the bag resting at her front hip`（バッグが腰の前）が、髪が長く波打つ絵とバッグが腰に下がる絵（[12 の一覧](../journeys/golden_triangle/authoring/album-photos/12_heroine_redo_list.md)）のもとになっていたと見て、立ち絵のとおり「あごまでの長さ・一色の焦げ茶・前髪・毛先が少し内に巻く」「細い黒いボディバッグを胸の高い所に」にした。服の文は変えていない。11 の対照の試作は、前の文のまま（見本の絵を作ったときと同じ文で比べるため）。
 
+> 2026-12-13：バッグの所を、エジプト編の 05 で替えた `fanny pack` の文にした（2026-12-11 のユーザーの言葉「バッグ(ウエストポーチ)のプロンプトは、fanny packが良いようですね」。2026-12-13、前の `sling bag` の文で書いたエジプト編の 08・09 を、ユーザーが「05で直す前の sling bag の書き方だった という致命的なもの」とした）。前の文 `a small slim black crossbody sling bag worn high across her chest` では、縦長のポーチ・片掛けのリュック・四角い鞄になる絵が多く、05 の文では身につけた44枚がどれも横長の丸いポーチを斜めに掛けた形で出た（[エジプト編の README](../journeys/egypt/authoring/album-photos/README.md)）。
+
 いつもの服・全身（足もとまで写る絵）：
 
 ```text
-The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals.
+The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small black fabric fanny pack worn crossbody, its flat black strap running from her left shoulder diagonally down across her chest and the slim curved pouch with a zip along its top resting on the right side of her chest, and black flat sandals.
 ```
 
 いつもの服・腰から上（足もとが写らない絵。足もとの語があると、全身の彼女がもう1人出やすい）：
 
 ```text
-The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest.
+The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small black fabric fanny pack worn crossbody, its flat black strap running from her left shoulder diagonally down across her chest and the slim curved pouch with a zip along its top resting on the right side of her chest.
 ```
 
 服を替えるとき：髪と目の所までを残し、`and wears` の後ろだけを替えます。
@@ -153,12 +155,13 @@ The young woman has chin-length bob hair in one even dark brown color with soft 
 | 夜のパーカー | `a light grey hoodie over her long white A-line dress with a band collar, and a light grey pleated underskirt peeking out below the hem`（フードをかぶるなら `a light grey hoodie with the hood up over …`） |
 | 帽子を外す | 全身か腰から上の文から `a light grey baseball cap, ` だけを外す |
 | 店で買った服 | 旅行編の服の英文（インド編は [02 の頭](../journeys/golden_triangle/authoring/album-photos/02_heroine_only_krea2.txt)：青いサリー・紺のサルワール・カミーズ・木版プリントのクルタ・翡翠色のアナルカリ） |
+| 髪を覆う布（モスクのスカーフなど） | 髪と目の所はほかの服と同じに残し、`and wears` の後ろを布の文にする（2026-12-11 のユーザーの言葉「髪の指定を入れた上で、髪を覆う布の文を入れた方がいいかもしれない」。髪の所を外したエジプト編の `C-267b` と 09 の借りた布の5枚は、布の下から長い髪が胸まで出た） |
 | 手の模様（メヘンディ）・腕輪 | 服の文は替えず、決め手の文に書く（例 `her palms covered in fresh dark-brown henna patterns`） |
 | 裸足 | 全身の文から `, and black flat sandals` だけを外し、決め手の文に書く（例 `barefoot on the marble`・`holding her black sandals by their straps in one hand`）。サンダルを外見の文にも書くと、足と手の両方にサンダルが出るおそれがある（2章の5。2026-12-11 の点検） |
 
 - バッグは、この文のほかに書きません（ほかの人物やクオッカに移るため）。
-- 座る絵（2026-12-01）：座ると、胸の高い所に掛けたバッグがお腹の前に下がる。座る絵だけ、外見の文の `a small slim black crossbody sling bag worn high across her chest` を外し、決め手の文に `her small slim black sling bag lies on the seat beside her` と1度だけ書く（置く所は場面に合わせる）。
-- 立った腰から上の絵（2026-12-01）：`worn high across her chest` を `worn high across her chest, its strap crossing her collarbone and the bag resting just below her collar` にする。
+- 座る絵（2026-12-01）：座ると、身につけたバッグがお腹の前に下がる。座る絵だけ、外見の文のバッグの句（`a small black fabric fanny pack worn crossbody, its flat black strap running from her left shoulder diagonally down across her chest and the slim curved pouch with a zip along its top resting on the right side of her chest`）を外し、決め手の文に `her small black fabric fanny pack, a slim curved zipped pouch on a flat black strap, lies on the seat beside her` と1度だけ書く（置く所は場面に合わせる）。
+- 立った腰から上の絵：上の腰から上の文のまま。2026-12-01 に前の `sling bag` の文へ足した `its strap crossing her collarbone and the bag resting just below her collar` は、2026-12-13 の文では使わない（今の文が袋の位置まで書いている）。
 - 立ち絵：`public/assets/characters/heroine/default_01/standing_01/neutral.webp`。
 
 ### 5.3 主人公（クオッカ）

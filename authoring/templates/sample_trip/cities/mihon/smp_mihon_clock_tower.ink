@@ -99,6 +99,7 @@ description: 文字盤の横の小窓から見える歯車は、歯が一つ欠�
 // 行の札 # local_word: smp_mihon_word_trisol は、その行が出たときにその国の言葉を1つ覚える（下の扉の文字の行。learning/local-words.json の語で、ノートの「旅のことば」に並ぶ。その行では、語のカードが台詞と一緒に会話の窓の下に出る）。
 // 行の札 # em_shake: <語> は、その行の最初の<語>を小さく震わせる（ヒロインの「三時？」）。# em: <語> は、その行の最初の<語>を
 // 太字と強調の色で見せる（「止まってる」）。語は、その行の字に書いたとおりに書く（名前は {heroine_name} のまま）。
+// 行の札 # exhibit: smp_exhibit_mihon_door_stone は、その行で旅の展示室の展示（mihon.ink の ::: exhibit の欄）を会話の窓の上に大きく出し、旅の展示室に入れる。同じ札の行が続くあいだ出たまま。同じ行の # exhibit_focus: x y 幅 高さ は、写真の見せたい所を囲む（写真の幅と高さを1とした割合）。
 === smp_mihon_clock_tower_guide ===
 # background: smp_bg_mihon_clock_tower
 # speaker: narrator
@@ -113,7 +114,11 @@ description: 文字盤の横の小窓から見える歯車は、歯が一つ欠�
 # em: 止まってる
 止まってるんだ。でも塔の下はきれいに掃いてある。放っておかれてる感じじゃないね
 # speaker: narrator
+# exhibit: smp_exhibit_mihon_door_stone # exhibit_focus: 0.14 0.24 0.23 0.34
+扉の上に、横長の石の板がはめこんである。左に彫られた時計の印も、針は三時を指していた。
+# speaker: narrator
 # local_word: smp_mihon_word_trisol
+# exhibit: smp_exhibit_mihon_door_stone # exhibit_focus: 0.39 0.26 0.49 0.25
 扉の上の石に「Trisól（トリソル）」と彫ってある。見本の街の古い言葉で「三時に会おう」という意味だと、案内板にあった。
 # speaker: narrator
 塔の扉の前で、作業着の青年が油差しを手に、文字盤を見上げている。

@@ -14,6 +14,7 @@ import type { SnsData } from "./sns";
 import type { AlbumImage } from "./album-images";
 import { registerKnotFiles } from "./story-address";
 import { type glossaryListSchema, type ListedTerm } from "./glossary";
+import { type exhibitListSchema, type ListedExhibit } from "./exhibits";
 import { type miniGameArtListSchema, type MiniGameArt } from "../minigames/art";
 import { type sceneConditionsSchema } from "./condition-schemas";
 import {
@@ -275,6 +276,12 @@ export const glossaryTerms: readonly ListedTerm[] = trusted<typeof glossaryListS
 export function journeyTerms(journeyId: string): ListedTerm[] {
   return glossaryTerms.filter((term) => term.journeyId === journeyId);
 }
+/** 旅の展示室's exhibits of every journey, each with its journey (content:build lists them; src/content/exhibits.ts). */
+export const exhibits: readonly ListedExhibit[] = trusted<typeof exhibitListSchema>("exhibits.json");
+/** The exhibits of a journey, in the order of its gallery/exhibits.json (its scenarios' ::: exhibit blocks). */
+export function journeyExhibits(journeyId: string): ListedExhibit[] {
+  return exhibits.filter((exhibit) => exhibit.journeyId === journeyId);
+}
 /** The scenes' `cond("…")` texts (per story) and the condition each text stands for (content:build, scripts/scene-conditions.ts). */
 export const sceneConditions = trusted<typeof sceneConditionsSchema>("scene-conditions.json");
 /** The mini-games' pictures of every layer (content:build lists each layer's served assets/minigames/; src/minigames/art.ts). */
@@ -291,6 +298,8 @@ export const tagContext = {
   localWordIds: [] as string[],
   /** The terms a line's `# term:` may name (旅の図鑑, every journey's). */
   termIds: [] as string[],
+  /** The exhibits a line's `# exhibit:` may name (旅の展示室, every journey's). */
+  exhibitIds: [] as string[],
   /** The people a line's `# speaker: <person ID>` may name (progression/story.json people of the journeys loaded). */
   personIds: [] as string[],
   /** The people a line's `# unnamed` may name: those with a call (callJa) until they give their name. */
@@ -306,6 +315,7 @@ function refreshTagContext(): void {
     emotionIds: Object.keys(presentation.emotions),
     localWordIds: localWords.map((word) => word.id),
     termIds: glossaryTerms.map((term) => term.id),
+    exhibitIds: exhibits.map((exhibit) => exhibit.id),
     personIds: storyState.people.map((person) => person.id),
     calledPersonIds: storyState.people.filter((person) => person.callJa).map((person) => person.id),
     miniGameArt: Object.fromEntries(miniGameArt.map((image) => [image.id, image.path])),
@@ -325,6 +335,7 @@ export type {
 export type { AlbumImage } from "./album-images";
 export type { LocalWord } from "./local-words";
 export type { GlossaryTerm, ListedTerm } from "./glossary";
+export type { Exhibit, ListedExhibit } from "./exhibits";
 export type { Tour, TourStep, TourLeg, TourEventStep, TourOffer } from "./tour-schemas";
 export type { Outfit, Shop } from "./shop";
 

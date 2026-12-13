@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, storyState, tagContext, tourismAssets } from "../content";
+import { exhibits, getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, storyState, tagContext, tourismAssets } from "../content";
 import { getCityBackdropPath } from "../content/city-backdrop";
 import { reactionMarkImage } from "../content/code-images";
 import { derivedImagePath } from "../content/derived-images";
@@ -40,6 +40,10 @@ export const contentMediaCatalog: MediaCatalog = {
   albumImage: (imageId) => getAlbumImage(imageId)?.path,
   termPhoto(termId) {
     const imageId = glossaryTerms.find((term) => term.id === termId)?.imageId;
+    return tourismAssets.find((asset) => asset.id === imageId)?.path;
+  },
+  exhibitPhoto(exhibitId) {
+    const imageId = exhibits.find((exhibit) => exhibit.id === exhibitId)?.imageId;
     return tourismAssets.find((asset) => asset.id === imageId)?.path;
   },
   miniGameArt: (imageId) => miniGameArtPath(tagContext, imageId),

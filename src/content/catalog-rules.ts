@@ -37,6 +37,8 @@ const layers = { mode: "layers" } as const;
 export const CATALOG_RULES = [
   // The items (registered in Ink's `::: item` blocks; the encounters are the scene table's inserted scenes, docs/17 stage 1-2).
   { kind: "encounters/catalog.json", fields: { schemaVersion: same, items: concat } },
+  // 旅の展示室's exhibits (optional; src/content/exhibits.ts).
+  { kind: "gallery/exhibits.json", fields: { schemaVersion: same, exhibits: concat } },
   // 旅の図鑑's terms (optional; src/content/glossary.ts).
   { kind: "glossary/terms.json", fields: { schemaVersion: same, terms: concat } },
   // The words of the countries visited (optional; src/content/local-words.ts).
@@ -98,6 +100,7 @@ export const GENERATED_FILE_RULES = {
   // The texts of the scenes' cond("…"): each story's, and the condition of each text (two journeys may write the same text).
   "scene-conditions.json": { mode: "nested", fields: { conditions: { mode: "record", equalDuplicates: true }, stories: record } },
   "glossary.json": concat,
+  "exhibits.json": concat,
   "tours.json": concat,
   "minigame-art.json": concat,
   "minigame-uses.json": concat,

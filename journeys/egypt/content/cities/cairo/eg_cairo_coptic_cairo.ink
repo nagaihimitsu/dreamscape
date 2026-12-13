@@ -49,6 +49,7 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 # voice: eg_cairo_coptic_cairo_guide_001
 ここが、吊り下げ教会……
 # speaker: narrator
+# photo: eg_album_c326 # photo_caption: 見上げて、左右を見て、もう一度
 {heroine_name}は正面を見上げ、左右を見て、もう一度見上げた。
 # speaker: heroine
 # emotion: surprised
@@ -125,6 +126,7 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 # se: footsteps_run
 {heroine_name}は両手を伸ばして金を追った。一段下り、二段下り、三段目で、指先がやっと追いついた。
 # speaker: narrator
+# photo: eg_album_c330 # photo_caption: 人さし指の腹に、ぺたり
 金は、人さし指の腹に、ぺたりと貼りついた。
 # speaker: eg_demiana
 # unnamed
@@ -144,6 +146,7 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 # speaker: eg_demiana
 デミアナです。下の路地の、聖画の店の娘。父が描いて、金はわたしが貼る。父が戻るまでに
 # speaker: narrator
+# photo: eg_album_c331 # photo_caption: 金色の指先に、口の端
 デミアナが、ようやく顔を上げた。{heroine_name}の金色の指先を見て、口の端を少しだけ上げる。
 # speaker: eg_demiana
 上ってきた人は、みんな最後の段で振り返るの。それから首をかしげる。吊り下がってないじゃない、って
@@ -226,6 +229,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
     舟の中……。外は町なのに、ここだけ、水の上みたい
 }
 # speaker: narrator
+# photo: eg_album_c334 # photo_caption: 方舟の天井を、もう一枚
 {heroine_name}は携帯を出して、天井を一枚撮った。もう一枚。少し向きを変えて、もう一枚。
 # speaker: narrator
 # photo: eg_album_c335 # photo_caption: 金と金を見比べる
@@ -246,6 +250,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 片目の、水がめの人……。なんだか、おとぎ——
 # speaker: narrator
 # pause: 600
+# photo: eg_album_c336 # photo_caption: 言い直した人は、はじめて
 そこで、{heroine_name}は口を閉じた。デミアナの手が、板の上で止まっていた。
 # speaker: heroine
 # emotion: serious
@@ -420,6 +425,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # speaker: narrator
 外の踊り場に出ると、{heroine_name}の姿はなかった。後から出てきたデミアナは、黙って腰掛けに戻り、板を膝にのせた。
 # speaker: narrator
+# photo: eg_album_c342 # photo_caption: いちばん下の段で、膝に舟
 二十九段の、いちばん下の段に、彼女は座っていた。膝の上に、白い帆の舟をのせて。帆の綱に指先の金が付かないように、少し浮かせて持っている。
 # speaker: narrator
 こちらに気づくと、{heroine_name}は携帯を出して、画面を見せた。天井の写真の端に、聖画の横へ板をかざす、デミアナの手が写っていた。
@@ -516,6 +522,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # speaker: eg_hazem
 カイロ一の案内人の前で、それを言う？　……まあいいや。ようこそ。ばあちゃんの工房
 # speaker: narrator
+# photo: eg_album_c348 # photo_caption: 看板の端の舳先の目
 シャッターの上に、木の看板が掛かっていた。字は日に焼けて、ほとんど読めない。はっきり残っているのは、端に描かれた絵だけだった。
 # speaker: narrator
 細い線で描いた、舟の舳先。その先に、目が一つ。
@@ -530,6 +537,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
     # speaker: eg_hazem
     パンに？　カイロじゅうのパン屋が、ばあちゃんの真似をしてるってこと？　ないない。ばあちゃん、パンは焼けなかったし
     # speaker: narrator
+    # photo: eg_album_c349 # photo_caption: 笑わずに、もう一度見上げる
     ハーゼムは笑って手を振った。{heroine_name}は笑わずに、看板の目を、もう一度見上げた。
 - else:
     # speaker: heroine
@@ -548,6 +556,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # speaker: eg_hazem
 縁があるのは、ばあちゃんだけだよ。……工房は、今月の終わりに大家に返す
 # speaker: narrator
+# photo: eg_album_c350 # photo_caption: 冊子の束を一度だけ叩く
 ハーゼムは、膝の冊子の束を、指で一度だけ叩いた。
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
@@ -578,6 +587,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
     本人たちに言ったら、二人とも怒るよ
 * [看板の目を、写真に撮る # option: photo_sign]
     # speaker: narrator
+    # photo: eg_album_c351 # photo_caption: 目が合うと、撮りにくい
     {heroine_name}は携帯を構え、看板の目に合わせて、少しかがんだ。
     # speaker: heroine
     # voice: eg_cairo_coptic_workshop_009
@@ -597,12 +607,14 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
     ……帳面の人だ。ぼくは、ルクソールへ行ったって言っておいて
 }
 # speaker: narrator
+# photo: eg_album_c352 # photo_caption: 反対側の路地へ消える
 ハーゼムは注文帳の束を抱え、反対側の路地へ消えた。足音の主は、角を曲がらずに、そのまま遠ざかっていった。
 # speaker: heroine
 # emotion: teasing
 # voice: eg_cairo_coptic_workshop_010
 ……違う人だったね
 # speaker: narrator
+# photo: eg_album_c353 # photo_caption: 看板の上の目だけが
 看板の上で、舳先の目だけが、まだこちらを見ていた。
 -> END
 
@@ -628,6 +640,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # voice: eg_cairo_trip_metro_010
 ……数えてみる
 # speaker: narrator
+# photo: eg_album_c354 # photo_caption: 路線図の丸をたどる指
 {heroine_name}は人さし指を、今いる駅の丸に置いた。それから、一つずつ、行き先のほうへずらしていく。
 # speaker: heroine
 # voice: eg_cairo_trip_metro_011

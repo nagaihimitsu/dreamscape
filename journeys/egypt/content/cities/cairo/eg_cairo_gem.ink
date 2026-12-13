@@ -82,6 +82,7 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 # voice: eg_cairo_gem_guide_003
 ここにある物って、みんな、どこかから運ばれてきたんだよね。古い博物館とか、遠くの遺跡の倉とか
 # speaker: narrator
+# photo: eg_album_c067 # photo_caption: 光を通す石の壁を見上げる
 彼女は立ち上がって、膝の砂を払った。列の先の、光を通す石の壁を見上げる。
 # speaker: heroine
 # emotion: smile
@@ -155,6 +156,7 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 # speaker: eg_hadeel
 三か月と、四日です
 # speaker: narrator
+# photo: eg_album_c071 # photo_caption: 白い四角が二つ
 紙挟みには、書類が一枚。四角が二つ。「外す」と「残す」。どちらにも、まだ印はない。
 # speaker: eg_hadeel
 明日の朝、この像を修復室へ運ぶ。その前に、どちらかに印を付けないといけない
@@ -165,6 +167,7 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 # speaker: eg_yahya
 外す前に、よく見てください。糊の中を
 # speaker: narrator
+# photo: eg_album_c072 # photo_caption: 親指の跡
 ヤヒヤが、明かりの向きを少し変えた。{heroine_name}は紙挟みを胸に抱えたまま、つま先で伸び上がって、茶色い筋をのぞいた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
@@ -181,6 +184,7 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 # speaker: eg_hadeel
 明かりを持っていて。わたしは、糊の厚さを測るので
 # speaker: narrator
+# photo: eg_album_c073 # photo_caption: 手が二本とも、ふさがる
 ヤヒヤの明かりが、{heroine_name}の手に移った。気がつくと、紙挟みは脇に、明かりは右手に。彼女の手は二本とも、ふさがっていた。
 # speaker: narrator
 ハディールが糊を測るあいだ、ヤヒヤは手が空いた。手すりにもたれて、下の広間の、石の王を見下ろす。
@@ -206,6 +210,7 @@ wrong: 像は王家の谷でもナイルの島でもなく、古都メンフィ�
     # speaker: heroine
     # emotion: surprised
     # voice: eg_cairo_main_gem_battle_023
+    # photo: eg_album_c074 # photo_caption: 割れていた王を見下ろす
     割れてたんですか。あんなに、まっすぐ立ってるのに
 - else:
     # speaker: eg_yahya
@@ -213,6 +218,7 @@ wrong: 像は王家の谷でもナイルの島でもなく、古都メンフィ�
     # speaker: heroine
     # emotion: surprised
     # voice: eg_cairo_main_gem_battle_024
+    # photo: eg_album_c074 # photo_caption: 割れていた王を見下ろす
     六つに……。あんなに、まっすぐ立ってるのに
 }
 # speaker: eg_yahya
@@ -295,6 +301,7 @@ wrong: 鉄は砂漠の鉱山や道具から来たのではありません。刃�
 # pause: 800
 階段を上っていく人たちの足音だけが、しばらく続いた。
 # speaker: narrator
+# photo: eg_album_c077 # photo_caption: 手袋を、片方ずつ
 ヤヒヤが、目を閉じた。ハディールは手袋を、片方ずつ、ゆっくり外した。
 # speaker: eg_hadeel
 ……消しゴム
@@ -400,6 +407,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 # voice: eg_cairo_main_gem_battle_037
+# photo: eg_album_c081 # photo_caption: 出られないかもしれません
 それと、あの……出られないかもしれません
 # speaker: eg_hadeel
 出られます。来たときと、同じ角度で
@@ -446,6 +454,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
     問いは、外れのほうが多かった。でも、裏をのぞいたのは、あなたです
 }
 # speaker: narrator
+# photo: eg_album_c084 # photo_caption: 震える腕で、自分で
 ハディールが、字の写真を撮るために、片手で鏡を、片手で携帯を構えた。腕が、少し震えている。
 # speaker: heroine
 # emotion: serious
@@ -472,6 +481,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
     ピラミッド。ここまで上ると、ちゃんと見えるんだ
 }
 # speaker: narrator
+# photo: eg_album_c086 # photo_caption: ガラスに映った自分の顔
 彼女は、ガラスに映った自分の顔を、しばらく見ていた。
 # speaker: heroine
 # emotion: serious
@@ -538,6 +548,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 * [「ほどいてみる？」 # option: untie_now]
     # speaker: heroine
     # emotion: serious
+    # photo: eg_album_c089 # photo_caption: 今は、ほどかない
     # voice: eg_cairo_gem_hull_005
     ……ううん。今は、ほどかない
     # speaker: heroine
@@ -546,6 +557,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 * [「きれいな縫い目だね」 # option: neat_stitch]
     # speaker: heroine
     # emotion: smile
+    # photo: eg_album_c090 # photo_caption: 帆の綱と同じ結び目
     # voice: eg_cairo_gem_hull_007
     でしょ。……見て、端の結び目。帆の綱の結び目と、同じ結び方
     # speaker: heroine
@@ -560,6 +572,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
     数えても、何も分からないね。……でも、数えたくなる
 -
 # speaker: narrator
+# photo: eg_album_c092 # photo_caption: 急がなくていいよね
 彼女は舟を表に返し、帆の綱を、指先でそっと直した。
 # speaker: heroine
 # voice: eg_cairo_gem_hull_010

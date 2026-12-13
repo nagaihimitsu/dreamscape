@@ -69,9 +69,10 @@ const PRINT_FITS = [undefined, "caption", "bare"] as const;
  * none where a line's card hangs there), the picture smaller only by what still does not fit (`--photo-fit`; on a short
  * screen its margin's words go first, PRINT_FITS), and the room under the print (`--photo-bottom`, from the layer's foot
  * to the talk's top). In px, measured as the talk grows or moves (a line's cards under it, its choices above it), as the
- * picture loads and as the screen changes. A scene without a window keeps the print at its foot.
+ * picture loads and as the screen changes. A scene without a window keeps the print at its foot. A line's exhibit
+ * (ExhibitShow.tsx, 2026-12-13) keeps its frame above the window the same way (its `printRef` the frame, PRINT_FITS its words).
  */
-function useAboveWindow(layerRef: RefObject<HTMLDivElement | null>, printRef: RefObject<HTMLElement | null>) {
+export function useAboveWindow(layerRef: RefObject<HTMLDivElement | null>, printRef: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const layer = layerRef.current;
     const scene = layer?.parentElement;

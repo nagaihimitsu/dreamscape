@@ -18,7 +18,7 @@ import { requireServedFile } from "./public-assets";
 // of every album and SNS picture, which 旅の記録's grids read
 // (the 「写真」 grid, the SNS's person pages), and of every 旅の図鑑
 // term's photo, which 旅の図鑑's grid reads (GlossaryPage.tsx; the opened
-// entry keeps the photo whole). content:build
+// entry keeps the photo whole), and (2026-12-13) of every 旅の展示室 exhibit's photo (ExhibitsPage.tsx). content:build
 // makes them after the content is valid and serves them from the generated
 // public folder only (content-outputs.ts); they never enter content/ or git.
 // The copies are kept in a cache (node_modules/.cache) keyed by the SHA-256 of the source file and the settings
@@ -88,7 +88,10 @@ export function derivedImageList(input: {
   publicFiles: ReadonlyMap<string, string>;
   /** The album's and the SNS's pictures (their IDs are one namespace: sns-posts.ts), each made a `thumb`. */
   pictures?: readonly { id: string; path: string; journeyId: string }[];
-  /** 旅の図鑑's terms (generated/glossary.json): the tourism photo of each (`imageId`) made a `thumb` for 旅の図鑑's grid. */
+  /**
+   * 旅の図鑑's terms (generated/glossary.json) and 旅の展示室's exhibits (generated/exhibits.json; 2026-12-13): the tourism photo
+   * of each (`imageId`) made a `thumb` for the grids.
+   */
   terms?: readonly { imageId: string }[];
   /** Each journey's title art (its manifest's `titleArt.imagePath`), made a `title` (titleImageFile). */
   titles?: readonly { journeyId: string; path: string }[];

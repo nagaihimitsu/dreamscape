@@ -44,6 +44,8 @@ import { lineFrameOnScreen } from "../features/learning/local-words";
 import type { SeenCards } from "../features/journey/photo-cards";
 import { nightButtons, NightScreen } from "../features/journey/NightScreen";
 import { PhotoShowContext } from "../components/PhotoShow";
+import { ExhibitShowContext } from "../components/ExhibitShow";
+import type { LineExhibit } from "../content/exhibits";
 import { journeyNumbers } from "../features/journey/journey-numbers";
 import { toggleSnsLike } from "../domain/sns";
 import { freeTimePhotos, recapPhotos, ScreenCredits } from "../features/journey/PhotoCredits";
@@ -119,6 +121,7 @@ const DebugBudgetDialog = lazy(() => import("./DebugBudget"));
 const CreditsDialog = lazy(() => import("./CreditsDialog").then((module) => ({ default: module.CreditsDialog })));
 const OfflinePlayDialog = lazy(() => import("./OfflinePlayDialog").then((module) => ({ default: module.OfflinePlayDialog })));
 const LineEntryDialog = lazy(() => import("../features/journey/LineEntryDialog").then((module) => ({ default: module.LineEntryDialog })));
+const LineExhibitDialog = lazy(() => import("../features/journey/ExhibitEntryDialog").then((module) => ({ default: module.LineExhibitDialog })));
 
 /** Where a Debug relationship change shows (decision 23): the story scene on screen, else the map or free time until the next action. */
 function changeScreenKey(state: GameState): string {
@@ -274,6 +277,13 @@ export function GameApp({
   // 手がかり帳 is its page while the scene on screen offers it.
   const cluesOffered = clueBookOffered(game);
   const note = useNote({ game, journeyId, learnedWords: learnedWords.learned, seen, clues: cluesOffered });
+  // A line's exhibit opened larger from its frame on the scene (旅の展示室, 2026-12-13): seen as it opens, as a term's card.
+  const [openedExhibit, setOpenedExhibit] = useState<LineExhibit | null>(null);
+  const { see } = seen;
+  const exhibitCue = useMemo(() => ({ onOpen: (shown: LineExhibit) => {
+    setOpenedExhibit(shown);
+    see("exhibits", [shown.id]);
+  } }), [see]);
   const [confirmDeparture, setConfirmDeparture] = useState(false);
   const [settings, setSettings] = useState(false);
   // 「セーブ・ロード」 and the ways out of the game it holds (useSaveLoad.ts).
@@ -545,6 +555,7 @@ export function GameApp({
     <JapaneseTapContext.Provider value={inEnglish && displaySettings.value.japaneseOnTap}>
     <PhotoShowContext.Provider value={photos.photoShowCue}>
     <LineCardsContext.Provider value={lineCards.cue}>
+    <ExhibitShowContext.Provider value={exhibitCue}>
     <div
       className={`app-shell${conversationActive ? " conversation-active" : ""}${mobilePlayActive ? " mobile-play-active" : ""}${mobileObservationActive ? " mobile-observation-active" : ""}${freeTimeShown ? " free-time-active" : ""}${nightScreen || nightLeaving ? " night-active" : ""}`}
     >
@@ -736,6 +747,9 @@ export function GameApp({
       {lineCards.opened && game && <LazyDialog onClose={lineCards.close}>
         <LineEntryDialog entry={lineCards.opened} onClose={lineCards.close} />
       </LazyDialog>}
+      {openedExhibit && game && <LazyDialog onClose={() => setOpenedExhibit(null)}>
+        <LineExhibitDialog shown={openedExhibit} onClose={() => setOpenedExhibit(null)} />
+      </LazyDialog>}
       {confirmAgain && game && <AgainDialog game={game} journeyId={journeyId} memory={confirmAgain}
         difficulty={againDifficulty} onDifficulty={setAgainDifficulty} onCancel={() => setConfirmAgain(null)} onBegin={beginAgain} />}
 
@@ -745,6 +759,7 @@ export function GameApp({
       {note.tab && game && note.pages.length > 0 && <NoteDialog pages={note.pages} tab={note.tab} onTab={note.openPage}
         learnedWords={learnedWords.learned}
         glossary={note.glossary && { ...note.glossary, revealAll: debugMarks }}
+        exhibits={note.exhibits && { ...note.exhibits, revealAll: debugMarks }}
         clueBook={cluesOffered ? sceneClueBook(game, scene, commit) : undefined}
         newPages={note.newPages} onClose={note.close} />}
       <SaveLoadDialogs saveLoad={saveLoad} session={session} saves={saves} storage={storage} journeyId={journeyId} isDebug={isDebug}
@@ -791,6 +806,7 @@ export function GameApp({
       {travelEffects(moments.titleHolding)}
       {moments.overlays}
     </div>
+    </ExhibitShowContext.Provider>
     </LineCardsContext.Provider>
     </PhotoShowContext.Provider>
     </JapaneseTapContext.Provider>

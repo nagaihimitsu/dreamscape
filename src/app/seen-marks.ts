@@ -1,19 +1,19 @@
 /**
  * What the player has looked at during this play (2026-11-13 user decision): the held items in the open items panel,
- * the clues in 手がかり帳, the words of 旅のことば, the terms of 旅の図鑑, the album's photos (旅の記録's 「写真」)
+ * the clues in 手がかり帳, the words of 旅のことば, the terms of 旅の図鑑, the exhibits of 旅の展示室, the album's photos (旅の記録's 「写真」)
  * and what arrived on the SNS (its posts and comments: 旅の記録's 「SNS」; a new comment's red dot there).
  * One not looked at yet has its mark: a small dot on its button (and 「NEW」 beside a held item in the open panel and on a
  * term's card in 旅の図鑑). GameApp keeps this
  * in its tab's memory only (never saved): a new game, a load and Debug's return empty it, and then everything there is
  * counts as seen (seenAll).
  */
-export type MarkKind = "items" | "clues" | "words" | "glossary" | "album" | "sns";
+export type MarkKind = "items" | "clues" | "words" | "glossary" | "exhibits" | "album" | "sns";
 export type SeenMarks = Readonly<Record<MarkKind, ReadonlySet<string>>>;
 
 /** Everything there is, seen: the memory after a new game, a load, Debug's return or the page's start. */
 export const seenAll = (now: Readonly<Record<MarkKind, readonly string[]>>): SeenMarks =>
-  ({ items: new Set(now.items), clues: new Set(now.clues), words: new Set(now.words), glossary: new Set(now.glossary), album: new Set(now.album),
-    sns: new Set(now.sns) });
+  ({ items: new Set(now.items), clues: new Set(now.clues), words: new Set(now.words), glossary: new Set(now.glossary),
+    exhibits: new Set(now.exhibits), album: new Set(now.album), sns: new Set(now.sns) });
 
 /** The IDs of `now` not seen yet, in `now`'s order; none while the memory waits for its start (`seen` undefined). */
 export const unseenIds = (seen: ReadonlySet<string> | undefined, now: readonly string[]): string[] =>

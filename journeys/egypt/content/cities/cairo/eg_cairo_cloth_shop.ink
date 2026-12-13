@@ -163,6 +163,7 @@ terms: eg_term_galabeya
 
 = embroidered
 # speaker: narrator
+# photo: eg_album_c322 # photo_caption: 小さな花の刺繍
 腰のところで絞った形で、すそは足首まである。首回りの刺繍は、近くで見ると小さな花の形だった。
 # speaker: eg_hanan
 千八百
@@ -207,6 +208,7 @@ terms: eg_term_galabeya
 # speaker: eg_hanan
 あら。市場で、値切りを覚えてきたのね
 # speaker: narrator
+# photo: eg_album_c323 # photo_caption: 市場で覚えた値切り
 ハナーンは笑って、首を横に振った。
 # speaker: heroine
 # voice: eg_cairo_cloth_shop_mirror_005

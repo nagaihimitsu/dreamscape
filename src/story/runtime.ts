@@ -16,6 +16,7 @@ import { encounters } from "../content/encounters";
 import { REACTION_MARKS } from "../content/dialogue-reactions";
 import { ALBUM_IMAGE_ID } from "../content/album-images";
 import { TERM_ID } from "../content/glossary";
+import { EXHIBIT_ID, exhibitFocusSchema } from "../content/exhibits";
 import { VOICE_ID } from "../content/voice-files";
 import { SOUND_ID } from "../content/sounds";
 import { MINI_GAME_ID, MINI_GAME_OUTCOME_ID } from "../minigames/contract";
@@ -59,6 +60,8 @@ export const storyFrameSchema = z
     localWordIds: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/u)).min(1).optional(),
     // `# term:` (旅の図鑑): the terms the line names first.
     termIds: z.array(z.string().regex(TERM_ID)).min(1).optional(),
+    // `# exhibit:` with its `# exhibit_focus:` (旅の展示室): the exhibit the line shows above the window.
+    exhibit: z.object({ id: z.string().regex(EXHIBIT_ID), focus: exhibitFocusSchema.optional() }).strict().optional(),
     // `# mention: off`: no tab of a known term or word the line's text names.
     mentionOff: z.literal(true).optional(),
     // The scene tags (frame-reader.ts stageFrame): presentation only.
@@ -409,6 +412,7 @@ export function validateStorySnapshot(
     !tagContext.emotionIds.includes(frame.emotion) ||
     (frame.photo && !tagContext.photoIds.includes(frame.photo.imageId)) ||
     (frame.recall && !tagContext.photoIds.includes(frame.recall)) ||
+    (frame.exhibit && !tagContext.exhibitIds.includes(frame.exhibit.id)) ||
     // A person's line names a declared person (and only a person's line names one).
     (frame.speaker === "person") !== (frame.speakerPersonId !== undefined) ||
     (frame.speakerPersonId !== undefined && !tagContext.personIds.includes(frame.speakerPersonId)) ||

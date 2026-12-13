@@ -19,6 +19,7 @@ INCLUDE modules.ink
 # term: eg_term_sultan_hasan
 スルタン・ハサン・モスクの門の前で、靴を脱いで預ける。
 # speaker: narrator
+# photo: eg_album_c263 # photo_caption: 畳んだ灰色の布を抱えた係の人
 門の脇で、係の人が、畳んだ灰色の布を何枚か抱えていた。
 # speaker: heroine
 # voice: eg_cairo_islamic_scarf_001
@@ -125,8 +126,15 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 # stand: apart
 # voice: eg_cairo_islamic_cairo_guide_002
 中では、少し離れて歩くね。……そのほうが、ちゃんと見られる気がする
-# speaker: narrator
-石の床がひんやりしている。彼女は数歩先を、ゆっくり歩いていった。
+// 写真は、借りた灰色の布の道だけ（eg_album_c266）。行の文は同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    石の床がひんやりしている。彼女は数歩先を、ゆっくり歩いていった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c266 # photo_caption: 数歩先を、ゆっくり
+    石の床がひんやりしている。彼女は数歩先を、ゆっくり歩いていった。
+}
 # speaker: narrator
 奥の大きな丸屋根の下に、木の柵で囲まれた棺があった。そばには、大人の背丈ほどもある木の書見台。
 # speaker: heroine
@@ -160,6 +168,7 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 祈る場所の屋上から、お城を……
 { cond("flag eg_cairo_scarf_self"):
     # speaker: narrator
+    # photo: eg_album_c269 # photo_caption: またずれた水色の布
     水色の布の端が、また少しずれていた。彼女はそれを押さえながら、道の先を見た。
 }
 # speaker: narrator
@@ -202,8 +211,15 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 おばあさまが？
 # speaker: eg_amal
 はい。毎晩、村の祖母に、カイロの話を一つずつ電話で聞かせているんです。今日の分が、まだで
-# speaker: narrator
-アマルが携帯を耳から離し、画面を押した。小さなスピーカーから、ゆっくりした声がした。
+// 写真（eg_album_c272）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    アマルが携帯を耳から離し、画面を押した。小さなスピーカーから、ゆっくりした声がした。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c272 # photo_caption: スピーカーの声
+    アマルが携帯を耳から離し、画面を押した。小さなスピーカーから、ゆっくりした声がした。
+}
 # speaker: eg_amal_grandmother
 聞こえるかい、外国の人。……孫が、ちゃんと話せているか、見ておくれ
 # speaker: heroine
@@ -310,8 +326,15 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 # speaker: narrator
 アマルは小さく笑って、首を振った。
 // 2026-11-30（4回目の直し）：彼女が自分から祖母に一つ聞く拍を足した（筋は変えない。スープの味は祖母の言い分）。
-# speaker: narrator
-{heroine_name}が、アマルの携帯のほうへ、半歩近づいた。
+// 写真（eg_album_c276）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    {heroine_name}が、アマルの携帯のほうへ、半歩近づいた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c276 # photo_caption: 半歩、携帯のほうへ
+    {heroine_name}が、アマルの携帯のほうへ、半歩近づいた。
+}
 # speaker: heroine
 # emotion: serious
 # voice: eg_cairo_main_islamic_cairo_battle_012
@@ -330,6 +353,7 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 # speaker: eg_amal_grandmother
 並ぶと、同じ村の顔がいたからだよ。……そんなこと、孫には聞かれなかったね
 # speaker: narrator
+# photo: eg_album_c277 # photo_caption: 少しだけ悔しそうな顔
 アマルが、携帯を胸の前で持ち直した。少しだけ、悔しそうな顔だった。
 # speaker: eg_amal_grandmother
 あなたたち、スルタン・ハサンのモスクは見てきたのかい
@@ -361,8 +385,15 @@ wrong: 棺の主はスルタン本人ではありません。スルタン・ハ�
 }
 # speaker: eg_amal
 主のいない墓なんだって、おばあちゃん
-# speaker: narrator
-スピーカーの向こうが、しばらく静かになった。
+// 写真（eg_album_c278）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    スピーカーの向こうが、しばらく静かになった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c278 # photo_caption: 待っている墓
+    スピーカーの向こうが、しばらく静かになった。
+}
 # speaker: eg_amal_grandmother
 ……待っている墓だね
 # speaker: eg_amal_grandmother
@@ -401,8 +432,15 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 }
 # speaker: narrator
 アマルは、それ以上言わなかった。電話の向こうも、何も言わなかった。
-# speaker: narrator
-{heroine_name}も、両手を重ねたまま、黙っていた。
+// 写真（eg_album_c279）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    {heroine_name}も、両手を重ねたまま、黙っていた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c279 # photo_caption: 両手を重ねて、黙る
+    {heroine_name}も、両手を重ねたまま、黙っていた。
+}
 # speaker: eg_amal_grandmother
 ……今日は、よく話したね
 # speaker: narrator
@@ -413,8 +451,15 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
 言いかけて、アマルは口をつぐんだ。
 # speaker: eg_amal_grandmother
 分かってるよ。また明日、かけておいで
-# speaker: narrator
-電話が切れた。アマルはしばらく、暗くなった画面を見ていた。
+// 写真（eg_album_c280）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    電話が切れた。アマルはしばらく、暗くなった画面を見ていた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c280 # photo_caption: 暗くなった画面
+    電話が切れた。アマルはしばらく、暗くなった画面を見ていた。
+}
 # speaker: eg_amal
 祖母に、カイロを教えているつもりでした。……教わっていたのは、わたしのほうでした
 # speaker: heroine
@@ -501,12 +546,14 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
     # voice: eg_cairo_islamic_casing_007
     ……おばあちゃんと、同じこと言ってる
     # speaker: narrator
+    # photo: eg_album_c283 # photo_caption: 伸ばしかけて、引っこめた手
     彼女は思わず、壁に一歩近づいた。それから、手を伸ばしかけて、引っこめた。
     # speaker: heroine
     # voice: eg_cairo_islamic_casing_008
     分からないのに、そうだったらいいなって思っちゃった。……だめだね、すぐ信じたくなる
 -
 # speaker: narrator
+# photo: eg_album_c284 # photo_caption: 手のひらの舟
 彼女はバッグから舟を出して、手のひらにのせた。
 # speaker: heroine
 # emotion: serious
