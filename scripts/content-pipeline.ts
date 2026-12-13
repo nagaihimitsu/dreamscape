@@ -52,7 +52,8 @@ export async function buildContent(
     const derived = await prepareDerivedImages(derivedImageList({
       assets: content.tourism.assets, cities: content.photoContent.cities, journeyOf, publicFiles: sources.publicFiles,
       pictures: [...content.albumImages, ...content.sns.images],
-      terms: content.glossaryTerms,
+      // 旅の図鑑's terms and 旅の展示室's exhibits: their photos' thumbs for the grids.
+      terms: [...content.glossaryTerms, ...content.exhibits],
       titles: sources.manifests.flatMap((manifest) => {
         const art = manifest.data.titleArt;
         return art && typeof art === "object" && "imagePath" in art && typeof art.imagePath === "string"

@@ -43,6 +43,9 @@
         "encounters/catalog.json": {
           "$ref": "./encounters-catalog.schema.json"
         },
+        "gallery/exhibits.json": {
+          "$ref": "./gallery-exhibits.schema.json"
+        },
         "glossary/terms.json": {
           "$ref": "./glossary-terms.schema.json"
         },

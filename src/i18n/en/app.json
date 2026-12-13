@@ -458,5 +458,8 @@
   "歩いて移動中": "Walking",
   "日本語訳あり": "Japanese translation",
   "台詞をタップすると、窓が裏返って日本語になります。もう一度タップすると英語に戻ります。": "Tap a line and the window turns over to show it in Japanese. Tap again to go back to English.",
-  "操作の案内を見る": "Show how to play"
+  "操作の案内を見る": "Show how to play",
+  "旅の展示室": "Travel gallery",
+  "{name}を大きく見る": "View {name} larger",
+  "{player}と{heroine}の名前で、{journey}を最初から始めます。進行・旅行予算・品物・手がかり・ふたりの関係は、最初からになります。旅の記録の写真・旅の図鑑・旅の展示室・旅のことばは、そのまま引き継ぎます。": "You start {journey} again from the beginning as {player} and {heroine}. Progress, Travel budget, items, clues and your relationship start over. Travel log photos, the Travel guide, the Travel gallery and Local words carry over."
 }

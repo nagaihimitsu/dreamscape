@@ -2,6 +2,7 @@ import { REACTION_MARKS, type DialogueReaction, type ReactionTarget } from "./di
 import { VOICE_ID } from "./voice-files";
 import { SOUND_ID } from "./sounds";
 import { TERM_ID } from "./glossary";
+import { EXHIBIT_ID, readExhibitFocus, type ExhibitFocus, type LineExhibit } from "./exhibits";
 import { parseMiniGameTag, type MiniGameTag } from "../minigames/tag";
 
 export interface TagContext {
@@ -13,6 +14,8 @@ export interface TagContext {
   localWordIds?: readonly string[];
   /** The term IDs of glossary/terms.json (旅の図鑑), for `# term:`; absent: a tool that only reads the lines (not checked). */
   termIds?: readonly string[];
+  /** The exhibit IDs of gallery/exhibits.json (旅の展示室), for `# exhibit:`; absent: a tool that only reads the lines (not checked). */
+  exhibitIds?: readonly string[];
   /** The people of progression/story.json, for `# speaker: <person ID>`; absent: a tool that only reads the lines (not checked). */
   personIds?: readonly string[];
   /** The people of progression/story.json with a call (`callJa`), for `# unnamed`; absent: a tool that only reads the lines (not checked). */
@@ -59,6 +62,11 @@ export interface StoryTags {
   mentionOff?: true;
   /** `# term: <id>`: the 旅の図鑑 terms the line names first (their card shows the first time in a game; src/domain/glossary.ts). */
   termIds?: string[];
+  /**
+   * `# exhibit: <id>` with its `# exhibit_focus: x y 幅 高さ` (旅の展示室, 2026-12-13): the exhibit shown large above the window
+   * while the line is on screen, put in 旅の展示室 the first time in a game (src/domain/exhibits.ts).
+   */
+  exhibit?: LineExhibit;
   /** `# call: quiz` / `# call: reasoning`: the one choice of modules.ink's battle calls (stage 5). */
   call?: StoryCall;
   /** `# pause:`, `# shake:`, `# size:`, `# em:` and `# em_shake:`: how the line is shown (presentation only). */
@@ -358,6 +366,7 @@ export function parseStoryTags(
   const result: StoryTags = {};
   let caption: string | undefined;
   let show: PhotoShow | undefined;
+  let exhibitFocus: ExhibitFocus | undefined;
   for (const tag of tags) {
     const bare = tag.trim();
     if (bare === "later" || bare === "withhold") continue;
@@ -482,6 +491,16 @@ export function parseStoryTags(
         throw new Error(`Unknown term: ${value} (not in glossary/terms.json)`);
       if (result.termIds?.includes(value)) throw new Error(`Duplicate term tag: ${value}`);
       result.termIds = [...(result.termIds ?? []), value];
+    } else if (key === "exhibit") {
+      // Its journey is checked by content:build (scripts/gallery-exhibits.ts), which knows each exhibit's journey.
+      if (!EXHIBIT_ID.test(value)) throw new Error(`Invalid exhibit tag: ${value} (write # exhibit: <exhibit ID>, an exhibit of a ::: exhibit block)`);
+      if (context.exhibitIds && !context.exhibitIds.includes(value))
+        throw new Error(`Unknown exhibit: ${value} (not in gallery/exhibits.json: write its ::: exhibit block)`);
+      if (result.exhibit) throw new Error(`1つの行に # exhibit: が2つあります：${value}。1つにしてください（Duplicate exhibit tag）。`);
+      result.exhibit = { id: value };
+    } else if (key === "exhibit_focus") {
+      if (exhibitFocus) throw new Error("1つの行に # exhibit_focus: が2つあります。1つにしてください（Duplicate exhibit_focus tag）。");
+      exhibitFocus = readExhibitFocus(value);
     } else if (key === "pause" || key === "shake" || key === "size") {
       result.delivery = readDelivery(key, value, result.delivery ?? {});
     } else if (key === "photo") {
@@ -581,6 +600,12 @@ export function parseStoryTags(
   if (show !== undefined) {
     if (!result.photo) throw new Error("Photo show without a photo: write # photo_show: on the line of its # photo:");
     result.photo = { ...result.photo, show };
+  }
+  if (exhibitFocus) {
+    if (!result.exhibit)
+      throw new Error("# exhibit_focus: は、同じ行の # exhibit: の写真に囲みを示します。同じ行に # exhibit: <展示のID> を書いてください" +
+        "（# exhibit_focus: without # exhibit: on its line）。");
+    result.exhibit = { ...result.exhibit, focus: exhibitFocus };
   }
   if (result.phone && result.letter)
     throw new Error(`A line is a phone message or a letter, not both: # phone: ${result.phone} and # letter: ${result.letter}`);

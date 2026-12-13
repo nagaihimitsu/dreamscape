@@ -4,6 +4,7 @@ import { advanceCompletedJourneyCity } from "../domain/city-travel";
 import { openOccasion } from "../domain/occasion";
 import { recordAlbumPhoto } from "../domain/album";
 import { recordGlossaryTerms } from "../domain/glossary";
+import { recordExhibits } from "../domain/exhibits";
 import { applyPlayerAction } from "../domain/player-action";
 import { deleteSaveData, keepJourneyMemory, loadGame, replaceWithNewJourney, restoreJourneyMemory, saveGame, type StorageLike } from "../persistence";
 import { isJourneyComplete } from "../domain/city-travel";
@@ -112,8 +113,8 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, showToas
   function begin(player: string, heroine: string, playerNameReading: string | undefined, journeyId: string, difficulty?: Difficulty) {
     const initial = createGame(player.trim(), heroine.trim(), { journeyId, playerNameReading, difficulty });
     // The new journey's arrival opens through the same entry as the others (4.2); a line it shows at once may take a photo
-    // and name a term of 旅の図鑑 (none under the arrival's title card, which covers its first line).
-    const next = recordGlossaryTerms(recordAlbumPhoto(openOccasion(initial, { kind: "arrive" }, initial.revision)));
+    // and name a term of 旅の図鑑 or show an exhibit of 旅の展示室 (none under the arrival's title card, which covers its first line).
+    const next = recordExhibits(recordGlossaryTerms(recordAlbumPhoto(openOccasion(initial, { kind: "arrive" }, initial.revision))));
     if (!adoptBaseline(writeNewGame(storage, next, loaded, autoSave))) return;
     copiedGameRef.current = null;
     adopt(next);
@@ -129,9 +130,9 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, showToas
   function beginAgain(journeyId: string, expectedMemory: string | null, difficulty?: Difficulty) {
     const finished = gameRef.current;
     if (!finished || !isJourneyComplete(finished)) return false;
-    // What the finished journey collected stays (carry-over.ts): the album and 旅の図鑑.
+    // What the finished journey collected stays (carry-over.ts): the album, 旅の図鑑 and 旅の展示室.
     const initial = carryOver(finished, createGame(finished.playerName, finished.heroineName, { journeyId, playerNameReading: finished.playerNameReading, difficulty }));
-    const next = recordGlossaryTerms(recordAlbumPhoto(openOccasion(initial, { kind: "arrive" }, initial.revision)));
+    const next = recordExhibits(recordGlossaryTerms(recordAlbumPhoto(openOccasion(initial, { kind: "arrive" }, initial.revision))));
     const kept = keepJourneyMemory(storage, finished, expectedMemory);
     if (!kept.ok) { setNotice(kept.message); return false; }
     const written = replaceWithNewJourney(storage, next, savedGameRef.current);

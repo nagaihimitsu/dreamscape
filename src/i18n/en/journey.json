@@ -376,5 +376,13 @@
   "画面のどこを押しても、台詞が進みます。": "Tap anywhere on the screen to read on.",
   "窓を隠して、場面の絵を見られます。": "Hide the window to see the picture.",
   "読んだ台詞を見返せます。": "Look back at the lines you read.",
-  "読んだことのある台詞を速く送ります。": "Skip quickly through lines you have read."
+  "読んだことのある台詞を速く送ります。": "Skip quickly through lines you have read.",
+  "展示の写真": "Exhibit picture",
+  "2本指で拡大、ドラッグで移動。キーボードでは矢印キーで移動できます。": "Zoom with two fingers and drag to move. With a keyboard, move with the arrow keys.",
+  "Debug：この展示には、まだ出会っていません。": "Debug: You have not met this exhibit yet.",
+  "Debug：まだ出会っていない展示も「未入手」の印を付けて出しています。": "Debug: Exhibits you have not met yet are shown too, marked “Not yet”.",
+  "物語で出会った展示が、写真と一緒にここに入ります。": "Exhibits you meet in the story are added here with a photo.",
+  "、新しい展示": ", new exhibit",
+  "まだ出会っていない展示": "An exhibit you have not met yet",
+  "{total}点の展示のうち{met}点に出会いました": "Met {met} of {total} exhibits"
 }

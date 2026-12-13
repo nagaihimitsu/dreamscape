@@ -1,0 +1,99 @@
+/* A line's exhibit on the scene (ExhibitShow.tsx; 旅の展示室, 2026-12-13 user decision: above the dialogue window, large, in a
+   frame of frosted glass with a short text under it, told apart at a glance from the album's white-edged print): the picture in a frame of frosted glass
+   (the shared pane, .ds-glass.ds-pane), upright, its name, where it is shown and the note on the picture under it, right above the dialogue window
+   where a line's large photo stands (the same room: --photo-room, --photo-bottom, --photo-fit, measured by PhotoShow.tsx's
+   useAboveWindow; the same height at most, 40 % of the screen). The layer lets every tap through to the scene but on the
+   frame, which opens the exhibit larger. */
+
+.exhibit-show-layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  /* The frame's highest top (from the scene's top): under the header and its notices, as a photo's print. */
+  --photo-top: calc(var(--scene-top, 0px) + max(clamp(8px, 2dvh, var(--ds-space-6)), calc(var(--notices-h, 0px) + var(--ds-space-2))));
+  padding: var(--photo-top) var(--ds-space-4) calc(var(--photo-bottom, 0px) + var(--ds-space-2));
+  pointer-events: none;
+  animation: ds-fade-in var(--motion-scene) var(--ease-out);
+}
+
+/* The frame: as wide as its picture, which keeps its ratio within the width and the height allowed. */
+.exhibit-show-frame {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content;
+  max-width: min(100%, var(--ds-width-narrow));
+  min-height: 0;
+  margin: 0;
+  pointer-events: auto;
+  text-align: left;
+  animation: ds-fade-in var(--motion-scene) var(--ease-out);
+}
+.exhibit-show-picture {
+  position: relative;
+  display: block;
+  align-self: center;
+}
+.exhibit-show-picture img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  /* As a line's photo (photo-show.css): 40 % of the screen at most, within the room above the window less the frame's own
+     room round it and its words, and smaller only where it would still be over the talk (--photo-fit). */
+  max-height: max(var(--ds-size-5), min(40dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-8) - var(--ds-space-6)), var(--photo-fit, 100dvh)));
+  border-radius: var(--ds-radius-control);
+}
+.exhibit-show-words {
+  display: flex;
+  flex-direction: column;
+  /* Not wider than the picture: the words take the frame's width, never give it one. */
+  width: 0;
+  min-width: 100%;
+  padding-top: var(--ds-space-2);
+}
+.exhibit-show-name {
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-body);
+  overflow-wrap: anywhere;
+}
+.exhibit-show-place,
+.exhibit-show-note {
+  color: var(--ds-ink-muted);
+  font-size: var(--ds-text-small);
+  line-height: var(--ds-leading-body);
+  overflow-wrap: anywhere;
+}
+/* Short of room over a line's choices (PhotoShow.tsx PRINT_FITS), so that the picture keeps a small picture's height: the
+   name alone, then the picture alone. */
+.exhibit-show-frame[data-fit="caption"] .exhibit-show-place,
+.exhibit-show-frame[data-fit="caption"] .exhibit-show-note { display: none; }
+.exhibit-show-frame[data-fit="bare"] .exhibit-show-words { display: none; }
+
+/* The part the line points at (`# exhibit_focus:`): a white outline with a dark hairline either side, seen on any picture. */
+.exhibit-focus {
+  position: absolute;
+  box-sizing: border-box;
+  border: var(--ds-edge-thick) solid var(--ds-light);
+  border-radius: 0;
+  box-shadow: 0 0 0 var(--ds-edge-thin) color-mix(in srgb, var(--ds-shade) 70%, transparent),
+    inset 0 0 0 var(--ds-edge-thin) color-mix(in srgb, var(--ds-shade) 70%, transparent);
+  pointer-events: none;
+  animation: ds-fade-in var(--motion-short) var(--ease-out);
+}
+
+/* A short landscape screen: the frame may begin right under the header. */
+@media (max-height: 500px) {
+  .exhibit-show-layer { --photo-top: calc(var(--scene-top, 0px) + var(--ds-space-2)); }
+}
+
+/* Reduced motion and 「演出を短縮する」: the frame and its outline come at once. */
+.reduce-motion .exhibit-show-layer,
+.reduce-motion .exhibit-show-frame,
+.reduce-motion .exhibit-focus { animation: none; }
