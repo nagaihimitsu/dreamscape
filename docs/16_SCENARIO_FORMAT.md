@@ -86,7 +86,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 - 選択肢は `answer:` を出す順に3つ、正解は番号（`correct: 1`〜`3`）。
 - 欄の名前：`difficulty`（easy・medium・hard）・`question`・`answer`×3・`correct`・`hint`・`right`（正解の解説）・`wrong`（不正解の解説）。任意で `heroine_hint`・`heroine_right`（ヒロインの言葉）・`reveal`（写真の種明かしの範囲「x y 幅 高さ」）・`reveal_photo`・`reveal_caption`。
 - 解説の出典は、データファイルの `sources` に問題IDで書く（下）。
-- 推理クイズ（B・C）・都市フィナーレも同じ欄で書く。形式・観光地・クイズIDは、クイズの相手の登録（`format`・`landmarkId`・`quizId`）から決まる。場面（`# scene`）の中の欄は、その場面のクイズになる（時点に置くクイズも場面に書く。[docs/17](17_ONE_SCENE.md) 段階2a・2c-1）。
+- 推理クイズ（B・C）・都市フィナーレも同じ欄で書く。場面（`# scene`）の中の欄は、その場面のクイズになる（時点に置くクイズも場面に書く。[docs/17](17_ONE_SCENE.md) 段階2a・2c-1）。推理クイズは、場面の `-> reasoning ->` と、データファイルの `scenes/catalog.json` の `reasoning` に書く（[観光とクイズの「推理クイズ」](04_TOURISM_QUIZ.md)）。
 
 ### 登録の欄
 
@@ -125,7 +125,7 @@ description: 中庭の時計塔の時計は、1846年ごろフランス王ルイ
 
 - 前の形（4c-2 で作った）は、観光地の欄 `::: landmark` とその `order:`（案内・観察・クイズの順）・`scene:`（観光地の場面）・`observation: false`、案内の knot の `# scene: guide`、クイズの相手の `::: battle` の欄と `# scene: battle` の knot だった。`::: battle` と `# scene: battle` は段階2c-4、`order:` と `# scene: guide` は段階3b、`::: landmark` は段階3c-2 で観察の欄 `::: observation` にした（`scene:` と `observation: false` はなくし、手がかりの欄の `landmark:` は `observation:` に。古い書き方は `content:build` が知らない欄・名前として止める）。案内・観察・クイズの順は、観光地の場面の中で書く順で決まる。観光地の場面は、地図の出来事と同じIDの場面で、頭の `# observe:` で観察の欄を開く。どの場面も開かない観察の欄は、手がかりをまとめるだけ（駅の推理クイズの手がかりなど）。
 
-- 欄の種類（4c-2 で作った）：観察（`observation`。段階3c-2 までは観光地の `landmark`）・観察の手がかり（`clue`）・クイズの相手（`battle`）・本筋のエピソード（`episode`）・人物（`person`）・フラグ（`flag`）・デート（`date`。[場面を1つにする](17_ONE_SCENE.md)の段階4b-2でなくした）・デート先（`destination`。段階4cでなくした）・デートの思い出（`memory`）・品物（`item`）・店（`shop`）・服（`outfit`）・現地の言葉（`word`）・旅のことば（`term`）・旅の展示室の展示（`exhibit`。2026-12-13に足した。下の項）。種類ごとの欄の名前は[制作の手引きの「登録の欄」](../authoring/CONTENT_GUIDE.md#登録の欄2026-12-04)の表。本筋のエピソード（`episode`）の欄は、[場面を1つにする](17_ONE_SCENE.md)の段階3c-1（2026-12-09）でなくした（書くと `content:build` が止める）。話の題は場面の頭の `# title:`、地図に出る条件は `# when:` に書き、地図の出来事のIDは場面のIDにする。都市（`city`）・ツアー・名前の付いた条件・夜の一言は、今はデータファイルに書く（欄にするのは、書く場面ができたとき）。
+- 欄の種類（4c-2 で作った）：観察（`observation`。段階3c-2 までは観光地の `landmark`）・観察の手がかり（`clue`）・クイズの相手（`battle`。[場面を1つにする](17_ONE_SCENE.md)の段階2c-4でなくした）・本筋のエピソード（`episode`）・人物（`person`）・フラグ（`flag`）・デート（`date`。[場面を1つにする](17_ONE_SCENE.md)の段階4b-2でなくした）・デート先（`destination`。段階4cでなくした）・デートの思い出（`memory`）・品物（`item`）・店（`shop`）・服（`outfit`）・現地の言葉（`word`）・旅のことば（`term`）・旅の展示室の展示（`exhibit`。2026-12-13に足した。下の項）。種類ごとの欄の名前は[制作の手引きの「登録の欄」](../authoring/CONTENT_GUIDE.md#登録の欄2026-12-04)の表。本筋のエピソード（`episode`）の欄は、[場面を1つにする](17_ONE_SCENE.md)の段階3c-1（2026-12-09）でなくした（書くと `content:build` が止める）。話の題は場面の頭の `# title:`、地図に出る条件は `# when:` に書き、地図の出来事のIDは場面のIDにする。都市（`city`）・ツアー・名前の付いた条件・夜の一言は、今はデータファイルに書く（欄にするのは、書く場面ができたとき）。
 - 旅の展示室（2026-12-13のユーザー判断）：展示は欄 `::: exhibit <ID>`（`name`・`place`・`description`（段落ごとにくり返す）・`photo_note`・`image`。任意の解説の出典 `sources` はデータファイルの同じIDの項目）に書き、見せる行に札 `# exhibit: <ID>` を書く。同じ行に `# exhibit_focus: x y 幅 高さ`（写真の幅と高さを1とした割合）を書くと、写真の見せたい所を囲む。書き方は[制作の手引きの「旅の展示室の展示」](../authoring/CONTENT_GUIDE.md#旅の展示室の展示任意2026-12-13)、仕組みは[技術設計](02_TECH_ARCHITECTURE.md)の「旅の展示室」。
 - 欄の名前は、JSON の項目名から `Ja` と `Id` を落とし（`Ids` は `s`）、小文字と `_` にしたもの（`enemyNameJa` → `enemy_name`、`clueIds` → `clues`）。
 - 場面と登録をつなぐID（`storyId`）と都市（`cityId`・デートの `chapterId`）は、置いた場所から分かるものは書かない：すぐ下の knot（間は空の行・コメント・ほかの欄だけ）が、デートなら `# scene: date` のとき、それがその場面（観光地の場面は地図の出来事と同じIDの場面で、観察の欄は場面の `# observe:` が開く。前の観光地の欄の `scene:`・`# scene: guide`・クイズの相手の `# scene: battle` はなくした）。都市のフォルダの台本に書いた欄は、その都市。今の台本の頭の札（`# when:` など）に書けるものは、今どおり書ける。
@@ -296,7 +296,7 @@ AGENTS.md・制作の手引き・技術設計・新しい旅行編を作る `jou
 - **英語版**：移した文の英語は、その台本の英語の表（`en/stories/places/<ファイル名>.json`）へ移した（インド編・ミラノ編）。
 - **ビルドが止めるもの**：知らない欄・知らない名前、値の形の誤り（数・true/false・条件）、同じ名前の2行（くり返せる `lines`・`mentions`・`when`・`until` のほか）、同じIDの欄が2つ、欄とデータファイルの両方に書いた項目。
 - **テストの道具**：`changeCatalogEntry`（`src/content/test-fixtures.ts`）は、欄に書いた項目を変えるとき、欄を台本から外し、項目をまるごとデータファイルに書く。`placeKnot` は、次の knot・コメント・登録の欄の前の空行までを1つの knot とする。
-- **見本の編**：用語とフラグの欄も `cities/mihon/mihon.ink` に置き、`journey.ink` は置かない。README の必須の項目は14になった（デート・エピソード・人物・クイズの相手のデータファイルの欄は、欄へ移ってなくなるか、任意の部分のものだけになった）。任意の部分を外すとき、台本からは、そのIDの欄と、1つのIDの名前（`landmark:` など）にそのIDを書いた欄を丸ごと外し、IDを並べた名前からはそのIDだけを外す。特殊戦の資料の組み（`battles/catalog.json` の `reasoning`）は3つの任意の部分のものなので、README の「任意の部分の項目だけの欄」に書き、全部を外して空になったら欄ごと外す（`scripts/sample-journey.ts`）。
+- **見本の編**：用語とフラグの欄も `cities/mihon/mihon.ink` に置き、`journey.ink` は置かない。README の必須の項目は14になった（デート・エピソード・人物・クイズの相手のデータファイルの欄は、欄へ移ってなくなるか、任意の部分のものだけになった。今の必須の項目は[見本の README](../authoring/templates/sample_trip/README.md)）。任意の部分を外すとき、台本からは、そのIDの欄と、1つのIDの名前（`landmark:` など）にそのIDを書いた欄を丸ごと外し、IDを並べた名前からはそのIDだけを外す。特殊戦の資料の組み（`battles/catalog.json` の `reasoning`。段階2c-4からは `scenes/catalog.json` の `reasoning`）は3つの任意の部分のものなので、README の「任意の部分の項目だけの欄」に書き、全部を外して空になったら欄ごと外す（`scripts/sample-journey.ts`）。
 
 ### 4c-1 で作ったもの（2026-12-04）
 
@@ -313,7 +313,7 @@ AGENTS.md・制作の手引き・技術設計・新しい旅行編を作る `jou
 クイズの問題を、都市のデータファイルの `quizzes` から、台本の `::: quiz <問題ID>` の欄へ移しました（ゲームが読むクイズは前と同じことを確かめた）。
 
 - **欄の置き場**：クイズの相手の `storyId` が指す knot の中の、前に `-> quiz(n) ->` があった所。ビルドは欄を `-> quiz(n) ->`（その knot の n 番目の欄）に置き換えて Ink にし、行の番号は台本のまま（欄の残りの行は空の行にする）。
-- **クイズの組み立て**：クイズID・観光地・都市・形式は、クイズの相手の登録（`battles/catalog.json` の `quizId`・`landmarkId`・`cityId`・`format`）から（2026-12-09の段階2c-3aからは、クイズは場面の中の欄だけで、形式は欄の `format:`、推理の資料は場面の項目の `reasoning`。[場面を1つにする](17_ONE_SCENE.md)）。問題は欄から、その出典は旅行編か都市のデータファイルの `sources`（`{ "<問題ID>": [出典…] }`）から。スキーマは `authoring/schemas/quiz-source.schema.json`（前の `quiz.schema.json` はなくした）。
+- **クイズの組み立て**：クイズID・観光地・都市・形式は、クイズの相手の登録（`battles/catalog.json` の `quizId`・`landmarkId`・`cityId`・`format`）から（2026-12-09の段階2c-3aからは、クイズは場面の中の欄だけで、推理の資料は場面の項目の `reasoning`。[場面を1つにする](17_ONE_SCENE.md)）。問題は欄から、その出典は旅行編か都市のデータファイルの `sources`（`{ "<問題ID>": [出典…] }`）から。スキーマは `authoring/schemas/quiz-source.schema.json`（前の `quiz.schema.json` はなくした）。
 - **ビルドが止めるもの**：手で書いた `-> quiz(n) ->`、知らない欄（`:::` で始まる行）、欄の名前の誤り・抜け・重なり、`answer:` が3つでない、`correct:` が1〜3でない、クイズの相手のいない knot の欄、出典のない問題、問題のない出典、同じ問題の出典が2か所、欄のないクイズの相手。
 - **前の検査でなくしたもの**：クイズとクイズの相手の観光地・都市の食い違い（同じ登録から作るので食い違わない）。
 - **英語版**：クイズの文の英語は、その台本の英語の表（`en/stories/places/<ファイル名>.json`）に、台詞と同じく日本語と英語の対で書く（前は都市のデータファイルの英語の表）。

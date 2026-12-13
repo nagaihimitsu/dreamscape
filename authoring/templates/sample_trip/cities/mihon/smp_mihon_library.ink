@@ -50,8 +50,8 @@ description: 書かれていないことは起きていない、が口癖。本�
 :::
 
 // ───── 案内（頭の札のない普通の knot。下の図書室の場面が最初に呼ぶ。段階3b）。
-// - 規則は通常の観光案内と同じ：# effect は置かない。選択肢は書ける（段階3a。例は時計塔の案内）。日本語が基本。長さの目安は40行以内（ビルドでは確かめない）。
-// - 最初の行の # photo: は、図書室の絵（public/assets/album/smp_album_library.webp）をアルバムに入れる例（説明の札なし）。
+// - 規則は通常の観光案内と同じ：選択肢は書ける（段階3a。例は時計塔の案内）。日本語が基本。長さの目安は40行以内（ビルドでは確かめない）。
+// - 最初の行の # photo: は、図書室の絵（cities/mihon/photos/album/smp_album_library.webp）をアルバムに入れる例（説明の札なし）。
 === smp_mihon_library_guide ===
 # background: smp_bg_mihon_library
 # speaker: narrator
