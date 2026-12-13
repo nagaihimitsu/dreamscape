@@ -199,6 +199,7 @@ description: 将軍ホルエムヘブは、サッカラに自分の墓を造っ�
 # voice: eg_cairo_saqqara_guide_007
 ずっと、ここから外を見てたんだ。……今日は、わたしたちが見られてるね
 # speaker: narrator
+# photo: eg_album_c102 # photo_caption: 溝の細い影
 来た道を戻るころには、日の傾きが少し変わっていた。周壁の溝に、細い影ができている。
 # speaker: heroine
 # voice: eg_cairo_saqqara_guide_008
@@ -689,6 +690,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 帰りぎわ、{heroine_name}は、もう一度ピラミッドの北の側へ回った。
 # speaker: narrator
 # term: eg_term_serdab
+# photo: eg_album_c125 # photo_caption: 見えない所から、見てる人
 斜めの石の箱の、二つの穴。背伸びをして、片方に目を当てる。王の像は、さっきと同じ顔で、外を見ていた。
 # speaker: heroine
 # voice: eg_cairo_saqqara_serdab_001
@@ -706,6 +708,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
     そういえば、サイードさん。毎朝、帰る前に、一度だけ振り返るの。……誰を見てるんだろう
 }
 # speaker: narrator
+# photo: eg_album_c126 # photo_caption: 舳先の目は、前を向いてるだけ
 彼女は穴から目を離し、バッグから舟を出した。舳先の目が、こちらを向いていた。
 # speaker: heroine
 # emotion: teasing

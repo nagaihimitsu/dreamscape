@@ -281,6 +281,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
         # voice: eg_cairo_date_nmec_054
         うん。……ううん、ちょっと待って。戻るなら、ちゃんと真面目な顔を作ってからにする
         # speaker: narrator
+        # photo: eg_album_c232 # photo_caption: 真面目な顔は三秒
         彼女は両手で頬を軽く叩いた。真面目な顔は、三秒もたなかった。
     }
     -> end_return
@@ -312,6 +313,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 
 = end_bow
 # speaker: narrator
+# photo: eg_album_c235 # photo_caption: 外から一礼
 彼女は立ち上がって、博物館の建物のほうへ向き直った。それから、王の部屋のあるあたりに、小さくお辞儀をした。
 # speaker: heroine
 # emotion: smile
