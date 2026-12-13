@@ -167,7 +167,7 @@ export function ClueBookPage({
           <div className="case-footer-actions">
             {canSelectCurrent && current && (
               <button
-                className="case-select"
+                className="ds-row case-select"
                 data-testid={`select-evidence-${current.id}`}
                 aria-pressed={currentSelected}
                 disabled={!reasoning.canToggle(current.id)}

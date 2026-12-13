@@ -101,7 +101,7 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
       {!bgmOn && <p className="fine-print">{t("設定の「BGMを流す」がオフなので、曲は流れません。")}</p>}
       {tracks.length ? <ul className="music-room-list">
         {tracks.map((track) => <li key={track.id}>
-          <button type="button" className="music-room-item" aria-pressed={playing === track.id} disabled={!bgmOn}
+          <button type="button" className="ds-row music-room-item" aria-pressed={playing === track.id} disabled={!bgmOn}
             onClick={() => onPlay(playing === track.id ? null : track.id)}>
             <Icon name="music" /><span>{track.labelJa}</span>
           </button>
@@ -115,7 +115,7 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
         <summary>{t("{label}（{count}）", { label: group.labelJa, count: group.voices.length })}</summary>
         <ul className="music-room-list">
           {group.voices.map((line) => <li key={line.id}>
-            <button type="button" className="music-room-item is-voice" disabled={!voiceOn}
+            <button type="button" className="ds-row music-room-item is-voice" disabled={!voiceOn}
               aria-pressed={voice?.id === line.id && voice.state === "busy"} onClick={() => playVoice(line)}>
               <Icon name="speaker" /><span>{line.textJa}</span>
             </button>
