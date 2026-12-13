@@ -489,6 +489,7 @@ A。……イダさんじゃなくて、アイーダ
 # item_out: eg_cairo_up_boat
 帆の結び目を、指でしばらくなぞっている。
 # speaker: narrator
+# photo: eg_album_c144 # photo_caption: 灯りの下の舟
 何も言わずに、彼女は舟をバッグに戻した。
 * [「何か、考えてる？」 # option: ask_write]
     # rel: spark +1

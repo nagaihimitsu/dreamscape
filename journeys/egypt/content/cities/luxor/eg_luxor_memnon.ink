@@ -299,6 +299,7 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 # speaker: narrator
 行の終わりには、小さな字で、もう一言書き足してあった。
 # speaker: narrator
+# photo: eg_album_l117 # photo_caption: スプーンは、わたし
 『スプーンは、わたし』。
 # speaker: narrator
 ガマールはノートを受け取って、行を指でたどった。名前。国。日付。聞こえなかった。……スプーン。

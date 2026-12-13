@@ -125,8 +125,15 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 # stand: apart
 # voice: eg_cairo_islamic_cairo_guide_002
 中では、少し離れて歩くね。……そのほうが、ちゃんと見られる気がする
-# speaker: narrator
-石の床がひんやりしている。彼女は数歩先を、ゆっくり歩いていった。
+// 写真は、借りた灰色の布の道だけ（eg_album_c266）。行の文は同じ。
+{ cond("flag eg_cairo_scarf_self"):
+    # speaker: narrator
+    石の床がひんやりしている。彼女は数歩先を、ゆっくり歩いていった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c266 # photo_caption: 数歩先を、ゆっくり
+    石の床がひんやりしている。彼女は数歩先を、ゆっくり歩いていった。
+}
 # speaker: narrator
 奥の大きな丸屋根の下に、木の柵で囲まれた棺があった。そばには、大人の背丈ほどもある木の書見台。
 # speaker: heroine
@@ -160,6 +167,7 @@ description: モスクは城塞の真下にある。争いが起きるたび、�
 祈る場所の屋上から、お城を……
 { cond("flag eg_cairo_scarf_self"):
     # speaker: narrator
+    # photo: eg_album_c269 # photo_caption: またずれた水色の布
     水色の布の端が、また少しずれていた。彼女はそれを押さえながら、道の先を見た。
 }
 # speaker: narrator
@@ -501,12 +509,14 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
     # voice: eg_cairo_islamic_casing_007
     ……おばあちゃんと、同じこと言ってる
     # speaker: narrator
+    # photo: eg_album_c283 # photo_caption: 伸ばしかけて、引っこめた手
     彼女は思わず、壁に一歩近づいた。それから、手を伸ばしかけて、引っこめた。
     # speaker: heroine
     # voice: eg_cairo_islamic_casing_008
     分からないのに、そうだったらいいなって思っちゃった。……だめだね、すぐ信じたくなる
 -
 # speaker: narrator
+# photo: eg_album_c284 # photo_caption: 手のひらの舟
 彼女はバッグから舟を出して、手のひらにのせた。
 # speaker: heroine
 # emotion: serious

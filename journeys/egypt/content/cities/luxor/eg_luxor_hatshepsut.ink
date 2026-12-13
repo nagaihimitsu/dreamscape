@@ -527,6 +527,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
     これ、編んだ毛のところが、ちくちくする。……女王さまのも、ちくちくしたのかな
 }
 # speaker: narrator
+# photo: eg_album_l074 # photo_caption: 売り込みの壁
 中段の柱廊の壁に、人の姿と文字が、びっしり彫られていた。
 # speaker: heroine
 # emotion: teasing
@@ -556,6 +557,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 通りかかった年配の女の人が、それを見て、声を出して笑った。それから自分のあごを指でつまんで、大きくうなずいてみせた。
 { cond("done eg_luxor_special_c_hatshepsut"):
     # speaker: narrator
+    # photo: eg_album_l077 # photo_caption: 四十三問目にされそう
     {heroine_name}が、腕を組んだまま、一つ下の段を見下ろした。
     # speaker: narrator
     中段のテラスで、一緒に問題を解いた親子。娘のヌールは、女王を消した「悪い王さま」に、本気で怒っていた。
@@ -570,6 +572,7 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
 # voice: eg_luxor_date_hatshepsut_046
 ……こほん。王の命令です。帰りに、冷たいカルカデを飲みます
 # speaker: narrator
+# photo: eg_album_l078 # photo_caption: 王の命令
 言ってから、彼女は腕をほどいた。耳が、少し赤い。
 # speaker: heroine
 # voice: eg_luxor_date_hatshepsut_047
@@ -615,12 +618,14 @@ description: 坂の下の土産物屋の、紐の付いた付けひげ。上の�
         # voice: eg_luxor_date_hatshepsut_051
         ……今それ言われると、言いにくいな
         # speaker: narrator
+        # photo: eg_album_l081 # photo_caption: ひげを手の中に握って
         彼女はひげをあごから離して、手の中に握った。
         # speaker: heroine
         # voice: eg_luxor_date_hatshepsut_052
         冷たいの。……飲みたい。小さい声だけど、ひげなし
     - else:
         # speaker: narrator
+        # photo: eg_album_l081 # photo_caption: ひげを手の中に握って
         彼女はひげをあごから離して、手の中に握った。
         # speaker: heroine
         # emotion: smile

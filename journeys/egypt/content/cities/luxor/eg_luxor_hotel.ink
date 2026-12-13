@@ -24,6 +24,7 @@ INCLUDE modules.ink
 # voice: eg_luxor_arrival_007
 着いた。……ルクソール
 # speaker: narrator
+# photo: eg_album_l002 # photo_caption: 胸のバッグに手を当てて
 {heroine_name}は胸のバッグに手を当てた。中に、舟と、手紙。両方あるのを確かめてから、やっと大きく息を吸った。
 # speaker: heroine
 # voice: eg_luxor_arrival_008
@@ -46,6 +47,7 @@ INCLUDE modules.ink
 # voice: eg_luxor_arrival_010
 帆を下ろした舟。……二艘
 # speaker: narrator
+# photo: eg_album_l005 # photo_caption: バッグの上から、そっと
 彼女はバッグの口に手をかけて、やめた。代わりに、バッグの上から、そっと押さえた。
 # speaker: eg_captain_mahmoud
 # unnamed
@@ -263,6 +265,7 @@ INCLUDE modules.ink
 # voice: eg_luxor_epilogue_011
 何を焼く窯なんだろう。お皿？　れんが？　それとも……
 # speaker: narrator
+# photo: eg_album_l167 # photo_caption: まだ言葉にしたくない顔
 言いかけて、彼女は口を閉じた。考えていることを、まだ言葉にしたくない顔だった。
 { cond("item eg_luxor_down_boat held"):
     # speaker: narrator
@@ -381,5 +384,6 @@ INCLUDE modules.ink
     カイロに戻ったら、窯のこと、ちゃんと考える。……時間、ちょっとちょうだいね
 }
 # speaker: narrator
+# photo: eg_album_l175 # photo_caption: 手帳の中で、二枚の紙が鳴る
 手帳を閉じると、二枚の紙が、中で小さく鳴った。
 -> END

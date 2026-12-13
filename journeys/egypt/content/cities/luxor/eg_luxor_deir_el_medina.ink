@@ -448,6 +448,7 @@ wrong: 職人たちは仕事に戻ったのではありません。数日後に�
 # photo: eg_album_l104 # photo_caption: 誰も、頭を下げなかった
 稽古が、また始まった。真ん中で太い声が一度だけ谷間に高く響き、最後に、全員が地面に座りこんだ。誰も、頭を下げなかった。
 # speaker: narrator
+# photo: eg_album_l105 # photo_caption: 裾の乾いた土
 立ち上がった{heroine_name}の服の裾に、乾いた土がついていた。彼女はそれを払わずに、少しのあいだ眺めていた。
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine

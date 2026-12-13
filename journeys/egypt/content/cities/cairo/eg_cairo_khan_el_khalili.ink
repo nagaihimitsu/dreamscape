@@ -703,6 +703,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: eg_karim
 つまり、空っぽの舟が、毎朝、揺れている、と
 # speaker: narrator
+# photo: eg_album_c312 # photo_caption: 本物の縄の結び目をなぞる
 帆の綱は、帆に描いてあるだけだった。{heroine_name}は、膝の上の自分の舟の、本物の縄の結び目を、指でなぞった。
 # speaker: heroine
 # emotion: smile
@@ -785,6 +786,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # voice: eg_cairo_khan_ahwa_022
 ムーサさん、見せてって言っただけなのにね。……あとで、ちゃんと見せてあげてもいいかな。追いかけないって、約束してくれたら
 # speaker: narrator
+# photo: eg_album_c317 # photo_caption: ほどけていない結び目
 彼女は舟を両手で持ち上げて、帆の結び目を確かめた。ほどけていなかった。
 -> END
 

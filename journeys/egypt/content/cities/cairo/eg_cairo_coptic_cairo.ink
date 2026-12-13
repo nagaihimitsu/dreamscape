@@ -49,6 +49,7 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 # voice: eg_cairo_coptic_cairo_guide_001
 ここが、吊り下げ教会……
 # speaker: narrator
+# photo: eg_album_c326 # photo_caption: 見上げて、左右を見て、もう一度
 {heroine_name}は正面を見上げ、左右を見て、もう一度見上げた。
 # speaker: heroine
 # emotion: surprised
@@ -226,6 +227,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
     舟の中……。外は町なのに、ここだけ、水の上みたい
 }
 # speaker: narrator
+# photo: eg_album_c334 # photo_caption: 方舟の天井を、もう一枚
 {heroine_name}は携帯を出して、天井を一枚撮った。もう一枚。少し向きを変えて、もう一枚。
 # speaker: narrator
 # photo: eg_album_c335 # photo_caption: 金と金を見比べる
@@ -628,6 +630,7 @@ wrong: 町がお金を払ったのでも、隠し場所だったのでもあり�
 # voice: eg_cairo_trip_metro_010
 ……数えてみる
 # speaker: narrator
+# photo: eg_album_c354 # photo_caption: 路線図の丸をたどる指
 {heroine_name}は人さし指を、今いる駅の丸に置いた。それから、一つずつ、行き先のほうへずらしていく。
 # speaker: heroine
 # voice: eg_cairo_trip_metro_011

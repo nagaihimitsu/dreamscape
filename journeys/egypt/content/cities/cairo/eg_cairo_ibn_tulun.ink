@@ -325,6 +325,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # speaker: narrator
 責める声ではなかった。自分に言っているような声だった。そのぶん、まっすぐ届いた。
 # speaker: narrator
+# photo: eg_album_c370 # photo_caption: 鞄の紐を握る指
 {heroine_name}は何か言いかけて、口を閉じた。指先が、鞄の紐をきつく握っている。
 # speaker: narrator
 それから彼女は、ラナではなく、こちらのほうへ向き直った。
@@ -397,6 +398,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
     聞かなくていい。……今度は、聞かれる前に言うから
 -
 # speaker: narrator
+# photo: eg_album_c378 # photo_caption: 足の裏、まだ熱い
 彼女は井戸の縁から手を離して、一歩さがった。それから、片足ずつ、そっと石から浮かせた。
 # speaker: heroine
 # reaction: heroine,teasing,music
@@ -450,6 +452,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # voice: eg_cairo_ibn_tulun_minaret_003
 わ……。上から見ると、カイロって、塔だらけなんだね
 # speaker: narrator
+# photo: eg_album_c383 # photo_caption: 袖を押さえて
 上のほうは、風が強い。{heroine_name}は袖を押さえて、しばらく黙って街を見ていた。
 # speaker: heroine
 # voice: eg_cairo_ibn_tulun_minaret_010
