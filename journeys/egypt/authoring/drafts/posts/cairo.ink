@@ -177,7 +177,7 @@ INCLUDE modules.ink
 // 大スフィンクス（本筋の場所）。相手はラシード。タクシー代を惜しんで、砂の上を歩いてくる人。
 === eg_post_cairo_sphinx ===
 # post: heroine
-# images: eg_album_c37
+# images: eg_album_c041
 # when: episode eg_cairo_main_great_sphinx
 スフィンクスより、砂だらけの人がいた
 
@@ -256,12 +256,12 @@ INCLUDE modules.ink
 # speaker: heroine
 四十年分の、正解ですね
 
-// パン屋の朝（推理クイズCとエピローグ）。写真：窯の口から出た一枚（c580）と、戸口の段で縫い直す舟（c48）。
+// パン屋の朝（推理クイズCとエピローグ）。写真：窯の口から出た一枚（c580）と、戸口の段で縫い直す舟（c590）。
 // ハーゼムのコメントを、恋の結末で書き分ける（# one_of: hazem）。交際していれば、自転車で籠を運んでいった彼に、戸口の二人を見られている（関係の変化）。
 // ハーゼムは、サイードに「明日の朝、四時に来い」と言われた。ラシードは、言われた値を一ポンドも引かず、足さずに払った。
 === eg_post_cairo_bakery ===
 # post: heroine
-# images: eg_album_c580 eg_album_c48
+# images: eg_album_c580 eg_album_c590
 # when: epilogue cairo
 今朝のパンにも、舳先の目
 

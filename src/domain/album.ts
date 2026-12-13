@@ -1,6 +1,7 @@
 import { cityContents, tagContext } from "../content";
 import { getJourneyForCity } from "../content/journeys";
 import type { StoryPhoto } from "../content/tags";
+import type { LineExhibit } from "../content/exhibits";
 import type { AlbumPhoto } from "./album-state";
 import type { GameState } from "./game-state-schema";
 import { screenFor } from "./screen";
@@ -10,14 +11,14 @@ import { screenFor } from "./screen";
 // re-read, a reload or a resumed save never adds the same image again. Debug plays in its own
 // memory storage (src/dev/DebugMode.tsx), so nothing it records reaches the normal save.
 
-/** What the line on screen puts in the save the first time it shows: its album photo and its 旅の図鑑 terms. */
-export type RecordedLine = { photo?: StoryPhoto; termIds?: readonly string[] };
+/** What the line on screen puts in the save the first time it shows: its album photo, its 旅の図鑑 terms and its 旅の展示室 exhibit. */
+export type RecordedLine = { photo?: StoryPhoto; termIds?: readonly string[]; exhibit?: LineExhibit };
 
 /**
  * The line on screen and the story it is read from, in the order of the screens (screen.ts): a scene's (an arrival's once its
  * title card has gone, an epilogue's, a tour leg's narration, a landmark's guide in its scene). Null when no story line
  * shows (free time, the observation, 交際開始).
- * The album and 旅の図鑑 (glossary.ts) record from it.
+ * The album, 旅の図鑑 (glossary.ts) and 旅の展示室 (exhibits.ts) record from it.
  */
 export function lineOnScreen(state: GameState): { frame: RecordedLine; storyId: string } | null {
   const screen = screenFor(state);

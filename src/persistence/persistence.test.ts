@@ -416,6 +416,28 @@ describe("save format v44 (docs/07: one format per version, no migration)", () =
     expect(lostSlot.getItem(SAVE_KEY)).toBe(lost);
   });
 
+  it("writes 旅の展示室, an optional field of v44: empty in a new game, kept through save and load, absent in an older save", () => {
+    // The exhibits the lines' # exhibit: showed: the sample's fictional door stone (src/domain/exhibits.ts holds the recording rule).
+    expect(createGame().exhibits).toEqual([]);
+    const state: GameState = { ...cityStart("mihon"), exhibits: ["smp_exhibit_mihon_door_stone"] };
+    const storage = new MemoryStorage();
+    expect(saveGame(storage, state)).toEqual({ ok: true });
+    expect(JSON.parse(storage.getItem(SAVE_KEY)!)).toMatchObject({ schemaVersion: 44, exhibits: ["smp_exhibit_mihon_door_stone"] });
+    expect(loadGame(storage)).toEqual({ status: "loaded", state });
+    // A save of this version written before 旅の展示室 (no field): it loads, with nothing met.
+    const { exhibits: _exhibits, ...older } = cityStart("mihon");
+    const slot = new MemoryStorage();
+    slot.setItem(SAVE_KEY, JSON.stringify(older));
+    expect(loadGame(slot)).toEqual({ status: "loaded", state: older });
+    // An exhibit this build does not have (gone from the content): unreadable, kept as it is, never overwritten.
+    const lost = JSON.stringify({ ...state, exhibits: ["smp_exhibit_gone"] });
+    const lostSlot = new MemoryStorage();
+    lostSlot.setItem(SAVE_KEY, lost);
+    expect(loadGame(lostSlot)).toMatchObject({ status: "invalid", kind: "corrupt", raw: lost });
+    expect(saveGame(lostSlot, state).ok).toBe(false);
+    expect(lostSlot.getItem(SAVE_KEY)).toBe(lost);
+  });
+
   it("writes the reading of the player's name, an optional field of v23: kept through save and load, absent in an older save, kana only", () => {
     // The reading captured as the name was typed (2026-11-17; the Jaipur mehndi draws a kanji name in Latin letters from it).
     const state = createGame("太一", "あゆみ", { journeyId: "golden_triangle", playerNameReading: "たいち" });

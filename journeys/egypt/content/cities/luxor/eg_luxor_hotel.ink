@@ -24,6 +24,7 @@ INCLUDE modules.ink
 # voice: eg_luxor_arrival_007
 着いた。……ルクソール
 # speaker: narrator
+# photo: eg_album_l002 # photo_caption: 胸のバッグに手を当てて
 {heroine_name}は胸のバッグに手を当てた。中に、舟と、手紙。両方あるのを確かめてから、やっと大きく息を吸った。
 # speaker: heroine
 # voice: eg_luxor_arrival_008
@@ -46,6 +47,7 @@ INCLUDE modules.ink
 # voice: eg_luxor_arrival_010
 帆を下ろした舟。……二艘
 # speaker: narrator
+# photo: eg_album_l005 # photo_caption: バッグの上から、そっと
 彼女はバッグの口に手をかけて、やめた。代わりに、バッグの上から、そっと押さえた。
 # speaker: eg_captain_mahmoud
 # unnamed
@@ -80,6 +82,7 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 帆を下ろした舟は、北へ帰る舟だ。この川は、南から北へ流れてる。帆を畳んでも、川が北へ運んでくれる
 # speaker: eg_captain_mahmoud
+# photo: eg_album_l007 # photo_caption: 行きは風に頼め、帰りは川に頼め
 行きは風に頼め。帰りは川に頼め。人間に頼るのは、そのあとだ
 # speaker: heroine
 # emotion: teasing
@@ -123,6 +126,7 @@ INCLUDE modules.ink
 # photo: eg_album_l009 # photo_caption: 生きてる人の岸、墓の岸
 こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓の岸だ。谷へ行くなら、渡し船で西へ
 # speaker: narrator
+# photo: eg_album_l010 # photo_caption: 次の客に、同じ挨拶
 宿は、通りの角だった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。
 # speaker: heroine
 # emotion: smile
@@ -261,6 +265,7 @@ INCLUDE modules.ink
 # voice: eg_luxor_epilogue_011
 何を焼く窯なんだろう。お皿？　れんが？　それとも……
 # speaker: narrator
+# photo: eg_album_l167 # photo_caption: まだ言葉にしたくない顔
 言いかけて、彼女は口を閉じた。考えていることを、まだ言葉にしたくない顔だった。
 { cond("item eg_luxor_down_boat held"):
     # speaker: narrator
@@ -316,6 +321,7 @@ INCLUDE modules.ink
 # speaker: eg_salah
 切符は、わたしは寝台で来ました。眠らずに追いかける方とは、着く顔が違います
 # speaker: narrator
+# photo: eg_album_l171 # photo_caption: 窯、と聞こえましたが
 サラーハは帳面を開き、細い鉛筆で何か書きつけた。
 # speaker: eg_salah
 窯、と聞こえましたが
@@ -335,6 +341,7 @@ INCLUDE modules.ink
 # speaker: eg_salah
 借りたものは返す。それだけのことです。ハーゼム様が北へ戻る夜に、わたしも乗ります。寝台で
 # speaker: narrator
+# photo: eg_album_l173 # photo_caption: 足音まで、規則正しく
 サラーハは小さく頭を下げて、階段を下りていった。足音まで、規則正しかった。
 # speaker: eg_hazem
 ……ぼくは、もう寝る。窯の夢を見る
@@ -377,5 +384,6 @@ INCLUDE modules.ink
     カイロに戻ったら、窯のこと、ちゃんと考える。……時間、ちょっとちょうだいね
 }
 # speaker: narrator
+# photo: eg_album_l175 # photo_caption: 手帳の中で、二枚の紙が鳴る
 手帳を閉じると、二枚の紙が、中で小さく鳴った。
 -> END

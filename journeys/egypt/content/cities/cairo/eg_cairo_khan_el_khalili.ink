@@ -195,6 +195,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: eg_adly
 骨は、町の東の、ごみの丘へ。……王さまでも、売れ残りは出るんだな
 # speaker: narrator
+# photo: eg_album_c291 # photo_caption: 油じみた帳面
 アドリーは問題集に、太い字で答えを書きこんだ。それから、椅子の下から、油じみた帳面を引っぱり出した。
 # speaker: eg_adly
 一問の礼だ。見ていい。……ただし、先に言っとく
@@ -221,6 +222,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 }
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
+# photo: eg_album_c292 # photo_caption: 一行ずつ、声に出して
 {heroine_name}は帳面の頁に、人さし指を置いた。一行ずつ、声に出して数えていく。
 # speaker: heroine
 # voice: eg_cairo_main_khan_el_khalili_battle_024
@@ -236,8 +238,10 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # reaction: enemy,sweat
 ……十？
 # speaker: narrator
+# photo: eg_album_c293 # photo_caption: 三度目は、途中でやめた
 アドリーは帳面を自分の方へ引き寄せ、太い指で数え直した。二度、数えた。三度目は、途中でやめた。
 # speaker: narrator
+# photo: eg_album_c294 # photo_caption: 売約済みの札
 その目が、ほんの一瞬、露店の裏の棚へ行った。古い新聞でくるんだ細長い包みが一つ。紐に、札が下がっている。
 # speaker: heroine
 # emotion: surprised
@@ -282,6 +286,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     ……数え間違いだよ、アドリー
 }
 # speaker: narrator
+# photo: eg_album_c296 # photo_caption: あの晩と同じ肩の角度
 ハーゼムは、ランタンの屋台の方を見ていた。あの晩と同じ肩の角度だった。{heroine_name}が、その横顔を、少し長く見ていた。
 # speaker: eg_adly
 で、なんでそんなに、あの舟の行き先を知りたい
@@ -338,6 +343,7 @@ wrong: ファーティマ朝のころのカイロは、庶民には閉じた「�
 # speaker: eg_adly
 今は誰でも入れて、誰でも値切って、誰でも噂する。……金の舟、だとよ
 # speaker: narrator
+# photo: eg_album_c298 # photo_caption: 問題集の陰の顔
 路地の奥から、まだ「金の舟」という言葉が、ときどき聞こえてくる。ハーゼムは、問題集の陰に顔を隠していた。
 # speaker: eg_adly
 問三。あの角の古いカフェだ。1797年から開いてる。あの椅子に、どんな客が座ってきたか
@@ -424,6 +430,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # voice: eg_cairo_main_khan_el_khalili_battle_037
 中に何が入ってても、入ってなくても、それは娘さんへの贈り物だから
 # speaker: narrator
+# photo: eg_album_c300 # photo_caption: 前よりきつく結んだ紐
 アドリーは、しばらく{heroine_name}の顔を見ていた。それから、包みを新聞で巻き直し、紐を、前よりきつく結んだ。
 # speaker: eg_adly
 ……あの晩、あんたに負けたのが、少し分かった
@@ -432,6 +439,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: eg_adly
 おれの店は、全部売れる店だ。……売り先まで、売り物にはしないがな
 # speaker: narrator
+# photo: eg_album_c301 # photo_caption: 手帳に写す売り先
 {heroine_name}が手帳に売り先を写しているあいだ、ハーゼムは、帳面ではなく、裏の棚の細長い包みのほうを見ていた。
 # speaker: narrator
 路地の奥から、また聞こえた。金の舟。金の舟。
@@ -474,6 +482,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # person: eg_cairo_fanous_seller
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
+# photo: eg_album_c302 # photo_caption: 鈴なりのランタン
 路地の角の屋台に、ランタンが鈴なりに吊るしてあった。金属の枠に、赤や青の色ガラス。
 # speaker: heroine
 # emotion: happy
@@ -536,6 +545,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     見るだけでも、灯してあげるよ
     # speaker: narrator
     # se: switch_clunk
+    # photo: eg_album_c306 # photo_caption: 壁が、模様になった
     売り子は手近な一つのスイッチを入れた。色ガラスの模様が、路地の壁に揺れた。
     # speaker: heroine
     # emotion: happy
@@ -647,6 +657,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     # money: -150
     # speaker: narrator
     # local_word: eg_cairo_word_shai
+    # photo: eg_album_c308 # photo_caption: 卓に来た二つの飲み物
     細いグラスのお茶が二つ来た。グラスの向こうの路地が、少し赤く見える。
 * [アフワ（コーヒー）をください。 # option: ahwa]
     # money: -150
@@ -703,6 +714,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: eg_karim
 つまり、空っぽの舟が、毎朝、揺れている、と
 # speaker: narrator
+# photo: eg_album_c312 # photo_caption: 本物の縄の結び目をなぞる
 帆の綱は、帆に描いてあるだけだった。{heroine_name}は、膝の上の自分の舟の、本物の縄の結び目を、指でなぞった。
 # speaker: heroine
 # emotion: smile
@@ -728,6 +740,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # cutin: name
 あの、すみません！　その舟、ちょっとだけ、見せてもらえませんか！　叔父に、見てこいって言われて——
 # speaker: narrator
+# photo: eg_album_c314 # photo_caption: 舟を胸に抱えて、立ち上がる
 ムーサが一歩、店の中へ入った。{heroine_name}が、舟を胸に抱えて立ち上がった。
 # speaker: heroine
 # emotion: serious
@@ -785,6 +798,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # voice: eg_cairo_khan_ahwa_022
 ムーサさん、見せてって言っただけなのにね。……あとで、ちゃんと見せてあげてもいいかな。追いかけないって、約束してくれたら
 # speaker: narrator
+# photo: eg_album_c317 # photo_caption: ほどけていない結び目
 彼女は舟を両手で持ち上げて、帆の結び目を確かめた。ほどけていなかった。
 -> END
 
@@ -808,6 +822,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: eg_karim
 つまり、金の舟を持っていて、振っても音がしない、と
 # speaker: narrator
+# photo: eg_album_c310 # photo_caption: 訂正したら、もっと本当っぽく
 カリームが隣の卓に言い直すと、隣の客は、もう一人の客に言い直した。「音がしないほど、ぎっしり詰まってるそうだ」。
 # speaker: heroine
 # emotion: shy

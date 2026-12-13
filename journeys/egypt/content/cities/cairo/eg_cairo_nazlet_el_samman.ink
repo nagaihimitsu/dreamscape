@@ -102,6 +102,7 @@ description: 白い帆の舟の、縫いつけた腹の板の下に、四つに�
 # photo: eg_album_c573 # photo_caption: 窯の前の長い木のへら
 奥の窯の前で、サイードが、長い木のへらでパンを出し入れしていた。こちらを見ても、手は止めない。
 # speaker: narrator
+# photo: eg_album_c574 # photo_caption: 三時に出た人と、三時に寝ようとしてた人
 戸の外には、もう人が来ていた。帳面を抱えたサラーハ。その後ろに、眠そうなハーゼムと、杖をついたラシード。
 # speaker: eg_rashid
 歩いてきた。三時に出た
@@ -121,6 +122,7 @@ description: 白い帆の舟の、縫いつけた腹の板の下に、四つに�
 # speaker: eg_hazem
 サイードさん。……じいちゃんの舟の金、あんたが持ってるのか
 # speaker: narrator
+# photo: eg_album_c575 # photo_caption: 約束してる人の、背中
 返事はなかった。窯の口で、パンが一枚ふくらんで、へらの上に乗った。
 # speaker: heroine
 # emotion: serious
@@ -219,6 +221,7 @@ wrong: 人々は黙らず、店が閉まって終わったのでもありませ�
 }
 # background: eg_bg_cairo_giza_pyramids
 # speaker: narrator
+# photo: eg_album_c577 # photo_caption: 二〇一一年と、二〇一一年
 {heroine_name}は、二枚を並べた。
 # speaker: heroine
 # voice: eg_cairo_special_c_bakery_006
@@ -249,6 +252,7 @@ wrong: 人々は黙らず、店が閉まって終わったのでもありませ�
 # speaker: eg_said_baker
 おかみさんは、受け取らなかった。遊び好きの孫に残すより、窯にしろ、と言った。条件は一つ。……毎朝、焼くこと
 # speaker: narrator
+# photo: eg_album_c579 # photo_caption: 開けて、閉じた口
 ハーゼムは、何か言おうとして、口を開けた。何も出てこなかった。開けたまま、閉じた。
 # speaker: eg_rashid
 ……ナビーラらしい。値引きはしないが、使い道には、うるさい
@@ -302,6 +306,7 @@ wrong: 目がなかったのでも、伝わったと証明されたのでもあ�
 # photo: eg_album_c580 # photo_caption: 窯の口から
 窯の口から、焼きたての一枚が出てきた。表に、舳先の目。
 # speaker: narrator
+# photo: eg_album_c581 # photo_caption: 閉じた帳面、しまわないペン
 サラーハは帳面を閉じた。けれど、ペンは、まだしまわなかった。
 -> END
 

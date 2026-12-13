@@ -204,6 +204,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 # speaker: eg_raafat
 書類は、今も増えています。毎年
 # speaker: narrator
+# photo: eg_album_c228 # photo_caption: 床に落ちた冗談
 ラアファトの顔は、少しも笑っていなかった。彼女の冗談は、静かな部屋の床に、そのまま落ちた。
 # speaker: heroine
 # reaction: heroine,shy,sweat
@@ -281,6 +282,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
         # voice: eg_cairo_date_nmec_054
         うん。……ううん、ちょっと待って。戻るなら、ちゃんと真面目な顔を作ってからにする
         # speaker: narrator
+        # photo: eg_album_c232 # photo_caption: 真面目な顔は三秒
         彼女は両手で頬を軽く叩いた。真面目な顔は、三秒もたなかった。
     }
     -> end_return
@@ -307,11 +309,13 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 # speaker: eg_raafat
 ……三千年たっても。引っ越しは、書類。……ありがとう
 # speaker: narrator
+# photo: eg_album_c234 # photo_caption: 入口の手前で、ぶふっ
 ラアファトは口の中で二回くり返すと、真面目な顔で建物へ戻っていった。入口の手前で、一度だけ、ぶふっと音がした。
 -> last
 
 = end_bow
 # speaker: narrator
+# photo: eg_album_c235 # photo_caption: 外から一礼
 彼女は立ち上がって、博物館の建物のほうへ向き直った。それから、王の部屋のあるあたりに、小さくお辞儀をした。
 # speaker: heroine
 # emotion: smile

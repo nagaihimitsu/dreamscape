@@ -46,6 +46,7 @@ INCLUDE modules.ink
     ……来ますね。たぶん、走って
 }
 # speaker: narrator
+# photo: eg_album_c477 # photo_caption: バッグの口からのぞく帆の先
 {heroine_name}は、胸のバッグを確かめた。口から、舟の帆の先が少しだけのぞいている。
 # speaker: heroine
 # emotion: smile
@@ -105,6 +106,7 @@ INCLUDE modules.ink
 # voice: eg_cairo_depart_first_008
 あれ……どの席も、今の旅行予算じゃ足りない
 # speaker: narrator
+# photo: eg_album_c478 # photo_caption: 手帳の数字とにらめっこ
 彼女が手帳の数字とにらめっこしていると、帳場の向こうで、支配人が小さく咳ばらいをした。
 # speaker: eg_cairo_hotel_manager
 失礼。聞こえてしまいました
@@ -152,6 +154,7 @@ INCLUDE modules.ink
 # se: footsteps_run
 待って！　……待って、乗る前に！
 # speaker: narrator
+# photo: eg_album_c480 # photo_caption: 階段を二段ずつ
 ハーゼムだった。人の波を肩で割って、階段を二段ずつ上がってくる。手に、茶色いしみの広がった封筒を握っていた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
@@ -218,6 +221,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムの目が、{heroine_name}の胸のバッグへ行った。帆の先が、のぞいている。
 # speaker: narrator
+# photo: eg_album_c482 # photo_caption: バッグの上から舟を押さえる手
 彼女の手が、バッグの上から、そっと舟を押さえた。
 # speaker: narrator
 階段の下から、ゆっくりした足音が上がってきた。
@@ -238,6 +242,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 十二艘のうち、わたしはもう四艘、持っている。……その一艘を、譲っていただきたい。払った値の、十倍で
 # speaker: eg_hazem
+# photo: eg_album_c484 # photo_caption: 「二十倍！」（駅の版）
 二十倍！　……と言いたいが、いまは持ち合わせがない！
 # speaker: eg_rashid
 君には聞いていない
@@ -270,6 +275,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: serious
 # voice: eg_cairo_depart_first_night_011
+# photo: eg_album_c486 # photo_caption: 「売りません」（駅の版）
 売りません
 # speaker: heroine
 # voice: eg_cairo_depart_first_night_012
@@ -283,6 +289,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 ……見せなさい
 # speaker: narrator
+# photo: eg_album_c487 # photo_caption: ホームの灯りにかざす最後の行
 ラシードは便せんをホームの灯りにかざし、すぐに下ろした。口ひげの下で、何かが笑った。
 # speaker: eg_rashid
 読めなくていい。これは、あの人のなぞなぞの書き方だ。四十年前、わたしに出して、わたしが、とうとう解けなかったなぞだ
@@ -320,6 +327,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 ……アドリーなら、十二艘の行き先を帳面につけてる。行き先さえ分かれば
 # speaker: narrator
+# photo: eg_album_c489 # photo_caption: 耳の横で振る舟
 {heroine_name}は、バッグから舟を出して、そっと耳の横で振った。
 # speaker: heroine
 # emotion: serious
@@ -449,9 +457,11 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
     # unnamed
     いえ、どうぞ、撮ってください。……少々お待ちを
     # speaker: narrator
+    # photo: eg_album_c493 # photo_caption: 撮られる前の身だしなみ
     老人は新聞の束を足もとに置き、髪を手でなでつけ、いちばん上の一部の折り目を、指でまっすぐにした。
 * [隣の顔を見る # option: look_first]
     # speaker: narrator
+    # photo: eg_album_c494 # photo_caption: 困った顔で、目だけ笑う
     {heroine_name}も、こちらを見ていた。困った顔で、それから、少しだけ目が笑った。
 -
 # speaker: heroine
@@ -490,6 +500,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
     # voice: eg_cairo_special_b_ramses_station_004
     それって、博物館の入口の……。わたし、会いました。大広間で——
     # speaker: narrator
+    # photo: eg_album_c496 # photo_caption: 「……し、取材で」
     言いかけて、{heroine_name}は手帳で口もとを隠した。
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
@@ -565,6 +576,7 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 }
 # background: eg_bg_cairo_station
 # speaker: narrator
+# photo: eg_album_c498 # photo_caption: 2006年と2018年の間で止まる指
 ムスタファは紙を、朝刊の日付を確かめるときの癖らしく、指で一行ずつなぞった。
 # speaker: narrator
 2006年。2018年。指が、その間で止まった。
@@ -688,6 +700,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: eg_mustafa
 なるほど。記者さんは、名乗らないものだ。……ますます本物らしい
 # speaker: narrator
+# photo: eg_album_c500 # photo_caption: 手帳で顔の半分、赤い耳
 {heroine_name}は、手帳で顔の半分を隠した。耳が赤い。
 # speaker: heroine
 # reaction: heroine,shy,sweat
@@ -730,6 +743,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: eg_mustafa
 夕刊、夕刊！　南へお発ちのみなさま、夕刊！
 # speaker: narrator
+# photo: eg_album_c501 # photo_caption: 構内の放送より大きな売り声
 売り声が、構内の放送より大きかった。{heroine_name}の言いかけた言葉は、どこにも届かなかった。
 # speaker: narrator
 ムスタファは束を抱え直して、窓から窓へ歩いていった。
@@ -791,6 +805,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # speaker: narrator
     列車の扉の前で、ハーゼムが、まだ封筒を握ったまま立っていた。
     # speaker: narrator
+    # photo: eg_album_c502 # photo_caption: ホームで待っていた二人
     ラシードは少し離れた柱のそばで、額の汗をハンカチで押さえている。
 - else:
     # speaker: eg_hazem
@@ -882,6 +897,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # speaker: narrator
     ホームの二人も、新聞の束を抱えた背中も、すぐに灯りの向こうで小さくなった。
     # speaker: narrator
+    # photo: eg_album_c506 # photo_caption: 一字も読めない夕刊
     {heroine_name}は、膝の上で夕刊を開いた。アラビア語の見出しが、右から左へ並んでいる。一字も読めない。写真は、どこかの大臣の握手だった。
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -936,6 +952,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 -> reading
 = seat_board
 # speaker: narrator
+# photo: eg_album_c510 # photo_caption: 明かりの落ちた座席の車両
 座席の車両は、もう明かりが落とされていた。前の席から、誰かの寝息が聞こえる。
 # speaker: heroine
 # emotion: smile
@@ -1145,6 +1162,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 -> END
 = single_rooms
 # speaker: narrator
+# photo: eg_album_c516 # photo_caption: 扉の前の「壁、薄いね」
 二つの個室は、壁一枚で隣り合っていた。自分の個室へ戻ろうとすると、彼女が扉の前で立ち止まった。
 { cond("stage >= 3"):
     # speaker: heroine
@@ -1305,6 +1323,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # speaker: heroine
     # reaction: heroine,teasing,music
     # voice: eg_cairo_depart_again_008
+    # photo: eg_album_c520 # photo_caption: 「三回は、急ぎの用」
     三回は、急ぎの用。……遅れるのも、予定のうち
     # speaker: eg_samir
     ……お客さまに言われると、少し恥ずかしいものですね
@@ -1350,6 +1369,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # background: eg_bg_cairo_night_train
 # ambience: eg_amb_night_train
 # speaker: narrator
+# photo: eg_album_c522 # photo_caption: 帽子を膝に、また南へ
 座席に落ち着くと、{heroine_name}は帽子を脱いで膝にのせ、窓に頭をあずけた。
 # speaker: heroine
 # voice: eg_cairo_depart_again_009
@@ -1381,6 +1401,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     -> bread
 - else:
     # speaker: narrator
+    # photo: eg_album_c524 # photo_caption: 食堂からの焼きたての匂い
     食堂のほうから、焼きたての匂いがした。誰かが、もうパンを届けていったらしい。
     # speaker: heroine
     # emotion: smile
@@ -1419,6 +1440,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     ……そうか
 }
 # speaker: narrator
+# photo: eg_album_c526 # photo_caption: 角を曲がる前の、一度だけのベル
 彼はそれだけ言って、自転車にまたがった。角を曲がる前に、一度だけ、ベルを鳴らした。
 # speaker: heroine
 # emotion: smile

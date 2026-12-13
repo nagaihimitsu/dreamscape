@@ -43,6 +43,17 @@ line: 見本の街の朝市で焼く架空の丸パン。表に三時を指す�
 image: smp_img_mihon_sanji_pan
 :::
 
+// 旅の展示室の展示 smp_exhibit_mihon_door_stone（2026-12-13）。description: は段落ごとに1行。写真（image:）は tourism/catalog.json の assets の ID。
+::: exhibit smp_exhibit_mihon_door_stone
+name: 時計塔の扉石
+place: 見本の時計塔の扉の上
+description: 見本の時計塔の扉の上にはめこまれた、横長の石の板です。街ができたころに彫られたと言い伝えられていますが、いつ、だれが彫ったのかを書いた記録は残っていません（見本用の架空の言い伝えです）。
+description: 左の時計の印は、針が三時を指しています。塔の文字盤が三時で止まるより前から、この印は三時でした。街の人は「石のほうが先に三時を決めていた」と笑います。
+description: 右の「TRISÓL（トリソル）」は、見本の街の古い言葉で「三時に会おう」という意味です。Ó の上の小さな線だけは、ほかの字より浅く、あとから彫り足したものだと言われています。
+photo_note: 見本用に図形だけで描いた絵です
+image: smp_img_mihon_door_stone
+:::
+
 ::: flag smp_mihon_lili_told_why
 note: リリが、止まった時計を残したい理由を話した（しおりの露店の「自分で描いたの？」）。
 :::

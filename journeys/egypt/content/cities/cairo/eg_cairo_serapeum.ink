@@ -16,7 +16,7 @@ INCLUDE modules.ink
 //   「…IDA」しか読めない切符。ペトラは持ち主を「イダ（推定）」と呼び、知らない人の予定表どおりに旅をしている。
 //   予定表は「セラペウム」に線が三本、理由は書いていない。回廊の奥で、知らない客がアイーダの行進曲を口笛で吹き、同じ所で外す。
 //   アイーダの短い筋書きを書いたのは、この回廊を見つけたマリエット（異説もある）。最後の幕は、暗い地下の部屋に閉じこめられて終わる。
-//   予定表の線三本の意味がひっくり返る。ペトラは線の横に「理由：アイーダ（推定）」と書く。「夫の箱の打ち明け」はしない。隠していた本音の白状にもしない。
+//   予定表の線三本の意味がひっくり返る。ペトラは線の横に「理由：アイーダ（推定）」と書く。
 // - 彼女のしくじり（謝る拍にはしない）：「イダさん」を出典なしに「新婚旅行」と決めて、ペトラに仮説の札へ書かされ、署名までさせられる。
 //   アイーダと分かった後、ペトラは自分の「イダ（推定）」にも、彼女の札にも線を引く（外れた推定も箱に残る）。
 // - 笑い：「何ページ？」、パンを忘れて古本を買うペトラ、同じ所で外す口笛、二人で作った「イダさん」、口笛の客に「本を返したことがないか」聞きに行く。
@@ -132,6 +132,7 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 # voice: eg_cairo_special_c_serapeum_002
 ここ、日本の案内の本にも載ってました
 # speaker: eg_petra
+# photo: eg_album_c129 # photo_caption: 何ページ？
 何ページ？
 # speaker: heroine
 # reaction: heroine,surprised,sweat
@@ -193,10 +194,12 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 # letter: note
 ギザ。ルクソール。セラペウム。
 # speaker: narrator
+# photo: eg_album_c131 # photo_caption: セラペウムに、線が三本
 「セラペウム」の下にだけ、線が三本、引いてあった。ほかには、何も書いていない。
 # speaker: eg_petra
 理由を書かない人ね。結論だけ書いて、線を引く。図書館の目録なら、落第よ
 # speaker: narrator
+# photo: eg_album_c132 # photo_caption: 錆びたクリップの「…IDA」
 予定表の裏に、色のあせた小さな切符が、錆びたクリップで留めてあった。印刷は半分すれて、端の文字しか残っていない。
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -239,6 +242,7 @@ description: マリエットは、生涯をかけて集めた品々のそばに�
 # voice: eg_cairo_special_c_serapeum_011
 署名も……
 # speaker: narrator
+# photo: eg_album_c134 # photo_caption: 署名も
 ペトラは署名入りの札を受け取ると、箱の、切符の隣に立てた。紐は、まだ結ばなかった。
 # speaker: eg_petra
 ……それより。あなたたち、マリエットのこと、どのくらい知ってる？
@@ -357,6 +361,7 @@ wrong: 写本の中の地図や、雨で開いた穴ではありません。砂�
 # speaker: eg_petra
 洪水で、失われた。……日誌は、借りていかれた
 # speaker: narrator
+# photo: eg_album_c136 # photo_caption: 「借りて」の字の上の指
 ペトラの指が、「借りて」の字の上で止まった。
 # speaker: eg_petra
 借りられるのは、棚にある本だけ。……貸出のカウンターで、毎日、そう言ってきたのに
@@ -413,6 +418,7 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 # speaker: eg_petra
 外したわね。……しかも、堂々と
 # speaker: narrator
+# photo: eg_album_c137 # photo_caption: 同じ所で外れる口笛
 口笛は、もう一度、頭から始まった。また同じ所で外れる。{heroine_name}が、こらえきれずに小さく噴き出し、慌てて口を押さえた。
 # speaker: eg_petra
 アイーダ。第二幕の、行進曲
@@ -451,6 +457,7 @@ wrong: マリエットは記録を書かなかったわけでも、コプト語�
 # speaker: eg_petra
 A。……イダさんじゃなくて、アイーダ
 # speaker: narrator
+# photo: eg_album_c141 # photo_caption: 外れた推定に、線を一本
 ペトラは箱のふたを裏返し、自分の「持ち主：イダ（推定）」の上に、細い線を一本引いた。それから、{heroine_name}の札を抜いて、「新婚旅行」の上にも、同じ線を引いた。
 # speaker: eg_petra
 わたしの推定も、外れ。……二人そろって、イダさんを一人作ってしまったわね
@@ -461,6 +468,7 @@ A。……イダさんじゃなくて、アイーダ
 # voice: eg_cairo_special_c_serapeum_024
 ……イダさん、ちょっと会ってみたかったな
 # speaker: narrator
+# photo: eg_album_c142 # photo_caption: 少しきつい結び目
 ペトラは予定表と、切符と、線を引いた札を重ねて箱に戻し、紐を十字に掛け直した。結び目は、来たときより少しきつかった。
 # speaker: narrator
 奥の口笛が、三度目の頭に戻った。また同じ所で外れる。ペトラは箱を抱え上げた。
@@ -489,6 +497,7 @@ A。……イダさんじゃなくて、アイーダ
 # item_out: eg_cairo_up_boat
 帆の結び目を、指でしばらくなぞっている。
 # speaker: narrator
+# photo: eg_album_c144 # photo_caption: 灯りの下の舟
 何も言わずに、彼女は舟をバッグに戻した。
 * [「何か、考えてる？」 # option: ask_write]
     # rel: spark +1

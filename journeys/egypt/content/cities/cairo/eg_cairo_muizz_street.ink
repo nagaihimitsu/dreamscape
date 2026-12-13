@@ -178,6 +178,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
 # speaker: eg_cairo_tailor
 ……ハナーンだな
 # speaker: narrator
+# photo: eg_album_c395 # photo_caption: 仕立て台の覆いだった
 老人は筒の端をめくって、中の布を指でつまんだ。それから、鼻を鳴らした。
 # speaker: eg_cairo_tailor
 これは仕立ての布じゃない。わたしが春に貸した、仕立て台の覆いだ
@@ -243,6 +244,7 @@ description: 夜のムイッズ通りを、長い布の両端を持って南の�
         二回言ってから、彼女は自分で小さくため息をついた。断りたかった顔だった。
     - else:
         # speaker: narrator
+        # photo: eg_album_c399 # photo_caption: 断れた
         彼女は包みと老人の顔を見比べて、それから、ゆっくり首を横に振った。
         # speaker: heroine
         # emotion: serious

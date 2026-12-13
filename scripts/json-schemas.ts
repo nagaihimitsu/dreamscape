@@ -4,6 +4,7 @@ import { characterCatalogSchema } from "../src/content/character-assets";
 import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { glossaryCatalogSchema } from "../src/content/glossary";
+import { exhibitCatalogSchema } from "../src/content/exhibits";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { ownArtworkCatalogSchema } from "../src/content/own-artwork-schema";
 import { sceneDataCatalogSchema, storyStateCatalogSchema } from "../src/content/scene-schemas";
@@ -54,6 +55,7 @@ const inJourneys = (relative: string) => layers.slice(1).map((layer) => `/${laye
 /** The catalogs merged from layers, by file (CATALOG_RULES). A layer's file may leave out keys, so no top-level key is required. */
 export const CATALOG_SCHEMAS: Record<MergedKind, { titleJa: string; schema: z.ZodType }> = {
   "encounters/catalog.json": { titleJa: "品物のカタログ", schema: encounterCatalogSchema },
+  "gallery/exhibits.json": { titleJa: "旅の展示室の展示", schema: exhibitCatalogSchema },
   "glossary/terms.json": { titleJa: "旅の図鑑の言葉", schema: glossaryCatalogSchema },
   "learning/local-words.json": { titleJa: "その国の言葉", schema: localWordsCatalogSchema },
   "presentation/ambience.json": { titleJa: "環境音とその出典・流す地点", schema: ambienceCatalogSchema },
