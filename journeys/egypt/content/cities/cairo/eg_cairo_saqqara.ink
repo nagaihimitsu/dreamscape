@@ -34,6 +34,7 @@ INCLUDE modules.ink
 # voice: eg_cairo_trip_saqqara_taxi_001
 渋滞と、顔見知り……
 # speaker: narrator
+# photo: eg_album_c093 # photo_caption: 油の染みた紙袋
 ダッシュボードの上で、油の染みた紙袋が揺れている。揚げた豆の匂いがした。
 # speaker: eg_ashraf
 # local_word: eg_cairo_word_itfaddal
@@ -80,6 +81,7 @@ INCLUDE modules.ink
 -
 # speaker: narrator
 # se: phone_ring
+# photo: eg_album_c096 # photo_caption: 画面に、息子の写真
 信号で止まったとき、彼の携帯が鳴った。画面に、若い男の写真が出ている。
 # speaker: eg_ashraf
 息子だ。十七。……なんだ、今、仕事中だぞ
@@ -276,6 +278,7 @@ description: 将軍ホルエムヘブは、サッカラに自分の墓を造っ�
 # speaker: narrator
 そこまで言ったとき、ハーテムの顔が、砂地の向こうを見て曇った。
 # speaker: narrator
+# photo: eg_album_c104 # photo_caption: ミイラのTシャツの団体
 十人ほどの団体が、話しながらこちらへ歩いてくる。先頭の大柄な男のTシャツには、包帯を巻いたミイラの絵が描いてあった。
 # speaker: eg_hatem
 # reaction: enemy,sigh
@@ -317,6 +320,7 @@ description: 将軍ホルエムヘブは、サッカラに自分の墓を造っ�
 # se: car_horn
 駐車場のほうで、バスの警笛が長く鳴った。前置きのまま、ささやきは消えた。
 # speaker: narrator
+# photo: eg_album_c106 # photo_caption: 笑顔の下で、目が泳ぐ
 {heroine_name}はペットボトルを掲げたまま、にっこり笑った。笑顔の下で、目が泳いでいる。
 
 ::: quiz eg_cairo_saqqara_real_imhotep
@@ -337,6 +341,7 @@ wrong: 本物のイムホテプは、ジェセル王の大臣で、この階段�
     # voice: eg_cairo_main_saqqara_battle_028
     本物のイムホテプは、悪役じゃないんです。王さまの、すごく偉い部下で、たぶん、この階段のピラミッドを建てた人！
     # speaker: narrator
+    # photo: eg_album_c107 # photo_caption: 悪役じゃなくて、建築家
     団体から、おお、と声が上がった。壁の角の陰から、小さな声がした。
     # speaker: eg_hatem
     ……「たぶん」の場所が、ちがう
@@ -353,6 +358,7 @@ wrong: 本物のイムホテプは、ジェセル王の大臣で、この階段�
     # reaction: enemy,exclamation
     大臣です！　ジェセル王の大臣！　この階段を設計した人！
     # speaker: narrator
+    # photo: eg_album_c108 # photo_caption: 叫んだ拍子に、線が
     叫んだ拍子に、ハーテムの鉛筆が、紙の上で大きく滑った。
     # speaker: eg_hatem
     # reaction: enemy,sigh
@@ -374,6 +380,7 @@ Tシャツの男の後ろから、娘らしい女の子が顔を出していた�
 # voice: eg_cairo_main_saqqara_battle_031
 ジェセル王のために、すごくがんばった人。……たぶん、いい人！
 # speaker: narrator
+# photo: eg_album_c109 # photo_caption: 砂に額をつける
 壁の角の陰で、ハーテムが砂に額をつけた。
 # speaker: eg_cairo_saqqara_girl
 ねえ、あっちの小さい建物、なんで、開かないドアばっかりなの？
@@ -414,6 +421,7 @@ wrong: 店でも、働き手の家でもありません。多くは中身のな�
     団体が、しんとした。Tシャツの男が、帽子を取って、礼拝堂の扉を見直した。
 - else:
     # speaker: eg_cairo_saqqara_girl
+    # photo: eg_album_c112 # photo_caption: ……ちがうと思う
     ……ちがうと思う
     # speaker: narrator
     壁の角の陰から、今度は、ささやきとは言えない声がした。
@@ -444,6 +452,7 @@ wrong: 店でも、働き手の家でもありません。多くは中身のな�
 # term: eg_term_tutankhamun
 じゃあ、あんたに聞くよ。本物の呪いってのは、あるのかい。ツタンカーメンみたいな
 # speaker: narrator
+# photo: eg_album_c114 # photo_caption: それでも、耳にささやく
 ハーテムは、男を見なかった。{heroine_name}を手招きして、その耳にささやいた。
 # speaker: narrator
 目の前に十人が立っているのに。
@@ -499,6 +508,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # photo: eg_album_c115 # photo_caption: 掃除当番の呪い！
 誰も聞いていなかった。Tシャツの男は周壁の前で、ほうきで掃く真似をしながら、仲間に写真を撮らせている。
 # speaker: narrator
+# photo: eg_album_c116 # photo_caption: わたしより面白くした
 ハーテムは画板を膝に伏せて、空を見上げた。
 # speaker: eg_hatem
 わたしが三年かけて調べた話を、あなたは一行で、わたしより面白くした
@@ -506,6 +516,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # se: whistle
 入口のほうで、笛が鳴った。切符を数え終えたガイドが、手を振っている。
 # speaker: narrator
+# photo: eg_album_c117 # photo_caption: 折りたたんだお札
 団体が引き上げていく。Tシャツの男が、すれちがいざまに、{heroine_name}の手に折りたたんだお札を握らせた。
 # speaker: eg_cairo_saqqara_shirt_man
 二人で分けな。……俺がここへ来たのは、あの映画のせいなんだ。軽いだろ？
@@ -546,6 +557,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # voice: eg_cairo_main_saqqara_battle_014
 軽くても、ここまで来たのは本当でしょ？
 # speaker: narrator
+# photo: eg_album_c118 # photo_caption: 途中で止まった線
 ハーテムは答えなかった。画板の上の、途中で止まった線を見ていた。
 {
 - quiz_score == 3:
@@ -574,6 +586,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 {heroine_name}の手の中には、折りたたんだお札が残っていた。
 * [お札を、ハーテムの鉛筆の箱に、そっと入れる # option: tip_to_hatem]
     # speaker: narrator
+    # photo: eg_album_c120 # photo_caption: 答えた人の、取り分
     ハーテムが壁を見ているうちに、{heroine_name}はお札を、画板の脇の鉛筆の箱へ滑りこませた。
     # speaker: heroine
     # emotion: teasing
@@ -588,9 +601,11 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
     # voice: eg_cairo_main_saqqara_battle_046
     ……わたしの、初めてのお給料、かな。半分は、声の分だけど
     # speaker: narrator
+    # photo: eg_album_c121 # photo_caption: 初めてのお給料
     彼女は少し困った顔で、お札を財布の奥にしまった。ハーテムは、鉛筆を削る手を止めなかった。
 -
 # speaker: narrator
+# photo: eg_album_c122 # photo_caption: 乾いて端の丸まったパン
 ハーテムがポケットから、半分に折ったパンを出した。乾いて、端が丸まっている。それが昼ごはんらしい。
 { cond("item eg_cairo_taameya held"):
     -> taameya
@@ -653,6 +668,7 @@ wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話す�
 # term: eg_term_horemheb
 ホルエムヘブ。名前を、覚えておいてください。ここに、空いた墓を残していった人です
 # speaker: narrator
+# photo: eg_album_c124 # photo_caption: 明後日は、雨です
 ハーテムは画板を抱えて、壁の前に寝そべり直した。それから、首だけをこちらへ向けた。
 # speaker: eg_hatem
 明日は、もう一度来ます。……あなたは、来ないでください

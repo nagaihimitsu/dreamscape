@@ -135,8 +135,15 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 つけてません。観光です
 # speaker: eg_rashid
 ならいい。わたしは、年に一度、ここへ来る。値段を間違えた取引の見本を、眺めに
-# speaker: narrator
-ラシードは、パンを持った手で、足場の中の止まった文字盤を指した。
+// 写真（eg_album_c247）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    ラシードは、パンを持った手で、足場の中の止まった文字盤を指した。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c247 # photo_caption: パンを持った手で、止まった文字盤を
+    ラシードは、パンを持った手で、足場の中の止まった文字盤を指した。
+}
 # speaker: eg_rashid
 坂の下から歩いてきた。タクシーは、六十ポンドと言った。あの坂は、四十が正しい値段だ
 { cond("city luxor"):
@@ -152,8 +159,15 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 }
 # speaker: eg_rashid
 約束より一ポンドでも高いなら、歩く。わたしの足は、ただだ
-# speaker: narrator
-{heroine_name}は、胸のバッグの上から、舟を押さえた。それから、思いきったように一歩前へ出た。
+// 写真（eg_album_c248）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    {heroine_name}は、胸のバッグの上から、舟を押さえた。それから、思いきったように一歩前へ出た。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c248 # photo_caption: 舟を押さえて、一歩前へ
+    {heroine_name}は、胸のバッグの上から、舟を押さえた。それから、思いきったように一歩前へ出た。
+}
 {
 - cond("done eg_cairo_finale_battle"):
     # speaker: heroine
@@ -214,8 +228,15 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 # emotion: surprised
 # voice: eg_cairo_main_citadel_battle_017
 二本で、一対……
-# speaker: narrator
-{heroine_name}が、バッグの上から舟に触れた。上りの舟と、下りの舟。二つで一組。
+// 写真（eg_album_c249）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    {heroine_name}が、バッグの上から舟に触れた。上りの舟と、下りの舟。二つで一組。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c249 # photo_caption: 二本で一対
+    {heroine_name}が、バッグの上から舟に触れた。上りの舟と、下りの舟。二つで一組。
+}
 { cond("done eg_cairo_finale_battle"):
     # speaker: heroine
     # emotion: serious
@@ -236,8 +257,15 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
     # speaker: eg_rashid
     馬鹿を言いなさい。あれは、舟大工の腕だ。人の腕を割って、中を確かめる者がいるかね
 }
-# speaker: narrator
-ラシードはパンの最後のひとかけを口に入れ、膝の紙をきちんと四つに畳んだ。
+// 写真（eg_album_c250）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    ラシードはパンの最後のひとかけを口に入れ、膝の紙をきちんと四つに畳んだ。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c250 # photo_caption: 膝の紙を、きちんと四つに
+    ラシードはパンの最後のひとかけを口に入れ、膝の紙をきちんと四つに畳んだ。
+}
 # speaker: eg_rashid
 ……あのハーゼムなら、やりかねんがね
 # speaker: narrator
@@ -343,8 +371,15 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 劇的な話は、皆が覚える。地味な話は、たぶん本当だ
 # speaker: narrator
 老人は、手のひらを上に向けて、そっと差し出した。話の代金、という手だった。
-# speaker: narrator
-ラシードは財布を出し、中を指でたしかめて、硬貨を一枚、きっちり置いた。
+// 写真（eg_album_c256）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    ラシードは財布を出し、中を指でたしかめて、硬貨を一枚、きっちり置いた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c256 # photo_caption: 話の値段、一枚きっちり
+    ラシードは財布を出し、中を指でたしかめて、硬貨を一枚、きっちり置いた。
+}
 # speaker: eg_rashid
 話の値段は、これが正しい
 # speaker: eg_cairo_citadel_guard
@@ -355,8 +390,15 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 # reaction: heroine,teasing,music
 # voice: eg_cairo_main_citadel_battle_022
 ふふっ……
-# speaker: narrator
-{heroine_name}が、自分の財布から、もう一枚出して置いた。老人は、ラシードに見せつけるように、その一枚を高く掲げた。
+// 写真（eg_album_c257）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    {heroine_name}が、自分の財布から、もう一枚出して置いた。老人は、ラシードに見せつけるように、その一枚を高く掲げた。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c257 # photo_caption: 高く掲げた一枚
+    {heroine_name}が、自分の財布から、もう一枚出して置いた。老人は、ラシードに見せつけるように、その一枚を高く掲げた。
+}
 {
 - quiz_score == 3:
     # speaker: eg_rashid
@@ -380,8 +422,15 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 対等の相手には、値引きはしない。値引きは、相手を下に見ることだ。……わたしも、あの人に、一ポンドも上乗せしなかった
 # speaker: eg_rashid
 だから、四十年、続いた
-# speaker: narrator
-口ひげの下で、何かが少しだけ笑った。それから、いつもの顔に戻った。
+// 写真（eg_album_c258）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    口ひげの下で、何かが少しだけ笑った。それから、いつもの顔に戻った。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c258 # photo_caption: 口ひげの下の笑い
+    口ひげの下で、何かが少しだけ笑った。それから、いつもの顔に戻った。
+}
 { cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: eg_rashid
     どこへ行くにも、歩きなさい。歩けば、道の値段が分かる
@@ -431,6 +480,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 * [二つください。 # option: two]
     # money: -40
     # speaker: narrator
+    # photo: eg_album_c261 # photo_caption: 注がれる赤
     売り子は器の口をひねり、氷の入ったコップに赤い水を注いだ。
     # speaker: heroine
     # emotion: happy
@@ -460,6 +510,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
     # speaker: eg_cairo_karkade_seller
     よく分かったね。結婚のお祝いのときは、これで乾杯するんだ
     # speaker: narrator
+    # photo: eg_album_c261 # photo_caption: 注がれる赤
     売り子は笑って、二つのコップに注いだ。氷が鳴った。
     # speaker: eg_cairo_karkade_seller
     今日は結婚じゃなくても、乾杯していい

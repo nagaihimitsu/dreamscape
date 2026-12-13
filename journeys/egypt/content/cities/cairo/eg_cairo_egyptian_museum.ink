@@ -127,6 +127,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 # speaker: narrator
 男の目が、墓の向こう側へ動いた。
 # speaker: narrator
+# photo: eg_album_c200 # photo_caption: 手帳とボールペンで押さえた原稿
 低い石の縁に、紙の束が広げてある。風で飛ばないよう、紙の端を手帳とボールペンで押さえて、その前に男が一人、背中を丸めて座っていた。
 # speaker: narrator
 掃除係の男は小さく舌を鳴らし、ほうきを担いで、庭の奥へ歩いていった。
@@ -182,6 +183,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 # voice: eg_cairo_special_b_egyptian_museum_020
 ふふ。……呪いの本の作家さんが、呪いを怖がって——
 # speaker: narrator
+# photo: eg_album_c202 # photo_caption: 四つ目の不運
 言い終わる前に、エドマンドは手帳を開いていた。ボールペンが、迷わず走る。
 # speaker: eg_edmund
 四つ。……通りすがりの二人に、笑われた
@@ -288,6 +290,7 @@ wrong: 載ったのはカーターの手紙や写真ではなく、作家マリ�
 # voice: eg_cairo_special_b_egyptian_museum_030
 扉に書いてあって、開けた日に読んだなら……四か月も、誰も書かないかな
 # speaker: narrator
+# photo: eg_album_c203 # photo_caption: 一度も引き算をしなかった年表
 エドマンドは年表の上で、指を一行目から下へ滑らせた。それから、もう一度、上から滑らせた。
 # speaker: eg_edmund
 四か月。……本を出すたびにこの年表を書き写してきて、一度も引き算をしなかった
@@ -311,6 +314,7 @@ wrong: カーターは呪いを恐れて黙っていたのではありません�
     # speaker: eg_edmund
     「たわごと」、か。……カーターが言うと、上品な悪口に聞こえるな
     # speaker: narrator
+    # photo: eg_album_c204 # photo_caption: 何も書かずに下ろしたペン
     エドマンドは手帳を開いてボールペンを構え、それから、何も書かずに下ろした。
     # speaker: eg_edmund
     恐れではなく、敬意と畏れ。……わたしの本には、一度も出てこない言葉だ
@@ -318,6 +322,7 @@ wrong: カーターは呪いを恐れて黙っていたのではありません�
     # speaker: eg_edmund
     「たわごと」。カーターは、そう呼んだそうだ。恐れではなく、敬意と畏れだ、と
     # speaker: narrator
+    # photo: eg_album_c204 # photo_caption: 何も書かずに下ろしたペン
     エドマンドは手帳を開いてボールペンを構え、それから、何も書かずに下ろした。
 }
 { cond("done eg_cairo_main_saqqara_battle"):
@@ -327,6 +332,7 @@ wrong: カーターは呪いを恐れて黙っていたのではありません�
     # speaker: eg_edmund
     ほう。それは使え——
     # speaker: narrator
+    # photo: eg_album_c205 # photo_caption: 自分の口を押さえる
     言いかけて、エドマンドは自分の口を押さえた。人の墓の前で言う言葉ではない、と思い直したらしい。
 }
 # speaker: eg_edmund
@@ -361,6 +367,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: eg_edmund
 最初に墓に入った一人、卿の娘は、1980年まで生きた。わたしの本では、二行で済ませた人だ
 # speaker: narrator
+# photo: eg_album_c206 # photo_caption: 上着の肩が元に戻る
 エドマンドは、長い息を吐いた。上着の肩が、少しだけ元の大きさに戻った。
 # speaker: eg_edmund
 では、わたしは、ただの、ついていない男か
@@ -438,6 +445,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # speaker: narrator
 エドマンドは、グラスを三つ持ったまま、長いことその袋を見ていた。
 # speaker: narrator
+# photo: eg_album_c210 # photo_caption: 口もとを押さえてこらえる
 {heroine_name}は口もとを手で押さえて、こらえていた。目じりに、少し涙がにじんでいる。
 # speaker: eg_edmund
 ……笑っていいぞ。今度は
@@ -523,6 +531,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
     # speaker: eg_edmund
     ……書記が残した、あの座り込みか。名前しか、知らなかった
     # speaker: narrator
+    # photo: eg_album_c216 # photo_caption: 今度は、ペンを下ろさずに
     エドマンドは手帳を開いた。今度は、ボールペンを下ろさずに書いた。
 }
 # speaker: heroine
@@ -540,6 +549,7 @@ wrong: 58人のうち、12年以内に亡くなったのは8人だけでした�
 # voice: eg_cairo_special_b_egyptian_museum_012
 はい。それでも、お願いします
 # speaker: narrator
+# photo: eg_album_c217 # photo_caption: 二つの名前に二重の丸
 エドマンドは長いこと彼女を見て、それから、イドリースの名前の下に、谷の墓の番の名前を書いた。二つの名前に、二重の丸がついた。
 # speaker: eg_edmund
 ハサンに読ませる。イドリースにもだ。……イドリースは英語が読めんそうだから、わたしが読んで聞かせる。一章、まるごと

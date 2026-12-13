@@ -61,6 +61,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # voice: eg_cairo_date_sound_and_light_029
 ……声、大きい。お腹のほうに響く
 # speaker: narrator
+# photo: eg_album_c178 # photo_caption: 下から光に染まるピラミッド
 クフ王のピラミッドが、下から順に光に染まっていく。後ろの列では、別の言葉の小さなささやきが、ずっと続いていた。
 # speaker: narrator
 語りがひと息ついた、そのときだった。
@@ -76,6 +77,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: narrator
 スフィンクスは答えなかった。光は次のピラミッドへ移り、低い声は、王の話の続きを語りはじめた。
 # speaker: narrator
+# photo: eg_album_c180 # photo_caption: 手のひらの質問
 女の子はしばらく立ったまま待って、それから、椅子に腰を落とした。握っていた手のひらを開く。ペンで、何か書いてあった。
 # speaker: eg_salma
 # cutin: name
@@ -176,6 +178,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # speaker: narrator
 低くて、遅くて、短い声だった。スフィンクスの前でなぞを出したラシードの声に、少しだけ似ていた。
 # speaker: narrator
+# photo: eg_album_c185 # photo_caption: あなたの鼻は、どこ？
 サルマが、びくっと背筋を伸ばした。スフィンクスを見つめたまま、手のひらに書いてきた質問を言う。
 # speaker: eg_salma
 あなたの鼻は、どこ？
@@ -202,6 +205,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # voice: eg_cairo_date_sound_and_light_047
 くしゃみを、する。何千年ぶりの
 # speaker: narrator
+# photo: eg_album_c187 # photo_caption: くしゃみを、する
 サルマが両手で口を押さえて、声を立てずに笑い転げた。
 # speaker: narrator
 「シーッ」と、後ろの列から鋭い声が飛んだ。
@@ -212,6 +216,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # voice: eg_cairo_date_sound_and_light_048
 ……スフィンクスも、叱られる。今夜は、ここまで
 # speaker: narrator
+# photo: eg_album_c188 # photo_caption: 口にチャック
 サルマは真顔でうなずいて、口にチャックをする手まねをした。後ろの人は、まだこちらをにらんでいた。
 // 山場の静けさを、祖父のいびきが破る。にらんでいた人まで笑って、彼女の失敗が少しだけ帳消しになる。
 # speaker: narrator
@@ -226,6 +231,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
 # voice: eg_cairo_date_sound_and_light_049
 ……今の、わたしより、ずっとうるさかった
 # speaker: narrator
+# photo: eg_album_c191 # photo_caption: いいショーだったな
 最後の光が消えて、客席の明かりがついた。おじいさんが目を開けて、大きく伸びをする。
 # speaker: eg_salma_grandfather
 ……いいショーだったな、サルマ

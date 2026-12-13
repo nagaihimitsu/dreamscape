@@ -221,10 +221,12 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 # voice: eg_cairo_arrival_stall_008
+# photo: eg_album_c010 # photo_caption: 包まずに、両手で
 ……買えた。わたし、自分で値切って買えた
 # speaker: eg_adly
 その工房の舟は、それが最後の一艘だ。これで、十二艘とも売れた。……うちは、全部売れる店だからな
 # speaker: narrator
+# photo: eg_album_c011 # photo_caption: 「十二艘とも売れた」で動く肩
 アドリーがそう言ったとき、ランタンを見ていたハーゼムの肩が、少しだけ動いた。
 # speaker: narrator
 # photo: eg_album_c012 # photo_caption: 初めて値切った舟
@@ -290,6 +292,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムは長椅子に座り、封筒から便せんを一枚出した。半分以上が、薄い茶色ににじんでいる。
 # speaker: eg_hazem
+# photo: eg_album_c016 # photo_caption: お茶をこぼしたのは、ぼく
 読んでる途中で、お茶をこぼした。……ぼくが
 # speaker: heroine
 # emotion: teasing
@@ -343,6 +346,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムは、彼女の舟を見た。見ないようにしていたものを、とうとう見た、という顔だった。
 # speaker: narrator
+# photo: eg_album_c018 # photo_caption: 胸へ引き寄せた舟
 彼女の両手が、舟を少しだけ胸の方へ引き寄せた。
 # speaker: narrator
 宿の扉が、もう一度開いた。今度は、静かに。
@@ -363,6 +367,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 十二艘のうち、わたしはもう四艘、持っている。アドリーの店で買った。……その一艘を、譲っていただきたい。払った値の、十倍で
 # speaker: eg_hazem
+# photo: eg_album_c020 # photo_caption: 「二十倍！」「君には聞いていない」
 二十倍！　……と言いたいが、いまは持ち合わせがない！
 # speaker: eg_rashid
 君には聞いていない
@@ -422,6 +427,7 @@ INCLUDE modules.ink
 四割で、ぼくが仲介を
 # speaker: eg_cairo_hotel_manager
 # reaction: heroine,exasperated,sweat
+# photo: eg_album_c023 # photo_caption: ロビーは競りの会場ではございません
 お客さま。当館のロビーは、競りの会場ではございません
 # speaker: narrator
 支配人の声は、ほとんど泣きそうだった。ラシードは、それ以上は言わなかった。棚の舟を、長いこと見ているだけだった。
@@ -550,6 +556,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: happy
 # voice: eg_cairo_bread_1_004
+# photo: eg_album_c029 # photo_caption: 中が、空っぽで
 ……おいしい。外がぱりっとして、中が、空っぽで
 # speaker: heroine
 # emotion: teasing
@@ -570,6 +577,7 @@ INCLUDE modules.ink
 # speaker: narrator
 今朝も、同じ時間に、同じ自転車のベルが鳴った。
 # speaker: narrator
+# photo: eg_album_c030 # photo_caption: 戸口で待つ朝
 {heroine_name}は、今日は戸口で待っていた。
 # speaker: heroine
 # emotion: smile
@@ -612,6 +620,7 @@ INCLUDE modules.ink
 # voice: eg_cairo_bread_2_006
 サイードさん
 # speaker: narrator
+# photo: eg_album_c031 # photo_caption: 「サイードだ」、パンが一枚多い
 {heroine_name}も、名乗った。サイードはうなずいただけだった。それでも、この前より一枚多く、彼女の皿にパンを置いていった。
 -> END
 
@@ -677,6 +686,7 @@ INCLUDE modules.ink
 # speaker: eg_said_baker
 ……もう、ない仕事場の
 # speaker: narrator
+# photo: eg_album_c034 # photo_caption: 「窯から、口まで」
 サイードは、少しだけ黙った。それから、籠のパンを一枚取って、印を指さした。
 # speaker: eg_said_baker
 舟の目だ。舟が、道を間違えないように
@@ -784,6 +794,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ロビーの扇風機の下で、{heroine_name}は手紙を広げていた。左に、竜骨の写し。右に、手帳に書き写したなぞなぞ。
 # speaker: narrator
+# photo: eg_album_c528 # photo_caption: 裏口から「サラーハは？　いない？　よし」
 裏口の戸が、細く開いた。
 # speaker: eg_hazem
 ……サラーハは？　いない？　よし
@@ -842,6 +853,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 それに、窯ってなんだよ。焼き物の窯？　ガラスの窯？　パンの窯？　カイロに窯がいくつあると思ってるんだ、ばあちゃん
 # speaker: narrator
+# photo: eg_album_c531 # photo_caption: 三本目の指を素通り
 彼は指を折って窯の種類を数えた。三本目で、何も気づかずに、次の指へ行った。
 # speaker: narrator
 # photo: eg_album_c532 # photo_caption: 灯りの消えた食堂の、パンの台
@@ -852,6 +864,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 待てよ。上り1は、ぼくは開けてない。腹の板が縫いつけてあって、開かなかったんだ
 # speaker: narrator
+# photo: eg_album_c533 # photo_caption: 舟へ行って、それた目
 ハーゼムの目が、彼女の膝の上の舟へ行った。それから、すぐにそれた。
 # speaker: eg_hazem
 ……なんでもない。今のは、なんでもない
@@ -904,6 +917,7 @@ INCLUDE modules.ink
 # speaker: narrator
 朝の食堂の、窓際の席。{heroine_name}は、パンの皿の横に、白い帆の舟を置いていた。
 # speaker: narrator
+# photo: eg_album_c536 # photo_caption: アイロンをかけ直したシャツ
 そこへ、ハーゼムが来た。シャツに、アイロンがかけ直してある。初めて会った日と同じくらい、ぴんとしていた。
 # speaker: eg_hazem
 おはよう！　朝ごはん、おごらせて。……宿代に入ってるのは知ってる。気持ちの上で
@@ -935,6 +949,7 @@ INCLUDE modules.ink
 # speaker: narrator
 帆の綱の端が、ただの固結びだった。舳先の目をなでた指先に、乾ききっていない黒い絵の具が、うっすら移っている。
 # speaker: narrator
+# photo: eg_album_c539 # photo_caption: 振り返らない背中
 戸口で、ハーゼムの足が止まっていた。振り返らない背中。
 # speaker: heroine
 # emotion: serious
@@ -994,6 +1009,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 ばあちゃんが、なんでこの一艘だけ縫いつけたのか、知りたかったんだ。……金のためだけじゃなくて、たぶん
 # speaker: narrator
+# photo: eg_album_c543 # photo_caption: 偽の舟を、ハーゼムの手に
 {heroine_name}は舟を取って、結び目を確かめた。それから、偽の舟を、ハーゼムの手に返した。
 # speaker: heroine
 # voice: eg_cairo_hazem_swap_010
@@ -1085,6 +1101,7 @@ INCLUDE modules.ink
 # speaker: narrator
 東の空が、白くなりはじめた。ピラミッドの肌に、最初の光が当たる。
 # speaker: narrator
+# photo: eg_album_c583 # photo_caption: 一枚ずつ、舳先の目
 パン屋の台に、焼きたてのパンが積まれていく。一枚ずつ、舳先の目。
 # speaker: narrator
 ハーゼムは、窯の前に立ったまま、まだ動けずにいた。
@@ -1108,6 +1125,7 @@ INCLUDE modules.ink
 # voice: eg_cairo_epilogue_024
 ふつうに書いてあったら、ハーゼムさん、読んだ？
 # speaker: eg_hazem
+# photo: eg_album_c585 # photo_caption: 「お茶、こぼしてた。たぶん、最初の行で」
 ……お茶、こぼしてた。たぶん、最初の行で
 {
 - cond("flag eg_cairo_swap_angry"):
@@ -1121,6 +1139,7 @@ INCLUDE modules.ink
     あの朝、先に言わせてくれたろ。……返してって言われる前に。あれがなかったら、今日、ここで顔を上げてない
 }
 # speaker: narrator
+# photo: eg_album_c586 # photo_caption: 「明日の朝、四時に来い」
 サイードが、へらの先で、窯の横の粉の袋を指した。
 # speaker: eg_said_baker
 明日の朝、四時に来い
@@ -1142,6 +1161,7 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 ナビーラ。きみのなぞなぞは、四十年かかった。……答えは、毎朝ここで焼けていたのか
 # speaker: narrator
+# photo: eg_album_c588 # photo_caption: 帳面のいちばん下の行
 サラーハが、帳面を開いた。ハーゼムの頁。几帳面な字の、いちばん下の空いた行に、ペンを当てる。
 # speaker: eg_salah
 返済の予定を、書き直します

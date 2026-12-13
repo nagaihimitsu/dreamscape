@@ -204,6 +204,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 # speaker: eg_raafat
 書類は、今も増えています。毎年
 # speaker: narrator
+# photo: eg_album_c228 # photo_caption: 床に落ちた冗談
 ラアファトの顔は、少しも笑っていなかった。彼女の冗談は、静かな部屋の床に、そのまま落ちた。
 # speaker: heroine
 # reaction: heroine,shy,sweat
@@ -308,6 +309,7 @@ description: 王のミイラの部屋で、静けさの番の人を笑わせて�
 # speaker: eg_raafat
 ……三千年たっても。引っ越しは、書類。……ありがとう
 # speaker: narrator
+# photo: eg_album_c234 # photo_caption: 入口の手前で、ぶふっ
 ラアファトは口の中で二回くり返すと、真面目な顔で建物へ戻っていった。入口の手前で、一度だけ、ぶふっと音がした。
 -> last
 

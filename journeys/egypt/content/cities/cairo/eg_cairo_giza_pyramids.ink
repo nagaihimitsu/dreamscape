@@ -89,6 +89,7 @@ INCLUDE modules.ink
     毎朝の、パン屋さん……！
 }
 # speaker: narrator
+# photo: eg_album_c552 # photo_caption: 「しまえ」
 台地の茶屋へ、パンを届ける途中らしかった。男は、布の上に並んだ舟を見て、足を止めた。それから、ハーゼムの手のナイフを見た。
 { cond("not seen eg_cairo_bread_2"):
     # speaker: eg_said_baker
@@ -114,6 +115,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 師匠……？　じいちゃんの、弟子……？
 # speaker: narrator
+# photo: eg_album_c554 # photo_caption: 焼き上がるまで、四十分
 サイードは答えなかった。籠を自転車から下ろし、砂の上に腰を下ろす。
 # speaker: eg_said_baker
 窯に、次の分を入れてきた。焼き上がるまで、四十分ある
@@ -197,6 +199,7 @@ wrong: 日誌に書かれていたのは、奴隷の名簿や隠し部屋の計�
 # speaker: eg_hazem
 四千五百年前の業務日誌……。ぼくの日誌より、ちゃんとしてる
 # speaker: eg_salah
+# photo: eg_album_c556 # photo_caption: 四千五百年前の業務日誌
 ハーゼム様は、日誌をつけておられない
 # speaker: eg_hazem
 だから、ちゃんとしてるって言ったんだよ
@@ -283,6 +286,7 @@ wrong: 戦いはピラミッドの足もとや台地の上ではなく、ナイ�
 # voice: eg_cairo_finale_battle_022
 今日の名刺は、何一？
 # speaker: eg_hazem
+# photo: eg_album_c558 # photo_caption: 「今日の名刺は、何一？」
 ……今日は、名刺、刷ってない
 # speaker: narrator
 サイードが、ちらりとハーゼムを見た。何も言わずに、目を戻す。
@@ -331,6 +335,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 # speaker: eg_said_baker
 焼き上がる。……行く
 # speaker: narrator
+# photo: eg_album_c560 # photo_caption: 坂の途中で、一度だけ振り返る
 サイードは籠を荷台に戻し、自転車を押した。茶屋に寄って、それから窯へ戻るらしい。坂の途中で一度だけ、振り返った。{heroine_name}の手の中の舟を。
 -> END
 
@@ -354,6 +359,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 # speaker: narrator
 自転車のベルが、坂の下へ遠ざかっていった。
 # speaker: narrator
+# photo: eg_album_c561 # photo_caption: 同じ色になった舟たち
 布の上の舟たちは、日を受けて、どれも同じ色になっていた。
 # speaker: heroine
 # emotion: serious
@@ -448,6 +454,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 # speaker: eg_hazem
 預かった？　……何を。毎朝、何を返すって
 # speaker: narrator
+# photo: eg_album_c568 # photo_caption: 崖の下の、細い煙
 誰も答えなかった。崖の下の町で、どこかの煙突から、細い煙が上っていた。
 { cond("done eg_cairo_main_gem_battle"):
     # speaker: heroine

@@ -51,9 +51,11 @@ INCLUDE modules.ink
     # speaker: eg_tarek
     昨日の夜、書き直しました。……ご予約は車だけなので、わたしの口の分は、料金に入っていません。どうぞ、読んでください
     # speaker: narrator
+    # photo: eg_album_c157 # photo_caption: 同じ番号の束が、もう一つ
     そう言う彼の手には、同じ番号の束が、もう一つ残っていた。
 - else:
     # speaker: narrator
+    # photo: eg_album_c158 # photo_caption: おあいこ
     宿の入口で、支配人が手を振っていた。ターレクは、深く頭を下げて応える。
     # speaker: eg_tarek
     会社の車です。……正直に申し上げます。一人でお客さまを案内するのは、今日が初めてです
@@ -65,6 +67,7 @@ INCLUDE modules.ink
     ……おあいこ。カードに書いておきます
 }
 # speaker: narrator
+# photo: eg_album_c159 # photo_caption: ルームミラーを三度
 車に乗ると、ターレクはルームミラーの角度を三度直した。
 -> END
 
@@ -78,6 +81,7 @@ INCLUDE modules.ink
 # speaker: narrator
 車は川を渡り、南へ向かった。
 # speaker: narrator
+# photo: eg_album_c160 # photo_caption: 赤信号ごとに一枚
 赤信号のたびに、ターレクは膝の上のカードを一枚めくった。
 # speaker: eg_tarek
 カード三番。メンフィスは、カイロの南、およそ二十キロ。ナイルの西の岸にありました
@@ -143,6 +147,7 @@ INCLUDE modules.ink
     # speaker: eg_tarek
     カード七番から十二番が、メンフィスです。……どうぞ
     # speaker: narrator
+    # photo: eg_album_c161 # photo_caption: 料金に入っていない分
     そう言って、ターレクは一歩下がった。下がったのに、目が中の方から離れない。
     # speaker: heroine
     # emotion: teasing
@@ -229,6 +234,7 @@ INCLUDE modules.ink
     手元のカードの十二番を見ると、最初の一語は Memphis ではなく、Egypt だった。
 - else:
     # speaker: narrator
+    # photo: eg_album_c164 # photo_caption: Memphis ではなく、Egypt
     カードの文字が、こちらからも見えた。最初の一語は Memphis ではなく、Egypt だった。
 }
 # speaker: narrator
@@ -269,6 +275,7 @@ INCLUDE modules.ink
 # speaker: narrator
 それきり、ターレクは黙った。信号のない道なのに、彼は何度か、膝の上の束をめくり返していた。
 # speaker: narrator
+# photo: eg_album_c167 # photo_caption: 十二番のあたりで止まる指
 同じ所で、指が止まる。十二番のあたりだった。
 # speaker: narrator
 {heroine_name}が、こちらにだけ聞こえる声で言った。
@@ -300,6 +307,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 ……それは、カードにありません
 # speaker: narrator
+# photo: eg_album_c169 # photo_caption: 一人で束を見下ろす
 車の横まで来ると、ターレクは少し離れて、一人でカードの束を見下ろしていた。輪ゴムを外して、また掛けて。
 # speaker: heroine
 # voice: eg_cairo_tour_dahshur_to_car_003
@@ -335,6 +343,7 @@ INCLUDE modules.ink
     # speaker: eg_tarek
     ……ありがとうございます
     # speaker: narrator
+    # photo: eg_album_c171 # photo_caption: 少し得意で、少し照れて
     戻ってきた彼女は、少しだけ得意そうで、少しだけ照れていた。
 * [「言わないでおこう。たぶん、もう気づいてる」 # option: let_him]
     # speaker: heroine
@@ -403,6 +412,7 @@ INCLUDE modules.ink
 # sources: none
 # background: default_scene
 # speaker: narrator
+# photo: eg_album_c173 # photo_caption: How was my tour?
 宿が近づくと、ターレクはカードの束を、助手席に置いた。
 # speaker: eg_tarek
 最後に一つだけ、英語で聞いてもいいですか。社長に、必ず聞けと言われています
@@ -431,6 +441,7 @@ How was my tour?
     ふふ。じゃあ、降りてから考えます
 -
 # speaker: narrator
+# photo: eg_album_c174 # photo_caption: 星を聞かずに
 宿の前で車を降りると、ターレクは深く頭を下げた。評価の星がいくつになるのか、彼は聞かないまま帰っていった。
 # speaker: heroine
 # voice: eg_cairo_tour_dahshur_back_car_004
