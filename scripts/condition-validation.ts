@@ -14,7 +14,7 @@ import { WALK_MODE_ID } from "../src/content/transport-schemas";
 export type ConditionContent = {
   /** Journeys in catalog order; each one's cities in travel order. */
   journeys: readonly { id: string; cities: readonly { id: string }[]; transportModes: readonly { id: string }[]; startWeekday?: number }[];
-  /** `roundTripCityId`: the city of its round trip (行き来できる都市; 2026-11-29), whose records it may read as an earlier city's. */
+  /** `roundTripCityId`: the city of its round trip (行き来できる都市), whose records it may read as an earlier city's. */
   cities: readonly { id: string; roundTripCityId?: string }[];
   /**
    * The observations (`::: observation`; docs/17 stage 3c-2). `opened`: a scene opens it (`# observe:`); one no scene opens finds no
@@ -37,18 +37,18 @@ export type ConditionContent = {
   people?: readonly { id: string; cityId: string }[];
   namedConditions?: Readonly<Record<string, Condition>>;
   /**
-   * The clues (tourism/catalog.json; 2026-11-18) and the cities of the scenes that give them (`heardIn`: `# clue:`, `# on_done:
+   * The clues (tourism/catalog.json) and the cities of the scenes that give them (`heardIn`: `# clue:`, `# on_done:
    * clue`): a clue comes first in the earliest of those cities and of its observation's when a scene opens it; a clue no
    * scene gives belongs to its observation's city.
    */
   clues?: readonly { id: string; landmarkId: string; heardIn?: readonly string[] }[];
-  /** The tours (tour design stage 2a) and their offers, read by `tour <tour> by <offer>` (2026-11-26). */
+  /** The tours (tour design stage 2a) and their offers, read by `tour <tour> by <offer>`. */
   tours?: readonly { id: string; cityId: string; offers: readonly { id: string }[] }[];
-  /** The outfits of the shops (shop/catalog.json), read by `outfit <outfit>` (2026-11-26). */
+  /** The outfits of the shops (shop/catalog.json), read by `outfit <outfit>`. */
   outfits?: readonly string[];
   /** The counts the scenes add to (`# on_done: count <name>`; docs/17 stage 2b), read by `count <name> >= N`. */
   counts?: readonly string[];
-  /** The SNS posts (cities/<city>/posts.ink; 2026-11-26) and their comments' IDs, read by `liked <post>` and `comment <post>.<comment>`. */
+  /** The SNS posts (cities/<city>/posts.ink) and their comments' IDs, read by `liked <post>` and `comment <post>.<comment>`. */
   snsPosts?: readonly { id: string; cityId: string; commentIds: readonly string[] }[];
 };
 /** Something that carries conditions, with the city where they are checked. */
@@ -212,7 +212,7 @@ export type ConditionWarning = {
 /**
  * A scene's condition (an inserted scene's `# when:`, a choice's `# requires:`, a `cond()`) that reads `clue <ID>`
  * of a clue no scene gives (`# clue:`, `# on_done: clue`) and no observation finds (no scene opens its observation): it never
- * holds (4.2, 2026-11-18; a warning). A map condition reading such a clue stops instead: its city has no way to clear it
+ * holds (4.2; a warning). A map condition reading such a clue stops instead: its city has no way to clear it
  * (progression-check.ts). `landmarks` tells the observations a scene opens.
  */
 export function unfindableClueConditionWarnings(content: Pick<ConditionContent, "clues" | "landmarks">, owners: readonly ConditionOwner[]): ConditionWarning[] {
@@ -260,7 +260,7 @@ function calendarWarnings(content: ConditionContent, owners: readonly ConditionO
 /**
  * Time, rides and money change on the way to a scene the map starts: the map lists it by the state before the trip, and the
  * scene it sets out for starts on arrival without reading it again (its occasion decides it).
- * Checked 2026-11-23: a day-only date left for just before 18:00 started in the evening.
+ * So a day-only date left for just before 18:00 starts in the evening.
  */
 /**
  * Whether the trip to a map scene can turn the leaf true (`toTrue`) or false. The trip only moves the clock on

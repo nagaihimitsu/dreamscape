@@ -9,7 +9,7 @@ import {
  * `parasol_search` (a skin of `search`): Hawa Mahal's upper floor, a lattice window over the old city's street. Looking
  * down, the street is full of round umbrellas and parasols: five stalls on each pavement, three people walking with them,
  * a cow, an auto-rickshaw and a cycle-rickshaw. Three rounds, the three things the heroine later tells the vegetable
- * seller she saw (2026-11-13 playtest), each a different kind of looking (round 3, 2026-11-14: 「難しく、楽しく」):
+ * seller she saw, each a different kind of looking (2026-11-14: 「難しく、楽しく」):
  * compare — her old parasol (the tag's `at`: left, middle or right on the near pavement; two other old parasols and two
  * other vegetable stalls make the player look at both clues); watch — the customer arguing with her over the price, whose
  * argument comes in bursts (arms up and the ₹! burst) while three others throw an arm or both up about them, two of them
@@ -23,7 +23,7 @@ import {
  * skilled ones, under 1 in 10 careless ones). Nothing is random (the seed only shuffles which other stall stands where
  * and who does what); the street claims nothing about the place (an ordinary street from above).
  *
- * The practice (2026-11-16: shorter and simpler than the real look, never its preview) is a look of its own (`warmup`):
+ * The practice (2026-11-16 user decision: shorter and simpler than the real look, never its preview) is a look of its own (`warmup`):
  * one round, four plain umbrellas of different colours on the far pavement, the blue one to find (about a second; not
  * found within 4 s, she points it out). It teaches the tap and 「どこ？」 only: no old parasols, no customers, no
  * children, and nothing of the real look's places (its finds are all on the near side).
@@ -81,7 +81,7 @@ export const parasolSearch = defineMiniGame({
   art: [],
   artSlots: [
     { id: "street", kind: "backdrop", labelJa: "格子の窓から真下に見下ろす旧市街の通り（上から、向かいの店先・歩道・車道・手前の歩道。傘・屋台・人・子どもはゲームが描くので描かない。窓はおよそ 4:5 の縦長で、横長の絵は左右が切れる）" },
-    // The street's things from above (2026-12-02: the parts sheets ⑥〜⑨). Each slot left empty keeps the drawn one.
+    // The street's things from above (the parts sheets ⑥〜⑨). Each slot left empty keeps the drawn one.
     ...PARASOL_CANOPY_ART.map((kind) => ({ id: `canopy_${kind}`, kind: "sprite" as const, labelJa: `${CANOPY_ART_JA[kind]}を真上から（8本の骨の丸い傘だけ。背景は透明、正方形の絵いっぱい）` })),
     ...PARASOL_STALL_ART.map((ware) => ({ id: `stall_${ware}`, kind: "sprite" as const, labelJa: `${STALL_ART_JA[ware]}の屋台の布と品を真上から（横長、左右2つの山。背景は透明）` })),
     { id: "seller", kind: "sprite", labelJa: "ガウラを真上から、あぐらで座る（赤いサリーの端を白髪にかける。背景は透明、正方形に近い）" },

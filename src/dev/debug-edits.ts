@@ -16,8 +16,8 @@ import { clockText, debugDayRange, debugRomanceStages, debugTimeRange, type Debu
 import { cityDateSceneIds, cityFinaleSceneId, finishMapScene, landmarkOfMapScene, withClues } from "./scenario-builders";
 
 /**
- * Debug's changes to a game state (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」; 2026-11-16
- * 恋の段階; 2026-11-18 the clues heard in conversation): the story flags a scene opens with or the running Debug game has, the
+ * Debug's changes to a game state (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」; also
+ * 恋の段階 and the clues heard in conversation): the story flags a scene opens with or the running Debug game has, the
  * clues a scene opens with, free time's clock, and the romance stage. Debug
  * only: what they give is never reached in play this way, but every result is a state the save's own check accepts
  * (validateGameState), so the game goes on from it with its real rules. Each throws a message for the person when it cannot
@@ -81,13 +81,13 @@ export function withDebugFlags(state: GameState, ids: readonly string[]): GameSt
   return validateGameState({ ...state, storyProgress: { ...state.storyProgress, flags: [...state.storyProgress.flags, ...added] } });
 }
 
-/** A clue a scene gives (`# clue:`, `# on_done: clue`; 2026-11-18) with its card's title. */
+/** A clue a scene gives (`# clue:`, `# on_done: clue`) with its card's title. */
 export type DebugClue = { id: string; titleJa: string };
 /** The clues of one city of a journey (the city whose scene gives them). */
 export type DebugClueGroup = { cityId: string; nameJa: string; clues: DebugClue[] };
 
 /**
- * The clues Debug offers for a city (2026-11-18; the scene picker's 「手がかりを得たことにする」, a launch URL's `clues`): those of
+ * The clues Debug offers for a city (the scene picker's 「手がかりを得たことにする」, a launch URL's `clues`): those of
  * the city's journey that some scene gives in conversation. The save check keeps such a clue without a scene that opens its
  * observation (clueRecordAllowed with no scene started); a clue an observation finds is found by opening the observation, in Debug too.
  * Grouped by the city whose scene gives it (the journey's first), in the journey's order, the tourism catalog's order within one.

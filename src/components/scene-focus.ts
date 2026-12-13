@@ -12,7 +12,7 @@
  * of styles.css while the focus is visible.
  *
  * The ring of a focus moved by the page shows only once a key has been pressed
- * (`:focus-visible` as for the keyboard; 2026-11-13). Before any key (a page
+ * (`:focus-visible` as for the keyboard). Before any key (a page
  * just loaded, which the browser may count as keyboard use) and after a pointer
  * press (Safari does not focus a tapped button, so it may show it), the target
  * is marked `data-quiet-focus` until it loses the focus, and the ring stays

@@ -12,7 +12,7 @@ import { t } from "../../i18n";
 // up, and then she psyches herself up, bobbing on the third step in time (いち、にの…), holds on the bob she would go on
 // (another beat that does not come), and on the next leaps two steps down onto the gold step (the climax).
 // A far-off tap still tells its side: spread while she is still up the stairs (early), or after she has passed (late).
-// Practice (its `warmup` key, 2026-11-16) is a walk of its own, short and plain, never a rehearsal of this one
+// Practice (its `warmup` key) is a walk of its own, short and plain, never a rehearsal of this one
 // (CLOTH_WARMUP_PLAN): from the second step she comes down three steady steps onto the gold step and on, with wider
 // windows; no stop, no boy, no freeze, no feint, no bobs, no leap. Nothing is random: the same walk every time. Pure.
 

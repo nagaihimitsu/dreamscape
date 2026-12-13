@@ -1,10 +1,10 @@
 import { LEAVE_WHO, readTogether, RESERVED_SPEAKERS } from "../src/content/tags";
 import { withoutComments } from "./place-files";
 
-// content:build's check of the people a line names (2026-11-11): a line's `# speaker:` is narrator,
+// content:build's check of the people a line names: a line's `# speaker:` is narrator,
 // heroine, player or enemy, or the ID of a person of progression/story.json people; a line's
-// `# leave:` (2026-11-13) is heroine, enemy or such a person, and so is each of the two of a line's
-// `# together:` (2026-11-15; enemy or a person). Read from the Ink source (statically, so a line in a
+// `# leave:` is heroine, enemy or such a person, and so is each of the two of a line's
+// `# together:` (enemy or a person). Read from the Ink source (statically, so a line in a
 // branch no walk takes is checked too), with the knot named.
 // Light module (no content loading): unit tests use it directly.
 

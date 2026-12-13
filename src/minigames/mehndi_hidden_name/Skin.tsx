@@ -19,12 +19,12 @@ import { t } from "../../i18n";
 // The hidden name's field (a search skin): her right palm held out in the night, in 3D (palm3d.ts, three.js; the user's
 // decision of 2026-12-02), its henna painted after the album's photos of that night (pattern.ts), dim; where the lamp is
 // held (a small soft-edged pool of its own light that flickers a little), the letters come out, and at one place, writing
-// that pretends to be pattern. Round 3 (2026-11-14) made the look a hunt: the pool is small, so the palm must be
+// that pretends to be pattern. The look is a hunt: the pool is small, so the palm must be
 // explored; the real writing catches the light now and then (a glint, the tell); and her hand is the hot and cold: with
 // the lamp near the writing her fingers curl in and she teases once (「ふふ……どうかな」: she knows what is written), or, in
 // the branch where she does not know (FARHANA), she leans in (「ん？　そこ、何か……」); the lamp held long on another
-// place, 「そこ、じっと見すぎ」 once. Round 4's letter-like decorations (2026-11-17) were taken out on 2026-12-02 (the
-// user: 「偽の名前は消していいです」): the writing alone is letters, lit only. It is pointed at on its letters too (its box),
+// place, 「そこ、じっと見すぎ」 once. There are no letter-like decorations (2026-12-02 user decision
+// 「偽の名前は消していいです」): the writing alone is letters, lit only. It is pointed at on its letters too (its box),
 // not only near its place. Drag to move the lamp (it rides a little above a finger, so the
 // finger does not hide what it lights), tap to point. A wrong place: her word by it, her teasing face and a
 // dashed ring (the look goes on); her words follow the wrong places pointed at (the dashed rings): at the second she warns, and from the third on she only hints the area (a dotted ring round it for a moment,
@@ -52,7 +52,7 @@ const DRAG_PX = 10;
 /** A finger's lamp rides this far above it (px). */
 const FINGER_LIFT_PX = 52;
 /**
- * What a lifted finger points at (2026-11-14 playtest: a finger held still to light what was above it, then lifted, pointed
+ * What a lifted finger points at (so a finger held still to light what is above it, then lifted, does not point
  * at the place under the finger): a finger that holds the lamp still over a place for AIM_MS aims at what is lit (a ring
  * and 「離すと、ここ」), and lifting it points there; a tap (lifted sooner, not moved) points under the finger, and the lamp
  * goes there; a drag, or a still finger whose lamp lit no place, points at nothing. A finger's lamp shows LAMP_SHOW_MS after
@@ -354,7 +354,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
       play.current.vibrate("success");
       kitRef.current.juice.hitStop(FOUND_STOP_MS);
       kitRef.current.juice.burst(writingRing.current, "star", 0.9);
-      // Her surprise always shows at the find (over a hot-and-cold word or a tease just before: 2026-11-14 playtest).
+      // Her surprise always shows at the find (over a hot-and-cold word or a tease just before).
       kitRef.current.react("surprise", undefined, { over: true });
     } else wrong({ spot: last, mark }, mehndiWrongRings(params.target, view.searched, pointedAt, marks).length);
   }, [searches]); // each place pointed at once
@@ -377,7 +377,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
   /**
    * Where a pointer's lamp is (in the palm's share): a finger's rides above it, so the finger does not hide what it lights,
    * and follows a finger that runs on below the palm (the finger's own place is not held at the palm's lower edge:
-   * 2026-11-17 review, on a 320 × 568 phone the lamp stopped 52px above that edge and never came down to the wrist). The
+   * on a 320 × 568 phone the lamp would stop 52px above that edge and never come down to the wrist). The
    * lamp itself stays on the palm (`place`).
    */
   const lampOf = (event: PointerEvent<HTMLDivElement>, box: HTMLDivElement) => {

@@ -77,7 +77,7 @@ export const citySchema = z
   })
   .strict();
 /**
- * The levels of the difficulty (2026-11-19): how tight money is. In their own file (difficulty-names.ts), which the title
+ * The levels of the difficulty: how tight money is. In their own file (difficulty-names.ts), which the title
  * reads before the game's files. (The quizzes' English levels went with the Japanese-only quizzes: docs/16 stage 4b.)
  */
 export { ECONOMY_LEVELS, type EconomyLevel };
@@ -119,7 +119,7 @@ export const presentationSchema = z
             y: z.number().min(0).max(100),
           }).strict().optional(),
           /**
-           * Where the background is (optional, 2026-11-13): a place on a city map of the same journey (`placeId`; named as
+           * Where the background is (optional): a place on a city map of the same journey (`placeId`; named as
            * the screens name it, the hotel 「ホテル」) or a place not on the map (`placeJa`). While a story scene
            * shows the background, the header's place plate names it (src/features/journey/travel-labels.ts hudPlaceName).
            */
@@ -224,7 +224,7 @@ export const sceneQuestionSchema = quizQuestionSchema.extend({
     "（Reveal region exceeds image bounds）",
   ).optional(),
   /**
-   * The photo of the reveal (2026-11-30): one of a landmark's observation photos (its imageAssetId and
+   * The photo of the reveal: one of a landmark's observation photos (its imageAssetId and
    * observationImageAssetIds; content:build checks it), only with a revealRegion. Without it, the landmark's imageAssetId.
    */
   revealImageAssetId: id.optional(),

@@ -76,7 +76,7 @@
 }
 /* The expanded map (§3.5): the shared title band with 「× 閉じる」 (ModalTitle) across its top, then a scroll area with
    the map (sticky at its top), the legend, 「地点を名前で探す」 and the 「選んだ行き先」 slot, and in free time the bar of the
-   selection pinned at its foot (its way and 「行く」 or 「休む」: always in reach, 2026-11-14 the UI audit). */
+   selection pinned at its foot (its way and 「行く」 or 「休む」: always in reach). */
 dialog.modal.travel-map-modal {
   /* The wide dialog (.is-wide); only its body scrolls. */
   overflow: hidden;

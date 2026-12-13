@@ -103,7 +103,7 @@ export type ContentTree = {
   extraJourneyFolders?: Readonly<Record<string, string>>;
   files: ReadonlyMap<string, Buffer | null>;
   /**
-   * The voices recorded up to a name the player sets (2026-11-17): voice ID → what each says, from each journey's
+   * The voices recorded up to a name the player sets: voice ID → what each says, from each journey's
    * journeys/<journeyId>/authoring/voice/recorded.json (`spoken`; spokenUpToName). content:build lets only such a
    * voice's `# voice:` stand on a line with a name (voice-files.ts checkVoiceTags). Read with the tree, so a check of
    * the tree (and of a tree changed in memory) has it; a copy of content/ without these files has none.

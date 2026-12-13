@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineMiniGame } from "../contract";
 
 /**
- * `rooftop_chase` (a skin of `cue_tap`): the roofs of Khan el-Khalili at dusk (the Egypt remake, 2026-12-07). Musa, the debt
+ * `rooftop_chase` (a skin of `cue_tap`): the roofs of Khan el-Khalili at dusk. Musa, the debt
  * collector's nephew (polite, persistent), has seen the carved boat the heroine carries and comes after it; she leads across
  * the roofs and the player runs beside her. The small gaps are hopped as they come; the one jump the player makes is at
  * the last, widest gap over the lantern-lit alley, with one tap as the front foot reaches the dashed line at the edge:

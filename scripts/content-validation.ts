@@ -141,8 +141,8 @@ function checkPublishedSources(sources: ContentSources): void {
 }
 
 /**
- * No source is checked on a day still to come (AGENTS.md 「出典や確認日を捏造しない」; 2026-11-30: any valid date passed,
- * 2099-12-31 too). A day ahead of the build's own (UTC) is allowed, as a writer east of it may already be on the next
+ * No source is checked on a day still to come (AGENTS.md 「出典や確認日を捏造しない」).
+ * A day ahead of the build's own (UTC) is allowed, as a writer east of it may already be on the next
  * day. Every `checkedAt` of every JSON file (sources, images, sounds, ledgers), the sample's included. `today` is the
  * build's day (YYYY-MM-DD) by default.
  */
@@ -230,7 +230,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const sceneData = parseCatalog(sceneDataCatalogSchema, "scenes/catalog.json");
   unique(sceneData.scenes.map((scene) => scene.id), "scene JSON ID");
   const tourism = parseCatalog(tourismCatalogSchema, "tourism/catalog.json");
-  // The items (an encounter is a scene of a place file, read from the scene table: the JSON form was removed on 2026-12-07, docs/17 stage 1).
+  // The items (an encounter is a scene of a place file, read from the scene table; docs/17 stage 1).
   const encounterCatalog = parseCatalog(encounterCatalogSchema, "encounters/catalog.json");
   const responseProfiles = parseCatalog(responseProfileCatalogSchema, "romance/response_profiles.json").profiles;
   unique(responseProfiles.map((profile) => profile.id), "response profile ID");
@@ -310,9 +310,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     emotions: presentation.emotions,
     sceneIds: wardrobeSceneIds,
   });
-  // The poses' face frames for the small round face, from the moving pictures' eyes (2026-11-20; face-frames.ts).
+  // The poses' face frames for the small round face, from the moving pictures' eyes (face-frames.ts).
   const facedCharacters = withFaceFrames(sources.catalogs["presentation/characters.json"]?.value, publicFiles);
-  // Free time's shops and the outfits they sell (optional; 2026-11-20): each outfit shows a heroine costume that has its
+  // Free time's shops and the outfits they sell (optional): each outfit shows a heroine costume that has its
   // pictures, each shop is in a city (one shop per city) and sells outfits of the catalog.
   const shopCatalog = parseCatalog(shopCatalogSchema, "shop/catalog.json");
   unique(shopCatalog.outfits.map((outfit) => outfit.id), "outfit ID", entryFiles("shop/catalog.json", "outfits"));
@@ -383,7 +383,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         `出典のある写真なら、tourism/catalog.json に登録して backdropAssetId で指定します` +
         `（City backdrop image is not listed as own artwork of its journey: ${imagePath}）`);
   });
-  // Its moving version (backdropVideoPath, 2026-11-25): a movie the city's own journey serves, over the artwork it starts from.
+  // Its moving version (backdropVideoPath): a movie the city's own journey serves, over the artwork it starts from.
   cities.forEach((item, index) => {
     const videoPath = item.backdropVideoPath;
     if (videoPath === undefined) return;
@@ -405,7 +405,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       if (place.photoAssetId && !tourism.assets.some((asset) => asset.id === place.photoAssetId))
         throw new Error(`Unknown travel place photo asset: ${travelFile} places["${place.id}"] photoAssetId ` +
           `"${place.photoAssetId}" is not an asset of tourism/catalog.json; use the ID of a registered tourism photo or remove the field`);
-  // So do the photos of 「待機」's, the tour's and the shop's cards (2026-11-25).
+  // So do the photos of 「待機」's, the tour's and the shop's cards.
   const unknownCardPhoto = (where: string, field: string, assetId: string | undefined) => {
     if (assetId && !tourism.assets.some((asset) => asset.id === assetId))
       throw new Error(`カードの写真がありません：${where} の ${field} "${assetId}" は tourism/catalog.json に登録された写真ではありません` +
@@ -428,44 +428,44 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   for (const word of localWords)
     if (word.cityId !== undefined && !cities.some((item) => item.id === word.cityId))
       throw new Error(`Unknown local word city: ${word.id}/${word.cityId}`);
-  // The album's illustrations (2026-11-11): the files of each journey's photos/album/ (or its cities'), the ID their file name.
+  // The album's illustrations: the files of each journey's photos/album/ (or its cities'), the ID their file name.
   const albumImages = albumImagesOf(sources);
-  // 旅の図鑑's terms (optional; 2026-11-13): a line's # term: names one of its journey's (checkTermTags below).
+  // 旅の図鑑's terms (optional): a line's # term: names one of its journey's (checkTermTags below).
   const glossaryTerms = glossaryTermsOf(sources, parseCatalog(glossaryCatalogSchema, "glossary/terms.json").terms,
     new Set(tourism.assets.map((asset) => asset.id)));
   const termJourneys = new Map(glossaryTerms.map((term) => [term.id, term.journeyId]));
-  // 旅の展示室's exhibits (optional; 2026-12-13): a line's # exhibit: names one of its journey's (checkExhibitTags below).
+  // 旅の展示室's exhibits (optional): a line's # exhibit: names one of its journey's (checkExhibitTags below).
   const exhibits = exhibitsOf(sources, parseCatalog(exhibitCatalogSchema, "gallery/exhibits.json").exhibits,
     new Set(tourism.assets.map((asset) => asset.id)));
   const exhibitJourneys = new Map(exhibits.map((exhibit) => [exhibit.id, exhibit.journeyId]));
-  // An outfit's 旅の図鑑 terms (optional; 2026-11-21, several since 2026-11-25) go in 旅の図鑑 as it is bought: terms of a
+  // An outfit's 旅の図鑑 terms (optional; one or several) go in 旅の図鑑 as it is bought: terms of a
   // glossary/terms.json (of the outfit's own journey: content-ownership.ts).
   for (const outfit of shopCatalog.outfits)
     for (const termId of outfit.termIds ?? [])
       if (!termJourneys.has(termId))
         throw new Error(`服の旅の図鑑の言葉がありません：shop/catalog.json の outfits "${outfit.id}" の termIds の "${termId}" が、` +
           `この旅行編の glossary/terms.json にありません。先に terms に書いてください（Unknown outfit term: ${outfit.id}/${termId}）`);
-  // The mini-games' pictures (2026-11-13): the files each layer serves at assets/minigames/, the ID their file name; an art
+  // The mini-games' pictures: the files each layer serves at assets/minigames/, the ID their file name; an art
   // slot names one of them or a tourism photo by its ID, so no ID is both.
   const miniGameArt = miniGameArtOf(sources);
   for (const image of miniGameArt)
     if (tourism.assets.some((asset) => asset.id === image.id))
       throw new Error(`ミニゲームの絵と観光写真のIDが同じです：${image.id}。art.<枠> はどちらも ID で名指すので、ミニゲームの絵のファイル名を変えてください` +
         `（Mini-game art ID is also a tourism asset ID: ${image.id}）。`);
-  // The voices of lines (2026-11-12): the files of each journey's public/assets/voice/, the ID their file name.
+  // The voices of lines: the files of each journey's public/assets/voice/, the ID their file name.
   const voiceFiles = voiceFilesOf(sources);
-  // A manifest's voiceCredits (2026-11-13) credits voices its journey has.
+  // A manifest's voiceCredits credits voices its journey has.
   checkVoiceCredits(sources.manifests.map((manifest) => ({ ...manifest, file: displayPath(root, manifest.file) })), voiceFiles);
-  // The sound effects (2026-11-12): each layer's presentation/sounds.json against its public/assets/se/ (sound-files.ts).
+  // The sound effects: each layer's presentation/sounds.json against its public/assets/se/ (sound-files.ts).
   const sounds = soundRegistry(sources);
   // A journey's transport mode may name its ride's sound (`se`): a shared sound or one of that journey's own.
   for (const mode of transportModeSounds(sources)) {
     const problem = soundUseProblem(mode.id, mode.journeyId, sounds, `${displayPath(root, mode.file)} の transportModes "${mode.modeId}" の se "${mode.id}"`);
     if (problem) throw new Error(problem);
   }
-  // The background music (2026-11-12): each layer's presentation/music.json against its public/assets/bgm/ and its play (music-files.ts).
+  // The background music: each layer's presentation/music.json against its public/assets/bgm/ and its play (music-files.ts).
   const music = musicRegistry(sources);
-  // The ambience (2026-11-13): each layer's presentation/ambience.json against its public/assets/ambience/ and its play (ambience-files.ts).
+  // The ambience: each layer's presentation/ambience.json against its public/assets/ambience/ and its play (ambience-files.ts).
   const ambience = ambienceRegistry(sources);
   const context: TagContext = {
     backgroundIds: Object.keys(presentation.backgrounds),
@@ -490,37 +490,37 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const storyConditionTexts: Record<string, string[]> = {};
   /** The contexts the cities' epilogues were walked with (8 each: every romance stage, before and after 交際開始). */
   let epilogueScenarios = 0;
-  // A line's # speaker: <person ID> names a person of progression/story.json people (2026-11-11).
+  // A line's # speaker: <person ID> names a person of progression/story.json people.
   const declaredPeople = new Set(storyStateCatalog.people.map((person) => person.id));
   // Each item's journey (its city's) and its lines' count, for a line's # item_show: and # item_out: (scene-effect-tags.ts).
   const storySceneItems = sceneItems(encounterCatalog.items, sources.cities);
   for (const { id, file, layer: storyLayer, source: authored } of sources.storyFiles) {
     withContext(file, () => checkSpeakerPeople(authored, declaredPeople));
-    // A line's # photo: and # recall: name an album image of the story's own journey (2026-11-11).
+    // A line's # photo: and # recall: name an album image of the story's own journey.
     const journeyLayerOfStory = sources.layers.find((item) => item.id === storyLayer)!;
     withContext(file, () => checkAlbumTags(authored, storyLayer, albumImages, albumFolderPath(sources, journeyLayerOfStory)));
     // A # minigame:'s art.<slot> names a picture of the story's own journey or the root (docs/13 2.12).
     withContext(file, () => checkMiniGameArtTags(authored, storyLayer, miniGameArt));
-    // A line's # voice: names a recording of the story's own journey (2026-11-12), never on a line with a name the
-    // player sets but for a clip recorded up to the name (2026-11-17).
+    // A line's # voice: names a recording of the story's own journey, never on a line with a name the
+    // player sets but for a clip recorded up to the name.
     withContext(file, () => checkVoiceTags(authored, storyLayer, voiceFiles, voiceFolderPath(sources, journeyLayerOfStory), untilName,
       sources.tree.unreadableVoiceRecords));
-    // A line's # se: names a shared sound or one of the story's own journey (2026-11-12).
+    // A line's # se: names a shared sound or one of the story's own journey.
     withContext(file, () => checkSoundTags(authored, storyLayer, sounds));
-    // A line's # bgm: names a shared track or one of the story's own journey, or stop or default (2026-11-12).
+    // A line's # bgm: names a shared track or one of the story's own journey, or stop or default.
     withContext(file, () => checkBgmTags(authored, storyLayer, music.tracks));
-    // A line's # ambience: names a shared ambience track or one of the story's own journey, or stop or default (2026-11-13).
+    // A line's # ambience: names a shared ambience track or one of the story's own journey, or stop or default.
     withContext(file, () => checkAmbienceTags(authored, storyLayer, ambience.tracks));
     // A line's # item_show: and # item_out: name an item of the story's own journey (# item_out:'s number one of its
-    // lines); # weather: and # tint: their own values (2026-11-13, 2026-11-15).
+    // lines); # weather: and # tint: their own values.
     withContext(file, () => checkSceneEffectTags(authored, storyLayer, storySceneItems));
-    // A line's # term: names a 旅の図鑑 term of the story's own journey (2026-11-13).
+    // A line's # term: names a 旅の図鑑 term of the story's own journey.
     withContext(file, () => checkTermTags(authored, storyLayer, termJourneys));
-    // A line's # exhibit: names a 旅の展示室 exhibit of the story's own journey, its # exhibit_focus: a part of its picture (2026-12-13).
+    // A line's # exhibit: names a 旅の展示室 exhibit of the story's own journey, its # exhibit_focus: a part of its picture.
     withContext(file, () => checkExhibitTags(authored, storyLayer, exhibitJourneys));
-    // A line's # em: and # em_shake: name a word of its own text (2026-11-13).
+    // A line's # em: and # em_shake: name a word of its own text.
     withContext(file, () => checkEmphasisTags(authored));
-    // A line's # translation: is written on a # letter: line (2026-11-15; a choice has none: docs/16 stage 4b-3).
+    // A line's # translation: is written on a # letter: line (a choice has none: docs/16 stage 4b-3).
     withContext(file, () => checkTranslationTags(authored));
     // The place file's source with its heads blanked (compiled with the game's modules.ink, which declares cond).
     const source = placeFiles.get(id)!.source;
@@ -601,7 +601,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     placeEntries.push(...read.map((item) => item.entry));
     sceneNotes.push(...scenePlacementWarnings(read.map((item) => item.entry), storyLabel(file.storyId), folderCityId));
   }
-  // A shop's scenes and the outfits scenes give (2026-11-26; shop-scenes.ts).
+  // A shop's scenes and the outfits scenes give (shop-scenes.ts).
   const shopProblems = shopSceneErrors(placeEntries, {
     shops: shopCatalog.shops, outfits: shopCatalog.outfits.map((outfit) => outfit.id),
     journeyOf: (cityId) => journeyCatalog.journeys.find((item) => item.cities.some((city) => city.id === cityId))?.id,
@@ -667,7 +667,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     items: itemCities, flags: new Set(storyStateCatalog.flags.map((flag) => flag.id)),
     people: new Set(storyStateCatalog.people.map((person) => person.id)), memories: new Set(Object.keys(presentation.memories)),
     profiles: new Set(responseProfiles.map((profile) => profile.id)),
-    // A clue's journey: its observation's city's (# clue:, # on_done: clue; 2026-11-18).
+    // A clue's journey: its observation's city's (# clue:, # on_done: clue).
     clues: new Map(tourism.clues.map((clue) => {
       const cityId = landmarkCityOf(clue.landmarkId);
       return [clue.id, cityId === undefined ? undefined : journeyOfCityId(cityId)] as const;
@@ -699,7 +699,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     for (const option of scene.options) if (option.profile && scene.confession)
       throw new Error(`告白の場面（# confession）の選択肢には # profile: を書けません（返事は関係の値だけで決まり、乱数を使いません）：${label} の ${option.id}` +
         `（a # confession scene takes no # profile:; B2）。`);
-    // # withhold (告白を見送る; 2026-11-20): only a choice of a confession (a `# confession` scene, docs/17 stage 4a) does not confess.
+    // # withhold (告白を見送る): only a choice of a confession (a `# confession` scene, docs/17 stage 4a) does not confess.
     for (const option of scene.options) if (option.withhold && scene.confession !== "confess")
       throw new Error(`# withhold（告白を見送る選択肢 ${option.id}）は、告白の場面（# confession）に書きます：${label}` +
         `（# withhold goes only on a choice of a # confession scene）。`);
@@ -742,7 +742,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // A scene's observation (`# observe:`, `-> observe ->`; docs/17 stage 3a): an observation that exists.
   for (const scene of placeEntries) if (scene.observe !== undefined && !tourism.landmarks.some((item) => item.id === scene.observe))
     throw new Error(`# observe: ${scene.observe} names no observation (${scene.id}; write its ::: observation block)`);
-  // The clues a scene gives (# clue:, # on_done: clue; 2026-11-18), heard in conversation rather than found in an observation. An
+  // The clues a scene gives (# clue:, # on_done: clue), heard in conversation rather than found in an observation. An
   // observation no scene opens (docs/17 stage 3c-2) keeps only such clues and a reasoning quiz's case evidence: one of its clues
   // neither brings is warned (progressionWarnings' unfindable-clue).
   const heardClues = sceneGivenClues(taggedScenes);
@@ -764,7 +764,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       options: scene.options, ...(scene.when ? { when: scene.when } : {}), headThen: !!scene.then, done: scene.done,
       itemIds: encounterCatalog.items.map((item) => item.id), memoryIds: Object.keys(presentation.memories), onWarning: sceneWarn,
       scene: { id: scene.id, kind: scene.kind, storyId }, onMiniGame,
-      // Who stands on its stage (a line's # leave: naming someone not there is warned; 2026-11-13).
+      // Who stands on its stage (a line's # leave: naming someone not there is warned).
       stage: { enemyFigure: scenePerson(storyStateCatalog.people, scene.people)?.characterId, people: storyStateCatalog.people } };
     // The romance variables the game passes a scene (docs/17 stage 4a): it is walked with each value of those its knots read
     // (the romance stage, before and after 交際開始, the tone, a confession's outcome). A city's epilogue (its scene that clears
@@ -793,7 +793,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     const calls = scene.quiz || scene.reasoning || scene.observe ? { calls: { quizzes: scene.quiz?.length ?? 0,
       ...(scene.reasoning ? { reasoning: { kind: scene.reasoning.kind, roundIndex: scene.reasoning.roundIndex } } : {}),
       ...(scene.observe ? { observe: true } : {}) } } : {};
-    // A scene may show any registered background (2026-11-13: the street or station it happens at
+    // A scene may show any registered background (the street or station it happens at
     // need not be a place of the map; content-ownership.ts keeps it to the journey's own).
     // Contexts that differ only in variables the knots never read walk the same paths: each distinct one is walked once.
     const walkedContexts = new Set<string>();
@@ -903,7 +903,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     tours: tourFiles.map(({ tour }) => tour), outfits: shopCatalog.outfits.map((outfit) => outfit.id),
     counts: [...new Set(placeEntries.flatMap((scene) => scene.done.counts ?? []))],
   };
-  // The SNS (2026-11-26; sns-posts.ts): each journey's cities/<city>/posts.ink, its pictures and the photos' # photo_with:.
+  // The SNS (sns-posts.ts): each journey's cities/<city>/posts.ink, its pictures and the photos' # photo_with:.
   const sns = validateSnsPosts({
     root, layers: sources.layers, postFiles: sources.postFiles ?? [], storyFiles: sources.storyFiles, publicFiles,
     journeys: journeyCatalog.journeys, people: storyStateCatalog.people, heroineSns: storyStateCatalog.heroineSns,
@@ -953,7 +953,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     ...(tour.when ? [{ field: "when", condition: tour.when }] : []),
     ...tour.offers.flatMap((offer) => offer.when ? [{ field: `offers.${offer.id}.when`, condition: offer.when }] : [])] }))
     .filter((owner) => owner.conditions.length);
-  // The places' heroine lines (heroineLinesJa, 2026-11-11): each `{ textJa, when }` read in its place's city.
+  // The places' heroine lines (heroineLinesJa): each `{ textJa, when }` read in its place's city.
   const placeLineOwners: ConditionOwner[] = travels.flatMap(({ travel }) => travel.places.map((place) => ({
     label: `the heroine lines of place ${place.id}`, cityId: travel.cityId,
     conditions: (["heroineLinesJa", "recapLinesJa"] as const).flatMap((field) => (place[field] ?? [])
@@ -978,7 +978,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   // The scenes that clear their city (`# on_done: clear`, a `# clear` choice; docs/17 stages 2b, 2c-3b).
   const clearScenes = generatedScenes.scenes.filter((scene) => scene.done.clear || scene.options.some((option) => option.clear));
   const progressionContent: ProgressionContent = {
-    // Money is checked at the tightest difficulty (2026-11-19): its budget still covers the main story at the cheapest.
+    // Money is checked at the tightest difficulty: its budget still covers the main story at the cheapest.
     budgetPercent: Math.min(...ECONOMY_LEVELS.map((level) => balance.difficulty.economy[level].budgetPercent)),
     journeys: journeyCatalog.journeys, mapScenes, landmarks: observations, sceneCounts: sceneCountsOf(generatedScenes.scenes),
     // A complete city must have a way to its clear (a city is left only after it; docs/17 stage 2c-3b).
@@ -997,7 +997,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       travel: travels.map(({ city: current, travel }) => ({ cityId: current.id, events: travel.events, routes: travel.routes })) }),
     // The scenes' items (stage 3 tags): what they give, give away or use (the item design §2.5 7–9); and the clues they record.
     sceneItems: sceneItemsOf(generatedScenes.scenes),
-    // The clues an observation finds (a condition's clue <ID>; 2026-11-18).
+    // The clues an observation finds (a condition's clue <ID>).
     clues: tourism.clues.map((clue) => ({ id: clue.id, landmarkId: clue.landmarkId })),
   };
   const progressionProblems = progressionErrors(progressionContent);
@@ -1008,7 +1008,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   ];
   conditionNotes.push(...progressionWarnings(progressionContent, clueUses,
     tourism.landmarks.map((landmark) => ({ landmarkId: landmark.id, clueIds: landmark.clueIds })),
-    // An observation no scene opens may list clues a scene gives or a reasoning quiz shows as its case (4.3; 2026-11-18).
+    // An observation no scene opens may list clues a scene gives or a reasoning quiz shows as its case (4.3).
     new Set([...heardClues,
       ...taggedScenes.flatMap((scene) => scene.reasoning?.caseClueIds ?? [])])));
   unique(productionQuestionIds, "production quiz question ID");
@@ -1081,7 +1081,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     mapSceneCount: mapScenes.length,
     /**
      * The album's illustrations of every journey (generated/album-images.json; src/content/album-images.ts), with the city and
-     * caption of the line that takes each (旅の記録's 「写真」 after the journey, 2026-11-20).
+     * caption of the line that takes each (旅の記録's 「写真」 after the journey).
      */
     albumImages: partForms.albumImages,
     /** 旅の図鑑's terms of every journey with their journeys (generated/glossary.json; src/content/glossary.ts). */
@@ -1102,7 +1102,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     ambience: ambienceDataOf(ambience, sources.manifests.map((manifest) => manifest.id)),
     /** Which layer gives each sound, track and ambience track, and each journey's voices (generated/audio-layers.json; Debug's 音と演出の見本). */
     audioLayers: audioLayersOf(sources.layers, { sounds, music: music.tracks, ambience: ambience.tracks, voices: voiceFiles }),
-    /** Each scene's voiced lines and # bgm: tracks (generated/scene-audio.json; the music room, 2026-11-13). */
+    /** Each scene's voiced lines and # bgm: tracks (generated/scene-audio.json; the music room). */
     sceneAudio: sceneAudioOf(sources.storyFiles.map(({ id, source }) => ({ id, source }))),
     /** Images whose files checkContentImages decodes. */
     images: { characters: characterImages, tourismAssets: tourism.assets },

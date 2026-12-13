@@ -66,7 +66,7 @@ export function useAnnounced(): boolean {
  * The ending of a night card that covers what a rest led to (NightRest, the night screen's NightLeaving, NightFade): taps are held
  * as it appears and as it goes (holdTaps: the second tap of a double tap presses nothing under it), it ends after `ms` (`reducedMs`
  * with reduced motion) or at once on a tap (the caller's `end`) or Enter, Space or Esc, and `onEnd` runs once. `ms: null` waits
- * for the tap or key (the night's 「ホテルで休みました」, 2026-11-15: the player may still be reading today's route). `announced` turns
+ * for the tap or key (the night's 「ホテルで休みました」: the player may still be reading today's route). `announced` turns
  * true a moment after it appears, for its live region.
  */
 export function useNightCard({ reduceMotion, ms, reducedMs, onEnd }: { reduceMotion: boolean; ms: number | null; reducedMs: number | null; onEnd: () => void }) {
@@ -148,13 +148,13 @@ export function useTapToEnd({ onEnd, enabled = true }: { onEnd: () => void; enab
  * 「休む」 does, and saved. It covers what the night led to (the next morning, or the hotel's scenes after waking) until it ends:
  * the screen turns to the night colour, a crescent moon and a few stars come out with 「夜も更けたので、ホテルで休みました。」,
  * (on screen no 「タップして次へ」: 2026-11-27 user decision). Under the line: the heroine's line and today's route when there are any
- * (`recap`, the night before the rest; NightRecap, 2026-11-11). It plays once a night: when the rest sleeps at once, or after the
+ * (`recap`, the night before the rest; NightRecap). It plays once a night: when the rest sleeps at once, or after the
  * hotel's scenes before the night (useTravelEffects). It stays until a tap anywhere on it (once the double-tap moment of holdTaps
- * has passed) or Enter, Space or Esc (2026-11-15 user decision: it used to end by itself, while the player read today's route).
+ * has passed) or Enter, Space or Esc (2026-11-15 user decision: it does not end by itself, as the player may still be reading today's route).
  * With reduced motion nothing moves. Screen readers hear the line (and the route and her line) from a
  * live region; the focus stays where it is. It never changes the game.
- * The same card, its `line` 「ホテルで休みました。」, is the night of a rest before 21:00 whose night has a recap (2026-11-13;
- * night-recap.ts restNightCard), in place of 「次の日」.
+ * The same card, its `line` 「ホテルで休みました。」, is the night of a rest before 21:00 whose night has a recap
+ * (night-recap.ts restNightCard), in place of 「次の日」.
  */
 export function NightRest({ cityId, recap, line = DAY_END_REST_JA, reduceMotion, onEnd }: {
   /** The city the night falls on (its backdrop behind the card). */

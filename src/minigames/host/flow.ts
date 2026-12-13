@@ -55,7 +55,7 @@ export const resultCardDelay = (holdMs: number | undefined): number => Math.max(
 
 /**
  * When practice's cut-in 「次は本番！」 comes after its `end` (practice has no finish word and no result card: one play,
- * then the real one, 2026-11-16): after a short stop, or after the field's hold when that is longer.
+ * then the real one): after a short stop, or after the field's hold when that is longer.
  */
 export const toRealDelay = (holdMs: number | undefined): number => Math.max(MINI_GAME_PRACTICE_STOP_MS, holdMs && holdMs > 0 ? holdMs : 0);
 
@@ -148,7 +148,7 @@ export const playLeavable = ({ practice, ended, decided }: { practice: boolean; 
 
 /**
  * Whether the band shows 「中断する」: while the play may be left (playLeavable), but not over the result card, whose own
- * buttons say what comes next (2026-11-14, the phone UI audit). Practice shows it until the real play starts (its cut-in
+ * buttons say what comes next. Practice shows it until the real play starts (its cut-in
  * included: leaving then goes back to the instruction card).
  */
 export const quitShown = (state: { practice: boolean; ended: boolean; decided: boolean; cardShown: boolean }): boolean =>

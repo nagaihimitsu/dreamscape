@@ -274,7 +274,7 @@ export function GameApp({
   // The day's end: the night screen, or the game's own rest (useDayEnd.ts).
   const { dayEnd, nightSns, nightScreen, forgetNight } = useDayEnd({ game, travelEffectPlaying, restAtDayEnd, notice, setNotice });
   // 「ノート」 (useNote.ts): its page, none while it is closed.
-  // 手がかり帳 is its page while the scene on screen offers it (2026-11-29).
+  // 手がかり帳 is its page while the scene on screen offers it.
   const cluesOffered = clueBookOffered(game);
   const note = useNote({ game, journeyId, learnedWords: learnedWords.learned, seen, clues: cluesOffered });
   // A line's exhibit opened larger from its frame on the scene (旅の展示室, 2026-12-13): seen as it opens, as a term's card.
@@ -312,22 +312,22 @@ export function GameApp({
     if (game) setAgainDifficulty(difficultyOf(game));
     setConfirmAgain(loadJourneyMemory(storage));
   }
-  // 「画面の出典」 (2026-11-20: one item for 写真の出典 and 画像の出典).
+  // 「画面の出典」 (one item for 写真の出典 and 画像の出典).
   const [screenCreditsOpen, setScreenCreditsOpen] = useState(false);
   const [sceneEpoch, setSceneEpoch] = useState(0);
   const speed = displaySettings.value.dialogueSpeed;
   // The title starts with empty fields (the default names are their placeholders); 設定 fills in the current names.
   const [player, setPlayer] = useState(initialTitle?.player ?? game?.playerName ?? "");
   const [heroine, setHeroine] = useState(initialTitle?.heroine ?? game?.heroineName ?? "");
-  // The title's difficulty for a new journey (2026-11-19).
+  // The title's difficulty for a new journey.
   const [difficulty, setDifficulty] = useState<Difficulty>(initialTitle?.difficulty ?? DEFAULT_DIFFICULTY);
-  // The title's 「操作の案内を見る」 (2026-11-30): unchecked at first, for whoever wants it.
+  // The title's 「操作の案内を見る」: unchecked at first, for whoever wants it.
   const [guideWanted, setGuideWanted] = useState(initialTitle?.guide ?? false);
   // The reading of the player's name, captured as it is typed in the title's and the settings' forms (nothing shows it).
   const titleReading = useNameReading(initialTitle?.reading);
   const settingsReading = useNameReading(game?.playerNameReading);
   const notebookCue = { gleam: clues.gleam, unseen: seen.cluesNew };
-  // The title art's colour of the device's time of day (2026-11-13), read once as the title opens (static, never animated).
+  // The title art's colour of the device's time of day, read once as the title opens (static, never animated).
   const [titleTint] = useState(() => titleArtTint(new Date().getHours()));
 
   function begin(event?: FormEvent) {
@@ -494,7 +494,7 @@ export function GameApp({
   // free time opens at the top of the page, not at the scroll position of the screen before it
   // (the title, scrolled to 「旅をはじめる」 on a short phone).
   const screen = nightScreen && game ? `night:${game.currentCityId}` : screenOnShow(game, { sceneEpoch, showRomanceEnding });
-  // The title card, the recap, the packing and the credit roll (2026-11-11). A game opened on its save (not Debug) is resumed.
+  // The title card, the recap, the packing and the credit roll. A game opened on its save (not Debug) is resumed.
   const moments = useJourneyMoments({ game, screen, resumed: !isDebug && loaded.status === "loaded",
     reduceMotion: displaySettings.value.reduceMotion, effectPlaying: travelEffectPlaying, learnedWords: learnedWords.learned });
   momentsRef.current = moments.committed;
@@ -505,7 +505,7 @@ export function GameApp({
     covered: covers || !!moments.packingScene || !!moments.recapCard || !!opening, reduceMotion: displaySettings.value.reduceMotion });
   useLayoutEffect(() => setMomentCovers(covers), [covers]);
   // ≡メニュー's 「画面の出典」: the photos free time shows (the cards' and a backdrop photo's) and, in free time or on the night
-  // screen, the recap card's place photo while it shows (2026-11-15: the card shows no credit of its own).
+  // screen, the recap card's place photo while it shows (the card shows no credit of its own).
   const creditPhotos = useMemo(() => [
     ...recapPhotos(moments.recapPicture),
     ...(game && freeTimeShown ? freeTimePhotos(game) : []),

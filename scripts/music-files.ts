@@ -10,7 +10,7 @@ import { displayPath, parseCatalog, type ContentSources } from "./content-source
 import type { ContentWarning } from "./content-report";
 import { audioTagsOf, journeyPlaceIds, playIssuesText, registerListedAudio, type ListedAudio, type RegisteredSound } from "./sound-files";
 
-// content:build's background music (2026-11-12; src/content/music.ts): each layer's presentation/music.json against the
+// content:build's background music (src/content/music.ts): each layer's presentation/music.json against the
 // MP3 files of its public/assets/bgm/ (the same checks as the sound effects: sound-files.ts registerListedAudio), the
 // lists' `play` (which track plays where), the `# bgm:` tags of the stories, and what the game reads
 // (src/content/generated/music.json). Pure checks of the loaded sources (no file is read). Light module (no content

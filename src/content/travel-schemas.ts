@@ -105,7 +105,7 @@ export const travelEventSchema = z.object({
 }).strict();
 
 /**
- * A city's optional short lines of the heroine's for the night screen (2026-11-11): one shows under today's route,
+ * A city's optional short lines of the heroine's for the night screen: one shows under today's route,
  * chosen by the day (day 1 the first, then in turn). `{player_name}` and `{heroine_name}` take the names set.
  * Without them, no line.
  */
@@ -168,7 +168,7 @@ export const travelSettingsSchema = z.object({
    */
   storyBackgroundId: id.optional(),
   /**
-   * The photos of free time's 「待機」 card and of the tour's card (2026-11-25): tourism assets of the same journey
+   * The photos of free time's 「待機」 card and of the tour's card: tourism assets of the same journey
    * (content:build checks them). Without one the card shows its mark on the plain tile.
    */
   waitPhotoAssetId: id.optional(),

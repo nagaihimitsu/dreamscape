@@ -5,7 +5,7 @@ import { t } from "../../i18n";
 /**
  * `nahargarh_hide_seek` (a skin of `search`): the Nahargarh Fort date's hide-and-seek. A corridor of identical arched doors
  * runs on to the side (it scrolls, twelve doors); she hides behind one of them (the tag's `hide`, 7 in the date:
- * 「七つ目の扉」). She plays too (round 3, 2026-11-14): now and then she peeks out of her door and ducks back, leaving it
+ * 「七つ目の扉」). She plays too: now and then she peeks out of her door and ducks back, leaving it
  * ajar a while (「ちらっ」 at the corridor's edge when it is out of view), and each empty room's small event leans toward
  * her door (the room next to hers: her gasp through the wall). The player opens doors (an empty room each, until hers),
  * presses 「名前を呼ぶ」 (her name echoes back from every door, and from hers a giggle, louder the second time: an ear can
