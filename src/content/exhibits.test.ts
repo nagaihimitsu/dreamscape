@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Story } from "inkjs";
 import { Compiler } from "inkjs/compiler/Compiler";
-import { readExhibitFocus } from "./exhibits";
+import { exhibitSchema, readExhibitFocus } from "./exhibits";
 import { parseStoryTags } from "./tags";
 import { readStoryFrame, type StoryFrame } from "../story/frame-reader";
 import { storyFrameSchema } from "../story/runtime";
@@ -9,6 +9,19 @@ import { storyFrameSchema } from "../story/runtime";
 // 旅の展示室 (2026-12-13 user decision): a line's `# exhibit:` with its `# exhibit_focus: x y 幅 高さ`, read from the line's tags
 // and staged on the line it is written on.
 const context = { backgroundIds: ["street"], emotionIds: ["neutral"], exhibitIds: ["smp_exhibit_stone"], photoIds: ["smp_photo"] };
+
+describe("an exhibit", () => {
+  const exhibit = { id: "smp_exhibit_stone", nameJa: "扉石", placeJa: "時計塔の扉の上", descriptionJa: ["石の板です。"], imageId: "smp_img_stone" };
+  const source = { publisher: "見本（架空）", title: "見本の設定（架空）", url: "https://example.com/dreamscape-sample", checkedAt: "2026-12-13",
+    claimType: "legend", claimJa: "見本用の架空の言い伝え。" };
+
+  it("may give the sources of its description, in the tourism catalogs' shape, or none", () => {
+    expect(exhibitSchema.safeParse(exhibit).success).toBe(true);
+    expect(exhibitSchema.safeParse({ ...exhibit, sources: [source] }).success).toBe(true);
+    for (const sources of [[], [{ ...source, url: "example.com" }], [{ ...source, claimType: "rumor" }], [{ ...source, checkedAt: "13 Dec" }]])
+      expect(exhibitSchema.safeParse({ ...exhibit, sources }).success, JSON.stringify(sources)).toBe(false);
+  });
+});
 
 describe("# exhibit_focus:'s four numbers", () => {
   it("are a part of the picture, as fractions of its width and height", () => {

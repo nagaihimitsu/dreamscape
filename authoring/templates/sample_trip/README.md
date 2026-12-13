@@ -126,9 +126,9 @@
 
 ### 旅の展示室
 
-展示されている物を、写真を大きく見せて深く解説する例です（2026-12-13）。時計塔の観光案内で扉の上の石の行が出ると、架空の「時計塔の扉石」の絵が、すりガラスの額に入って会話の窓の上に大きく出ます。同じ札の行が2行続くあいだ出たままで、1行目は時計の印を、2行目は彫られた文字を囲んで示します（札 # exhibit_focus:）。額をタップすると、大きくして細部を見られ、名前・場所・解説を読めます。出会った展示は、ノートの「旅の展示室」に並びます。展示は `cities/mihon/mihon.ink` の欄 `::: exhibit`、絵は `tourism/catalog.json` の `assets` に出典つきで登録した自作の絵、出す行は場所のファイルの札 # exhibit: です。
+展示されている物を、写真を大きく見せて深く解説する例です（2026-12-13）。時計塔の観光案内で扉の上の石の行が出ると、架空の「時計塔の扉石」の絵が、すりガラスの額に入って会話の窓の上に大きく出ます。同じ札の行が2行続くあいだ出たままで、1行目は時計の印を、2行目は彫られた文字を囲んで示します（札 # exhibit_focus:）。額をタップすると、大きくして細部を見られ、名前・場所・解説を読めます。出会った展示は、ノートの「旅の展示室」に並びます。展示は `cities/mihon/mihon.ink` の欄 `::: exhibit`（解説の出典 `sources` は `mihon.data.json` の `gallery/exhibits.json` の同じIDの項目）、絵は `tourism/catalog.json` の `assets` に出典つきで登録した自作の絵、出す行は場所のファイルの札 # exhibit: です。
 
-- ファイル：`cities/mihon/photos/tourism/sample_trip/mihon_door_stone.png`
+- ファイル：`cities/mihon/photos/tourism/sample_trip/mihon_door_stone.png`、`cities/mihon/mihon.data.json#gallery/exhibits.json`
 - 項目のID：`smp_exhibit_mihon_door_stone`、`smp_img_mihon_door_stone`（場所のファイルからは、その ID を書いた行（札とその説明のコメント）を消す）
 
 ### 観察の写真を何枚も

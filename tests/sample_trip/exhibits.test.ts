@@ -1,6 +1,11 @@
+import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeAll, describe, expect, it } from "vitest";
+import { SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID } from "../../scripts/content-layout";
+import { contentSourcesFromTree, loadContentSources, selectJourneys } from "../../scripts/content-sources";
+import { validateContent } from "../../scripts/content-validation";
+import { changeEntryText, sampleEntry } from "../../scripts/sample-journey";
 import { journeyExhibits, tourismAssets } from "../../src/content";
 import { getJourney } from "../../src/content/journeys";
 import { ExhibitShowLayer } from "../../src/components/ExhibitShow";
@@ -93,5 +98,30 @@ describe("the door's stone in the clock tower's guide", () => {
     expect(after).toContain("時計塔の扉石");
     expect(after).toContain("NEW");
     expect(page([], true)).toContain("未入手");
+  });
+});
+
+describe("the sources of an exhibit's description", () => {
+  const SECTION = "cities/mihon/mihon.data.json#gallery/exhibits.json";
+  /** The sample's content with its exhibit's item of the data file changed (`change`, on that catalog's JSON text). */
+  function sampleWith(change: (text: string) => string) {
+    const sample = selectJourneys(loadContentSources(path.resolve("."), { extraJourneyDirectories: [SAMPLE_JOURNEY_DIRECTORY] }), [SAMPLE_JOURNEY_ID]);
+    const { file, section } = sampleEntry(SECTION);
+    const files = new Map(sample.tree.files);
+    const key = `${SAMPLE_JOURNEY_DIRECTORY}/${file}`;
+    files.set(key, Buffer.from(changeEntryText(files.get(key)!.toString("utf8"), section, change)));
+    return contentSourcesFromTree({ ...sample.tree, files });
+  }
+
+  it("are the data file's item of the exhibit's ID, joined with its block", () => {
+    expect(journeyExhibits("sample_trip").find((exhibit) => exhibit.id === STONE)?.sources)
+      .toEqual([expect.objectContaining({ url: "https://example.com/dreamscape-sample", claimType: "legend" })]);
+  });
+
+  it("are not required, and stop the build only in another shape", () => {
+    expect(() => validateContent(sampleWith(() => JSON.stringify({ schemaVersion: 1, exhibits: [] })))).not.toThrow();
+    expect(() => validateContent(sampleWith((text) => text.replace("https://example.com/dreamscape-sample", "example.com")))).toThrow(/exhibits\[0\]\.sources/u);
+    const noSources = (text: string) => JSON.stringify({ ...JSON.parse(text), exhibits: [{ id: STONE, sources: [] }] });
+    expect(() => validateContent(sampleWith(noSources))).toThrow(/exhibits\[0\]\.sources/u);
   });
 });
