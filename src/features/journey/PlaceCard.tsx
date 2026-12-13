@@ -207,7 +207,7 @@ function WayPicker({ cityId, placeId, eventId, routes, isCurrent, selected, api,
   const cost = (shown: RouteChoice["route"]) => `${aboutMinutes(shown.minutes)} · ${formatMoneyForCity(cityId, shown.cost)}`;
   return <div className="place-card-ways">
     {several && <div className="place-card-modes" role="group" aria-label={t("移動手段")}>
-      {routes.map((choice) => <button key={choice.route.mode} type="button" className="place-card-mode" data-testid={`travel-mode-${eventId}-${choice.route.mode}`}
+      {routes.map((choice) => <button key={choice.route.mode} type="button" className="ds-tab place-card-mode" data-testid={`travel-mode-${eventId}-${choice.route.mode}`}
         aria-pressed={choice.route.mode === way?.route.mode} disabled={!choice.available} onKeyDown={ignoreRepeat}
         onClick={() => onPick(choice.route.mode)}>
         <span>{label(choice.route.mode)}</span>
@@ -256,7 +256,7 @@ function CardOptions({ label, options, chosenKey, onPick, onAgain }: {
   }
   return <div className="place-card-options" role="group" aria-label={label}>{options.map((option) => {
     const chosen = option.key === chosenKey;
-    return <button key={option.key} type="button" className="place-card-option" data-testid={option.testId} aria-pressed={chosen}
+    return <button key={option.key} type="button" className="ds-tab place-card-option" data-testid={option.testId} aria-pressed={chosen}
       disabled={!option.available} onKeyDown={ignoreRepeat} onClick={() => (chosen ? onAgain?.() : onPick(option.key))}>
       <span className="place-card-option-text">{option.label}{option.cost && <span className="place-card-mode-cost">{option.cost}</span>}</span>
     </button>;
