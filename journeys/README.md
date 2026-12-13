@@ -44,7 +44,7 @@
 | `authoring/research/<調査名>/` | `journeys/<旅行編ID>/authoring/research/<調査名>/` |
 | `authoring/drafts/<旅行編>/`（例：`golden-triangle`） | `journeys/<旅行編ID>/authoring/drafts/` |
 | `authoring/india-scaffold/` | `journeys/golden_triangle/authoring/scaffold/` |
-| `content/cities/`・`content/travel/`・`content/stories/`・`content/quizzes/` と、各カタログ（`content/tourism/catalog.json`・`content/progression/journey.json` など）の旅行編の項目（2026-12-04の4aまで） | `journeys/<旅行編ID>/content/` の `cities/<都市>/`（台本の `.ink`、`posts.ink`、データファイル `<都市>.data.json`）。カタログの項目は台本の登録の欄 `::: <種類> <ID>` に、欄に書けない項目と欄にしない項目は、その都市のデータファイルか `journey.data.json` の `catalogs`（種類の名前がキー）にある。[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4a で作ったもの」「4c-1 で作ったもの」「4c-2 で作ったもの」 |
+| 旅行編の `content/` の下（2026-12-03までは `content/journeys/<旅行編ID>/` の下）の `cities/<都市>.json`・`travel/`・`stories/`・`quizzes/` と、各カタログ（`tourism/catalog.json`・`progression/journey.json` など）の旅行編の項目（2026-12-04の4aまで） | `journeys/<旅行編ID>/content/` の `cities/<都市>/`（台本の `.ink`、`posts.ink`、データファイル `<都市>.data.json`）。カタログの項目は台本の登録の欄 `::: <種類> <ID>` に、欄に書けない項目と欄にしない項目は、その都市のデータファイルか `journey.data.json` の `catalogs`（種類の名前がキー）にある。[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4a で作ったもの」「4c-1 で作ったもの」「4c-2 で作ったもの」 |
 | 英語版の層の `en/` の、日本語と英語の対の一覧（2026-12-04 の段階4dまで） | 元のファイルの隣の英語の写し（`<名前>.en.ink`・`<名前>.en.json`）。[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4d で作ったもの」 |
 | `content/journeys/catalog.json`（旅行編の一覧） | 各旅行編の `journeys/<旅行編ID>/content/manifest.json` |
 | `content/travel/research/`（ミラノの交通調査） | `journeys/milano/authoring/research/travel/` |

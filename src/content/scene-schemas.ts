@@ -223,7 +223,7 @@ const text = z.string().trim().min(1);
 /** A self-introduction on the SNS: one to three lines in the person's own voice (the names set as `{heroine_name}`). */
 const snsIntroSchema = z.array(japaneseText).min(1).max(3);
 /**
- * A person on the SNS (2026-11-26 user decisions; authoring/SNS_PLAN.md): `introJa`, their own self-introduction (without
+ * A person on the SNS (2026-11-26 user decisions; authoring/SNS_GUIDE.md): `introJa`, their own self-introduction (without
  * it, the page shows their name and the heroine's note only); `hidden`, never on the SNS (a voice on the phone, an
  * immigration officer: everyone else with a portrait is); `iconCostume`, the outfit of their portrait (characters.json
  * `costumes`) their icon shows, else the basic one. A person without a portrait (`characterId`) is never on the SNS.

@@ -10,7 +10,7 @@ import { photoPlaceOf } from "./content-layout";
 import { displayPath, servingJourney, type ContentLayer, type ContentSources } from "./content-sources";
 import { withoutComments } from "./place-files";
 
-// content:build's SNS (2026-11-26 user decisions; authoring/SNS_PLAN.md 「札（書き方）」): each journey's
+// content:build's SNS (2026-11-26 user decisions; authoring/SNS_GUIDE.md 「札（書き方）」): each journey's
 // `cities/<city>/posts.ink`, read statically into the posts of src/content/generated/sns.json (src/content/sns.ts). A knot
 // is a post, a stitch a comment; nothing is played, so a posts file holds only knots, stitches, tags and lines. The build
 // stops what would break the SNS (a missing photo, picture or person, a post ID twice, a choice, a `cond(…)`, an effect
@@ -24,7 +24,7 @@ export type PostsSource = { cityId: string; file: string; layer: string; source:
 export const POST_HEAD_TAGS = ["post", "images", "where", "when", "until", "likes", "past"] as const;
 export const COMMENT_HEAD_TAGS = ["when", "until", "one_of", "timing"] as const;
 export const SNS_LINE_TAGS = ["speaker", "translation"] as const;
-/** The effect tags of the scenes: a comment changes nothing in the game (authoring/SNS_PLAN.md 「作らないもの」). */
+/** The effect tags of the scenes: a comment changes nothing in the game (authoring/SNS_GUIDE.md 「作らないもの」). */
 const EFFECT_TAGS = ["give", "use", "rel", "profile", "memory", "set", "clue", "outfit", "item", "money", "then", "requires", "on_done"];
 
 /** How many comments on one post, and how many later ones, make the build warn (2026-11-26: reading should not tire). */

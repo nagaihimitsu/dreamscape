@@ -18,7 +18,7 @@ import "./sns.css";
 import { served } from "../../components/served";
 import { t } from "../../i18n";
 
-// 旅の記録's 「SNS」 (2026-11-26・27 user decisions; authoring/SNS_PLAN.md 「画面」): the timeline of the nights (a night's two
+// 旅の記録's 「SNS」 (2026-11-26・27 user decisions; authoring/SNS_GUIDE.md 「画面」): the timeline of the nights (a night's two
 // cards, a photo a slide: the heroine's posts, and under them the people's), the comments and likes under each, the people
 // met and their pages, the heroine's page with 旅の数字. Read-only but for the player's like (a heart; no count anywhere;
 // the protagonist's face among those who like it, 2026-11-30).
