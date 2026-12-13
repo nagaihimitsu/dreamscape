@@ -27,13 +27,13 @@ import { moneyLength, weekdayLabel } from "./journey-hud-text";
 import type { HudView } from "./hud-view";
 import { flightTokens, itemsChange, numberChange, type Direction } from "./hud-cues";
 import { FLIGHT_TOTAL_MS, HudFlight } from "./HudFlight";
-import { ClueRecordedNotice, type ClueNoticeWord } from "./ClueRecordedNotice";
+import { ClueRecordedNotice } from "./ClueRecordedNotice";
 import { ItemGainNotice } from "./ItemGainNotice";
 import { ItemShowFlight } from "../components/ItemShow";
 import { ItemOutFlight } from "../components/ItemOut";
 import { PhotoShowFlight, type PrintFlight } from "../components/PhotoShow";
 import type { ItemShowLeave } from "./useItemShowLeave";
-import type { SessionToast } from "./useGameSession";
+import { noticeHolds, useNotices, useSaveMark, type NoticeStore } from "./notice-store";
 import { useMeasuredHeight } from "../components/useMeasuredHeight";
 import "./journey-hud.css";
 import "./hud-effects.css";
@@ -61,8 +61,6 @@ const SAVE_MARK_MS = MOTION.slow;
 type MenuActions = {
   /** 「セーブ・ロード」: the dialog of the journey's slots, to save into or load from one (SaveSlots.tsx's SaveLoadDialog). */
   onSaveLoad: () => void;
-  /** Counts the saves that succeeded: each new count drops a ribbon onto the header's 「セーブ・ロード」. */
-  saveMark?: number;
   /**
    * 「旅の記録」: the journey's SNS and 写真 (TravelLog.tsx; 2026-11-19, アルバム made one with it; 2026-11-27, 「体験」 made
    * the SNS); its 📱 in the header (HudRecordTools).
@@ -89,8 +87,6 @@ type MenuActions = {
   onDebugBudget?: () => void;
 };
 
-const noop = () => undefined;
-
 /**
  * The header of every game screen (UI redesign §3.1): row 1 shows where and when
  * the couple are and what they have (display only; the budget at the right
@@ -107,13 +103,17 @@ const noop = () => undefined;
  * 「NEW」 and their float as one is given away, 「…を手に入れました」 under it (ItemGainNotice), coins and
  * coins flying into a rising budget (HudFlight), the dot of ノート and a save's ribbon on 「セーブ・ロード」, and a
  * line's item card (`# item_show:`) flying into the held items as its line goes (ItemShowFlight), and an item taken out
- * (`# item_out:`) going back into them (ItemOutFlight). The session's short words (`toast`: a save, a load, a tour's end)
- * show in the same place for a moment, the clue's word (ClueRecordedNotice) and the item notices waiting behind them.
+ * (`# item_out:`) going back into them (ItemOutFlight). The session's short words (a save, a load, a tour's end)
+ * show in the same place for a moment, the clue's word (ClueRecordedNotice) and the item notices waiting behind them
+ * (HudNotices). Those words and the save's ribbon are read from the notices' store (`notices`, notice-store.ts): they
+ * draw again only what shows them.
  * A photo's print flies into 「旅の記録」 (over a quiet line, which hides the header, it fades where it was).
  */
 export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0, seenItemIds, onItemsSeen, noteNew = [], noteGleam, noteClues = false, holdNotices = false,
-  itemFlight = null, itemOutFlight = null, photoFlight = null, toast = null, clueNotice = null, onClueNoticeDone, clock, onWearOutfit, ...actions }: {
+  itemFlight = null, itemOutFlight = null, photoFlight = null, notices, clock, onWearOutfit, ...actions }: {
   game: GameState; place: TravelPlace | undefined; view: HudView;
+  /** The session's word, the clue words waiting and the save's ribbon (GameApp's notice store). */
+  notices: NoticeStore;
   /** 「服」's choice (2026-11-20; outfits.ts wearOutfit): an outfit bought, or 普段の服 (null). */
   onWearOutfit?: (outfitId: string | null) => void;
   /**
@@ -140,13 +140,8 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0,
    */
   noteGleam?: number;
   noteClues?: boolean;
-  /** The session's word for a moment (useGameSession's SessionToast; it goes by itself). */
-  toast?: SessionToast | null;
   /** Holds 「…を手に入れました」 and the clue's word while something else shows under the header (ItemGainNotice's `hold`). */
   holdNotices?: boolean;
-  /** The first word of GameApp's queue that a clue was recorded (ClueRecordedNotice), and its end (it is dropped from the queue). */
-  clueNotice?: ClueNoticeWord | null;
-  onClueNoticeDone?: (key: number) => void;
   /** A line's item card on its way out (`# item_show:`, GameApp's useItemShowLeave): into the bag when held and shown, else it fades. */
   itemFlight?: ItemShowLeave | null;
   /** A line's item taken out on its way back (`# item_out:`, GameApp's useItemShowLeave): into the bag when held and shown, else it fades. */
@@ -234,7 +229,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0,
       </div>
       <div className="hud-actions">
         <HudRecordTools onNote={actions.onNote} noteLabel={actions.noteLabel} noteNew={noteNew} onRecords={actions.onRecords}
-          recordsNew={actions.recordsNew} photoMark={printKey} noteGleam={noteGleam} noteClues={noteClues} onSaveLoad={actions.onSaveLoad} saveMark={actions.saveMark} />
+          recordsNew={actions.recordsNew} photoMark={printKey} noteGleam={noteGleam} noteClues={noteClues} onSaveLoad={actions.onSaveLoad} notices={notices} />
         <HudOutfits options={outfitOptions} worn={game.outfit ?? null} canChange={canChangeOutfit(game)}
           onWear={(id) => onWearOutfit?.(id)} gained={outfitsCue?.count} fresh={(outfitsCue?.count ?? 0) > outfitsOpenedAt}
           onSeen={() => setOutfitsOpenedAt(outfitsCue?.count ?? 0)} />
@@ -246,19 +241,35 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, replaced = 0,
           <HudMenu onScreenCredits={actions.onScreenCredits} onSettings={actions.onSettings} onReturnToFreeTime={actions.onReturnToFreeTime} onDebugBudget={actions.onDebugBudget} />
         </nav>
       </div>
-      {/* One notice under the header at a time: the session's word first, then the clue's, then 「…を手に入れました」. */}
-      <ClueRecordedNotice notice={clueNotice} hold={holdNotices || view === "quiet" || !!toast} onDone={onClueNoticeDone ?? noop} />
-      <ItemGainNotice inventory={game.inventory} replaced={replaced} hold={holdNotices || view === "quiet" || !!toast || !!clueNotice} />
-      {/* The session's word (a save, a load, a tour's end): under the header like 「…を手に入れました」, taking no press and
-          pushing nothing down; also over a quiet line (journey-hud.css), as it answers what the player just did. */}
-      <div className="hud-toast-region" role="status" data-testid="session-toast">
-        {toast && <p key={toast.key} className="item-gain-notice hud-toast ds-glass ds-toast">{toast.text}</p>}
-      </div>
+      <HudNotices notices={notices} held={holdNotices || view === "quiet"} inventory={game.inventory} replaced={replaced} />
       {coinsFlying && <HudFlight key={`coins-${budgetCue?.count}`} count={coins} to={budgetRef} />}
       {itemFlight && <ItemShowFlight key={itemFlight.key} itemId={itemFlight.itemId} toBag={itemFlight.held && keysShown} />}
       {photoFlight && <PhotoShowFlight key={`photo-${photoFlight.key}`} flight={photoFlight} toRecords={view !== "quiet"} />}
       {itemOutFlight && <ItemOutFlight key={`out-${itemOutFlight.key}`} itemId={itemOutFlight.itemId} toBag={itemOutFlight.held && keysShown} />}
     </section>
+  );
+}
+
+/**
+ * The notices under the header, one at a time: the session's word first, then the clue's, then 「…を手に入れました」
+ * (noticeHolds, from one snapshot of the store). `held`: JourneyHud's `holdNotices` or a quiet line. Their status
+ * regions stay mounted with the header, so screen readers announce what comes into them; only this draws again as a word
+ * comes or goes.
+ */
+function HudNotices({ notices, held, inventory, replaced }: { notices: NoticeStore; held: boolean; inventory: GameState["inventory"]; replaced: number }) {
+  const now = useNotices(notices);
+  const { clueWord, clueHeld, itemHeld } = noticeHolds(now, held);
+  const { toast } = now;
+  return (
+    <>
+      <ClueRecordedNotice notice={clueWord} hold={clueHeld} onDone={notices.dropClueWord} />
+      <ItemGainNotice inventory={inventory} replaced={replaced} hold={itemHeld} />
+      {/* The session's word (a save, a load, a tour's end): under the header like 「…を手に入れました」, taking no press and
+          pushing nothing down; also over a quiet line (journey-hud.css), as it answers what the player just did. */}
+      <div className="hud-toast-region" role="status" data-testid="session-toast">
+        {toast && <p key={toast.key} className="item-gain-notice hud-toast ds-glass ds-toast">{toast.text}</p>}
+      </div>
+    </>
   );
 }
 
@@ -315,15 +326,15 @@ const playMoney = () => playSe("money");
  * hides the whole header). Their dots (`noteNew`, the note's pages with something new; `recordsNew`) are on them. Pressing one closes the free-time band's open 待機 menu and puts the focus on the button, so the dialog gives
  * it back as it closes (Safari does not focus a pressed button); the dialogs take no press for a moment
  * (settlePresses), so the second tap of a double tap presses nothing in them. `photoMark`: a photo's print lands on
- * 「旅の記録」 (it bounces); `noteGleam`: a clue recorded while 手がかり帳 is a page of the note gleams on 「ノート」; `saveMark`: a save that succeeded drops a small ribbon onto 「セーブ・ロード」, which fades.
+ * 「旅の記録」 (it bounces); `noteGleam`: a clue recorded while 手がかり帳 is a page of the note gleams on 「ノート」; a save that
+ * succeeded (the notices' store's `saveMark`) drops a small ribbon onto 「セーブ・ロード」, which fades (SaveMark).
  */
-function HudRecordTools({ onNote, noteLabel = t("ノート"), noteNew, noteGleam, noteClues, onRecords, recordsNew = false, photoMark, onSaveLoad, saveMark = 0 }: {
+function HudRecordTools({ onNote, noteLabel = t("ノート"), noteNew, noteGleam, noteClues, onRecords, recordsNew = false, photoMark, onSaveLoad, notices }: {
   onNote?: () => void; noteLabel?: string; noteNew: readonly string[]; noteGleam?: number; noteClues: boolean; onRecords: () => void; recordsNew?: boolean;
-  photoMark?: number; onSaveLoad: () => void; saveMark?: number;
+  photoMark?: number; onSaveLoad: () => void; notices: NoticeStore;
 }) {
   const gleaming = useCuePlaying(noteGleam, SPARKLE_MS) && noteClues;
   const photoLanding = useCuePlaying(photoMark, PHOTO_LANDING_MS);
-  const savePlaying = useCuePlaying(saveMark, SAVE_MARK_MS);
   const press = (action: () => void) => (event: ReactMouseEvent<HTMLButtonElement>) => {
     focusQuietly(event.currentTarget);
     action();
@@ -343,10 +354,17 @@ function HudRecordTools({ onNote, noteLabel = t("ノート"), noteNew, noteGleam
       </button>
       <button type="button" className="hud-tool fx-host" data-testid="hud-save-load" onClick={press(onSaveLoad)}>
         <Icon name="save" /><span className="hud-tool-word">{t("セーブ・ロード")}</span>
-        {savePlaying && <span key={saveMark} className="hud-save-mark" aria-hidden="true"><span className="hud-save-ribbon" /></span>}
+        <SaveMark notices={notices} />
       </button>
     </div>
   );
+}
+
+/** A save's ribbon on 「セーブ・ロード」 while it plays (SAVE_MARK_MS); only this draws again as a save drops one. */
+function SaveMark({ notices }: { notices: NoticeStore }) {
+  const saveMark = useSaveMark(notices);
+  const playing = useCuePlaying(saveMark, SAVE_MARK_MS);
+  return playing ? <span key={saveMark} className="hud-save-mark" aria-hidden="true"><span className="hud-save-ribbon" /></span> : null;
 }
 
 /**

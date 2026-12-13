@@ -13,7 +13,6 @@ import { writeExplicitSave, writeNewGame, type BaselineResult } from "./save-rec
 import { hasUnsavedProgress as unsavedProgress, leaveStep } from "./unsaved-progress";
 import type { Difficulty } from "../domain/difficulty";
 import { saveToAnotherSlot } from "./save-slots";
-import { NOTICE } from "../components/motion";
 
 import { t } from "../i18n";
 export type GameChange = (state: GameState) => GameState;
@@ -22,19 +21,14 @@ export type GameStorage = StorageLike & { removeItem(key: string): void };
 /** Called after every player action that changed the game (not after a load, a new game or a deletion). */
 export type CommitListener = (previous: GameState, next: GameState) => void;
 
-/**
- * A short word that something went as asked (「現在の場面を保存しました。」, 「保存した場面から再開しました。」, a tour's
- * end): shown for a moment under the header and gone by itself, never pushing the screen down (2026-11-14 user
- * decision). `key` is new for each one, so the same words said twice show twice. What went wrong stays in `notice`.
- */
-export type SessionToast = { key: number; text: string };
-/** How long a SessionToast stays (milliseconds; hud-effects.css plays its coming and going in that time). */
-export const SESSION_TOAST_MS = NOTICE.short;
 /** Where a refused write says why: the page's notice by default, or the place that asked (ゲームの設定). */
 export type NoticeReport = (message: string) => void;
 
-/** Owns the in-memory game and the snapshots used to protect persisted progress. */
-export function useGameSession(storage: GameStorage, autoSave: boolean, onCommitted?: CommitListener) {
+/**
+ * Owns the in-memory game and the snapshots used to protect persisted progress. `showToast`: the session's short word
+ * under the header (a save, a load; notice-store.ts), which lives outside this state.
+ */
+export function useGameSession(storage: GameStorage, autoSave: boolean, showToast: (text: string) => void, onCommitted?: CommitListener) {
   const [loaded] = useState(() => loadGame(storage));
   const [game, setGame] = useState<GameState | null>(loaded.status === "loaded" ? loaded.state : null);
   const gameRef = useRef(game);
@@ -46,15 +40,8 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, onCommit
   const copiedGameRef = useRef<GameState | null>(null);
   const [invalid, setInvalid] = useState(loaded.status === "invalid" ? loaded.message : "");
   const [notice, setNotice] = useState("");
-  const [toast, setToast] = useState<SessionToast | null>(null);
   // When this tab last wrote the game to the save (Date.now()), for the menu's line under セーブ・ロード; null until it has.
   const [savedAt, setSavedAt] = useState<number | null>(null);
-  const showToast = (text: string) => setToast((last) => ({ key: (last?.key ?? 0) + 1, text }));
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), SESSION_TOAST_MS);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
 
   function getCurrent() { return gameRef.current; }
   function hasUnsavedProgress() {
@@ -217,6 +204,6 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, onCommit
     gameRef.current = null;
     return true;
   }
-  return { game, loaded, invalid, notice, setNotice, toast, showToast, savedAt, getCurrent, hasUnsavedProgress,
+  return { game, loaded, invalid, notice, setNotice, savedAt, getCurrent, hasUnsavedProgress,
     commit, replace, begin, beginAgain, persistCurrent, save, saveTo, restore, prepareDelete, deleteConfirmed };
 }

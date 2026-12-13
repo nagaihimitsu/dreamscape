@@ -87,6 +87,7 @@ import { PAGE_MARGIN_ATTRIBUTE } from "../components/scene-tap";
 import { useSettingsEffects } from "./useSettingsEffects";
 import { useOfflineEntries } from "./useOfflineEntries";
 import { useClueNotices } from "./useClueNotices";
+import { createNoticeStore } from "./notice-store";
 import { useSeenMarks } from "./useSeenMarks";
 import { useLineCards } from "./useLineCards";
 import { useDayEnd } from "./useDayEnd";
@@ -188,9 +189,13 @@ export function GameApp({
   // 最初の3分の計測 (Debug mode only; intro-timing.ts): from the last 「旅をはじめる」 in this tab, never saved; a load and
   // Debug's return end it.
   const introTiming = useRef<IntroTiming | null>(null);
+  // The notices under the header (the session's word, the clue words, the save's ribbon; notice-store.ts): this game's own
+  // store, outside its state, so a word that comes or goes draws again only what shows it, not this whole screen.
+  const [notices] = useState(createNoticeStore);
+  useEffect(() => notices.run(), [notices]);
   // The commit listener reads photos, lineCards and clues, hooks of this render further down: a commit only comes once the
   // render has run (an action, an effect, a timer), and each of their functions only sets their state.
-  const session = useGameSession(storage, displaySettings.value.autoSave, (previous, next) => {
+  const session = useGameSession(storage, displaySettings.value.autoSave, notices.showToast, (previous, next) => {
     // The player acted: the scene a load brought back is theirs again, and its cues sound (sound-effects.ts).
     holdSceneCues(false);
     playMoveRef.current?.(previous, next);
@@ -199,7 +204,7 @@ export function GameApp({
     lineCards.termsAddedBy(previous, next);
     clues.recorded(previous, next);
     // The action that ended a tour (tour stage 2a) says so in free time, for a moment under the header.
-    if (!!previous.tour && !next.tour && next.completedTourIds.length > previous.completedTourIds.length) session.showToast(t("ツアーが終わりました。"));
+    if (!!previous.tour && !next.tour && next.completedTourIds.length > previous.completedTourIds.length) notices.showToast(t("ツアーが終わりました。"));
     if (!showChangesRef.current) return;
     if (introTiming.current) introTiming.current = recordIntro(introTiming.current, performance.now(), introChange(previous, next));
     const change = relationshipChange(previous, next);
@@ -212,7 +217,7 @@ export function GameApp({
   usePreloadAhead(game, journeyId, !!opening || !journeyReady);
   // 「オフラインで遊ぶ」 (useOfflineEntries.ts): not in Debug, nor on a page given another storage (a test's).
   const offlineEntries = !isDebug && !!oldDataStorage;
-  const offline = useOfflineEntries({ entries: offlineEntries, opening, inGame: !!game, showToast: session.showToast });
+  const offline = useOfflineEntries({ entries: offlineEntries, opening, inGame: !!game, showToast: notices.showToast });
   // A game opened on its save (the page's start, a journey switch) shows its scene as it was: the scene's cues (a line's
   // phone, a city's title...) wait for the player's first action, as after 「ロード」 (loadSavedGame).
   useLayoutEffect(() => {
@@ -223,7 +228,7 @@ export function GameApp({
   // Counts the loads (and Debug's returns) that put another game in place: the header makes no sound for what they bring.
   const [replacedGame, setReplacedGame] = useState(0);
   // 「手がかり帳に「…」を記録しました。」 and the notebook's gleam (useClueNotices.ts).
-  const clues = useClueNotices(replacedGame);
+  const clues = useClueNotices(notices, replacedGame);
   // Debug's 「移動画面に戻る（Debug）」 (free-time-return.ts): the last free-time state, in this tab's memory
   // only. Updated after each render, so the first render of another screen reads the free time before it.
   const debugOn = isDebug || debugMode.on;
@@ -263,7 +268,7 @@ export function GameApp({
   // What the player has looked at during this play, and the dots of what is new (useSeenMarks.ts).
   const seen = useSeenMarks({ game, learnedWords: learnedWords.learned });
   // The cards and tabs of the line on screen (useLineCards.ts).
-  const lineCards = useLineCards({ game, lineFrame, covered: momentCovers, learnedWords, see: seen.see, showToast: session.showToast });
+  const lineCards = useLineCards({ game, lineFrame, covered: momentCovers, learnedWords, see: seen.see, showToast: notices.showToast });
   const { travelToEvent, returnToHotel, restAtDayEnd, playMove, playing: travelEffectPlaying, nightLeaving, nightLeavingClock, riding, nightVisual, effects: travelEffects } = useTravelEffects({
     getCurrent, commit, nextRomanceRoll, reduceMotion: displaySettings.value.reduceMotion,
   });
@@ -277,7 +282,7 @@ export function GameApp({
   const [confirmDeparture, setConfirmDeparture] = useState(false);
   const [settings, setSettings] = useState(false);
   // 「セーブ・ロード」 and the ways out of the game it holds (useSaveLoad.ts).
-  const saveLoad = useSaveLoad({ session, saves, journeyId, isDebug, oldDataStorage, onSwitchJourney, displaySettings, offlineEntries, loadSavedGame });
+  const saveLoad = useSaveLoad({ session, notices, saves, journeyId, isDebug, oldDataStorage, onSwitchJourney, displaySettings, offlineEntries, loadSavedGame });
   const [creditsOpen, setCreditsOpen] = useState(false);
   // This journey's screen is the end of a switch (or of the lock's 「もう一度試す」):
   // the title's selector has taken the focus back (child effects run first).
@@ -565,10 +570,7 @@ export function GameApp({
         noteLabel={noteName(note.pages)}
         onScreenCredits={() => setScreenCreditsOpen(true)}
         onSaveLoad={saveLoad.openSaveLoad}
-        saveMark={saveLoad.saveMark}
-        toast={session.toast}
-        clueNotice={clues.word}
-        onClueNoticeDone={clues.dropWord}
+        notices={notices}
         replaced={replacedGame}
         seenItemIds={seen.marks?.items}
         onItemsSeen={(ids) => seen.see("items", ids)}
