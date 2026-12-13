@@ -1,4 +1,4 @@
-import { ITEM_ID, ITEM_OUT_LINE, TINT_SWITCHES, WEATHER_KINDS, WEATHER_STOP } from "../src/content/tags";
+import { ITEM_ID, ITEM_OUT_LINE, TINT_SWITCHES, WEATHER_KINDS } from "../src/content/tags";
 import type { CitySource } from "./content-sources";
 import { taggedLines } from "./line-tag-text";
 import { withoutComments } from "./place-files";
@@ -40,8 +40,6 @@ export function sceneItems(items: readonly { id: string; cityId: string; linesJa
   return new Map(items.map((item) => [item.id, { journey: cities.find((city) => city.id === item.cityId)?.layer, lines: item.linesJa?.length ?? 0 }]));
 }
 
-const WEATHER_VALUES: readonly string[] = [...WEATHER_KINDS, WEATHER_STOP];
-
 /**
  * Throws at the first atmosphere tag of a story of the journey `journeyId` that cannot be shown: a `# item_show:` or
  * `# item_out:` without an item, naming an item the catalogs do not have or an item of another journey, a `# item_out:`
@@ -57,13 +55,13 @@ export function checkSceneEffectTags(source: string, journeyId: string, items: R
       throw new Error(`1つの行に # ${key}: が2つあります：${where}。1つにしてください（Duplicate ${key} tag on line ${line}）。`);
     seen.add(`${line}:${key}`);
     if (key === "weather") {
-      if (!WEATHER_VALUES.includes(value))
-        throw new Error(`天気の札の値が使えません：${where}。${WEATHER_VALUES.join("・")} のどれかを書いてください（Invalid weather tag: ${value}）。`);
+      if (!(WEATHER_KINDS as readonly string[]).includes(value))
+        throw new Error(`天気の札の値が使えません：${where}。${WEATHER_KINDS.join("・")} のどれかを書いてください（Invalid weather tag: ${value}）。`);
       continue;
     }
     if (key === "tint") {
       if (!(TINT_SWITCHES as readonly string[]).includes(value))
-        throw new Error(`時刻の色の札の値が使えません：${where}。off か on を書いてください（Invalid tint tag: ${value}）。`);
+        throw new Error(`時刻の色の札の値が使えません：${where}。off を書いてください（Invalid tint tag: ${value}）。`);
       continue;
     }
     const out = key === "item_out";

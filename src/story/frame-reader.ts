@@ -5,7 +5,7 @@ import { BGM_DEFAULT } from "../content/music";
 import type { LineExhibit } from "../content/exhibits";
 import type { MiniGameTag } from "../minigames/tag";
 import {
-  parseStoryTags, photoShowsLarge, WEATHER_STOP, type CutInKind, type ItemOutTag, type LetterKind, type LineDelivery, type PhoneSide, type QuietSpan,
+  parseStoryTags, photoShowsLarge, type CutInKind, type ItemOutTag, type LetterKind, type LineDelivery, type PhoneSide, type QuietSpan,
   type StandPosition, type StoryCall, type StoryPhoto, type TagContext, type WeatherKind,
 } from "../content/tags";
 
@@ -124,9 +124,9 @@ export interface StoryFrame {
    * `line`, the shown line it reads (highlighted).
    */
   itemOut?: ItemOutTag;
-  /** `# weather:`: the scene's weather from its line on until another `# weather:`, `# weather: stop` or the scene's end. */
+  /** `# weather:`: the scene's weather from its line on until another `# weather:` or the scene's end. */
   weather?: WeatherKind;
-  /** `# tint: off`: no colour of the time of day over the scene's picture, from its line on until `# tint: on` or the scene's end. */
+  /** `# tint: off`: no colour of the time of day over the scene's picture, from its line on to the scene's end. */
   tint?: "off";
   /**
    * `# ambience:`: the scene's ambience from its line on (a track's ID, or `stop` for silence) until another
@@ -243,10 +243,8 @@ function readTags(
     frame.itemOut = parsed.itemOut;
     delete frame.itemShow;
   }
-  if (parsed.weather === WEATHER_STOP) delete frame.weather;
-  else if (parsed.weather) frame.weather = parsed.weather;
-  if (parsed.tint === "on") delete frame.tint;
-  else if (parsed.tint === "off") frame.tint = "off";
+  if (parsed.weather) frame.weather = parsed.weather;
+  if (parsed.tint === "off") frame.tint = "off";
   if (parsed.minigame) frame.minigame = parsed.minigame;
   if (parsed.ambience === BGM_DEFAULT) delete frame.ambience;
   else if (parsed.ambience) frame.ambience = parsed.ambience;

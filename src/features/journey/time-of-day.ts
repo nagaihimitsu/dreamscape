@@ -82,7 +82,7 @@ export const SCENE_TINT_STRENGTH = 0.5;
  * The colour of the time of day over a story scene's picture (2026-11-13 user decision): free time's by the game clock
  * at SCENE_TINT_STRENGTH of its opacity (an evening's amber, a night's blue, a faint morning), laid on the picture only
  * (never on the portraits or the window). Transparent from a line's `# tint: off` (`off`; a picture that already shows
- * its own evening or night) until `# tint: on` or the scene's end.
+ * its own evening or night) to the scene's end.
  */
 export function sceneTimeTint(minute: number, off: boolean): string {
   return off ? TRANSPARENT : timeOfDayTint(minute, SCENE_TINT_STRENGTH);

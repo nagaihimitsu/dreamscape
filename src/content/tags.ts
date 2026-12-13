@@ -117,9 +117,9 @@ export interface StoryTags {
   itemShow?: string;
   /** `# item_out: <item ID> [<n>]`: the item taken out, its lines on a card while the line is on screen (the line it is written on only). */
   itemOut?: ItemOutTag;
-  /** `# weather: <kind>` / `# weather: stop`: the scene's weather from this line on (frame-reader.ts keeps it to the scene's end). */
-  weather?: WeatherKind | typeof WEATHER_STOP;
-  /** `# tint: off` / `# tint: on`: the colour of the time of day over the scene's picture, off or back on from this line. */
+  /** `# weather: <kind>`: the scene's weather from this line on (frame-reader.ts keeps it to the scene's end). */
+  weather?: WeatherKind;
+  /** `# tint: off`: no colour of the time of day over the scene's picture from this line on. */
   tint?: TintSwitch;
   /** `# ambience: <ID>` / `# ambience: stop` / `# ambience: default`: the scene's ambience from this line on (as `# bgm:`). */
   ambience?: string;
@@ -129,15 +129,13 @@ export interface StoryTags {
 
 /**
  * The scene's atmosphere tags (2026-11-13 user decision), presentation only, each from its line to the scene's end
- * (frame-reader.ts): `# weather:` a light layer of rain, drifting dust, floating colour powder or falling petals over the
- * scene's picture (`stop` ends it), `# tint:` the colour of the time of day over the picture (`off` for a picture that
- * already shows its own evening or night, `on` again), `# ambience:` the sound of the place under the music
- * (src/content/ambience.ts; `stop` silence, `default` the place's own again).
+ * (frame-reader.ts): `# weather:` a light layer of drifting dust or falling petals over the scene's picture, `# tint: off`
+ * no colour of the time of day over the picture (for a picture that already shows its own evening or night), `# ambience:`
+ * the sound of the place under the music (src/content/ambience.ts; `stop` silence, `default` the place's own again).
  */
-export const WEATHER_KINDS = ["rain", "dust", "colors", "petals"] as const;
+export const WEATHER_KINDS = ["dust", "petals"] as const;
 export type WeatherKind = (typeof WEATHER_KINDS)[number];
-export const WEATHER_STOP = "stop";
-export const TINT_SWITCHES = ["off", "on"] as const;
+export const TINT_SWITCHES = ["off"] as const;
 export type TintSwitch = (typeof TINT_SWITCHES)[number];
 /** An item's ID as `# item_show:` names it (content:build checks that the item exists in the story's journey). */
 export const ITEM_ID = /^[a-z][a-z0-9_]*$/u;
@@ -286,8 +284,8 @@ export interface LineDelivery {
   em?: string;
   emShake?: string;
 }
-/** How hard a line's scene shake is: `# shake: small`, `# shake` alone (`normal`), `# shake: large`. */
-export const SCENE_SHAKE_SIZES = ["small", "normal", "large"] as const;
+/** How hard a line's scene shake is: `# shake: small`, `# shake` alone (`normal`). */
+export const SCENE_SHAKE_SIZES = ["small", "normal"] as const;
 export type SceneShakeSize = (typeof SCENE_SHAKE_SIZES)[number];
 /** The pause a line may take before its text starts (milliseconds). */
 export const LINE_PAUSE_MS = { min: 100, max: 3000 } as const;
@@ -307,8 +305,8 @@ function readDelivery(key: "pause" | "shake" | "size", value: string, delivery: 
       if (delivery.shake) throw new Error("Duplicate shake tag");
       return { ...delivery, shake: true };
     }
-    const size = value === "" ? "normal" : value === "small" || value === "large" ? value : undefined;
-    if (!size) throw new Error(`Invalid shake tag: ${value} (write # shake, # shake: small, # shake: large or # shake: window)`);
+    const size = value === "" ? "normal" : value === "small" ? value : undefined;
+    if (!size) throw new Error(`Invalid shake tag: ${value} (write # shake, # shake: small or # shake: window)`);
     if (delivery.sceneShake) throw new Error("Duplicate shake tag");
     return { ...delivery, sceneShake: size };
   }
@@ -557,12 +555,12 @@ export function parseStoryTags(
       if (result.itemOut) throw new Error("Duplicate item_out tag");
       result.itemOut = out;
     } else if (key === "weather") {
-      if (!(WEATHER_KINDS as readonly string[]).includes(value) && value !== WEATHER_STOP)
-        throw new Error(`Invalid weather tag: ${value} (write ${[...WEATHER_KINDS, WEATHER_STOP].map((item) => `# weather: ${item}`).join(", ")})`);
+      if (!(WEATHER_KINDS as readonly string[]).includes(value))
+        throw new Error(`Invalid weather tag: ${value} (write ${WEATHER_KINDS.map((item) => `# weather: ${item}`).join(", ")})`);
       if (result.weather) throw new Error("Duplicate weather tag");
-      result.weather = value as WeatherKind | typeof WEATHER_STOP;
+      result.weather = value as WeatherKind;
     } else if (key === "tint") {
-      if (!(TINT_SWITCHES as readonly string[]).includes(value)) throw new Error(`Invalid tint tag: ${value} (write # tint: off or # tint: on)`);
+      if (!(TINT_SWITCHES as readonly string[]).includes(value)) throw new Error(`Invalid tint tag: ${value} (write # tint: off)`);
       if (result.tint) throw new Error("Duplicate tint tag");
       result.tint = value as TintSwitch;
     } else if (key === "ambience") {
