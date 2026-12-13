@@ -66,7 +66,7 @@ export const journeyCatalogSchema = z.object({
     cityTransition: z.enum(["manual", "after_epilogue"]).optional(),
     /** Number of travellers included in the authored transport fares. */
     farePartySize: z.number().int().positive().optional(),
-    // The key order is the manifests' order (scripts/json-schemas.ts MANIFEST_KEY_ORDER).
+    // The key order is the manifests' order.
     intercityModes: z.array(z.enum(["train", "car"])),
     // In-city transport besides walking (built in): see transport-schemas.ts.
     // content:build allows at most two (a journey still waiting for its

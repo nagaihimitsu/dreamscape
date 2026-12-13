@@ -830,17 +830,6 @@ function invalidContent(label: string, issues: readonly SchemaIssue[], error: un
     : `Invalid content in ${label}: ${error instanceof Error ? error.message : String(error)}`;
 }
 
-/**
- * The part of the catalog `kind` that `file` gives (a file of the merged catalog's provenance): the core layer's catalog
- * file, or the `catalogs` part of a journey's data file. Undefined when the file gives none.
- */
-export function catalogPartOf(sources: Pick<ContentSources, "root" | "tree" | "dataFiles">, kind: CatalogKind, file: string): unknown {
-  const dataFile = sources.dataFiles.find((item) => item.file === file);
-  if (dataFile) return (dataFile.data.catalogs as Record<string, unknown> | undefined)?.[kind];
-  const bytes = sources.tree.files.get(toPosix(path.relative(sources.root, file)));
-  return bytes ? JSON.parse(bytes.toString("utf8")) as unknown : undefined;
-}
-
 /** The city's data file, or a clear error when no journey has it. */
 export function requireCity(sources: ContentSources, cityId: string): CitySource {
   const city = sources.cities.find((item) => item.id === cityId);

@@ -46,7 +46,6 @@ interface Props {
   discoveredIds: string[];
   selectedId: string | null;
   focusRequest?: number;
-  inert?: boolean;
   landmarkName: string;
   onNotebook: () => void;
   onProceed: () => void;
@@ -68,7 +67,6 @@ export function ObservationViewer({
   discoveredIds,
   selectedId,
   focusRequest = 0,
-  inert = false,
   landmarkName,
   onNotebook,
   onProceed,
@@ -262,7 +260,7 @@ export function ObservationViewer({
     <span aria-hidden="true">→</span>
   </button>;
   return (
-    <div className="observation-viewer" inert={inert}>
+    <div className="observation-viewer">
       <div
         ref={viewportRef}
         className="observation-viewport"

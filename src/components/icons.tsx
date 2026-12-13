@@ -63,10 +63,10 @@ const paths = {
 export type IconName = keyof typeof paths;
 
 /** A decorative line icon in the current text colour; pair it with a visible word. */
-export function Icon({ name, className }: { name: IconName; className?: string }) {
+export function Icon({ name }: { name: IconName }) {
   return (
     <svg
-      className={className ? `icon ${className}` : "icon"}
+      className="icon"
       viewBox="0 0 24 24"
       width="24"
       height="24"

@@ -110,7 +110,6 @@
   /* The shadows: soft and wide, never a hard edge (2026-11-28 user decision: soft). */
   --ds-shadow-small: 0 2px 8px color-mix(in srgb, var(--ds-shade) 16%, transparent); /* a pill over a photo, a small mark */
   --ds-shadow: 0 8px 28px color-mix(in srgb, var(--ds-shade) 16%, transparent); /* a card, a pane of glass, a press */
-  --ds-shadow-up: 0 -4px 16px color-mix(in srgb, var(--ds-shade) 16%, transparent); /* a band at the foot of the screen, casting upward */
   --ds-shadow-large: 0 16px 48px color-mix(in srgb, var(--ds-shade) 32%, transparent); /* a window over everything, a photo shown large */
   --ds-action-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-shadow);
   --ds-action-pressed-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-shadow-small);
@@ -1025,10 +1024,6 @@ footer span {
   padding: var(--ds-space-1);
   font-size: var(--ds-text-small);
 }
-.reveal {
-  display: block;
-  margin: -13px 0 var(--ds-space-3) auto;
-}
 .next {
   display: flex;
   min-width: var(--ds-press-small);
@@ -1058,13 +1053,6 @@ footer span {
 .choices > :nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
 .choices > :nth-child(n + 4) { animation-delay: calc(3 * var(--motion-stagger)); }
 .reduce-motion .choices > * { animation: none; }
-.paused {
-  padding-top: var(--ds-space-4);
-}
-.paused p {
-  font-size: var(--ds-text-note);
-  margin-bottom: var(--ds-space-6);
-}
 /* A notice (a session's word, a save that cannot be opened): a card of the glass over the place (.ds-glass.ds-card;
    2026-11-25: every screen in the one immersive look). */
 .notice {
@@ -1634,21 +1622,6 @@ img { -webkit-user-drag: none; }
 }
 .battle-paper {
   max-width: var(--ds-width);
-}
-.outcome {
-  font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-display);
-  line-height: var(--ds-leading-tight);
-  letter-spacing: var(--ds-tracking-1);
-  margin: var(--ds-space-4) 0;
-  color: var(--ds-ink);
-  overflow-wrap: anywhere;
-}
-.battle-screen .paused {
-  padding-top: var(--ds-space-6);
-}
-.battle-screen .paused h2 {
-  margin-bottom: var(--ds-space-4);
 }
 @media (max-width: 480px) {
   .intro-art .canal-scene.compact {

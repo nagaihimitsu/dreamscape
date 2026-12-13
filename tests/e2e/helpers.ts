@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { LAST_JOURNEY_KEY } from "../../src/app/last-journey";
 import type { JourneyCatalog } from "../../src/content/journey-catalog";
 import type { GameState } from "../../src/domain/game";
-import { debugQueryString, settingsQuery, type DebugDataMode, type DebugSettings } from "../../src/dev/debug-query";
 import { openMiniGame } from "../../src/domain/minigame";
 import { MINI_GAME_START_GUARD_MS } from "../../src/minigames/host/timing";
 import { OFFLINE_CACHE, stateKey, type OfflineState } from "../../src/offline/state";
@@ -179,12 +178,7 @@ export const devModules = {
   persistence: "/src/persistence/index.ts",
   journeyStorage: "/src/persistence/journey-storage.ts",
   content: "/src/content/index.ts",
-  journeys: "/src/content/journeys.ts",
-  encounters: "/src/content/encounters.ts",
-  scene: "/src/domain/scene.ts",
   debugState: "/src/dev/debug-state.ts",
-  game: "/src/domain/game.ts",
-  cityTravel: "/src/domain/city-travel.ts",
 } as const;
 
 /**
@@ -471,27 +465,6 @@ export const ops = {
     return section;
   },
   /**
-   * ≡メニュー → ゲームの設定 → 「制作者向け」 → 「Debugモードをオンにする」, the password (「adminmode」, not a
-   * secret: src/app/debug-mode.ts) and 「オンにする」; closes ゲームの設定 again. The switch is this device's preference.
-   */
-  async turnOnDebugMode(page: Page, password = "adminmode") {
-    const settings = await ops.openSettings(page);
-    const section = await ops.debugModeSection(settings);
-    await section.getByRole("button", { name: "Debugモードをオンにする" }).click();
-    await section.getByLabel("パスワード").fill(password);
-    await section.getByRole("button", { name: "オンにする", exact: true }).click();
-    await expect(section.getByText("Debugモードはオンです（この端末だけ）。")).toBeVisible();
-    await ops.closeDialog(settings);
-  },
-  /** ≡メニュー → ゲームの設定 → 「Debugモードをオフにする」 (no password; it waits out its 0.5 s settle); closes ゲームの設定 again. */
-  async turnOffDebugMode(page: Page) {
-    const settings = await ops.openSettings(page);
-    const section = await ops.debugModeSection(settings);
-    await section.getByRole("button", { name: "Debugモードをオフにする" }).click();
-    await expect(section.getByText("Debugモードをオフにしました。")).toBeVisible();
-    await ops.closeDialog(settings);
-  },
-  /**
    * The session's word under the header for a moment (「現在の場面を保存しました。」 after 「セーブ」, a load's, a tour's end;
    * 2026-11-14: no longer a notice that pushes the screen down until closed).
    */
@@ -557,24 +530,6 @@ export const ops = {
   heldItemsButton(page: Page): Locator {
     return page.getByRole("group", { name: "所持品" }).getByRole("button", { name: /(?:の詳細|^所持品（\d+個）)(?:、新しい品物あり)?$/u });
   },
-  /** Opens the held items' detail (the item, or every held item) under the header and returns it. */
-  async openHeldItems(page: Page): Promise<Locator> {
-    await ops.heldItemsButton(page).click();
-    const detail = page.getByRole("group", { name: "所持品" }).getByRole("dialog");
-    await expect(detail).toBeVisible();
-    return detail;
-  },
-  /**
-   * The header's 「ノート」 (2026-11-20: 旅のことば and 旅の図鑑; named after its page for a note of one page): returns the note
-   * once it takes presses (it opens under the finger and waits a moment).
-   */
-  async openNote(page: Page): Promise<Locator> {
-    await page.getByTestId("hud-note").click();
-    const note = page.getByRole("dialog", { name: /^(?:ノート|旅のことば|旅の図鑑)$/u });
-    await expect(note).toBeVisible();
-    await expect(note).not.toHaveAttribute("data-settling");
-    return note;
-  },
   /**
    * A destination's photo card (B案「写真札で旅先を選ぶ」, docs/02): its button in free time's row, which holds every
    * place, sightseeing and dates alike. A press on it only selects the place (never travels).
@@ -618,19 +573,6 @@ export const ops = {
     await chooseInCard(await ops.selectDestination(page, placeId), placeId, choice);
   },
   /**
-   * The same from the expanded map: the header's 「地図」 (「地図を大きく見る」), the place's marker by keyboard (Enter
-   * selects it), then the same choices in the dialog's 「選んだ行き先」 (its own introduction card) and 「行く」 in the bar
-   * pinned at the dialog's foot (`map-selection`).
-   */
-  async goToFromMap(page: Page, placeId: string, choice: TravelChoice = {}) {
-    await page.getByRole("button", { name: "地図を大きく見る" }).click();
-    const dialog = page.getByRole("dialog", { name: /の地図$/u });
-    await expect(dialog).toBeVisible();
-    await dialog.getByTestId(`map-marker-${placeId}`).focus();
-    await page.keyboard.press("Enter");
-    await chooseInCard(dialog.getByTestId("map-selection-detail").getByTestId("place-card"), placeId, choice, dialog.getByTestId("map-selection"));
-  },
-  /**
    * 「ホテル」, the last card of free time's row: returns its card (休む's ways home, one always chosen, and its 「休む」)
    * once 「休む」 takes presses (armed). 待機's waits are on 「待機」, the first card, chosen the same way (then its 「待つ」).
    */
@@ -640,24 +582,6 @@ export const ops = {
     const card = menu.getByTestId("stay-card");
     await expect(card).toHaveAttribute("data-armed", "true");
     return card;
-  },
-  /**
-   * 休む: 「ホテル」, its way home `mode` chosen (via `viaPlaceId`; at the hotel there is no way to choose), then
-   * its 「休む」 (ops.pressGo: in the row it is for screen readers and keys only, pressed by Enter; a finger swipes the
-   * photo card up instead).
-   */
-  async sleep(page: Page, { mode = "walk", viaPlaceId }: { mode?: string; viaPlaceId?: string } = {}) {
-    const card = await ops.stay(page);
-    const way = card.getByTestId(`travel-sleep-route-${mode}${viaPlaceId ? `-${viaPlaceId}` : ""}`);
-    // At the hotel the card shows no way home (「休む」 says it); elsewhere exactly the one asked for.
-    const ways = await card.locator('[data-testid^="travel-sleep-route-"]').count();
-    if (ways > 0) expect(await way.count(), `a way home by ${mode}${viaPlaceId ? ` via ${viaPlaceId}` : ""}`).toBe(1);
-    // Several ways home are chips (a press chooses one); the only one is a line (nothing to choose: UI audit 2026-11-14).
-    if (ways > 0 && await way.evaluate((element) => element.tagName === "BUTTON")) {
-      await way.click();
-      await expect(way).toHaveAttribute("aria-pressed", "true");
-    }
-    await ops.pressGo(card.getByTestId("travel-sleep-go"));
   },
   /** The tour's card in free time's row (tour stage 2a; B案): a booked tour's line with its cancel, and 「ツアーを見る」. */
   async tourCard(page: Page): Promise<Locator> {
@@ -674,13 +598,6 @@ export const ops = {
     await expect(sheet).toBeVisible();
     await expect(sheet).not.toHaveAttribute("data-settling");
     return sheet;
-  },
-  /** Book a tour from the sheet through `offerId` and confirm it: the line then names tomorrow's tour. */
-  async bookTour(page: Page, offerId: string) {
-    const sheet = await ops.openTours(page);
-    await sheet.getByTestId(`travel-tour-book-${offerId}`).click();
-    await page.getByTestId("travel-tour-confirm").click();
-    await expect(page.getByTestId("travel-tour-booked")).toBeVisible();
   },
   /**
    * Read the landmark's scene on screen (its guide's lines; docs/17 stage 3b) as a player does, from the screen alone (also with
@@ -757,26 +674,6 @@ export const ops = {
     return page.getByTestId("scene-heading");
   },
   /**
-   * A point in a gap of the dialogue window's tool row (「隠す」, 「ログ」,
-   * 「高速送り」), between two of its buttons: a near miss, which never reads on.
-   */
-  async dialogueToolsGap(page: Page): Promise<{ x: number; y: number }> {
-    await ops.settled(page);
-    const point = await page.getByLabel("会話の操作", { exact: true }).filter({ visible: true }).evaluate((row) => {
-      const buttons = [...row.querySelectorAll(":scope > button, :scope > * > button")].map((button) => button.getBoundingClientRect())
-        .filter((box) => box.width > 0).sort((a, b) => a.left - b.left);
-      for (let index = 1; index < buttons.length; index++) {
-        const [left, right] = [buttons[index - 1], buttons[index]];
-        if (right.left - left.right >= 2) return { x: (left.right + right.left) / 2, y: left.top + left.height / 2 };
-      }
-      return null;
-    });
-    expect(point, "a gap between two buttons of the tool row").not.toBeNull();
-    const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.getAttribute("aria-label"), point!);
-    expect(hit, "the point is the tool row itself, not one of its buttons").toBe("会話の操作");
-    return point!;
-  },
-  /**
    * The middle of an element on screen, for taps at a point (`tapAt`, `doubleTap`). The element is
    * scrolled into view first, as a player scrolls to what they tap: one shown only in part at the
    * edge of a scrolling area (the battle's reading area after a long explanation, whose length
@@ -818,14 +715,6 @@ export const ops = {
         if (attempt === 3 || !String(error).includes("Cannot fast-forward to the past")) throw error;
       }
     }
-  },
-  /** Hides (true) or shows the page as a switch to another tab would, with its visibilitychange. */
-  async setHidden(page: Page, hidden: boolean) {
-    await page.evaluate((value) => {
-      Object.defineProperty(document, "hidden", { configurable: true, get: () => value });
-      Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (value ? "hidden" : "visible") });
-      document.dispatchEvent(new Event("visibilitychange"));
-    }, hidden);
   },
   /**
    * Two taps of a finger at a point, as one quick double tap. Hold the page's clock
@@ -884,42 +773,6 @@ export const ops = {
    */
   async debugShown(shown: Locator) {
     await expect(shown).toBeVisible({ timeout: 30_000 });
-  },
-  /** Lane 3 (docs/10): open a scene through its Debug launch URL; returns the URL. */
-  async openDebugScene(page: Page, settings: DebugSettings, dataMode: DebugDataMode = "real") {
-    const url = debugQueryString(settingsQuery(dataMode, settings));
-    await page.goto(`/${url}`);
-    await ops.debugShown(page.getByTestId("debug-session"));
-    return url;
-  },
-  /** Debug's bar 「場面の選択へ戻る」: back to the scene picker 「場面の確認」. */
-  async backToDebugSettings(page: Page) {
-    await page.getByRole("button", { name: "場面の選択へ戻る" }).click();
-    await expect(page.getByTestId("debug-panel")).toBeVisible();
-  },
-  /** Special battle B/C: after the claim, the rebuttal lines if any and the cut-in (presentation only). */
-  async passReasoningIntro(page: Page) {
-    const notebook = page.getByTestId("reasoning-notebook");
-    const line = page.getByTestId("dialogue-text");
-    const rebuttal = page.getByTestId("reasoning-rebuttal-advance");
-    const skip = page.getByTestId("reasoning-cutin-skip");
-    for (let step = 0; step < 50 && !(await notebook.isVisible()); step++) {
-      await expect(notebook.or(skip).or(rebuttal).or(line).first()).toBeVisible();
-      if (await skip.isVisible()) await skip.click();
-      else if (await rebuttal.isVisible()) await rebuttal.click();
-      else if (await line.isVisible()) await line.click();
-    }
-    await expect(notebook).toBeVisible();
-  },
-  /** Special battle B/C: choose each clue as evidence in the clue book, then return to the battle. */
-  async chooseEvidence(page: Page, clueIds: readonly string[]) {
-    for (const clueId of clueIds) {
-      await page.getByTestId("reasoning-notebook").click();
-      await page.getByTestId("clue-picker").selectOption(clueId);
-      await page.getByTestId(`select-evidence-${clueId}`).click();
-      await expect(page.getByTestId(`select-evidence-${clueId}`)).toContainText("選択中");
-      await page.getByTestId("case-return").click();
-    }
   },
 };
 
