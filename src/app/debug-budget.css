@@ -8,7 +8,6 @@
   --debug-budget-edit-error-ink: #6b1f1f;
 }
 .debug-note { margin: 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-.debug-edit-dialog { --modal-pad-top: var(--ds-space-4); --modal-pad-inline: var(--ds-space-4); }
 .debug-edit-error { margin: var(--ds-space-2) 0 0; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-control); background: var(--debug-budget-edit-error-ground); color: var(--debug-budget-edit-error-ink); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 .debug-edit-error:empty { margin: 0; padding: 0; }
 .debug-edit-section { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-4) 0 0; }

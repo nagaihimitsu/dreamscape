@@ -67,7 +67,7 @@
 .held-item-detail-heading strong { overflow-wrap: anywhere; padding-top: var(--ds-space-2); }
 .held-item-detail p { margin: var(--ds-space-1) 0 0; overflow-wrap: anywhere; }
 /* Its close is the dialogs' 「× 閉じる」 (.modal-close), at the heading's right. */
-.held-item-detail-heading .held-item-close { margin: -4px -4px 0 0; }
+.held-item-detail-heading .held-item-close { margin: calc(-1 * var(--ds-space-1)) calc(-1 * var(--ds-space-1)) 0 0; }
 .held-item-list { margin: var(--ds-space-1) 0 0; padding: 0; list-style: none; display: grid; gap: var(--ds-space-3); }
 /* Only the items themselves (the list's own rows): a note's lines inside an item are a list of their own. */
 .held-item-list > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--ds-space-2); align-items: start; }

@@ -24,7 +24,7 @@
 .save-load-modes .icon { width: var(--ds-icon); height: var(--ds-icon); }
 /* 自動保存 and 保存データの消去 under the slots: set apart by a thin rule across, never a thick left line. */
 .save-load-settings { margin-top: var(--ds-space-3); padding-top: var(--ds-space-2); border-top: var(--ds-edge-thin) solid var(--ds-line); }
-.save-load-settings .setting-note { margin: -8px 0 var(--ds-space-2) var(--ds-space-8); }
+.save-load-settings .setting-note { margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-2) var(--ds-space-8); }
 /* The journey's choice: apart from the saved data above it by a thin rule across. */
 .save-load-journey { margin-top: var(--ds-space-3); border-top: var(--ds-edge-thin) solid var(--ds-line); }
 .save-load-journey .journey-selection { margin-bottom: 0; }

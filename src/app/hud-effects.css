@@ -72,7 +72,7 @@
   position: absolute;
   width: var(--ds-size-2);
   height: var(--ds-size-2);
-  margin: -8px 0 0 -8px;
+  margin: calc(-1 * var(--ds-space-2)) 0 0 calc(-1 * var(--ds-space-2));
   opacity: 0;
   animation: hud-flight var(--motion-scene) var(--ease-in) both;
 }

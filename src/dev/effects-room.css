@@ -140,7 +140,7 @@
 .effects-room-screen[data-breath="still"] .vn-character > :is(img, svg) { animation: none; }
 @media (max-width: 700px) {
   /* As the game: the scene runs the phone's whole width. */
-  .effects-room-screen { margin-inline: -16px; }
+  .effects-room-screen { margin-inline: calc(-1 * var(--ds-space-4)); }
 }
 
 /* What plays now, with its stop, at the bottom while the page scrolls under it. */
@@ -150,7 +150,7 @@
   z-index: var(--ds-layer-cutin);
   display: grid;
   gap: var(--ds-space-1);
-  margin: var(--ds-space-6) -16px 0;
+  margin: var(--ds-space-6) calc(-1 * var(--ds-space-4)) 0;
   padding: var(--ds-space-2) var(--ds-space-4) calc(var(--ds-space-2) + var(--ds-safe-bottom));
   background: var(--ds-dark);
   color: var(--ds-on-dark);

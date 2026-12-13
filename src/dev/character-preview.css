@@ -50,5 +50,5 @@
 .preview-dialogue .dialogue-text { cursor: default; }
 @media (max-width: 700px) {
   /* The game uses the full phone width and reserves 44px for save controls. */
-  .character-preview .preview-stage { width: calc(100% + var(--ds-space-8)); margin-inline: -16px; }
+  .character-preview .preview-stage { width: calc(100% + var(--ds-space-8)); margin-inline: calc(-1 * var(--ds-space-4)); }
 }

@@ -124,6 +124,8 @@
   --ds-safe-bottom: env(safe-area-inset-bottom, 0px);
   --ds-safe-left: env(safe-area-inset-left, 0px);
   --ds-safe-right: env(safe-area-inset-right, 0px);
+  /* The header's height (JourneyHud measures it into .app-shell); this is its height until it is measured. */
+  --hud-h: calc(96px + var(--ds-safe-top));
   --ds-emphasis: #a3243b; /* an emphasised word in a talk (# em:): 5:1 on the glass */
   --ds-speaker: var(--ds-gray-3); /* the name band of a speaker without colours of their own: white words 6.4:1 */
   --ds-speaker-edge: var(--ds-gray-4);
@@ -699,8 +701,16 @@ h3 {
 :is(.ds-icon-button, .ds-tab, .ds-row):hover:enabled:not(:where([data-settling], [aria-pressed="true"], [aria-selected="true"])) {
   background: var(--ds-surface-chosen);
 }
-:is(.ds-icon-button, .ds-tab, .ds-row):disabled,
-:is(.ds-icon-button, .ds-tab, .ds-row)[data-settling] {
+.secondary:hover:enabled:not(:where([data-settling])) { background: var(--ds-surface-chosen); }
+.primary:hover:enabled:not(:where([data-settling])) {
+  filter: var(--ds-hover-filter);
+}
+.primary:active:enabled:not(:where([data-settling])) { translate: 0 1px; box-shadow: var(--ds-action-pressed-shadow); }
+.primary:focus-visible { box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-focus-halo); }
+/* Every pane to press that cannot be pressed now looks the same: its own ground and ink, no edge and no shadow; the reason
+   stays in the text beside it (§2.1; 2026-11-27 user request: one UI). */
+:is(.primary, .secondary, .ds-icon-button, .ds-tab, .ds-row):disabled,
+:is(.primary, .secondary, .ds-icon-button, .ds-tab, .ds-row)[data-settling] {
   opacity: 1;
   border-color: transparent;
   background: var(--ds-disabled-bg);
@@ -748,7 +758,7 @@ h3 {
    the last of three, takes the row). */
 .records-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); margin: 0 0 var(--ds-space-4); }
 .records-extras > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-.records-kept { width: 100%; margin: var(--ds-space-3) 0 var(--ds-space-4); }
+.records-kept { margin: var(--ds-space-3) 0 var(--ds-space-4); }
 
 /* 「と」 between the names in 旅の記録 (on --ds-surface). */
 .amp {
@@ -828,16 +838,19 @@ h3 {
   border: var(--ds-edge-thin) solid var(--ds-line);
   box-shadow: var(--ds-shadow);
 }
-.intro-art + .paper.intro {
-  margin-top: -16px;
+/* The title card and 交際開始's card rise over their picture by a step, and the picture's caption stays clear of their
+   rounded top. */
+.intro-art + .paper.intro,
+.paper.ending {
+  margin-top: calc(-1 * var(--ds-space-4));
 }
-/* The caption stays clear of the card's rounded top. */
-.intro-art .scene-stamp {
-  transform: translateY(-16px);
+.intro-art .scene-stamp,
+.canal-scene:has(+ .paper.ending) .scene-stamp {
+  transform: translateY(calc(-1 * var(--ds-space-4)));
 }
 @media (max-width: 700px) {
   .paper.intro:not(.ds-glass) { border-width: var(--ds-edge-thin) 0 0; }
-  .paper.intro {
+  .paper:is(.intro, .ending) {
     border-radius: var(--ds-radius-pane) var(--ds-radius-pane) 0 0;
   }
 }
@@ -859,7 +872,7 @@ h3 {
   width: 100%;
   min-width: 0;
 }
-/* Debug's password: the field's look written out (Debug's own form). */
+/* Debug's password: the field's look written out (Debug's own form), its words 16 px so phones do not zoom into it. */
 .debug-mode-password input {
   width: 100%;
   min-width: 0;
@@ -871,11 +884,6 @@ h3 {
   color: var(--ds-ink);
   font-size: var(--ds-text-body);
 }
-.primary:hover:enabled:not(:where([data-settling])) {
-  filter: var(--ds-hover-filter);
-}
-.primary:active:enabled:not(:where([data-settling])) { translate: 0 1px; box-shadow: var(--ds-action-pressed-shadow); }
-.primary:focus-visible { box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-focus-halo); }
 .name-form .primary {
   margin-top: var(--ds-space-2);
 }
@@ -1208,15 +1216,15 @@ input[type="checkbox"] { accent-color: var(--ds-dark-2); }
 .modal .volume-setting input[type="range"] { flex: 1 1 auto; width: auto; min-width: 0; height: var(--ds-press-small); margin: -10px 0; accent-color: var(--ds-dark-2); }
 .volume-value { flex: none; min-width: 3em; text-align: end; }
 @media (max-width: 600px) {
-  dialog.modal[aria-labelledby="settings-title"] .modal-title-bar {
+  dialog.modal.settings-dialog .modal-title-bar {
     margin-bottom: var(--ds-space-2);
   }
-  dialog.modal[aria-labelledby="settings-title"] .name-form {
+  dialog.modal.settings-dialog .name-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--ds-space-2) var(--ds-space-2);
     margin-bottom: var(--ds-space-1);
   }
-  dialog.modal[aria-labelledby="settings-title"] .name-form .secondary {
+  dialog.modal.settings-dialog .name-form .secondary {
     grid-column: 1 / -1;
     min-height: var(--ds-press-small);
     margin: 0;
@@ -1225,31 +1233,31 @@ input[type="checkbox"] { accent-color: var(--ds-dark-2); }
 }
 /* ゲームの設定's groups: 文字と演出, 英語, 音と振動 and 旅, each under its
    heading with a hairline above (none under the title bar, nor under a status line above them), then 「制作者向け」 folded. */
-dialog.modal[aria-labelledby="settings-title"] > h3 {
+dialog.modal.settings-dialog > h3 {
   margin: var(--ds-space-4) 0 var(--ds-space-1);
   padding-top: var(--ds-space-3);
   border-top: var(--ds-edge-thin) solid var(--ds-line);
   font-size: var(--ds-text-body);
   font-weight: var(--ds-weight-bold);
 }
-dialog.modal[aria-labelledby="settings-title"] > .modal-title-bar + h3,
-dialog.modal[aria-labelledby="settings-title"] > .modal-title-bar + [role="status"] + h3 {
+dialog.modal.settings-dialog > .modal-title-bar + h3,
+dialog.modal.settings-dialog > .modal-title-bar + [role="status"] + h3 {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
 }
-dialog.modal[aria-labelledby="settings-title"] .name-form .secondary { margin-top: 0; }
+dialog.modal.settings-dialog .name-form .secondary { margin-top: 0; }
 /* A checkbox's note and a sound's volume sit under its label (past the 18-px box and its 10-px gap), so each reads as part
    of the setting above it. */
-dialog.modal[aria-labelledby="settings-title"] .setting-note {
-  margin: -8px 0 var(--ds-space-2) var(--ds-space-8);
+dialog.modal.settings-dialog .setting-note {
+  margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-2) var(--ds-space-8);
 }
-dialog.modal[aria-labelledby="settings-title"] .setting-sub {
+dialog.modal.settings-dialog .setting-sub {
   margin-left: var(--ds-space-8);
 }
 
 /* 旅's line about money, under the names (or the line that they cannot change now). */
-dialog.modal[aria-labelledby="settings-title"] .name-form + .fine-print { margin: var(--ds-space-2) 0 0; }
+dialog.modal.settings-dialog .name-form + .fine-print { margin: var(--ds-space-2) 0 0; }
 /* 「解説の出典」: the quiz explanation's sources, first under the title bar, each a link on its own 44-px row. */
 dialog.modal .fact-sources h3 { margin: 0 0 var(--ds-space-1); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); }
 dialog.modal .fact-sources ul { margin: 0 0 var(--ds-space-3); padding: 0; list-style: none; }
@@ -1302,7 +1310,7 @@ dialog.modal .offline-summary {
 }
 /* The title's line under the journey choice while offline: the chosen journey is not on the device. */
 .intro > .offline-hint {
-  margin: -8px 0 var(--ds-space-3);
+  margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-3);
   line-height: var(--ds-leading-body);
 }
 /* 「制作者向け」: Debug mode and its tools, folded away for players; its summary a 44-px row like the group headings. */
@@ -1319,20 +1327,6 @@ dialog.modal .offline-summary {
   line-height: var(--ds-leading-body);
 }
 .settings-creator .debug-mode-setting { margin-top: var(--ds-space-1); }
-.secondary:hover:enabled:not(:where([data-settling])) { background: var(--ds-surface-chosen); }
-/* Disabled (§2.1): its own ground and ink, no edge and no shadow; the reason stays in the text beside it. Every light pane
-   to press (--ds-press-shadow) that cannot be pressed looks the same (2026-11-27 user request: one UI). */
-.primary:disabled,
-.secondary:disabled,
-.primary[data-settling],
-.secondary[data-settling] {
-  opacity: 1;
-  background: var(--ds-disabled-bg);
-  color: var(--ds-disabled-ink);
-  border-color: transparent;
-  box-shadow: none;
-  text-shadow: none;
-}
 .modal .name-form {
   margin-bottom: var(--ds-space-6);
 }
@@ -1396,7 +1390,14 @@ dialog.modal .offline-summary {
      it shows a change (--change-h, below). */
   .app-shell.mobile-play-active {
     position: relative;
-    --scene-top: calc(var(--hud-h, calc(96px + var(--ds-safe-top))) + var(--change-h, 0px));
+    --scene-top: calc(var(--hud-h) + var(--change-h, 0px));
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-width: 1280px;
+    margin: 0 auto;
   }
   .mobile-play-active > .journey-hud {
     position: absolute;
@@ -1417,7 +1418,7 @@ dialog.modal .offline-summary {
   .mobile-play-active > main > .relationship-change-region {
     position: absolute;
     z-index: var(--ds-layer-change-note);
-    top: var(--hud-h, calc(96px + var(--ds-safe-top)));
+    top: var(--hud-h);
     left: 0;
     right: 0;
   }
@@ -1428,15 +1429,9 @@ dialog.modal .offline-summary {
     top: var(--scene-top);
     left: 0;
     right: 0;
-  }
-  .app-shell.mobile-play-active {
-    height: 100dvh;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    max-width: 1280px;
-    margin: 0 auto;
+    flex: none;
+    max-height: 30%;
+    overflow-y: auto;
   }
   .mobile-play-active > .masthead,
   .mobile-play-active > .journey-stage,
@@ -1455,11 +1450,6 @@ dialog.modal .offline-summary {
   .mobile-play-active > main > .tourism-screen {
     flex: 1 1 0;
     min-height: 0;
-  }
-  .mobile-play-active > main > .notice {
-    flex: none;
-    max-height: 30%;
-    overflow-y: auto;
   }
 }
 /* An unusually short portrait viewport needs natural page scrolling, while
@@ -1579,7 +1569,6 @@ img { -webkit-user-drag: none; }
 }
 .paper.ending {
   position: relative;
-  margin-top: -16px;
 }
 /* The title and 交際開始 over their place's picture (2026-11-25 user decision: every screen in the one immersive look). The
    picture fills the screen behind the page (its band keeps its place and height, and its caption stays on it), the
@@ -1606,13 +1595,6 @@ img { -webkit-user-drag: none; }
   color: var(--ds-on-dark);
 }
 .app-shell:has(.intro-art .scene-artwork) > .masthead :is(.brand, .brand span, .edition) { color: var(--ds-on-dark); }
-/* The picture's caption stays clear of the card's rounded top. */
-.canal-scene:has(+ .paper.ending) .scene-stamp {
-  transform: translateY(-16px);
-}
-@media (max-width: 700px) {
-  .paper.ending { border-radius: var(--ds-radius-pane) var(--ds-radius-pane) 0 0; }
-}
 .ending h1 {
   font-size: var(--ds-text-heading);
 }
@@ -1741,7 +1723,7 @@ dialog.old-data {
 }
 .old-data-actions .modal-answers {
   margin-top: 0;
-  grid-auto-rows: minmax(56px, auto);
+  grid-auto-rows: minmax(var(--ds-press-large), auto);
 }
 .old-data-list {
   list-style: none;
@@ -1849,10 +1831,6 @@ dialog.old-data .old-data-notice:focus {
   gap: var(--ds-space-2);
   font-size: var(--ds-text-small);
   letter-spacing: var(--ds-tracking-2);
-}
-/* 16 px text: phones do not zoom into the field (its look: the text fields above). */
-.debug-mode-password input {
-  min-height: var(--ds-press);
 }
 .debug-mode-actions {
   display: grid;

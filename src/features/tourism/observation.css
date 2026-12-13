@@ -137,7 +137,7 @@
 .observation-options {
   display: flex;
   justify-content: flex-end;
-  margin: -4px 0 var(--ds-space-2);
+  margin: calc(-1 * var(--ds-space-1)) 0 var(--ds-space-2);
 }
 /* 印 on/off: a secondary pressable (.secondary), small and at its words' width. */
 .observation-marker-toggle {
@@ -146,35 +146,6 @@
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
   font-size: var(--ds-text-small);
-}
-
-@media (max-width: 600px) {
-  .observation-viewer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 var(--ds-space-2);
-    margin: var(--ds-space-2) 0;
-  }
-  .observation-viewport {
-    grid-column: 1 / -1;
-  }
-  .observation-controls {
-    gap: var(--ds-space-1);
-    padding: var(--ds-space-2) 0;
-  }
-  .observation-controls output {
-    min-width: 2.8em;
-  }
-  .observation-controls .observation-reset {
-    padding-inline: var(--ds-space-2);
-  }
-  .observation-options {
-    align-items: center;
-    margin: 0;
-  }
-  .observation-marker-toggle {
-    padding-inline: var(--ds-space-2);
-  }
 }
 
 .observation-overlay {
@@ -217,16 +188,21 @@
   min-height: var(--ds-press);
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-4);
-  font-size: var(--ds-text-body);
   font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
 }
 .observation-next .observation-proceed > span { font-size: var(--ds-text-heading); font-weight: var(--ds-weight-regular); }
 @media (max-width: 600px) {
-  .observation-controls { gap: var(--ds-space-1); min-width: 0; }
+  .observation-viewer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--ds-space-2);
+    margin: var(--ds-space-2) 0;
+  }
+  .observation-viewport { grid-column: 1 / -1; }
+  .observation-controls { gap: var(--ds-space-1); min-width: 0; padding: var(--ds-space-2) 0; }
   .observation-controls output { min-width: 2.5em; }
   .observation-controls .observation-reset { padding-inline: var(--ds-space-1); white-space: nowrap; }
-  .observation-options { gap: var(--ds-space-1); }
+  .observation-options { align-items: center; gap: var(--ds-space-1); margin: 0; }
   .observation-marker-toggle { padding-inline: var(--ds-space-1); }
   .observation-next { flex: 1 0 100%; grid-column: 1 / -1; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 var(--ds-space-2); }
 }
