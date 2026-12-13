@@ -173,6 +173,7 @@ ID は地点＝観光地。出来事は `eg_<都市>_main_<地点の後ろ>`・`
   - 神話と字・壁の絵の調べ [`research/egypt-myth-20261213/`](research/egypt-myth-20261213/)（`myths.md`・`glyphs-and-walls.md`）
   - ユーザーが貼った動画の分析：中田敦彦さん `video_nakata_myth.md`、河江肖剰さん `video_kawae_culture.md`（今の仕組みで実物の画像を出せる所も、こちら）
   - 河江さんの話の確かめ `kawae-checks.md`（29項目とメジェドの所在）、使えるライセンスの画像の候補 `image-candidates.md`
+  - 神話と歴史の性・不倫の話 `sex-and-adultery.md`（S01〜S25。結びつく観光地と、指させる物つき）
   - 河江さんの観光地ごとの資料（ユーザーが渡した。「観光地ごとに作る内容の起点になります」「特に初めて行く人〜の資料を重視して下さい」）を地点ごとにまとめた所 [`research/egypt-myth-20261213/sites/`](research/egypt-myth-20261213/sites/)
 - ユーザーの答え（2026-12-13）：
   - 「代償の場面を4つ以上」の決まり（`drafts/REWRITE_20261130.md` の2章）は外した（外してよいかを聞いて「はい」）。

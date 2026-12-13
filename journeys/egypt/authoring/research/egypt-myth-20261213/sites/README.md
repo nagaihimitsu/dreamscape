@@ -51,4 +51,4 @@
 ## 読むときに
 
 - 資料は字幕の要約なので、数値・年・説の扱いは、ゲームに使う前に一次資料や公的な資料で確かめる（各項目の「確かめること」）。展示の場所（ツタンカーメンの品の移転など）や墓の公開は、動画の撮影時点の話。
-- 同じフォルダの調べ：[`../myths.md`](../myths.md)（神話）、[`../glyphs-and-walls.md`](../glyphs-and-walls.md)（字と壁の絵）、[`../video_nakata_myth.md`](../video_nakata_myth.md)（中田敦彦さんの動画の分析）、[`../video_kawae_culture.md`](../video_kawae_culture.md)（河江さんの先行分の分析と、今の仕組みで実物の画像を出せる所）。
+- 同じフォルダの調べ：[`../myths.md`](../myths.md)（神話）、[`../sex-and-adultery.md`](../sex-and-adultery.md)（神話と歴史の性・不倫の話。最後に観光地ごとの表）、[`../kawae-checks.md`](../kawae-checks.md)（河江さんの話の確かめとメジェドの所在）、[`../image-candidates.md`](../image-candidates.md)（使えるライセンスの画像）、[`../glyphs-and-walls.md`](../glyphs-and-walls.md)（字と壁の絵）、[`../video_nakata_myth.md`](../video_nakata_myth.md)（中田敦彦さんの動画の分析）、[`../video_kawae_culture.md`](../video_kawae_culture.md)（河江さんの先行分の分析と、今の仕組みで実物の画像を出せる所）。
