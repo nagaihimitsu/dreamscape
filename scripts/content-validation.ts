@@ -57,6 +57,7 @@ import { audioLayersOf } from "./audio-layers";
 import { sceneAudioOf } from "./scene-audio";
 import { checkSceneEffectTags, sceneItems } from "./scene-effect-tags";
 import { checkTermTags, glossaryTermsOf, glossaryWarnings } from "./glossary-terms";
+import { checkExhibitTags, exhibitsOf, exhibitWarnings } from "./gallery-exhibits";
 import { checkEmphasisTags } from "./line-emphasis";
 import { checkTranslationTags } from "./line-translation";
 import { checkHelperKnot } from "./helper-knots";
@@ -84,6 +85,7 @@ import { validateQuizEntries } from "./quiz-validation";
 import { validateCityLinks } from "./city-links";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { glossaryCatalogSchema } from "../src/content/glossary";
+import { exhibitCatalogSchema } from "../src/content/exhibits";
 import { isObject } from "../src/content/json-object";
 
 // Validation of the loaded content (validateContent): pure checks of the
@@ -432,6 +434,10 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const glossaryTerms = glossaryTermsOf(sources, parseCatalog(glossaryCatalogSchema, "glossary/terms.json").terms,
     new Set(tourism.assets.map((asset) => asset.id)));
   const termJourneys = new Map(glossaryTerms.map((term) => [term.id, term.journeyId]));
+  // 旅の展示室's exhibits (optional; 2026-12-13): a line's # exhibit: names one of its journey's (checkExhibitTags below).
+  const exhibits = exhibitsOf(sources, parseCatalog(exhibitCatalogSchema, "gallery/exhibits.json").exhibits,
+    new Set(tourism.assets.map((asset) => asset.id)));
+  const exhibitJourneys = new Map(exhibits.map((exhibit) => [exhibit.id, exhibit.journeyId]));
   // An outfit's 旅の図鑑 terms (optional; 2026-11-21, several since 2026-11-25) go in 旅の図鑑 as it is bought: terms of a
   // glossary/terms.json (of the outfit's own journey: content-ownership.ts).
   for (const outfit of shopCatalog.outfits)
@@ -468,6 +474,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     photoIds: albumImages.map((image) => image.id),
     localWordIds: localWords.map((word) => word.id),
     termIds: glossaryTerms.map((term) => term.id),
+    exhibitIds: exhibits.map((exhibit) => exhibit.id),
     personIds: storyStateCatalog.people.map((person) => person.id),
     calledPersonIds: storyStateCatalog.people.filter((person) => person.callJa).map((person) => person.id),
     // A line's # minigame: runs where the full-branch walk (scene-walk.ts) reads it; every other reading refuses it (docs/13 1.3).
@@ -509,6 +516,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     withContext(file, () => checkSceneEffectTags(authored, storyLayer, storySceneItems));
     // A line's # term: names a 旅の図鑑 term of the story's own journey (2026-11-13).
     withContext(file, () => checkTermTags(authored, storyLayer, termJourneys));
+    // A line's # exhibit: names a 旅の展示室 exhibit of the story's own journey, its # exhibit_focus: a part of its picture (2026-12-13).
+    withContext(file, () => checkExhibitTags(authored, storyLayer, exhibitJourneys));
     // A line's # em: and # em_shake: name a word of its own text (2026-11-13).
     withContext(file, () => checkEmphasisTags(authored));
     // A line's # translation: is written on a # letter: line (2026-11-15; a choice has none: docs/16 stage 4b-3).
@@ -1077,6 +1086,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     albumImages: partForms.albumImages,
     /** 旅の図鑑's terms of every journey with their journeys (generated/glossary.json; src/content/glossary.ts). */
     glossaryTerms,
+    /** 旅の展示室's exhibits of every journey with their journeys (generated/exhibits.json; src/content/exhibits.ts). */
+    exhibits,
     /** The SNS of every journey (generated/sns.json; src/content/sns.ts). */
     sns: partForms.sns,
     /** The mini-games' pictures of every layer (generated/minigame-art.json; src/minigames/art.ts). */
@@ -1116,7 +1127,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     scenes: generatedScenes,
     /** Probable mistakes that do not stop the build (content-report.ts). */
     warnings: [...sns.warnings, ...contentWarnings(sources), ...soundWarnings(sources, sounds), ...musicWarnings(sources, music), ...ambienceWarnings(sources, ambience), ...transitWarnings, ...conditionNotes, ...languageNotes, ...sceneNotes, ...tourNotes,
-      ...glossaryWarnings(sources, glossaryTerms, shopCatalog.outfits.flatMap((outfit) => outfit.termIds ?? [])), ...openingMovieWarnings(journeyCatalog.journeys, (id) => manifestFiles.get(id) ?? id)],
+      ...glossaryWarnings(sources, glossaryTerms, shopCatalog.outfits.flatMap((outfit) => outfit.termIds ?? [])), ...exhibitWarnings(sources, exhibits), ...openingMovieWarnings(journeyCatalog.journeys, (id) => manifestFiles.get(id) ?? id)],
     /** What each journey folder provides, for the build report. */
     journeyContents: journeyContents(sources, heardClues, openedObservations),
     /** Each journey's in-city transport (modes and transit ledger counts), for the build report. */
