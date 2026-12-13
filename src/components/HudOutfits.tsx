@@ -4,7 +4,6 @@ import { Icon } from "./icons";
 import { CloseButton } from "./Modal";
 import { useHeaderPopover } from "./useHeaderPopover";
 import "./held-items.css";
-import "./hud-outfits.css";
 import { served } from "./served";
 
 import { t } from "../i18n";

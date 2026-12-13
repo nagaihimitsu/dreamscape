@@ -1,0 +1,32 @@
+/* Debug's working rooms (「音と演出の見本」 EffectsRoom.tsx, 「ミニゲームの見本」 MiniGameRoom.tsx): a page for one hand on a
+   phone (320–390 px), 44 px targets. The page, its head (the title and the way back) and its note on its own ground are
+   one look in both rooms; each room's own things are in its file. */
+.dev-room {
+  max-width: var(--ds-width);
+  margin: 0 auto;
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-6);
+  color: var(--ds-ink);
+}
+.dev-room-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+}
+.dev-room h1 { margin: 0; font-size: var(--ds-text-heading); line-height: var(--ds-leading-body); }
+.dev-room .dev-room-close {
+  flex: none;
+  min-height: var(--ds-press-small);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: var(--ds-edge) solid var(--ds-dark-2);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-note);
+}
+.dev-room-note {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: var(--ds-edge-thin) solid var(--ds-line);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-surface);
+}

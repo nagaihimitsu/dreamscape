@@ -5,7 +5,6 @@ import { Modal, ModalTitle } from "../../components/Modal";
 import type { LineCard } from "../../components/LineCards";
 import { LocalWordBody } from "../learning/LocalWords";
 import "./glossary.css";
-import "../learning/local-words.css";
 import { served } from "../../components/served";
 import { t } from "../../i18n";
 

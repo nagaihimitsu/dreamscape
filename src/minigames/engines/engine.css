@@ -1,0 +1,31 @@
+/* The mini-games' frame, one look for every engine (engines/<engine>/EnginePlay.tsx; each engine's own things are in its
+   engine.css): the skin's field fills the middle, the controls sit at the bottom in thumb reach, with how to play over
+   them, the big button that plays, and 「おまかせ」's words in its place. */
+.mg-engine { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+.mg-engine .mg-engine-field { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.mg-engine .mg-engine-controls { flex: none; padding: var(--ds-space-2) var(--ds-space-4) calc(var(--ds-space-4) + var(--ds-safe-bottom)); }
+/* How to play, read at a glance mid-play over the scene (its size: each engine's). */
+.mg-engine .mg-engine-hint { line-height: var(--ds-leading-body); text-align: center; text-shadow: 0 1px 2px color-mix(in srgb, var(--ds-shade) 70%, transparent); }
+/* The one big button that plays. Not pressable now: the smoked glass. */
+.mg-engine .mg-engine-action {
+  justify-content: center;
+  width: 100%;
+  min-height: var(--ds-press-large);
+  font-size: var(--ds-text-heading);
+  font-weight: var(--ds-weight-bold);
+  letter-spacing: var(--ds-tracking-4);
+  text-align: center;
+  touch-action: manipulation;
+}
+.mg-engine .mg-engine-action[aria-disabled="true"] { background: var(--ds-smoke); box-shadow: var(--ds-smoke-edge); color: var(--ds-on-dark-muted); }
+/* 「おまかせ」: its words where the button would be, on the smoked glass. */
+.mg-engine .mg-engine-auto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ds-press-large);
+  margin: 0;
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-smoke);
+  font-size: var(--ds-text-body);
+}

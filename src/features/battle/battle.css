@@ -423,7 +423,7 @@
   color: var(--ds-ink);
 }
 
-/* The quiz's whispered hint (a HeroineNote, HeroineNote.css) comes in like a panel. */
+/* The quiz's whispered hint (a HeroineNote, heroine-note.css) comes in like a panel. */
 .hint-whisper { animation: ds-rise-in var(--motion-fast) var(--ease-out); }
 .reduce-motion .hint-whisper { animation: none; }
 

@@ -3,12 +3,12 @@ import { DEFAULT_ITEM_ICON } from "../content/code-images";
 import type { GameState } from "../domain/game";
 import { itemDefinition } from "../domain/item-cities";
 import { gainedItemIds } from "../domain/item-changes";
-import "./hud-effects.css";
+import "./journey-hud.css";
 import { NOTICE } from "../components/motion";
 import { served } from "../components/served";
 
 import { t } from "../i18n";
-/** How long one 「…を手に入れました」 stays (milliseconds; hud-effects.css plays its coming and going in that time). */
+/** How long one 「…を手に入れました」 stays (milliseconds; journey-hud.css plays its coming and going in that time). */
 export const ITEM_GAIN_NOTICE_MS = NOTICE.short;
 
 type Notice = { key: number; name: string; iconPath: string };

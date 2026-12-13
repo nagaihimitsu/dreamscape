@@ -230,18 +230,6 @@
 .observation-turn.is-prev { left: 0; }
 .observation-turn.is-next { right: 0; }
 .observation-turn[hidden] { display: none; }
-.observation-turn > span[aria-hidden] {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--ds-light);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-heading);
-  line-height: 1;
-  box-shadow: var(--ds-shadow-small);
-}
 .observation-dots {
   position: absolute;
   z-index: 2;

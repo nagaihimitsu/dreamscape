@@ -1,13 +1,13 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { FLIGHT_MS, FLIGHT_STAGGER_MS, flightPaths, type FlightPath } from "./hud-cues";
-import "./hud-effects.css";
+import "./journey-hud.css";
 
 /** How long a flight plays at most (milliseconds): five tokens one after another, and a moment. */
 export const FLIGHT_TOTAL_MS = 4 * FLIGHT_STAGGER_MS + FLIGHT_MS + 100;
 
 /**
  * Coins flying from around the screen's centre into the header's budget as it rises
- * in play (2026-11-13 user decision; JourneyHud). Display only: drawn in the header's own layer (hud-effects.css), over
+ * in play (2026-11-13 user decision; JourneyHud). Display only: drawn in the header's own layer (journey-hud.css), over
  * the screen, aria-hidden, taking no presses. Not drawn under reduced motion and 「演出を短縮する」.
  */
 export function HudFlight({ count, to }: { count: number; to: RefObject<HTMLElement | null> }) {

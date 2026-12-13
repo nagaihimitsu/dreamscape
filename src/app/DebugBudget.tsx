@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
-import "./debug-budget.css";
+import "./debug-settings.css";
 import { Modal, ModalTitle } from "../components/Modal";
 import { formatMoneyForCity } from "../content/currency";
 import type { GameState } from "../domain/game";
@@ -9,7 +9,7 @@ import { debugBudgetFloor, debugBudgetStep, setDebugBudget } from "./debug-budge
  * Debug's 旅行予算 (2026-12-01 user request 「Debugモードで旅行の代金がなくなってもプレイできるようにして欲しい」): the Debug
  * bar's 「フラグ・時刻・予算・段階・人」 (DebugStateTools.tsx) and, while Debug mode is on in normal play, the ≡メニュー's
  * 「旅行予算を足す（Debug）」 (GameApp loads this file lazily, scripts/dist-guard.ts debugEntryModules). Its styles are
- * debug-budget.css, which the Debug bar's dialog shares.
+ * debug-settings.css, which the Debug bar's dialog shares.
  */
 
 /** 「＋（旅の初めの予算）」 and an amount, put in place at once by `apply` (its throw is the reason, shown by the caller). */

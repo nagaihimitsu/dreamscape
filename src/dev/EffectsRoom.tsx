@@ -46,6 +46,7 @@ import {
 } from "./effects-room";
 import "../components/stage-cast.css";
 import "../features/conversation/conversation.css";
+import "./dev-room.css";
 import "./effects-room.css";
 
 // Debug's 「音と演出の見本」 (2026-11-13 user request): every registered sound, track, ambience track and voice to hear, and
@@ -183,12 +184,12 @@ export function EffectsRoom({ onClose }: { onClose: () => void }) {
   const voicePercent = Math.round(sound.voiceVolume * 100);
 
   return (
-    <main className="effects-room" data-testid="effects-room">
-      <header className="effects-room-head">
+    <main className="dev-room effects-room" data-testid="effects-room">
+      <header className="dev-room-head">
         <h1 ref={heading} tabIndex={-1}>音と演出の見本</h1>
-        <button type="button" className="effects-room-close" onClick={onClose}>場面の確認へ戻る</button>
+        <button type="button" className="dev-room-close" onClick={onClose}>場面の確認へ戻る</button>
       </header>
-      <p className="effects-room-note">
+      <p className="dev-room-note">
         Debug専用の確認の部屋です。登録されている効果音・BGM・環境音・声を一つずつ鳴らし、天気・揺れ・品物の札・上の帯の手応えなどの演出を、遊ばずにゲームと同じ部品で見られます。
         セーブ・クイズと旅のことばの記録・ゲームの設定・ゲームの進行は何も変えません。ここでの音の設定はこの部屋だけのもので（初めはゲームの初期値）、閉じると流している音はすべて止まります。ただし「台詞の声の速さ」はDebugの設定で、ゲームの設定の「制作者向け」の欄と同じ値がこの端末に残ります。
       </p>
