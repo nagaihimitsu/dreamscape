@@ -49,6 +49,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
     # speaker: eg_tarek
     ……ここからは、カードの二十一番です。どうぞ
     # speaker: narrator
+    # photo: eg_album_c148 # photo_caption: 自分の束も握ったまま
     そう言いながら、ターレクは自分の分の束も、胸の前で握ったままだった。
 }
 { cond("done eg_cairo_main_saqqara_battle"):
@@ -81,6 +82,7 @@ description: 下の方の面は、磨いた石灰岩の化粧石が多く残っ�
 # speaker: eg_tarek
 ……人見知り
 # speaker: narrator
+# photo: eg_album_c150 # photo_caption: 人見知りのピラミッド
 ターレクは、手のひらに束をのせて、カードの余白に何か書き足した。
 # speaker: heroine
 # emotion: neutral
@@ -182,6 +184,7 @@ wrong: 王は折れたピラミッドを壊したのでも、そのまま満足�
 # voice: eg_cairo_main_dahshur_battle_003
 折れた方を壊さないで、すぐ近くで、もう一回やったんだ
 # speaker: narrator
+# photo: eg_album_c153 # photo_caption: 束の真ん中で止まる親指
 ターレクは、何も答えなかった。親指が、束の真ん中のあたりで止まっている。
 # speaker: eg_tarek
 ……最後の問題です。カード二十三番
@@ -217,6 +220,7 @@ wrong: ギザの大ピラミッドを造らせたのは、スネフェルの息�
 # voice: eg_cairo_main_dahshur_battle_005
 わたし、下書きを見るの、好きです。どこで迷ったか、分かるから
 # speaker: narrator
+# photo: eg_album_c154 # photo_caption: ギザは清書、ダハシュールは下書き
 ターレクは、少し驚いた顔をした。それから、カードの束に目を落とした。
 # speaker: eg_tarek
 社長は、カードを持たないガイドです。三十年、口だけで案内して、三十年、言い間違えてきた

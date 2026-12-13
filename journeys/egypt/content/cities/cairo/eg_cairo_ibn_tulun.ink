@@ -100,6 +100,7 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 # voice: eg_cairo_ibn_tulun_guide_006
 近いほうが、いいでしょ。……あつ、あつっ
 # speaker: narrator
+# photo: eg_album_c360 # photo_caption: 柱に手をついて、片足ずつ
 向こうの日陰に着くと、{heroine_name}は柱に手をついて、片足ずつ石から浮かせた。回廊を歩いてきた家族連れの子どもが、それを見て同じように跳ねた。
 # speaker: heroine
 # emotion: teasing
@@ -159,6 +160,7 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 # voice: eg_cairo_special_c_ibn_tulun_004
 えっと……どっちでも
 # speaker: narrator
+# photo: eg_album_c362 # photo_caption: 一度目の「どっちでも」
 ラナの眉が、ほんの少しだけ動いた。けれど何も言わずに、塔を見上げた。
 # speaker: eg_rana
 じゃあ、塔。階段が外にあるでしょう。遠足のたびに聞かされた話があるの。当ててみて
@@ -186,6 +188,7 @@ wrong: 言い伝えで語られるのは、設計の読み違いや地震では�
 # speaker: heroine
 # emotion: happy
 # voice: eg_cairo_special_c_ibn_tulun_006
+# photo: eg_album_c363 # photo_caption: 言い訳から、こんな大きな塔が
 ふふ。言い訳から、こんな大きな塔が
 # speaker: eg_rana
 ……まあ、言い伝えだけどね
@@ -213,6 +216,7 @@ wrong: カタツムリや時計のための形ではありません。学者は�
 # speaker: eg_rana
 でも、つまらなくても、本当のほうがいい。わたしは、はっきりしてるほうが好き。……人には、はっきり言えないくせにね
 # speaker: narrator
+# photo: eg_album_c364 # photo_caption: 鳴りやむのを待つ電話
 ラナの携帯が鳴った。画面を見て、出ないまま、鳴りやむのを待つ。
 # speaker: eg_rana
 ……友だち。モナ。今夜の飛行機で、シドニーへ行くの。向こうで働くって
@@ -228,6 +232,7 @@ wrong: カタツムリや時計のための形ではありません。学者は�
 # voice: eg_cairo_special_c_ibn_tulun_019
 わたしは、どっちでも
 # speaker: narrator
+# photo: eg_album_c365 # photo_caption: 二度目の「どっちでも」
 ラナは、今度ははっきり、{heroine_name}の顔を見た。それから、黙って歩きだした。
 # speaker: narrator
 ラナのあとについてモスクを出る。壁に沿って少し歩くと、古い家の入口があった。
@@ -259,6 +264,7 @@ wrong: カタツムリや時計のための形ではありません。学者は�
 }
 # background: eg_bg_cairo_ibn_tulun
 # speaker: narrator
+# photo: eg_album_c367 # photo_caption: 井戸の縁に、ぱん、ぱん
 ラナは二枚をひったくるように取って、井戸の縁に、ぱん、ぱん、と並べた。
 # speaker: eg_rana
 方舟は、この丘に着いた。……で、最後の洪水の水は、この井戸から引いていった
@@ -307,6 +313,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # speaker: eg_rana
 見せる井戸じゃなくて、水を流した井戸。……恋人の井戸だから、って言い訳、流されちゃった
 # speaker: narrator
+# photo: eg_album_c368 # photo_caption: 水を流した井戸
 ラナは井戸の縁に手をついて、しばらく水面を見ていた。
 # speaker: eg_rana
 じゃあ、映らなかったのは、何でもないってこと。行かない理由にも、行く理由にもならない
@@ -315,6 +322,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # speaker: narrator
 ラナは顔を上げて、{heroine_name}を見た。
 # speaker: eg_rana
+# photo: eg_album_c369 # photo_caption: 「二回言ったわね。どっちでも、って」
 あなた、さっきから二回言ったわね。どっちでも、って
 # speaker: heroine
 # emotion: surprised
@@ -352,6 +360,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 # speaker: eg_rana
 ……わたしがのぞいても、たぶん、同じ顔が映るわね。困った顔
 # speaker: narrator
+# photo: eg_album_c374 # photo_caption: 今度は迷わない指
 画面を押す指は、今度は迷わなかった。呼び出しの音が、二回、三回。
 # speaker: eg_rana
 モナ？　……うん、わたし。今どこ。……搭乗口？　もう？
@@ -372,6 +381,7 @@ wrong: 言い伝えの中で、この井戸は、方舟が着いた丘の洪水�
 二十秒で、三回。……あの子、きっと笑ってる
 # speaker: narrator
 # leave: enemy
+# photo: eg_album_c376 # photo_caption: 一段とばしで、去っていく
 ラナは片手を挙げて、こちらに背を向けた。家の階段を、一段とばしで下りていく。早口は、少しも直っていなかった。
 # speaker: narrator
 中庭に、二人と井戸だけが残った。{heroine_name}は、まだ井戸の縁に手をついている。

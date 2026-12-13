@@ -113,6 +113,7 @@ description: カイロタワーの回る食堂で、{heroine_name}が知らな�
 # speaker: narrator
 ムニールが胸のポケットから小銭を出して、卓に置いた。彼女はそれを、両手でそっと、彼のほうへ押し戻した。
 # speaker: narrator
+# photo: eg_album_c456 # photo_caption: 小銭の三往復
 ムニールが押し出す。彼女が押し戻す。小銭が、卓の上を三往復した。
 # speaker: eg_munir
 突き返したね。……いいかい、お嬢さん。この塔は、突き返された金で建ったんだよ
@@ -218,6 +219,7 @@ description: カイロタワーの回る食堂で、{heroine_name}が知らな�
 # speaker: eg_munir
 払えるのは、勝った者だけだ。勝って、払う。こんなにいい気分は、ほかにない
 # speaker: narrator
+# photo: eg_album_c462 # photo_caption: 襟を立てて
 ムニールは小銭の塔をそのままにして立ち上がり、上着の襟をしっかりと立てた。
 -> eg_cairo_date_tower_lights ->
 // 勘定の後。一周して、自分たちの卓が入口の前に戻ってくる（喜劇の落ち）。そこで彼女が、自分から決まりを言い出す。
@@ -328,6 +330,7 @@ description: カイロタワーの回る食堂で、{heroine_name}が知らな�
 # voice: eg_cairo_date_tower_lights_001
 わ……。街の灯り、足もとまで来てる。川のところだけ、黒い帯が一本ぬけてるみたい
 # speaker: narrator
+# photo: eg_album_c464 # photo_caption: 夜の街を、ひと払い
 ムニールは片手で眼鏡を押さえ、もう片方の手で、夜の街をひと払いした。
 # speaker: eg_munir
 川の上で、動きながら、ちかちかしている船。丘の上の、塔が二本ある明かり。川をまたいで、車が流れていく橋。この順だ
@@ -414,6 +417,7 @@ description: カイロタワーの回る食堂で、{heroine_name}が知らな�
     証人まで用意したのに……。ムニールさん、手ごわすぎる
 }
 # speaker: narrator
+# photo: eg_album_c469 # photo_caption: いちばん上の一枚
 ムニールはポケットから小銭を一枚出して、彼女の手のひらにのせた。小銭の塔の、いちばん上にあった一枚だという。
 # speaker: eg_munir
 この塔はね、できたとき、アフリカでいちばん高かった。……一年だけ。エジプトでいちばん、のほうは、三十七年もった
@@ -424,5 +428,6 @@ description: カイロタワーの回る食堂で、{heroine_name}が知らな�
 # voice: eg_cairo_date_tower_lights_012
 ……はい。一年、大事にします
 # speaker: narrator
+# photo: eg_album_c470 # photo_caption: エレベーターへ
 ムニールは眼鏡を軽く押し上げて、エレベーターのほうへ歩いていった。
 ->->

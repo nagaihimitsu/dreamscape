@@ -80,6 +80,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # speaker: eg_cairo_azhar_gardener
 反対しながら掘れ。この丘は、すぐ固くなるぞ
 # speaker: narrator
+# photo: eg_album_c436 # photo_caption: 場所には反対ですからね
 彼女はシャベルを受け取って、両手で握り直した。最初のひと掘りは、土に軽く入った。
 # speaker: narrator
 # se: impact_thud
@@ -151,6 +152,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # speaker: narrator
 石はそのままにして、その横を掘り進めた。穴は、片側だけ深い、いびつな形になった。
 # speaker: narrator
+# photo: eg_album_c440 # photo_caption: 傾いた木は、風を覚える
 鉢から出した苗木を当ててみると、幹が少しだけ、石のないほうへ傾いた。
 { romance_result == "negative":
     # speaker: heroine
@@ -198,6 +200,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
     傾いた木は、風を覚える。……と、わたしは言っている
 - else:
     # speaker: narrator
+    # photo: eg_album_c442 # photo_caption: すっと入る
     シャベルは、すっと入った。石に当たらないまま、膝の深さまで掘れた。
     # speaker: heroine
     # reaction: heroine,happy,sparkle
@@ -233,6 +236,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
     ……アドリーさんの娘さんの宿題に、あったの。カリフたちの骨は、町の東のごみの丘に捨てられた、って
     # speaker: heroine
     # voice: eg_cairo_date_azhar_park_050
+    # photo: eg_album_c444 # photo_caption: もしかして、この丘
     もしかして、この丘だったりして。……そう書いてあるのを見たわけじゃないけど
     # speaker: eg_cairo_azhar_gardener
     骨？　わたしが掘るのは、苗木の穴だけだ
@@ -295,6 +299,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
         # speaker: eg_cairo_azhar_gardener
         いらん。毎日、山ほど出る
         # speaker: narrator
+        # photo: eg_album_c447 # photo_caption: 手押し車の山
         庭師はかけらを、ひょいと手押し車の荷台へ放った。割れた煉瓦の山にまぎれて、すぐにどれだか分からなくなった。
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
@@ -329,6 +334,7 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # speaker: eg_cairo_azhar_gardener
 夏は、暑い
 # speaker: narrator
+# photo: eg_album_c449 # photo_caption: お昼ごはんに負けた
 それだけ言って、庭師はパンをかじった。この丘のベンチには、どこにも日陰がなかった。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat

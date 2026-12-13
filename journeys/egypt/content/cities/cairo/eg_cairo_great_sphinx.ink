@@ -70,6 +70,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: eg_hazem
 見てるんだよ。顔は東。毎朝、ナイルの向こうから上る太陽を待ってる
 # speaker: narrator
+# photo: eg_album_c038 # photo_caption: 字の太くなった名刺
 ハーゼムは、いつの間にか横に立っていた。今日の名刺を、もう差し出している。「カイロ一の」の字が、前のより太い。
 # speaker: eg_hazem
 # term: eg_term_horus
@@ -79,6 +80,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # voice: eg_cairo_great_sphinx_guide_007
 ……今のは、ちゃんとした案内っぽかった
 # speaker: eg_hazem
+# photo: eg_album_c039 # photo_caption: 鼻はナポレオンの大砲？
 ぜんぶ、ちゃんとした案内だよ。……鼻がないだろ？　あれは、ナポレオンの兵隊が、大砲で撃ち落としたんだ
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -144,6 +146,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
     背広の肩に、うっすら砂。杖の先も靴も、膝のあたりまで白い。右の足首には、まだ白い布が巻いてある。
 - else:
     # speaker: narrator
+    # photo: eg_album_c042 # photo_caption: 膝まで白い靴
     背広の肩に、うっすら砂。靴は、膝のあたりまで白い。
 }
 # speaker: eg_hazem
@@ -161,8 +164,15 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 先に言っておく。スフィンクスが旅人になぞを出すのは、ギリシアの言い伝えだ
 # speaker: eg_rashid
 テーバイのスフィンクスが、足の数を問うた。答えたのは、オイディプスという男だ
-# speaker: eg_rashid
-ギザのこの方は、なぞなど出さない。本物は、黙っておられる。……だから、代わりに、わたしが問う
+// 写真（eg_album_c043）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: eg_rashid
+    ギザのこの方は、なぞなど出さない。本物は、黙っておられる。……だから、代わりに、わたしが問う
+- else:
+    # speaker: eg_rashid
+    # photo: eg_album_c043 # photo_caption: 本物は、黙っておられる
+    ギザのこの方は、なぞなど出さない。本物は、黙っておられる。……だから、代わりに、わたしが問う
+}
 # speaker: heroine
 # emotion: serious
 # voice: eg_cairo_main_great_sphinx_battle_008
@@ -352,8 +362,15 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     ラシードの眉が、少し寄った。
     # speaker: eg_rashid
     ナビーラの工房の舟は、舳先に目を入れる。道を間違えないように、と。……それを、パンに？
-    # speaker: narrator
-    ラシードはそれ以上は言わず、紙を、元の折り目どおりにたたんだ。
+    // 写真（eg_album_c048）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+    { cond("city luxor"):
+        # speaker: narrator
+        ラシードはそれ以上は言わず、紙を、元の折り目どおりにたたんだ。
+    - else:
+        # speaker: narrator
+        # photo: eg_album_c048 # photo_caption: 目の印のパン？
+        ラシードはそれ以上は言わず、紙を、元の折り目どおりにたたんだ。
+    }
 - else:
     # speaker: heroine
     # emotion: smile
@@ -379,13 +396,28 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 そのとき、ハーゼムの顔色が変わった。階段の上の人ごみの中に、きちんと分けた髪と、わきに抱えた分厚い帳面が見えた。
 # speaker: eg_hazem
 用事！　用事を思い出した！
-# speaker: narrator
-ハーゼムは、団体の帽子の波にまぎれて、見えなくなった。ラシードは、それを見送りもしなかった。
+// 写真（eg_album_c049）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    ハーゼムは、団体の帽子の波にまぎれて、見えなくなった。ラシードは、それを見送りもしなかった。
+- else:
+    # speaker: narrator
+    # photo: eg_album_c049 # photo_caption: 用事を思い出した！
+    ハーゼムは、団体の帽子の波にまぎれて、見えなくなった。ラシードは、それを見送りもしなかった。
+}
 # speaker: eg_rashid
 あれも、四十年後には、なぞが解けるかもしれん。……わたしよりは、早く
-# speaker: narrator
-# leave: enemy
-ラシードは軽く帽子に手をやり、砂の上を、また歩いて帰っていった。
+// 写真（eg_album_c050）は杖のない絵なので、ルクソールより前に来た道だけに付ける。行の文は両方同じ。
+{ cond("city luxor"):
+    # speaker: narrator
+    # leave: enemy
+    ラシードは軽く帽子に手をやり、砂の上を、また歩いて帰っていった。
+- else:
+    # speaker: narrator
+    # leave: enemy
+    # photo: eg_album_c050 # photo_caption: 砂の上を、また歩いて
+    ラシードは軽く帽子に手をやり、砂の上を、また歩いて帰っていった。
+}
 # speaker: heroine
 # emotion: surprised
 # voice: eg_cairo_main_great_sphinx_battle_015
@@ -452,6 +484,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 * [古代の紙と、同じなんですか。 # option: same_as_ancient]
     # rel: trust +1
     # speaker: narrator
+    # photo: eg_album_c054 # photo_caption: 店主には、内緒ね
     女性の手が止まった。刃物を置いて、声を落とす。
     # speaker: eg_shaimaa
     # cutin: name
@@ -499,6 +532,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     シャイマー！ 古代と同じ紙だと、ちゃんと言ったか
     # speaker: eg_shaimaa
     # cutin: name
+    # photo: eg_album_c056 # photo_caption: さっき、一回
     言ったよ！ ……さっき、一回
     # speaker: heroine
     # emotion: teasing
@@ -563,6 +597,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 # speaker: heroine
 # emotion: happy
 # voice: eg_cairo_sphinx_papyrus_009
+# photo: eg_album_c057 # photo_caption: 読めないのに、自分の名前
 ふふ。読めないのに、ちゃんと自分の名前に見える
 # speaker: eg_shaimaa
 輪は、自分で描くといい。守ってほしい名前を、囲むの
@@ -588,6 +623,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 
 = farewell
 # speaker: eg_shaimaa
+# photo: eg_album_c060 # photo_caption: 手が止まってたら、本気の話
 また台地に来たら、寄って。手が止まってたら、本気の話をしてあげる
 -> END
 

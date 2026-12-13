@@ -137,6 +137,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # speaker: narrator
 今度は、頼むような声だった。アッバースは舵の柄から手を放し、帆の綱をたぐる。
 # speaker: narrator
+# photo: eg_album_c407 # photo_caption: 舵を持ってみたい
 {heroine_name}が、舵の柄をじっと見ていた。
 # speaker: heroine
 # voice: eg_cairo_date_nile_felucca_005
@@ -200,6 +201,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
         # speaker: eg_abbas
         握るのは端。力は入れない。船は、押すと逆へ行く
         # speaker: narrator
+        # photo: eg_album_c410 # photo_caption: ほんとに逆に行った
         彼女は言われたとおりに柄の端を持ち、そっと押した。船首が、反対へ向く。
         # speaker: heroine
         # reaction: heroine,surprised_big,exclamation
@@ -255,6 +257,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
 # speaker: narrator
 帆の音も、風の音もしない。水が船の腹をなでる音だけが残った。
 # speaker: narrator
+# photo: eg_album_c416 # photo_caption: 同じ向きに流れる小さな舟
 艫の紐の先で、ヤーシーンの小さな舟も、同じ向きに流れていた。
 { cond("time night"):
     # speaker: narrator
@@ -446,6 +449,7 @@ description: ナイルのファルーカで、風を受けて上り、流れに�
     # speaker: eg_abbas
     そうか。……川の上の者は、どこでも同じことを言う
     # speaker: narrator
+    # photo: eg_album_c422 # photo_caption: 南の風の報告
     アッバースは、それ以上は聞かなかった。ただ、帆の綱をほどく手が、いつもより少し丁寧だった。
 - else:
     # speaker: eg_abbas
