@@ -1,6 +1,6 @@
 import { taggedLines } from "./line-tag-text";
 
-// content:build's check of where a `# translation:` is written (2026-11-15; src/content/tags.ts): on a `# letter:` line
+// content:build's check of where a `# translation:` is written (src/content/tags.ts): on a `# letter:` line
 // it is the Japanese shown under that line's English (frame-reader.ts). A choice is written in Japanese (docs/16 stage
 // 4b-3: its English is in the story's English list), and any other line would drop it without a word, so both stop.
 // Read statically from the Ink source (line-tag-text.ts), so a line in a branch no walk takes counts too. Light module

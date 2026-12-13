@@ -235,7 +235,7 @@ export function keepJourneyMemory(storage: StorageLike, finished: GameState, exp
 /**
  * Put back the 旅の思い出 that keepJourneyMemory replaced (`expectedRaw`: the one it replaced, null for none) while it is
  * still the one kept (`finished`): 「もう一度この旅を」 whose new journey could not be written leaves the slot as it was
- * (2026-11-30: the memory was the finished journey already, the save still the finished one). Failures are ignored (the
+ * (the memory the finished journey, the save still the finished one). Failures are ignored (the
  * notice says the start failed).
  */
 export function restoreJourneyMemory(storage: StorageLike & { removeItem(key: string): void }, finished: GameState, expectedRaw: string | null): void {

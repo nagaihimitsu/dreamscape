@@ -22,7 +22,7 @@ export function choosePlacePhoto(assets: readonly TourismAsset[], place: Pick<Tr
 }
 
 /**
- * The photos of a city's other free-time cards (2026-11-25): 「待機」's and the tour's (travel settings `waitPhotoAssetId`,
+ * The photos of a city's other free-time cards: 「待機」's and the tour's (travel settings `waitPhotoAssetId`,
  * `tourPhotoAssetId`) and its shop's (shop/catalog.json `photoAssetId`), each null for the plain tile.
  */
 export function chooseCardPhotos(

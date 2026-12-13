@@ -2,7 +2,7 @@
  * Checks what of Debug and the test code a production build contains.
  *
  * Debug (「場面の確認」, its launch URLs, the scene builders and 仮の場面) and the
- * asset preview ship since 2026-11-08 (user decision: Debug mode for everyone, behind
+ * asset preview ship (2026-11-08 user decision: Debug mode for everyone, behind
  * the switch in 設定, src/app/debug-mode.ts), but only as lazily loaded files the
  * title page does not load: their markers (`lazyDebugMarkers`) may appear only in
  * files that index.html does not load at once. The read-only test hook, the in-memory
@@ -69,20 +69,20 @@ export const lazyDebugMarkers: readonly DevOnlyMarker[] = [
   // Debug's explanation of an unmet condition.
   { text: "夜（18:00から眠るまで）", source: "src/dev/condition-explain.ts" },
   { text: "制作中の都市ではありません", source: "src/dev/prototype-preview-state.ts" },
-  // Debug's 音と演出の見本 (every sound and effect to check, 2026-11-13) and its rules.
+  // Debug's 音と演出の見本 (every sound and effect to check) and its rules.
   { text: "ここでの音の設定はこの部屋だけのもので", source: "src/dev/EffectsRoom.tsx" },
   { text: "消す（# tint: off）", source: "src/dev/effects-room.ts" },
-  // Debug's flags, free time's clock (2026-11-15) and 恋の段階 (2026-11-16): 場面の確認's choices, the Debug bar's 「フラグ・時刻・段階・人」
+  // Debug's flags, free time's clock and 恋の段階: 場面の確認's choices, the Debug bar's 「フラグ・時刻・段階・人」
   // and their rules.
   { text: "このDebugのゲームだけを、すぐに変えます", source: "src/dev/DebugStateTools.tsx" },
   { text: "どの場面も使っていないフラグ", source: "src/dev/debug-edits.ts" },
-  // 最初の3分の計測's note (2026-11-13; Debug mode only): GameApp loads it lazily in ⚙設定 while Debug mode is on.
+  // 最初の3分の計測's note (Debug mode only): GameApp loads it lazily in ⚙設定 while Debug mode is on.
   { text: "導入の計測：このタブで「旅をはじめる」から遊ぶと", source: "src/app/IntroTimingNote.tsx" },
-  // Debug's 台詞の声の速さ (2026-11-13; Debug mode only): GameApp loads it lazily in ⚙設定 while Debug mode is on.
+  // Debug's 台詞の声の速さ (Debug mode only): GameApp loads it lazily in ⚙設定 while Debug mode is on.
   { text: "録音した声を速く・ゆっくり聞いて", source: "src/app/DebugVoiceRate.tsx" },
-  // Debug's 撮影の形 (2026-11-16; Debug mode only): GameApp loads it lazily in ⚙設定 while Debug mode is on.
+  // Debug's 撮影の形 (Debug mode only): GameApp loads it lazily in ⚙設定 while Debug mode is on.
   { text: "遊びの画面にDebugの表示を出しません", source: "src/app/DebugShotSetting.tsx" },
-  // Debug's 旅行予算 (2026-12-01; Debug mode only): GameApp loads it lazily from ≡メニュー while Debug mode is on.
+  // Debug's 旅行予算 (Debug mode only): GameApp loads it lazily from ≡メニュー while Debug mode is on.
   { text: "このゲームの旅行予算を、すぐに変えます", source: "src/app/DebugBudget.tsx" },
   // 仮の場面 (in-memory test cities, shared by unit tests and Debug).
   { text: "仮の場面の元になる都市がありません", source: "src/dev/fixture-template.ts" },
@@ -163,8 +163,8 @@ export function eagerFiles(indexHtml: string): string[] {
 
 /**
  * The addresses in the page, the manifest and the stylesheets that start at the site's root (`/assets/x.js`, not
- * `./assets/x.js` or `//host/x`), as `file: address`. The build must work from any folder of any site (2026-11-29:
- * the game may move to another homepage): every address of its own files is relative to index.html.
+ * `./assets/x.js` or `//host/x`), as `file: address`. The build must work from any folder of any site (the
+ * game may move to another homepage): every address of its own files is relative to index.html.
  */
 export function findSiteRootPaths(files: readonly DistFile[]): string[] {
   const rooted = (value: string) => value.startsWith("/") && !value.startsWith("//");

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { servedFileId } from "./served-file";
 import { japaneseText } from "./text-language";
 
-// The sound effects (2026-11-12): one MP3 each at a layer's `public/assets/se/<ID>.mp3` (the root public/ for the
+// The sound effects: one MP3 each at a layer's `public/assets/se/<ID>.mp3` (the root public/ for the
 // shared sounds, a journey's public/ for that journey's own), served at `assets/se/<ID>.mp3` (all public/ folders are
 // served as one, so an ID names one file in the whole build). Each layer lists its sounds and where they come from in
 // its presentation/sounds.json (content/presentation/sounds.json for the root public/,

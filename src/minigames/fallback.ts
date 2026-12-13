@@ -1,6 +1,6 @@
 import type { AnyMiniGameDefinition } from "./contract";
 
-// An outcome whose choice cannot be taken now (docs/13 4.2, 2026-11-13: a haggle's price the player cannot pay): a game
+// An outcome whose choice cannot be taken now (docs/13 4.2: a haggle's price the player cannot pay): a game
 // declares, per outcome, the outcome a play that ends there takes instead (`fallback`). The host tells the play which
 // outcomes are available and takes the fallback of one that is not; 「おまかせ」 and Debug's outcome buttons go the same way;
 // content:build checks that every outcome not always choosable reaches one that is. Pure and light (the story reader,

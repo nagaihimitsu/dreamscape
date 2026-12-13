@@ -52,7 +52,7 @@ export interface CueTapSkin<Params, Outcome extends string> {
   /** What the button does, read out with it. */
   actionHintJa: string;
   /**
-   * In practice (its short, simple play: 2026-11-16), the hint and the read-out in place of hintJa and actionHintJa, which
+   * In practice (its short, simple play), the hint and the read-out in place of hintJa and actionHintJa, which
    * describe the real play's twists the practice does not have. Without them, practice shows the real play's.
    */
   practiceHintJa?: string;

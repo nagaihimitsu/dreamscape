@@ -81,7 +81,7 @@ export function isCompletedTravelEvent(state: GameState, eventId: string): boole
 }
 /**
  * The scenes the current city's map starts that free time's row shows as a locked card with their writer's hint while Debug
- * mode is on (`# hint:`, 2026-11-13; a scene's from docs/17 stage 4b-1; photo-cards.ts rowCards; players never see them): a
+ * mode is on (`# hint:`; docs/17 stage 4b-1; photo-cards.ts rowCards; players never see them): a
  * scene with a hint whose map condition (`# when:` / `# until:`) does not hold now, and that is not done (unless it repeats).
  */
 export function hintedLockedScenes(state: GameState): { sceneId: string; hintJa: string }[] {
@@ -114,7 +114,7 @@ export const reasonJa: Record<string, string> = {
   route: t("この移動経路はまだ利用できません。"),
 };
 /**
- * The same two reasons where the party is already at the event's place (2026-11-23): no arrival to wait for, and, at the
+ * The same two reasons where the party is already at the event's place: no arrival to wait for, and, at the
  * hotel, no way back: the scene itself would end after the day's end (21:00).
  */
 const hereReasonJa: Record<string, string> = { closed: t("今の時間には、この出来事を始められません。") };

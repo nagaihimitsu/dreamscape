@@ -1,4 +1,4 @@
-// The parasol's picture slots (2026-12-02: the parts sheets ⑥〜⑨ of the art request), shared by the definition (the slots
+// The parasol's picture slots (the parts sheets ⑥〜⑨ of the art request), shared by the definition (the slots
 // and their words) and the skin (which picture stands for which drawn thing). Each slot left empty keeps the drawn thing.
 
 /** The umbrellas, one picture each (the skin's ParasolKind). */

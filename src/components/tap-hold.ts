@@ -16,7 +16,7 @@ function answerHeldTap(event: PointerEvent) {
  * panel closes after セーブ (JourneyHud), and a new screen appears under the
  * finger, or the page that lay under the panel: the root carries `data-tap-hold`,
  * and styles.css takes pointer events off every element meanwhile. A tap meanwhile
- * shows a faint ring where it landed (2026-11-13), so it does not seem lost. Keyboards
+ * shows a faint ring where it landed, so it does not seem lost. Keyboards
  * are not held. Tests wait for the mark to go.
  */
 export function holdTaps() {

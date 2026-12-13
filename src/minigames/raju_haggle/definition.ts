@@ -3,7 +3,7 @@ import { defineMiniGame } from "../contract";
 import { t } from "../../i18n";
 
 /**
- * `raju_haggle` (a skin of `step_pick` with moods): Raju's treasure map at Jaigarh's gate (2026-11-13), the staring contest
+ * `raju_haggle` (a skin of `step_pick` with moods): Raju's treasure map at Jaigarh's gate, the staring contest
  * his own line sets up (「じっと見られると、ぼく、ちょっとずつ負けちゃう」). Round 3: a contest you read. He calls ₹50 and is
  * never still: he boasts (chin up, the map held high: a 「じっと見る」 now bounces off him and costs his pride), then his eyes
  * wander (his tell: a sigh, a glance at his map, fiddling with its corner, a look at his grandpa's stall: a stare now
@@ -21,7 +21,7 @@ import { t } from "../../i18n";
  * Accessibility: 「じっと見る」 (64px, middle, the focus starts there), 「この値段で」 with the price on it (64px, right; its
  * name says the price) and 「やめておく」 (48px, left) sit at the bottom in thumb reach, Tab between them and Enter or Space
  * presses. The top band shows the price on show and the landed stares it still takes (「₹40　あと1回で値下げ」), never his
- * mood (2026-11-14 playtest: that made the read a label); a screen reader hears what Raju is doing (「ラージュー：目が泳いで
+ * mood (that would make the read a label); a screen reader hears what Raju is doing (「ラージュー：目が泳いで
  * いる」, a live line of the field), so his moods are not only seen; his bubble's face and words change with each look (not his pose alone), and his hurt
  * pride shows as a cross mark, then puffed cheeks and a red bubble edge, and in his words. The price list shows the price
  * on show by size, a frame and a mark (not colour alone), the passed ones struck out. With less motion his looks are still

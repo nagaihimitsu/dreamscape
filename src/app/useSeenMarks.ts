@@ -35,9 +35,9 @@ export function useSeenMarks({ game, learnedWords }: {
   const metExhibitIds = game ? metExhibits(game) : [];
   return {
     marks: seenMarks, see, forget, wordsKey, wordMarks, albumIds, snsIds, metGlossary, metExhibitIds,
-    // 旅の記録's 「写真」: its dot while a photo taken in play has not been shown there (2026-11-25); 旅の記録 then opens on it.
+    // 旅の記録's 「写真」: its dot while a photo taken in play has not been shown there; 旅の記録 then opens on it.
     albumNew: unseenIds(seenMarks?.album, albumIds).length > 0,
-    // 旅の記録's 「SNS」: its dot while a post or comment that arrived in play has not been shown there (2026-11-27); a new
+    // 旅の記録's 「SNS」: its dot while a post or comment that arrived in play has not been shown there; a new
     // comment's own red dot there; 旅の記録 then opens on it.
     snsNewIds: unseenIds(seenMarks?.sns, snsIds),
     cluesNew: !!game && unseenIds(seenMarks?.clues, game.discoveredClueIds).length > 0,

@@ -20,7 +20,7 @@ export function scenePerson(people: StoryStateCatalog["people"], scenePeople: re
  * The portrait of the person who says the line in their own name (`# speaker: <person ID>`), when
  * that person has one (`characterId`; 2026-11-11 user decision): from that line they stand opposite
  * the heroine in any scene (scene-stage.ts). A phone's message or a sheet's line is read, not
- * said there, and a remembered line (`# remembered`, 2026-11-16) is heard in someone's head, said
+ * said there, and a remembered line (`# remembered`) is heard in someone's head, said
  * by someone not there: no one comes in for them.
  */
 export function speakingPerson(people: StoryStateCatalog["people"],
