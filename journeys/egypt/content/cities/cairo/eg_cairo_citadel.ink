@@ -72,6 +72,7 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 # speaker: narrator
 外の中庭には、木の屋根をかぶった泉がある。手と足を清めるための泉だ。
 # speaker: narrator
+# photo: eg_album_c244 # photo_caption: 木の屋根の泉と、足場の時計塔
 その向こうに、鉄の時計塔が立っていた。塔は工事の足場に囲まれている。
 # speaker: heroine
 # emotion: surprised

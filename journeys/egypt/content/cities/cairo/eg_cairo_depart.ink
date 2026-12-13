@@ -46,6 +46,7 @@ INCLUDE modules.ink
     ……来ますね。たぶん、走って
 }
 # speaker: narrator
+# photo: eg_album_c477 # photo_caption: バッグの口からのぞく帆の先
 {heroine_name}は、胸のバッグを確かめた。口から、舟の帆の先が少しだけのぞいている。
 # speaker: heroine
 # emotion: smile
@@ -326,6 +327,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 ……アドリーなら、十二艘の行き先を帳面につけてる。行き先さえ分かれば
 # speaker: narrator
+# photo: eg_album_c489 # photo_caption: 耳の横で振る舟
 {heroine_name}は、バッグから舟を出して、そっと耳の横で振った。
 # speaker: heroine
 # emotion: serious
@@ -459,6 +461,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
     老人は新聞の束を足もとに置き、髪を手でなでつけ、いちばん上の一部の折り目を、指でまっすぐにした。
 * [隣の顔を見る # option: look_first]
     # speaker: narrator
+    # photo: eg_album_c494 # photo_caption: 困った顔で、目だけ笑う
     {heroine_name}も、こちらを見ていた。困った顔で、それから、少しだけ目が笑った。
 -
 # speaker: heroine
@@ -894,6 +897,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # speaker: narrator
     ホームの二人も、新聞の束を抱えた背中も、すぐに灯りの向こうで小さくなった。
     # speaker: narrator
+    # photo: eg_album_c506 # photo_caption: 一字も読めない夕刊
     {heroine_name}は、膝の上で夕刊を開いた。アラビア語の見出しが、右から左へ並んでいる。一字も読めない。写真は、どこかの大臣の握手だった。
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -948,6 +952,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 -> reading
 = seat_board
 # speaker: narrator
+# photo: eg_album_c510 # photo_caption: 明かりの落ちた座席の車両
 座席の車両は、もう明かりが落とされていた。前の席から、誰かの寝息が聞こえる。
 # speaker: heroine
 # emotion: smile
@@ -1157,6 +1162,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 -> END
 = single_rooms
 # speaker: narrator
+# photo: eg_album_c516 # photo_caption: 扉の前の「壁、薄いね」
 二つの個室は、壁一枚で隣り合っていた。自分の個室へ戻ろうとすると、彼女が扉の前で立ち止まった。
 { cond("stage >= 3"):
     # speaker: heroine
@@ -1363,6 +1369,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # background: eg_bg_cairo_night_train
 # ambience: eg_amb_night_train
 # speaker: narrator
+# photo: eg_album_c522 # photo_caption: 帽子を膝に、また南へ
 座席に落ち着くと、{heroine_name}は帽子を脱いで膝にのせ、窓に頭をあずけた。
 # speaker: heroine
 # voice: eg_cairo_depart_again_009
@@ -1394,6 +1401,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     -> bread
 - else:
     # speaker: narrator
+    # photo: eg_album_c524 # photo_caption: 食堂からの焼きたての匂い
     食堂のほうから、焼きたての匂いがした。誰かが、もうパンを届けていったらしい。
     # speaker: heroine
     # emotion: smile

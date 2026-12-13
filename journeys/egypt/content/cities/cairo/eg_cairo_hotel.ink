@@ -150,6 +150,7 @@ INCLUDE modules.ink
 # speaker: narrator
 {heroine_name}は、店先の真ん中で足を止めていた。
 # speaker: narrator
+# photo: eg_album_c006 # photo_caption: 樹脂のピラミッドの間の一艘
 樹脂のピラミッドの間に、一艘だけ、木の舟が置いてある。手のひらに乗るくらいの大きさで、白い帆を高く上げている。
 # speaker: heroine
 # emotion: surprised
@@ -241,6 +242,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 明日も来る。案内がいる時は、いつでも。名刺の電話番号は、今日の名刺のが正しい
 # speaker: narrator
+# photo: eg_album_c013 # photo_caption: 部屋の灯りの下で、結び目をなぞる
 彼が帰った後も、{heroine_name}は部屋の灯りの下で、舟の帆の結び目を、しばらく指でなぞっていた。
 -> END
 
@@ -265,6 +267,7 @@ INCLUDE modules.ink
 # speaker: narrator
 宿のロビーは、天井の扇風機がゆっくり回る音しかしなかった。
 # speaker: narrator
+# photo: eg_album_c014 # photo_caption: 帳場の棚の、もう一艘
 帳場の後ろの棚に、木の舟が一艘飾ってある。白い帆を上げた舟。{heroine_name}が、自分の舟と見比べて、首をかしげた。
 # speaker: heroine
 # emotion: surprised
@@ -655,6 +658,7 @@ INCLUDE modules.ink
 # voice: eg_cairo_bread_3_003
 ……木を
 # speaker: narrator
+# photo: eg_album_c033 # photo_caption: 舟の舳先をなでる指
 自転車が角を曲がって見えなくなってから、{heroine_name}は、自分の舟の舳先を、指でそっとなでた。
 -> END
 
@@ -733,6 +737,7 @@ INCLUDE modules.ink
 返事をしてから、{heroine_name}は、自分がなぜ「はい」と言ったのか、考えているようだった。
 # speaker: heroine
 # emotion: smile
+# photo: eg_album_c036 # photo_caption: パン屋さんに、まじめな返事
 # voice: eg_cairo_bread_5_003
 変なの。パン屋さんに、舟のことで、まじめな返事しちゃった
 -> END
@@ -748,6 +753,7 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator
+# photo: eg_album_c527 # photo_caption: 手紙と竜骨の写しを灯りの下に
 ロビーの長椅子で、{heroine_name}は手紙を灯りの下に広げていた。横に、手帳にはさんだ竜骨の写し。
 # speaker: heroine
 # emotion: serious
@@ -1170,6 +1176,7 @@ INCLUDE modules.ink
 # speaker: eg_salah
 最初の売り上げです。……帳面に、書いておきます
 # speaker: narrator
+# photo: eg_album_c590 # photo_caption: もとの穴に、一目ずつ
 {heroine_name}は、パン屋の戸口の段に座って、空になった舟の腹を縫い直していた。ほどいた縄を、もとの穴に、一目ずつ。
 # speaker: narrator
 # photo: eg_album_c591 # photo_caption: 粉のついた手が直す、最後の結び目

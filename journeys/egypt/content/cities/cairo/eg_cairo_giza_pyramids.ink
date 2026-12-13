@@ -411,6 +411,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
     ハーゼムは、砂の上に膝をついた。手は出さずに、縫い目だけを見ていた。
 -
 # speaker: narrator
+# photo: eg_album_c565 # photo_caption: 最後の一目
 縄が、するすると抜けていく。最後の一目がほどけると、腹の板が、少しだけ浮いた。
 # speaker: narrator
 彼女が、板を持ち上げた。
@@ -470,6 +471,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 # photo: eg_album_c569 # photo_caption: 空の舟を、一艘ずつ布に
 ラシードは、自分の四艘と、支配人に借りた舟を、一艘ずつ布に包みはじめた。どれも空のまま、大事そうに。
 # speaker: narrator
+# photo: eg_album_c570 # photo_caption: 手のひらに巻いたままの縄
 {heroine_name}は、空になった腹の板を、もとの場所に戻した。縄は、まだ縫い直さずに、手のひらに巻いたまま。
 # speaker: heroine
 # emotion: smile

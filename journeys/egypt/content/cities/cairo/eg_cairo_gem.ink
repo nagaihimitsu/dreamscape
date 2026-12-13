@@ -481,6 +481,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
     ピラミッド。ここまで上ると、ちゃんと見えるんだ
 }
 # speaker: narrator
+# photo: eg_album_c086 # photo_caption: ガラスに映った自分の顔
 彼女は、ガラスに映った自分の顔を、しばらく見ていた。
 # speaker: heroine
 # emotion: serious
@@ -547,6 +548,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 * [「ほどいてみる？」 # option: untie_now]
     # speaker: heroine
     # emotion: serious
+    # photo: eg_album_c089 # photo_caption: 今は、ほどかない
     # voice: eg_cairo_gem_hull_005
     ……ううん。今は、ほどかない
     # speaker: heroine
@@ -555,6 +557,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
 * [「きれいな縫い目だね」 # option: neat_stitch]
     # speaker: heroine
     # emotion: smile
+    # photo: eg_album_c090 # photo_caption: 帆の綱と同じ結び目
     # voice: eg_cairo_gem_hull_007
     でしょ。……見て、端の結び目。帆の綱の結び目と、同じ結び方
     # speaker: heroine
@@ -569,6 +572,7 @@ wrong: 組み立ての指示書が見つかったわけでも、計算機に試�
     数えても、何も分からないね。……でも、数えたくなる
 -
 # speaker: narrator
+# photo: eg_album_c092 # photo_caption: 急がなくていいよね
 彼女は舟を表に返し、帆の綱を、指先でそっと直した。
 # speaker: heroine
 # voice: eg_cairo_gem_hull_010

@@ -409,12 +409,14 @@ wrong: 南北の軸は、南のルクソール神殿の方を向いています�
 # voice: eg_luxor_finale_keel_001
 ……あ。竜骨に、何か彫ってある
 # speaker: narrator
+# photo: eg_album_l156 # photo_caption: 竜骨に、何か彫ってある
 舟の底の、背骨のようにまっすぐな木に、細い線がいくつも刻まれていた。字の、半分のように見える。
 # speaker: heroine
 # emotion: serious
 # voice: eg_luxor_finale_keel_002
 もしかして
 # speaker: narrator
+# photo: eg_album_l157 # photo_caption: 裏返した二艘
 彼女は胸のバッグから白い帆の舟を出して、同じように裏返した。そちらの竜骨にも、細い線。形は、違う。
 # speaker: heroine
 # voice: eg_luxor_finale_keel_003

@@ -112,6 +112,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: narrator
 風がまた砂を運んできて、{heroine_name}は帽子を押さえた。
 # speaker: narrator
+# photo: eg_album_c041 # photo_caption: ここからでは、読めない
 スフィンクスの首から胴のあたりは、顔よりもずっと荒れて見える。前脚の間には、石板が一枚立っていた。ここからでは、字までは読めない。
 # speaker: narrator
 ハーゼムの目が、ときどき、観光客の人ごみを端から端まで確かめていた。帳面を抱えた、きちんとした髪の男を探すように。
@@ -452,6 +453,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     本物は、黙っておられる。……ほんとだね
 -
 # speaker: narrator
+# photo: eg_album_c052 # photo_caption: 帆の結び目をなぞる
 {heroine_name}は、バッグの舟を出して、帆の結び目を指でなぞった。
 # speaker: heroine
 # emotion: smile
@@ -702,6 +704,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
     わたしの舟の、舳先の目と同じ……
 }
 # speaker: narrator
+# photo: eg_album_c063 # photo_caption: 「目の舟の、パン」
 彼女は携帯をかざして、看板のアラビア語を訳させた。画面に、ぎこちない日本語が並ぶ。
 # speaker: heroine
 # emotion: serious
@@ -713,6 +716,7 @@ wrong: 豆もお茶も毎朝の食卓に出ますが、名を呼んで「命」�
 # voice: eg_cairo_sphinx_bakery_sign_005
 朝しか、焼かないのかな。……毎朝、焼いて、積んで、来る
 # speaker: narrator
+# photo: eg_album_c064 # photo_caption: これは、載せない
 {heroine_name}は、看板を一枚、写真に撮った。今度は、どこにも載せなかった。
 # speaker: heroine
 # emotion: smile

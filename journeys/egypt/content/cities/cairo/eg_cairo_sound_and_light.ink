@@ -262,6 +262,7 @@ description: 夜の台地のショーで、隣の席のサルマがスフィン�
         あの子、こわがってなかったよね？　……なかったよね？
     - else:
         # speaker: narrator
+        # photo: eg_album_c194 # photo_caption: 砂、まだ払ってもらってません
         彼女はわざと背を丸めて、かすれた低い声を作った。
         # speaker: heroine
         # reaction: heroine,teasing_big,music

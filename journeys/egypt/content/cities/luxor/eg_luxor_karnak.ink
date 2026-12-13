@@ -248,6 +248,7 @@ wrong: このオベリスクは倒されていません。足もとが後の門�
 {heroine_name}は、オベリスクの根もとを包む石の前まで歩いていって、手を後ろに組んだまま、見上げた。
 # speaker: heroine
 # emotion: serious
+# photo: eg_album_l026 # photo_caption: 手を後ろに組んで、見上げる
 # voice: eg_luxor_main_karnak_battle_006
 隠したものって、残っちゃうんだね。……隠した人より、長く
 # speaker: narrator

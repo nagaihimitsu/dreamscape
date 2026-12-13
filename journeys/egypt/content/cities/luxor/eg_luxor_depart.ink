@@ -83,6 +83,7 @@ INCLUDE modules.ink
 画面の数字を見比べて、{heroine_name}の指が止まった。どの席も、今の旅行予算では足りない。
 # speaker: heroine
 # emotion: teasing
+# photo: eg_album_l177 # photo_caption: 念のため、押さえておいたの
 # voice: eg_luxor_depart_first_008
 ……実はね。行きの切符を取ったとき、帰りの座席を二つ、押さえておいたの。念のため
 # speaker: heroine
@@ -117,6 +118,7 @@ INCLUDE modules.ink
 { cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: smile
+    # photo: eg_album_l179 # photo_caption: 南へなびく旗
     # voice: eg_luxor_depart_first_012
     ホームの旗、南へなびいてる。……アッバースさんに言わなきゃ。ルクソールの風も、北から来てたよって
 }
