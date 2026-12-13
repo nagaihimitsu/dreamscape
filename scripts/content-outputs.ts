@@ -12,6 +12,7 @@ import { DEFAULT_BACKGROUND_ID } from "../src/content/default-background";
 import { generatedScenesSchema } from "../src/content/scene-schemas";
 import { tourCatalogSchema } from "../src/content/tour-schemas";
 import { glossaryListSchema } from "../src/content/glossary";
+import { exhibitListSchema } from "../src/content/exhibits";
 import { miniGameArtListSchema } from "../src/minigames/art";
 import { sceneConditionsSchema } from "../src/content/condition-schemas";
 import { gameForm, type CityForm } from "./game-forms";
@@ -51,6 +52,8 @@ export const SNS_FILE = `${GENERATED_DIRECTORY}/sns.json`;
 const NO_SNS = { schemaVersion: 1, posts: [], images: [], photoWith: {} };
 /** 旅の図鑑's terms of every journey, with their journeys (glossary-terms.ts glossaryTermsOf; read by src/content/index.ts). */
 export const GLOSSARY_FILE = `${GENERATED_DIRECTORY}/glossary.json`;
+/** 旅の展示室's exhibits of every journey, with their journeys (gallery-exhibits.ts exhibitsOf; read by src/content/index.ts). */
+export const EXHIBITS_FILE = `${GENERATED_DIRECTORY}/exhibits.json`;
 /** Every layer's mini-game pictures (minigame-art.ts miniGameArtOf; read by src/content/index.ts). */
 export const MINI_GAME_ART_FILE = `${GENERATED_DIRECTORY}/minigame-art.json`;
 /** Where the stories use the mini-games (scene-walk.ts; read by the tests and Debug's 「ミニゲームの見本」). */
@@ -92,7 +95,7 @@ export function writeContentOutputs(
   validated: { stories: Record<string, string>; tours?: readonly unknown[];
     catalogOverrides?: Partial<Record<CatalogKind, unknown>>;
     sceneConditions?: { conditions: Record<string, unknown>; stories: Record<string, string[]> };
-    scenes?: { scenes: unknown[] }; albumImages?: readonly unknown[]; sns?: unknown; glossaryTerms?: readonly unknown[]; miniGameArt?: readonly unknown[]; miniGameUses?: readonly unknown[]; soundVolumes?: Readonly<Record<string, number>>;
+    scenes?: { scenes: unknown[] }; albumImages?: readonly unknown[]; sns?: unknown; glossaryTerms?: readonly unknown[]; exhibits?: readonly unknown[]; miniGameArt?: readonly unknown[]; miniGameUses?: readonly unknown[]; soundVolumes?: Readonly<Record<string, number>>;
     music?: unknown; ambience?: unknown; audioLayers?: unknown; sceneAudio?: unknown;
     /** Each city's files as the game reads them (game-forms.ts journeyPartForms; absent: as the sources give them). */
     cityForms?: Readonly<Record<string, CityForm>> },
@@ -116,6 +119,8 @@ export function writeContentOutputs(
     "image-journeys.json": imageJourneyIndex(sources),
     // 旅の図鑑's terms.
     "glossary.json": gameForm(glossaryListSchema, validated.glossaryTerms ?? [], "glossary.json"),
+    // 旅の展示室's exhibits.
+    "exhibits.json": gameForm(exhibitListSchema, validated.exhibits ?? [], "exhibits.json"),
     // The mini-games' pictures.
     "minigame-art.json": gameForm(miniGameArtListSchema, validated.miniGameArt ?? [], "minigame-art.json"),
     // Where the stories play the mini-games (旅の記録's ミニゲーム集).
@@ -147,6 +152,7 @@ export function writeContentOutputs(
   // The SNS of every journey, for the tools and the tests (the game reads each journey's from its part).
   writeFileSync(path.join(root, SNS_FILE), `${JSON.stringify(validated.sns ?? NO_SNS, null, 2)}\n`);
   writeFileSync(path.join(root, GLOSSARY_FILE), `${JSON.stringify(partFiles["glossary.json"], null, 2)}\n`);
+  writeFileSync(path.join(root, EXHIBITS_FILE), `${JSON.stringify(partFiles["exhibits.json"], null, 2)}\n`);
   writeFileSync(path.join(root, MINI_GAME_ART_FILE), `${JSON.stringify(partFiles["minigame-art.json"], null, 2)}\n`);
   // The mini-game uses (Debug's room imports the file, so it is written even with none: `[]`).
   writeFileSync(path.join(root, MINI_GAME_USES_FILE), `${JSON.stringify(validated.miniGameUses ?? [], null, 2)}\n`);
@@ -339,6 +345,7 @@ export function journeyParts(
     "scenes.json": { item: (_name, _index, item) => storyLayerOf((field(item, "story") as { storyId: string }).storyId), key: () => unplaced("scenes.json", "a key") },
     "image-journeys.json": { item: () => unplaced("image-journeys.json", "an item"), key: (_name, key) => [key] },
     "glossary.json": { item: (_name, _index, item) => journeyField(item), key: () => unplaced("glossary.json", "a key") },
+    "exhibits.json": { item: (_name, _index, item) => journeyField(item), key: () => unplaced("exhibits.json", "a key") },
     "minigame-art.json": { item: (_name, _index, item) => journeyField(item), key: () => unplaced("minigame-art.json", "a key") },
     "minigame-uses.json": { item: (_name, _index, item) => storyLayerOf(field(item, "storyId")), key: () => unplaced("minigame-uses.json", "a key") },
     "scene-audio.json": { item: () => unplaced("scene-audio.json", "an item"), key: (_name, key) => [storyLayerOf(key)] },

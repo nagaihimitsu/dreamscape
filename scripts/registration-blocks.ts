@@ -104,6 +104,12 @@ export const REGISTRATION_KINDS: readonly RegistrationKind[] = [
       f("mentionsJa", "texts")],
     dataKeys: [],
   },
+  {
+    // 旅の展示室 (2026-12-13 user decision; src/content/exhibits.ts).
+    name: "exhibit", catalog: "gallery/exhibits.json", list: "exhibits",
+    fields: [t("nameJa"), t("placeJa"), f("descriptionJa", "texts"), t("photoNoteJa"), t("imageId")],
+    dataKeys: [],
+  },
 ];
 
 const KINDS = new Map(REGISTRATION_KINDS.map((kind) => [kind.name, kind]));

@@ -1,0 +1,56 @@
+/* 旅の展示室 (2026-12-13 user decision): its page in the note (ExhibitsPage.tsx; the cards are 旅の図鑑's, glossary.css) and an
+   exhibit opened larger (ExhibitEntryDialog.tsx): its picture to look at closely, zoomed and moved as an observation's
+   (observation.css), the tools under it, then its words. A line's frame over the scene is exhibit-show.css. */
+
+/* The page: one grid of cards in the journey's order, under how far it has come. */
+.exhibits-grid { margin-top: var(--ds-space-2); }
+
+/* An exhibit opened larger: 「閉じる」 in the title bar, which stays at the top while the dialog scrolls. */
+.exhibit-entry .modal-title-bar { margin-bottom: var(--ds-space-2); }
+.exhibit-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 50dvh;
+  overflow: hidden;
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-gray-1);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  isolation: isolate;
+}
+.exhibit-viewport:active { cursor: grabbing; }
+.exhibit-viewport:focus-visible {
+  outline: var(--ds-edge-thick) solid var(--ds-focus);
+  outline-offset: var(--ds-focus-offset);
+  box-shadow: var(--ds-focus-halo);
+}
+.exhibit-viewport-image {
+  position: absolute;
+  display: block;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+/* Zoom and 全体: the square tools (.ds-icon-button); 全体 says its word. */
+.exhibit-zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding-block: var(--ds-space-2);
+}
+.exhibit-zoom output {
+  flex: 1;
+  font-size: var(--ds-text-note);
+  line-height: var(--ds-leading-body);
+  text-align: center;
+}
+.exhibit-zoom .exhibit-zoom-reset {
+  padding-inline: var(--ds-space-3);
+  font-size: var(--ds-text-note);
+}
+.exhibit-entry-photo-note { margin: 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
+.exhibit-entry-description { margin: var(--ds-space-2) 0 0; font-size: var(--ds-text-body); line-height: var(--ds-leading-reading); overflow-wrap: anywhere; }

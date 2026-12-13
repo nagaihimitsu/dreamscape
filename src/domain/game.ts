@@ -14,6 +14,7 @@ import { validateTourState } from "./tour";
 import { validateRoundTripState } from "./round-trip";
 import { validateAlbum } from "./album";
 import { validateGlossary } from "./glossary";
+import { validateExhibits } from "./exhibits";
 import { validateOutfits } from "./outfits";
 import { validateLivedTimes } from "./lived-times";
 import { validateDebugMet, validateMetTimes } from "./met-people";
@@ -82,6 +83,7 @@ export function createGame(
     memories: [],
     album: [],
     glossary: [],
+    exhibits: [],
     metTimes: [],
     sns: EMPTY_SNS,
     confessionStatus: initial?.confessionStatus ?? "none",
@@ -136,6 +138,7 @@ export function validateGameState(input: unknown): GameState {
   validateStoryProgress(state);
   validateAlbum(state);
   validateGlossary(state);
+  validateExhibits(state);
   validateOutfits(state);
   validateLivedTimes(state);
   validateMetTimes(state);
