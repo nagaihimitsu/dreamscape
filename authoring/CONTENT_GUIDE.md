@@ -273,7 +273,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 
 ### 環境音（2026-11-13）
 
-雨・市場のざわめき・鳥の声など、場所の音を BGM の下で小さくくり返し流します。場面の間（観察も）だけ流れ、街歩き・夜の画面・タイトル・エンドロール・移動の演出では流れません。
+風・市場のざわめき・鳥の声など、場所の音を BGM の下で小さくくり返し流します。場面の間（観察も）だけ流れ、街歩き・夜の画面・タイトル・エンドロール・移動の演出では流れません。
 
 - 音のファイルは、置いた層の `public/assets/ambience/<ID>.mp3` に置きます（共通はリポジトリ直下の `public/assets/ambience/`、旅行編はその旅行編の `public/assets/ambience/`。旅行編の ID は旅行編の頭文字で始めます。例 `gt_amb_bazaar`）。同じ層の `presentation/ambience.json` の `tracks` に、BGM と同じ書き方（`useJa`・`sources`・`fromJa`、任意の `volume`）で登録し、録音を `sources` に書きます（自作 `own` でなければ `url` と `author`）。「出典・権利の一覧」の「環境音」に出ます。`stop` と `default` は ID にできません。継ぎ目なくくり返せるように切り出した音にします。
 - 地点ごとの環境音は、旅行編の一覧の `play.places` に書きます（地点 ID は、その旅行編の都市のデータファイルの `travel` の `places` の `id`。共通の環境音とその旅行編の環境音を書けます。共通の一覧には書けません）。その地点の会話の場面で流れます。書いていない地点では流れません。
