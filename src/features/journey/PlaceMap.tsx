@@ -289,7 +289,7 @@ export function PlaceMapDialog({ game, events, places, selectedId, onMarker, onF
         <MapCanvas game={game} places={places} selectedId={selectedId} onMarker={onMarker} onFocusEnd={onFocusEnd} mapRef={mapRef ?? ownMapRef} initialView={initialView} expanded />
       </div>
       <MapLegend />
-      <label className="travel-map-modal-place">{t("地点を名前で探す")} <select data-testid="map-place-select" value={selectedId ?? ""}
+      <label className="travel-map-modal-place">{t("地点を名前で探す")} <select className="ds-field is-select" data-testid="map-place-select" value={selectedId ?? ""}
         onChange={(event) => { if (event.currentTarget.value) onMarker(event.currentTarget.value, "pointer"); }}>
         <option value="">{t("地点を選択")}</option>{places.map((place) => <option key={place.id} value={place.id}>{placeDisplayName(game, place)}</option>)}
       </select></label>

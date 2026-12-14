@@ -68,31 +68,13 @@ dialog.modal.travel-map-modal[open] { display: flex; flex-direction: column; }
 /* The map leaves room for the title band and, in free time, the bar. */
 dialog.modal.travel-map-modal .travel-map-frame { height: clamp(180px, calc(100svh - 420px), 520px); }
 .travel-map-modal-place { display: flex; align-items: center; gap: var(--ds-space-2); margin-top: var(--ds-space-2); font-size: var(--ds-text-note); }
-.travel-map-modal-place select { flex: 1; min-width: 0; min-height: var(--ds-press-small); font: inherit; }
-/* 「地点を名前で探す」's select (2026-11-27 user request: one UI): the light pane of the presses in the dialog, its field's
-   edge (3:1) drawn fine inside it, the talk's choice's corner and a soft shadow; the system's own box and arrow give way
-   to a drawn chevron in the ink. */
-.travel-map-modal-place select {
-  -webkit-appearance: none;
-  appearance: none;
-  padding: 0 var(--ds-space-8) 0 var(--ds-space-4);
-  border: 0;
-  border-radius: var(--ds-radius-pane);
-  background-color: var(--ds-surface);
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
-  background-size: 6px 6px;
-  background-repeat: no-repeat;
-  box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-field-edge), var(--ds-shadow);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-body);
-}
+.travel-map-modal-place select { flex: 1; min-width: 0; }
 /* The selection's bar at the foot: a display-only light ground band like the title band (its hairline on top), the name and
    the way (or why not) at the left, 「行く」 or 「休む」 at the right under the thumb. */
 .travel-map-bar {
   flex: none;
-  margin: 0 -12px -12px;
-  padding: var(--ds-space-2) var(--ds-space-3) calc(var(--ds-space-2) + var(--ds-safe-bottom));
+  margin: 0 calc(-1 * var(--modal-pad-inline)) calc(-1 * var(--modal-pad-top));
+  padding: var(--ds-space-2) var(--ds-space-4) calc(var(--ds-space-2) + var(--ds-safe-bottom));
   border-top: var(--ds-edge-thin) solid var(--ds-line);
   background: var(--ds-surface-chosen);
   touch-action: manipulation;

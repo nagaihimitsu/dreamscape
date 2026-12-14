@@ -100,7 +100,7 @@ export function ClueBookPage({
           <label className="clue-picker">
             <span className="sr-only">{t("表示する手がかり")}</span>
             <select
-              className="ds-field"
+              className="ds-field is-select"
               data-testid="clue-picker"
               value={current?.id ?? ""}
               onChange={(event) => setCurrentId(event.target.value)}
@@ -126,7 +126,7 @@ export function ClueBookPage({
           </button>
         </div>
       )}
-      <div className="cluebook-body" data-testid="cluebook" ref={readingArea}>
+      <div className="modal-body cluebook-body" data-testid="cluebook" ref={readingArea}>
         <p className="sr-only">
           {reasoning
             ? t("ケース資料は未発見でも読めます。何度開いても、時間制限やペナルティはありません。")
@@ -155,7 +155,7 @@ export function ClueBookPage({
         )}
       </div>
       {reasoning && (
-        <footer className="case-footer">
+        <footer className="modal-foot case-footer">
           <p aria-live="polite">
             {t("{count} / {max} 枚を選択", { count: reasoning.selectedIds.length, max: reasoning.maxSelections })}
             {reasoning.selectionEnabled &&
