@@ -56,3 +56,17 @@
 - ハトホルの図版が、シャンポリオンの切り取った壁そのものかは確かめられなかった。展示の説明では「この通路には、ハトホルが王の前でメナトを差し出す場面がいくつもあり、その壁の多くを切り取った」とだけ書いた（フランス語版 Wikipedia の KV17）。
 - KV9 の画像は、この日は見つけられなかった（ピアンコフの1954年の本は著作権が切れていない）。Wikimedia Commons は混み合いで使えなかった。
 - 囲む所（`# exhibit_focus:`）：人々＝ヌビアの人たち `0.01 0.24 0.55 0.72`、リビアの人たち `0.56 0.27 0.43 0.72`、上の字の帯 `0 0 1 0.3`／女神＝冠 `0.12 0.03 0.36 0.23`、首飾り `0.3 0.3 0.22 0.13`、つないだ手 `0.38 0.56 0.14 0.13`。
+
+## カルナック神殿：`eg_luxor_karnak.ink`（2026-12-14）
+
+| 画像（assets の id） | 展示の欄 | 元 | ライセンスの確かめ方 | 切り抜き |
+| --- | --- | --- | --- | --- |
+| `eg_img_luxor_karnak_capitals` 1600×1791 | `eg_exhibit_luxor_karnak_capitals` 開いた花の柱の頭 | Félix Teynard の写真「Karnak (Thèbes), Palais - Salle Hypostyle - Colonnade Centrale - Chapiteaux」（1851〜52年撮影、1853〜54年刷り）。メトロポリタン美術館 1976.607.55（`https://www.metmuseum.org/art/collection/search/261855`）の配信の画像（3140×3812） | Met の API（`collectionapi.metmuseum.org/public/collection/v1/objects/261855`）の `isPublicDomain: true`。トゥナールは1872年に亡くなった | 台紙の余白と、下の印刷の字と蔵書印を外す（3065×3431） |
+| `eg_img_luxor_karnak_window` 1562×1800 | `eg_exhibit_luxor_karnak_window` 石の格子の窓 | 同じ組の「… Fenêtre et Chapiteaux des Galleries Latérales」。Met 1976.607.56（`…/261856`）の配信の画像（3024×3630） | 同上（`isPublicDomain: true`） | 同上（2951×3401） |
+| `eg_img_luxor_karnak_gold_amun` 710×1800 | `eg_exhibit_luxor_karnak_gold_amun` 金のアメンの小像 | Met 26.7.1412「Statuette of Amun」（`…/544874`。高さ17.5cm、第22王朝ごろ）の配信の画像（2876×4000） | Met の API の `isPublicDomain: true`（オープンアクセスの CC0） | 像のまわり（1381×3500） |
+| `eg_img_luxor_karnak_ram_head` 1600×1652 | `eg_exhibit_luxor_karnak_ram_head` 神の舟の、羊の頭 | Met 45.2.9「Ram head made for attachment to a barque」（`…/545960`。紀元前1080〜664年ごろ）の配信の画像（4000×4000） | 同上 | 羊の頭のまわり（2480×2560） |
+
+- Met の検索は API の v1.1（`/public/collection/v1.1/search?q=…`）で行い、画像は `images.metmuseum.org/CRDImages/…` から取った。
+- 候補にして使わなかった物：Maxime Du Camp の写真「カルナックのオベリスク」（Met 287126・291417。1849〜51年）は、女王のオベリスクの場面に絵を出さないことにしたので入れなかった。Charles K. Wilkinson と Nina de Garis Davies の、アメンの舟の行列の模写（Met 557797・557815・557839）は、舟の浮き彫りの場面に羊の頭の実物を出すことにしたので入れなかった。
+- 女王の部屋の、削られた名前の輪の写真は、使えるライセンスの物を見つけられなかった。台詞と問いは Peter Brand の論文（2010年。図1・図2）の記述に合わせ、画像は出していない。
+- 囲む所（`# exhibit_focus:`）：柱の頭＝まん中の開いた花 `0.22 0.12 0.66 0.43`、左の開いた花 `0.06 0.33 0.33 0.21`／窓＝格子の窓 `0.62 0.18 0.17 0.13`、名前の輪の列 `0.02 0.37 0.3 0.12`、つぼみの柱の頭 `0.02 0 0.33 0.25`。拡大して目で確かめた。金のアメンと羊の頭は、全体を見せるので囲む所はない。

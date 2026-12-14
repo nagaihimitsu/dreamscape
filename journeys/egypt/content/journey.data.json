@@ -2164,6 +2164,58 @@
           "licenseName": "Public domain（1820年刊。ベルツォーニは1823年没、版画のアリオは1857年没）",
           "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
           "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_karnak_capitals",
+          "path": "assets/tourism/egypt/luxor_karnak_capitals.webp",
+          "width": 1600,
+          "height": 1791,
+          "altJa": "古い茶色がかった写真。太い石の柱が二本、手前に立つ。柱の頭は、上に向かって大きく広がった花の形で、その上に四角い石の梁がのる。右の奥に、さらに柱と梁が続く。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/261855",
+          "creditJa": "写真：Félix Teynard「Karnak (Thèbes), Palais - Salle Hypostyle - Colonnade Centrale - Chapiteaux」（1851〜52年撮影）／The Metropolitan Museum of Art, 1976.607.55／パブリックドメイン",
+          "modificationJa": "メトロポリタン美術館配信の3140×3812pxの画像から、まわりの台紙の余白と、下の印刷の文字と蔵書印を外して3065×3431pxに切り抜き、縦横比を保って1600×1791pxに縮小し、WebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "licenseName": "Public domain（1853〜54年刷りの写真。撮影者フェリックス・トゥナールは1872年没）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_karnak_window",
+          "path": "assets/tourism/egypt/luxor_karnak_window.webp",
+          "width": 1562,
+          "height": 1800,
+          "altJa": "古い茶色がかった写真。字と絵を一面に彫った太い石の柱が、両側に並ぶ。柱のあいだの奥の高い所に、石を格子に刻んだ窓があり、白く光っている。足もとには崩れた石が転がる。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/261856",
+          "creditJa": "写真：Félix Teynard「Karnak (Thèbes), Palais - Salle Hypostyle - Fenêtre et Chapiteaux des Galleries Latérales」（1851〜52年撮影）／The Metropolitan Museum of Art, 1976.607.56／パブリックドメイン",
+          "modificationJa": "メトロポリタン美術館配信の3024×3630pxの画像から、まわりの台紙の余白と、下の印刷の文字と蔵書印を外して2951×3401pxに切り抜き、縦横比を保って1562×1800pxに縮小し、WebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "licenseName": "Public domain（1853〜54年刷りの写真。撮影者フェリックス・トゥナールは1872年没）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_karnak_gold_amun",
+          "path": "assets/tourism/egypt/luxor_karnak_gold_amun.webp",
+          "width": 710,
+          "height": 1800,
+          "altJa": "灰色の背景に、金色の小さな男の神の立像。平たい冠をかぶり、あごにひげ。片手を胸に当てて曲がった刃物を持ち、もう片方の手を下ろす。ひだのある腰布をつけ、左足を前に出して立つ。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/544874",
+          "creditJa": "写真：The Metropolitan Museum of Art「Statuette of Amun」（26.7.1412）／CC0",
+          "modificationJa": "メトロポリタン美術館配信の2876×4000pxの画像から、像のまわりを1381×3500pxに切り抜き、縦横比を保って710×1800pxに縮小し、WebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_karnak_ram_head",
+          "path": "assets/tourism/egypt/luxor_karnak_ram_head.webp",
+          "width": 1600,
+          "height": 1652,
+          "altJa": "灰色の背景に、緑青の浮いた暗い青銅の羊の頭。横向きで、鼻先が右。目の縁が輪のように盛り上がる。首の下に、取りつけるための差しこみが出ている。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/545960",
+          "creditJa": "写真：The Metropolitan Museum of Art「Ram head made for attachment to a barque」（45.2.9）／CC0",
+          "modificationJa": "メトロポリタン美術館配信の4000×4000pxの画像から、羊の頭のまわりを2480×2560pxに切り抜き、縦横比を保って1600×1652pxに縮小し、WebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "checkedAt": "2026-12-14"
         }
       ]
     }
