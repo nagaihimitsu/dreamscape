@@ -125,7 +125,7 @@ description: 職人の仕事場には「墓の書記」がいて、毎日のこ�
 座り込んだ……？
 ->->
 
-// ───── 推理クイズB・矛盾追及（battles/catalog.json の format: "B"、reasoning.roundIndex: 1）。knot の名前＝バトルID。
+// ───── 推理クイズB・矛盾追及（資料と正解は、データファイルの scenes/catalog.json の、この場面の reasoning。資料を選ぶ所は -> reasoning ->）。knot の名前＝バトルID。
 // 第1問（給料は穀物の配給）→ 主張と資料 → 第2問（見張りの所で叫んだ言葉。資料の「求めた物」から一段で届く）→ ミニゲーム → 第3問（払われた後）。
 // 第2問・第3問を外したときに答えを言うのは、図書室の本を読んだハーリド（大人より子どもが先に知っている）。
 === eg_luxor_special_b_deir_el_medina ===

@@ -90,7 +90,7 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 運んだ人たち、大変だったろうな。……中、早く見たい
 ->->
 
-// ───── クイズ（本筋。battles/catalog.json の eg_cairo_main_gem_battle の storyId）。1本の流れ。
+// ───── クイズ（本筋。場面 eg_cairo_main_gem_battle）。1本の流れ。
 // ハディールは名乗るまで呼び名（# unnamed）。ヤヒヤが彼女の名を呼んでからは eg_hadeel。
 === eg_cairo_main_gem_battle ===
 # scene
@@ -102,7 +102,6 @@ description: 大エジプト博物館は2025年11月1日に全面開館し、11�
 -> observe ->
 # background: eg_bg_cairo_gem
 # speaker: narrator
-# leave: enemy
 入口の大広間は、ガラスの屋根から光が落ちて、外と変わらないほど明るかった。
 # speaker: narrator
 # term: eg_term_ramesses_ii
