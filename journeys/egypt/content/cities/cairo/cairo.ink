@@ -219,7 +219,7 @@ description: ムイッズ通りの脇道で、ガラベーヤを売っている�
 ::: person eg_cairo_tailor
 name: 仕立て屋
 character: eg_cairo_tailor
-description: ムイッズ通りの南、ズワイラ門の下の小さな仕立て屋。裸電球の下でミシンを踏む。ハナーンが毎晩、通りがかりに何か運ばせてくるのを知っている。
+description: ムイッズ通りの脇道の角の仕立て屋で、ハナーンの父。毎晩、「アフワへ行く」と言って、布でくるんだ包みを抱えて出かける。
 :::
 
 ::: person eg_cairo_azhar_gardener

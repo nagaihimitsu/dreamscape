@@ -45,9 +45,9 @@ terms: eg_term_galabeya
 ムイッズ通りから一本入った脇道に、布の店がある。間口いっぱいに、色とりどりの長い服が吊るしてあった。
 { cond("done eg_cairo_date_muizz_street"):
     # speaker: eg_hanan
-    いらっしゃい。……あら、ズワイラ門まで布を運んでくれた人たち
+    いらっしゃい。……あら、父の後をつけてくれた探偵さんたち
     # speaker: eg_hanan
-    今度は、何も運ばなくていいのよ。……あなた、まだ肩に力が入ってる
+    今日は、誰もつけなくていいのよ。……あなた、まだ肩に力が入ってる
 - else:
     # speaker: eg_hanan
     # unnamed
