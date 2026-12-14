@@ -28,10 +28,10 @@ function usePageHidden(): boolean {
 }
 
 /**
- * The scene's weather (`# weather:`, kept to the scene's end): rain streaking down, dust and haze drifting, puffs of
- * colour powder floating up (Holi), petals falling. Over the scene's picture and under the portraits and the window, a
- * few light layers moved by the compositor only (scene-atmosphere.css), still while the page is hidden. Under reduced
- * motion it stands still: a faint veil of rain or haze, the powder's soft colours, a few still petals.
+ * The scene's weather (`# weather:`, kept to the scene's end): dust and haze drifting, petals falling. Over the scene's
+ * picture and under the portraits and the window, a few light layers moved by the compositor only
+ * (scene-atmosphere.css), still while the page is hidden. Under reduced motion it stands still: a faint haze, a few
+ * still petals.
  */
 export function WeatherLayer({ weather }: { weather?: WeatherKind }) {
   const hidden = usePageHidden();

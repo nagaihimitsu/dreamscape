@@ -95,7 +95,7 @@ title: 歯の欠けた歯車
 description: 文字盤の横の小窓から見える歯車は、歯が一つ欠けている。針が三時で止まったのは、この歯のせいだという人もいる。
 :::
 
-// ───── 0：案内（頭の札のない普通の knot。下の観光地の場面が、最初に -> smp_mihon_clock_tower_guide -> で呼ぶ。段階3b）。# effect は置かない。
+// ───── 0：案内（頭の札のない普通の knot。下の観光地の場面が、最初に -> smp_mihon_clock_tower_guide -> で呼ぶ。段階3b）。
 // 行の札 # local_word: smp_mihon_word_trisol は、その行が出たときにその国の言葉を1つ覚える（下の扉の文字の行。learning/local-words.json の語で、ノートの「旅のことば」に並ぶ。その行では、語のカードが台詞と一緒に会話の窓の下に出る）。
 // 行の札 # em_shake: <語> は、その行の最初の<語>を小さく震わせる（ヒロインの「三時？」）。# em: <語> は、その行の最初の<語>を
 // 太字と強調の色で見せる（「止まってる」）。語は、その行の字に書いたとおりに書く（名前は {heroine_name} のまま）。
@@ -641,7 +641,7 @@ Come back at three. Any three will do.
     }
     -> ending
 = ending
-// 写真の札：この行を読むと、時計塔の絵がアルバムに1枚入る（同じ絵は一度だけ）。絵は public/assets/album/smp_album_clock_tower.webp で、
+// 写真の札：この行を読むと、時計塔の絵がアルバムに1枚入る（同じ絵は一度だけ）。絵は cities/mihon/photos/album/smp_album_clock_tower.webp で、
 // ファイル名（拡張子を除く）がID。登録も出典も要らない。説明の札 # photo_caption: は同じ行に書く。
 # speaker: narrator
 # photo: smp_album_clock_tower # photo_caption: 三時までの席。お茶のあとも、針は三時のまま

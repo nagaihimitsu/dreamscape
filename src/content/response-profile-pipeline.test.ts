@@ -8,7 +8,7 @@ import { prepareContentFixture, storySourceFile } from "./test-fixtures";
 let fixture: string;
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-response-profiles-"));
-  await prepareContentFixture(fixture);
+  await prepareContentFixture(fixture, { journeys: ["milano"] });
 });
 afterEach(async () => { await rm(fixture, { recursive: true, force: true }); });
 
@@ -39,10 +39,10 @@ describe("response profile cross-file validation", () => {
   it("rejects RANDOM in a confession's Ink script", async () => {
     await confessionWith("~ temp forbidden_roll = RANDOM(1, 2)");
     await expect(buildContent(fixture, false)).rejects.toThrow(/Ink randomness is forbidden.*RANDOM/);
-  }, 60_000);
+  });
 
   it("rejects a shuffle in a confession's Ink script (2026-11-30)", async () => {
     await confessionWith("{~今日は|今夜は}");
     await expect(buildContent(fixture, false)).rejects.toThrow(/Ink randomness is forbidden.*shuffle/);
-  }, 60_000);
+  });
 });

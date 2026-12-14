@@ -26,7 +26,7 @@ const REASSURANCE = "mi_milano_reassurance_01";
  * 2), at the relationship values, `completed` dates counted.
  */
 function waiting(values: Pick<GameState, "affection" | "trust" | "spark">, completed = need.minCompletedDates): GameState {
-  const free = createDebugState({ scene: "free", id: "milano_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
+  const free = createDebugState({ place: "milano_duomo", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
   const played = [CONFESSION, REASSURANCE];
   return validateGameState({ ...free, ...values, counts: { ...free.counts, dates: completed }, romanceStage: 2, confessionStatus: "deferred",
     seenSceneIds: [...free.seenSceneIds, ...played], doneSceneIds: [...free.doneSceneIds, ...played] });

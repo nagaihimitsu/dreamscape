@@ -5,9 +5,6 @@ import { t } from "../i18n";
 const key = "dreamscape.presentation.v1";
 interface Preferences {
   schemaVersion: 1;
-  // Retained in stored v1 settings so existing and older tabs can still read
-  // and safely update them. Dialogue choices now always apply immediately.
-  confirmChoices: boolean;
   reduceMotion: boolean;
   autoSave: boolean;
   dialogueSpeed: number;
@@ -43,7 +40,6 @@ interface Preferences {
 }
 const defaults: Preferences = {
   schemaVersion: 1,
-  confirmChoices: true,
   reduceMotion: false,
   autoSave: true,
   dialogueSpeed: 25,
@@ -62,6 +58,11 @@ const defaults: Preferences = {
 };
 
 const isVolume = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
+/**
+ * Settings earlier versions stored and this one no longer has (the choices' confirmation, the quizzes' English read aloud and
+ * 「英語オフ」): a stored one is ignored, whatever its value, and the next change of a setting writes the settings without it.
+ */
+const retiredKeys: readonly string[] = ["confirmChoices", "readAloud", "autoReadAloud", "englishOff"];
 
 /** The stored settings (`raw`, null when none are stored: the defaults), or null when they cannot be read safely. */
 export function readPresentationSettings(raw: string | null): Preferences | null {
@@ -72,15 +73,10 @@ export function readPresentationSettings(raw: string | null): Preferences | null
     const item = data as Record<string, unknown>;
     if (
       item.schemaVersion !== 1 ||
-      typeof item.confirmChoices !== "boolean" ||
       typeof item.reduceMotion !== "boolean" ||
       (item.autoSave !== undefined && typeof item.autoSave !== "boolean") ||
       (item.autoAdvance !== undefined && typeof item.autoAdvance !== "boolean") ||
       (item.skipUnread !== undefined && typeof item.skipUnread !== "boolean") ||
-      // The quizzes' English read aloud (「英語を読み上げるボタンを出す」, 「問題が出たら英語を自動で読み上げる」) went with the
-      // Japanese-only quizzes (docs/16 stage 4b). Stored ones are ignored.
-      (item.readAloud !== undefined && typeof item.readAloud !== "boolean") ||
-      (item.autoReadAloud !== undefined && typeof item.autoReadAloud !== "boolean") ||
       (item.voice !== undefined && typeof item.voice !== "boolean") ||
       (item.voiceVolume !== undefined && !isVolume(item.voiceVolume)) ||
       (item.se !== undefined && typeof item.se !== "boolean") ||
@@ -91,16 +87,12 @@ export function readPresentationSettings(raw: string | null): Preferences | null
       (item.vibration !== undefined && typeof item.vibration !== "boolean") ||
       (item.miniGameAuto !== undefined && typeof item.miniGameAuto !== "boolean") ||
       (item.japaneseOnTap !== undefined && typeof item.japaneseOnTap !== "boolean") ||
-      // The quizzes are Japanese-only (docs/16 stage 4b): a stored 「英語オフ」 is ignored.
-      (item.englishOff !== undefined && typeof item.englishOff !== "boolean") ||
       (item.dialogueSpeed !== undefined && ![0, 25, 45].includes(item.dialogueSpeed as number)) ||
-      Object.keys(item).some((name) => !["schemaVersion", "confirmChoices", "reduceMotion", "autoSave", "dialogueSpeed", "autoAdvance", "skipUnread", "readAloud",
-        "autoReadAloud", "voice", "voiceVolume", "se", "seVolume", "bgm", "bgmVolume", "ambience", "vibration", "miniGameAuto", "japaneseOnTap", "englishOff"].includes(name))
+      Object.keys(item).some((name) => !Object.hasOwn(defaults, name) && !retiredKeys.includes(name))
     )
       return null;
     return {
       schemaVersion: 1,
-      confirmChoices: item.confirmChoices,
       reduceMotion: item.reduceMotion,
       autoSave: item.autoSave === undefined ? true : item.autoSave as boolean,
       dialogueSpeed: item.dialogueSpeed === undefined ? 25 : item.dialogueSpeed as number,
@@ -146,7 +138,7 @@ export function usePresentationSettings(storage: StorageLike = window.localStora
         : t("表示設定を読み込めません。元のデータは保持しています。")),
   );
   function update(
-    change: Partial<Pick<Preferences, "confirmChoices" | "reduceMotion" | "autoSave" | "dialogueSpeed" | "autoAdvance" | "skipUnread"
+    change: Partial<Pick<Preferences, "reduceMotion" | "autoSave" | "dialogueSpeed" | "autoAdvance" | "skipUnread"
       | "voice" | "voiceVolume" | "se" | "seVolume" | "bgm" | "bgmVolume" | "ambience" | "vibration" | "miniGameAuto" | "japaneseOnTap">>,
   ): boolean {
     if (error) return false;

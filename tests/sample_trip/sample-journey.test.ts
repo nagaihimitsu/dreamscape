@@ -123,7 +123,7 @@ describe("sample journey", () => {
     let root: string;
     beforeAll(async () => {
       root = mkdtempSync(path.join(tmpdir(), "dreamscape-sample-journey-"));
-      await prepareContentFixture(root);
+      await prepareContentFixture(root, { journeys: [] });
       rmSync(journeysDirectory(root), { recursive: true, force: true });
       // Loaded from where it lives, outside journeys/, like `npm run content:build -- --with-sample`.
       cpSync(folder, path.join(root, SAMPLE_JOURNEY_DIRECTORY), { recursive: true });

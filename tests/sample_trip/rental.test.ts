@@ -139,7 +139,7 @@ describe("rental transport (sample journey)", () => {
     expect(getTravelSleepOptions(slept).map(({ route }) => route.mode)).toEqual(["walk"]);
   });
 
-  it("saves and resumes a rental in the v14 save, and refuses a tampered record", () => {
+  it("saves and resumes a rental in the save, and refuses a tampered record", () => {
     const rented = rentTransport(start(), BIKE, 0);
     const storage = new MemoryStorage();
     expect(saveGame(storage, rented).ok).toBe(true);
