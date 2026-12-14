@@ -28,7 +28,7 @@ interface ObservationPoint {
 }
 
 /**
- * The observation's photos (2026-11-30, a landmark's observationImageAssetIds): the one shown (`index`, from 0), how many,
+ * The observation's photos (a landmark's observationImageAssetIds): the one shown (`index`, from 0), how many,
  * and turning to the one before (-1) or after (+1).
  */
 export interface ObservationPhotos {
@@ -46,7 +46,6 @@ interface Props {
   discoveredIds: string[];
   selectedId: string | null;
   focusRequest?: number;
-  inert?: boolean;
   landmarkName: string;
   onNotebook: () => void;
   onProceed: () => void;
@@ -68,7 +67,6 @@ export function ObservationViewer({
   discoveredIds,
   selectedId,
   focusRequest = 0,
-  inert = false,
   landmarkName,
   onNotebook,
   onProceed,
@@ -262,7 +260,7 @@ export function ObservationViewer({
     <span aria-hidden="true">→</span>
   </button>;
   return (
-    <div className="observation-viewer" inert={inert}>
+    <div className="observation-viewer">
       <div
         ref={viewportRef}
         className="observation-viewport"
@@ -363,7 +361,7 @@ export function ObservationViewer({
               </button>
             );
           })}
-        {/* More than one photo (2026-11-30): ‹ › at its sides (none at either end), as the SNS's cards, and a dot per photo. */}
+        {/* More than one photo: ‹ › at its sides (none at either end), as the SNS's cards, and a dot per photo. */}
         {many && <>
           <button ref={prevButton} type="button" className="observation-turn is-prev" data-testid="observation-photo-prev" hidden={!canTurn(-1)}
             onPointerDown={(event) => event.stopPropagation()} onClick={() => turnPhoto(-1)}>
@@ -423,7 +421,7 @@ export function ObservationViewer({
           {markersVisible ? t("印を隠す") : t("印を表示")}
         </button>
       </div>
-      {/* 「進む」 on a row of its own under the toolbar, the row's wide part (2026-11-14, the phone UI audit: it was the
+      {/* 「進む」 on a row of its own under the toolbar, the row's wide part (not the
           smallest button). */}
       <div className="observation-next">
         {proceed}

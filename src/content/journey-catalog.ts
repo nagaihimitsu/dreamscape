@@ -66,7 +66,7 @@ export const journeyCatalogSchema = z.object({
     cityTransition: z.enum(["manual", "after_epilogue"]).optional(),
     /** Number of travellers included in the authored transport fares. */
     farePartySize: z.number().int().positive().optional(),
-    // The key order is the manifests' order (scripts/json-schemas.ts MANIFEST_KEY_ORDER).
+    // The key order is the manifests' order.
     intercityModes: z.array(z.enum(["train", "car"])),
     // In-city transport besides walking (built in): see transport-schemas.ts.
     // content:build allows at most two (a journey still waiting for its
@@ -81,11 +81,11 @@ export const journeyCatalogSchema = z.object({
       // Focal point kept in view when the art is cropped (percent; default centre).
       imagePosition: z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) }).strict().optional(),
     }).strict().optional(),
-    // The opening movie played once when a new journey starts (2026-11-13; src/features/journey/OpeningMovie.tsx): an
+    // The opening movie played once when a new journey starts (src/features/journey/OpeningMovie.tsx): an
     // MP4 (H.264 and AAC) served from the journey's own public/ folder. Without it the journey starts at once.
     openingMovie: z.object({
       videoPath: z.string().regex(/^assets\/(?!.*\.\.)[a-zA-Z0-9_./-]+\.mp4$/),
-      // The works inside the movie (photos, music; 2026-11-17), for 「出典・権利の一覧」's オープニングムービー
+      // The works inside the movie (photos, music), for 「出典・権利の一覧」's オープニングムービー
       // (src/content/credits.ts movieCredits). content:build notes a licence that is not CC BY, CC0 or public domain and
       // a movie without credits (scripts/opening-movie.ts; notes only, the build goes on).
       credits: z.array(z.object({
@@ -107,7 +107,7 @@ export const journeyCatalogSchema = z.object({
         changesJa: text.optional(),
       }).strict()).min(1).optional(),
     }).strict().optional(),
-    // Where the journey's line voices (`# voice:`, its public/assets/voice/) come from (2026-11-13), for 「出典・権利の
+    // Where the journey's line voices (`# voice:`, its public/assets/voice/) come from, for 「出典・権利の
     // 一覧」 (src/content/credits.ts voiceCredits): only on a journey with voice files (content:build checks it).
     voiceCredits: z.array(z.object({
       /** Whose voices, as the list names them (「ヒロインの声」). */

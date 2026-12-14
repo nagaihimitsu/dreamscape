@@ -38,7 +38,7 @@ export const MINI_GAME_KEY = /^[a-z][a-z0-9_]*$/u;
 export const MINI_GAME_HOST_KEYS = ["auto", "prefix", "bg", "retry"] as const;
 /**
  * The game's key that only its practice sets (the definition's `practice: { params: { warmup: "yes" } }`: the short,
- * simple practice play, 2026-11-16). A story tag never writes it: written there, the story's one real play would be the
+ * simple practice play). A story tag never writes it: written there, the story's one real play would be the
  * practice's (refused with a message).
  */
 export const MINI_GAME_PRACTICE_KEY = "warmup";

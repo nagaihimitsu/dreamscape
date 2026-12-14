@@ -35,9 +35,9 @@ export type SnsPhotoView = { imageId: string; path?: string; thumbPath?: string;
 /** A comment as shown: its writer, its lines (the comment, then the replies) and the night it came (none on a past post). */
 export type SnsCommentView = { id: string; writer: SnsFace; lines: (SnsText & { speaker: SnsFace })[]; arrived?: SnsNight };
 /**
- * A post as shown. `likers`: the faces of those who like it (postLikers), the protagonist's first while the player likes it
- * (2026-11-30); `liked`: the player likes it. `arrived`: the night
- * it came; a past post (`# past:`, 2026-11-27) has none but `pastJa`, when it was posted (「去年の冬」), and no player's like.
+ * A post as shown. `likers`: the faces of those who like it (postLikers), the protagonist's first while the player likes it;
+ * `liked`: the player likes it. `arrived`: the night
+ * it came; a past post (`# past:`) has none but `pastJa`, when it was posted (「去年の冬」), and no player's like.
  */
 export type SnsPostView = {
   id: string; author: SnsFace; photos: SnsPhotoView[]; line: SnsText; comments: SnsCommentView[]; likers: SnsFace[]; liked: boolean;
@@ -248,12 +248,12 @@ export function snsNightArrivals(game: Readonly<GameState>, night: Pick<SnsNight
   return { posts, comments, faces };
 }
 
-/** Whether the journey has an SNS: some post written for it (without, 旅の記録 shows 「写真」 alone; 2026-11-26). */
+/** Whether the journey has an SNS: some post written for it (without, 旅の記録 shows 「写真」 alone). */
 export const journeyHasSns = (game: Pick<GameState, "currentCityId">): boolean =>
   snsData.posts.some((post) => post.journeyId === journeyOf(game));
 
 /**
- * The night screen's SNS card (2026-11-27): the faces of who wrote tonight (snsNightArrivals; the heroine's own only when
+ * The night screen's SNS card: the faces of who wrote tonight (snsNightArrivals; the heroine's own only when
  * nothing else came), its words and the first of
  * what came, the post it opens. 「SNS にコメントが届きました」 and the first comment when a comment came, else 「SNS に新しい
  * 投稿があります」 and the first post's line. Null for a quiet night. No count (the faces say that some came).

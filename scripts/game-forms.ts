@@ -15,7 +15,7 @@ import { shopCatalogSchema } from "../src/content/shop";
 
 /**
  * The catalogs the game reads at its start (src/content/index.ts), which the generated mirror holds as their schemas give
- * them, so the game reads them without checking them again (2026-11-29: on a slow phone those checks were a large part of
+ * them, so the game reads them without checking them again (on a slow phone those checks would be a large part of
  * the title's start).
  */
 export const GAME_CHECKED_CATALOGS = {

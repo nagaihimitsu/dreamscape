@@ -2,7 +2,7 @@ import { audioContext, gestureListener, onAudioStateChange, onPageHidden, runnin
 import type { MusicDuck, SceneMusic } from "./scene-music";
 import { served } from "../components/served";
 
-// A looping player of long tracks (2026-11-12, shared since 2026-11-13 by the background music, bgm.ts, and the ambience,
+// A looping player of long tracks (shared by the background music, bgm.ts, and the ambience,
 // ambience.ts): the track the screen asks for streamed from its served path by one of two audio elements (decks; looped,
 // read as they play: no whole track is decoded) on the page's AudioContext (audio-context.ts): each deck → its own gain
 // (its fade and the track's volume) → one low-pass filter (the quiz's muffle) → the lowering (quiz, quiet, a ride, a
@@ -278,8 +278,8 @@ export function createLoopPlayer({ part, pathOf, volumeOf, duckLevels, labelJa }
       console.warn(`${labelJa}を再生できませんでした: ${deck.track}`, deck.element.error);
     }
     positions.delete(deck.track);
-    // The track asked for is asked for afresh by the next request of it (2026-11-30: the same track asked for again was
-    // taken as already playing, and stayed silent until another track came).
+    // The track asked for is asked for afresh by the next request of it (else the same track asked for again would be
+    // taken as already playing, and stay silent until another track came).
     if (deck.track === wanted) wanted = null;
     deck.track = null;
     if (deck === active) active = null;

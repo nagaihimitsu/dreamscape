@@ -6,7 +6,7 @@ import { buildContent } from "./content-pipeline";
 import { validateCityLinks } from "./city-links";
 import { readJourneyCatalog, readJourneyManifests } from "./content-sources";
 import { citySchema } from "../src/content/schemas";
-import { blocksToDataFiles, cityDataFile, placeKnot, prepareContentFixture, readCatalogPart, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
+import { blocksToDataFiles, cityDataFile, placeKnot, prepareContentFixture, readCatalogPart, remakeContentFixture, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
 
 let root: string;
 const prefix = (id: string) => `test_${id}`;
@@ -110,7 +110,7 @@ async function addSecondCity() {
 
 beforeEach(async () => {
   root = await mkdtemp(path.join(tmpdir(), "dreamscape-multicity-"));
-  await prepareContentFixture(root);
+  await prepareContentFixture(root, { journeys: ["milano"] });
   // These tests copy and change Milan's entries in its data file: its registration blocks go there first.
   await blocksToDataFiles(root, mi);
 });
@@ -137,7 +137,7 @@ describe("multi-city content build", () => {
     await setCitySection(successor.id, "travelSettings", settings);
     await copyTransitLedger(successor.id, (placeId) => `future_${placeId}`);
     await expect(buildContent(root, false)).resolves.toBeDefined();
-  }, 120000);
+  });
 
   it("builds two registered cities with independent content and travel", async () => {
     await addSecondCity();
@@ -147,7 +147,7 @@ describe("multi-city content build", () => {
     const result = await buildContent(root, false);
     expect(result.scenes.scenes.some((scene) => scene.cityId === "test_city")).toBe(true);
     expect(result.tourism.landmarks.some((landmark) => landmark.cityId === "test_city")).toBe(true);
-  }, 120000);
+  });
 
   it("rejects an unregistered or cyclic next city", async () => {
     const city = await citySection("milano", "city");
@@ -160,6 +160,9 @@ describe("multi-city content build", () => {
   });
 
   it("rejects a departure to a city belonging to another journey", async () => {
+    // India's journey too (the fixture of the other tests has Milan's only).
+    await remakeContentFixture(root, { journeys: ["golden_triangle", "milano"] });
+    await blocksToDataFiles(root, mi);
     await addSecondCity();
     const milano = await read(manifest("milano"));
     const india = await read(manifest("golden_triangle"));
@@ -172,16 +175,19 @@ describe("multi-city content build", () => {
     // … and the city links reject the departure to another journey on their own as well.
     const cities = [await citySection("milano", "city"), await citySection("test_city", "city")].map((city) => citySchema.parse(city));
     expect(() => validateCityLinks(cities, readJourneyCatalog(root))).toThrow("Next city is outside the journey order: milano/test_city");
-  }, 60000);
+  });
 
   it("rejects a departure that skips a planned city", async () => {
+    // Milan is preparing here: India's journey too, as the available one (the fixture of the other tests has Milan's only).
+    await remakeContentFixture(root, { journeys: ["golden_triangle", "milano"] });
+    await blocksToDataFiles(root, mi);
     await addSecondCity();
     const milanJourney = await read(manifest("milano"));
     milanJourney.cities.splice(1, 0, { id: "planned_city", nameJa: "予定都市" });
     milanJourney.status = "preparing";
     await write(manifest("milano"), milanJourney);
     await expect(buildContent(root, false)).rejects.toThrow(/Next city is outside the journey order/);
-  }, 60000);
+  });
 
   it("requires an available journey to open the title screen with", async () => {
     // Every available journey of the repository's data, whichever journey folders there are.
@@ -189,7 +195,7 @@ describe("multi-city content build", () => {
     for (const item of available) await writeFile(item.file, JSON.stringify({ ...item.data, status: "preparing" }));
     await expect(buildContent(root, false)).rejects.toThrow(
       'No available journey: at least one journeys/<journeyId>/content/manifest.json needs "status": "available"');
-  }, 60000);
+  });
 
   it("checks the city's lodging setting against the journey plan", async () => {
     const milanJourney = await read(manifest("milano"));
@@ -198,7 +204,7 @@ describe("multi-city content build", () => {
     };
     await write(manifest("milano"), milanJourney);
     await expect(buildContent(root, false)).rejects.toThrow(/City lodging cost does not match journey plan: milano/);
-  }, 60000);
+  });
 
   it("rejects duplicate place IDs across cities", async () => {
     await addSecondCity();
@@ -210,7 +216,7 @@ describe("multi-city content build", () => {
     });
     await setCitySection("test_city", "travel", travel);
     await expect(buildContent(root, false)).rejects.toThrow(/Duplicate travel place ID/);
-  }, 60000);
+  });
 
   it("rejects a landmark assigned to the wrong city", async () => {
     await addSecondCity();
@@ -218,5 +224,5 @@ describe("multi-city content build", () => {
     tourism.landmarks.find((landmark: any) => landmark.id === "test_milano_duomo").cityId = "milano";
     await setCatalog("tourism/catalog.json", tourism);
     await expect(buildContent(root, false)).rejects.toThrow(/Unknown tourism city\/landmark/);
-  }, 60000);
+  });
 });

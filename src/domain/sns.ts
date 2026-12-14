@@ -29,7 +29,7 @@ export const snsOf = (state: Pick<GameState, "sns">): SnsState => state.sns ?? E
 
 /**
  * The posts that may arrive: of the current journey's cities reached so far (the current city and those it has been in: round-trip.ts cityReached), in
- * file order. Never a past post (`# past:`, 2026-11-27): it is read on its writer's page once met, and never arrives.
+ * file order. Never a past post (`# past:`): it is read on its writer's page once met, and never arrives.
  */
 export function reachablePosts(state: Pick<GameState, "currentCityId" | "completedCityIds" | "leftCityIds">): SnsPost[] {
   const cities = getJourneyForCity(state.currentCityId)?.cities.map((city) => city.id) ?? [state.currentCityId];
@@ -101,7 +101,7 @@ export function deliverSns(state: GameState, night: SnsNight = nightNow(state)):
 }
 
 /**
- * The player's like of an arrived post, pressed (2026-11-26): liked, or taken back when it was. It changes no relationship
+ * The player's like of an arrived post, pressed: liked, or taken back when it was. It changes no relationship
  * value, item or money; a writer's `liked <post>` reads it. Unchanged for a post that has not arrived or a stale revision.
  */
 export function toggleSnsLike(state: GameState, postId: string, expectedRevision: number): GameState {
@@ -115,7 +115,7 @@ export function toggleSnsLike(state: GameState, postId: string, expectedRevision
 export const likesPost = (state: Pick<GameState, "sns">, postId: string): boolean => snsOf(state).liked.includes(postId);
 
 /**
- * The people (and the heroine) who like an arrived post, as their faces show under its photo (2026-11-26): the writers of
+ * The people (and the heroine) who like an arrived post, as their faces show under its photo: the writers of
  * its arrived comments (a comment's first line; never the post's own writer), in the order they came, then its `# likes:`
  * people as it arrived. Each once. None for a post that has not arrived.
  */

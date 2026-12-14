@@ -18,7 +18,7 @@ export function lineSpeed(speed: number, frame: Pick<StoryFrame, "quiet"> | null
  * The sounds a line's scene tags bring as its text starts (src/audio/sound-effects.ts useLineSounds): a phone message
  * received or sent, the first line of a letter (`earlier` is empty there), its speaker's name plate when it shows
  * (`nameCutIn`: the plate of `# cutin: name`, NameCutIn.tsx) and its recalled picture as it comes up: not when the line
- * before recalled the same one (`recallKept`, 2026-11-16: it stays up, so a picture written on several lines in a row
+ * before recalled the same one (`recallKept`: it stays up, so a picture written on several lines in a row
  * rings once). None on a quiet line (`# quiet:`): only the author's own `# se:` sounds there.
  */
 export function lineCues(frame: Pick<StoryFrame, "quiet" | "phone" | "letter" | "recall" | "recallKept"> | null | undefined,

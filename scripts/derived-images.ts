@@ -12,11 +12,11 @@ import { requireServedFile } from "./public-assets";
 // Reduced copies of the photos the free-time screen shows (UI spec §4.2): a
 // `card` for every photo a place's row can show (photo-choice.ts
 // choosePlacePhoto) and 「待機」's, the tour's and the shop's (chooseCardPhotos) and a `backdrop` for every city backdrop; and a `recap`
-// (2026-11-13) of the photo of each 話's map place, which the resume
+// of the photo of each 話's map place, which the resume
 // recap shows when the 話 took no album photo (journey-moments.ts
 // subjectPicture: sharp on a 3× phone at its 280 px); and a square `thumb`
-// (2026-11-27) of every album and SNS picture, which 旅の記録's grids read
-// (the 「写真」 grid, the SNS's person pages), and (2026-12-11) of every 旅の図鑑
+// of every album and SNS picture, which 旅の記録's grids read
+// (the 「写真」 grid, the SNS's person pages), and of every 旅の図鑑
 // term's photo, which 旅の図鑑's grid reads (GlossaryPage.tsx; the opened
 // entry keeps the photo whole), and (2026-12-13) of every 旅の展示室 exhibit's photo (ExhibitsPage.tsx). content:build
 // makes them after the content is valid and serves them from the generated
@@ -27,15 +27,15 @@ import { requireServedFile } from "./public-assets";
 
 /** How each copy is made. A change here (or in libvips) gives every copy a new cache key. */
 export const DERIVED_IMAGE_SETTINGS = {
-  /** A 480×320 cover crop: free time's chosen card (about 190 px wide on a phone) sharp at 2.5× (2026-11-25; target ≤ 32 KiB). */
+  /** A 480×320 cover crop: free time's chosen card (about 190 px wide on a phone) sharp at 2.5× (target ≤ 32 KiB). */
   card: { width: 480, height: 320, fit: "cover", withoutEnlargement: false, quality: 62 },
   /** The longest side 1280 px, never enlarged (target ≤ 200 KiB). */
   backdrop: { width: 1280, height: 1280, fit: "inside", withoutEnlargement: true, quality: 60 },
   /** An 840×560 cover crop: the recap's 3:2 frame (160 px wide, 280 px on a 320-px phone) at 3× (target ≤ 80 KiB). */
   recap: { width: 840, height: 560, fit: "cover", withoutEnlargement: false, quality: 60 },
   /**
-   * A 256×256 cover crop: an album or SNS picture in 旅の記録's grids (5 to 7 a row, about 70 px on a phone) at 3× (2026-11-27;
-   * target ≤ 16 KiB), and a 旅の図鑑 term's photo in its grid (76 to 100 px tiles; 2026-12-11).
+   * A 256×256 cover crop: an album or SNS picture in 旅の記録's grids (5 to 7 a row, about 70 px on a phone) at 3× (target
+   * ≤ 16 KiB), and a 旅の図鑑 term's photo in its grid (76 to 100 px tiles).
    */
   thumb: { width: 256, height: 256, fit: "cover", withoutEnlargement: false, quality: 60 },
   /**
@@ -49,8 +49,8 @@ export const DERIVED_IMAGE_SETTINGS = {
 const cacheFormat = 1;
 /**
  * Cached copies kept beside the ones a build uses (about 30 KiB a card, up to 80 KiB a recap, up to 200 KiB a backdrop):
- * those of other branches or of the sample journey; beyond them the least recently used are removed. (2026-11-30: a flat
- * 600 was below the 834 copies of a build, which then encoded the same 234 again every time.)
+ * those of other branches or of the sample journey; beyond them the least recently used are removed. (A flat
+ * 600 would be below the 834 copies of a build, which would then encode the same 234 again every time.)
  */
 const keptEntries = 600;
 const repositoryRoot = path.resolve(import.meta.dirname, "..");

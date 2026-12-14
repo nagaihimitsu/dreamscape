@@ -82,7 +82,7 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
   const warnings: ContentWarning[] = [];
   const warn = (message: string) => warnings.push({ kind: "tour-note", message });
   const toursOfEvent = new Map<string, string[]>();
-  /** The places a tour's leg goes to (a tour-only place may be a stop on the way, told by its legs' scenes; 2026-11-29). */
+  /** The places a tour's leg goes to (a tour-only place may be a stop on the way, told by its legs' scenes). */
   const legPlaces = new Set(content.tours.flatMap(({ tour }) => tour.steps.flatMap((step) => (step.kind === "leg" ? [`${tour.cityId}/${step.toPlaceId}`] : []))));
   for (const { file, layer, tour } of content.tours) {
     // The tour and its data file (a city's data file holds all its tours).
@@ -149,8 +149,8 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
       const walk = travel.routes.find((route) => route.fromPlaceId === last.toPlaceId && route.toPlaceId === hotelPlaceId && route.mode === "walk");
       if (!walk) fail(`ツアーの最後の行き先 ${last.toPlaceId} は宿でも、宿へ歩いて帰れる地点でもありません（Tour ends with no walk home）`);
       // Ended before 21:00, the party must be able to be home by 21:00 (the fare home kept, as every save checks:
-      // minimumHomeFare); ended later, any return of the night does (2026-11-30: such a tour's end was refused, and play
-      // could not go on).
+      // minimumHomeFare); ended later, any return of the night does (refusing such a tour's end would leave play
+      // unable to go on).
       else if (minute < DAY_END && minute + walk.minutes > DAY_END)
         fail(`ツアーの最後の行き先 ${last.toPlaceId} に ${clock(minute)} に着き、宿まで歩くと21:00を過ぎます。21:00より前に終わるツアーは、` +
           `21:00までに宿へ歩いて帰れる所で終えるか、宿で終えてください（Tour ends with no walk home by 21:00）`);

@@ -358,7 +358,7 @@ function validateItemUses(state: GameState): void {
     if (use.optionId === undefined) return status === "used" && !!tagged.done.use?.includes(id);
     const option = sceneOption(tagged, use.optionId);
     const running = state.activeScene?.sceneId === tagged.id && state.activeScene.chosen.some((item) => item.optionId === option?.id);
-    // (A city epilogue's choice, 2026-11-29: エジプト編 leaves the boat model at the inn, is a scene's from docs/17 stage 2c-3b.)
+    // (A city epilogue's choice: エジプト編 leaves the boat model at the inn, is a scene's from docs/17 stage 2c-3b.)
     return !!option && (status === "gifted" ? option.give?.item : option.use) === id && (
       state.doneSceneIds.includes(tagged.id) ||
         state.seenSceneIds.includes(tagged.id) || running);

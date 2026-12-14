@@ -66,7 +66,7 @@ export function ClueBookPage({
   const currentSelected = !!current && !!reasoning?.selectedIds.includes(current.id);
   const canSelectCurrent = !!current && !!reasoning?.caseClueIds.includes(current.id);
   const unreadDocument = !!current && readableDocumentIds.includes(current.id) && !discoveredIds.includes(current.id) && !!onDiscoverDocument && !reasoning;
-  // A clue a scene gives, once recorded, was heard in conversation (2026-11-18): said so, and shown without its landmark's
+  // A clue a scene gives, once recorded, was heard in conversation: said so, and shown without its landmark's
   // photo. Not found yet (a reasoning quiz's case file), it is a case file like the others.
   const heard = !!current && discoveredIds.includes(current.id) && isHeardClue(current.id);
   // The mark over it (a reasoning quiz's) already says it was heard: no heading of its kind says it again.
@@ -167,7 +167,7 @@ export function ClueBookPage({
           <div className="case-footer-actions">
             {canSelectCurrent && current && (
               <button
-                className="case-select"
+                className="ds-row case-select"
                 data-testid={`select-evidence-${current.id}`}
                 aria-pressed={currentSelected}
                 disabled={!reasoning.canToggle(current.id)}

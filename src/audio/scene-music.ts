@@ -1,6 +1,6 @@
 import { BGM_STOP, type MusicPlay } from "../content/music";
 
-// Which music plays (2026-11-12): from what GameApp shows, the journey's `play` (src/content/music.ts) and the scene's
+// Which music plays: from what GameApp shows, the journey's `play` (src/content/music.ts) and the scene's
 // `# bgm:`, the track (or silence, or the track playing kept) and how it is lowered. Pure: src/audio/bgm.ts plays the
 // answer. Nothing here reads a relationship value: the music tells none, a confession's result included (the track of a
 // confession's scene is the one its writer chose, the same whatever the result).
@@ -49,7 +49,7 @@ export type MusicScreen = {
   opening?: boolean;
   /** The night screen. */
   nightScreen: boolean;
-  /** 旅の音楽室 plays this track (2026-11-13): it plays at full level, without the ambience, until the room stops it or closes. */
+  /** 旅の音楽室 plays this track: it plays at full level, without the ambience, until the room stops it or closes. */
   roomTrack?: string;
   /** A mini-game whose definition says `quietScene` is played over the scene (docs/13 2.11). */
   miniGameQuiet?: boolean;

@@ -100,7 +100,7 @@
   align-items: flex-end;
   justify-content: center;
   padding: var(--ds-space-1) var(--ds-space-4);
-  /* The game's one face, a web font every phone loads (2026-11-28); its figures are all of one width already (2026-11-29: measured, 555 each). */
+  /* The game's one face, a web font every phone loads; its figures are all of one width already (measured: 555 each). */
   font-family: var(--ds-font-sans);
   line-height: var(--ds-leading-tight);
   white-space: nowrap;
@@ -113,10 +113,10 @@
 
 /* Row 2: what is pressed, side by side at the row's right end (user decision
    2026-11-11): 「ノート」, 「旅の記録」 (2026-11-28 user decision: 🗒️ and 📱 left of
-   the held items) and 「セーブ・ロード」 (2026-11-29), 「服」, the held items, then the screen's own tool (free time's
-   「地図」; 手がかり帳 is a page of 「ノート」 since 2026-11-29), then ≡メニュー (画面の出典 and ゲームの設定 only). On other screens the
+   the held items) and 「セーブ・ロード」, 「服」, the held items, then the screen's own tool (free time's
+   「地図」; 手がかり帳 is a page of 「ノート」), then ≡メニュー (画面の出典 and ゲームの設定 only). On other screens the
    tool's place is empty and takes no room. Each is a white mark; its word is its name
-   (visually hidden since 2026-11-25: the header as blended as it can be). */
+   (visually hidden: 2026-11-25 user decision, the header as blended as it can be). */
 .hud-actions { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: flex-end; gap: var(--ds-space-1); }
 .hud-actions > * { flex: none; }
 .hud-tools,
@@ -213,7 +213,7 @@
   max-height: calc(100dvh - var(--hud-h, 96px) - var(--ds-space-2));
   overflow-y: auto;
   overscroll-behavior: contain;
-  /* A card of the glass over the scene (.ds-glass.ds-card; 2026-11-25: every screen in the one immersive look), its items
+  /* A card of the glass over the scene (.ds-glass.ds-card; 2026-11-25 user decision: every screen in the one immersive look), its items
      kept close as a list's. */
   padding: var(--ds-space-2);
   animation: hud-menu-in var(--motion-short) var(--ease-out);

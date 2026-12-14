@@ -35,8 +35,8 @@ function focusSelector(element: Element | null): string | undefined {
 }
 
 /**
- * The title of a journey without a save, shown before the game's files are in (2026-11-30: on a slow phone the title
- * waited about 4 s for them after the first screen). The same title (TitleScreen.tsx) with what needs no game: the
+ * The title of a journey without a save, shown before the game's files are in (on a slow phone the title
+ * would wait about 4 s for them after the first screen). The same title (TitleScreen.tsx) with what needs no game: the
  * journey's choice, the names, the difficulty, 「操作の案内を見る」 and the start. Once `ready`, it hands what was entered to the game's title
  * (GameApp `initialTitle`), which replaces it with the keyboard on the same control (a text field's caret where it was);
  * a name being composed in its IME waits for the composition's end, and a press under way for its release. 「旅をはじめる」 says 「読み込み中…」 on its button until the game

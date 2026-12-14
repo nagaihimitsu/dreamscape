@@ -11,7 +11,6 @@ import { Modal, ModalTitle } from "../../components/Modal";
 import { fitZoom, getFocusView, labelMaxWidth } from "./map-focus";
 import { placeDisplayName } from "./travel-labels";
 import { FOCUS_MS, type PressKind } from "./travel-selection";
-import type { PressScope, TravelSelectionApi } from "./useTravelSelection";
 import { trailPlaceIds, visitedPlaceIds } from "./visited-places";
 import "./place-map.css";
 import { t } from "../../i18n";
@@ -108,8 +107,8 @@ function LeafletMapCanvas({ L, game, places, selectedId, onMarker, onFocusEnd, m
     }).addTo(map);
     markersRef.current = L.layerGroup().addTo(map);
     // The first view, once the frame has a visible size (a modal's children mount before showModal(), and its size may
-    // come later still): the view it was opened with (the small map's), else the selection's focus (2026-11-14, the UI
-    // audit: the expanded map opened with the selected place off the frame), else every mark.
+    // come later still): the view it was opened with (the small map's), else the selection's focus (so the
+    // expanded map never opens with the selected place off the frame), else every mark.
     const firstView = () => {
       map.invalidateSize();
       const size = map.getSize();
@@ -266,8 +265,8 @@ export function mapPlaces(game: GameState, events: readonly TravelEvent[], desti
  * The expanded map (UI redesign §3.5): the shared title band with 「× 閉じる」 (ModalTitle), every marker, the legend,
  * 「地点を名前で探す」 (U12: choosing a name selects, it never travels) and, in free time, the live region and the slot
  * 「選んだ行き先」 (the selected card). With a `bar` (B案: the way and 「行く」 or 「休む」 of the selection), the bar is
- * pinned at the dialog's foot under the scrolling part, so 「行く」 is in reach after every marker press (2026-11-14, the UI
- * audit); it is then the selection's part that a keyboard marker press focuses (`map-selection`). Opened from the map
+ * pinned at the dialog's foot under the scrolling part, so 「行く」 is in reach after every marker press;
+ * it is then the selection's part that a keyboard marker press focuses (`map-selection`). Opened from the map
  * block's 「大きく」 (PlaceMap) and from B案's 「地図」 (PhotoCardFreeTime).
  */
 export function PlaceMapDialog({ game, events, places, selectedId, onMarker, onFocusEnd, mapRef, initialView = null, onClose, selection }: Props & {
@@ -307,30 +306,20 @@ export function PlaceMapDialog({ game, events, places, selectedId, onMarker, onF
 }
 
 /**
- * The city's map (UI redesign §3.4–§3.5): the map block (the part that stays under the
- * header while the list scrolls, with 「大きく」 in its corner), its legend, the tile error
- * and the live region, then the list (children). With `selection` (free time) its markers
- * select through the shared selection; without it (Debug's map check) they select here only.
- * Itinerary selection remains available even if map tiles fail to load.
+ * The city's map (UI redesign §3.4–§3.5): the map block (with 「大きく」 in its corner), its legend and the tile error,
+ * then children. Its markers select here only (Debug's map check; free time shows PlaceMapDialog itself).
  */
-export function PlaceMap({ game, events, selection, children }: Props & {
-  selection?: { api: TravelSelectionApi; slot: ReactNode };
-  children?: ReactNode;
-}) {
+export function PlaceMap({ game, events, children }: Props & { children?: ReactNode }) {
   const { travel } = getCityContent(game.currentCityId);
-  const api = selection?.api;
   const [expanded, setExpanded] = useState(false);
   const [tilesFailed, setTilesFailed] = useState(false);
-  const [localSelected, setLocalSelected] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const expandedMapRef = useRef<L.Map | null>(null);
-  const blockRef = useRef<HTMLDivElement>(null);
   const initialView = useRef<MapView | null>(null);
-  // Markers in the list's order (current place, nearby, other, hotel), so Tab follows the list. mapPlaces reads only
-  // the city's places and these ids of the game.
+  // mapPlaces reads only the city's places and these ids of the game.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const places = useMemo(() => mapPlaces(game, events, api?.destinations), [travel.places, game.travel.hotelPlaceId, game.travel.currentPlaceId, events, api]);
-  const selectedId = api ? api.selectedMarkerId : localSelected;
+  const places = useMemo(() => mapPlaces(game, events), [travel.places, game.travel.hotelPlaceId, game.travel.currentPlaceId, events]);
 
   function openExpanded() {
     const map = mapRef.current;
@@ -342,29 +331,12 @@ export function PlaceMap({ game, events, selection, children }: Props & {
     if (map && Number.isFinite(map.getZoom()) && mapRef.current) mapRef.current.setView(map.getCenter(), map.getZoom(), { animate: false });
     setExpanded(false);
   }
-  // Before a travel or a sleep chosen in the expanded map, the dialog closes.
-  useEffect(() => {
-    if (!api) return;
-    api.leaveRef.current = expanded ? closeExpanded : null;
-    return () => { api.leaveRef.current = null; };
-  });
-
-  /** Whether the map block is stuck under the header now (a marker press may then scroll the list). */
-  function stuck() {
-    const block = blockRef.current;
-    if (!block) return false;
-    const style = getComputedStyle(block);
-    return style.position === "sticky" && Math.abs(block.getBoundingClientRect().top - parseFloat(style.top)) < 1;
-  }
-  const press = (scope: PressScope): MarkerPress => (placeId, kind) => {
-    if (api) api.pressMarker(placeId, kind, scope === "page" && stuck(), scope);
-    else setLocalSelected(placeId);
-  };
+  const press: MarkerPress = (placeId) => setSelectedId(placeId);
 
   return <>
-    <div className="travel-map" data-testid="travel-map" ref={blockRef}>
+    <div className="travel-map" data-testid="travel-map">
       <div className="travel-map-preview">
-        <MapCanvas game={game} places={places} selectedId={selectedId} onMarker={press("page")} onFocusEnd={api?.focusEnd} mapRef={mapRef} onTilesFailed={() => setTilesFailed(true)} />
+        <MapCanvas game={game} places={places} selectedId={selectedId} onMarker={press} mapRef={mapRef} onTilesFailed={() => setTilesFailed(true)} />
         <button type="button" className="ds-icon-button travel-map-expand" data-testid="map-expand" aria-label={t("地図を大きく見る")} onClick={openExpanded}>
           <Icon name="map" /><span>{t("大きく")}</span>
         </button>
@@ -373,10 +345,9 @@ export function PlaceMap({ game, events, selection, children }: Props & {
     <div className="travel-map-notes">
       <MapLegend />
       {tilesFailed && <p role="status" className="travel-map-error">{TILE_ERROR_JA}</p>}
-      {api && <Announce message={api.message} testId="travel-announce" />}
     </div>
     {children}
-    {expanded && <PlaceMapDialog game={game} events={events} places={places} selectedId={selectedId} onMarker={press("dialog")} onFocusEnd={api?.focusEnd}
-      mapRef={expandedMapRef} initialView={initialView.current} onClose={closeExpanded} selection={api && selection ? { message: api.message, slot: selection.slot } : undefined} />}
+    {expanded && <PlaceMapDialog game={game} events={events} places={places} selectedId={selectedId} onMarker={press}
+      mapRef={expandedMapRef} initialView={initialView.current} onClose={closeExpanded} />}
   </>;
 }

@@ -12,7 +12,7 @@ import { t } from "../i18n";
  * - a slot with a save: the game's and the play screens' files and the journey's part, all fetched at once (a save is
  *   checked against its journey's content);
  * - a slot without one: the game's files only; the play screens' and the part are fetched once its title is on screen,
- *   `journeyReady` false until they are in (2026-11-29/30: they shared a slow line with the files the title needs);
+ *   `journeyReady` false until they are in (so they do not share a slow line with the files the title needs);
  * - a journey with no save in any slot, as the page opens on it: nothing yet; the title shows at once (EarlyTitle) and
  *   hands what was entered there to the game's title once the game's files are in.
  * Otherwise the journey selector and a status line, as while App checks the journey's lock (JourneyLockScreen). Files

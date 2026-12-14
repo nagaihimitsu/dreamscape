@@ -25,13 +25,13 @@ export type RelationshipDelta = z.infer<typeof relationshipDeltaSchema>;
 
 /**
  * A moment of `# at:` (2.3). `place <place>`: every map event's moment at that transport place (a scene's) and a
- * `# then: move` there (docs/17 stage 3c-2; the visits of landmarks are gone).
+ * `# then: move` there (docs/17 stage 3c-2).
  * Stage 4: `depart <city>` (opens only when the city has a next
  * city), `arrive <city>` (the first city's is the opening), `hotel` (`any`: the scene's city's hotel) or `hotel <place>`,
  * `trip <mode>` (`walk` for walking; `from <place>`, `to <place>` narrow it) and `ticket <place>` (the ticket counter
  * of an admission there). Tour stages 2b and 3: `tour <tour> <step>`, a step of a tour (a leg: the scenes before its move,
  * the narration and the in-car talk among them, and after it; an event step: before and after the scene its map event opens).
- * 2026-11-26: `shop <shop>`, a city's shop (shop/catalog.json): its scenes run, in priority order, when the party goes in from
+ * `shop <shop>`, a city's shop (shop/catalog.json): its scenes run, in priority order, when the party goes in from
  * free time (no main part).
  */
 export const sceneAtSchema = z.union([
@@ -79,11 +79,11 @@ export const sceneOptionSchema = z.object({
   /** `# money: -300` / `+500`: the sum of the choice's lines. */
   money: signed.optional(),
   set: z.array(id).optional(),
-  /** `# clue: <clue ID>` (2026-11-18): the clues of tourism/catalog.json the choice records in 手がかり帳 (heard in conversation). */
+  /** `# clue: <clue ID>`: the clues of tourism/catalog.json the choice records in 手がかり帳 (heard in conversation). */
   clues: z.array(id).optional(),
-  /** `# outfit: <outfit ID>` (2026-11-26): the party gets that outfit (bought with the choice's `# money:`, or given); hidden once owned. */
+  /** `# outfit: <outfit ID>`: the party gets that outfit (bought with the choice's `# money:`, or given); hidden once owned. */
   outfit: id.optional(),
-  /** `# item: <item ID>` (2026-11-27): the items the choice gives (held from then on; one recorded already stays as it is). */
+  /** `# item: <item ID>`: the items the choice gives (held from then on; one recorded already stays as it is). */
   items: z.array(id).optional(),
   memory: z.array(id).optional(),
   /** `# profile:` (docs/03 「噛み合い」): the reaction profile the choice resolves with. */
@@ -107,7 +107,7 @@ export const sceneDoneSchema = z.object({
   items: z.array(id).optional(),
   use: z.array(id).optional(),
   set: z.array(id).optional(),
-  /** `# on_done: clue <clue ID>` (2026-11-18): the clues the scene records in 手がかり帳 when it is done. */
+  /** `# on_done: clue <clue ID>`: the clues the scene records in 手がかり帳 when it is done. */
   clues: z.array(id).optional(),
   rel: relationshipDeltaSchema.optional(),
   money: signed.optional(),
@@ -185,7 +185,7 @@ export const sceneEntrySchema = z.object({
   /** `# confession` / `# confession: answer` (docs/17 stage 4a; SCENE_CONFESSIONS): the scene decides the confession. */
   confession: z.enum(SCENE_CONFESSIONS).optional(),
   /**
-   * `# hint:` (2026-11-13; a scene's from docs/17 stage 4b-1): a scene the map starts. While its map condition does not hold, free
+   * `# hint:` (docs/17 stage 4b-1): a scene the map starts. While its map condition does not hold, free
    * time's row shows a locked card with these words, with Debug mode on only (travel-game.ts hintedLockedScenes).
    */
   hint: z.string().min(1).optional(),
@@ -205,7 +205,7 @@ export const generatedScenesSchema = z.object({
 export type GeneratedScenes = z.infer<typeof generatedScenesSchema>;
 
 /**
- * The clues some scene gives (2026-11-18): a choice's `# clue:` or a head's `# on_done: clue`. One set for every reader:
+ * The clues some scene gives: a choice's `# clue:` or a head's `# on_done: clue`. One set for every reader:
  * the save check accepts such a clue without a scene that opens its observation (tourism.ts clueRecordAllowed), and 手がかり帳 shows it as
  * heard in conversation (「会話で聞いた」) rather than observed. A clue's `kind` stays its form (a hotspot or a document card).
  */
@@ -241,7 +241,7 @@ export const storyStateCatalogSchema = z.object({
    * (presentation/characters.json) that stands for the person in a scene with their `# person:`,
    * and from their own lines (`# speaker: <person ID>`) in any scene (speakingPerson); `titleJa`: their role, shown with
    * the name on the name plate of a `# cutin: name` line (nameCutIn); `callJa`: what the lines call them until they give
-   * their name (老人, 宿の娘; 2026-11-27), shown on the plate of their lines with `# unnamed` (speakerPlate); `quoteJa`: their few
+   * their name (老人, 宿の娘), shown on the plate of their lines with `# unnamed` (speakerPlate); `quoteJa`: their few
    * words, shown under the name on the plate of a line's `# introduce:` (相手の紹介; docs/17 stage 2c). One person, one ID,
    * before and after the name.
    */
@@ -249,12 +249,12 @@ export const storyStateCatalogSchema = z.object({
     id, cityId: id, nameJa: text, callJa: japaneseText.optional(), titleJa: japaneseText.optional(), descriptionJa: japaneseText.optional(),
     quoteJa: japaneseText.optional(),
     characterId: id.optional(),
-    /** The person on the SNS (2026-11-26; authoring/SNS_PLAN.md): see snsProfileSchema. */
+    /** The person on the SNS (authoring/SNS_PLAN.md): see snsProfileSchema. */
     sns: snsProfileSchema.optional(),
   }).strict()).default([]),
   conditions: z.record(id, conditionSchema).default({}),
   /**
-   * The heroine on the SNS, by journey ID (2026-11-26): her self-introduction and icon outfit on her own page, as a person's
+   * The heroine on the SNS, by journey ID: her self-introduction and icon outfit on her own page, as a person's
    * `sns` (`hidden` is not hers). A journey folder writes only its own key.
    */
   heroineSns: z.record(id, z.object({ introJa: snsIntroSchema.optional(), iconCostume: id.optional() }).strict()).default({}),

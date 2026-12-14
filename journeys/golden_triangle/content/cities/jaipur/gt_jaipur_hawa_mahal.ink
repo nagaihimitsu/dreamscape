@@ -333,7 +333,6 @@ wrong: 一般に示される窓の数は953です。年の日数や数珠の玉�
 # background: gt_bg_jaipur_hawa_mahal
 # ambience: gt_amb_street_traffic
 # speaker: narrator
-# leave: enemy
 旅の最後の日。昼のうちに、二人はハワー・マハルに上り、窓から行列が通る道を確かめておいた。そして、日が暮れた。
 # background: gt_bg_jaipur_hawa_mahal_night
 # tint: off

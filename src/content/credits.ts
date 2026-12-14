@@ -219,7 +219,7 @@ export function ambienceCredits(data: CreditsData): SoundCredit[] {
   return groupSoundCredits(joinedUses(data, "ambience"));
 }
 
-/** Where a journey's line voices come from (its manifest's `voiceCredits`, 2026-11-13), under the journey's name. */
+/** Where a journey's line voices come from (its manifest's `voiceCredits`), under the journey's name. */
 export type VoiceCredit = NonNullable<Journey["voiceCredits"]>[number] & { journeyId: string; journeyNameJa: string };
 
 /** The voices' sources, journey by journey in catalog order (content:build allows them only on a journey with voices). */
@@ -232,7 +232,7 @@ export function voiceCredits(): VoiceCredit[] {
   return groupVoiceCredits(journeys);
 }
 
-/** The works inside one journey's opening movie (its manifest's `openingMovie.credits`, 2026-11-17), under its name. */
+/** The works inside one journey's opening movie (its manifest's `openingMovie.credits`), under its name. */
 export type JourneyMovieCredits = {
   journeyId: string;
   nameJa: string;
@@ -294,7 +294,7 @@ export const MAP_CREDIT = {
 /**
  * The fonts, as a courtesy (decision D4). Noto Sans JP is loaded from Google Fonts (index.html), not shipped (google/fonts
  * ofl/notosansjp, checked 2026-11-08), under the SIL Open Font License 1.1; Noto Serif JP, under the same licence, is
- * drawn into the opening movie (gt_opening.mp4), the game's only words still in it since 2026-11-28 (one typeface).
+ * drawn into the opening movie (gt_opening.mp4), the game's only words still in it (one typeface).
  * Fasol SP Demo by Sasha Pavljenko (the user's choice of 2026-11-17) is shipped with the game as the unmodified demo file
  * (src/minigames/mehndi_hidden_name/fonts/, beside its licence, LICENSE-FasolSP.txt; checked 2026-11-17): free to use,
  * commercial use included; no resale; the font may be shared, with a link to its author, which the links give. What it
@@ -324,15 +324,15 @@ export const OWN_ARTWORK_NOTE_JA =
   t("情報の出典は、手がかり帳と、クイズの解説を表示している間の「画面の出典」に表示しています。");
 
 /**
- * The note of 「画面の出典」 over the free-time screen (「写真の出典」 until 2026-11-20) (UI step 1.5): its list rows and its backdrop show the
+ * The note of 「画面の出典」 over the free-time screen: its list rows and its backdrop show the
  * copies that content:build reduced (the rows also cropped) from the credited photo (derived-images.ts).
  * The copies keep the photo's own credit and licence; this note adds the change to `modificationJa`.
  */
 export const DERIVED_PHOTO_NOTE_JA = t("この画面では、写真を縮小して表示しています（一覧の写真は切り抜きもしています）。");
 
 /**
- * The same note on the one photo of the resume recap (2026-11-13; journey-moments.ts recapPicture): a place's photo in
+ * The same note on the one photo of the resume recap (journey-moments.ts recapPicture): a place's photo in
  * its `recap` copy, reduced and cropped to the card's 3:2 frame (derived-images.ts), with its credit in ≡メニュー's
- * 「画面の出典」 while the card shows (2026-11-15; PhotoCredits.tsx recapPhotos).
+ * 「画面の出典」 while the card shows (PhotoCredits.tsx recapPhotos).
  */
 export const RECAP_PHOTO_NOTE_JA = t("写真を縮小して表示しています（枠に合わせて切り抜きもしています）。");

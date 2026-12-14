@@ -103,25 +103,9 @@
   pointer-events: none;
 }
 
-/* Phones held sideways (§3.4): the map on the left (40 %, as tall as the space
-   between the header and the band, sticky), the notes and the list on the right. */
+/* Phones held sideways (§3.4): the hub takes the whole width; the map's frame keeps its rounded corners. */
 @media (orientation: landscape) and (max-height: 500px) {
   .free-time-hub { max-width: none; }
-  .free-time-hub .travel-menu {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    column-gap: var(--ds-space-2);
-    row-gap: 0;
-    align-items: start;
-  }
-  .free-time-hub .travel-menu > * { grid-column: 2; margin-bottom: var(--ds-space-2); }
-  .free-time-hub .travel-menu > .travel-map {
-    grid-column: 1;
-    grid-row: 1 / span 30;
-    padding: 0;
-    border-radius: var(--ds-radius-pane);
-  }
-  .free-time-hub .travel-menu > .travel-map + .travel-map-notes { margin-top: 0; border-radius: var(--ds-radius-pane); padding-top: var(--ds-space-2); }
   .free-time-hub .travel-map-frame {
     height: calc(100svh - var(--hud-h, 52px) - 60px - var(--ds-space-4));
     border-radius: var(--ds-radius-pane);

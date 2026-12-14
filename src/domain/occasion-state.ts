@@ -47,7 +47,7 @@ export type OccasionTour = z.infer<typeof occasionTourSchema>;
 export const occasionSchema = z.object({
   /**
    * Stage 4: a rest at the hotel, the city's departure, an arrival; tour stages 2b, 3: a running tour's leg (its
-   * scenes, its narration, its move); 2026-11-26: a city's shop; docs/17 stage 2b: a scene without `# at:` (`sceneId`), from the map
+   * scenes, its narration, its move); a city's shop; docs/17 stage 2b: a scene without `# at:` (`sceneId`), from the map
    * or a `# then: <scene>`; docs/17 stage 3c-2: a place a `# then: move` went to (`place`).
    */
   kind: z.enum(OCCASION_KINDS),
@@ -55,7 +55,7 @@ export const occasionSchema = z.object({
   cityId: stableContentId.optional(),
   /** A running tour's step (tour stages 2b, 3): a tour leg's own occasion, or the scene the tour's event step opened. */
   tour: occasionTourSchema.optional(),
-  /** The shop gone into from free time (2026-11-26): its `# at: shop <shop>` scenes run, with no main part. */
+  /** The shop gone into from free time: its `# at: shop <shop>` scenes run, with no main part. */
   shop: stableContentId.optional(),
   /**
    * The scene a "scene" occasion plays (docs/17 stage 2b): a scene without `# at:`, opened by its map event (its ID) or by a

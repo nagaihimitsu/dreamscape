@@ -136,7 +136,7 @@ description: 2021年4月3日の夜、王18人と女王4人のミイラが、こ�
 あの人、大丈夫かな……
 ->->
 
-// ───── 推理クイズB・矛盾追及（battles/catalog.json の format: "B"、reasoning.roundIndex: 1）。knot の名前＝バトルID。
+// ───── 推理クイズB・矛盾追及（資料と正解は、データファイルの scenes/catalog.json の、この場面の reasoning。資料を選ぶ所は -> reasoning ->）。knot の名前＝バトルID。
 // 第1問（コレッリの手紙）→ 主張と資料（第一章の年表）→ 第2問（カーターは呪いを何と呼んだか。資料には書いていない）→ 第3問（58人のうち8人）
 // → 反転（イドリースと、ひまわりの種の袋）→ 題を消す → 彼女の頼み。
 === eg_cairo_special_b_egyptian_museum ===

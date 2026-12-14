@@ -6,16 +6,16 @@ import { ALBUM_IMAGE_ALT_JA, albumPages } from "./album-pages";
 import { journeyAlbumContent } from "./journey-moments";
 import { t } from "../../i18n";
 
-// 旅の記録 (2026-11-19 user decisions: 旅の記録 and アルバム made one; reshaped 2026-11-20; 2026-11-27: 「体験」 made the
-// SNS, SnsView.tsx): its 「写真」, every photo the lines took on the journey, the newest first, and once the journey is over
-// the photos not taken yet after them, in grey (2026-11-20). Pure rules apart from the dialog (TravelLog.tsx). Never a
+// 旅の記録 (2026-11-19 user decisions: 旅の記録 and アルバム are one; its
+// SNS: SnsView.tsx): its 「写真」, every photo the lines took on the journey, the newest first, and once the journey is over
+// the photos not taken yet after them, in grey. Pure rules apart from the dialog (TravelLog.tsx). Never a
 // relationship value, a quiz score or a place not visited yet.
 
 /**
  * A photo of 「写真」, as its thumbnail and its larger view show it: the picture (its served path and alternative text), the
  * title (the caption, else the place), the line under it, and whether it is one the album has (in colour) or one no line
  * has taken yet (`missed`, in grey; shown once the journey is over). `thumbPath`: its square copy (256 px), which the grid
- * reads (content:build derived-images.ts; 2026-11-27).
+ * reads (content:build derived-images.ts).
  */
 export type LogPhoto = { imageId: string; path: string; thumbPath: string; altJa: string; titleJa: string; metaJa: string; missed: boolean };
 /** The line under a photo not taken yet, after its city. */

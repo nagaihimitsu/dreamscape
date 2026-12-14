@@ -9,7 +9,7 @@ import {
   cityEpilogueId, cityFinaleResult, cityStart, completedCity, departFromClearedCity, landmarkSceneId, openEpilogueScene, playMomentUntil, readEpilogue,
   withClues,
 } from "../../src/dev/scenario-builders";
-import { createDebugState, debugTargets, resolveDebugLaunch } from "../../src/dev/debug-state";
+import { createDebugState, debugSceneTargets, resolveDebugLaunch } from "../../src/dev/debug-state";
 import { checkDebugClues, debugClueGroups, debugClueIds, withDebugClues } from "../../src/dev/debug-edits";
 import { parseDebugQuery, type DebugQuery, type DebugSettings } from "../../src/dev/debug-query";
 import { occasionCandidates } from "../../src/dev/occasion-candidates";
@@ -219,13 +219,13 @@ describe("the scenario builders with a quiz scene at a moment (3.12)", () => {
 });
 
 describe("Debug (3.10)", () => {
-  it("lists no battle for the quiz scene, nor its landmark (which keeps the reasoning's clues only) as a visit", () => {
-    const targets = debugTargets("mihon");
-    expect(targets.battle.map((target) => target.id)).not.toContain(QUIZ);
-    expect(targets.tourism.map((target) => target.id)).not.toContain("mihon_coach_stop");
-    expect(targets.occasion.map((target) => target.id)).not.toContain("mihon_coach_stop");
-    // The map's quizzes stay listed.
-    expect(targets.battle.map((target) => target.id)).toContain("smp_mihon_main_clock_tower_battle");
+  it("lists the quiz scene by its ID as a scene before the epilogue, and opens it there", () => {
+    // 2026-12-13 (「場面のidで始める作りに変える」): 場面の確認 lists the city's scenes by ID, each with where it starts.
+    const targets = debugSceneTargets("mihon");
+    expect(targets.find((target) => target.id === QUIZ)).toMatchObject({ name: "三時に出た馬車", startJa: `${EPILOGUE} の前` });
+    expect(targets.find((target) => target.id === "smp_mihon_main_clock_tower_battle")?.startJa).toMatch(/^地図・/u);
+    const opened = createDebugState({ cityId: "mihon", scene: QUIZ, progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive", clues: [BELL] });
+    expect(opened.activeScene?.sceneId).toBe(QUIZ);
   });
 
   it("lists the quiz scene in the candidate table by its title, with its reason when it is passed", () => {
@@ -238,17 +238,17 @@ describe("Debug (3.10)", () => {
   it("offers the clues a scene gives as 「手がかりを得たことにする」 and in a launch URL's clues=, and refuses the others with the reason", () => {
     expect(debugClueGroups("mihon")).toEqual([{ cityId: "mihon", nameJa: "見本の街", clues: [{ id: BELL, titleJa: tourismClues.find((clue) => clue.id === BELL)!.titleJa }] }]);
     expect(debugClueIds("milano")).toEqual([]);
-    const launch = resolveDebugLaunch((parseDebugQuery(`?debug&city=mihon&scene=epilogue&clues=${BELL}`) as { query: DebugQuery }).query);
-    expect(launch).toMatchObject({ kind: "scene", settings: { scene: "epilogue", clues: [BELL] } });
+    const launch = resolveDebugLaunch((parseDebugQuery(`?debug&scene=${EPILOGUE}&clues=${BELL}`) as { query: DebugQuery }).query);
+    expect(launch).toMatchObject({ kind: "scene", settings: { cityId: "mihon", scene: EPILOGUE, clues: [BELL] } });
     // The epilogue opens after the quiz scene its clue lets run (the scenes before an epilogue are played as Debug opens it).
     const opened = createDebugState((launch as { settings: DebugSettings }).settings);
     expect(opened.discoveredClueIds).toContain(BELL);
     expect(opened.activeScene?.sceneId).toBe(EPILOGUE);
     expect(opened.doneSceneIds).toContain(QUIZ);
     const refusal = (search: string) => () => resolveDebugLaunch((parseDebugQuery(search) as { query: DebugQuery }).query);
-    expect(refusal("?debug&city=mihon&scene=epilogue&clues=smp_obs_mihon_clock_tower_hands"))
+    expect(refusal(`?debug&city=mihon&scene=${EPILOGUE}&clues=smp_obs_mihon_clock_tower_hands`))
       .toThrow("手がかり「smp_obs_mihon_clock_tower_hands」は場面が渡す手がかりではありません。観察で見つけてください");
-    expect(refusal("?debug&city=mihon&scene=epilogue&clues=zz_no_such_clue")).toThrow("手がかり「zz_no_such_clue」は登録されていません");
+    expect(refusal(`?debug&city=mihon&scene=${EPILOGUE}&clues=zz_no_such_clue`)).toThrow("手がかり「zz_no_such_clue」は登録されていません");
     expect(() => checkDebugClues("milano", [BELL])).toThrow(`手がかり「${BELL}」は${getJourneyForCity("milano")!.nameJa}の場面が渡す手がかりではありません。`);
     expect(() => withDebugClues(cityStart("milano"), [BELL])).toThrow("の場面が渡す手がかりではありません。");
   });

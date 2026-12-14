@@ -47,7 +47,7 @@ export function DialogueWindowHead({ speaker, band, narration = false, remembere
  * Presentation-only tools of the talk, in a row at the scene's lower left corner,
  * wherever its window stands (2026-11-27 user decision; a child of the scene, not
  * of the window: dialogue-controls.css), in this order: 「隠す」 (U6; a
- * sightseeing guide's too since 2026-11-14), 「ログ」, 「高速送り」, a group named
+ * sightseeing guide's too), 「ログ」, 「高速送り」, a group named
  * 「会話の操作」. Round buttons of the window's glass showing their marks only;
  * their words stay as their names for screen readers and voice control
  * (dialogue-controls.css). A tap in the gaps between them is a near miss, not a

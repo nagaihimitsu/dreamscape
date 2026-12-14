@@ -38,7 +38,7 @@ export const canChangeOutfit = (state: GameState): boolean => !hasActiveScene(st
 export const currentShop = (state: Pick<GameState, "currentCityId">): Shop | undefined => getCityShop(state.currentCityId);
 
 /**
- * Whether the shop is a talking one (2026-11-26): scenes run at its moment (`# at: shop <shop>`), so its outfits are bought in
+ * Whether the shop is a talking one: scenes run at its moment (`# at: shop <shop>`), so its outfits are bought in
  * them (a choice's `# outfit:` and `# money:`, the price agreed there) after 「店に入る」, never by free time's 「買う」. The
  * catalog's price is then what the shop first asks (言い値).
  */

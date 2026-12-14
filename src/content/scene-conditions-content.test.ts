@@ -17,7 +17,7 @@ const line = "放送が終わったダルセナで、彼女は左の掌を開い
 
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-cond-"));
-  await prepareContentFixture(fixture);
+  await prepareContentFixture(fixture, { journeys: ["milano"] });
 });
 afterEach(async () => {
   await rm(fixture, { recursive: true, force: true });
@@ -36,19 +36,18 @@ describe("cond in a scene's Ink", () => {
   it("builds, walks both values and lists the text with its condition for the game", async () => {
     await epilogueWith("rel affection >= 3");
     const result = await buildContent(fixture);
-    // The epilogue's text and its condition, beside the scenes of other journeys that read cond (India's place files)
-    // and Milan's other scenes that read it since the Milano rewrite (the castle's, Duomo's and Galleria's knots and
-    // the Darsena's confession, as the repository's build lists them): only the Darsena's file gains the epilogue's
-    // condition. The fixture has no sample journey.
+    // The epilogue's text and its condition, beside Milan's other scenes that read cond since the Milano rewrite (the
+    // castle's, Duomo's and Galleria's knots and the Darsena's confession, as the repository's build lists them): only the
+    // Darsena's file gains the epilogue's condition. The fixture has Milan's journey only (no other journey, no sample).
     expect(result.sceneConditions.conditions["rel affection >= 3"]).toEqual({ relationship: { axis: "affection", atLeast: 3 } });
-    const others = (stories: Record<string, string[]>) => Object.fromEntries(Object.entries(stories)
-      .filter(([storyId]) => !storyId.startsWith("places/gt_") && !storyId.startsWith("places/smp_")));
-    const before = others(repositoryConditions.stories);
+    const milan = (stories: Record<string, string[]>) => Object.fromEntries(Object.entries(stories)
+      .filter(([storyId]) => storyId.startsWith("places/mi_")));
+    const before = milan(repositoryConditions.stories);
     expect(before[epilogueFile] ?? []).not.toContain("rel affection >= 3");
-    expect(others(result.sceneConditions.stories)).toEqual({ ...before, [epilogueFile]: [...before[epilogueFile] ?? [], "rel affection >= 3"] });
+    expect(result.sceneConditions.stories).toEqual({ ...before, [epilogueFile]: [...before[epilogueFile] ?? [], "rel affection >= 3"] });
     const generated = JSON.parse(await readFile(path.join(fixture, "src/content/generated/scene-conditions.json"), "utf8"));
     expect(generated).toEqual(result.sceneConditions);
-  }, 120000);
+  });
 
   it("stops a condition naming what does not exist (an undeclared flag too)", async () => {
     // docs/17 stage 2c-1: a quiz is a scene, read by done <scene> (the condition battle <ID> is gone).
@@ -56,5 +55,5 @@ describe("cond in a scene's Ink", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow(`Unknown scene in a condition of the scene ${epilogueFile} (cond("done no_such_scene")): no_such_scene`);
     await epilogueWith("flag milano_x");
     await expect(buildContent(fixture, false)).rejects.toThrow(`Unknown flag (progression/story.json) in a condition of the scene ${epilogueFile} (cond("flag milano_x")): milano_x`);
-  }, 120000);
+  });
 });

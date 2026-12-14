@@ -11,7 +11,7 @@ import { t } from "../../i18n";
 
 // The hide-and-seek's field (a search skin): a stretch of the palace corridor, a row of identical arched doors on one wall
 // that runs on past the screen's edge (it scrolls), under the ceiling's beams and the wall lamps' light. She plays too
-// (round 3, 2026-11-14; the character bible: playful, and 「見つけてもらうのが楽しい」):
+// (the character bible: playful, and 「見つけてもらうのが楽しい」):
 // - She peeks out of her door now and then (fingers round its edge), ducks back and leaves it ajar a while (a line of
 //   light); with her door out of view, 「ちらっ」 at the corridor's edge on her side and its chevron pulses; a small squeak.
 // - An opened empty room has something small going on in it (the painted lady's eyes, the curtain, the pigeon, the dust,
@@ -114,7 +114,7 @@ const lastCallNext = (view: SearchView, calls: number) => (view.presses.call ?? 
 
 /**
  * The top band: what the player has done (nothing yet: empty), and a warning before the call that brings her out, first
- * (2026-11-14 playtest: at 320px the band cut 「（次で出てくる）」 off its end); nothing once the play is over (she is out).
+ * (else at 320px the band would cut 「（次で出てくる）」 off its end); nothing once the play is over (she is out).
  */
 export function hideSeekStatus(view: SearchView, calls: number): string {
   if (view.ending) return "";
@@ -319,7 +319,7 @@ const hideSeekFieldFor = (tuning: HideSeekTuning) => function HideSeekField({ se
   }, [frames, target]);
   const onScroll = () => {
     const box = scroller.current;
-    // Scrolling the corridor a door's width or more is searching (2026-11-14 playtest: scrolling, then stopping, ended as
+    // Scrolling the corridor a door's width or more is searching (scrolling, then stopping, must not end as
     // 「廊下で待った」): stopping after it brings her hints, as after a door or a call, never the waiting ending.
     const bay = doors.current[0]?.offsetWidth ?? 0;
     if (box && bay > 0 && Math.abs(box.scrollLeft) >= bay * HIDE_SEEK_SCROLL_DOORS) scrolled.current = true;

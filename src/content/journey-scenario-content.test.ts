@@ -15,7 +15,7 @@ const scenarioFile = () => path.join(fixture, "journeys/egypt/content/eg_journey
 
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-journey-scene-"));
-  await prepareContentFixture(fixture);
+  await prepareContentFixture(fixture, { journeys: ["egypt"] });
 });
 afterEach(async () => {
   await rm(fixture, { recursive: true, force: true });

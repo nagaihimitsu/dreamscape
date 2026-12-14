@@ -1,6 +1,6 @@
 /**
  * How the service worker (service-worker.ts) answers a request for the game's own files, so that later visits read
- * them from the browser instead of the network (2026-11-13). Pure: the unit test checks it, and the build
+ * them from the browser instead of the network. Pure: the unit test checks it, and the build
  * (scripts/service-worker-build.ts) sorts the built files with the same rule to version the caches.
  *
  * What 「オフラインで遊ぶ」 keeps on a device is answered before these rules (offline-rules.ts); a device that keeps
@@ -43,7 +43,7 @@ export function fileRule(path: string): CacheRule {
 /**
  * Whether a path under the scope is one of the game's own: a file beside index.html (the page, the manifest, the
  * icons, the lists), one under assets/ or one under journeys/ (the journeys' list and packs, src/content/pack-paths.ts).
- * The game may share its folder with the other pages of a site (placed at the site's root, 2026-11-29): their pages
+ * The game may share its folder with the other pages of a site (placed at the site's root): their pages
  * and their files in other folders are none of the worker's.
  */
 export function ownPath(path: string): boolean {
