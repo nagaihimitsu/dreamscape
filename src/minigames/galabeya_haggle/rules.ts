@@ -1,7 +1,7 @@
 import type { MiniGameRules } from "../contract";
 import {
-  stepPickEnding, stepPickMoodPush, stepPickAutoRecord, stepPickRoutine, stepPickStanding, stepPickStretchAt, type StepPickRecord, type StepPickStanding,
-  type StepPickStretch, type StepPickTuning,
+  stepPickEnding, stepPickMoodPush, stepPickAutoRecord, stepPickRoutine, stepPickStanding, stepPickStretchAt, stepPickStretchMs as ms, type StepPickRecord,
+  type StepPickStanding, type StepPickStretch, type StepPickTuning,
 } from "../engines/step_pick/engine";
 
 // The white galabeya's haggle (docs/13 2.4): a step_pick skin with moods, in Luxor's cloth stall. The story's choice has
@@ -49,7 +49,6 @@ export const GALABEYA_NUMBERS = {
 } as const;
 export type GalabeyaNumbers = { readonly [Key in keyof typeof GALABEYA_NUMBERS]: number };
 
-const ms = (value: number) => Math.max(1, Math.round(value));
 const closed = (look: GalabeyaLook, length: number): StepPickStretch => ({ mood: "closed", ms: ms(length), look });
 const open = (look: GalabeyaLook, length: number): StepPickStretch => ({ mood: "open", ms: ms(length), look });
 

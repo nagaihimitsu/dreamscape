@@ -1,8 +1,9 @@
 import { motionReduced, useMotionReduced } from "../../components/reduced-motion";
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { isSecondTap } from "../../components/double-tap";
 import { showIgnoredTap } from "../../components/ignored-tap";
 import { quizCutInDuration } from "./quiz-cutin";
+import { useCutInEnd } from "./useCutInEnd";
 import "./quiz-cutin.css";
 
 /**
@@ -12,21 +13,13 @@ import "./quiz-cutin.css";
  * the double tap that brought it), and so do Esc and the page going to the background. No skip button: it is short.
  */
 export function QuizCutIn({ reduceMotion, onComplete }: { reduceMotion: boolean; onComplete: () => void }) {
-  const callback = useRef(onComplete);
-  callback.current = onComplete;
-  const completed = useRef(false);
+  const finish = useCutInEnd(onComplete);
   const shownAt = useRef(performance.now());
-  const finish = useCallback(() => {
-    if (completed.current) return;
-    completed.current = true;
-    callback.current();
-  }, []);
 
   const reduced = useMotionReduced(reduceMotion);
   useEffect(() => {
     const still = motionReduced(reduceMotion);
     const timer = window.setTimeout(finish, quizCutInDuration(still));
-    const onVisibility = () => { if (document.hidden) finish(); };
     // The battle under it is inert and the talk's focused line has gone, so Esc is read on the document. A layer over
     // the cut-in takes its own Esc: a dialog opened from the header meanwhile (手がかり帳) closes on it, which a cancelled
     // Esc would stop, and the cut-in still ends by itself under it; so does a key another handler has already taken.
@@ -35,12 +28,9 @@ export function QuizCutIn({ reduceMotion, onComplete }: { reduceMotion: boolean;
       event.preventDefault();
       finish();
     };
-    document.addEventListener("visibilitychange", onVisibility);
     document.addEventListener("keydown", onKey);
-    if (document.hidden) finish();
     return () => {
       window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVisibility);
       document.removeEventListener("keydown", onKey);
     };
   }, [finish, reduceMotion]);

@@ -235,7 +235,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
   }, []);
   const sound = useCallback((id: string, level?: { volume?: number; rate?: number }) => {
     if (definition?.sounds.includes(id)) playSound(id, level);
-    else if (import.meta.env.DEV) console.warn(`The mini-game ${tag.id} rings ${id}, which its definition's sounds do not list`);
+    else if (import.meta.env.DEV) console.warn(`ミニゲーム ${tag.id} が、定義の sounds にない効果音 ${id} を鳴らそうとしました`);
   }, [definition, tag.id]);
   /** The play's vibration: not just after the host's finish vibrated (that one is felt already). */
   const playVibrate = useCallback((kind: VibrationKind) => {
@@ -270,7 +270,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
     const current = runRef.current;
     if (!definition || !current || endedRef.current) return;
     if (!definition.outcomes.some((item) => item.id === outcome)) {
-      if (import.meta.env.DEV) console.error(`The mini-game ${tag.id} ended with ${outcome}, which is none of its outcomes`);
+      if (import.meta.env.DEV) console.error(`ミニゲーム ${tag.id} が、結果にない ${outcome} で終わろうとしました`);
       return;
     }
     endedRef.current = true;
@@ -281,7 +281,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
       try {
         rating = played.rules.rate(options.record, current.practice ? practiceParams.ok && practiceParams.value : params.ok && params.value) ?? null;
       } catch (error) {
-        if (import.meta.env.DEV) console.error(`The mini-game ${tag.id} could not rate its play`, error);
+        if (import.meta.env.DEV) console.error(`ミニゲーム ${tag.id} の遊びの評価ができませんでした`, error);
       }
     }
     const takenOutcome = definition.outcomes.find((item) => item.id === outcomeTaken);

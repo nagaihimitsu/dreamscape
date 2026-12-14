@@ -4,6 +4,7 @@ import { z } from "zod";
 import { scenes, stories, tagContext } from "../content";
 import { knotOf, storyFileOf } from "../content/story-address";
 import { fnvHash } from "../content/fingerprint";
+import { contentId } from "../content/content-id";
 import {
   CUTIN_KINDS, ITEM_ID, LEAVE_WHO, LETTER_KINDS, LINE_PAUSE_MS, parseStoryTags, PHONE_SIDES, PHOTO_SHOWS, QUIET_SPANS, SCENE_SHAKE_SIZES, STAND_POSITIONS, STORY_CALLS,
   TOGETHER_MAX, WEATHER_KINDS, type StoryCall,
@@ -24,7 +25,7 @@ import { playerLatinName } from "../domain/name-romaji";
 export type { Speaker, StoryFrame } from "./frame-reader";
 import type { StoryFrame } from "./frame-reader";
 const speakerSchema = z.enum(["narrator", "heroine", "player", "enemy", "person"]);
-const imageIdSchema = z.string().regex(/^[a-z][a-z0-9_]*$/u);
+const imageIdSchema = contentId;
 /** A line's album image (`# photo:`, `# recall:`): its file name, which may start with a digit (src/content/album-images.ts). */
 const albumImageIdSchema = z.string().regex(ALBUM_IMAGE_ID);
 export const storyFrameSchema = z
@@ -32,7 +33,7 @@ export const storyFrameSchema = z
     text: z.string(),
     japanese: z.string().min(1).optional(),
     speaker: speakerSchema,
-    speakerPersonId: z.string().regex(/^[a-z][a-z0-9_]*$/u).optional(),
+    speakerPersonId: contentId.optional(),
     background: z.string(),
     emotion: z.string(),
     emotionExplicit: z.literal(true).optional(),
@@ -118,7 +119,7 @@ export const storyFrameSchema = z
           .object({
             index: z.number().int().nonnegative(),
             text: z.string().min(1),
-            optionId: z.string().regex(/^[a-z][a-z0-9_]*$/u).optional(),
+            optionId: contentId.optional(),
             call: z.enum(STORY_CALLS).optional(),
           })
           .strict(),

@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
  * scene's outfit, the city's when a note names it (HeroineNote).
  */
 export type SceneDressing = {
-  /** A date's ID, a battle's ID, a guide's landmark, an encounter's or an epilogue's scene (the wardrobe's `scenes` keys). */
+  /** The scene's ID (the wardrobe's `scenes` keys). */
   sceneId?: string;
   cityId?: string;
 };

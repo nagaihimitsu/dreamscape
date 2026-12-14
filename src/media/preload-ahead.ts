@@ -53,7 +53,7 @@ export const contentMediaCatalog: MediaCatalog = {
 /** The story scene on screen: its story, where it is (its saved state and the line on screen) and how it dresses its stage. */
 export type SceneStory = { storyId: string; storyState: string; frame: StoryFrame; look: SceneLook };
 
-/** The landmark's photo, if it has one: a guide or an encounter there shows it throughout (SceneLook photo). */
+/** The landmark's photo, if it has one: a scene there shows it throughout (SceneLook photo). */
 function landmarkPhoto(landmarkId: string | null | undefined): Pick<SceneLook, "photo"> {
   const assetId = landmarks.find((landmark) => landmark.id === landmarkId)?.imageAssetId;
   const path = assetId ? tourismAssets.find((asset) => asset.id === assetId)?.path : undefined;

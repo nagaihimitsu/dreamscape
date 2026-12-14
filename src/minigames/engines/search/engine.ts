@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CONTENT_ID_PATTERN } from "../../../content/content-id";
 import type { MiniGameRules } from "../../contract";
 
 // The `search` engine's rules (docs/13 2.2): one or more rounds, each a field of places to search (spots) with the thing
@@ -40,8 +41,6 @@ export type SearchEnding =
   | { kind: "timeout"; misses: number; helped: number }
   | { kind: "idle"; misses: number; helped: number };
 
-const ID = /^[a-z][a-z0-9_]*$/u;
-
 /** A round: how many places there are to search, and which of them hide its thing (one or more). Spots are 0 to spots − 1. */
 export const searchRoundSchema = z.object({
   spots: z.number().int().min(2).max(24),
@@ -64,7 +63,7 @@ export const searchSetupSchema = z.object({
    * The extra buttons, how many presses of each end what, and what they end: the play (「明日にする」 1, 「名前を呼ぶ」 3),
    * or the round on show (「どこ？」 1: the player is helped through it; its presses count again in the next round).
    */
-  buttons: z.array(z.object({ id: z.string().regex(ID), presses: z.number().int().min(1), ends: z.enum(["play", "round"]) }).strict()),
+  buttons: z.array(z.object({ id: z.string().regex(CONTENT_ID_PATTERN), presses: z.number().int().min(1), ends: z.enum(["play", "round"]) }).strict()),
   /** The play runs out after this long (ms of the host's clock from its start); null: no time limit. */
   timeLimitMs: z.number().int().positive().nullable(),
   /** The player doing nothing this long (ms since their last action or look); null: nothing happens. */

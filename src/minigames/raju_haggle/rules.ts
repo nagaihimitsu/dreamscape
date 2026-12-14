@@ -1,4 +1,4 @@
-import { stepPickRules, type StepPickMap, type StepPickStretch, type StepPickTuning } from "../engines/step_pick/engine";
+import { stepPickRules, stepPickStretchMs as ms, type StepPickMap, type StepPickStretch, type StepPickTuning } from "../engines/step_pick/engine";
 
 // Raju's haggle (docs/13 2.4): a step_pick skin with moods, the staring contest Raju's own line sets up (「じっと見られる
 // と、ぼく、ちょっとずつ負けちゃう」). Round 3: a contest you read. Raju is never still: he boasts (chin up, the map held
@@ -63,7 +63,6 @@ export const RAJU_HAGGLE_TUNING: RajuTuning = {
   turnMs: 1100, peekMs: 1500, backMs: 1300,
 };
 
-const ms = (value: number) => Math.max(1, Math.round(value));
 const boast = (length: number, look: RajuLook = "boast"): StepPickStretch => ({ mood: "closed", ms: ms(length), look });
 const wobble = (length: number): StepPickStretch => ({ mood: "open", ms: ms(length), look: "wobble" });
 

@@ -31,6 +31,8 @@ const moodSchema = z.enum(["open", "closed", "feint"]);
 /** A stretch of the other side's mood: how pushes land, for how long, and the skin's name for how it looks (「boast」「wobble」). */
 const stretchSchema = z.object({ mood: moodSchema, ms: z.number().int().positive(), look: z.string().min(1) }).strict();
 export type StepPickStretch = z.infer<typeof stretchSchema>;
+/** A stretch's length as its schema takes it (a skin's numbers may be edited in Debug's room): whole ms, at least 1. */
+export const stepPickStretchMs = (value: number): number => Math.max(1, Math.round(value));
 
 /** A skin's steps (in its definition's code, never in a tag: docs/13 2.2). */
 export const stepPickTuningSchema = z.object({

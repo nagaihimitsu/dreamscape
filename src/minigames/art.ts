@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { servedFileId } from "../content/served-file";
+import { SERVED_FILE_ID, servedFileId } from "../content/served-file";
 
 // The pictures a use gives a skin from its journey (`art.<slot> <imageId>`; 2026-11-13 user decision: 「クリケットとか、背景は
 // あった方が盛り上がると思う」): one file each at a journey's `photos/minigames/<ID>.<webp|png|jpg|jpeg>` (or its city's, or the root's `public/assets/minigames/`),
@@ -8,7 +8,7 @@ import { servedFileId } from "../content/served-file";
 // them (scripts/minigame-art.ts) into src/content/generated/minigame-art.json, which src/content/index.ts reads.
 
 /** A mini-game picture's ID: its file name without the extension. */
-export const MINI_GAME_ART_ID = /^[a-z0-9_]+$/u;
+export const MINI_GAME_ART_ID = SERVED_FILE_ID;
 /** The folder below a public/ folder that holds the mini-game pictures (served at the same path). */
 export const MINI_GAME_ART_FOLDER = "assets/minigames";
 export const MINI_GAME_ART_EXTENSIONS = ["webp", "png", "jpg", "jpeg"] as const;

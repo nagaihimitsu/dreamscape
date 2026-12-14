@@ -32,7 +32,7 @@ export function trackIdOf(assetPath: string): string | undefined {
 }
 
 /** A track's ID as a play value or a tag names it (content:build checks that the track exists and may play there). */
-const trackRef = z.string().regex(SOUND_ID, "Expected a track ID of a-z, 0-9 and _");
+export const trackRef = z.string().regex(SOUND_ID, "Expected a track ID of a-z, 0-9 and _");
 
 /** The free time's three tracks by the game clock: morning 05:00–11:59, day 12:00–17:59, night 18:00–04:59. */
 export const freeTimeMusicSchema = z.object({ morning: trackRef, day: trackRef, night: trackRef }).strict();
@@ -45,7 +45,7 @@ export const rootMusicPlaySchema = z.object({
   freeTime: freeTimeMusicSchema,
   /** The night screen and the night's visuals. */
   night: trackRef,
-  /** A scene at a place (sightseeing, a quiz, a date, an encounter) whose place has no track of its own (`places`). */
+  /** A scene at a place whose place has no track of its own (`places`). */
   place: trackRef,
   /** The scenes at a city's arrival (`# at: arrive <city>`). */
   arrival: trackRef,

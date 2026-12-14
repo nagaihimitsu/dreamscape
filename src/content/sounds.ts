@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { servedFileId } from "./served-file";
+import { SERVED_FILE_ID, servedFileId } from "./served-file";
 import { japaneseText } from "./text-language";
 
 // The sound effects: one MP3 each at a layer's `public/assets/se/<ID>.mp3` (the root public/ for the
@@ -12,7 +12,7 @@ import { japaneseText } from "./text-language";
 // src/content/generated/sound-volumes.json; ≡メニュー's 「出典・権利の一覧」 lists the sources (src/content/credits.ts).
 
 /** A sound's ID: its file name without `.mp3` (a source's ID has the same form). */
-export const SOUND_ID = /^[a-z0-9_]+$/u;
+export const SOUND_ID = SERVED_FILE_ID;
 /** The folder below a layer's `public/` that holds its sounds (served at the same path). */
 export const SOUND_FOLDER = "assets/se";
 const SOUND_EXTENSION = "mp3";

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { conditionSchema } from "./condition-schemas";
 import { contentId as id } from "./content-id";
-import { servedFileId } from "./served-file";
+import { SERVED_FILE_ID, servedFileId } from "./served-file";
 import { japaneseText } from "./text-language";
 
 // SNS (旅の記録's 「SNS」, 2026-11-26 user decisions; authoring/SNS_GUIDE.md): the posts content:build reads from each journey's
@@ -13,7 +13,7 @@ import { japaneseText } from "./text-language";
 export const SNS_IMAGE_FOLDER = "assets/sns";
 export const SNS_IMAGE_EXTENSIONS = ["webp", "png", "jpg", "jpeg"] as const;
 /** An SNS picture's ID: its file name without the extension (as an album image's). */
-export const SNS_IMAGE_ID = /^[a-z0-9_]+$/u;
+export const SNS_IMAGE_ID = SERVED_FILE_ID;
 
 /** The ID of a served path that names an SNS picture (`assets/sns/<ID>.<webp|png|jpg|jpeg>`, directly in the folder). */
 export function snsImageIdOf(assetPath: string): string | undefined {

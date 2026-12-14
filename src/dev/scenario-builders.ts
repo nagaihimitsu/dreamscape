@@ -12,7 +12,7 @@
  * relationship and the clues found (only those the save check keeps).
  * Never imported by production code (scripts/dist-guard.ts checks the build).
  */
-import { getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type QuizQuestion, type Tour } from "../content";
+import { cityNameJa, getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type QuizQuestion, type Tour } from "../content";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { bookTour as bookTourOffer, continueTour, getTourOffers } from "../domain/tour";
 import { getJourneyForCity, sceneRunsIn } from "../content/journeys";
@@ -776,7 +776,6 @@ export function startInsertedScene(state: GameState, sceneId: string, ticket: nu
  */
 export function playPrepScenes(state: GameState, prep: readonly string[], ticket: number): GameState {
   let current = state;
-  const cityNameJa = (cityId: string) => getCities().find((city) => city.id === cityId)?.nameJa ?? cityId;
   for (const id of prep) {
     // prep= plays the city's own scenes (an earlier city's scene, and the items it gives, are not played here).
     const owner = insertedScenes().find((item) => item.id === id)?.cityId;
@@ -857,7 +856,7 @@ export function startShopScene(state: GameState, sceneId: string, ticket: number
   const scene = sceneById(sceneId);
   if (!scene || !isShopScene(sceneId)) throw new Error(`${sceneId} は店の場面（# at: shop）ではありません。`);
   if (!sceneRunsIn(scene, state.currentCityId))
-    throw new Error(`${sceneId} は${scene.cityId ? getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId : `旅行編 ${scene.journeyId}`}の場面です。`);
+    throw new Error(`${sceneId} は${scene.cityId ? cityNameJa(scene.cityId) : `旅行編 ${scene.journeyId}`}の場面です。`);
   let current = scene.when ? withCondition(state, scene.when) : state;
   const unmet = scene.when ? unmetConditionLabels(current, scene.when) : [];
   if (unmet.length) throw new Error(`店の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
@@ -1060,7 +1059,7 @@ export function startHotelInsertScene(state: GameState, sceneId: string, ticket:
   const scene = sceneById(sceneId);
   if (!scene || !isHotelInsert(sceneId)) throw new Error(`${sceneId} は宿の時点（# at: hotel）の場面ではありません。`);
   if (!sceneRunsIn(scene, state.currentCityId))
-    throw new Error(`${sceneId} は${scene.cityId ? getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId : `旅行編 ${scene.journeyId}`}の場面です。`);
+    throw new Error(`${sceneId} は${scene.cityId ? cityNameJa(scene.cityId) : `旅行編 ${scene.journeyId}`}の場面です。`);
   const needed = [scene.when, ...conds.map((text) => {
     if (!Object.hasOwn(sceneConditions.conditions, text)) throw new Error(`場面の条件が見つかりません: ${text}`);
     return sceneConditions.conditions[text];

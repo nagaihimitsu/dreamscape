@@ -19,8 +19,8 @@ export type StageLine = {
   /** The heroine shows herself on the line without saying it (her `# reaction:`; in a bare `# scene` also an emotion on a narrator's line). */
   heroineCue?: boolean;
   /**
-   * The scene's opposite shows itself on the line: `# reaction: enemy` (in an encounter also an emotion on the enemy's own
-   * line, which the stand-in needs).
+   * The scene's opposite shows itself on the line: `# reaction: enemy` (also an emotion on the enemy's own line, which the
+   * stand-in needs).
    */
   enemyCue?: boolean;
   /** Who goes off stage at the line (`# leave:`; stageExit). */
@@ -42,11 +42,11 @@ export type StageExit = "heroine" | StagePerson;
 export type StageScene = {
   /** The figure of `# speaker: enemy`: the scene's `# person:` (scenePerson). Without one, the enemy speaks off stage. */
   enemyFigure?: string;
-  /** Without an enemyFigure: who stands for the enemy at their cued lines only (an encounter's stranger: the generic figure). */
+  /** Without an enemyFigure: who stands for the enemy at their cued lines only (the stranger: the generic figure). */
   enemyStandIn?: string;
 };
 
-/** A figure standing opposite her; the encounter's stranger (`standIn`) stands for the enemy at its cue line only. */
+/** A figure standing opposite her; the stranger (`standIn`) stands for the enemy at its cue line only. */
 export type StageFigure = { figure: string; standIn?: true };
 
 /**
@@ -164,7 +164,7 @@ const names = (who: StagePerson, figure: StageFigure, scene: StageScene): boolea
  * - Each stays, listening or as they are, while another speaks: no one goes but by `# leave:`.
  * - Someone else who comes on (a person with a figure at their line, the enemy at their line or cue) takes a free place,
  *   or, every place taken, the place of the one standing who came on, spoke or showed themselves least recently. One
- *   whose `# leave:` is on their own line speaks from off stage and takes no one's place. The encounter's stranger
+ *   whose `# leave:` is on their own line speaks from off stage and takes no one's place. The stranger
  *   stands for the enemy's cue line only, and only where a place is free.
  * - One taken off comes on again by the same rule; the others stay (alone, they stand as one person does).
  * The heroine comes and goes as without the tag.
