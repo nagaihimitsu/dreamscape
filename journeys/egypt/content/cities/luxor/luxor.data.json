@@ -3564,7 +3564,7 @@
       {
         "id": "eg_luxor_special_b_deir_el_medina",
         "placeId": "luxor_deir_el_medina",
-        "titleJa": "一礼で終わる劇",
+        "titleJa": "向こう岸の歌",
         "activityMinutes": 90,
         "admissionCost": 440
       }
@@ -5055,44 +5055,6 @@
         "claimJa": "休みの理由に「ビールを造る」「妻が出血していた」、宴、兄弟のミイラ作り、神への捧げ物などがある。記事は大英博物館の収蔵品のページに拠る（紹介記事）。"
       }
     ],
-    "eg_luxor_deir_el_medina_grain_pay": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Deir el-Medina",
-        "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "村の職人は配給で給料を受け取り、その量は畑で働く人の3倍ほどになることもあった（原文「they were paid in rations at up to three times the rate of agricultural labourers」）。ラムセス3世の29年ごろ、配給の遅れに怒った職人たちが仕事をやめた。"
-      },
-      {
-        "publisher": "Museo Egizio（トリノ・エジプト博物館）",
-        "title": "Highlights: Turin Strike Papyrus",
-        "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "ストライキ・パピルスは、配給が止まって起きた争いを伝える。役人は、払うべき穀物を払った。"
-      }
-    ],
-    "eg_luxor_deir_el_medina_we_are_hungry": [
-      {
-        "publisher": "Museo Egizio（トリノ・エジプト博物館）",
-        "title": "Highlights: Turin Strike Papyrus",
-        "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "ラムセス3世の治世のストライキ・パピルス（Cat. 1880）は、墓の書記アムンナクトが書いた。「29年、増水季の第2月、10日」に、作業班は見張りの所を「we are hungry!」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ。"
-      }
-    ],
-    "eg_luxor_deir_el_medina_to_pharaoh": [
-      {
-        "publisher": "Museo Egizio（トリノ・エジプト博物館）",
-        "title": "Highlights: Turin Strike Papyrus",
-        "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "役人は払うべき穀物を払ったが、数日後、職人たちはまた仕事をやめ、セティ1世の神殿に立てこもった。村へ戻れと命じられても拒み、働く条件をファラオに直に訴えたいと言った（「We are here because of the hunger and thirst」）。最後の座り込みは翌年の1月。"
-      }
-    ],
     "eg_luxor_train_upper_egypt": [
       {
         "publisher": "Wikipedia",
@@ -5478,6 +5440,102 @@
         "claimType": "documented_fact",
         "claimJa": "zꜣ は「息子」。"
       }
+    ],
+    "eg_luxor_deir_el_medina_great_cat": [
+      {
+        "publisher": "Peter Le Page Renouf, Édouard Naville（Project Gutenberg）",
+        "title": "The Egyptian Book of the Dead（英訳、1904）",
+        "url": "https://www.gutenberg.org/ebooks/69566",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "17章。死者は「I am the great Cat, who frequenteth the Persea tree in Heliopolis」と言い、注は「Who is that great Cat? It is Râ himself」と答える。ラーは「似姿（Maȧu）」で、そこから猫（Maȧu）の名になった、とも書く。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "TT1",
+        "url": "https://en.wikipedia.org/wiki/TT1",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "センネジェムの墓（TT1）の玄室の戸口のまわりに、猫の姿のラーが刃物で大蛇アペプを殺す場面が描かれる（メトロポリタン美術館のウィルキンソンの模写がある）。"
+      },
+      {
+        "publisher": "The Metropolitan Museum of Art",
+        "title": "Wall painting of a cat killing a serpent（30.4.1）",
+        "url": "https://www.metmuseum.org/art/collection/search/548564",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "チャールズ・K・ウィルキンソンの模写（1920〜21年ごろ、原寸）。センネジェムの墓（TT1）の玄室の、猫が蛇を殺す場面。"
+      }
+    ],
+    "eg_luxor_deir_el_medina_iaru_wheat": [
+      {
+        "publisher": "Peter Le Page Renouf, Édouard Naville（Project Gutenberg）",
+        "title": "The Egyptian Book of the Dead（英訳、1904）",
+        "url": "https://www.gutenberg.org/ebooks/69566",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "149章：葦の原の「height of its wheat is seven cubits, ears two cubits」。そこで刈り取る栄光の者たちは「each of whom is seven cubits」、別の所では「nine cubits in height」。109章の追記にも「The height of the corn is seven cubits, the ears of two cubits」。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Aaru",
+        "url": "https://en.wikipedia.org/wiki/Aaru",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "葦の原（アアル）は、死者が行く楽園で、ナイルの国に似た、畑と水路のある島々として描かれた。"
+      },
+      {
+        "publisher": "Hany Farid, Shervin Farid（KMT、2001）",
+        "title": "Unfolding Sennedjem's Tomb",
+        "url": "https://farid.berkeley.edu/downloads/publications/kmt01.pdf",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "センネジェムの墓の玄室の東の壁に、葦の原で夫婦が耕し、種をまき、刈り取る場面。畑は広く、麦は高く、実りは多く、夫婦は白いひだの服を着る。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Ancient Egyptian units of measurement",
+        "url": "https://en.wikipedia.org/wiki/Ancient_Egyptian_units_of_measurement",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "王のキュビトはおよそ52.5cm（七キュビトは3メートル半ほど）。"
+      }
+    ],
+    "eg_luxor_deir_el_medina_ferry_names": [
+      {
+        "publisher": "Peter Le Page Renouf, Édouard Naville（Project Gutenberg）",
+        "title": "The Egyptian Book of the Dead（英訳、1904）",
+        "url": "https://www.gutenberg.org/ebooks/69566",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "99章（あの世で舟を渡る章）。舟の部品が名を言えと求め、死者は、もやい杭・舵の羽根・綱・帆柱（Bearer of the Great one）・帆（Nut）・櫂（Fingers of the elder）・流れ・浅瀬・岸の土などの名を答える。章の終わりに「fields of wheat and barley of seven cubits」。"
+      }
+    ],
+    "eg_luxor_deir_el_medina_harper_song": [
+      {
+        "publisher": "National Geographic",
+        "title": "Ancient Egyptian Love Poems Reveal a Lust for Life（2004）",
+        "url": "https://www.nationalgeographic.com/culture/article/ancient-egyptian-love-poems",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "前1160年ごろ、インヘルカウの墓の竪琴弾きの歌（J・L・フォスターの英訳）：「So seize the day! hold holiday! Be unwearied, unceasing, alive you and your own true love; Let not the heart be troubled during your sojourn on Earth, but seize the day as it passes!」"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "TT359",
+        "url": "https://en.wikipedia.org/wiki/TT359",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "TT359 はインヘルカウの墓。ラムセス3世と4世の時代の職人の組の長で、妻はワブ。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Harper's Songs",
+        "url": "https://en.wikipedia.org/wiki/Harper's_Songs",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "竪琴弾きの歌は、墓の壁などに書かれ、生きているうちに楽しめと勧める歌の仲間で、宴の席と結びつけて考えられている。"
+      }
     ]
   },
   "catalogs": {
@@ -5797,15 +5855,89 @@
           "reasoning": {
             "kind": "contradiction",
             "caseClueIds": [
-              "eg_clue_luxor_deir_strike_papyrus",
-              "eg_clue_luxor_deir_absence_list",
-              "eg_clue_luxor_deir_village",
-              "eg_clue_luxor_deir_scribe"
+              "eg_clue_luxor_deir_vase_song",
+              "eg_clue_luxor_deir_nakhtsobek",
+              "eg_clue_luxor_deir_sinuhe",
+              "eg_clue_luxor_deir_paneb"
             ],
             "correctClueIds": [
-              "eg_clue_luxor_deir_strike_papyrus"
+              "eg_clue_luxor_deir_vase_song"
             ]
-          }
+          },
+          "sources": [
+            {
+              "publisher": "Wiktionary",
+              "title": "sḏm ꜥš",
+              "url": "https://en.wiktionary.org/wiki/s%E1%B8%8Fm_%EA%9C%A5%C5%A1",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "sḏm ꜥš は sḏm（聞く、従う）と ꜥš（呼びかけ）からなる言葉で、召使いの意味。"
+            },
+            {
+              "publisher": "Wiktionary",
+              "title": "𓄔（Gardiner F21）",
+              "url": "https://en.wiktionary.org/wiki/%F0%93%84%94",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "F21 は牛の耳の形の字で、sḏm（聞く）の音を表す。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Deir el-Medina",
+              "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "古代の名は Set maat（真理の場）で、職人たちは「真理の場の召使い」と呼ばれた。村の近くの井戸（穴）から、商いや文学を書いた約5,000のオストラコンが出た。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ostracon",
+              "url": "https://en.wikipedia.org/wiki/Ostracon",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "村には水の運び屋が水を届けたが、届かなかった記録もある。ラムセス3世の15年に22mまで掘り、さらに52mまで掘ったが水は出ず、ごみ捨て場になって、たくさんのオストラコンが出た。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "TT1",
+              "url": "https://en.wikipedia.org/wiki/TT1",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "TT1 は、塀で囲んだ中庭に三つのピラミッドの形の礼拝堂が並び、センネジェムの礼拝堂は復元で高さ6.85m。中庭の6mの縦穴から地下へ下り、玄室（5.12×2.61m）は壁と天井がすべて描かれる。"
+            },
+            {
+              "publisher": "Hany Farid, Shervin Farid（KMT、2001）",
+              "title": "Unfolding Sennedjem's Tomb",
+              "url": "https://farid.berkeley.edu/downloads/publications/kmt01.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "センネジェムの墓の玄室の絵の配置（戸口の猫、東の壁の葦の原、上の段の夫婦が神々を拝む場面、息子ラーホテプの小舟、息子コンスの口開け）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Nemty",
+              "url": "https://en.wikipedia.org/wiki/Nemty",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "『ホルスとセトの争い』で、神々は島で会議をし、渡し守の神ネムティはイシスに似た者を渡すなと言われる。老女に化けたイシスの、粥の申し出を断り、金の指輪を受け取って渡した。罰に足の指を切られ、ハヤブサの姿なので舟に止まれなくなった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "The Contendings of Horus and Seth",
+              "url": "https://en.wikipedia.org/wiki/The_Contendings_of_Horus_and_Seth",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "『ホルスとセトの争い』はチェスター・ビーティ・パピルス1号に書かれ、同じ巻物に恋の歌も入っている。"
+            },
+            {
+              "publisher": "National Geographic",
+              "title": "Ancient Egyptian Love Poems Reveal a Lust for Life（2004）",
+              "url": "https://www.nationalgeographic.com/culture/article/ancient-egyptian-love-poems",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "エジプトの恋の歌の多くは、デイル・エル＝メディーナで見つかった。"
+            }
+          ]
         },
         {
           "id": "eg_luxor_date_balloon",
@@ -6394,84 +6526,82 @@
           ]
         },
         {
-          "id": "eg_clue_luxor_deir_strike_papyrus",
-          "factId": "eg_fact_luxor_deir_strike_papyrus",
-          "relatedQuestionIds": [
-            "eg_luxor_deir_el_medina_we_are_hungry"
-          ],
-          "region": null,
-          "sources": [
-            {
-              "publisher": "Museo Egizio（トリノ・エジプト博物館）",
-              "title": "Highlights: Turin Strike Papyrus",
-              "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "ストライキ・パピルス（Cat. 1880）は、ラムセス3世の治世のデイル・エル＝メディーナ近くのストライキを伝える神官文字の行政文書で、墓の書記アムンナクトが書いた。配給が止まり、「29年」の日付で、作業班は見張りの所を「we are hungry!」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_luxor_deir_absence_list",
-          "factId": "eg_fact_luxor_deir_absence_list",
+          "id": "eg_clue_luxor_deir_vase_song",
+          "factId": "eg_fact_luxor_deir_vase_song",
           "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
-              "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
-              "title": "Manuscript of the Month: Stung by a scorpion",
-              "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
-              "checkedAt": "2026-11-30",
+              "publisher": "Center for Hellenic Studies（Classics@ 16）",
+              "title": "Justin S. Miller, A Comparison of Themes in Sappho and Egyptian Love Lyric",
+              "url": "https://classics-at.chs.harvard.edu/classics16-miller",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "大英博物館 EA 5634 は、両面に神官文字が書かれた石灰岩のオストラコンで、職人の休みの記録付きの名簿（第19王朝、ラムセス2世の治世39〜40年、前1250年ごろ）。40人の名があり、2人が目の病、1人がサソリにひどく刺された。10人の記録に、妻か娘の月のものが理由として出る。"
+              "claimJa": "恋の歌の壺（O. DM 1266 ＋ O. CGC 25218）は31のかけらで残る。3つはルクソールで買われ、28はデイル・エル＝メディーナの「大きな穴」から出た（Posener 1972）。女と男の歌のかけあいで、恋人を「sister」「brother」と呼ぶ。最後の行は「The love of [my] sister is on that side over there, on the river bank.」"
+            },
+            {
+              "publisher": "University of California Press（WorldCat の書誌）",
+              "title": "Miriam Lichtheim, Ancient Egyptian Literature, Vol. II: The New Kingdom（1976）",
+              "url": "https://search.worldcat.org/title/778435126",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "182〜193頁、カイロの壺の恋の歌の英訳。「My sister's love is on yonder side, The river is between our bodies」、浅瀬のワニ、ワニはネズミのよう、流れは足もとの地面のよう、「It is her love that gives me strength」。"
             }
           ]
         },
         {
-          "id": "eg_clue_luxor_deir_village",
-          "factId": "eg_fact_luxor_deir_village",
+          "id": "eg_clue_luxor_deir_nakhtsobek",
+          "factId": "eg_fact_luxor_deir_nakhtsobek",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "University of California Press（WorldCat の書誌）",
+              "title": "Miriam Lichtheim, Ancient Egyptian Literature, Vol. II: The New Kingdom（1976）",
+              "url": "https://search.worldcat.org/title/778435126",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "チェスター・ビーティ・パピルス1号の恋の歌の束（I.c）の頭に「made by the scribe of the necropolis, Nakht-Sobk」とある。注2：ir.n はふつう、作者でない書記が「写した」ときにも使う。ラムセス朝には作者だという主張にもなりうる、とする説（Luft）もある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "The Contendings of Horus and Seth",
+              "url": "https://en.wikipedia.org/wiki/The_Contendings_of_Horus_and_Seth",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "チェスター・ビーティ・パピルス1号は、ラムセス5世の時代の巻物で、テーベから出た。『ホルスとセトの争い』と恋の歌を含む。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_luxor_deir_sinuhe",
+          "factId": "eg_fact_luxor_deir_sinuhe",
           "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
               "publisher": "Wikipedia",
-              "title": "Deir el-Medina",
-              "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
-              "checkedAt": "2026-11-30",
+              "title": "TT1",
+              "url": "https://en.wikipedia.org/wiki/TT1",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "王家の谷の墓の職人の村。いちばん多いときで家は68軒ほど、5,600平方メートルに広がり、細い道が村を貫いていた（原文「around 68 houses spread over an area of 5,600 m2 with a narrow road running the length of the village」）。"
-            },
-            {
-              "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
-              "title": "Manuscript of the Month: Stung by a scorpion",
-              "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "デイル・エル＝メディーナには、新王国の時代、王家の谷の王の墓を造り、飾るために雇われた職人が住んだ。"
+              "claimJa": "センネジェムの棺のそばに、知られている中でも大きなオストラコンが置かれていた。『シヌヘの物語』の初めが神官文字で書かれ、上の面は磨かれ、木の書き板をまねた形（106×22cm）。墓に納める品で、センネジェムの好きな物語だったのかもしれない。"
             }
           ]
         },
         {
-          "id": "eg_clue_luxor_deir_scribe",
-          "factId": "eg_fact_luxor_deir_scribe",
+          "id": "eg_clue_luxor_deir_paneb",
+          "factId": "eg_fact_luxor_deir_paneb",
           "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
-              "publisher": "Museo Egizio（トリノ・エジプト博物館）",
-              "title": "Highlights: Turin Strike Papyrus",
-              "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
-              "checkedAt": "2026-11-30",
+              "publisher": "Wikipedia",
+              "title": "Paneb",
+              "url": "https://en.wikipedia.org/wiki/Paneb",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "ラムセス3世の時代の行政文書を書いたのは、墓の書記アムンナクト。"
-            },
-            {
-              "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
-              "title": "Manuscript of the Month: Stung by a scorpion",
-              "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
-              "checkedAt": "2026-11-30",
-              "claimType": "interpretation",
-              "claimJa": "仕事場の書記が、職人の休みを毎日、小さなかけらに書き留めていたらしい（原文「A scribe at the worksite most likely jotted down the worker’s absence on smaller fragments on a daily basis」）。"
+              "claimJa": "パピルス・ソルト124は、デイル・エル＝メディーナの現場監督パネブへの訴え。夫のある女たちとの不品行、セティ2世の墓からの盗み、職人を私用に使ったことなどを挙げる。書いたのはアメンナクトで、父ネフェルヘテプの後の監督の座をパネブに取られていた。"
             }
           ]
         },
@@ -6812,6 +6942,48 @@
               "checkedAt": "2026-12-14",
               "claimType": "interpretation",
               "claimJa": "字の列は、公開の写真で読んだ（左の列に「善き女神」「二つの国の女主人」と名前の輪、右の列にカモ・太陽・パンの「ラーの娘」）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_deir_cat",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Wall painting of a cat killing a serpent（30.4.1）",
+              "url": "https://www.metmuseum.org/art/collection/search/548564",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "チャールズ・K・ウィルキンソンの模写。センネジェムの墓（TT1）の玄室の、猫が刃物で蛇を殺す場面。Rogers Fund, 1930。"
+            },
+            {
+              "publisher": "Peter Le Page Renouf, Édouard Naville（Project Gutenberg）",
+              "title": "The Egyptian Book of the Dead（英訳、1904）",
+              "url": "https://www.gutenberg.org/ebooks/69566",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "17章：ヘリオポリスのペルセアの木のそばの大いなる猫は、ラーその人。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_deir_iaru",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Sennedjem and Iineferti in the Fields of Iaru（30.4.2）",
+              "url": "https://www.metmuseum.org/art/collection/search/548354",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "チャールズ・K・ウィルキンソンの模写（半分の大きさ）。センネジェムの墓（TT1）の玄室の東の壁、葦の原（イアル）の夫婦。Rogers Fund, 1930。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "TT1",
+              "url": "https://en.wikipedia.org/wiki/TT1",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "東の壁の上の段：夫婦がラー・オシリス・プタハなどを拝み、息子ラーホテプがパピルスの小舟に乗り、息子コンスが口開けの儀式をする。下に、葦の原で働く夫婦。"
             }
           ]
         }

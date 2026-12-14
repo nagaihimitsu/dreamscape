@@ -2281,6 +2281,32 @@
           "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_deir_cat",
+          "path": "assets/tourism/egypt/luxor_deir_cat.webp",
+          "width": 1600,
+          "height": 937,
+          "altJa": "黄色い地の壁画の模写。左に、細い枝に葉の茂った木。まん中に、しま模様の猫が座り、前足で赤い刃物を押さえて、足もとの蛇の頭を切っている。右に、黒い点のまだら模様の、長い蛇の体がうねる。壁のはがれた所は、灰色のまま写されている。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/548564",
+          "creditJa": "写真：The Metropolitan Museum of Art「Wall painting of a cat killing a serpent」（30.4.1。模写：Charles K. Wilkinson）／CC0",
+          "modificationJa": "メトロポリタン美術館配信の4000×2343pxの画像を、縦横比を保って1600×937pxに縮小し、WebP形式（品質80）に変換。切り抜き・描き足し・AI生成・色の変更なし。",
+          "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_deir_iaru",
+          "path": "assets/tourism/egypt/luxor_deir_iaru.webp",
+          "width": 1600,
+          "height": 1039,
+          "altJa": "壁画の模写。青いジグザグの水の帯に囲まれた畑が、何段にも分かれている。いちばん上の段で、夫婦が座った神々を拝み、小舟に乗った人と、ミイラの前の人。次の段で、夫が鎌で背の高い麦を刈り、妻がうしろで穂を拾う。その下で、夫婦が緑の亜麻を抜き、夫がまだらの二頭の牛で耕し、妻が種をまく。下に、実のなったヤシの林と、花の列。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/548354",
+          "creditJa": "写真：The Metropolitan Museum of Art「Sennedjem and Iineferti in the Fields of Iaru」（30.4.2。模写：Charles K. Wilkinson）／CC0",
+          "modificationJa": "メトロポリタン美術館配信の3811×2475pxの画像を、縦横比を保って1600×1039pxに縮小し、WebP形式（品質80）に変換。切り抜き・描き足し・AI生成・色の変更なし。",
+          "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "checkedAt": "2026-12-14"
         }
       ]
     }
