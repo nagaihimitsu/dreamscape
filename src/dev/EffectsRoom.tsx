@@ -28,6 +28,7 @@ import { ItemShowLayer } from "../components/ItemShow";
 import { ItemOutLayer, itemOutCard } from "../components/ItemOut";
 import { DIALOGUE_WINDOW_ATTRIBUTE, shakeScene, shakeWindow } from "../components/DialogueText";
 import { JourneyHud } from "../app/JourneyHud";
+import { createNoticeStore } from "../app/notice-store";
 import { useItemShowLeave } from "../app/useItemShowLeave";
 import { ALBUM_PHOTO_NOTICE_MS, AlbumPhotoNotice, FIRST_ALBUM_PHOTO_NOTICE_MS, type AlbumPhotoNoticeState } from "../features/journey/AlbumPhotoNotice";
 import { ChapterStamp } from "../features/journey/JourneyMoments";
@@ -426,7 +427,8 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
   const [photoNotice, setPhotoNotice] = useState<AlbumPhotoNoticeState | null>(null);
   const [stamp, setStamp] = useState<{ key: number; card: ChapterStampCard } | null>(null);
   const [status, setStatus] = useState("");
-  const [saveMark, setSaveMark] = useState(0);
+  // The header's notices (the save's ribbon), its own store as GameApp's (notice-store.ts).
+  const [notices] = useState(createNoticeStore);
   const line = useRef<HTMLParagraphElement>(null);
   const itemLeave = useItemShowLeave(itemShow, game?.inventory, replaced);
   const outLeave = useItemShowLeave(itemOut?.itemId, game?.inventory, replaced);
@@ -510,10 +512,10 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
         holdNotices={!!photoNotice || !!itemShow || !!itemLeave || !!itemOut || !!outLeave} itemFlight={itemLeave} itemOutFlight={outLeave}
         onSaveLoad={() => {
           playSe("save");
-          setSaveMark((count) => count + 1);
+          notices.markSaved();
           setStatus("セーブの印と音だけを出しました（何も保存していません）。");
         }}
-        saveMark={saveMark} onRecords={notShown("旅の記録")} onNote={() => {
+        notices={notices} onRecords={notShown("旅の記録")} onNote={() => {
           setClue((last) => ({ ...last, unseen: false }));
           setStatus("ノート（手がかり帳）は、見本では開きません（点は消えました）。");
         }}

@@ -17,8 +17,7 @@
 // observation (docs/17 stage 3c-2; the catalog's `landmarks`) is opened by the scenes that name it (`# observe:`): its block
 // names no scene.
 
-import { isDeepStrictEqual } from "node:util";
-import { combineWhenUntil, conditionText, parseConditionText } from "../src/content/condition-text";
+import { combineWhenUntil, parseConditionText } from "../src/content/condition-text";
 import type { Condition } from "../src/content/condition-schemas";
 
 /**
@@ -221,48 +220,3 @@ export function joinEntry(kind: RegistrationKind, id: string, block: Record<stri
   for (const [key, value] of Object.entries(joined)) if (!(key in entry) && key !== idKey) entry[key] = value;
   return entry;
 }
-
-/** A field's lines in a block (`name: value`), or undefined when the block cannot write this value (it stays in the data file). */
-function fieldLines(spec: FieldSpec, value: unknown): string[] | undefined {
-  const name = specFieldName(spec);
-  const oneLine = (text: unknown): text is string => typeof text === "string" && text.length > 0 && text === text.trim() && !/[\n\r]/u.test(text);
-  switch (spec.type) {
-    case "text": return oneLine(value) ? [`${name}: ${value}`] : undefined;
-    case "texts": return !Array.isArray(value) || !value.every(oneLine) ? undefined : value.length ? value.map((item) => `${name}: ${item}`) : [`${name}:`];
-    case "ids": return Array.isArray(value) && value.every((item) => oneLine(item) && !/\s/u.test(item))
-      ? [value.length ? `${name}: ${value.join(" ")}` : `${name}:`] : undefined;
-    case "number": return typeof value === "number" && Number.isFinite(value) ? [`${name}: ${value}`] : undefined;
-    case "boolean": return typeof value === "boolean" ? [`${name}: ${value}`] : undefined;
-    case "when": case "until": {
-      if (!value || typeof value !== "object") return undefined;
-      const group = (value as Record<string, unknown>)[spec.type === "when" ? "all" : "any"];
-      const parts = Array.isArray(group) && group.length > 1 ? group as Condition[] : [value as Condition];
-      const texts = parts.map(conditionText);
-      return texts.every((text): text is string => text !== undefined) ? texts.map((text) => `${name}: ${text}`) : undefined;
-    }
-  }
-}
-
-/**
- * An entry written as a block: its lines (the opening `::: <kind> <id>` and the closing `:::` included) and the rest of
- * the entry, for the data file (the fields a block does not have, and the values it cannot write). What `place` tells is
- * left out: the city of its folder.
- */
-export function registrationBlock(kind: RegistrationKind, id: string, entry: Record<string, unknown>,
-  place: { cityId?: string } = {}): { lines: string[]; rest: Record<string, unknown> } {
-  const idKey = kind.idKey ?? "id";
-  const lines = [`::: ${kind.name} ${id}`];
-  const rest: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(entry)) {
-    if (key === idKey) continue;
-    const spec = kind.fields.find((field) => field.key === key);
-    const told = key === kind.cityKey && place.cityId !== undefined && value === place.cityId;
-    const absent = spec?.absent !== undefined && isDeepStrictEqual(value, spec.absent);
-    const own = spec && !told && !absent ? fieldLines(spec, value) : undefined;
-    if (!spec || (!told && !absent && !own)) rest[key] = value;
-    if (own) lines.push(...own);
-  }
-  lines.push(":::");
-  return { lines, rest: Object.keys(rest).length && !kind.record ? { [idKey]: id, ...rest } : rest };
-}
-

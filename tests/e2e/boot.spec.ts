@@ -84,7 +84,7 @@ test("with Debug mode off, the production build ignores ?debug and ?character-pr
     if (url.origin === new URL(baseURL!).origin && (["script", "stylesheet"].includes(request.resourceType()) || isPackPath(url.pathname)))
       requested.push(url.pathname);
   });
-  for (const query of ["?debug", "?character-preview", "?debug&city=milano&scene=battle"]) {
+  for (const query of ["?debug", "?character-preview", "?debug&scene=mi_milano_city_boss_01"]) {
     await page.goto(`/${query}`);
     await expect(ops.startButton(page)).toBeVisible();
     await expect(ops.startButton(page)).toHaveAccessibleName(ops.startLabel);

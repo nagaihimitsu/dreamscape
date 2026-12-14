@@ -10,7 +10,7 @@
 | --- | --- |
 | 旅行編の設定（都市の順・開始資金 ₹60,000・難しさの段階・英語版） | `journeys/golden_triangle/content/manifest.json` |
 | 台本（場所のファイル・差し込みの場面・ツアー・SNS の投稿） | `journeys/golden_triangle/content/cities/<都市>/`（SNS の投稿は `cities/<都市>/posts.ink`） |
-| クイズと登録（観光地・クイズの相手・デート・人物・品物・店など） | 台本の `::: quiz` の欄と `::: <種類> <ID>` の欄（`cities/<都市>/` の `.ink`。旅のことばとフラグは `journeys/golden_triangle/content/journey.ink`） |
+| クイズと登録（観光地・クイズの相手・人物・品物・店など） | 台本の `::: quiz` の欄と `::: <種類> <ID>` の欄（`cities/<都市>/` の `.ink`。旅のことばとフラグは `journeys/golden_triangle/content/journey.ink`） |
 | 都市・地図と移動・ツアー・出典と、欄に書けない項目 | 都市のデータファイル `cities/<都市>/<都市>.data.json`（写真の台帳・人物の絵・音楽など、どの都市にも属さないものは `journey.data.json`） |
 | 英語版 | 元のファイルの隣の英語の写し（`<名前>.en.ink`・`<名前>.en.json`） |
 | 画像（配信するもの） | `journeys/golden_triangle/content/photos/`（立ち絵・用語の写真など）と `cities/<都市>/photos/`（その都市の写真・絵） |
