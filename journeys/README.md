@@ -5,7 +5,7 @@
 | フォルダ | 中身 | 読むもの |
 | --- | --- | --- |
 | `content/` | ゲームが読むもの：`manifest.json`（登録）、`journey.ink`（どの都市も名指さない場面と、どの都市にも属さない登録の欄）と `journey.data.json`（どの都市にも属さないデータ）、`cities/<都市>/`（都市の台本のInkと登録の欄 `::: <種類> <ID>`、都市・移動・出典と欄に書けない項目のデータファイル `<都市>.data.json`、その都市の写真 `photos/`）、旅行編の写真 `photos/`（写真の置き場。配信時は `assets/`）、英語版の写し（元のファイルの隣の `<名前>.en.ink`・`<名前>.en.json`）、配信する音・声・動画 `public/assets/` | `npm run content:build` が検査して生成物にし、ゲームは生成物を読む |
-| `authoring/` | 下書き・調査・台帳・声の記録・配信しない元の絵（下の「制作資料」） | ゲームは読まない（声の記録 `voice/recorded.json` だけ `content:build` も読む） |
+| `authoring/` | 下書き・調査・台帳・声の記録・配信しない元の絵（下の「制作資料」） | ゲームは読まない（声の記録 `voice/recorded.json` と、観察カード（`manifest.json` の `authoring.observationFile`。写真の警告に使う）だけは `content:build` も読む） |
 | `scripts/` | その旅行編だけの制作ツール | 共通のコード・ツールからは読み込まない |
 | `tests/` | その旅行編だけの内容・経路・制作ツールの単体テスト（置けば `npm test` に加わる） | 共通のテストからは読み込まない |
 
