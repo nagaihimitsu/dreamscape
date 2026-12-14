@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ListedExhibit } from "../../content/exhibits";
 import { exhibitBook, exhibitProgress, exhibitProgressSpoken } from "./exhibit-book";
-import { focusBox } from "./ExhibitEntryDialog";
+import { focusBox } from "../tourism/viewport";
 
 // 旅の展示室 (2026-12-13 user decision): the note's page of a journey's exhibits, and the outline of a line's focus over the
 // picture as it is zoomed.

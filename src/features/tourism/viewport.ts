@@ -19,6 +19,18 @@ export const MIN_SCALE = 1;
 export const MAX_SCALE = 5;
 export const INITIAL_VIEW: ViewTransform = { scale: 1, x: 0, y: 0 };
 
+/** How much a press of ＋ or − (and a key's + or -) zooms an observation's or an exhibit's picture. */
+export const ZOOM_STEP = 1.4;
+/** How far an arrow key moves the picture (px). */
+export const KEY_STEP = 60;
+
+export const distance = (a: Point, b: Point) =>
+  Math.hypot(a.x - b.x, a.y - b.y);
+export const midpoint = (a: Point, b: Point): Point => ({
+  x: (a.x + b.x) / 2,
+  y: (a.y + b.y) / 2,
+});
+
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
@@ -119,5 +131,25 @@ export function regionCenter(
       viewport.height / 2 +
       view.y +
       (region.y + region.height / 2 - 0.5) * fitted.height * view.scale,
+  };
+}
+
+/** The part `region` of a picture shown at `view`, in the viewport's px (the place of its outline). */
+export function focusBox(
+  region: ImageRegion,
+  view: ViewTransform,
+  image: Size,
+  viewport: Size,
+) {
+  const fitted = fittedSize(image, viewport);
+  const width = fitted.width * view.scale;
+  const height = fitted.height * view.scale;
+  const left = viewport.width / 2 + view.x - width / 2;
+  const top = viewport.height / 2 + view.y - height / 2;
+  return {
+    left: left + region.x * width,
+    top: top + region.y * height,
+    width: region.width * width,
+    height: region.height * height,
   };
 }
