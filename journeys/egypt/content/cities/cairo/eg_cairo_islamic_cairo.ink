@@ -446,11 +446,15 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 -> observe ->
 -> END
 
-// ───── 【差しこみ・訪問の後】ピラミッドの白い石（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。
-// 問いの入口だけを置く。白い化粧石がどこへ行ったか（main I6・G5）は、ギザのフィナーレのサイードの問題の種明かしなので、ここでは答えない。
+// ───── 【差しこみ・訪問の後】ピラミッドの白い石（読み1の後、ギザのフィナーレの前だけ）。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
+// 問いの入口だけを置く。白い化粧石がどこへ行ったか（ギザのフィナーレのサイードの第4問の種明かし）は、ここでは答えない。
 // 1356年・スルタン・ハサンの名・「運ばれたと伝えられる」も、ここでは言わない。
-// 同じ訪問のクイズで、アマルの祖母が「あのモスクはピラミッドの石でできている、と聞いた」と言い、アマルは「確かめた話は聞いたことがない、って先生は言います」とだけ返す（2026-12-14に書き直した本筋）。ここはそれを受けて始める。
-// 宝は、なくなったのではなく、形を変えて町のどこかにあるのかもしれない、という予告（推理クイズC の「金は窯になった」の種）。
+// 同じ訪問の本筋で、アマルの祖母が「あのモスクはピラミッドの石でできている、と聞いた」と言い、アマルは「確かめた話は聞いたことがない、って先生は言います」と返した。ここはそれを受ける。
+// 帰り道、モスクの壁の根もとの、さとうきびジュースの屋台。グラスを置く台が、角の減った白い石の板。店の主人の答えは地の文で書く
+// （祖父の代からある石で、どこから来たかは知らない。ピラミッドの石だと言うと、客がよく買ってくれる）。屋台と主人は架空。
+// 前の版の「だめだね、すぐ信じたくなる」（REDESIGN 2-3 の自己否定）は、「信じたままにしとく。違うって分かる日まで」に替えた。
+// 宝は、なくなったのではなく、形を変えて町のどこかにあるのかもしれない、という予告（推理クイズCの「金は窯になった」の種。
+// ギザのフィナーレの彼女の「なくなったんじゃなくて、どこかの壁になってるのかも」が受ける）。
 // 事実：ピラミッドは、もとは白くなめらかな化粧石に覆われていた。出典は scenes/catalog.json（Wikipedia「Great Pyramid of Giza」）。
 === eg_cairo_islamic_casing ===
 # scene
@@ -460,56 +464,66 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
 # until: done eg_cairo_finale_battle
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
-帰り道、二人はもう一度、スルタン・ハサン・モスクの高い壁の下を通った。
+帰り道、スルタン・ハサン・モスクの高い壁の下を、もう一度通った。
 # speaker: narrator
-日ざしの加減で、石の壁が、少しだけ白っぽく見えた。
+壁の根もとに、さとうきびの屋台が出ていた。古い機械が、緑の茎をぎしぎし噛んで、薄い黄緑の汁を絞り出している。
 # speaker: heroine
-# voice: eg_cairo_islamic_casing_001
-アマルさんのおばあちゃん、この壁はピラミッドの石でできてる、って聞いたんだよね
+# reaction: heroine,surprised,question
+……あれ、飲み物？
 # speaker: narrator
-{heroine_name}は、胸のバッグの舟に手を当てたまま、壁を見上げた。
+聞いたときには、彼女はもう、二人分を頼んでいた。グラスが置かれた台は、古い白い石の板だった。角が丸く減って、表がつるつるに光っている。
+# speaker: heroine
+# emotion: surprised
+この台、すべすべ。……ねえ、この石、どこから来たんですか
+# speaker: narrator
+店の主人は、手を止めずに答えた。祖父の代からある石で、どこから来たかは知らない。ただ、ピラミッドの石だと言うと、客がよく買ってくれる。
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+正直……！
+# speaker: narrator
+甘い汁を一口飲んで、{heroine_name}は壁を見上げた。日ざしの加減で、石の壁が、少しだけ白っぽく見える。
 # speaker: heroine
 # term: eg_term_casing_stone
-# voice: eg_cairo_islamic_casing_002
-ねえ。ピラミッドって、昔は、白くてつるつるの石で、全部覆われてたんでしょ
+ピラミッドって、昔は、白くてつるつるの石で、全部覆われてたんだよね。今は、段々のでこぼこ
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_islamic_casing_003
-今は、段々のでこぼこ。……じゃあ、あの白い石は、どこへ行っちゃったんだろう
-* [「どこだと思う？」 # option: her_guess]
+あの白い石、どこへ行っちゃったんだろう。……アマルさんのおばあちゃんは、この壁だって聞いたんだよね
+* [「この台だったりして」 # option: this_counter]
     # speaker: heroine
-    # emotion: teasing
-    # voice: eg_cairo_islamic_casing_004
-    わたしに聞く？　……うーん。誰かのおうちの、台所の床、とか
-    # speaker: heroine
-    # voice: eg_cairo_islamic_casing_005
-    毎朝、知らない人に踏まれてるピラミッド。……ちょっと、いいね
-* [「ギザで、聞いてみよう」 # option: ask_at_giza]
+    # reaction: heroine,teasing,music
+    ……言うと思った。わたしも、今、そう思ってた
+    # speaker: narrator
+    彼女は空いた指で、台の白い石を、そっとなでた。
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_islamic_casing_006
-    うん。答えは、ギザに取っておく。……先に調べたら、ずるい気がするし
+    違っててもいいの。毎日、ジュースのグラスを置かれてるピラミッド。……そう思って飲むと、ちょっと甘い
 * [「この壁だったりして」 # option: this_wall]
     # speaker: heroine
-    # emotion: surprised
-    # voice: eg_cairo_islamic_casing_007
-    ……おばあちゃんと、同じこと言ってる
+    # emotion: smile
+    おばあちゃんと、同じこと言ってる
     # speaker: narrator
-    # photo: eg_album_c283 # photo_caption: 伸ばしかけて、引っこめた手
-    彼女は思わず、壁に一歩近づいた。それから、手を伸ばしかけて、引っこめた。
+    彼女は、壁に一歩近づいて、手のひらを当てた。日なたの石は、思ったより温かかった。
     # speaker: heroine
-    # voice: eg_cairo_islamic_casing_008
-    分からないのに、そうだったらいいなって思っちゃった。……だめだね、すぐ信じたくなる
+    # reaction: heroine,teasing,music
+    すぐ信じたくなっちゃう。……でも、信じたままにしとく。違うって分かる日まで
+* [「ギザで、聞いてみよう」 # option: ask_at_giza]
+    # speaker: heroine
+    # emotion: teasing
+    うん。答えは、ギザに取っておく。……先に調べたら、ずるい気がするし
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    ピラミッドに、直接聞こう。「あなたの白い服、どこへやったの」って
 -
 # speaker: narrator
-# photo: eg_album_c284 # photo_caption: 手のひらの舟
-彼女はバッグから舟を出して、手のひらにのせた。
+彼女はグラスを台に置いて、胸のバッグから舟を出し、手のひらにのせた。
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_islamic_casing_009
-なくなったんじゃなくて、どこかで、別の物になってるのかも。……金も、そうだったりして
+なくなったんじゃなくて、どこかの壁になってるのかも。台とか、床とか。……形が変わって、町のどこかに
+# speaker: heroine
+……金も、そうだったりして
+# speaker: narrator
+屋台の機械が、また、ぎしぎしと茎を噛みはじめた。
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_islamic_casing_010
-……なんてね。言ってみただけ
+なんてね。……おかわり、頼もうか。ピラミッドかもしれない台で
 -> END

@@ -438,12 +438,17 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 -> END
 
 
-// ───── 【差しこみ・訪問の後】閉じた祖母の工房（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。
-// 教会の帰りに路地を一つ曲がりそこね、ナビーラの工房の前で、注文帳の束を抱えたハーゼムに会う。
+// ───── 【差しこみ・訪問の後】閉じた祖母の工房（読み1の後、ギザのフィナーレの前だけ）。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
+// 教会の帰りに、人さし指の金ばかり見ていて角を一つ間違え、ナビーラの工房の前で、注文帳の束を抱えたハーゼムに会う。
 // 看板の、舳先の目の印（推理クイズCの資料 eg_clue_cairo_workshop_mark。Cの場所の記録 cairo_nazlet_el_samman の資料）を # on_done: clue で渡す。
-// 注文帳は、北行きの夜のホームでハーゼムが開く物の前触れ。ルクソールから戻って初めて来た道（北行きのBの後）では、
-// もう頁を繰った注文帳として受ける（cond。2026-12-07の点検 G2-03）。
-// 方舟の天井の事実は、クイズ2（eg_cairo_coptic_ark_ceiling）の出典と同じ（scenes/catalog.json）。工房・看板・注文帳は架空。
+// パン1を見ていれば、彼女はパンの印と同じだと言い、ハーゼムは「ばあちゃん、パンは焼けなかった」と笑う（Cの前に答えを言わない）。
+// 工房は月末に大家に返す。注文帳は「紙くず屋なら、三ポンド」。彼女が値打ちに気づく（REDESIGN 2-5 の工房の差しこみ。調べの SQ8）：
+// サッカラを終えていれば、ジェセル王が、前の王たちの器4万個を、自分のピラミッドの下に移してしまった話（マルワの父の手帳）と重ねる。
+// 注文帳には、ラシードの名が毎年あり、横にナビーラの字で「値切ろうとした。半分」（なぞなぞの採点）。スフィンクスを終えていれば、彼女があの「半分」だと気づく。
+// 終えていなければ、ハーゼムも意味を知らない（スフィンクスへの好奇心）。ハーゼムは「三ポンド」を取り消し、注文帳を自分の鞄に入れる。
+// 北行きのBの後なら、もう頁を繰った注文帳として受ける（2011年の弟子の行は、ここでは読まない）。すり替えの後なら、ハーゼムは先に彼女の胸のバッグを見る。
+// 取り立て屋は出さない（REDESIGN の「減らす」。前の版の、足音に隠れる終わりはやめた）。
+// 事実：方舟の天井（クイズ2の出典）と、ジェセル王のピラミッドの下の4万の器（Wikipedia「Pyramid of Djoser」）。工房・看板・注文帳は架空。
 === eg_cairo_coptic_workshop ===
 # scene
 # at: scene eg_cairo_main_coptic_cairo_battle
@@ -454,14 +459,9 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # person: eg_hazem
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator
-教会の通りを出て、路地を二つ曲がった。{heroine_name}は、さっきから人さし指の先の金ばかり見ている。三つ目で、たぶん曲がる方を間違えた。
+教会の通りを出て、路地を二つ曲がった。{heroine_name}は、さっきから人さし指の先の金ばかり見ている。三つ目の角で、たぶん、曲がる方を間違えた。
 # speaker: narrator
-# photo: eg_album_c347 # photo_caption: シャッターの前の段の背中
 シャッターの下りた小さな店の前の段に、見覚えのある背中が座っていた。膝の上に、紐でくくった古い冊子の束。
-{ cond("done eg_luxor_special_b_train"):
-    # speaker: narrator
-    北行きのホームで、頁を繰った注文帳だ。
-}
 { cond("seen eg_cairo_hazem_swap"):
     # speaker: narrator
     ハーゼムは、こちらに気づくと、先に{heroine_name}の胸のバッグを見た。それから、ばつが悪そうに笑った。
@@ -469,105 +469,136 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # speaker: eg_hazem
 あれ。……なんで、ここが分かったの
 # speaker: heroine
-# voice: eg_cairo_coptic_workshop_001
-……分かってないよ。曲がる角を、一つ間違えただけ
-# speaker: eg_hazem
-カイロ一の案内人の前で、それを言う？　……まあいいや。ようこそ。ばあちゃんの工房
+# emotion: teasing
+分かってないよ。金を見てたら、角を一つ間違えただけ
 # speaker: narrator
-# photo: eg_album_c348 # photo_caption: 看板の端の舳先の目
+彼女は、人さし指を立てて見せた。指の腹で、金箔が光っている。
+# speaker: eg_hazem
+……指が光ってる理由は、聞かないでおく。ようこそ。ばあちゃんの工房
+# speaker: narrator
 シャッターの上に、木の看板が掛かっていた。字は日に焼けて、ほとんど読めない。はっきり残っているのは、端に描かれた絵だけだった。
 # speaker: narrator
 細い線で描いた、舟の舳先。その先に、目が一つ。
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_cairo_coptic_workshop_002
-    ……あ。この目
-    # speaker: heroine
-    # voice: eg_cairo_coptic_workshop_003
-    宿の朝のパンにも、同じ印が押してあった。舟の舳先に、目が一つ
+    ……あ。この目。宿の朝のパンにも、同じ印が押してある
     # speaker: eg_hazem
-    パンに？　カイロじゅうのパン屋が、ばあちゃんの真似をしてるってこと？　ないない。ばあちゃん、パンは焼けなかったし
+    パンに？　カイロじゅうのパン屋が、ばあちゃんの真似を？　ないない。ばあちゃん、パンは焼けなかったし。焦がす専門
     # speaker: narrator
-    # photo: eg_album_c349 # photo_caption: 笑わずに、もう一度見上げる
     ハーゼムは笑って手を振った。{heroine_name}は笑わずに、看板の目を、もう一度見上げた。
 - else:
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_cairo_coptic_workshop_004
     舳先に、目。……わたしの舟と、同じ
 }
 # speaker: eg_hazem
 じいちゃんの印だよ。舟が、ちゃんと前を見て進むように。十二艘の舳先にも、全部描いてある
 # speaker: heroine
-# voice: eg_cairo_coptic_workshop_005
-さっきの教会の天井、舟の形だったの。ノアの方舟。……舟のおなかの中で、みんな、静かに祈ってた
-# speaker: heroine
-# voice: eg_cairo_coptic_workshop_006
-そこから角を三つ曲がったら、舟の工房。……この辺、舟に縁があるんだね
+# emotion: smile
+さっきの教会の天井も、ノアの方舟の形だったの。……この辺、舟に縁があるね
 # speaker: eg_hazem
-縁があるのは、ばあちゃんだけだよ。……工房は、今月の終わりに大家に返す
+縁も、今月の終わりまで。工房は、大家に返す。中は、もう空っぽ。残ったのは、これだけ
 # speaker: narrator
-# photo: eg_album_c350 # photo_caption: 冊子の束を一度だけ叩く
 ハーゼムは、膝の冊子の束を、指で一度だけ叩いた。
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
-    ばあちゃんの注文帳。サラーハさんには、売れる物に入らないって言われた。紙くず屋なら、三ポンド
+    北行きのホームで見せた、注文帳。売れる物には入らないって、言われたろ。紙くず屋なら、三ポンド
 - else:
     # speaker: eg_hazem
-    これは、ばあちゃんの注文帳。四十年ぶん。紙くず屋に持っていけば、三ポンドになる
+    ばあちゃんの注文帳。四十年ぶん。紙くず屋に持っていけば、三ポンドになる
 }
-* [「売るの？」 # option: sell_ledger]
-    # speaker: eg_hazem
-    ……売らないよ。さすがに。重いから、抱えて歩いてるだけ
+# speaker: heroine
+# reaction: heroine,surprised,question
+三ポンド
+{ cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
     # emotion: serious
-    # voice: eg_cairo_coptic_workshop_007
-    抱えて歩くほうが、重いと思うけど
+    サッカラで、マルワさんに聞いたの。ジェセル王のピラミッドの下から、石の器が四万個も出てきたって
+    # speaker: heroine
+    ほとんどは、前の王さまたちの器。荒らされたお墓から、ジェセル王が、自分のピラミッドの下へ移して、しまっておいたんだって
     # speaker: eg_hazem
-    うん。……そうなんだよね
-* [「お祖母さまの話、聞かせて」 # option: ask_nabila]
+    自分の墓に、人の器を？　……場所ふさぎだな
+    # speaker: heroine
+    # emotion: teasing
+    四千年たったら、それが、王さまたちの名前の残ってる宝物になってたの
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    四十年ぶんで、三ポンド。……一年、いくら？
     # speaker: eg_hazem
-    ばあちゃんの話？　……そうだな。ラシードさんに、四十年、一度も値引きしなかった
-    # speaker: eg_hazem
-    ラシードさんも、一度も、言い値より上は払わなかった。二人とも、一ポンドも動かないの。それで、四十年、客と店
+    ……計算させないでよ
+}
+# speaker: heroine
+ちょっと、見せて
+# speaker: narrator
+ハーゼムが紐をほどいた。{heroine_name}は、金のついた人さし指を浮かせたまま、残りの指で、いちばん古そうな一冊を開いた。
+# speaker: narrator
+日付と、客の名前と、舟の名前と、値段。几帳面な字が、頁の下まで並んでいる。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+あ。……ラシードさん
+# speaker: narrator
+ラシードの名前があった。次の年の冊子にも。その次の年にも。名前の横には、いつも同じ言葉が、少し怒った字で書き足してあった。
+# speaker: heroine
+「値切ろうとした。半分」
+# speaker: eg_hazem
+……ふはっ
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+こっちも。こっちも。……毎年、書いてある
+{ cond("done eg_cairo_main_great_sphinx_battle"):
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_coptic_workshop_008
-    ……すごく、仲よしだったんだね
+    スフィンクスの前の、あの「半分」だ。……なぞなぞの採点、帳面にまでつけてたんだ
     # speaker: eg_hazem
-    本人たちに言ったら、二人とも怒るよ
+    ばあちゃん、四十年、点をつけてたのか。……一ポンドも引かなかったくせに
+- else:
+    # speaker: heroine
+    # emotion: surprised
+    半分って、なにが半分なんだろう
+    # speaker: eg_hazem
+    知らない。ばあちゃんの点のつけ方は、いつも、なぞだった。……ラシードさんに聞けば分かるかもね。教えてくれないだろうけど
+}
+# speaker: heroine
+# emotion: smile
+これ、三ポンドじゃないよ。四十年ぶんの、ラシードさんとナビーラさんだもの
+# speaker: eg_hazem
+……三ポンドは、取り消し
+# speaker: narrator
+ハーゼムは冊子を元の順に重ね直して、紐を結んだ。それから、紙くず屋の方角ではなく、自分の肩の鞄に押しこんだ。鞄が、少し膨らみすぎた。
+* [「ラシードさんに、見せてあげたら」 # option: show_rashid]
+    # speaker: eg_hazem
+    怒るよ、絶対。……で、怒りながら、一ポンドも足さずに、全部読む
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    目に浮かぶ。……一冊ずつ、正しい順番で
+* [「お祖母さまの話、もう少し聞かせて」 # option: ask_nabila]
+    # speaker: eg_hazem
+    ばあちゃんの話？　……そうだな。舟を客に渡すとき、毎回、舳先の目に向かって言ってた。「よそ見しないで、運びなさい」
+    # speaker: heroine
+    # emotion: smile
+    舟にも、口が悪かったんだ
+    # speaker: eg_hazem
+    舟にだけは、ちょっと優しかった。……ぼくより
 * [看板の目を、写真に撮る # option: photo_sign]
     # speaker: narrator
-    # photo: eg_album_c351 # photo_caption: 目が合うと、撮りにくい
     {heroine_name}は携帯を構え、看板の目に合わせて、少しかがんだ。
     # speaker: heroine
-    # voice: eg_cairo_coptic_workshop_009
+    # emotion: teasing
     目が合うと、撮りにくいね。……ちゃんと、こっちを見てる
     # speaker: eg_hazem
     じいちゃんの目は、どこから撮っても、こっちを見るんだって。ばあちゃんの自慢
 -
-# speaker: narrator
-路地の先で、誰かの足音がした。きちんとした、急がない足音。
-{ cond("done eg_luxor_special_b_train"):
-    # speaker: eg_hazem
-    # se: footsteps_run
-    ……帳面の人だ。ぼくは、まだルクソールにいるって言っておいて
-- else:
-    # speaker: eg_hazem
-    # se: footsteps_run
-    ……帳面の人だ。ぼくは、ルクソールへ行ったって言っておいて
-}
-# speaker: narrator
-# photo: eg_album_c352 # photo_caption: 反対側の路地へ消える
-ハーゼムは注文帳の束を抱え、反対側の路地へ消えた。足音の主は、角を曲がらずに、そのまま遠ざかっていった。
+# speaker: eg_hazem
+看板も、返す前に外さなきゃ。……どこに掛けりゃいいんだろ。ぼくの部屋、壁が足りない
 # speaker: heroine
-# emotion: teasing
-# voice: eg_cairo_coptic_workshop_010
-……違う人だったね
+# emotion: smile
+掛ける所は、そのうち見つかるよ。……目があるんだもの。道は、間違えない
+# speaker: eg_hazem
+ぼくらは、間違えたけどね。角を一つ
 # speaker: narrator
-# photo: eg_album_c353 # photo_caption: 看板の上の目だけが
-看板の上で、舳先の目だけが、まだこちらを見ていた。
+看板の上で、舳先の目が、路地の出口のほうを見ていた。
 -> END
 
 // ───── 会話（時点：地下鉄に初めて乗るとき。設計 6章の eg_cairo_trip_metro。2026-11-30 に作り直した。W7 の持ち物）。

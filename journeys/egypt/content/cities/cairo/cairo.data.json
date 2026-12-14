@@ -23643,7 +23643,15 @@
               "url": "https://egymonuments.gov.eg/en/monuments/the-hanging-church",
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
-              "claimJa": "吊り下げ教会の木の天井は、ノアの方舟に似せて造られた（The church's ceiling was made to look like Noah's Ark）。（祖母の工房・看板の舳先の目の印・注文帳は架空。）"
+              "claimJa": "吊り下げ教会の木の天井は、ノアの方舟に似せて造られた（The church's ceiling was made to look like Noah's Ark）。（祖母の工房・看板の舳先の目の印・注文帳と、その書き込みは架空。）"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ジェセル王のピラミッドの地下の回廊から、石の器・鉢・壺が4万個以上見つかり、多くはジェセルより前の物で、第1・第2王朝の王たち（デン、セメルケト、ニネチェル、セケムイブ）の名が刻まれていた。ジェセルは先祖の墓を直し、その副葬品を守るために回廊へ移して封じた、と今は考えられている（More than 40,000 vessels … It is now thought that Djoser once restored the original tombs of the ancestors, and then sealed the grave goods in the galleries in an attempt to save them）。"
             }
           ]
         },
@@ -23905,7 +23913,7 @@
               "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
-              "claimJa": "ピラミッドは、もとは白くなめらかな化粧石に覆われていた。今は大部分が剥がされている（どこへ行ったかの伝えは、この場面では言わない。ギザのフィナーレの問題で扱う）。"
+              "claimJa": "ピラミッドは、もとは白くなめらかな化粧石に覆われていた。今は大部分が剥がされている（どこへ行ったかの伝えは、この場面では言わない。ギザのフィナーレの問題で扱う。さとうきびの屋台と、その白い石の台は架空）。"
             }
           ]
         },
