@@ -763,8 +763,10 @@ INCLUDE modules.ink
 変なの。パン屋さんに、舟のことで、まじめな返事しちゃった
 -> END
 
-// ───── 【宿・眠る前】ルクソールのクリアの後、まだスフィンクスのなぞなぞを解いていない夜（一度だけ。SCENE_PLAN 2章）。
-// 三度目の読みには、竜骨の写しの「フルン（窯）」と、なぞなぞの答えの両方が要る。彼女が最後の一行の話をして、スフィンクスの前のラシードを思い出させる。
+// ───── 【宿・眠る前】ルクソールのクリアの後、まだスフィンクスのなぞなぞを解いていない夜（一度だけ）。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
+// 三度目の読みには、竜骨の写しの「フルン（窯）」と、なぞなぞの答えの両方が要る。彼女は「捜査会議」と言って物を並べ、写しを手紙に当てて「窯」までは読む。
+// その前の字が、いちばん下のなぞの行と同じ書き方だと気づく。なぞの文を知っているのはラシードだけで、彼はスフィンクスの前でしか問わない（最初の夜）。
+// 終わりは、ギザへ行って、ラシードに、なぞを出させる、の好奇心。
 === eg_cairo_hotel_riddle_hint ===
 # scene
 # at: hotel cairo_hotel
@@ -774,32 +776,52 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator
-# photo: eg_album_c527 # photo_caption: 手紙と竜骨の写しを灯りの下に
-ロビーの長椅子で、{heroine_name}は手紙を灯りの下に広げていた。横に、手帳にはさんだ竜骨の写し。
+ロビーの長椅子の前の低い卓に、{heroine_name}が、店でも開くように物を並べていた。茶色くにじんだ手紙。竜骨の写しを挟んだ手帳。鉛筆。
+# speaker: heroine
+# emotion: teasing
+これより、捜査会議を始めます。助手さんの席は、そこ
+# speaker: narrator
+指さされたのは、長椅子の、彼女の隣だった。
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_hotel_riddle_hint_005
-まだ読めない、真ん中あたりの行。……にじんだ字の形が、竜骨の彫りに似てる気がするの。フルン。窯
-# speaker: heroine
-# voice: eg_cairo_hotel_riddle_hint_002
-でも、その前の言葉が読めない。いちばん下の、なぞなぞの行と同じ字に見えるんだけど
+見てて。写しを、手紙の真ん中の行に当てると……
 # speaker: narrator
-便せんのいちばん下。ナビーラのなぞなぞの行は、最初の夜から、茶色いにじみの中に沈んだままだ。
+竜骨の写しの灰色の線を、便せんのにじみの横に並べる。字の形だけが残っている所。曲がり方が、ぴたりと重なった。
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+フルン。……窯。ナビーラさん、手紙にも、同じ字を書いてたんだ
+# speaker: heroine
+# emotion: serious
+でも、その前の字が読めない。……この形、いちばん下の、なぞなぞの行と同じ書き方なの
+# speaker: narrator
+便せんのいちばん下。ナビーラのなぞの行は、最初の夜から、茶色いにじみの中に沈んだままだ。
+# speaker: heroine
+# emotion: teasing
+なぞの文を知ってるのは、ラシードさんだけ。……で、ラシードさんは、スフィンクスの前でしか問わない
+# speaker: heroine
+場所にうるさい人だよね。値段にも、うるさいけど
+# speaker: narrator
+彼女は手紙をたたみ、写しを手帳に戻して、鉛筆を耳にはさんだ。
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_hotel_riddle_hint_006
-なぞを覚えてるのは、ラシードさんだけ。……スフィンクスの前でなら問うてもいい、って言ってたよね
+決めた。ギザへ行こう。スフィンクスの前で、ラシードさんに、なぞを出させる
 # speaker: heroine
-# voice: eg_cairo_hotel_riddle_hint_004
-行ってみよう、ギザへ。なぞなぞが解けたら、この行も、きっと読める
+# reaction: heroine,teasing,music
+助手さん、明日は早起きね。……あの人、きっと、歩いて先に着いてるから
 -> END
 
-// ───── 【宿・眠る前】手紙の三度目の読み（DESIGN 5章「手紙の三度の読み」の3、6章「宿の夜」）。
+// ───── 【宿・眠る前】手紙の三度目の読み。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
 // ルクソールのクリア（竜骨の写し）と、スフィンクスのなぞなぞ（答えの手がかり eg_clue_cairo_aish）の両方の後に、一度だけ。
-// 読み方：竜骨の写しの彫りを、にじんだ字の横に並べると「フルン（窯）」と重なる。その前の字は、なぞなぞの行の最初の言葉「毎朝」と同じ書き方。
-// 一度つながると、残りが読める：「舟の腹から出た金は／毎朝／窯の腹から」。「入っている」ではなく「出た」。
-// ハーゼムは窯の種類を数え、三つ目に「パン」を言っても気づかない。彼女は灯りの消えた食堂を見る（推理クイズCの前に答えを言わない）。
-// ハーゼムの目が上り1へ行く（次の朝のすり替えの前触れ）。主人公の3択は、どれも彼女の判断を代わりに決めない。
+// 彼女は「捜査会議」を開く（なぞの手前の夜を見ていれば、二回目）。ハーゼムが厨房から茶のグラスを三つ持ってきて、
+// 支配人が、手紙のそばから茶を遠ざけ、天井の扇風機を止める（にじみの元は、ハーゼムのこぼした茶）。
+// 読み方：竜骨の写しの彫りが、にじんだ字の「フルン（窯）」と重なる。その前の字は、スフィンクスの前でラシードの紙から形のまま写した、
+// なぞの最初の言葉「毎朝」と同じ形。一度つながると、残りが読める：「舟の腹から出た金は／毎朝／窯の腹から」。「入っている」ではなく「出た」。
+// ハーゼムは、開けた十艘が空だったので「ぼくが開ける前に、誰かが出した」と考え、ラシード・アドリー・支配人の順に疑う。
+// 支配人を疑ったところで、彼女が順番（支配人が買ったのは、ハーゼムが開けて売った後）で崩す。
+// ハーゼムは窯の種類を指で数え、三本目の「パン」を素通りする。彼女は灯りの消えた食堂のパンの台を見るが、言わない（推理クイズCの前に答えを言わない）。
+// ハーゼムの目が上り1へ行く（縫ってある＝誰かが後から閉じた。次の朝のすり替えの前触れ）。最初の夜の「今、見たでしょ」「扇風機を見てた」を、
+// 支配人の「扇風機は、先ほど、お止めいたしました」で崩す。主人公の3択は、どれも彼女の判断を代わりに決めない。
+// 終わりは「明日の朝、確かめること」（食堂のパンと、ハーゼム）の好奇心。すり替えの場面の頭が、その二つを受ける。
 === eg_cairo_third_reading ===
 # scene
 # at: hotel cairo_hotel
@@ -810,49 +832,63 @@ INCLUDE modules.ink
 # on_done: set eg_letter_read_3
 # on_done: clue eg_clue_cairo_third_reading
 # person: eg_hazem
+# person: eg_cairo_hotel_manager
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator
-ロビーの扇風機の下で、{heroine_name}は手紙を広げていた。左に、竜骨の写し。右に、手帳に書き写したなぞなぞ。
+夜のロビー。{heroine_name}は長椅子の前の低い卓に、三つの物を並べていた。
 # speaker: narrator
-# photo: eg_album_c528 # photo_caption: 裏口から「サラーハは？　いない？　よし」
-裏口の戸が、細く開いた。
+茶色くにじんだ手紙。竜骨の写し。それから、スフィンクスの前で、ラシードの紙から形のまま一字ずつ写した、なぞの頁。
+{ cond("seen eg_cairo_hotel_riddle_hint"):
+    # speaker: heroine
+    # emotion: teasing
+    第二回、捜査会議です。……今日は、なぞの文が、ちゃんと手帳にあります
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    これより、捜査会議を始めます。助手さんの席は、そこ
+    # speaker: narrator
+    指さされたのは、長椅子の、彼女の隣だった。
+}
+# speaker: narrator
+厨房の戸が開いて、ハーゼムが出てきた。湯気の立つグラスを三つ、盆にのせている。
 # speaker: eg_hazem
-……サラーハは？　いない？　よし
+会議には、シャイがいるだろ。厨房に、知り合いがいるんだ
+# speaker: narrator
+盆が卓に下りる前に、支配人が音もなく現れた。グラスを三つとも、隣の卓へ移す。それから壁のつまみを回して、天井の扇風機を止めた。
+# speaker: eg_cairo_hotel_manager
+お手紙のそばに、お茶と風は置かないことにいたしましょう。……当館の決まりでございます
 # speaker: eg_hazem
-読めた？　ねえ、読めた？　ぼくの手紙
+いつから
+# speaker: eg_cairo_hotel_manager
+今から
 # speaker: heroine
-# emotion: teasing
-# voice: eg_cairo_third_reading_001
-預けたの、ハーゼムさんだよ。なくしそうだからって
+# reaction: heroine,teasing_big,music
+ふふっ。……この手紙がにじんだの、誰のお茶でしたっけ
 # speaker: eg_hazem
-なくしそうだった。現に、二回なくしかけた
+……ぼくの
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_third_reading_002
-見てて
+じゃあ、始めます。見てて
 # speaker: narrator
-# photo: eg_album_c529 # photo_caption: 写しと、にじんだ字
 彼女は竜骨の写しを、便せんの真ん中の行の横に並べた。茶色いにじみの中に、字の形だけが残っている所。
 # speaker: narrator
-写しの彫りと、にじんだ字。線の曲がり方が、ぴたりと重なった。
+写しの灰色の線と、にじんだ字。曲がり方が、ぴたりと重なった。
 # speaker: heroine
-# voice: eg_cairo_third_reading_003
 フルン。……窯
 # speaker: eg_hazem
-また窯だ
+また窯だ。竜骨にも窯、手紙にも窯
 # speaker: heroine
-# voice: eg_cairo_third_reading_004
-それから、その前の字。いちばん下の、なぞなぞの行と同じ書き方なの
+それから、その前の字。……こっちは、なぞのほう
 # speaker: narrator
-毎朝生まれ、毎朝食べられ、それでも毎朝帰ってくる。スフィンクスの前でラシードが唱えた、なぞの最初の言葉。
+彼女は手帳の頁を、便せんの横に並べた。毎朝生まれ、毎朝食べられ、それでも毎朝帰ってくる。その最初の言葉の、字の形。
 # speaker: narrator
-ナビーラの字の「毎朝」は、なぞの行と、真ん中の行と、二か所にあった。
+にじみの中にも、同じ形が沈んでいた。
 # speaker: heroine
-# voice: eg_cairo_third_reading_005
+# reaction: heroine,surprised_big,exclamation
 ……毎朝
 # speaker: narrator
-一度つながると、残りの字は、もう読めた。
+一つつながると、ほかの字も、するすると読めた。ただの染みに見えていた所が、急に、言葉の並びになる。
 # speaker: narrator
 # letter: letter
 舟の腹から出た金は
@@ -862,70 +898,135 @@ INCLUDE modules.ink
 窯の腹から
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_third_reading_006
 舟の腹から、出た金は。毎朝、窯の腹から
 # speaker: eg_hazem
-出た？
+……出た？
 # speaker: narrator
-# photo: eg_album_c530 # photo_caption: 「出た？」便せんをつかむ両手
-ハーゼムが、便せんを両手でつかんだ。
+ハーゼムが、便せんに鼻がつくほど顔を近づけた。支配人が、隣の卓のグラスを、もう一つ向こうの卓へ移した。
 # speaker: eg_hazem
-「出た」って書いてある？　入ってる、じゃなくて？　……誰かが、もう出したってことか
+入ってる、じゃなくて、出た？　……ぼくが開けた十艘は、どれも空だった。ってことは、ぼくが開ける前に、誰かが出したんだ
 # speaker: eg_hazem
-それに、窯ってなんだよ。焼き物の窯？　ガラスの窯？　パンの窯？　カイロに窯がいくつあると思ってるんだ、ばあちゃん
+誰だ。……ラシードさんか。いや、あの人は、値段の分しか取らない。アドリーか。いや、あいつは、売った客を帳面につけるだけだ
 # speaker: narrator
-# photo: eg_album_c531 # photo_caption: 三本目の指を素通り
-彼は指を折って窯の種類を数えた。三本目で、何も気づかずに、次の指へ行った。
+ハーゼムの目が、ゆっくりと帳場のほうへ向いた。
+# speaker: eg_hazem
+……支配人さん。先月、上りの舟を一艘、買ったよね
+# speaker: eg_cairo_hotel_manager
+お客さま。……当館のロビーは、取り調べの会場でもございません
 # speaker: narrator
-# photo: eg_album_c532 # photo_caption: 灯りの消えた食堂の、パンの台
-{heroine_name}は、黙って食堂のほうを見ていた。灯りの消えた食堂の、朝にパンの籠が置かれる台を。
+支配人の声は、ほとんど泣きそうだった。{heroine_name}が、手帳で口もとを隠した。肩が震えている。
 # speaker: heroine
-# voice: eg_cairo_third_reading_007
+# emotion: teasing
+はい、そこまで。支配人さんがアドリーさんのお店で買ったのは、ハーゼムさんが開けて、売った後。……順番が、合いません
+# speaker: eg_hazem
+……あ
+# speaker: eg_cairo_hotel_manager
+恐れ入ります。……お客さまのほうが、よほど探偵でいらっしゃる
+# speaker: eg_hazem
+じゃあ、窯のほうだ。窯って、なんだよ。カイロに窯がいくつあると思ってるんだ、ばあちゃん
+# speaker: narrator
+彼は指を折って数えはじめた。
+# speaker: eg_hazem
+焼き物の窯。ガラスの窯。パンの窯。炭焼きの窯。レンガの窯……
+# speaker: narrator
+三本目の指を、何も気づかずに通りすぎて、四本目、五本目へ行った。
+# speaker: narrator
+{heroine_name}は、黙って、ロビーの奥を見ていた。灯りの消えた食堂。毎朝、焼きたての籠が置かれる台。
+{ cond("seen eg_cairo_bread_1"):
+    # speaker: narrator
+    舳先の目の印を押したパンが、毎朝、あそこに来る。
+}
+# speaker: heroine
+# emotion: serious
 ……毎朝、窯の腹から
 # speaker: eg_hazem
-待てよ。上り1は、ぼくは開けてない。腹の板が縫いつけてあって、開かなかったんだ
-# speaker: narrator
-# photo: eg_album_c533 # photo_caption: 舟へ行って、それた目
-ハーゼムの目が、彼女の膝の上の舟へ行った。それから、すぐにそれた。
+なに？　何か分かった？
+# speaker: heroine
+# emotion: teasing
+まだ、言わない。探偵は、確かめてから言うものだもの
 # speaker: eg_hazem
-……なんでもない。今のは、なんでもない
-* [「開けるかどうかは、彼女が決める」と言う # option: her_decision]
+……開けてない舟は、二艘だけなんだ。上り6と
+# speaker: narrator
+ハーゼムの目が、卓の端の、白い帆の舟へ行った。{heroine_name}の舟。腹の板が、細い縄で縫いつけてある。
+# speaker: eg_hazem
+縫ってあるってことは。……誰かが、あとから閉じたってことだよな
+# speaker: narrator
+それから、急に、天井へ行った。
+# speaker: heroine
+# emotion: teasing
+……今、見たでしょ
+# speaker: eg_hazem
+扇風機を見てた
+# speaker: eg_cairo_hotel_manager
+扇風機は、先ほど、お止めいたしました
+# speaker: narrator
+天井の羽根は、一枚も動いていなかった。
+# speaker: eg_hazem
+……止まってる扇風機を、見てた
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+カイロ一の、止まってる扇風機
+# speaker: narrator
+彼女は笑って、それでも舟を、卓の端から、自分の膝の上へ移した。
+* [「何を考えてるのか、言ってみて」とハーゼムに聞く # option: ask_hazem]
+    # speaker: eg_hazem
+    金のことだよ。……金に決まってる。今月の末までに、いるんだ
+    # speaker: narrator
+    言い切った声が、少しだけ細かった。
+    # speaker: heroine
+    # emotion: serious
+    ……うん。それは、知ってる
+* [「探偵さん、次の手は？」と彼女に聞く # option: next_move]
+    # rel: spark +1
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    助手さんが、それを聞くのは早いです。……でも、ちょっとだけ教えてあげる
+    # speaker: heroine
+    # emotion: smile
+    明日の朝、いちばんに食堂へ行くの。そこから先は、まだ内緒
+* [「その舟は、君の膝の上がいちばん安全だ」と言う # option: keep_close]
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_third_reading_008
-    うん。……ありがとう。今日は、まだ決めない
-* [「本当は、何を探してるんだ」とハーゼムに聞く # option: ask_hazem]
-    # speaker: eg_hazem
-    金だよ。……金に決まってる。今月の末までに
-    # speaker: narrator
-    言い切った声が、少しだけ細かった。
-* [彼女が手紙をたたむのを、手伝う # option: fold_letter]
-    # rel: affection +1
-    # speaker: heroine
-    # voice: eg_cairo_third_reading_009
-    ありがと。……ハーゼムさん、これ、もう少し、わたしが預かってていい？
-    # speaker: eg_hazem
-    いいよ。ぼくが持つと、また、お茶をこぼす
+    うん。今夜は、枕の横に寝かせる。……開けるかどうかは、わたしが決めるから
 -
 # speaker: narrator
-# photo: eg_album_c535 # photo_caption: 裏口で、一度だけ振り返る
-ハーゼムは、来たときと同じ裏口から帰っていった。戸が閉まる前に、一度だけ振り返った。舟のほうを。
+ハーゼムは立ち上がって、隣の卓の、すっかり冷めたシャイを、一息に飲んだ。三つとも。
+# speaker: eg_hazem
+……ぬるい。じゃ、ぼくは帰る。会議、おつかれ
+# speaker: narrator
+戸口で、一度だけ振り返った。彼女の膝の上の舟のほうを。
 # speaker: heroine
-# emotion: worried
-# voice: eg_cairo_third_reading_010
-今の顔。……ちょっと、いやな感じがした
+# emotion: serious
+……今の、見た？
+# speaker: narrator
+彼女は、閉まった戸を、しばらく見ていた。それから、手帳の新しい頁を開いて、鉛筆で書いた。
+# speaker: narrator
+# letter: note
+明日の朝、確かめること。
+# letter: note
+一、食堂のパン。
+# letter: note
+二、ハーゼムさん。
 # speaker: heroine
-# voice: eg_cairo_third_reading_012
-ううん。疲れてるだけだよね。サラーハさんに返す約束、今月の末だもん
+# reaction: heroine,teasing,music
+助手さん。明日は、早起きね
 -> END
 
-// ───── 【宿・起きた後】ハーゼムのすり替え（DESIGN 6章、SCENE_PLAN 2章・7章）。三度目の読みの次の朝（+7。パンの朝の後）。
-// 借金に追われたハーゼムが、茶をこぼした騒ぎの間に、上り1を偽の舟とすり替える。彼女は帆の綱の結び目で見抜く（偽の舟は固結び。
-// 舳先の目は、ゆうべハーゼムが描いたばかりで、絵の具が指に移る）。「今の、少し悲しかった」（バイブル「傷ついたとき」）。
-// それでも、謝る機会を彼に自分から渡す。主人公の受け方（彼女に任せる／一緒に待つ／ハーゼムに怒る）は、どれでも話が進み、
-// フラグ（eg_cairo_swap_her_call・_together・_angry）をエピローグのハーゼムの一言が読む。
+// ───── 【宿・起きた後】ハーゼムのすり替え。三度目の読みの次の朝（+7。パンの朝の後）。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
+// 頭は、ゆうべの「確かめること」を受ける。一つ目：朝いちばんの食堂で、パンの印と舟の舳先の目を見比べる（パン1を見ていれば）。二つ目：ハーゼムが来る。
+// ハーゼムが、アイロンをかけ直したシャツで来て、シャイのグラスを倒す。今度だけは、わざと。騒ぎの間に、上り1を、ハーン・ハリーリの土産の舟とすり替える。
+// 彼女は帆の綱の結び目で見抜く（偽の舟は固結び。舳先の目は、ゆうべハーゼムが描いたばかりで、絵の具が指に移る）。
+// 「……今の、少し悲しかった」（バイブル「傷ついたとき」。2026-12-13 のユーザーの答えで残す）。すぐには許さず、謝る機会を、彼に自分から渡す。
+// 主人公の受け方（彼女に任せる／一緒に待つ／ハーゼムに怒る）は、どれでも話が進み、フラグ（eg_cairo_swap_her_call・_together・_angry）を
+// カイロのエピローグのハーゼムの一言が読む（任せる＝先に言わせてくれた、待つ＝二人で待ってくれた、怒る＝怒鳴ってもらった）。
+// ハーゼムの芯「頼んで、断られるのが、こわかった」。彼女の返し「断るかもしれない。でも、頼まれないほうが、もっといや」。
+// 罰：彼女が今日の名刺の「カイロ一の」に二本線を引いて（ナビーラが刷った名刺を直したのと同じ）、「カイロ一の、お茶こぼし」と書き足す。
+// 今日一日、その名刺で案内して、配ること。カルナックを終えていれば、ハーゼムは「（自称）より、ひどい」。二人で笑う。
+// ファルーカのデートを終えていれば、石の舟の競争（ホルスは木の舟に色を塗って石に見せ、浮いた）で彼女がからかう。終えていなければ、絵の具の一言だけ。
 // 終わりに、支配人がラシードの伝言を渡す（ギザのフィナーレの入口。フィナーレの地図の条件はこの場面を見たこと）。
+// 支配人は宿の舟を一晩貸すことになり、「一晩だけ」を三度言う（ギザのフィナーレのラシード「一晩だけです、と三度言った」）。
+// ハーゼムは、罰の名刺の一枚目を、支配人の胸のポケットに差す。支配人「……よく、存じております」。
 === eg_cairo_hazem_swap ===
 # scene
 # at: hotel cairo_hotel
@@ -936,25 +1037,37 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator
-朝の食堂の、窓際の席。{heroine_name}は、パンの皿の横に、白い帆の舟を置いていた。
+朝いちばんの食堂。窓際の席で、{heroine_name}は、パンの皿の横に、白い帆の舟を置いていた。
+{ cond("seen eg_cairo_bread_1"):
+    # speaker: narrator
+    パンの表の、舳先の目の印。舟の舳先に描かれた、目。彼女は二つを、交互に、長いこと見比べていた。
+    # speaker: heroine
+    # emotion: serious
+    確かめること、一つ目。……やっぱり、同じ目
+}
 # speaker: narrator
-# photo: eg_album_c536 # photo_caption: アイロンをかけ直したシャツ
-そこへ、ハーゼムが来た。シャツに、アイロンがかけ直してある。初めて会った日と同じくらい、ぴんとしていた。
+食堂の戸が開いて、ハーゼムが入ってきた。シャツに、アイロンがかけ直してある。初めて会った日と同じくらい、ぴんとしていた。
+# speaker: heroine
+# emotion: teasing
+確かめること、二つ目。……向こうから来た
 # speaker: eg_hazem
 おはよう！　朝ごはん、おごらせて。……宿代に入ってるのは知ってる。気持ちの上で
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_hazem_swap_001
-気持ちの上で、ごちそうさま
+じゃあ、気持ちの上で、いただきます
 # speaker: narrator
-ハーゼムは向かいに座ってシャイを頼み、届いたグラスを、すぐに倒した。
+ハーゼムは、向かいではなく、舟のある側の椅子に座った。シャイを頼み、届いたグラスを、すぐに倒した。
 # speaker: eg_hazem
-わっ……ごめん！　手が……
+わっ……ごめん！
 # speaker: narrator
-# photo: eg_album_c537 # photo_caption: 「拭く、拭く」
-熱い茶が、卓の上に広がった。{heroine_name}が布巾を取りに立ち、ハーゼムが「拭く、拭く」と卓に覆いかぶさる。
+熱い茶が、卓の上に広がった。{heroine_name}は、とっさに舟ではなく、手紙を挟んだ手帳のほうをつかんで立ち上がった。
+# speaker: eg_cairo_hotel_manager
+お手紙は！
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+無事です！
 # speaker: narrator
-騒ぎは、一分もかからずに片づいた。
+支配人が布巾を何枚も抱えて走ってくる。ハーゼムが「拭く、拭く」と卓に覆いかぶさる。騒ぎは、一分もかからずに片づいた。
 # speaker: eg_hazem
 じゃ、ぼく、今日は急ぐから！　ほんとに、ごめん
 # speaker: narrator
@@ -965,17 +1078,14 @@ INCLUDE modules.ink
 指が、止まった。
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_hazem_swap_002
 ……結び目が、違う
 # speaker: narrator
 帆の綱の端が、ただの固結びだった。舳先の目をなでた指先に、乾ききっていない黒い絵の具が、うっすら移っている。
 # speaker: narrator
-# photo: eg_album_c539 # photo_caption: 振り返らない背中
 戸口で、ハーゼムの足が止まっていた。振り返らない背中。
 # speaker: heroine
 # emotion: serious
 # quiet: line
-# voice: eg_cairo_hazem_swap_003
 ……今の、少し悲しかった
 # speaker: narrator
 彼女は、こちらを見た。それから、戸口の背中を見た。
@@ -983,10 +1093,9 @@ INCLUDE modules.ink
     # set: eg_cairo_swap_her_call
     # rel: trust +1
     # speaker: heroine
-    # voice: eg_cairo_hazem_swap_004
     うん。……ありがとう
     # speaker: heroine
-    # voice: eg_cairo_hazem_swap_005
+    # emotion: serious
     ハーゼムさん。返して、って言う前に。……ハーゼムさんから、言うことない？
 * [彼女の隣に立って、一緒に戸口を見る # option: together]
     # set: eg_cairo_swap_together
@@ -994,18 +1103,16 @@ INCLUDE modules.ink
     # speaker: narrator
     並んで立つと、彼女の肩から、少しだけ力が抜けた。
     # speaker: heroine
-    # voice: eg_cairo_hazem_swap_006
+    # emotion: serious
     ハーゼムさん。……わたしたち、待ってるから。ハーゼムさんの口から、聞きたい
 * [「ハーゼム、返せ」と声を上げる # option: angry]
     # set: eg_cairo_swap_angry
     # speaker: narrator
-    思ったより大きな声が出た。食堂の客が、何人かこちらを見た。
+    思ったより大きな声が出た。食堂の客が、何人かこちらを見た。帳場の奥で、支配人が布巾を取り落とした。
     # speaker: heroine
     # emotion: serious
-    # voice: eg_cairo_hazem_swap_007
-    待って。……怒ってくれて、ありがとう。でも、先に、ハーゼムさんの口から聞きたいの
+    ……怒ってくれて、ありがとう。でも、先に、ハーゼムさんの口から聞きたいの
     # speaker: heroine
-    # voice: eg_cairo_hazem_swap_008
     ハーゼムさん。返して、って言う前に。……言うこと、ない？
 -
 # speaker: narrator
@@ -1013,36 +1120,91 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 ……ごめん
 # speaker: eg_hazem
-ハーン・ハリーリの土産物屋で、似たのを買った。目は、ゆうべ、ぼくが描いた。……絵の具、まだ乾いてなかったんだ
+ハーン・ハリーリの土産物屋で、いちばん似てるのを買った。目は、ゆうべ、ぼくが描いた。……絵の具が、乾かなかった
+# speaker: eg_hazem
+お茶は、わざとこぼした。……わざとこぼしたのは、生まれて初めてだ
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_hazem_swap_009
-どうして
+……どうして
 # speaker: eg_hazem
-今月の末なんだ。サラーハとの約束の日。……上り1の腹だけ、ぼくには、ほどけなかった
+ゆうべ、「出た金」って読んだだろ。出た金が、どこかへ入ったなら。……縫って閉じてある舟の中だと思った
 # speaker: eg_hazem
-開けて、金があれば助かる。なかったら、それでおしまいにできる
+開けて、金があれば、今月の末に間に合う。なかったら、それで、おしまいにできる
+# speaker: heroine
+わたしに、頼めばよかったのに
 # speaker: eg_hazem
-きみに頼めばよかった。頼んで、断られるのが、こわかった
+頼んで、断られるのが、こわかった
 # speaker: narrator
-# photo: eg_album_c542 # photo_caption: 卓に戻った本物
 ハーゼムは、本物の舟を卓の上に置いた。彼女の手の届く所に、そっと。
-# speaker: eg_hazem
-ばあちゃんが、なんでこの一艘だけ縫いつけたのか、知りたかったんだ。……金のためだけじゃなくて、たぶん
 # speaker: narrator
-# photo: eg_album_c543 # photo_caption: 偽の舟を、ハーゼムの手に
-{heroine_name}は舟を取って、結び目を確かめた。それから、偽の舟を、ハーゼムの手に返した。
-# speaker: heroine
-# voice: eg_cairo_hazem_swap_010
-これは、ハーゼムさんの。目、上手に描けてるよ。……乾くまで、触らないほうがいいけど
+{heroine_name}は舟を取って、帆の綱の結び目を確かめた。それから、腹の縫い目を、指で一目ずつなぞった。
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_hazem_swap_011
-開けるかどうかは、わたしが決める。……でも、開けるときは、ハーゼムさんにも、そばにいてほしい
+断るかもしれないよ。今だって、たぶん、断る
+# speaker: heroine
+でも、頼まれないほうが、もっといや。……黙って持っていかれたら、断ることも、できないもの
+# speaker: eg_hazem
+……うん
+# speaker: heroine
+開けるかどうかは、わたしが決める。……でも、開けるときは、ハーゼムさんにも、そばにいてほしい。ナビーラさんの孫なんだから
 # speaker: eg_hazem
 ……うん
 # speaker: narrator
-支配人が、たたんだ紙を一枚持って、食堂の戸口に立っていた。騒ぎが終わるのを、待っていたらしい。
+彼女は、偽の舟を拾い上げて、ハーゼムの手に返した。
+{ cond("done eg_cairo_date_nile_felucca"):
+    # speaker: heroine
+    # emotion: teasing
+    ファルーカの船頭さんに聞いたの。神さまの、石の舟の競争。……ホルスは、木の舟に色を塗って、石の舟に見せて、勝ったんだって
+    # speaker: eg_hazem
+    ずるいな、ホルス。……ぼくと同じだ
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    ううん。ホルスは、ちゃんと乾かしてから、川に出したと思う
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    これは、ハーゼムさんの。目、上手に描けてるよ。……今度描くときは、乾かしてから持ってきてね
+}
+# speaker: heroine
+# emotion: teasing
+それと。……罰は、受けてもらいます
+# speaker: eg_hazem
+罰
+# speaker: heroine
+名刺、出して。今日の
+# speaker: narrator
+ハーゼムは、胸のポケットから、今朝書いたばかりの名刺を出した。手書きの「カイロ一の」。インクが、まだ少し光っている。
+# speaker: narrator
+{heroine_name}は手帳の鉛筆で、その「カイロ一の」に、二本の線を、まっすぐに引いた。
+# speaker: eg_hazem
+……ばあちゃん！
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+まだ、あります
+# speaker: narrator
+線の上に、小さく書き足す。
+# speaker: narrator
+# letter: note
+カイロ一の、お茶こぼし
+# speaker: heroine
+# emotion: teasing
+今日一日、この名刺で案内すること。配るのも、これ
+{ cond("done eg_luxor_main_karnak_battle"):
+    # speaker: eg_hazem
+    「（自称）」より、ひどい……
+    # speaker: heroine
+    # emotion: teasing
+    （自称）は、自分で写さなかったでしょう。だから、代わりに、わたしが書いたの
+- else:
+    # speaker: eg_hazem
+    ……ひどい。ばあちゃんより、ひどい
+}
+# speaker: eg_hazem
+……でも、これは、ほんとにカイロ一だ。ゆうべも、今朝も、こぼした
+# speaker: narrator
+ハーゼムが、先にふき出した。{heroine_name}も、こらえきれずに笑った。笑いながら、目の端を、指の背でぬぐった。
+# speaker: narrator
+食堂の戸口に、支配人が、たたんだ紙を一枚持って立っていた。騒ぎが終わるのを、待っていたらしい。
 # speaker: eg_cairo_hotel_manager
 ラシード様から、ご伝言でございます。今朝、歩いてお見えになりまして
 # speaker: narrator
@@ -1052,11 +1214,30 @@ INCLUDE modules.ink
 開けるなら、全部の前で。
 # letter: note
 ラシード
+# speaker: heroine
+# emotion: serious
+……全部の前で。うん。それが、いい
+# speaker: eg_hazem
+でも、ラシードさん、なんで、ぼくらが開けたがってるって知ってるんだ
 # speaker: eg_cairo_hotel_manager
-それから……当館の舟を、一晩、お貸しすることになりました。……一晩だけで、ございます
+さあ。……ゆうべの会議は、たいへんお声が大きゅうございましたので
+# speaker: eg_cairo_hotel_manager
+それから、当館の舟も並べたいと仰せで。……一晩だけ、お貸しすることになりました
+# speaker: eg_cairo_hotel_manager
+一晩だけで、ございます
+# speaker: heroine
+# emotion: smile
+はい。一晩だけ
+# speaker: eg_cairo_hotel_manager
+……一晩だけで、ございますよ
 # speaker: narrator
-# photo: eg_album_c544 # photo_caption: 「一晩だけで、ございます」
-支配人の声は、やはり、少し泣きそうだった。
+三度目は、ほとんど泣きそうな声だった。ハーゼムが、罰の名刺を、支配人の胸のポケットに差しこんだ。
+# speaker: eg_hazem
+舟は、ちゃんと返すから。……配る一枚目は、支配人さんに
+# speaker: narrator
+支配人は、胸の名刺を抜いて、読んだ。
+# speaker: eg_cairo_hotel_manager
+……よく、存じております
 -> END
 
 // ───── 【宿・起きた後】告白のデート（ナイルのファルーカ）で「少しだけ、待ってて」と言われた後、宿で一度眠った朝。

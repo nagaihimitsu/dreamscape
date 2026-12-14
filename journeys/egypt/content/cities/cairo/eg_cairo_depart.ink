@@ -1436,10 +1436,12 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 南に着いたら、起こしてね。……今度は、わたしが先に起きるかもしれないけど
 -> END
 
-// 【カイロへ戻った朝】ルクソールをクリアして、初めてカイロへ戻った朝。一度だけ（DESIGN 6章「帰りの最初の朝」）。
-// 北行きの夜行を降りて宿に戻ると、支配人が迎え、ちょうどサイードのパンが届く。ヒロイン「おかえり、って言われた気がする」。
-// ルクソールの宿のパンに印がなかったことを、彼女が自分から言う（ルクソールの宿の最初の朝の場面を見ていれば）。
-// パン1（サイードの最初の朝）を見ていなければ、サイードは出さない（パン1が次の朝に初めての顔で流れるので）。パン2の前なら呼び名（# unnamed）。
+// 【カイロへ戻った朝】ルクソールをクリアして、初めてカイロへ戻った朝。一度だけ。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
+// 支配人は、ロビーが静かだった数日を「静かすぎて、少し、さびしゅうございました」と白状しかけて、取り消す。彼女は棚の舟（上り4）にも、ただいまを言う。
+// パン1を見ていれば、サイードが来る（見ていなければ、パン1が次の朝に初めての顔で流れるので、出さない）。パン2の前なら呼び名（# unnamed）。
+// ルクソールの宿の最初の朝を見ていれば、彼女は太陽のパンを一枚ナプキンに包んで持ち帰っていて、サイードに見せる。
+// サイードの決まり（冷めたら昨日のパン。パン1）で「昨日のパンだ」「おととい、です」。彼は端をちぎって食べ、「いい種だ」とだけ言う。
+// サイードは自分の話をしない（推理クイズCまで黙っている）。ベルを、いつもは一度のところ、二度鳴らす。支配人の訳は「お帰りなさいませ」。
 === eg_cairo_return_morning ===
 # scene
 # at: arrive cairo
@@ -1450,24 +1452,141 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator
-北行きの夜行を降りて宿に戻ると、ロビーの扇風機が、出たときと同じ速さで回っていた。
+北行きの夜行を降りて、まだ眠っている大通りを抜け、宿の扉を押した。
+# speaker: narrator
+ロビーの扇風機が、出かけた朝と同じ速さで回っていた。帳場の後ろの棚には、白い帆の舟。
 # speaker: eg_cairo_hotel_manager
-お帰りなさいませ。お部屋は、そのままにしてございます。……ロビーは、静かでございます。今のところ
+お帰りなさいませ。お部屋は、そのままにしてございます
+# speaker: eg_cairo_hotel_manager
+お留守のあいだ、ロビーは、たいへん静かでございました
 # speaker: heroine
-# reaction: heroine,shy,sweat
-# voice: eg_cairo_return_morning_001
-ただいま、って言いそうになっちゃった
+# emotion: teasing
+よかったですね。競りも、柱の陰の人も、なしで
+# speaker: eg_cairo_hotel_manager
+はい。……静かすぎて、少し、さびしゅうございました
+# speaker: heroine
+# reaction: heroine,surprised,question
+……今、なんて？
+# speaker: eg_cairo_hotel_manager
+いえ。今のは、聞かなかったことに
+# speaker: narrator
+{heroine_name}は、棚の舟の前で立ち止まった。胸のバッグから自分の舟を出して、隣に並べるように持ち上げる。
+# speaker: heroine
+# emotion: smile
+ただいま。……南で、あなたの兄弟に会ってきたよ。帆を上げた舟にも、帆を下ろした舟にも
+# speaker: eg_cairo_hotel_manager
+当館の舟に、ご挨拶を。……恐れ入ります
+# speaker: narrator
+支配人は、棚の舟の向きを、ほんの少しだけ直した。兄弟の話を聞くのに、きちんとした顔をさせておきたい、とでもいうように。
 { cond("seen eg_cairo_bread_1"):
     -> bread
-- else:
-    # speaker: narrator
-    # photo: eg_album_c524 # photo_caption: 食堂からの焼きたての匂い
-    食堂のほうから、焼きたての匂いがした。誰かが、もうパンを届けていったらしい。
+}
+# speaker: narrator
+食堂のほうから、焼きたての匂いがした。誰かが、もうパンを届けていったらしい。
+# speaker: heroine
+# emotion: happy
+いい匂い。……明日の朝は、早起きして、いちばんに食堂へ行こう
+-> END
+= bread
+# speaker: narrator
+表で、自転車のベルが鳴った。戸口に、大きな籠を下ろす、日焼けした背中。
+{ cond("seen eg_cairo_bread_2"):
     # speaker: heroine
-    # emotion: smile
-    # voice: eg_cairo_return_morning_005
-    いい匂い。……カイロの朝の匂いって、これなんだ
-    -> END
+    # emotion: happy
+    サイードさん！　ただいま……じゃなくて、おはようございます
+- else:
+    # speaker: heroine
+    # emotion: happy
+    パン屋さん！　ただいま……じゃなくて、おはようございます
+}
+{ cond("seen eg_luxor_hotel_first_morning"):
+    -> sun_bread
+}
+# speaker: narrator
+男は、彼女の顔を見て、ほんの少しだけ目を細めた。それから、籠のいちばん上の一枚を、黙って彼女の手にのせた。
+# speaker: narrator
+表に、舳先の目の印。
+-> bell
+= sun_bread
+# speaker: narrator
+{heroine_name}は、鞄の底から、ナプキンの包みを出した。
+# speaker: heroine
+# emotion: teasing
+おみやげです。ルクソールの宿の、太陽のパン。……夜行で、ずっと抱いて帰ってきたの
+# speaker: narrator
+包みが開くと、厚い丸いパンが出てきた。縁に、針の切れ目がぐるりと並んでいる。男は、それを見下ろした。
+{ cond("seen eg_cairo_bread_2"):
+    # speaker: eg_said_baker
+    ……昨日のパンだ
+- else:
+    # speaker: eg_said_baker
+    # unnamed
+    ……昨日のパンだ
+}
+# speaker: heroine
+# emotion: teasing_big
+おととい、です
+# speaker: narrator
+男の眉が、もう一段、寄った。
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+冷めたら昨日のパン、なんですよね。知ってます。……でも、カイロのパン屋さんに、どうしても見せたくて
+# speaker: narrator
+男はパンを受け取って、表を見て、裏を見て、縁の切れ目を親指でなぞった。それから、端を少しちぎって、口に入れた。
+# speaker: narrator
+長いこと、噛んでいた。
+{ cond("seen eg_cairo_bread_2"):
+    # speaker: eg_said_baker
+    ……いい種だ
+- else:
+    # speaker: eg_said_baker
+    # unnamed
+    ……いい種だ
+}
+# speaker: heroine
+# reaction: heroine,happy,music
+でしょう。ほんのり、すっぱいの
+# speaker: heroine
+# emotion: smile
+でも、印がなかったんです。どのパンにも。……毎朝、つい探しちゃった
+# speaker: narrator
+男は、太陽のパンをナプキンに包み直して、籠の脇に差した。代わりに、籠のいちばん上の一枚を、彼女の手にのせた。
+# speaker: narrator
+表に、舳先の目の印。
+{ cond("seen eg_cairo_bread_2"):
+    # speaker: eg_said_baker
+    印は、うちのだけだ
+- else:
+    # speaker: eg_said_baker
+    # unnamed
+    印は、うちのだけだ
+}
+# speaker: heroine
+# reaction: heroine,surprised,question
+……あれ。おとといのパン、持っていっちゃうんですか
+# speaker: narrator
+返事はなかった。
+-> bell
+= bell
+# speaker: narrator
+男は自転車にまたがった。角を曲がる前に、ベルが、もう一度鳴った。
+# speaker: eg_cairo_hotel_manager
+……おや
+# speaker: heroine
+# reaction: heroine,surprised,question
+どうかしました？
+# speaker: eg_cairo_hotel_manager
+あの方は、毎朝、来たときに一度しか鳴らしません。……二度目は、初めてでございます
+# speaker: heroine
+二度目は、どういう意味なんですか
+# speaker: eg_cairo_hotel_manager
+さあ。……当館では、「お帰りなさいませ」と訳しておきます
+# speaker: narrator
+{heroine_name}は、焼きたての一枚を両手で持ったまま、しばらく戸口を見ていた。
+# speaker: heroine
+# reaction: heroine,shy,blush
+……ただいま
+-> END
 }
 = bread
 # speaker: narrator
