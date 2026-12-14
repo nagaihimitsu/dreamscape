@@ -27,7 +27,7 @@ dialog.offline-play {
 }
 .offline-answers .modal-answers {
   margin-top: 0;
-  grid-auto-rows: minmax(56px, auto);
+  grid-auto-rows: minmax(var(--ds-press-large), auto);
 }
 /* A row: a journey (or the kept journeys' newer build) under its heading, its state line, its buttons. */
 .offline-row {

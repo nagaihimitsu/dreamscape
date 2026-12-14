@@ -350,7 +350,7 @@
   left: 50%;
   width: 7px;
   height: 7px;
-  margin-left: -4px;
+  margin-left: calc(-1 * var(--ds-space-1));
   border-top: var(--ds-edge) solid currentColor;
   border-left: var(--ds-edge) solid currentColor;
   transform: rotate(45deg);
@@ -670,9 +670,7 @@
   min-height: var(--ds-press);
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-4);
-  font-size: var(--ds-text-body);
   font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
 }
 .place-card-go > span { min-width: 0; overflow-wrap: anywhere; }
 .place-card-go-cost { margin-left: auto; font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); }

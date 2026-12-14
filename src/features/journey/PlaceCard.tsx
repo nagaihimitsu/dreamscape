@@ -31,6 +31,11 @@ import { t } from "../../i18n";
  * The name of a card under the row (visible, or for readers only where the chosen row right above names it). No
  * selected mark before it (user decision 2026-11-11): the chosen card and the map already show the choice.
  */
+/**
+ * A card's pane: on the page a pane of glass over the city's picture; in the expanded map (the one place its name is a
+ * visible heading) none, its words lying on the dialog's own glass (place-map.css .travel-map-selection).
+ */
+export const cardPane = (heading: boolean) => (heading ? "" : " ds-glass ds-pane is-feathered");
 function CardName({ id, name, heading }: { id: string; name: string; heading: boolean }) {
   return <h2 id={id} className={heading ? "place-card-name" : "sr-only"}><FitText text={name} /></h2>;
 }
@@ -80,7 +85,7 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
   const events = entry.events.map((choice) => <PlaceEvent key={choice.event.id} game={game} placeId={place.id} choice={choice} several={several}
     chosen={choice.event.id === chosen} onChoose={() => onPlan({ eventId: choice.event.id })}
     way={{ isCurrent, selected, api, scope, picked: plan.mode, onPick: (mode) => onPlan({ mode }), quietGo, go }} />);
-  return <section className={`place-card ds-glass ds-pane is-feathered${entry.available ? "" : " is-unavailable"}`} data-testid="place-card" data-place-id={place.id}
+  return <section className={`place-card${cardPane(heading)}${entry.available ? "" : " is-unavailable"}`} data-testid="place-card" data-place-id={place.id}
     data-armed={selected && api.armed ? "true" : undefined} aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={name} heading={heading} />
     {place.descriptionJa && <p className="place-card-hook">{place.descriptionJa}</p>}
@@ -354,7 +359,7 @@ export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", h
   const way = chooseSleepWay(options, picked);
   const chosenKey = way && sleepWayKey(way.route);
   const cost = (route: SleepOption["route"]) => `${aboutMinutes(route.minutes)} · ${formatMoneyForCity(cityId, route.cost)}`;
-  return <section className="place-card ds-glass ds-pane is-feathered" data-testid="stay-card" data-armed={selected && api.armed ? "true" : undefined} aria-labelledby={`${id}-name`}>
+  return <section className={`place-card${cardPane(heading)}`} data-testid="stay-card" data-armed={selected && api.armed ? "true" : undefined} aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={t("ホテル")} heading={heading} />
     <div className="place-card-event">
       <h3 className="place-card-event-title">{t("休む")}</h3>
@@ -408,7 +413,7 @@ export function WaitCard({ game, options, wait, onPick, onAgain, onWait, heading
 }) {
   const id = useId();
   const chosenKey = wait && waitKey(wait);
-  return <section className="place-card ds-glass ds-pane is-feathered" data-testid="wait-card" aria-labelledby={`${id}-name`}>
+  return <section className={`place-card${cardPane(heading)}`} data-testid="wait-card" aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={t("待機")} heading={heading} />
     <p className="place-card-hook">{t("今いる場所で時間を進めます。")}</p>
     <div className="place-card-ways">
@@ -432,7 +437,7 @@ export function WaitCard({ game, options, wait, onPick, onAgain, onWait, heading
  */
 export function LockedCard({ hintJa, heading = true }: { hintJa: string; heading?: boolean }) {
   const id = useId();
-  return <section className="place-card place-card-locked ds-glass ds-pane is-feathered" data-testid="locked-card" aria-labelledby={`${id}-name`}>
+  return <section className={`place-card place-card-locked${cardPane(heading)}`} data-testid="locked-card" aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={t("まだ行けません")} heading={heading} />
     <p className="place-card-hook">{hintJa}</p>
   </section>;
@@ -445,7 +450,7 @@ export function TourCard({ game, onBook, onCancel, heading = true }: {
   heading?: boolean;
 }) {
   const id = useId();
-  return <section className="place-card ds-glass ds-pane is-feathered" data-testid="tour-card" aria-labelledby={`${id}-name`}>
+  return <section className={`place-card${cardPane(heading)}`} data-testid="tour-card" aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={t("ツアー")} heading={heading} />
     <p className="place-card-hook">{t("明日の朝9:00にホテルを出る日帰りのツアーです。")}</p>
     <TravelTours game={game} onBook={onBook} onCancel={onCancel} />

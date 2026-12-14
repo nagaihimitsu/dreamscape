@@ -8,13 +8,7 @@ dialog.modal.clue-notebook {
      .modal). */
   height: 880px;
 }
-/* The notebook's title bar (ModalTitle): a fixed row of the notebook's column. */
-.clue-notebook .cluebook-header {
-  position: static;
-  flex-shrink: 0;
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
-}
+/* The notebook's title bar (ModalTitle) is the dialog of rows' band (styles.css .modal.is-framed > .modal-title-bar). */
 .clue-notebook .cluebook-header h2 {
   font-size: var(--ds-text-heading);
   line-height: var(--ds-leading-tight);
@@ -149,7 +143,6 @@ dialog.modal.clue-notebook {
 @media (max-width: 480px) {
   /* On a phone the clue book is a sheet from the screen's foot. */
   dialog.modal.clue-notebook {
-    width: 100%;
     max-width: 100%;
     height: 96dvh;
     max-height: 96dvh;

@@ -142,7 +142,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ds-space-1) var(--ds-space-2);
-  width: 100%;
   min-height: var(--ds-press-small);
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);

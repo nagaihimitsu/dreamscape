@@ -52,7 +52,7 @@ export function SettingsDialog({ game, display, vibrationAvailable, names, creat
 }) {
   const { value, error, update } = display;
   const locked = !!error;
-  return <Modal labelledBy="settings-title" onClose={onClose} settlePresses>
+  return <Modal labelledBy="settings-title" className="settings-dialog" onClose={onClose} settlePresses>
     <ModalTitle id="settings-title" onClose={onClose}>{t("ゲームの設定")}</ModalTitle>
     {/* Why the display settings cannot change (another tab changed them, or the browser refuses): above every group they belong to. */}
     {error && <p role="status">{error}</p>}

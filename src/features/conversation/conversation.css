@@ -161,7 +161,7 @@
 @media (max-width: 700px) and (orientation: portrait) {
   .vn-scene .vn-dialogue {
     width: calc(100% - var(--ds-space-4));
-    margin-bottom: calc(8px + var(--vn-controls-row) + var(--line-card-room));
+    margin-bottom: calc(var(--ds-space-2) + var(--vn-controls-row) + var(--line-card-room));
     max-height: calc(100% - var(--ds-space-4) - var(--vn-controls-row) - var(--line-card-room));
   }
   .vn-scene .vn-window-body { padding: 0 var(--ds-glass-padding) calc(var(--vn-head-height) - var(--vn-head-overhang)); }

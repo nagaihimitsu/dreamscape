@@ -223,6 +223,8 @@
     --ds-surface: var(--ds-glass-press);
     --ds-surface-chosen: var(--ds-glass-chosen);
     --ds-line: var(--ds-glass-line);
+    --ds-field: var(--ds-glass-press);
+    --ds-disabled-bg: var(--ds-glass-disabled);
     border: 0;
     border-radius: var(--ds-radius-large) var(--ds-radius-large) 0 0;
     background: var(--ds-glass-bg);
