@@ -2,23 +2,9 @@
    frame of frosted glass with a short text under it, told apart at a glance from the album's white-edged print): the picture in a frame of frosted glass
    (the shared pane, .ds-glass.ds-pane), upright, its name, where it is shown and the note on the picture under it, right above the dialogue window
    where a line's large photo stands (the same room: --photo-room, --photo-bottom, --photo-fit, measured by PhotoShow.tsx's
-   useAboveWindow; the same height at most, 40 % of the screen). The layer lets every tap through to the scene but on the
-   frame, which opens the exhibit larger. */
-
-.exhibit-show-layer {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  /* The frame's highest top (from the scene's top): under the header and its notices, as a photo's print. */
-  --photo-top: calc(var(--scene-top, 0px) + max(clamp(8px, 2dvh, var(--ds-space-6)), calc(var(--notices-h, 0px) + var(--ds-space-2))));
-  padding: var(--photo-top) var(--ds-space-4) calc(var(--photo-bottom, 0px) + var(--ds-space-2));
-  pointer-events: none;
-  animation: ds-fade-in var(--motion-scene) var(--ease-out);
-}
+   useAboveWindow; the same height at most, 40 % of the screen). Its layer is the shared .ds-show-layer (styles.css), as a
+   photo's: it lets every tap through to the scene but on the frame, which opens the exhibit larger. The exhibits' one
+   stylesheet: 旅の展示室's page and an exhibit opened larger are at its end. */
 
 /* The frame: as wide as its picture, which keeps its ratio within the width and the height allowed. */
 .exhibit-show-frame {
@@ -88,12 +74,23 @@
   animation: ds-fade-in var(--motion-short) var(--ease-out);
 }
 
-/* A short landscape screen: the frame may begin right under the header. */
-@media (max-height: 500px) {
-  .exhibit-show-layer { --photo-top: calc(var(--scene-top, 0px) + var(--ds-space-2)); }
+/* 旅の展示室's page in the note (ExhibitsPage.tsx; the cards are 旅の図鑑's, glossary.css): one grid of cards in the
+   journey's order, under how far it has come. */
+.exhibits-grid { margin-top: var(--ds-space-2); }
+
+/* An exhibit opened larger (ExhibitEntryDialog.tsx): 「閉じる」 in the title bar, which stays at the top while the dialog
+   scrolls; the picture to look at closely and its tools as an observation's (.ds-zoom-view, .ds-zoom-tools,
+   .ds-zoom-key-hint: styles.css), with the part a line points at outlined as on its frame (.exhibit-focus); then its words.
+   Opened from a line that outlines a part: the picture and the outline glide from the whole to that part once (`aiming`; a
+   finger, a key or a tool stops it). */
+.exhibit-viewport[data-aiming] :is(.ds-zoom-image, .exhibit-focus) {
+  transition-property: width, height, left, top;
+  transition-duration: var(--motion-slow);
+  transition-timing-function: var(--ease-in-out);
 }
+.exhibit-entry-photo-note { margin: 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
+.exhibit-entry-description { margin: var(--ds-space-2) 0 0; font-size: var(--ds-text-body); line-height: var(--ds-leading-reading); overflow-wrap: anywhere; }
 
 /* Reduced motion and 「演出を短縮する」: the frame and its outline come at once. */
-.reduce-motion .exhibit-show-layer,
 .reduce-motion .exhibit-show-frame,
 .reduce-motion .exhibit-focus { animation: none; }

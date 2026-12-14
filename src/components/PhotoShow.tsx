@@ -177,7 +177,7 @@ function PhotoPrint({ imageId, path, caption }: { imageId: string; path: string;
       window.removeEventListener("resize", measure);
     };
   }, [imageId]);
-  return <div ref={layer} className="photo-show-layer" data-testid="photo-show" data-taken={taken || undefined}>
+  return <div ref={layer} className="ds-show-layer" data-testid="photo-show" data-taken={taken || undefined}>
     <PrintBody ref={ref} path={path} caption={caption} stamp={stamp} />
     {taken && <span className="photo-show-flash" aria-hidden="true" />}
   </div>;

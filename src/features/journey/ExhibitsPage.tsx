@@ -4,7 +4,7 @@ import type { ListedExhibit } from "../../content/exhibits";
 import { ExhibitEntryDialog } from "./ExhibitEntryDialog";
 import { exhibitBook, exhibitProgress, exhibitProgressSpoken } from "./exhibit-book";
 import "./glossary.css";
-import "./exhibits.css";
+import "../../components/exhibit-show.css";
 import { served } from "../../components/served";
 import { derivedImagePath } from "../../content/derived-images";
 import { t } from "../../i18n";
@@ -30,7 +30,7 @@ export function ExhibitsPage({ journeyId, met, newIds, revealAll = false }: {
       <span aria-hidden="true">{exhibitProgress(book)}</span><span className="sr-only">{exhibitProgressSpoken(book)}</span>
     </p>
     {revealAll && <p className="fine-print glossary-debug-note">{t("Debug：まだ出会っていない展示も「未入手」の印を付けて出しています。")}</p>}
-    {book.met === 0 && !revealAll && <p className="ds-empty glossary-empty">{t("物語で出会った展示が、写真と一緒にここに入ります。")}</p>}
+    {book.met === 0 && !revealAll && <p className="ds-empty glossary-empty">{t("まだ出会った展示はありません。")}</p>}
     <ul className="glossary-grid exhibits-grid">
       {book.cards.map(({ exhibit, met: isMet, isNew }) => {
         const photo = photoOf(exhibit);

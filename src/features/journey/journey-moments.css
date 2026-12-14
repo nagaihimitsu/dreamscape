@@ -204,10 +204,10 @@
 .departure-items.is-left img { opacity: var(--ds-opacity-dim); }
 .departure-items + .primary { margin-top: var(--ds-space-6); }
 
-/* ── 話の終わりの「完」の判 ── (ChapterStamp) a round seal in red-brown ink (#8a3324; the same ink as 旅の記録's small
-   seal, city.css) on light ground, a double ring, tilted a little, in the middle of the screen. It takes no tap. It drops from
-   large to a little under its size and settles (lands at 16 %: its sound, STAMP_LAND_MS), holds and fades over 1.6 s;
-   reduced motion: it fades in and out in place. The ink on the light ground: about 7:1, 6.5:1 over the night screen. */
+/* ── 話の終わりの「完」の判 ── (ChapterStamp) a round seal in the words' ink (--ds-ink) on the light ground (--ds-surface),
+   a double ring, tilted a little, in the middle of the screen; its size (152 px) is the seal's own drawn shape, as a
+   presentation's. It takes no tap. It drops from large to a little under its size and settles (lands at 16 %: its sound,
+   STAMP_LAND_MS), holds and fades, 1.8 s in all (--present-short); reduced motion: it fades in and out in place. */
 .chapter-stamp {
   position: fixed;
   z-index: var(--ds-layer-stamp);

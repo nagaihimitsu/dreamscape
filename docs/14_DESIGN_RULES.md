@@ -225,6 +225,8 @@ Dreamscape の見た目（形・色・字・数値）の決まりの元になる
 | 消す操作 | `.danger-button` | `.primary` と同じ形（角 `pane`・高さ `large`・余白 16px 24px・字 `body`）で、地 `--ds-surface`・縁 `--ds-edge` の `--ds-danger-edge`・字 `--ds-danger`。確かめの窓の「消去する」（窓の答えの行では、並ぶ札と同じ 48px・余白 8px 12px） |
 | 四角い道具ボタン | `.ds-icon-button` | 明るい押す札の形・44px 角・印の字 `heading`（22px）。写真の拡大・縮小・元に戻す、アルバムと手がかり帳のページの ‹ ›、地図の「大きく」（字を小さく下に添える） |
 | 写真の送りの印 | `.ds-turn-mark` | 白い丸・`--ds-size-4`（32px）・字 `heading`（22px）・影 `--ds-shadow-small`。写真の上の ‹ ›（旅のSNSの写真・観察の写真）。44px の透明なボタンの中に置く（ページの ‹ › は `.ds-icon-button`） |
+| 拡大して見る写真 | `.ds-zoom-view`・`.ds-zoom-image`・`.ds-zoom-tools`・`.ds-zoom-reset`・`.ds-zoom-key-hint` | 写真の枠は 4:3・地 灰色1・角なし（高さの上限なし）。下の道具の行は上下 12px（スマホ 8px）に「−」・倍率（字 `note`・幅 3.5em、スマホ 2.5em）・「＋」と、右に寄せた「全体」（左右の余白 12px、スマホ 4px）。写真にキーボードのフォーカスがある間だけ「矢印キーで移動できます。」（字 `small`・薄い字）。観察の写真と、旅の展示室の大きく開いた展示（2026-12-13のユーザー判断：観察の値にそろえて1つの部品に） |
+| 場面の大きな絵の層 | `.ds-show-layer` | 会話の窓のすぐ上（`--photo-bottom`）から、上の帯と知らせの下（`--photo-top`）まで。絵のほかのタップは場面へ通す。ふわっと出る（`ds-fade-in`・`--motion-scene`）。場面の写真 `# photo` のプリントと、旅の展示室の額 |
 | 切り替え（タブ） | `.ds-tab` | 明るい押す札の形・高さ `small`（44px）・字 `body` の太字。選んだ方（`aria-pressed`・`aria-selected`）は主ボタンと同じ煙ったガラス。セーブ・ロード、ノートのページ、旅の記録の「SNS・写真」 |
 | 一覧の行 | `.ds-row` | 地 `--ds-field`・縁 `--ds-edge-thin` の `--ds-field-edge`（灰色3）・角 `control`（16px）・余白 8px 12px・高さ `small`（2行の行は画面の側で `large`）。選んだ行（`aria-pressed`・`aria-current`）は選んだ地に `--ds-ink` の縁（`--ds-edge`）。セーブの枠・ミニゲーム集の行・旅の図鑑の札・街歩きの札の出来事の選択・旅の音楽室の曲と声・手がかり帳の「この証拠を選ぶ」（2026-12-13のユーザー判断「揃える」） |
 | 小さな札（チップ） | `.ds-chip`・`.ds-chip.is-dark` | 丸・字 `small`（12px）の太字・行の高さ `tight`・余白 4px 8px。明るい地と、写真や絵の上の煙ったガラス（曇り・`--ds-smoke-edge` と `--ds-shadow-small`）。場面の絵の札（`.scene-stamp`）・観察の写真の地名・写真札の印。移動・時の流れの札は演出の札としてこの部品にしない |
