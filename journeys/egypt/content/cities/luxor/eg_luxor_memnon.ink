@@ -248,12 +248,25 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 獅子の顔……。こわい女神さま？
 # speaker: eg_gamal
 こわい。だから、酔わせて、止めた
-# speaker: eg_gamal
-年を取った太陽の神に、人間が背いた。神は、娘の女神を、燃える目にして送った。女神は、背いた者を襲いつづけた
-# speaker: eg_gamal
-夕方になって、神は人間がかわいそうになった。ビールに赤い土を混ぜて、血のように見せて、夜のうちに野に満たした
-# speaker: eg_gamal
-朝、女神はそれを飲んで、酔って、おとなしく帰っていった。……人間は、それで助かった
+{ cond("done eg_luxor_main_valley_of_kings_battle"):
+    # speaker: heroine
+    # emotion: surprised
+    待って。それ、知ってる。谷のお墓の、小部屋の壁に書いてあった
+    # speaker: heroine
+    # emotion: teasing
+    ビールに赤い土を混ぜて、血に見せて、夜のうちに野にまいたんでしょう。朝、女神さまはそれを飲んで、酔って帰った
+    # speaker: eg_gamal
+    ……客に話を取られたのは、はじめてだ
+    # speaker: eg_gamal
+    あの壁の女神が、ここに、何百も座っていた。……人間は、それで助かった
+- else:
+    # speaker: eg_gamal
+    年を取った太陽の神に、人間が背いた。神は、娘の女神を、燃える目にして送った。女神は、背いた者を襲いつづけた
+    # speaker: eg_gamal
+    夕方になって、神は人間がかわいそうになった。ビールに赤い土を混ぜて、血のように見せて、夜のうちに野に満たした
+    # speaker: eg_gamal
+    朝、女神はそれを飲んで、酔って、おとなしく帰っていった。……人間は、それで助かった
+}
 # speaker: narrator
 {heroine_name}は、手の中の赤いグラスを見下ろした。
 # speaker: heroine
