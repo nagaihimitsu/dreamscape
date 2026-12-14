@@ -13576,7 +13576,7 @@
       {
         "id": "eg_cairo_special_c_ibn_tulun",
         "placeId": "cairo_ibn_tulun",
-        "titleJa": "井戸に映らなかった顔",
+        "titleJa": "三回目は罰",
         "activityMinutes": 90
       },
       {
@@ -22053,19 +22053,9 @@
         "publisher": "Wikipedia",
         "title": "Mosque of Ibn Tulun",
         "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-14",
         "claimType": "legend",
         "claimJa": "「he absentmindedly wound a piece of parchment around his finger ... he responded, embarrassed, that he was designing his minaret」（Behrens-Abouseif 1989 を引用。原典は開いていない）。"
-      }
-    ],
-    "eg_cairo_ibn_tulun_samarra": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Mosque of Ibn Tulun",
-        "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "元のミナレットの外階段はサーマッラーの螺旋のミナレット（マルウィーヤ）に倣った。今の塔は石造り、上部はマムルーク初期の様式などから、のちの建て直しと考えられる。"
       }
     ],
     "eg_cairo_ibn_tulun_well_legend": [
@@ -22073,7 +22063,7 @@
         "publisher": "Wikipedia",
         "title": "Mosque of Ibn Tulun",
         "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-14",
         "claimType": "legend",
         "claimJa": "ゲベル・ヤシュクル「The Hill of Thanksgiving」。ノアの方舟がアララトでなくここに着いたという土地の言い伝え。"
       },
@@ -22081,9 +22071,9 @@
         "publisher": "Wikipedia",
         "title": "Gayer-Anderson Museum",
         "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
-        "checkedAt": "2026-11-30",
+        "checkedAt": "2026-12-14",
         "claimType": "legend",
-        "claimJa": "家の伝説（ガイヤー・アンダーソンが集め『Legends of the House of the Cretan Woman』として出た）：家は方舟が着いたというゲベル・ヤシュクルの名残の上に建ち、最後の洪水の水が中庭の井戸から引いた（「the last of the floodwater was drained through the well in the courtyard of the house」）。井戸をのぞく恋人には「the face of his or her sweetheart」が映る（この節に要出典の印。井戸を恋人のために掘ったという話は、この節にない。本は開いていない）。"
+        "claimJa": "家の伝説（ガイヤー・アンダーソンが集め『Legends of the House of the Cretan Woman』として出た）：家は方舟が着いたというゲベル・ヤシュクルの名残の上に建ち、最後の洪水の水は中庭の井戸を通って引いていった（「the last of the floodwater was drained through the well in the courtyard of the house」）。水が井戸にたまったという話は、この節にない（この節に要出典の印。本は開いていない）。"
       },
       {
         "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
@@ -22736,6 +22726,16 @@
         "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
         "claimJa": "エジプトの言葉は、紀元前3200年ごろの古エジプト語から中世のコプト語まで、どの言葉よりも長く書き残された歴史を持つかもしれない。コプト語は今、ふだん話す人はいないが、コプト正教会などの典礼の言葉として毎日使われている。"
+      }
+    ],
+    "eg_cairo_ibn_tulun_lajin_vow": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Mosque of Ibn Tulun",
+        "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "スルタン・アシュラフ・ハリールの暗殺に加わったラージーンは、荒れはてていたこのモスクに隠れた。マムルーク朝の書き手によれば、元のミナレットの跡に隠れてみじめな一年を過ごし、神が救いスルタンにしてくれるならモスクを直すと誓った（Swelim 2015 を引用。原典は開いていない）。スルタンになった彼は1296年に大きな修復を始め、中庭の真ん中の泉と丸屋根の建物、木の説教壇（1296年の銘）などが今に残る。"
       }
     ]
   },
@@ -23878,7 +23878,73 @@
               "eg_clue_cairo_ibn_tulun_ark_hill",
               "eg_clue_cairo_ibn_tulun_flood_well"
             ]
-          }
+          },
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque of Ibn Tulun",
+              "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "876年から879年にイブン・トゥールーンが建てた。元の形をよく残すモスクとしては、エジプトでいちばん古い。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque of Ibn Tulun",
+              "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "外壁と囲いの壁のてっぺんの、れんがの透かしの胸壁は、どこか手をつないだ人の列を思わせる形（Williams 2018 を引用）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque of Ibn Tulun",
+              "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "元のミナレットの外の階段は、サーマッラーの螺旋のミナレットに倣ったと見られる。今の塔は、のちの時代に直されたり建て直されたりしたものと考えられる（学者の見方は分かれる）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque of Ibn Tulun",
+              "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "歴史家イブン・ドゥクマークは、元の塔の階段はラクダ二頭が並べるほど広かったと書いた（Swelim 2015 を引用）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque of Ibn Tulun",
+              "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "1977年の映画『007 私を愛したスパイ』の一部が、モスクと隣のクレタの女の家（今のガイヤー・アンダーソン博物館）で撮られた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Gayer-Anderson Museum",
+              "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "中庭に、コウモリの井戸（Bir el-Watawit）と呼ばれる、深さ約15メートルの井戸がある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Gayer-Anderson Museum",
+              "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "家の伝説：家を守る聖者ハールーン・アル＝フサイニーが家の一角の下に眠り、家に入ろうとした泥棒三人の目を見えなくした。三人は三日三晩、家の中をさまよって捕まった。恋をしている人が井戸をのぞくと、自分の顔ではなく恋しい人の顔が映る（この節に要出典の印）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Gayer-Anderson Museum",
+              "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "家は1540年と1630年代の二つの家をつないだもので、クレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた。ガイヤー・アンダーソンは1935年から1942年まで住み、家の伝説を集めた。"
+            }
+          ]
         },
         {
           "id": "eg_cairo_special_c_serapeum",
@@ -24932,9 +24998,7 @@
         {
           "id": "eg_clue_cairo_ibn_tulun_samarra",
           "factId": "eg_fact_cairo_ibn_tulun_samarra",
-          "relatedQuestionIds": [
-            "eg_cairo_ibn_tulun_samarra"
-          ],
+          "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
