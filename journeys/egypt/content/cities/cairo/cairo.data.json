@@ -13616,7 +13616,7 @@
       {
         "id": "eg_cairo_date_muizz_street",
         "placeId": "cairo_muizz_street",
-        "titleJa": "通りがかりの運び手",
+        "titleJa": "半拍おくれのタンバリン",
         "activityMinutes": 60
       },
       {
@@ -24160,27 +24160,35 @@
           "sources": [
             {
               "publisher": "Wikipedia",
-              "title": "Qalawun complex",
-              "url": "https://en.wikipedia.org/wiki/Qalawun_complex",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "1284〜1285年に、ムイッズ通りのバイン・アル・カスラインに、病院・学院・霊廟・モスクをまとめたカラーウーンの複合体が建てられた。"
-            },
-            {
-              "publisher": "Wikipedia",
               "title": "Cairo Trilogy",
               "url": "https://en.wikipedia.org/wiki/Cairo_Trilogy",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "ナギーブ・マフフーズの『カイロ三部作』の三冊の題は、カイロの実在の通りの名。"
+              "claimJa": "ナギーブ・マフフーズの『カイロ三部作』の一冊目『バイナル・カスライン』（1956年）は、厳格な家長アフマド・アブドゥルガワードの一家が住む、中世カイロの実在の通りの名を題にしている。"
             },
             {
               "publisher": "Wikipedia",
-              "title": "Bab Zuwayla",
-              "url": "https://en.wikipedia.org/wiki/Bab_Zuwayla",
-              "checkedAt": "2026-11-29",
+              "title": "Palace Walk",
+              "url": "https://en.wikipedia.org/wiki/Palace_Walk",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "スルタン・ムアイヤドは牢にいたとき、王になれば牢を宗教と学びの場にすると誓い、即位後に牢を壊してモスクを建てた（1415〜1422年）。ズワイラ門の二つの塔はそのミナレット。"
+              "claimJa": "小説の家長は、家では厳しい信心と節制を求めながら、自分は音楽・酒・何人もの女性との関係を楽しむ。息子は、宴で父がタンバリンを叩く姿を見て、父の夜の行き先を知る。一家の家は、ちょうどベシュタク宮殿の所にあったことになっている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Bayn al-Qasrayn",
+              "url": "https://en.wikipedia.org/wiki/Bayn_al-Qasrayn",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "バイナル・カスラインは「二つの宮殿のあいだ」。ファーティマ朝の東西の宮殿が広場をはさんで向かい合っていた所で、のちに多くの建物が建った。カリフが宮殿と西の庭のあいだを人目につかずに行き来する地下の道があった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Beshtak Palace",
+              "url": "https://en.wikipedia.org/wiki/Beshtak_Palace",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "1334〜1339年に、スルタンの娘と結婚し、スルタンの衣装係を務めたアミール・バシュタクが、ムイッズ通りのバイナル・カスラインに建てた屋敷。上の階の格子窓（マシュラビーヤ）は、女性や家の者が見られずに下の広間の宴を見るためのもの。"
             }
           ]
         },
