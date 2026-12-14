@@ -2307,6 +2307,32 @@
           "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_cairo_saqqara_djoser_statue",
+          "path": "assets/tourism/egypt/cairo_saqqara_djoser_statue.webp",
+          "width": 1166,
+          "height": 1800,
+          "altJa": "ガラスのケースに納められた、ジェセル王の石灰岩の座像を写した、古い白黒の絵葉書。王は頭に布をかぶり、あごに長いひげを付け、右腕を胸に当て、左手をひざに置いて腰かけている。目の所は暗い穴になっている。台の前の面に、字が彫ってある。",
+          "sourceUrl": "https://archiviofotografico.museoegizio.it/en/archive/cairo/egyptian-museum-cairo/antiquities/",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Museo Egizio Photo Archive（トリノ・エジプト博物館の写真アーカイブ）, Album3_039／CC0",
+          "modificationJa": "アーカイブ配信の5476×8717pxの画像（絵葉書 Album3_039）から、まわりの余白と下の印刷の文字（Statue of King Zoser (III Dyn.)・Cairo Museum）を外して5020×7750pxに切り抜き、縦横比を保って1166×1800pxに縮小し、WebP形式（品質80）に変換。印刷の番号「753」は右下に残る。描き足し・AI生成・色の変更なし。",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_cairo_saqqara_blue_tiles",
+          "path": "assets/tourism/egypt/cairo_saqqara_blue_tiles.webp",
+          "width": 1206,
+          "height": 1800,
+          "altJa": "ジェセル王の地下の部屋の壁の一部。青や緑がかった青の、縦に長い小さなファイアンスの板が、白い横の帯をはさんで何段も並んでいる。板は一枚ずつ色の濃さがちがう。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/543904",
+          "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：The Metropolitan Museum of Art「Wall tiles from the funerary apartments of king Djoser」（48.160.1）／CC0",
+          "modificationJa": "メトロポリタン美術館配信の2493×3722pxの画像（DT258569.jpg）を、縦横比を保って1206×1800pxに縮小し、WebP形式（品質80）に変換。切り抜き・描き足し・AI生成・色の変更なし。",
+          "checkedAt": "2026-12-14"
         }
       ]
     }

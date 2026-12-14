@@ -98,3 +98,15 @@
 - どちらもセンネジェムの墓（TT1）の玄室の壁の模写。壁の傷んだ所も、灰色のまま写してある。
 - 候補にして使わなかった物：インヘルカウの墓（TT359）の竪琴弾きの写真は、Wikimedia Commons の混み合いで利用条件を確かめられなかったので入れなかった。
 - 囲む所（`# exhibit_focus:`）：猫＝猫 `0.33 0.3 0.27 0.63`、刃物と蛇の頭 `0.55 0.45 0.2 0.47`、木 `0.03 0.06 0.33 0.89`／畑＝刈る夫婦 `0.1 0.28 0.24 0.19`、麦 `0.33 0.28 0.45 0.19`、耕す夫と種をまく妻 `0.4 0.46 0.27 0.17`、まわりの水 `0.02 0.03 0.96 0.94`、上の段の小舟 `0.53 0.1 0.15 0.15`。
+
+## サッカラ：`eg_cairo_saqqara.ink`（2026-12-14）
+
+| 画像（assets の id） | 展示の欄 | 元 | ライセンスの確かめ方 | 切り抜き |
+| --- | --- | --- | --- | --- |
+| `eg_img_cairo_saqqara_djoser_statue` 1166×1800 | `eg_exhibit_cairo_saqqara_djoser_statue` ジェセル王の座像 | Museo Egizio Photo Archive（トリノ・エジプト博物館）の絵葉書 Album3_039。画像 `https://archiviofotografico.museoegizio.it/data/media/STORICO/3-il-cairo/museo-egizio-del-cairo/antichita/2A3365F07415D37CC87911101DA6AC7F/Album3_039.std_full.jpg`（5476×8717） | 一覧の頁（https://archiviofotografico.museoegizio.it/en/archive/cairo/egyptian-museum-cairo/antiquities/ ）の、その写真の欄の「CC0」と説明「Gallery in the Egyptian Museum in Cairo. Intact statue of the Ka of Pharaoh Djoser …」 | 余白と下の印刷の字（Statue of King Zoser (III Dyn.)・Cairo Museum）を外す（200,270,5220,8020 → 5020×7750）。右下の番号「753」は残る |
+| `eg_img_cairo_saqqara_blue_tiles` 1206×1800 | `eg_exhibit_cairo_saqqara_blue_tiles` 地下の部屋の、青い板の壁 | Met 48.160.1「Wall tiles from the funerary apartments of king Djoser」（`https://www.metmuseum.org/art/collection/search/543904`。ファイアンス、H113×W73.7cm、紀元前2630〜2611年ごろ）の配信の画像 DT258569.jpg（2493×3722） | Met の API（`collectionapi.metmuseum.org/public/collection/v1/objects/543904`）の `isPublicDomain: true`（オープンアクセスの CC0）。Rogers Fund, by exchange, 1948 | なし（縦横比を保って縮小） |
+
+- 座像の目の水晶と黒曜石、台座のホルス名、展示室46は、カイロのエジプト考古学博物館の作品の頁（`https://egyptianmuseumcairo.eg/?p=1376`）で読んだ。
+- 台座の前の面の字のうち、どれがホルス名かは写真で見分けられなかった。囲む所は前の面の全体にし、台詞でも個々の字を指していない。
+- 南の墓の、走る王の浮き彫りと、コブラの頭の帯の写真は、使えるライセンスの物を見つけられなかった。台詞は観光・考古省の南の墓の頁の記述に合わせ、画像は出していない。
+- 囲む所（`# exhibit_focus:`）：座像＝顔 `0.41 0.09 0.18 0.11`、台の前の面の字 `0.26 0.87 0.48 0.11`／青い板＝板の並び `0.4 0.45 0.2 0.12`。拡大して目で確かめた。

@@ -13543,7 +13543,7 @@
       {
         "id": "eg_cairo_main_saqqara_battle",
         "placeId": "cairo_saqqara",
-        "titleJa": "にわか案内人",
+        "titleJa": "千年あとの客",
         "activityMinutes": 120,
         "admissionCost": 1200
       },
@@ -21934,58 +21934,132 @@
         "claimJa": "1797年開店。初代の名。少なくとも七代同じ一家。マフフーズとズウェイルら作家・知識人が集った。24時間・毎日営業。"
       }
     ],
-    "eg_cairo_saqqara_real_imhotep": [
+    "eg_cairo_saqqara_heb_sed": [
       {
         "publisher": "Wikipedia",
-        "title": "Imhotep",
-        "url": "https://en.wikipedia.org/wiki/Imhotep",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ジェセル王の宰相。死後に神格化され、医の神としてアスクレピオスと同一視された。1932年の映画『The Mummy』と1999年のリメイクなどの悪役が同じ名。"
+        "title": "Pyramid of Djoser",
+        "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "南の中庭の曲がった石は、セド祭（ヘブ・セド）に関わる境の印と考えられている。セド祭は王が（ふつう在位30年ほどで）力を新しくする大事な儀式。複合体の中にあることで、ジェセルは死後も儀式の恵みを受け続けられる（「Within the court are curved stones thought to be territorial markers associated with the Heb-sed festival」）。"
       },
       {
         "publisher": "Wikipedia",
-        "title": "Imhotep",
-        "url": "https://en.wikipedia.org/wiki/Imhotep",
-        "checkedAt": "2026-11-29",
+        "title": "Sed Festival",
+        "url": "https://en.wikipedia.org/wiki/Sed_Festival",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "セド祭は王が30年在位したあとに祝い、そのあと3〜4年ごとに繰り返した。王の支配が続くことを祝う儀式。第1王朝のデン王の黒檀の札に、儀式の境の印のまわりを走る王が描かれている。ジェセルの複合体の中の境の石は、死後も永遠にセド祭を続けるためのもの。"
+      },
+      {
+        "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+        "title": "The Southern Tomb",
+        "url": "https://egymonuments.gov.eg/en/monuments/the-southern-tomb/",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "南の墓の偽扉の上の浮き彫りに、セド祭に加わる王（王のあごひげと、上エジプトの白い冠）。セド祭は、王を若返らせ、治める権利を新しくするための王の祝祭（「a royal jubilee, with the aim of rejuvenating the king and renewing his right to rule」）。"
+      }
+    ],
+    "eg_cairo_saqqara_serdab_holes": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Pyramid of Djoser",
+        "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+        "checkedAt": "2026-12-14",
         "claimType": "interpretation",
-        "claimJa": "イムホテプ自身が医者だった証拠はない、とするジェームズ・P・アレンの見方（原文「ironically, there is no evidence that Imhotep himself was a physician」）。"
+        "claimJa": "王のカーはカーの像に宿り、口開け（息をし、食べられるようにする儀式）や香をたくなどの毎日の儀式の恵みを受けた。王は、セルダブの北の壁に開けた二つの小さな目の穴から、その儀式を見ていた（Gay Robins による）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Serdab",
+        "url": "https://en.wikipedia.org/wiki/Serdab",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "セルダブはペルシア語の「冷たい水」から来た言葉で、アラビア語に入って「地下室」の意味になった。古王国の墓の、カーの像を納める閉じた部屋で、小さな切れ目や穴は、魂が行き来し、供え物の匂いが入る道になった。"
+      },
+      {
+        "publisher": "Egyptian Museum Cairo",
+        "title": "Statue representing King Djoser",
+        "url": "https://egyptianmuseumcairo.eg/?p=1376",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "像は1924〜25年の発掘で、階段ピラミッドのセルダブ（アラビア語で「地下室」）の中から見つかり、その場所は今は石膏の写しに置き換えられている。目にはめた水晶と黒曜石は、昔の泥棒が取り去った。"
+      }
+    ],
+    "eg_cairo_saqqara_blue_walls": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Pyramid of Djoser",
+        "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ピラミッドの地下の通路の壁は、石灰岩に青いファイアンスの板をはめこみ、葦のむしろをまねたもの。この「王宮の正面」の壁には、セド祭に加わる王の浮き彫りの板がある。地下の部屋は、死んだ王が住む王宮をまねた。南の墓の地下の三つの部屋も、青いファイアンスで葦のむしろの正面をまね、一つの部屋に王の浮き彫りが三つあり、一つはセド祭で走る王。"
       },
       {
         "publisher": "Wikipedia",
         "title": "Pyramid of Djoser",
         "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-14",
         "claimType": "interpretation",
-        "claimJa": "多くの学者がイムホテプを設計者とする根拠は、像の台座の称号と、マネトの「石で建てることを発明した」という言葉。"
+        "claimJa": "エジプトの職人たちは、いちばん腕のよい職人といちばんよい美術を、複合体のいちばん暗く入りにくい場所に置いた。生きている人のためではなく、王があの世で要る物をそろえるためだった（Mark Lehner による）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Egyptian faience",
+        "url": "https://en.wikipedia.org/wiki/Egyptian_faience",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "エジプトのファイアンスは、石英の粉を焼き固めた焼き物。焼くあいだに表面がガラス質になり、ふつうは透きとおった青や緑に明るく光る。"
+      },
+      {
+        "publisher": "The Metropolitan Museum of Art",
+        "title": "Wall tiles from the funerary apartments of king Djoser（48.160.1）",
+        "url": "https://www.metmuseum.org/art/collection/search/543904",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "「Wall tiles from the funerary apartments of king Djoser」。ファイアンス、高さ113cm・幅73.7cm、紀元前2630〜2611年ごろ、古王国・第3王朝・ジェセル王の治世。Rogers Fund, by exchange, 1948。"
       }
     ],
-    "eg_cairo_saqqara_dummy_chapels": [
+    "eg_cairo_saqqara_netjerikhet": [
       {
         "publisher": "Wikipedia",
         "title": "Pyramid of Djoser",
         "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "ヘブ・セドの中庭の礼拝堂の多くは「dummy buildings」で、王があの世で祭りを行うための場。南の墓のファイアンスの装飾は、最も暗く入れない場所に置かれ、生者のためではなかった。"
-      }
-    ],
-    "eg_cairo_saqqara_curse_for_priests": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Curse of the pharaohs",
-        "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
-        "claimJa": "本物の墓の呪いの文はごくまれで、古王国時代の私人の墓に多い。サッカラのケンティカ・イケヒのマスタバの例。ツタンカーメンの墓に呪いの文は彫られていなかった。"
+        "claimJa": "この墓の中で、王はホルス名ネチェリケトで呼ばれる。ジェセルは、千年以上あとの新王国の時代の訪問者が付けた名（「In this tomb, he is referred to by his Horus name Netjerikhet; Djoser is a name given by New Kingdom visitors more than a thousand years later.」）。"
       },
       {
         "publisher": "Wikipedia",
-        "title": "Curse of the pharaohs",
-        "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "それらの呪いは、泥棒への警告というより、墓を大切に守り儀礼の清らかさを保つよう、カーの神官に向けたものらしい（「These appear to be directed towards the ka priests」）。"
+        "title": "Djoser",
+        "url": "https://en.wikipedia.org/wiki/Djoser",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "同じ時代の碑文では、王はホルス名ネチェリケト（「神の体」）で呼ばれる。新王国の記述や、プトレマイオス朝の飢饉の碑（二つの名が並ぶ）などの後の資料から、ネチェリケトとジェセルが同じ人だと確かめられる。ギリシャ語の資料には、トソルトロスなどの名で出る。"
+      },
+      {
+        "publisher": "Egyptian Museum Cairo",
+        "title": "Statue representing King Djoser",
+        "url": "https://egyptianmuseumcairo.eg/?p=1376",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "座像の台座には、王の称号と、ホルス名ネチェリケト（«His body is divine»）がヒエログリフで刻まれている。"
+      },
+      {
+        "publisher": "Wiktionary",
+        "title": "𓊹",
+        "url": "https://en.wiktionary.org/wiki/%F0%93%8A%B9",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "棒に付けた旗の形。nṯr（神）の表語文字で、神の決定詞にもなる。"
+      },
+      {
+        "publisher": "Wiktionary",
+        "title": "𓄡",
+        "url": "https://en.wiktionary.org/wiki/%F0%93%84%A1",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "哺乳類のおなか（乳首としっぽ付き）を下から見た形。ẖt（おなか・体）の表語文字。"
       }
     ],
     "eg_cairo_egyptian_museum_medjed_unseen": [
@@ -23151,6 +23225,59 @@
           ]
         },
         {
+          "id": "eg_cairo_main_saqqara_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "周壁は高さ10.5m で、14の象徴の入口と、1つの本当の入口を持つ。入口の幅1.05m の細い通路の天井は丸太の形に彫られ、その先の廊下に、葦の束の形の高さ約6m の石灰岩の柱が40本、二本ずつ並ぶ。壁の高い所の切れ目から光が入る。ピラミッドは平たいマスタバから、4段、6段へと広げられた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sed Festival",
+              "url": "https://en.wikipedia.org/wiki/Sed_Festival",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "セド祭のくだけた呼び名「しっぽの祭り（Feast of the Tail）」は、初期の王の衣の後ろに付けた動物のしっぽから来ている。"
+            },
+            {
+              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+              "title": "The Southern Tomb",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-southern-tomb/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "南の墓の上の石の建物の壁は、コブラの頭の帯で飾られる。地下は、7.5m 四方・深さ約31m の縦穴の底の玄室で、桃色の花崗岩16個の大きな石棺がある。通路の壁はピラミッドと同じ青いファイアンスの板で飾られる。2006年に修復が始まり、青い板の固定、石棺の組み直し、床、はしご（階段）、中と外の照明が整えられた。"
+            },
+            {
+              "publisher": "The National",
+              "title": "Egypt reopens pharaoh's 4,700-year-old Giza tomb to the public",
+              "url": "https://www.thenationalnews.com/mena/2021/09/15/egypt-reopens-pharaohs-4700-year-old-giza-tomb-to-the-public",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "2021年9月、ジェセル王の南の墓が、修復を終えて見学に開かれた。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Wall tiles from the funerary apartments of king Djoser（48.160.1）",
+              "url": "https://www.metmuseum.org/art/collection/search/543904",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "この青い板の壁は、ジェセル王の地下の部屋から来たもの。ピラミッドの下の青い部屋は、今は見学できない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Tourism in Egypt",
+              "url": "https://en.wikipedia.org/wiki/Tourism_in_Egypt",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "2011年の革命のあいだに、エジプトを訪れる人は37%以上減り、2010年の1400万人から2011年末の900万人になった。（マルワ、ムスタファ、手帳と、その中の字は架空。）"
+            }
+          ]
+        },
+        {
           "id": "eg_cairo_saqqara_serdab",
           "sources": [
             {
@@ -24210,42 +24337,26 @@
           ]
         },
         {
-          "id": "eg_clue_cairo_saqqara_curse",
-          "factId": "eg_fact_cairo_saqqara_curse_priests",
+          "id": "eg_clue_cairo_saqqara_vessels",
+          "factId": "eg_fact_cairo_saqqara_vessels",
           "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
               "publisher": "Wikipedia",
-              "title": "Curse of the pharaohs",
-              "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-              "checkedAt": "2026-11-29",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "本物の墓の呪いの文はごくまれで、古王国時代の私人の墓に多い。サッカラのケンティカ・イケヒのマスタバの例。ツタンカーメンの墓に呪いの文は彫られていなかった。"
+              "claimJa": "ピラミッドの東の側の縦穴と回廊などから、さまざまな石の器・鉢・壺が4万個以上見つかり、多くはジェセルより前の物。デン、セメルケト、ニネチェル、セケムイブなどの王の名が刻まれていた。縦穴VI〜XIは、第1・第2王朝の先祖の王たちの副葬品の、象徴の墓として使われた。"
             },
             {
               "publisher": "Wikipedia",
-              "title": "Curse of the pharaohs",
-              "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-              "checkedAt": "2026-11-29",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-12-14",
               "claimType": "interpretation",
-              "claimJa": "それらの呪いは、泥棒への警告というより、墓を大切に守り儀礼の清らかさを保つよう、カーの神官に向けたものらしい（「These appear to be directed towards the ka priests」）。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_cairo_horemheb",
-          "factId": "eg_fact_cairo_horemheb_tomb",
-          "relatedQuestionIds": [],
-          "region": null,
-          "sources": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-              "title": "Saqqara",
-              "url": "https://egymonuments.gov.eg/en/archaeological-sites/saqqara",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "サッカラには、王になった将軍ホルエムヘブの墓がある。彼はここに葬られなかった。王位に就くと、王家の谷に王の格にふさわしい新しい墓を造ったため（「He was never buried here however, for, upon ascending the throne, he built a new tomb in the Valley of the Kings worthy of his royal rank.」）。"
+              "claimJa": "ジェセルは先祖の元の墓を直し、その副葬品を守るために、回廊に封じたと今は考えられている（「It is now thought that Djoser once restored the original tombs of the ancestors, and then sealed the grave goods in the galleries in an attempt to save them.」）。"
             }
           ]
         },
@@ -24903,6 +25014,56 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "盗掘にあったラムセス2世のミイラを、父セティ1世の墓へ移し、さらに別の場所へ移したことが、棺そのものに書かれている、と説明している。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_saqqara_djoser_statue",
+          "sources": [
+            {
+              "publisher": "Egyptian Museum Cairo",
+              "title": "Statue representing King Djoser",
+              "url": "https://egyptianmuseumcairo.eg/?p=1376",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "展示室46（1階）。古王国・第3王朝。大きさ142×45.3×95.5cm、彩色した石灰岩、サッカラ出土。エジプトで知られているかぎり最も古い、人と同じ大きさの像で、もとは色が塗られていた。1924〜25年にセルダブの中で見つかり、その場所は石膏の写しに置き換えられた。目にはめた水晶と黒曜石は昔の泥棒が取り去った。台座に王の称号とホルス名ネチェリケトが刻まれている。"
+            },
+            {
+              "publisher": "Museo Egizio Photo Archive（トリノ・エジプト博物館）",
+              "title": "Cairo / Egyptian Museum, Cairo / Antiquities（Album3_039）",
+              "url": "https://archiviofotografico.museoegizio.it/en/archive/cairo/egyptian-museum-cairo/antiquities/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "Album3_039 の説明「Gallery in the Egyptian Museum in Cairo. Intact statue of the Ka of Pharaoh Djoser, the first pharaoh of the 3rd dynasty. This oldest known to be made life size statue was discovered during excavations in 1924-25 in the serdab … of the ruler's step pyramid at Saqqara.」。絵葉書（Cartes postales）、CC0。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_saqqara_blue_tiles",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Wall tiles from the funerary apartments of king Djoser（48.160.1）",
+              "url": "https://www.metmuseum.org/art/collection/search/543904",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "「Wall tiles from the funerary apartments of king Djoser」。ファイアンス、高さ113cm・幅73.7cm、紀元前2630〜2611年ごろ、第3王朝。Rogers Fund, by exchange, 1948。オープンアクセス（CC0）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "地下の通路の壁は、石灰岩に青いファイアンスの板をはめこみ、葦のむしろをまねたもの。南の墓の地下にも、青いファイアンスで飾った部屋が三つある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Egyptian faience",
+              "url": "https://en.wikipedia.org/wiki/Egyptian_faience",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "エジプトのファイアンスは、石英の粉を焼き固めた焼き物で、表面がガラス質になって明るく光る。"
             }
           ]
         }
