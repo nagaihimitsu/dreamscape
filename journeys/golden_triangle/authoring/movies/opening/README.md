@@ -46,7 +46,7 @@ node journeys/golden_triangle/authoring/movies/opening/src/render.mjs
 
 - Node.js と、リポジトリの `npm install` で入る Playwright。Chromium は `npx playwright install chromium` で入ります（E2E テストと同じもの）。
 - ffmpeg（libx264 と AAC が使えるもの）。
-- 写真や文字を作り直すときだけ：Python 3 と Pillow（写真）、fontTools（文字）。
+- 写真や文字を作り直すときだけ：Python 3 と Pillow（写真）、fontTools と brotli（文字）。
 
 よく使う指定：
 
@@ -99,7 +99,7 @@ python3 -I journeys/golden_triangle/authoring/movies/opening/src/tools/contact_s
 | できごとの時間（写真を貼る、スタンプ、線が動く、題字） | `src/js/timeline.js` の先頭の `SCHED`。8分音符（0.37 秒）に合わせ、いちばん近いコマに置いている |
 | 写真の場所・大きさ・傾き | `src/js/timeline.js` |
 | 題字の場所・大きさ | `src/js/movie.js` の `TITLE` |
-| 画面に出る文字 | `src/js/movie.js`。文字の形は `src/js/glyphs.js` にあり、新しい字を足すときは `src/tools/make_glyphs.py` で作り直す（下の「フォント」のファイルが要る） |
+| 画面に出る文字 | `src/js/movie.js`。文字の形は `src/js/glyphs.js` にあり、新しい字を足すときは `src/tools/make_glyphs.py` で作り直す（下の「フォント」のファイルが要る。Noto Serif JP の字なら、先に `src/tools/make_fonts.py` でフォントを作り直す） |
 | スタンプの文字 | `src/js/stamp.js`。`src/fonts/` のフォントで描く |
 | 写真を替える・切り抜きを変える | `src/tools/prepare_photos.py` の表（写真・切り抜く範囲・大きさ）。元の写真を `photos/new/`（Commons の 1920px 版。`sources.json` の `downloadUrl`）と `photos/game/`（ゲームの `journeys/golden_triangle/content/public/assets/tourism/india/` の WebP）に置いてから実行する。結果は `src/photos/` と `src/photos/crops.json` |
 | 音楽の切り方 | `music/segment.flac` を作り直す（ゲームの `gt_jalandhar.mp3` の頭から 15.0 秒、48 kHz、+7.15 dB、終わりの 1.2 秒を小さくして消す）。ffmpeg で読める音なら、`render.mjs` の `MUSIC` を変えてもよい |
@@ -123,13 +123,14 @@ python3 -I journeys/golden_triangle/authoring/movies/opening/src/tools/contact_s
 | `src/js/type.js`、`src/js/glyphs.js` | 文字を輪郭で描くしくみと、使う文字の輪郭（フォントから写したもの。OFL） |
 | `src/js/preview.js` | ブラウザで見るための再生ボタン |
 | `src/photos/` | 動画で使う写真8枚（切り抜いて、画面でいちばん大きく出る大きさの約2倍にしたもの）と、切り抜きの記録 `crops.json` |
-| `src/fonts/` | スタンプを描くフォント2つと、4書体のライセンス文（`OFL-*.txt`） |
+| `src/fonts/` | スタンプを描くフォント2つ（Noto Serif JP はムービーの字だけにしたもの）と、4書体のライセンス文（`OFL-*.txt`） |
 | `src/tools/prepare_photos.py` | 写真を切り抜いて `src/photos/` に入れる |
+| `src/tools/make_fonts.py` | Noto Serif JP を、ムービーの字（`make_glyphs.py` の `serif700` の字）だけのフォントにする |
 | `src/tools/make_glyphs.py` | フォントから文字の輪郭を取り出して `src/js/glyphs.js` を作る |
 | `src/tools/contact_sheets.py` | コマの一覧の画像を作る |
 | `.gitignore` | `out/`（作ったコマと動画）と `photos/`（元の写真）を Git に入れない |
 
-このフォルダの大きさは 4.7 MB です（写真 1.5 MB、フォント 1.6 MB、音楽 1.4 MB）。
+このフォルダの大きさは 3.2 MB です（写真 1.5 MB、フォント 37 KB、音楽 1.4 MB）。
 
 ## 使った素材とライセンス
 
@@ -166,18 +167,19 @@ python3 -I journeys/golden_triangle/authoring/movies/opening/src/tools/contact_s
 
 ### フォント（4書体、6ファイル）
 
-どれも SIL Open Font License 1.1 です。ファイルは npm の `@fontsource` のパッケージ（Google Fonts と同じもの）から取り、変えていません。動画に入るのは文字の絵だけなので、ゲームの「出典・権利の一覧」には載せません。
+どれも SIL Open Font License 1.1 です。ファイルは npm の `@fontsource` のパッケージ（Google Fonts と同じもの）から取りました。Noto Serif JP だけは、エジプト編・ミラノ編と同じく、ムービーの字だけを残したファイル（`src/tools/make_fonts.py` で作る）にしています。ほかは変えていません。動画に入るのは文字の絵だけなので、ゲームの「出典・権利の一覧」には載せません。
 
 | 書体 | 太さ | 使うところ | ファイル | 入手元 | このフォルダに |
 |---|---|---|---|---|---|
 | Gelasio | 500 | 題字「Dreamscape」 | `gelasio-latin-500-normal.woff2` | `@fontsource/gelasio@5.3.0` | ない |
-| Noto Serif JP | 700 | 旅の名前、地図の都市名と名前、スタンプのカタカナ | `noto-serif-jp-japanese-700-normal.woff2` | `@fontsource/noto-serif-jp@5.3.1` | ある（スタンプに要る） |
+| Noto Serif JP | 700 | 旅の名前、地図の都市名と名前、スタンプのカタカナ | `noto-serif-jp-700-subset.woff2`（`noto-serif-jp-japanese-700-normal.woff2` から、ムービーの 18 字だけを残したもの） | `@fontsource/noto-serif-jp@5.3.1` | ある（スタンプに要る） |
 | Noto Sans JP | 700 | 地図の「NORTH INDIA」と「N」、スタンプの英字 | `noto-sans-jp-latin-700-normal.woff2` | `@fontsource/noto-sans-jp@5.3.1` | ある（スタンプに要る） |
 | Noto Sans JP | 500 | 緯度・経度の数字、距離、縮尺 | `noto-sans-jp-latin-500-normal.woff2` | `@fontsource/noto-sans-jp@5.3.1` | ない |
 | Noto Sans JP | 500 | 副題「旅の余白」 | `noto-sans-jp-japanese-500-normal.woff2` | `@fontsource/noto-sans-jp@5.3.1` | ない |
 | Klee One | 600 | 写真の下の手書き風の名前 | `klee-one-japanese-600-normal.woff2` | `@fontsource/klee-one@5.3.1` | ない |
 
 - 動画を作るのに要るのは、スタンプを描く2つのファイルだけです。ほかの文字は、フォントから写した輪郭（`src/js/glyphs.js`）で描きます。
+- Noto Serif JP の字を足すときは、`make_glyphs.py` の `serif700` に字を足してから、`python3 -I journeys/golden_triangle/authoring/movies/opening/src/tools/make_fonts.py <パッケージの files/ のフォルダ>` でフォントを作り直します（`npm pack @fontsource/noto-serif-jp@5.3.1` でパッケージを取り出す）。
 - 「ない」と書いたファイルは、`make_glyphs.py` で文字を足すときだけ要ります。上の版の npm のパッケージの `files/` にある同じ名前のファイルを `src/fonts/` に置きます（例：`npm pack @fontsource/gelasio@5.3.0` でパッケージを取り出す）。各ファイルの sha256 は `sources.json` にあります。
 - `src/js/glyphs.js` はフォントから作ったものなので、OFL のままです。著作権表示はそのファイルの先頭に、ライセンス文は `src/fonts/OFL-*.txt` にあります。
 

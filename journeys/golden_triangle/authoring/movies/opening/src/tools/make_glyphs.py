@@ -4,7 +4,8 @@
 Run:  python3 -I src/tools/make_glyphs.py
 
 Only the two fonts the stamps need are kept in ../fonts; put the other four files there first (README.md says where
-to get the very same files).
+to get the very same files). Noto Serif JP is kept with only the characters of "serif700" below (make_fonts.py):
+after adding one there, run make_fonts.py first.
 
 Why: text that moves slowly under the camera is drawn by the browser one glyph at a time, each snapped to the
 pixel grid, so small type shivers from frame to frame. Drawn as plain outlines the type moves as smoothly as the
@@ -24,7 +25,7 @@ FONTS = SRC / "fonts"
 # key -> (font files in the order they are tried for a character, the characters the movie shows in that face)
 FACES = {
     "gelasio500": (["gelasio-latin-500-normal.woff2"], "Dreamscape"),
-    "serif700":   (["noto-serif-jp-japanese-700-normal.woff2"], "デリーアーグラジャイプール北インド・ゴールデントライアングル編"),
+    "serif700":   (["noto-serif-jp-700-subset.woff2"], "デリーアーグラジャイプール北インド・ゴールデントライアングル編"),
     "sans500":    (["noto-sans-jp-latin-500-normal.woff2", "noto-sans-jp-japanese-500-normal.woff2"], "0123456789°NE km旅の余白"),
     "sans700":    (["noto-sans-jp-latin-700-normal.woff2"], "NORTH INDIA"),
     "klee600":    (["klee-one-japanese-600-normal.woff2"], "インド門タージ・マハルハワー・マハル"),
