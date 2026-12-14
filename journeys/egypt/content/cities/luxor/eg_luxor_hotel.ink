@@ -348,8 +348,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムもいなくなると、屋上には、川の風の音だけが残った。
 # speaker: heroine
-# voice: eg_luxor_epilogue_024
-ムーサさんの言ってたとおり。……叔父さんも、帳面に書くだけだった
+……本当に、帳面に書くだけだった
 # speaker: heroine
 # emotion: smile
 # voice: eg_luxor_epilogue_017

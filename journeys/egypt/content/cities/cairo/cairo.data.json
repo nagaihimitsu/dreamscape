@@ -22767,6 +22767,24 @@
         "claimType": "documented_fact",
         "claimJa": "「work appears to have continued even up to 1363, even after Sultan Hasan's death, before eventually ceasing」（台詞の「スルタンは、でき上がる前に亡くなり、工事はしばらく続いて止まった」）。"
       }
+    ],
+    "eg_cairo_train_twelve_gates": [
+      {
+        "publisher": "National Gallery of Art",
+        "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002、展覧会図録）",
+        "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "「門の書」では、夜の旅は12の時間に分かれ、時間と時間の間を、見張りの固い大きな門が隔てる（each hour is separated from the next one by a large and well-guarded gate）。夜の旅の1時間は、地上の人の一生に当たる（One hour of the nocturnal journey corresponds to a full life span on earth）。"
+      },
+      {
+        "publisher": "National Gallery of Art",
+        "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002、展覧会図録）",
+        "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "毎朝、太陽は東の地平に、若返り、新しくなって現れる（every morning the sun appears, rejuvenated and refreshed on the eastern horizon）。アムドゥアトの12時間目に、太陽の新しい誕生が起きる。"
+      }
     ]
   },
   "catalogs": {
@@ -23291,6 +23309,62 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "Talgo はカイロ〜ルクソール〜アスワンの夜行の座席の列車（2030列車はカイロ・ラムセスを出て、上エジプト駅・ギザに停まる）。カイロ→ルクソールの外国人の片道は Talgo の2等 $75。Abela の寝台列車は新しい上エジプト駅を使い、ラムセス駅からはもう出ない。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002、展覧会図録）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "「門の書」では、夜の旅は12の時間に分かれ、時間と時間の間を、見張りの固い大きな門が隔てる（each hour is separated from the next one by a large and well-guarded gate）。夜の旅の1時間は、地上の人の一生に当たる（One hour of the nocturnal journey corresponds to a full life span on earth）。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002、展覧会図録）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "毎朝、太陽は東の地平に、若返り、新しくなって現れる（every morning the sun appears, rejuvenated and refreshed on the eastern horizon）。アムドゥアトの12時間目に、太陽の新しい誕生が起きる。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002、展覧会図録）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "エジプトの人は、太陽は二隻の舟、昼の舟と夜の舟で空を旅すると考えた（traveling through the sky in two boats, one for the day and one for the night）。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002、展覧会図録）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "アムドゥアトの7時間目、真夜中のすぐ後に、アポピスが冥界のナイルを音を立てて吸い、砂州を作って太陽の舟を座礁させようとする。アポピスは魔法の力で動けなくされ、死者の書108章では、セトが大蛇の体に槍を突き立て、飲みこんだものをすべて吐き出させて、舟は先へ進む（Seth thrusts his spear into the snake's body and forces him to regurgitate all he has swallowed）。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002、展覧会図録）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "アムドゥアトの8時間目、冥界の者たちが太陽神を迎える歓声は、人の耳には蜂の羽音、金物をたたく音、雄猫の叫び、牛の声のような、動物や自然の音に聞こえ、神には言葉として分かる（humming of bees, banging on metal, screeching of tomcats, roaring of bulls ... whereas for the god it is audible and recognizable speech）。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002、展覧会図録）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "アムドゥアトの9時間目、太陽の舟の漕ぎ手たちの名は勤勉さを示し、「滅びない者（The Indestructible）」「疲れを知らぬ者（The Unwearying）」は古い星の名から来ている。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002、展覧会図録）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "アムドゥアトの12時間目、舟は大蛇の体の中を、尾から口へ引かれていく。文によれば、皆は弱った老人として尾に入り、小さな子どもとして口から出てくる（enter the tail of the serpent as frail and infirm old people, and emerge from the mouth as little children）。"
             }
           ]
         },

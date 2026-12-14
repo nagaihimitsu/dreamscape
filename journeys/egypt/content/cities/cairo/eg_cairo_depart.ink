@@ -698,14 +698,17 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 夜行のことと、王さまのことは……同じ理由、なんでしょうか
 ->->
 
-// 【出発・初めて（3）列車の夜】南行きの寝台と、手紙の二度目の読み（設計 6章・SCENE_PLAN 2章の読み2。2026-12-07 に書き直した）。
-// 拍：①ホーム。ハーゼムとラシードは運賃を惜しみ、このあとのいちばん安い座席の夜行で追うと言う（ルクソールに着くのは、二人より数時間あと）（ラシード「寝台の値段は、眠る値段だ」。北行きで初めて払う譲歩の前振り）。
-//   ハーゼムが「なくしそうだから」と手紙を彼女に預ける（品物 eg_cairo_letter は頭の # on_done:）。駅の版の読み1を見ていれば、二人はもうホームにいる。
-// ②列車の夜（寝台なら乗務員サミールと夕食、座席なら暗い車両）。③読み2：手紙を灯りに透かす（letter_light）。「上りと下り」「二つそろえて」。
-//   アドリーの帳面を手がかり帳に持っていれば、彼女は「下りの舟は、ルクソールの船長さん」と結ぶ。
-// ④夜中、通路の気配。先に気づくのは彼女。サラーハの甥のムーサが、ハーゼムを探して乗っていた。舟を取りに来たのではない（舟は守れる）。
-// ⑤寝る前（寝台の二人部屋・一人ずつ・座席。一人ずつで段階3以上なら壁ごしのノック）。境界は彼女が示す（バイブル 08「誘ってくれてうれしい。でも、今日はここまで」の型）。
-// ファヌースを持っていれば灯す（見せるだけ）。ホームの推理クイズが流れなかったとき（cond("not battle …")）だけ、ムスタファの数行を置く（名乗らない）。
+// 【出発・初めて（3）列車の夜】南行きの夜行と、手紙の二度目の読み（2026-12-14 に一から書き直した。素材の声・写真は付けていない）。
+// 拍：①ホーム。ハーゼムとラシードは、このあとのいちばん安い座席の夜行で追う（ラシード「寝台の値段は、眠る値段だ」。北行きで初めて寝台を買う譲歩の前振り）。
+//   ハーゼムが手紙を彼女に預ける（品物 eg_cairo_letter は頭の # on_done:）。駅の版の読み1を見ていれば、二人はもうホームにいる。
+//   ラシードが、ナビーラの最後のなぞなぞを置いていく（四十年、毎年一つ出され、毎年外した。答えを聞く者は、もういない）。
+// ②発車。駅の推理クイズを遊んでいれば、ムスタファの夕刊が窓に飛びこむ（#796 の文のまま）。
+// ③列車の夜（寝台なら乗務員サミールと夕食、座席なら暗い車両）。彼女が王家の谷の案内の本で、なぞなぞを解く（クイズ eg_cairo_train_twelve_gates。門の書の、夜の1時間は人の一生）。
+// ④本の「太陽の舟は二隻、昼の舟と夜の舟」から、読み2：手紙を灯りに透かす（letter_light）。「上りと下り」「二つそろえて」。アドリーの帳面を持っていれば「下りの舟は、ルクソールの船長さん」。
+// ⑤真夜中、列車が暗がりで止まる。アムドゥアトの7時間目（アポピスが冥界のナイルを吸って砂州を作る。死者の書108章でセトが槍で刺して吐き出させる）。噛み合いの3択。
+//   ファルーカのデートを終えていれば、石の舟で沈んだセトの話につなげる。車両の音を、冥界の歓声（人の耳には蜂の羽音・金物・雄猫・牛の声）になぞらえる。漕ぎ手の名「疲れを知らぬ者」。
+// ⑥寝る前（寝台の二人部屋・一人ずつ・座席）。12時間目の、大蛇の尾から入って口から子どもになって出る話で、彼女がからかう。一人ずつで段階3以上なら壁ごしのノック（train_knock）。
+// 借金取りの甥ムーサの通路の場面は、借金取りを減らす（2026-12-13 のユーザー判断）ためになくした。
 // ミニゲームの結果の選択肢に関係値は付けない（docs/13 4.4）。読みの後の3択は、どれも正解にしない。
 // 1回目の knot は 2回目からの knot より後の番（-1）。2回目からの knot（-5）は「1回目を見た」が条件なので、初めての出発では流れない。
 === eg_cairo_depart_first ===
@@ -716,7 +719,6 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # on_done: item eg_cairo_letter
 # person: eg_hazem
 # person: eg_rashid
-# person: eg_musa
 # background: eg_bg_cairo_station
 { cond("not done eg_cairo_special_b_ramses_station"):
     # speaker: narrator
@@ -727,77 +729,82 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 }
 { cond("seen eg_cairo_depart_first_night"):
     # speaker: narrator
-    列車の扉の前で、ハーゼムが、まだ封筒を握ったまま立っていた。
+    列車の扉の前で、ハーゼムが、封筒を両手で持って立っていた。
     # speaker: narrator
-    # photo: eg_album_c502 # photo_caption: ホームで待っていた二人
-    ラシードは少し離れた柱のそばで、額の汗をハンカチで押さえている。
+    ラシードは柱にもたれて、発車の時刻の札を、値札でも見るような目で眺めている。
 - else:
     # speaker: eg_hazem
     # se: footsteps_run
     いた！　……間に合った
     # speaker: narrator
     ハーゼムがホームを走ってきた。少し遅れて、白い口ひげのラシードが、急がない足取りで続く。
-    # speaker: narrator
-    靴は、やっぱり白く埃をかぶっていた。
     # speaker: eg_hazem
-    宿の前で、ラシードさんに見つかった。……それから、ずっと、ついてくる
+    宿の前で、ラシードさんに見つかった。それから、ずっと後ろにいる
     # speaker: eg_rashid
-    ついてきたのではない。同じ駅へ、歩いて来ただけだ
+    後ろにいたのではない。わたしの前を、君が走っていただけだ
 }
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_depart_first_031
-二人とも、この列車に乗るんですか？
+二人とも、この列車で？
 { cond("flag eg_cairo_train_class_seat"):
     # speaker: eg_hazem
-    乗らない。座席でも、この列車は、ぼくの一週間の稼ぎより高い
-    # speaker: eg_hazem
-    このあとの、もっと安い夜行で追いかける。それなら、まだ払える。……たぶん
+    まさか。この列車は、座席でも、ぼくの一週間の稼ぎより高い
 - else:
     # speaker: eg_hazem
-    乗らない。この列車は、ぼくの一週間の稼ぎより高い
-    # speaker: eg_hazem
-    このあとの夜行で追いかける。いちばん安い座席のやつ。それなら、まだ払える。……たぶん
+    まさか。この列車は、ぼくの一週間の稼ぎより高い
 }
+# speaker: eg_hazem
+このあとの、いちばん安い座席の夜行で追いかける。ルクソールに着くのは、君たちの何時間かあと。……たぶん
 # speaker: eg_rashid
-わたしも、あとの夜行だ。……舟の行く所へは、わたしも行く
+わたしも、あとの夜行だ
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_depart_first_032
-ラシードさんは……払えますよね？
-{ cond("flag eg_cairo_train_class_seat"):
-    # speaker: eg_rashid
-    払えるかどうかではない。同じ南へ行くのに、高いほうに乗る理由がない
-    # speaker: eg_rashid
-    寝台なら、なおさらだ。寝台の値段は、運ぶ値段ではなく、眠る値段だ。眠りに、わたしは金を払わない
-- else:
-    # speaker: eg_rashid
-    払えるかどうかではない。寝台の値段は、運ぶ値段ではなく、眠る値段だ。眠りに、わたしは金を払わない
-}
+ラシードさんは、払えますよね？　寝台
+# speaker: eg_rashid
+払えるかどうかではない。寝台の値段は、運ぶ値段ではなく、眠る値段だ。眠りに、わたしは金を払わない
 # speaker: eg_hazem
-四十年、この調子なんだって。ばあちゃんが言ってた
+ばあちゃんが言ってた。「あの人は、眠るのにまで値切る」
 # speaker: narrator
-# photo: eg_album_c503 # photo_caption: 「これ、預かって」
-ハーゼムは、握っていた封筒を、{heroine_name}の前に差し出した。
+ハーゼムは、持っていた封筒を、{heroine_name}の前に突き出した。
 # speaker: eg_hazem
-これ、預かって。ぼく、なくしそうだから
+これ、預かって。ぼくが持ってると、座席の夜行で、たぶん枕にする
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_depart_first_033
-……わたしに？　大事な手紙でしょう
+……おばあさんの手紙を？
 # speaker: eg_hazem
-大事だから。ぼくが持ってると、またお茶をこぼすか、帳面の人に見つかるか、どっちかなんだ
-# speaker: eg_hazem
-それに、君は売らない人だ。ラシードさんの前で、そう言った
+ばあちゃんの手紙だから。よだれがついたら、ばあちゃん、化けて出る
 # speaker: eg_rashid
-預ける相手としては、正しい。わたしなら、その手紙にも値段をつける
+出るだろうな。あれは、そういう女だった
 # speaker: narrator
-{heroine_name}は封筒を受け取り、舟と同じ、胸のバッグにしまった。
+{heroine_name}は封筒を受け取って、舟と同じ、胸のバッグにしまった。
+# speaker: eg_rashid
+……それから、これは、わたしからだ
+# speaker: narrator
+ラシードが、口ひげに手をやって、咳ばらいを一つした。
+# speaker: eg_rashid
+ナビーラの、なぞなぞだ。四十年、あれは毎年一つ、わたしに問題を出した。わたしは、毎年、外した
+# speaker: eg_hazem
+ばあちゃんは数えてた。ラシードさんの、四十敗
+# speaker: eg_rashid
+三十九敗だ。一つは引き分けだ。あれが、途中で答えを変えた
+# speaker: eg_rashid
+今年のは、まだ答えていない。答えを聞いて、笑う者が、もういないからな
+# speaker: eg_rashid
+「毎晩、門をくぐりながら、十二の時を渡る旅人がいる。一つの時を渡るあいだに、人の一生が、一つ過ぎる。それなのに、朝には、生まれたての顔で出てくる。誰だ」
+# speaker: heroine
+# reaction: heroine,surprised,question
+……一晩で、人の一生が、十二回？
+# speaker: eg_rashid
+解けたら、ルクソールで言いなさい。わたしの答えと同じなら、腹が立つ。違っていたら、もっと腹が立つ
+# speaker: heroine
+# emotion: teasing
+どっちでも怒るんですね
+# speaker: eg_rashid
+四十年、そうしてきた。今さら、やめ方が分からん
 # speaker: narrator
 # se: whistle
 笛が鳴った。
 # speaker: eg_hazem
-# photo: eg_album_c504 # photo_caption: 笛と、「ルクソールで会おう！」
 ルクソールで会おう！　カイロ一の案内人は、ルクソールでも一番だから！
 # speaker: eg_rashid
 それは、ルクソールの案内人が決めることだ
@@ -807,21 +814,18 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 列車が動きだした。
 { cond("done eg_cairo_special_b_ramses_station"):
     # speaker: narrator
-    # photo: eg_album_c505 # photo_caption: 窓へ投げこまれた夕刊
     ホームの端で、新聞の束を抱えた背中が、列車と並んで歩きだした。ムスタファが、いちばん上の一部を、手首だけで二つに折る。
     # speaker: narrator
     # item_show: eg_cairo_ticket_stub
     窓のすきまへ、ひょいと。夕刊が一部、まっすぐ飛びこんできた。{heroine_name}が、両手で受け止めた。
     # speaker: heroine
     # reaction: heroine,happy,sparkle
-    # voice: eg_cairo_depart_first_034
     ……今の、すごく駅でした
     # speaker: narrator
     窓の外で、ムスタファが何か叫んだ。「王、避難す」と、たぶん「よい旅を」だった。
     # speaker: narrator
     ホームの二人も、新聞の束を抱えた背中も、すぐに灯りの向こうで小さくなった。
     # speaker: narrator
-    # photo: eg_album_c506 # photo_caption: 一字も読めない夕刊
     {heroine_name}は、膝の上で夕刊を開いた。アラビア語の見出しが、右から左へ並んでいる。一字も読めない。写真は、どこかの大臣の握手だった。
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -847,17 +851,14 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # cutin: name
 乗務員のサミールです。夕食をお持ちしました。ノックは二回。三回のときは、急ぎの用です
 # speaker: narrator
-# photo: eg_album_c508 # photo_caption: 寝台車で晩ごはん
 盆の上に、温かい皿とパン。窓の外は、もう真っ暗だ。
 # speaker: heroine
 # reaction: heroine,happy,music
-# voice: eg_cairo_depart_first_017
-寝台車で晩ごはん。……すごく、旅っぽい
+寝台車で晩ごはん。……動く部屋で、ごはん
 # speaker: eg_samir
-朝食もお持ちします。着くのが少し遅れても、ご心配なく。遅れるのも予定のうちです
+ルクソールには、朝に着きます。少し遅れても、ご心配なく。遅れるのも、予定のうちです
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: eg_cairo_depart_first_018
 今の、安心していいところですか
 # speaker: eg_samir
 ……はい。たぶん
@@ -865,67 +866,113 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # speaker: narrator
     食事の後、{heroine_name}が鞄から小さなランタンを出した。ハーン・ハリーリで買った、電池のファヌースだ。
     # speaker: narrator
-    # photo: eg_album_c509 # photo_caption: 部屋が、ちょっとだけ市場
     スイッチを入れると、色ガラスの模様が、個室の天井に散らばった。
     # speaker: heroine
     # reaction: heroine,happy,sparkle
-    # voice: eg_cairo_depart_first_019
     ほら。部屋が、ちょっとだけ市場になった
 }
--> reading
+-> riddle
 = seat_board
 # speaker: narrator
-# photo: eg_album_c510 # photo_caption: 明かりの落ちた座席の車両
 座席の車両は、もう明かりが落とされていた。前の席から、誰かの寝息が聞こえる。
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_depart_first_057
-……夜行バスの修学旅行、思い出しちゃう
+……夜行バスの修学旅行、思い出しちゃう。先生の見回りが来たら、寝たふりね
 { cond("item eg_cairo_fanous held"):
     # speaker: narrator
-    # photo: eg_album_c509b # photo_caption: 膝の上だけ、市場
     彼女は膝の上で、ハーン・ハリーリで買った小さなファヌースを一度だけ灯して、すぐに消した。
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: eg_cairo_depart_first_028
     膝の上だけ、市場。……まわりの人、寝てるもんね
 }
--> reading
-// 読み2。灯りの輪が揺れて、消えたインクのペンの跡が光る（letter_light。docs/13・authoring/drafts/minigames/nobori_kudari.md）。
-= reading
+-> riddle
+// なぞなぞ。彼女が王家の谷の案内の本で解き、答えはクイズで遊ぶ人が言う（門の書。NGA の図録）。
+= riddle
 { cond("flag eg_cairo_train_class_seat"):
     # speaker: narrator
-    {heroine_name}は、座席の上の小さな読書灯をつけた。
+    {heroine_name}は、座席の上の小さな読書灯をつけた。鞄から、本を一冊出す。
 - else:
     # speaker: narrator
-    {heroine_name}は、寝台の枕もとの灯りをつけた。
+    盆が下げられると、{heroine_name}は寝台に腰かけて、鞄から本を一冊出した。
 }
+# speaker: heroine
+# emotion: teasing
+カイロの本屋さんで買ったの。王家の谷の、お墓の案内。……ルクソールで、知ったかぶりをするために
+# speaker: heroine
+十二の時って、どこかで読んだ気がするんだよね。お墓の壁の話で
 # speaker: narrator
-胸のバッグから封筒を出し、にじんだ便せんを、灯りにかざす。
+彼女はページをめくる指を、ときどき止めた。列車が揺れて、そのたびに、灯りの輪も揺れた。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+……あった。ねえ、見て。「門の書」
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_depart_first_036
-……ねえ、見て。茶色くにじんだ所。インクは消えてるのに、ペンで押した跡が、うっすら残ってる
+王さまのお墓の壁に描かれた、夜の地図なんだって。夜は、十二の時に分かれてて、時と時の境目に、一つずつ、見張りつきの大きな門がある
 # speaker: heroine
-# voice: eg_cairo_depart_first_037
-灯りに透かすと、へこんだ所だけ、光るの。……一緒に探して
+# reaction: heroine,teasing,music
+答えは、まだ言わないね。……先に、あなたの答えを聞きたい
+
+::: quiz eg_cairo_train_twelve_gates
+difficulty: easy
+question: ラシードが置いていった、ナビーラのなぞなぞです。「毎晩、門をくぐりながら、十二の時を渡る旅人がいる。一つの時を渡るあいだに、人の一生が、一つ過ぎる。それなのに、朝には、生まれたての顔で出てくる。誰だ」。旅人は、誰でしょう？
+answer: 月。一晩かけて夜空を渡り、ひと月ごとに、細い月から生まれ直す。
+answer: 太陽。夜は舟で地下の国を渡り、朝、若返って東から昇る。
+answer: ナイルの水。夜のあいだに十二の水門を下り、朝には海へ出る。
+correct: 2
+hint: 「朝には、生まれたての顔で」。毎朝、新しい顔で出てくるものは？
+right: 古代エジプトの人は、太陽は夜のあいだ、舟で地下の冥界を旅すると考えました。王の墓の壁に描かれた「門の書」では、夜の旅は12の時間に分かれ、時間と時間の間に、見張りの固い大きな門があります。そして、夜の旅の1時間は、地上の人の一生に当たる、とされます。夜の終わりに、太陽は新しく生まれ、若返って東の地平に昇ります。
+wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟で地下の冥界を旅すると考えました。「門の書」では、夜の旅が12の時間に分かれ、時間と時間の間に、見張りの固い門があります。夜の旅の1時間は、地上の人の一生に当たります。夜の終わりに、太陽は新しく生まれ、若返って昇ります。
+:::
+
+# background: eg_bg_cairo_night_train
+{ quiz_correct:
+    # speaker: heroine
+    # reaction: heroine,happy,sparkle
+    太陽！　……だよね。わたしも、そう思った。本、読んでからだけど
+- else:
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    ぶー。正解は、太陽でした。……わたしも、本を読むまで分からなかったけどね
+}
+# speaker: heroine
+# emotion: smile
+夜の一時間で、人の一生。一晩で、十二回分。……それで、朝には、また赤ちゃんみたいな顔で出てくるの
+# speaker: heroine
+# emotion: teasing
+ナビーラさん、四十年、こういうのを出してたんだ。ラシードさん、そりゃ負けるよ
+# speaker: heroine
+ルクソールで、なんて言おうかな。「太陽です」って言ったら、きっと、すごく腹を立てる。……楽しみ
+-> reading
+// 読み2。本の「太陽の舟は二隻」から、手紙を灯りに透かす（letter_light。docs/13・authoring/drafts/minigames/nobori_kudari.md）。
+= reading
+# speaker: heroine
+# emotion: serious
+それでね、この本、太陽の舟は二隻あるって書いてあるの。昼の空を行く、昼の舟。夜の地下を行く、夜の舟
+# speaker: heroine
+一隻だけじゃ、一日が回らないんだって。……二つで、ひと組
+# speaker: narrator
+彼女の指が、ページの上で止まった。それから、胸のバッグに行った。
+# speaker: heroine
+……ちょっと待って。手紙の、茶色くにじんだ所。あそこ、まだちゃんと見てない
+# speaker: narrator
+封筒から、にじんだ便せんを出して、灯りにかざす。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+ほら、インクは消えてるのに、ペンで押した跡が、うっすら残ってる。灯りに透かすと、へこんだ所だけ光るの。……一緒に探して
 # speaker: narrator
 # minigame: letter_light auto both_read
 列車が揺れるたびに、灯りの輪が、便せんの上を行ったり来たりした。
 * [灯り：二つとも、先に見つけた # option: both_read]
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
-    # voice: eg_cairo_depart_first_038
-    すごい、二つとも……！　わたし、まだ一つ目を探してたのに
+    二つとも……！　わたし、まだ一つ目を探してたのに。目、よすぎない？
 * [灯り：一つは、彼女が先に見つけた # option: one_read]
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: eg_cairo_depart_first_039
     一つずつ、だね。……ちょっとだけ、わたしのほうが早かったけど
 * [灯り：二つとも、彼女が先に見つけた # option: her_read]
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: eg_cairo_depart_first_040
     二つとも、わたしの勝ち。……灯りを持ってるほうが、ずるいか
 -
 # speaker: narrator
@@ -936,114 +983,195 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 二つそろえて
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_depart_first_041
 上りと下り。……二つそろえて
 # speaker: heroine
-# voice: eg_cairo_depart_first_042
-十二艘は、上りと下りで、二つ一組。わたしの舟は、上りの一艘
+十二艘は、上りと下りで、二つ一組。わたしの舟は、帆を上げた、上りの一艘
 # speaker: heroine
-# voice: eg_cairo_depart_first_043
-じゃあ、二つそろえてって……対になる下りの舟と、並べろってこと？
+# reaction: heroine,surprised,question
+太陽の舟も、昼と夜で、二つ一組。……舟を彫ったおじいさん、それを知ってて、対にしたのかな
 { cond("clue eg_clue_cairo_adly_ledger"):
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_cairo_depart_first_044
     アドリーさんの帳面。ルクソールの船長さんが、下りの舟を二艘、買ってた
     # speaker: heroine
-    # voice: eg_cairo_depart_first_045
-    この列車、ルクソール行きだよ。……偶然？
+    # emotion: teasing
+    この列車、ルクソール行きだよ。……偶然にしては、できすぎ
 - else:
     # speaker: heroine
-    # voice: eg_cairo_depart_first_046
     下りの舟は、どこにあるんだろう。十二艘とも、もう売れちゃったんだよね
 }
 * [「ルクソールで、下りの舟を探そう」 # option: find_down_boat]
     # rel: spark +1
     # speaker: heroine
     # emotion: happy
-    # voice: eg_cairo_depart_first_047
-    うん。……観光のついでに、舟探し。ついでのほうが、大きくなりそうだけど
-* [「ハーゼムに、先に知らせる？」 # option: tell_hazem]
-    # speaker: heroine
-    # emotion: serious
-    # voice: eg_cairo_depart_first_048
-    ……明日、会ったら言う。ハーゼムさんの手紙だもん
+    うん。観光のついでに、舟探し。……ついでのほうが、大きくなりそうだけど
     # speaker: heroine
     # emotion: teasing
-    # voice: eg_cairo_depart_first_049
-    でも、今夜だけは、わたしが預かってる。先に読んだの、内緒ね
+    昼の舟を持った二人が、夜の列車で、夜の舟を探しに行くの。ちょっと神話っぽくない？
+* [「ハーゼムには、明日話そう」 # option: tell_hazem]
+    # speaker: heroine
+    # emotion: serious
+    うん。ハーゼムさんの、おばあさんの手紙だもん。……明日、会ったら言う
+    # speaker: heroine
+    # emotion: teasing
+    でも今夜だけは、わたしが預かってる。先に読んだのは、二人だけの内緒ね
 * [「君は、どう読む？」 # option: her_reading]
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_depart_first_050
     わたし？　……そうだなあ
     # speaker: heroine
-    # voice: eg_cairo_depart_first_051
-    「金は」って書いてあるのに、「取り出せ」とは、どこにも書いてないの。……そろえて、どうするんだろうね
+    「金は」って書いてあるのに、「取り出せ」とは、どこにも書いてないの。「そろえて」だけ
+    # speaker: heroine
+    # emotion: teasing
+    太陽の舟だって、取り出したりしないでしょ。並べて、走らせるだけ。……そろえて、どうするんだろうね
 -
 # speaker: narrator
 彼女は便せんを封筒に戻し、舟と並べて、胸のバッグにしまった。
--> corridor
-// 通路の気配。先に気づくのは彼女（設計 6章）。ムーサは舟ではなくハーゼムを探している。ハーン・ハリーリの屋根で会っていれば、顔を覚えている。
-= corridor
+-> midnight
+// 真夜中、列車が暗がりで止まる。アムドゥアトの7時間目のアポピスと、死者の書108章のセト（NGA の図録）。噛み合いの3択。
+= midnight
 { cond("flag eg_cairo_train_class_seat"):
     # speaker: narrator
-    読書灯を消して、しばらくしたころだった。通路の足音が、二人の席の横で止まった。それきり、動かない。
+    読書灯を消して、しばらくしたころだった。
 - else:
     # speaker: narrator
-    手紙をしまって、しばらくしたころだった。通路の足音が、個室の扉の前で止まった。それきり、動かない。
+    灯りを小さくして、しばらくしたころだった。
 }
 # speaker: narrator
-先に気づいたのは、{heroine_name}だった。胸のバッグを、手で押さえている。
+長いきしみの音がして、列車が止まった。駅ではない。窓の外は、灯り一つない畑の暗がりだった。
+# speaker: narrator
+待っても、動かない。
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_depart_first_052
-……誰か、いる
+……真夜中。夜の、七つ目の時くらい
 # speaker: narrator
-彼女は自分で立ち上がり、通路をのぞいた。
+彼女が、閉じかけた本を、もう一度開いた。
+# speaker: heroine
+この本ね、もう一つ、夜の地図が載ってるの。「アムドゥアト」。冥界にあるものの書
+# speaker: heroine
+夜の七つ目の時、真夜中ごろに、大蛇のアポピスが出るんだって。太陽の舟を止めたい蛇。冥界のナイルの水を、音を立てて吸いこんで、川に砂州を作って、舟を乗り上げさせようとする
+# speaker: heroine
+# reaction: heroine,teasing,question
+……今、うちの列車、砂州に乗り上げてない？
+* [「セトの代わりに、前で槍を構えてくる」 # option: spear]
+    # profile: bold
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,teasing_big,sweat
+        槍、何で作るの。……歯ブラシ？
+        # speaker: heroine
+        # emotion: teasing
+        座ってて。用心棒は、もっと大きくて、もっと乱暴な神さまの仕事なの
+    - else:
+        # speaker: narrator
+        彼女は本で口をかくして、肩を揺らした。
+        # speaker: heroine
+        # reaction: heroine,happy,music
+        じゃあ、わたしは呪文の係。この本だと、アポピスは、まず魔法で動けなくされるんだって
+        # speaker: heroine
+        # emotion: teasing
+        ……蛇だから、もともと足はないけどね
+    }
+* [「アポピスも、夜食の時間なんだよ」 # option: supper]
+    # profile: playful
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,anger
+        アポピスの肩を持つの？　太陽が止まったら、朝ごはんも来ないんだよ
+        # speaker: heroine
+        # emotion: teasing
+        ……蛇に、肩はないか
+    - else:
+        # speaker: heroine
+        # reaction: heroine,teasing_big,music
+        夜中に、川を一気飲み。……喉、かわいてたのかな。一日じゅう、太陽を待ってたんだもんね
+        # speaker: heroine
+        # emotion: smile
+        わたし、ちょっと好きになってきた。アポピス
+    }
+* [「続き、読んで。動くまで」 # option: read_on]
+    # profile: attentive
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,sweat
+        わたしだけ働かせる気？　……読むけど。読みたいから
+    - else:
+        # speaker: heroine
+        # reaction: heroine,shy,blush
+        ……うん。こういうの、読んでって言われるの、ちょっとうれしい
+        # speaker: narrator
+        彼女は灯りのほうへ、本を少しかたむけた。
+    }
+-
+# speaker: heroine
+# emotion: serious
+それでね。アポピスを止めるのは、セト。死者の書だと、セトが槍で、大蛇の体を突き刺して、飲みこんだ水を、全部吐き出させるの。それで、舟は、また進める
 # speaker: narrator
-# photo: eg_album_c514 # photo_caption: 一歩、後ろへ跳んだ若い男
-ひょろりとした若い男が立っていた。目が合うと、一歩、後ろへ跳んだ。
-{ cond("seen eg_cairo_khan_ahwa"):
-    # speaker: eg_musa
-    # unnamed
-    屋根の……！　あ、いや、その節は
+その時、がくん、と床が揺れた。列車が、ゆっくり動きだした。
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+……刺した。今、セトが刺した！
+{ cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: teasing
-    # voice: eg_cairo_depart_first_053
-    屋根の、足の速い人
+    ファルーカで、アッバースさんに聞いたでしょ。石の舟で競争して、沈んだセト。あの、ずるされた負け役
+    # speaker: heroine
+    # emotion: smile
+    その人が、夜は太陽の舟の用心棒なんだって。昼の負けは、夜に取り返すのかな
 - else:
-    # speaker: eg_musa
-    # unnamed
-    あっ、いや……あやしい者じゃ、ないです
+    # speaker: heroine
+    # emotion: teasing
+    セトって、兄さんのオシリスを殺した、あのセトだよ。お話の、いちばんの悪役
+    # speaker: heroine
+    # emotion: smile
+    その人が、夜は太陽の舟の用心棒なんだって。乱暴な力も、向ける先しだい、なのかな
 }
-# speaker: eg_musa
-# cutin: name
-ムーサです。叔父の、サラーハの手伝いで。……ハーゼムさんが、この列車に乗ったって聞いて
-# speaker: heroine
-# voice: eg_cairo_depart_first_054
-ハーゼムさんは、乗ってません
-# speaker: eg_musa
-……ですよね。前から一両ずつ見てきて、最後が、ここで
 # speaker: narrator
-ムーサの目が、彼女の押さえている胸もとへ行った。それから、困ったように、自分の靴を見た。
-# speaker: eg_musa
-舟を取りに来たんじゃ、ないです。叔父は、乱暴なことはしない。帳面に書くだけです
-# speaker: eg_musa
-ぼくは、その帳面の字が、まだ読めないんですけど
+動きだした列車の下で、連結器が、がちゃん、がちゃん、と鳴った。どこかの窓が、細く鳴っている。
+{ cond("flag eg_cairo_train_class_seat"):
+    # speaker: narrator
+    通路の向こうの席から、牛の鳴き声のような、大きないびきが一つ聞こえた。
+- else:
+    # speaker: narrator
+    壁の向こうの個室から、牛の鳴き声のような、大きないびきが一つ聞こえた。
+}
 # speaker: heroine
-# emotion: smile
-# voice: eg_cairo_depart_first_055
-……じゃあ、今夜は、おやすみなさい。ムーサさん
-# speaker: eg_musa
-はい。……あの、ルクソールは暑いです。お気をつけて
-# speaker: narrator
-ムーサが頭を下げて離れると、足音は、さっきより少し軽くなって、遠ざかっていった。
+# reaction: heroine,teasing_big,music
+……ねえ。この本にね、冥界の人たちが太陽の舟を迎える歓声のことも書いてあるの
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_depart_first_056
-追いかけてくる人まで、礼儀正しいんだね。この旅
+人間の耳には、蜂の羽音とか、金物をたたく音とか、雄猫の叫び声とか、牛の声に聞こえるんだって。神さまにだけ、ちゃんと言葉に聞こえる
+# speaker: heroine
+# emotion: smile
+金物と、牛。……もう、二つそろってる。この列車、今、すごく歓迎されてるよ
+{ cond("flag eg_cairo_train_class_seat"):
+    # speaker: heroine
+    # emotion: teasing
+    舟を漕ぐ神さまの名前も、載ってる。「疲れを知らぬ者」「滅びない者」。古い星の名前から来てるんだって
+    # speaker: heroine
+    # emotion: smile
+    この列車の運転士さんも、今夜は、たぶん、そういう名前
+- else:
+    # speaker: narrator
+    # se: door_knock
+    扉が、二度たたかれた。
+    # speaker: eg_samir
+    お休み前のお茶を、お持ちしました。……先ほどは止まりまして、失礼を。前の線路に、何かあったようで
+    # speaker: heroine
+    # emotion: teasing
+    大きな蛇とかですか
+    # speaker: eg_samir
+    ……さあ。夜の線路には、いろいろおります
+    # speaker: narrator
+    サミールが盆を置いて出ていくと、彼女は本のページを指でたたいた。
+    # speaker: heroine
+    # reaction: heroine,teasing_big,music
+    舟を漕ぐ神さまの名前も、載ってるの。「疲れを知らぬ者」「滅びない者」。古い星の名前から来てるんだって
+    # speaker: heroine
+    # emotion: smile
+    今のサミールさん、絶対、その仲間だよ
+}
 {
 - cond("flag eg_cairo_train_class_seat"):
     -> seat_night
@@ -1052,51 +1180,53 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 - else:
     -> twin_room
 }
+// 寝る前。12時間目、舟は大蛇の尾から入って口から出る。入る時は老人、出る時は小さな子ども（NGA の図録）。
 = twin_room
 # speaker: narrator
 サミールが寝台を整えて出ていくと、壁に、上と下の二段が残った。
 # speaker: heroine
-# voice: eg_cairo_depart_first_020
-上と下、どっちがいい？　……って、聞こうと思ったんだけど
-# speaker: heroine
 # reaction: heroine,teasing,music
-# voice: eg_cairo_depart_first_021
 上、わたしね。はしごって、一回登ってみたかったの
 # speaker: narrator
-# photo: eg_album_c515 # photo_caption: 上の段から、顔だけ
 彼女は上の段に上がって、顔だけ出した。
+# speaker: heroine
+# emotion: teasing
+最後の、十二番目の時ではね、太陽の舟が、大きな蛇のしっぽから入って、口から出てくるの。入るときは、よぼよぼのお年寄り。出てくるときは、小さな子ども
+# speaker: heroine
+# emotion: teasing_big
+だから朝、ルクソールに着いたら、わたしたち、子どもになってるかも。……切符、子ども料金にしてもらえるかな
 { cond("stage >= 3"):
     # speaker: heroine
     # reaction: heroine,shy,blush
-    # voice: eg_cairo_depart_first_022
-    下の段まで、もう少し話しに行こうかなって思った。……でも、今日はここまで
+    ……下の段まで、もう少し話しに行こうかなって、今、ちょっと思った。でも、今日はここまで
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_depart_first_023
-    カーテン、閉めるね。おやすみ
+    カーテン、閉めるね。おやすみ。……朝、子どもの顔で会おう
 - else:
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_depart_first_024
-    カーテン、閉めるね。……おやすみなさい。いびき、かかないでね
+    カーテン、閉めるね。……おやすみなさい。いびきは、牛くらいまでにしてね
 }
 # speaker: narrator
 線路の継ぎ目の音が、規則正しく続いた。
 -> END
 = single_rooms
 # speaker: narrator
-# photo: eg_album_c516 # photo_caption: 扉の前の「壁、薄いね」
 二つの個室は、壁一枚で隣り合っていた。自分の個室へ戻ろうとすると、彼女が扉の前で立ち止まった。
+# speaker: heroine
+# emotion: teasing
+最後の、十二番目の時ではね、太陽の舟が、大きな蛇のしっぽから入って、口から出てくるの。入るときは、よぼよぼのお年寄り。出てくるときは、小さな子ども
+# speaker: heroine
+# emotion: teasing_big
+朝、扉を開けて、知らない子どもが立ってたら、それ、わたしだから。……ちゃんと見つけてね
 { cond("stage >= 3"):
     # speaker: heroine
     # reaction: heroine,shy,blush
-    # voice: eg_cairo_depart_first_025
     壁、薄いね。……寝る前に、ノックしてもいい？　二回なら、おやすみの合図
     -> single_knock ->
 - else:
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_depart_first_026
     隣の部屋、静かすぎたら、壁をたたくね。……冗談。おやすみなさい
 }
 # speaker: narrator
@@ -1116,10 +1246,10 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     こちらも壁をたたき返す。同じ数、同じ間で。壁の向こうで、くすっと笑う気配がした。
 * [ノック：間がずれて、うまく返せなかった # option: mixed_up]
     # speaker: narrator
-    返したつもりの音が、ずれた。壁の向こうで、小さく息をのむ気配がする。
+    返したつもりの音が、ずれた。壁の向こうで、こらえきれずに吹き出す声がした。
 * [ノック：返さずに、壁の向こうの音を聞いていた # option: silent]
     # speaker: narrator
-    返さずにいると、壁の向こうは、少しのあいだ静かになった。
+    返さずにいると、壁の向こうは、少しのあいだ静かになった。それから、催促するように、もう一度だけ鳴った。
 -
 # speaker: narrator
 # se: door_knock
@@ -1127,21 +1257,28 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: eg_samir
 失礼いたしました。三回は、急ぎの用です。……朝食のお時間を、お伝えし忘れておりました
 # speaker: narrator
-サミールの足音が、廊下の向こうへ遠ざかっていった。
+サミールの足音が、廊下の向こうへ遠ざかっていった。壁の向こうで、彼女が枕に顔をうずめて笑う気配がした。
 ->->
 = seat_night
+# speaker: heroine
+# emotion: teasing
+最後の、十二番目の時ではね、太陽の舟が、大きな蛇のしっぽから入って、口から出てくるの。入るときは、よぼよぼのお年寄り。出てくるときは、小さな子ども
+# speaker: heroine
+# emotion: teasing_big
+朝、ルクソールに着いたら、わたしたち、子どもになってるかも。……この座席、子ども料金にならないかな
 { cond("stage >= 3"):
     # speaker: heroine
     # reaction: heroine,shy,blush
-    # voice: eg_cairo_depart_first_029
-    肩、借りたいけど……ここでは、やめとく。着いたら、起こしてね
+    肩、借りたいけど……ここでは、やめとく。通路の向こうの牛さんが、起きちゃう
+    # speaker: heroine
+    # emotion: smile
+    着いたら、起こしてね
 - else:
     # speaker: heroine
-    # voice: eg_cairo_depart_first_030
+    # emotion: smile
     寝顔、見ないでね。……おやすみなさい
 }
 # speaker: narrator
-# photo: eg_album_c518 # photo_caption: 窓に頭をあずけて
 彼女は帽子を脱いで膝にのせ、窓に頭をあずけた。暗い窓に、ときどき、小さな駅の灯りが流れていった。
 -> END
 
