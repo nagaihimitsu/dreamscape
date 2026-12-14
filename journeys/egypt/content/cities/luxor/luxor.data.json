@@ -5683,6 +5683,27 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "ガラベーヤはゆったりした伝統の衣服で、エジプトの国民服とされる。男性のものは無地・縞・格子が多く、女性のものは柄や明るい色（ときに黒）が多い。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Gossypium barbadense（Egyptian）",
+              "url": "https://en.wikipedia.org/wiki/Gossypium_barbadense",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "エジプト綿の市場の区分は、1820年にジュメルの綿が売り物として作られはじめたことから始まった。フランス人の技師ジュメルが、カイロの庭で飾りとして育っていた綿の木を見て、繊維の元としての値打ちに気づいた。新大陸で生まれたばかりの、繊維の長い種類だったらしい（布屋の主人の話し方は物語の上のもの）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_cloth_shop_haggle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Gossypium barbadense（Egyptian）",
+              "url": "https://en.wikipedia.org/wiki/Gossypium_barbadense",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "19世紀の後半、灌漑の広がりと、アメリカの南北戦争による求めの増加で、エジプトの綿の生産は大きく伸びた（主人のひいじいさんとひいばあさんの言い合いは架空）。"
             }
           ]
         },

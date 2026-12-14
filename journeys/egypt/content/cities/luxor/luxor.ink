@@ -53,7 +53,7 @@ description: ハトシェプスト女王葬祭殿の坂の下で、紐の付い�
 name: 布屋の主人
 character: eg_luxor_cloth_seller
 title: 市場の布屋
-description: ルクソールの市場の布屋。値段より先に、布の重さを言う。
+description: ルクソールの市場の布屋。値切られるのが何より好き。大きなため息はわざとで、小さなため息が本物。
 :::
 
 ::: person eg_wael
