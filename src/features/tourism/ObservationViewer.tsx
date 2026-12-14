@@ -262,7 +262,7 @@ export function ObservationViewer({
     <div className="observation-viewer">
       <div
         ref={viewportRef}
-        className="observation-viewport"
+        className="ds-zoom-view observation-viewport"
         data-testid="observation-viewport"
         data-scale={view.scale}
         data-x={view.x}
@@ -318,7 +318,7 @@ export function ObservationViewer({
         </div>
         <img
           key={asset.path}
-          className="observation-image"
+          className="ds-zoom-image observation-image"
           data-turn={turn === 1 ? "next" : turn === -1 ? "prev" : undefined}
           data-testid="observation-image"
           src={served(asset.path)}
@@ -377,7 +377,7 @@ export function ObservationViewer({
         </>}
       </div>
       {many && <p className="sr-only" aria-live="polite" data-testid="observation-photo-count">{t("写真 {index} / {count}", { index: photos!.index + 1, count: photos!.count })}</p>}
-      <div className="observation-controls" aria-label={t("画像の拡大と縮小")}>
+      <div className="ds-zoom-tools observation-controls" aria-label={t("画像の拡大と縮小")}>
         <button
           type="button"
           className="ds-icon-button"
@@ -402,7 +402,7 @@ export function ObservationViewer({
         <button
           type="button"
           data-testid="zoom-reset"
-          className="ds-icon-button observation-reset"
+          className="ds-icon-button ds-zoom-reset"
           aria-label={t("画像全体を見る")}
           onClick={() => updateView(INITIAL_VIEW)}
         >
@@ -432,7 +432,7 @@ export function ObservationViewer({
       </p>
       {/* On screen only while the picture itself has keyboard focus (2026-11-11, the user's decision); screen
           readers have the line above. */}
-      <p className="observation-key-hint" aria-hidden="true">{t("矢印キーで移動できます。")}</p>
+      <p className="ds-zoom-key-hint observation-key-hint" aria-hidden="true">{t("矢印キーで移動できます。")}</p>
     </div>
   );
 }

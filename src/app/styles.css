@@ -265,7 +265,7 @@
      uses these stops, in its own stylesheet, under reduced motion (.reduce-motion on the page's root: the system's setting
      or the game's 「演出を短縮する」, src/components/reduced-motion.ts). What closes or leaves is never animated: it goes at once (but for someone on a
      scene's stage, who steps back off it). The lengths: six (2026-11-28 user decision: six patterns at most); a timer in
-     the code that waits for one takes it from src/app/motion.ts (MOTION), which the tests hold to these. A presentation
+     the code that waits for one takes it from src/components/motion.ts (MOTION), which the tests hold to these. A presentation
      longer than 1.4 s (a title card, the packing, a ride, time passing, a breath, the weather) is that thing's own
      length, the same in its stylesheet and its code. */
   --motion-instant: 120ms; /* a press's answer, a small mark */
@@ -782,7 +782,93 @@ h3 {
     background-size: 6px 6px;
     background-repeat: no-repeat;
   }
+  /* A picture to look at closely, zoomed with two fingers or ＋ − and moved with a finger or the arrow keys (viewport.ts):
+     an observation's photo (ObservationViewer.tsx) and an exhibit opened larger (ExhibitEntryDialog.tsx), the one part as
+     the observation's (the user's decision). Its box is 4:3 over the darkest grey; the picture is placed by its centre. */
+  .ds-zoom-view {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ds-gray-1);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    isolation: isolate;
+  }
+  .ds-zoom-image {
+    position: absolute;
+    display: block;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  /* Its tools under it: − the scale ＋ (.ds-icon-button, 44 px), and 全体, which says its word, at the row's end. */
+  .ds-zoom-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    padding-block: var(--ds-space-3);
+  }
+  .ds-zoom-tools output {
+    min-width: 3.5em;
+    font-size: var(--ds-text-note);
+    text-align: center;
+  }
+  .ds-zoom-tools .ds-zoom-reset {
+    margin-left: auto;
+    padding-inline: var(--ds-space-3);
+    font-size: var(--ds-text-note);
+  }
+  /* The arrow keys' line: on the screen only while the picture itself has the keyboard's focus (the user's decision;
+     screen readers have the picture's own help). */
+  .ds-zoom-key-hint {
+    display: none;
+    margin: 0;
+    color: var(--ds-ink-muted);
+    font-size: var(--ds-text-small);
+    line-height: var(--ds-leading-body);
+  }
+  @media (max-width: 600px) {
+    .ds-zoom-tools { gap: var(--ds-space-1); min-width: 0; padding: var(--ds-space-2) 0; }
+    .ds-zoom-tools output { min-width: 2.5em; }
+    .ds-zoom-tools .ds-zoom-reset { padding-inline: var(--ds-space-1); white-space: nowrap; }
+  }
+  /* The layer where a line's large picture stands on the scene, right above the dialogue window: a photo's print
+     (photo-show.css) and an exhibit's frame (exhibit-show.css). Its foot is the window's top, its choices included
+     (--photo-bottom, PhotoShow.tsx's useAboveWindow); its top no higher than under the header and its notices
+     (--notices-h). It lets every tap through to the scene but on the picture itself. */
+  .ds-show-layer {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    --photo-top: calc(var(--scene-top, 0px) + max(clamp(8px, 2dvh, var(--ds-space-6)), calc(var(--notices-h, 0px) + var(--ds-space-2))));
+    padding: var(--photo-top) var(--ds-space-4) calc(var(--photo-bottom, 0px) + var(--ds-space-2));
+    pointer-events: none;
+    animation: ds-fade-in var(--motion-scene) var(--ease-out);
+  }
+  /* A short landscape screen: the picture may begin right under the header. */
+  @media (max-height: 500px) {
+    .ds-show-layer { --photo-top: calc(var(--scene-top, 0px) + var(--ds-space-2)); }
+  }
 }
+/* A picture to look at closely, while it is held or has the keyboard's focus (its arrow keys' line then shows); the layer
+   of a line's large picture, at once with less motion. */
+.ds-zoom-view:active { cursor: grabbing; }
+.ds-zoom-view:focus-visible {
+  outline: var(--ds-edge-thick) solid var(--ds-focus);
+  outline-offset: var(--ds-focus-offset);
+  box-shadow: var(--ds-focus-halo);
+}
+.ds-zoom-view:focus-visible ~ .ds-zoom-key-hint { display: block; }
+.reduce-motion .ds-show-layer { animation: none; }
 /* The parts' states: under the pointer a light press takes the chosen ground; one that cannot be pressed now is flat
    (docs/14 「押せない物の形」). */
 :is(.ds-icon-button, .ds-tab, .ds-row):hover:enabled:not(:where([data-settling], [aria-pressed="true"], [aria-selected="true"])) {

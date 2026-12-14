@@ -9,7 +9,6 @@ import {
 } from "../tourism/viewport";
 import { motionReduced } from "../../components/reduced-motion";
 import "../../components/exhibit-show.css";
-import "./exhibits.css";
 import { t } from "../../i18n";
 
 // An exhibit of 旅の展示室 opened larger (2026-12-13 user decision: a tap to see it larger and look at its details): from its frame over
@@ -86,7 +85,7 @@ function ExhibitPicture({ asset, focus }: { asset: Size & { path: string; altJa:
   const fitted = fittedSize(asset, viewport);
   const box = focus && viewport.width ? focusBox(focus, view, asset, viewport) : undefined;
   return <>
-    <div ref={viewportRef} className="exhibit-viewport" data-testid="exhibit-viewport" data-scale={view.scale} data-aiming={aiming || undefined}
+    <div ref={viewportRef} className="ds-zoom-view exhibit-viewport" data-testid="exhibit-viewport" data-scale={view.scale} data-aiming={aiming || undefined}
       tabIndex={0} role="region"
       aria-label={t("展示の写真")} aria-describedby="exhibit-viewport-help"
       onPointerDown={(event) => {
@@ -120,21 +119,22 @@ function ExhibitPicture({ asset, focus }: { asset: Size & { path: string; altJa:
         else return;
         event.preventDefault();
       }}>
-      <img className="exhibit-viewport-image" data-testid="exhibit-entry-photo" src={served(asset.path)} alt={asset.altJa}
+      <img className="ds-zoom-image" data-testid="exhibit-entry-photo" src={served(asset.path)} alt={asset.altJa}
         style={{ width: fitted.width * view.scale, height: fitted.height * view.scale, left: `calc(50% + ${view.x}px)`, top: `calc(50% + ${view.y}px)` }}
         onTransitionEnd={() => setAiming(false)} />
       {box && <span className="exhibit-focus" aria-hidden="true" style={box} />}
     </div>
     <p id="exhibit-viewport-help" className="sr-only">{t("2本指で拡大、ドラッグで移動。キーボードでは矢印キーで移動できます。")}</p>
-    <div className="exhibit-zoom" aria-label={t("画像の拡大と縮小")}>
+    <div className="ds-zoom-tools" aria-label={t("画像の拡大と縮小")}>
       <button type="button" className="ds-icon-button" data-testid="exhibit-zoom-out" aria-label={t("画像を縮小")} disabled={view.scale <= MIN_SCALE}
         onClick={() => zoom(1 / ZOOM_STEP)}>−</button>
       <output aria-label={t("画像の倍率")}>{t("{scale}倍", { scale: view.scale.toFixed(1) })}</output>
       <button type="button" className="ds-icon-button" data-testid="exhibit-zoom-in" aria-label={t("画像を拡大")} disabled={view.scale >= MAX_SCALE}
         onClick={() => zoom(ZOOM_STEP)}>＋</button>
-      <button type="button" className="ds-icon-button exhibit-zoom-reset" data-testid="exhibit-zoom-reset" aria-label={t("画像全体を見る")}
+      <button type="button" className="ds-icon-button ds-zoom-reset" data-testid="exhibit-zoom-reset" aria-label={t("画像全体を見る")}
         onClick={() => steer(INITIAL_VIEW)}>{t("全体")}</button>
     </div>
+    <p className="ds-zoom-key-hint" aria-hidden="true">{t("矢印キーで移動できます。")}</p>
   </>;
 }
 

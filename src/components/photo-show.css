@@ -18,20 +18,7 @@
   --photo-print-stamp: #b4532a;
 }
 
-.photo-show-layer {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  /* The print's highest top (from the scene's top): under the header and its notices. */
-  --photo-top: calc(var(--scene-top, 0px) + max(clamp(8px, 2dvh, var(--ds-space-6)), calc(var(--notices-h, 0px) + var(--ds-space-2))));
-  padding: var(--photo-top) var(--ds-space-4) calc(var(--photo-bottom, 0px) + var(--ds-space-2));
-  pointer-events: none;
-  animation: ds-fade-in var(--motion-scene) var(--ease-out);
-}
+/* Its layer over the scene, right above the dialogue window: the shared .ds-show-layer (styles.css), as an exhibit's. */
 
 /* The print: as wide as its picture, which keeps its ratio within the width and the height allowed (a block, not a
    flex column, so the picture is never stretched); the margin's words wrap within it. */
@@ -59,7 +46,7 @@
   /* 40 % of the screen at most, and within the room above the window, less the margin under it (its caption
      on a line); smaller only where the print would still be over the talk once the talk has gone down for it
      (--photo-fit, PhotoShow.tsx); never smaller than a small picture. */
-  max-height: max(64px, min(40dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-6)), var(--photo-fit, 100dvh)));
+  max-height: max(var(--ds-size-5), min(40dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-6)), var(--photo-fit, 100dvh)));
   border-radius: 0;
 }
 .photo-print-margin {
@@ -151,14 +138,8 @@
   100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(8deg) scale(var(--to-scale, 0.2)); }
 }
 
-/* A short landscape screen: the print may begin right under the header. */
-@media (max-height: 500px) {
-  .photo-show-layer { --photo-top: calc(var(--scene-top, 0px) + var(--ds-space-2)); }
-}
-
 /* Reduced motion and 「演出を短縮する」: no flash, no flight; the print comes at once, developed, and goes by fading where
    it was. */
-.reduce-motion .photo-show-layer,
 .reduce-motion .photo-print,
 .reduce-motion [data-taken] > .photo-print,
 .reduce-motion .photo-print img,

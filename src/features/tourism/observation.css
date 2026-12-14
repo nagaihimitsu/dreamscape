@@ -1,49 +1,9 @@
-/* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」). */
-:root {
-  --observation-viewport-ground: var(--ds-gray-1);
-}
 .observation-viewer {
   margin-block: var(--ds-space-6);
 }
-.observation-viewport {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--observation-viewport-ground);
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-  isolation: isolate;
-}
-.observation-viewport:active {
-  cursor: grabbing;
-}
-.observation-viewport:focus-visible {
-  outline: var(--ds-edge-thick) solid var(--ds-focus);
-  outline-offset: var(--ds-focus-offset);
-  box-shadow: var(--ds-focus-halo);
-}
-/* The arrow keys' line: shown only while the picture itself has keyboard focus (2026-11-11, the user's decision). */
-.observation-key-hint {
-  display: none;
-  flex: 0 0 100%;
-  margin: 0;
-  font-size: var(--ds-text-small);
-  line-height: var(--ds-leading-body);
-  color: var(--ds-ink-muted);
-}
-.observation-viewport:focus-visible ~ .observation-key-hint { display: block; }
-.observation-image {
-  position: absolute;
-  display: block;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
+/* The picture to look at (.ds-zoom-view, its tools .ds-zoom-tools and its arrow keys' line .ds-zoom-key-hint: styles.css),
+   its points, its 印 and 「進む」. The arrow keys' line takes a row of its own. */
+.observation-key-hint { flex: 0 0 100%; }
 .observation-hotspot {
   position: absolute;
   z-index: 1;
@@ -117,23 +77,6 @@
 }
 .reduce-motion .observation-hotspot.is-new > span,
 .reduce-motion .observation-hotspot:not(.is-found)::before { animation: none; }
-.observation-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  padding-block: var(--ds-space-3);
-}
-/* Zoom and 全体: the square tools (.ds-icon-button, 44 px as every page's arrows); 全体 says its word. */
-.observation-controls output {
-  min-width: 3.5em;
-  font-size: var(--ds-text-note);
-  text-align: center;
-}
-.observation-controls .observation-reset {
-  margin-left: auto;
-  padding-inline: var(--ds-space-3);
-  font-size: var(--ds-text-note);
-}
 .observation-options {
   display: flex;
   justify-content: flex-end;
@@ -185,9 +128,6 @@
     margin: var(--ds-space-2) 0;
   }
   .observation-viewport { grid-column: 1 / -1; }
-  .observation-controls { gap: var(--ds-space-1); min-width: 0; padding: var(--ds-space-2) 0; }
-  .observation-controls output { min-width: 2.5em; }
-  .observation-controls .observation-reset { padding-inline: var(--ds-space-1); white-space: nowrap; }
   .observation-options { align-items: center; gap: var(--ds-space-1); margin: 0; }
   .observation-marker-toggle { padding-inline: var(--ds-space-1); }
   .observation-next { flex: 1 0 100%; grid-column: 1 / -1; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 var(--ds-space-2); }
