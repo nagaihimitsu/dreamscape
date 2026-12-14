@@ -303,7 +303,7 @@ describe("the design's rules", () => {
     expect(stepsOf(root, "--ds-edge")).toHaveLength(4);
     expect(stepsOf(root, "--ds-opacity-")).toHaveLength(4);
     expect(stepsOf(root, "--ds-gray-")).toHaveLength(6);
-    expect(stepsOf(root, "--ds-shadow")).toHaveLength(4);
+    expect(stepsOf(root, "--ds-shadow")).toHaveLength(3);
     expect(stepsOf(root, "--ds-press").filter((name) => !name.endsWith("-shadow"))).toHaveLength(3);
     expect(stepsOf(root, "--ds-icon")).toHaveLength(4);
     expect(stepsOf(root, "--ds-width")).toHaveLength(3);

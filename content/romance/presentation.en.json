@@ -1,5 +1,4 @@
 {
-  "schemaVersion": 1,
   "ending": {
     "titleJa": "The journey goes on, with you.",
     "descriptionJa": "The two of you began to walk on as a couple.\nThe journey goes on from here.",
@@ -8,8 +7,7 @@
   "backgrounds": {
     "default_scene": {
       "nameJa": "Margins of Travel",
-      "captionJa": "Margins of Travel / An afternoon with no plans",
-      "fallback": "neutral"
+      "captionJa": "Margins of Travel / An afternoon with no plans"
     }
   },
   "emotions": {
@@ -25,6 +23,5 @@
     "teasing": "Playful",
     "teasing_big": "Teasing",
     "exasperated": "Exasperated"
-  },
-  "memories": {}
+  }
 }

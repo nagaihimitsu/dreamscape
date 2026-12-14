@@ -39,6 +39,7 @@
   "✓ 提示した証拠": "✓ Shown as evidence",
   "この証拠を選ぶ": "Choose this evidence",
   "推理に戻る": "Back to the deduction",
+  "推理クイズ": "Deduction quiz",
   "次へ": "Next",
   "画像を表示できません。説明と出典を確認してください。": "The picture cannot be shown. Check the text and sources.",
   "注目する範囲：{title}": "Area to look at: {title}",
@@ -55,7 +56,6 @@
   "観察済み": "Seen",
   "手がかり帳に{count}件を記録しました。": "{count} clues saved to the clue book.",
   "手がかり帳に「{title}」を記録しました。": "Saved “{title}” to the clue book.",
-  "続きを読む": "Read on",
   "まだ覚えた言葉はありません。": "No words learned yet.",
   "出典": "Sources",
   "この旅の言葉": "Words from this journey",
@@ -65,6 +65,7 @@
   "相手の主張と食い違う証拠を1枚探しましょう。": "Find one piece of evidence that does not match their claim.",
   "関連する2つの証拠を選びましょう。": "Choose two pieces of evidence that go together.",
   "{name}の主張": "{name}’s claim",
+  "主張": "Claim",
   "追及で聞いたこと": "What you heard when you asked more",
   "選んだ証拠 {selected} / {count}枚": "Evidence chosen: {selected} / {count}",
   "手がかり帳を開く": "Open the clue book",
@@ -84,12 +85,8 @@
   "不正解": "Not quite",
   "正解": "Correct",
   "3択": "3 options",
-  "「{text}」を答える": "Answer “{text}”",
   "クイズ": "Quiz",
   "正しい答え：": "Correct answer: ",
   "第{number}問 / 全{total}問": "Question {number} of {total}",
-  "{name}の耳打ち": "{name}’s whisper",
-  "デートの会話": "Date talk",
-  "デートを終える": "End the date",
-  "この時間を終える": "End this time together"
+  "{name}の耳打ち": "{name}’s whisper"
 }

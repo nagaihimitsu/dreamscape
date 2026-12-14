@@ -117,9 +117,9 @@ export interface StoryTags {
   itemShow?: string;
   /** `# item_out: <item ID> [<n>]`: the item taken out, its lines on a card while the line is on screen (the line it is written on only). */
   itemOut?: ItemOutTag;
-  /** `# weather: <kind>` / `# weather: stop`: the scene's weather from this line on (frame-reader.ts keeps it to the scene's end). */
-  weather?: WeatherKind | typeof WEATHER_STOP;
-  /** `# tint: off` / `# tint: on`: the colour of the time of day over the scene's picture, off or back on from this line. */
+  /** `# weather: <kind>`: the scene's weather from this line on (frame-reader.ts keeps it to the scene's end). */
+  weather?: WeatherKind;
+  /** `# tint: off`: no colour of the time of day over the scene's picture from this line on. */
   tint?: TintSwitch;
   /** `# ambience: <ID>` / `# ambience: stop` / `# ambience: default`: the scene's ambience from this line on (as `# bgm:`). */
   ambience?: string;
@@ -129,15 +129,13 @@ export interface StoryTags {
 
 /**
  * The scene's atmosphere tags (2026-11-13 user decision), presentation only, each from its line to the scene's end
- * (frame-reader.ts): `# weather:` a light layer of rain, drifting dust, floating colour powder or falling petals over the
- * scene's picture (`stop` ends it), `# tint:` the colour of the time of day over the picture (`off` for a picture that
- * already shows its own evening or night, `on` again), `# ambience:` the sound of the place under the music
- * (src/content/ambience.ts; `stop` silence, `default` the place's own again).
+ * (frame-reader.ts): `# weather:` a light layer of drifting dust or falling petals over the scene's picture, `# tint: off`
+ * no colour of the time of day over the picture (for a picture that already shows its own evening or night), `# ambience:`
+ * the sound of the place under the music (src/content/ambience.ts; `stop` silence, `default` the place's own again).
  */
-export const WEATHER_KINDS = ["rain", "dust", "colors", "petals"] as const;
+export const WEATHER_KINDS = ["dust", "petals"] as const;
 export type WeatherKind = (typeof WEATHER_KINDS)[number];
-export const WEATHER_STOP = "stop";
-export const TINT_SWITCHES = ["off", "on"] as const;
+export const TINT_SWITCHES = ["off"] as const;
 export type TintSwitch = (typeof TINT_SWITCHES)[number];
 /** An item's ID as `# item_show:` names it (content:build checks that the item exists in the story's journey). */
 export const ITEM_ID = /^[a-z][a-z0-9_]*$/u;
@@ -286,8 +284,8 @@ export interface LineDelivery {
   em?: string;
   emShake?: string;
 }
-/** How hard a line's scene shake is: `# shake: small`, `# shake` alone (`normal`), `# shake: large`. */
-export const SCENE_SHAKE_SIZES = ["small", "normal", "large"] as const;
+/** How hard a line's scene shake is: `# shake: small`, `# shake` alone (`normal`). */
+export const SCENE_SHAKE_SIZES = ["small", "normal"] as const;
 export type SceneShakeSize = (typeof SCENE_SHAKE_SIZES)[number];
 /** The pause a line may take before its text starts (milliseconds). */
 export const LINE_PAUSE_MS = { min: 100, max: 3000 } as const;
@@ -307,8 +305,8 @@ function readDelivery(key: "pause" | "shake" | "size", value: string, delivery: 
       if (delivery.shake) throw new Error("Duplicate shake tag");
       return { ...delivery, shake: true };
     }
-    const size = value === "" ? "normal" : value === "small" || value === "large" ? value : undefined;
-    if (!size) throw new Error(`Invalid shake tag: ${value} (write # shake, # shake: small, # shake: large or # shake: window)`);
+    const size = value === "" ? "normal" : value === "small" ? value : undefined;
+    if (!size) throw new Error(`Invalid shake tag: ${value} (write # shake, # shake: small or # shake: window)`);
     if (delivery.sceneShake) throw new Error("Duplicate shake tag");
     return { ...delivery, sceneShake: size };
   }
@@ -356,6 +354,20 @@ function checkUnnamed(tags: StoryTags, context: TagContext): void {
   if (context.calledPersonIds && !context.calledPersonIds.includes(tags.speakerPersonId))
     throw new Error(`# unnamed：${tags.speakerPersonId} には呼び名がありません。progression/story.json の people に callJa（名乗るまでの呼び名）を` +
       `書いてください（# unnamed: ${tags.speakerPersonId} has no callJa）。`);
+}
+
+/**
+ * The checks of a line's `# exhibit:` and `# exhibit_focus:` together (`keys`: the keys of the line's tags), made both where
+ * the game reads a line (parseStoryTags) and where content:build reads the Ink source (scripts/gallery-exhibits.ts): one of
+ * each at most, and a focus only on a line with its exhibit. Throws (Japanese first).
+ */
+export function checkLineExhibitTags(keys: readonly string[]): void {
+  for (const key of ["exhibit", "exhibit_focus"])
+    if (keys.filter((other) => other === key).length > 1)
+      throw new Error(`1つの行に # ${key}: が2つあります。1つにしてください（Duplicate ${key} tag on one line）。`);
+  if (keys.includes("exhibit_focus") && !keys.includes("exhibit"))
+    throw new Error("展示のない # exhibit_focus: です。囲む所は、同じ行の # exhibit: の写真に示します。同じ行に # exhibit: <展示のID> を書いてください" +
+      "（# exhibit_focus: without # exhibit: on its line）。");
 }
 
 /** Interpret Ink's official currentTags/choice.tags output, never Ink source. */
@@ -493,13 +505,15 @@ export function parseStoryTags(
       result.termIds = [...(result.termIds ?? []), value];
     } else if (key === "exhibit") {
       // Its journey is checked by content:build (scripts/gallery-exhibits.ts), which knows each exhibit's journey.
-      if (!EXHIBIT_ID.test(value)) throw new Error(`Invalid exhibit tag: ${value} (write # exhibit: <exhibit ID>, an exhibit of a ::: exhibit block)`);
+      // Two on a line, or a focus without its exhibit: checkLineExhibitTags after the loop.
+      if (!EXHIBIT_ID.test(value))
+        throw new Error(`# exhibit: には展示の ID（a-z・0-9・_）を書きます：${value}。::: exhibit の欄に書いた展示の ID です` +
+          `（Invalid exhibit tag: ${value}; write # exhibit: <exhibit ID>, an exhibit of a ::: exhibit block）。`);
       if (context.exhibitIds && !context.exhibitIds.includes(value))
-        throw new Error(`Unknown exhibit: ${value} (not in gallery/exhibits.json: write its ::: exhibit block)`);
-      if (result.exhibit) throw new Error(`1つの行に # exhibit: が2つあります：${value}。1つにしてください（Duplicate exhibit tag）。`);
+        throw new Error(`旅の展示室の展示がありません：# exhibit: ${value} が gallery/exhibits.json にありません。先に ::: exhibit の欄を書いてください` +
+          `（Unknown exhibit: ${value}; not in gallery/exhibits.json）。`);
       result.exhibit = { id: value };
     } else if (key === "exhibit_focus") {
-      if (exhibitFocus) throw new Error("1つの行に # exhibit_focus: が2つあります。1つにしてください（Duplicate exhibit_focus tag）。");
       exhibitFocus = readExhibitFocus(value);
     } else if (key === "pause" || key === "shake" || key === "size") {
       result.delivery = readDelivery(key, value, result.delivery ?? {});
@@ -557,12 +571,12 @@ export function parseStoryTags(
       if (result.itemOut) throw new Error("Duplicate item_out tag");
       result.itemOut = out;
     } else if (key === "weather") {
-      if (!(WEATHER_KINDS as readonly string[]).includes(value) && value !== WEATHER_STOP)
-        throw new Error(`Invalid weather tag: ${value} (write ${[...WEATHER_KINDS, WEATHER_STOP].map((item) => `# weather: ${item}`).join(", ")})`);
+      if (!(WEATHER_KINDS as readonly string[]).includes(value))
+        throw new Error(`Invalid weather tag: ${value} (write ${WEATHER_KINDS.map((item) => `# weather: ${item}`).join(", ")})`);
       if (result.weather) throw new Error("Duplicate weather tag");
-      result.weather = value as WeatherKind | typeof WEATHER_STOP;
+      result.weather = value as WeatherKind;
     } else if (key === "tint") {
-      if (!(TINT_SWITCHES as readonly string[]).includes(value)) throw new Error(`Invalid tint tag: ${value} (write # tint: off or # tint: on)`);
+      if (!(TINT_SWITCHES as readonly string[]).includes(value)) throw new Error(`Invalid tint tag: ${value} (write # tint: off)`);
       if (result.tint) throw new Error("Duplicate tint tag");
       result.tint = value as TintSwitch;
     } else if (key === "ambience") {
@@ -601,12 +615,8 @@ export function parseStoryTags(
     if (!result.photo) throw new Error("Photo show without a photo: write # photo_show: on the line of its # photo:");
     result.photo = { ...result.photo, show };
   }
-  if (exhibitFocus) {
-    if (!result.exhibit)
-      throw new Error("# exhibit_focus: は、同じ行の # exhibit: の写真に囲みを示します。同じ行に # exhibit: <展示のID> を書いてください" +
-        "（# exhibit_focus: without # exhibit: on its line）。");
-    result.exhibit = { ...result.exhibit, focus: exhibitFocus };
-  }
+  checkLineExhibitTags(tags.map((tag) => tag.split(":", 1)[0].trim()));
+  if (exhibitFocus && result.exhibit) result.exhibit = { ...result.exhibit, focus: exhibitFocus };
   if (result.phone && result.letter)
     throw new Error(`A line is a phone message or a letter, not both: # phone: ${result.phone} and # letter: ${result.letter}`);
   if (result.cutin && (result.speaker !== "enemy" && result.speaker !== "person"))

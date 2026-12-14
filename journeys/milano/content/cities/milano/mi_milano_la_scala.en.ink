@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // スカラ座の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
-// 観光案内、特殊戦B、道中交流（推理クイズの後とデートの後の「喉飴を噛む人」）とデート。
+// 観光案内、特殊戦B、出会いの場面（推理クイズの後とデートの後の「喉飴を噛む人」）とデート。
 
 ::: observation milano_la_scala_case
 name: La Scala
@@ -214,9 +214,9 @@ Here's what the buyer says: “The seats on La Scala's main floor were always fi
 Not this chair's history, but the “always” part. What record, for which seats, could check that?
 ->->
 
-// 道中交流「喉飴を噛む人」（knot の名前 mi_milano_scala_mint が交流のID）。
+// 出会いの場面「喉飴を噛む人」（knot の名前 mi_milano_scala_mint が場面のID）。
 // スカラ座の場所（milano_scala）の本筋の後（# priority: +1）：スカラ座の推理クイズ（特殊戦B）の結果を閉じた後と、スカラ座のデートの後。特殊戦を遊んだ後だけ。
-// 「飴は遠慮する」は「また今度」で、スカラ座のデートの後にまた会える。小袋は2ユーロ。
+// 小袋は2ユーロ。
 // 前の劇場が焼け、その桟敷の持ち主たちが新しい劇場の建設費を出したことは scenes/catalog.json の出典。推理クイズの答え（桟敷の内装・平土間の椅子・瓦礫の中の演奏）には触れない。
 // デートの後にも読めるように、アダの椅子の件を前提にしない。
 === mi_milano_scala_mint ===
@@ -266,7 +266,6 @@ Oops. I just added fuel to the fire.
     -> END
 
 * [No sweets for me, thanks. # option: leave]
-    # later
     # speaker: narrator
     The sweet seller pointed at you.
     # speaker: mi_milano_la_scala_candy_seller

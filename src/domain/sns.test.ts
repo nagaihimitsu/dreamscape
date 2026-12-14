@@ -1,4 +1,4 @@
-// The SNS's rules and readers (2026-11-26 user decisions; authoring/SNS_PLAN.md 「届き方と記録」) on the sample journey's
+// The SNS's rules and readers (2026-11-26 user decisions; authoring/SNS_GUIDE.md 「届き方と記録」) on the sample journey's
 // fictional 見本の街, with posts made for the test: of the sample's people only リリ has a (placeholder) portrait, and here
 // トーマ is given one too (and リリ the same), as the build requires of anyone on the SNS.
 import { createElement } from "react";

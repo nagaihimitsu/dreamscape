@@ -2,13 +2,17 @@ import { t } from "../../i18n";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   constrainView,
+  distance,
   fittedSize,
   focusRegion,
   INITIAL_VIEW,
+  KEY_STEP,
   MAX_SCALE,
+  midpoint,
   MIN_SCALE,
   regionCenter,
   transformGesture,
+  ZOOM_STEP,
   type ImageRegion,
   type Point,
   type Size,
@@ -46,18 +50,12 @@ interface Props {
   discoveredIds: string[];
   selectedId: string | null;
   focusRequest?: number;
-  inert?: boolean;
   landmarkName: string;
   onNotebook: () => void;
   onProceed: () => void;
   onSelect: (id: string) => void;
 }
 
-const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
-const midpoint = (a: Point, b: Point): Point => ({
-  x: (a.x + b.x) / 2,
-  y: (a.y + b.y) / 2,
-});
 // Keep the surrounding artwork visible when a clue is selected. Players can
 // still zoom closer themselves without the viewer changing their gesture.
 const CLUE_FOCUS_SCALE = 1.2;
@@ -68,7 +66,6 @@ export function ObservationViewer({
   discoveredIds,
   selectedId,
   focusRequest = 0,
-  inert = false,
   landmarkName,
   onNotebook,
   onProceed,
@@ -262,7 +259,7 @@ export function ObservationViewer({
     <span aria-hidden="true">→</span>
   </button>;
   return (
-    <div className="observation-viewer" inert={inert}>
+    <div className="observation-viewer">
       <div
         ref={viewportRef}
         className="ds-zoom-view observation-viewport"
@@ -282,10 +279,10 @@ export function ObservationViewer({
         onKeyDown={(event) => {
           if (event.target !== event.currentTarget) return;
           const steps: Record<string, Point> = {
-            ArrowLeft: { x: 60, y: 0 },
-            ArrowRight: { x: -60, y: 0 },
-            ArrowUp: { x: 0, y: 60 },
-            ArrowDown: { x: 0, y: -60 },
+            ArrowLeft: { x: KEY_STEP, y: 0 },
+            ArrowRight: { x: -KEY_STEP, y: 0 },
+            ArrowUp: { x: 0, y: KEY_STEP },
+            ArrowDown: { x: 0, y: -KEY_STEP },
           };
           const step = steps[event.key];
           if (step) {
@@ -303,10 +300,10 @@ export function ObservationViewer({
             );
           } else if (event.key === "+" || event.key === "=") {
             event.preventDefault();
-            zoom(1.4);
+            zoom(ZOOM_STEP);
           } else if (event.key === "-") {
             event.preventDefault();
-            zoom(1 / 1.4);
+            zoom(1 / ZOOM_STEP);
           } else if (event.key === "0") {
             event.preventDefault();
             updateView(INITIAL_VIEW);
@@ -387,7 +384,7 @@ export function ObservationViewer({
           data-testid="zoom-out"
           aria-label={t("画像を縮小")}
           disabled={view.scale <= MIN_SCALE}
-          onClick={() => zoom(1 / 1.4)}
+          onClick={() => zoom(1 / ZOOM_STEP)}
         >
           −
         </button>
@@ -398,7 +395,7 @@ export function ObservationViewer({
           data-testid="zoom-in"
           aria-label={t("画像を拡大")}
           disabled={view.scale >= MAX_SCALE}
-          onClick={() => zoom(1.4)}
+          onClick={() => zoom(ZOOM_STEP)}
         >
           ＋
         </button>

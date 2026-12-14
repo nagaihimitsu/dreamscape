@@ -63,7 +63,6 @@ clues:
 -> gt_delhi_humayun_tomb_guide ->
 # background: gt_bg_delhi_humayun_tomb
 # speaker: narrator
-# leave: enemy
 水路沿いの木陰で、{heroine_name}が廟のドームを見上げていたとき、誰かに腕をつかまれた。
 # speaker: narrator
 二十歳くらいの女の子だった。隣に、同じくらいの年の青年。二人とも、顔から血の気が引いている。

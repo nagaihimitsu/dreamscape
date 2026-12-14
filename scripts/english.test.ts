@@ -108,6 +108,12 @@ describe("the English of a data file", () => {
     const english = { list: [{ id: "a", nameJa: "Delhi", x: 5 }], lines: ["One"] };
     expect(pairJson(japanese, english)).toEqual({ pairs: [], differing: ["list[a]", "lines"] });
   });
+
+  it("pairs a copy of only the English texts and the IDs that place them as a whole copy", () => {
+    const japanese = { list: [{ id: "a", nameJa: "デリー", x: 1 }, { id: "b", nameJa: "アーグラ", x: 2 }], rows: [{ n: 1, textJa: "一" }, { n: 2, textJa: "二" }], note: "メモ" };
+    const english = { list: [{ id: "b", nameJa: "Agra" }], rows: [{}, { textJa: "Two" }] };
+    expect(pairJson(japanese, english)).toEqual({ pairs: [["アーグラ", "Agra"], ["二", "Two"]], differing: [] });
+  });
 });
 
 describe("the English of the data", () => {

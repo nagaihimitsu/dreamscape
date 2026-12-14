@@ -86,7 +86,7 @@ INCLUDE modules.ink
 
 // 宿で休む前（-1）：路地の入口の大通りで、駅の客を待つ運転手のヴィノードに会う。
 // 夜だけ。ファテープル・シークリーをまだ見ておらず、ツアーを宿のフロントや予約サイトで買っていないとき（一度きり）。
-// この場面を見ると、ファテープル・シークリー日帰りツアー（tours/gt_agra_tour_fatehpur_sikri.json）の紹介の販売 vinod_direct が出る（when: encounterSeen）。
+// この場面を見ると、ファテープル・シークリー日帰りツアー（agra.data.json の tours の gt_agra_tour_fatehpur_sikri）の紹介の販売 vinod_direct が出る（when: encounterSeen）。
 // ツアーの朝は、cond("seen gt_agra_hotel_vinod") で顔見知りとして迎える（places/gt_agra_tour_fatehpur_sikri.ink）。ここで母のことは言わない（ツアーの車の中で初めて聞く）。金額と時刻は書かない。
 === gt_agra_hotel_vinod ===
 # scene

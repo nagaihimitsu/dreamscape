@@ -20,7 +20,7 @@ import { t } from "../i18n";
 export const ExhibitShowContext = createContext<{ onOpen?: (shown: LineExhibit) => void }>({});
 
 /** A part of a picture as CSS places it over the picture (fractions as percentages). */
-export const focusStyle = (focus: ExhibitFocus) => ({
+const focusStyle = (focus: ExhibitFocus) => ({
   left: `${focus.x * 100}%`, top: `${focus.y * 100}%`, width: `${focus.width * 100}%`, height: `${focus.height * 100}%`,
 });
 

@@ -17,7 +17,7 @@ import { cityEpilogueId, cityStart } from "../../src/dev/scenario-builders";
 
 // The moment record (the unified event design, stage 3b; 4.8): the order of a map scene's steps (docs/17 stage 3c-2: a map event
 // opens its scene), # then: move / <scene>, the author-started epilogue, the 「交際開始」 screen as a step, the entries
-// refusing while a scene is open, and Debug's candidate table and 「場面から始める」. On the sample journey (fictional),
+// refusing while a scene is open, and Debug's candidate table and a scene of a moment opened by its ID. On the sample journey (fictional),
 // with its data changed in memory for a test and restored after it.
 
 const TOWER = "mihon_clock_tower";
@@ -137,7 +137,7 @@ describe("the 「交際開始」 screen and the entries", () => {
   });
 });
 
-describe("Debug: the candidate table and 「場面から始める」", () => {
+describe("Debug: the candidate table and a scene opened by its ID", () => {
   it("lists the visit's steps with their state and reasons", () => {
     const trip = depart(cityStart("mihon"), EPISODE);
     const table = occasionCandidates(trip);
@@ -147,21 +147,21 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
     expect(table.rows.find((row) => row.position === "+1")?.reason).toBeTruthy();
   });
 
-  it("opens the landmark's scene and plays it with the real functions up to the scene named by from", () => {
-    const state = createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
-      roll: "positive", from: "smp_mihon_clock_gears" });
+  it("opens a scene of the landmark's moment by its ID, playing the landmark's scene with the real functions up to it", () => {
+    const state = createDebugState({ cityId: "mihon", scene: "smp_mihon_clock_gears", progress: "initial", affection: 0, trust: 0, spark: 0,
+      roll: "positive" });
     expect(state.activeScene?.sceneId).toBe("smp_mihon_clock_gears");
     expect(state.seenSceneIds).toContain(STALL);
-    expect(() => createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
-      roll: "positive", from: "mi_milano_duomo_string" })).toThrow("場面 mi_milano_duomo_string はこの時点で始まりませんでした。");
+    expect(() => createDebugState({ cityId: "mihon", scene: "mi_milano_duomo_string", progress: "initial", affection: 0, trust: 0, spark: 0,
+      roll: "positive" })).toThrow("場面「mi_milano_duomo_string」は見本の街の場面ではありません");
   });
 
   // The item design §2.7: Debug starts a city without the earlier cities' items, and prep= plays only the city's own scenes.
-  const debugAt = (change: { from?: string; prep?: string[] }) => createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial",
+  const debugAt = (change: { scene: string; prep?: string[] }) => createDebugState({ cityId: "mihon", progress: "initial",
     affection: 0, trust: 0, spark: 0, roll: "positive", ...change });
   it("stops prep= on another city's scene, naming both cities", () => {
     const milan = insertedScenes().find((item) => item.cityId === "milano")!;
-    expect(() => debugAt({ from: "smp_mihon_clock_gears", prep: [milan.id] }))
+    expect(() => debugAt({ scene: "smp_mihon_clock_gears", prep: [milan.id] }))
       .toThrow(`prep= の ${milan.id} はミラノの場面です。prep= は同じ都市（見本の街）の場面だけを流します。`);
   });
 
@@ -174,7 +174,7 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
     try {
       let message = "";
       try {
-        debugAt({ from: "smp_mihon_clock_gears" });
+        debugAt({ scene: "smp_mihon_clock_gears" });
       } catch (error) {
         message = (error as Error).message;
       }

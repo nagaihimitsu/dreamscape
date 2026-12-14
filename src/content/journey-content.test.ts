@@ -4,14 +4,14 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
 import { landmarkSceneId } from "../dev/scenario-builders";
-import { changeCatalogEntry, prepareContentFixture, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, prepareContentFixture, remakeContentFixture, storySourceFile } from "./test-fixtures";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import cityData from "./generated/content/cities/milano.json";
 
 let fixture: string;
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-journey-content-"));
-  await prepareContentFixture(fixture);
+  await prepareContentFixture(fixture, { journeys: ["milano"] });
 });
 afterEach(async () => {
   await rm(fixture, { recursive: true, force: true });
@@ -84,12 +84,14 @@ describe("the main parts' shape and the progression check in the build (unified 
   // The scene items the build passes to the check (sceneItemsOf; the item design §2.5 7): Delhi's Jama Masjid scene gives the
   // carried attar (# on_done: item), Delhi's epilogue scene the carried wedding invitation, Agra's finale scene the petha.
   it("reads the items the scenes give: a carried item an earlier city's landmark scene gives is held some day (no stop, no Debug-start warning)", async () => {
+    await remakeContentFixture(fixture, { journeys: ["golden_triangle"] });
     await writeWhen("gt_agra_finale_battle", ["item gt_delhi_rain_attar held"], true);
     const warnings = (await buildContent(fixture, false)).warnings.map((warning) => warning.kind);
     expect(warnings).not.toContain("earlier-item-start");
   });
 
   it("stops a finale that needs an item only its own scene, or an earlier city's epilogue that never comes, gives", async () => {
+    await remakeContentFixture(fixture, { journeys: ["golden_triangle"] });
     await writeWhen("gt_agra_finale_battle", ["item gt_agra_anwar_petha held"], true);
     await expect(buildContent(fixture, false)).rejects.toThrow(/No way to clear city agra: /);
     await writeWhen("gt_agra_finale_battle", ["item gt_delhi_aman_wedding_invitation held"]);
