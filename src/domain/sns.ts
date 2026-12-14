@@ -7,7 +7,7 @@ import type { GameState } from "./game-state-schema";
 import { cityReached } from "./round-trip";
 import { EMPTY_SNS, type SnsArrivedComment, type SnsArrivedPost, type SnsState } from "./sns-state";
 
-// The SNS's rules (2026-11-26 user decisions; authoring/SNS_PLAN.md 「届き方と記録」). Pure functions on the game state: what
+// The SNS's rules (2026-11-26 user decisions; authoring/SNS_GUIDE.md 「届き方と記録」). Pure functions on the game state: what
 // arrives is checked only at night (deliverSns: the night screen's state at 21:00, a rest at the hotel, leaving a city) and
 // once more as the journey ends, never during the day or in a scene. A post comes on the first such night after its
 // conditions hold (the heroine's, only with at least one of its photos taken in this journey: album-state.ts takenThisJourney); its comments come that same night and close

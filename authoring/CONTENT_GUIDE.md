@@ -1033,7 +1033,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 ```
 
 - `cond` の宣言（`EXTERNAL cond(text)`）と、Inkyで下書きを見るための代わりの関数（いつも偽）は、場所のファイルの1行目の `INCLUDE modules.ink`（`src/story/modules.ink`）にあるので、場面には書きません。代わりの関数はInkyだけが使い、ゲームは本当の値を渡します（宣言を自分で書いた1つの場面だけのファイルの形は、[台本の形](../docs/16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 でなくしました）。
-- 書ける文字：`item <品物> held`（`obtained`・`gifted`・`used`・`left_behind`）、`seen <交流>`・`done <交流>`、`city <都市>`、`count <名前> >= 1`（`<=` も）、`started <場面>`、`time day`・`time night`、`day >= 2`（`<=` も）、`journey_day >= 5`、`weekday 5,6`、`rides <乗り物> >= 1`・`rented <乗り物>`、`rel affection >= 3`（`trust`・`spark`、`<=` も）、`money >= 300`（`<=` も）、`stage >= 2`（`<=` も）、`couple`、`date_since_rejection`、`rejected`、`deferred`、`confession_ready`、`flag <フラグ>`、`met <人物>`、`condition <名前>`、`clue <手がかり>`、`tour <ツアー> by <販売>`、`outfit <服>`、`count <名前> >= 2`（`<=` も）、`comment <投稿>.<コメント>`（SNS のコメントが届いた）・`liked <投稿>`（主人公が SNS の投稿にいいねしている。[SNS の仕様](SNS_PLAN.md)）。それぞれ上の表の部品と同じ意味です。
+- 書ける文字：`item <品物> held`（`obtained`・`gifted`・`used`・`left_behind`）、`seen <交流>`・`done <交流>`、`city <都市>`、`count <名前> >= 1`（`<=` も）、`started <場面>`、`time day`・`time night`、`day >= 2`（`<=` も）、`journey_day >= 5`、`weekday 5,6`、`rides <乗り物> >= 1`・`rented <乗り物>`、`rel affection >= 3`（`trust`・`spark`、`<=` も）、`money >= 300`（`<=` も）、`stage >= 2`（`<=` も）、`couple`、`date_since_rejection`、`rejected`、`deferred`、`confession_ready`、`flag <フラグ>`、`met <人物>`、`condition <名前>`、`clue <手がかり>`、`tour <ツアー> by <販売>`、`outfit <服>`、`count <名前> >= 2`（`<=` も）、`comment <投稿>.<コメント>`（SNS のコメントが届いた）・`liked <投稿>`（主人公が SNS の投稿にいいねしている。[SNS の仕様](SNS_GUIDE.md)）。それぞれ上の表の部品と同じ意味です。
 - 引数は、引用符で囲んだ文字だけです（変数や式は書けません）。
 - `npm run content:build` は、`cond` の文字を頭の札と同じ読み方で条件にし、ほかの条件と同じ検査（形・存在しない名前・品物の都市など）をして、誤りがあれば止めます。そのうえで、代表の組み合わせ（全部偽・全部真・1つだけ真）で、全部の道が最後まで進むかを確かめます。全部の組み合わせは確かめません。
 - 選択肢を選んだ直後の行の `cond` は、その選択肢の効果（品物を渡した・関係の値が変わった など）の後の状態を読みます。
@@ -1195,7 +1195,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 
 ### 出会った人の帳面（任意）
 
-出会った人を数えて、旅の数字の「出会った人」に出します（2026-11-11のユーザー判断。2026-11-27までは旅の記録の「体験」に都市ごとに並べていました。今の旅の記録では、SNSの「出会った人」が、SNSに出せる人（立ち絵のある人）を顔と自己紹介で並べます。[SNS の仕様](SNS_PLAN.md)）。人物は都市の台本 `cities/<都市>/<都市>.ink` の人物の欄（`::: person <人物ID>`。都市は置いたフォルダから決まります）に `name` と、任意の `description`（名前の下に出る日本語の短い紹介。なければ `title`）、任意の `call`（名乗るまでの呼び名。上の `# unnamed`。帳面にはいつも名前で出ます）で宣言し、その人が出る場面の頭に `# person: <ID>` を書きます。その場面を最後まで見ると（「また今度」で終えても。条件の `met` と同じ）、帳面に載ります。クイズの相手も、クイズのある場面の頭の `# person:` に書くので、ほかの人と同じです。同じ都市の同じ名前は1人です。関係の値は出しません。会える人もクイズもない旅行編には、この欄は出ません。紹介は出会った後に読まれるので、その時点で分かることだけを書き、先の筋を明かさないようにします。名前は `{player_name}`・`{heroine_name}` と書けます。例は見本の編の `cities/mihon/mihon.ink` の人物の欄（リリとトーマ。架空）。
+出会った人を数えて、旅の数字の「出会った人」に出します（2026-11-11のユーザー判断。2026-11-27までは旅の記録の「体験」に都市ごとに並べていました。今の旅の記録では、SNSの「出会った人」が、SNSに出せる人（立ち絵のある人）を顔と自己紹介で並べます。[SNS の仕様](SNS_GUIDE.md)）。人物は都市の台本 `cities/<都市>/<都市>.ink` の人物の欄（`::: person <人物ID>`。都市は置いたフォルダから決まります）に `name` と、任意の `description`（名前の下に出る日本語の短い紹介。なければ `title`）、任意の `call`（名乗るまでの呼び名。上の `# unnamed`。帳面にはいつも名前で出ます）で宣言し、その人が出る場面の頭に `# person: <ID>` を書きます。その場面を最後まで見ると（「また今度」で終えても。条件の `met` と同じ）、帳面に載ります。クイズの相手も、クイズのある場面の頭の `# person:` に書くので、ほかの人と同じです。同じ都市の同じ名前は1人です。関係の値は出しません。会える人もクイズもない旅行編には、この欄は出ません。紹介は出会った後に読まれるので、その時点で分かることだけを書き、先の筋を明かさないようにします。名前は `{player_name}`・`{heroine_name}` と書けます。例は見本の編の `cities/mihon/mihon.ink` の人物の欄（リリとトーマ。架空）。
 
 #### 名乗る前の呼び名と本名（2026-11-25）
 

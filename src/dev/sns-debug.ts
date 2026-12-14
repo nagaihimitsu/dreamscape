@@ -1,4 +1,4 @@
-// Debug only (authoring/SNS_PLAN.md 「Debugでの確認」; the development server, or a production build with Debug mode on): for
+// Debug only (authoring/SNS_GUIDE.md 「Debugでの確認」; the development server, or a production build with Debug mode on): for
 // each post of the running journey, what has arrived (the post, its comments and likes, each with its night) and what has
 // not, with the reason and its condition's parts read now (condition-explain.ts), so a writer can check when each comes.
 // It reads the game's own rules (src/domain/sns.ts): a post or comment is checked only at night, so a condition true now
