@@ -2,15 +2,6 @@
    would be (in the dialogue window); the play lies over the whole scene, below what lies over the scene's top (--scene-top):
    the top band, the game's stage (its field and, at the bottom in thumb reach, its controls), the count, the finish word,
    the heroine's reaction and the result card. */
-/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
-:root {
-  --host-minigame-hand-finger-fill: #f6dcc4;
-  --host-minigame-hand-finger-line: #2a211c;
-  --host-minigame-hand-beat-fill: #ffffff;
-  --host-minigame-burst-ring-edge: #ffffff;
-  --host-minigame-particle-dust-ground: #d8bf94;
-  --host-minigame-particle-splash-ground: #e8f4ff;
-}
 /* The sizes of this stylesheet's effect words, named once (larger than the design's steps or following the screen:
    docs/14 「デザインの決まり」). */
 :root {
@@ -71,70 +62,7 @@
   min-height: var(--ds-press-large);
   margin: 0;
 }
-.minigame-ready :is(.minigame-practice, .minigame-failed-actions .secondary):disabled {
-  background: var(--ds-glass-bg);
-  box-shadow: none;
-  color: var(--ds-ink-muted);
-}
-/* Before the start can be pressed (its guard, 準備中…): over the scene a press that cannot be pressed is the plain light
-   glass with its words muted, as a talk's choice and 練習 (2026-11-27 user request: one UI). */
-.minigame-ready .minigame-start:disabled {
-  opacity: 1;
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  box-shadow: none;
-  color: var(--ds-ink-muted);
-  text-shadow: none;
-}
 
-/* The hand (HandDemo.tsx): 52 px, 36 in the one-line card; one round in 2.4 s (--present-medium); still at the press with less motion. */
-.minigame-hand { flex: none; width: 52px; height: 52px; overflow: hidden; }
-.minigame-card[data-brief] .minigame-hand { width: 36px; height: 36px; }
-.minigame-hand-finger { fill: var(--host-minigame-hand-finger-fill); stroke: var(--host-minigame-hand-finger-line); stroke-width: 2; stroke-linejoin: round; transform: translate(-2px, 4px); }
-.minigame-hand-button { fill: var(--ds-hairline); stroke: var(--host-minigame-hand-finger-line); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
-.minigame-hand-ripple { fill: none; stroke: var(--ds-hairline); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.minigame-hand-spot { fill: color-mix(in srgb, var(--ds-on-dark) 32%, transparent); stroke: var(--host-minigame-hand-finger-line); stroke-width: 1.5; }
-.minigame-hand-spot-hit { fill: var(--ds-hairline); }
-.minigame-hand-trail { fill: none; stroke: var(--ds-hairline); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
-.minigame-hand-meter { fill: color-mix(in srgb, var(--ds-on-dark) 32%, transparent); stroke: var(--host-minigame-hand-finger-line); stroke-width: 1.5; }
-.minigame-hand-zone { fill: var(--ds-game-mark); }
-.minigame-hand-needle { fill: var(--ds-on-dark); stroke: var(--host-minigame-hand-finger-line); stroke-width: 1; }
-.minigame-hand-beat { fill: var(--ds-hairline); stroke: var(--host-minigame-hand-finger-line); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
-.minigame-hand[data-kind="tap-target"] .minigame-hand-finger { transform: translate(-2px, 6px); }
-.minigame-hand[data-kind="drag"] .minigame-hand-finger { transform: translate(6px, 0); }
-.minigame-hand[data-kind="timing"] .minigame-hand-finger,
-.minigame-hand[data-kind="rhythm"] .minigame-hand-finger { transform: translate(-2px, 10px); }
-.minigame-hand:not([data-still]) .minigame-hand-finger { animation: var(--present-medium) ease-in-out infinite; }
-.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-finger { animation-name: minigame-hand-tap; }
-.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-button { animation: minigame-hand-press var(--present-medium) infinite; }
-.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-ripple { animation: minigame-hand-ripple var(--present-medium) infinite; }
-.minigame-hand:not([data-still])[data-kind="tap-target"] .minigame-hand-finger { animation-name: minigame-hand-seek; }
-.minigame-hand:not([data-still])[data-kind="tap-target"] .minigame-hand-spot-hit { animation: minigame-hand-found var(--present-medium) infinite; }
-.minigame-hand:not([data-still])[data-kind="drag"] .minigame-hand-finger { animation-name: minigame-hand-drag; animation-timing-function: linear; }
-.minigame-hand:not([data-still])[data-kind="drag"] .minigame-hand-trail { animation: minigame-hand-trail var(--present-medium) linear infinite; }
-.minigame-hand:not([data-still])[data-kind="timing"] .minigame-hand-finger { animation-name: minigame-hand-time; }
-.minigame-hand:not([data-still])[data-kind="timing"] .minigame-hand-needle { animation: minigame-hand-needle var(--present-medium) linear infinite; }
-.minigame-hand:not([data-still])[data-kind="rhythm"] .minigame-hand-finger { animation: minigame-hand-beat-tap 0.6s ease-in-out infinite; }
-.minigame-hand:not([data-still])[data-kind="rhythm"] .minigame-hand-beat { animation: minigame-hand-beat var(--present-medium) infinite; }
-@keyframes minigame-hand-tap { 0%, 30%, 62%, 100% { transform: translate(-2px, 12px); } 45%, 52% { transform: translate(-2px, 4px); } }
-@keyframes minigame-hand-press { 0%, 44%, 56%, 100% { transform: scale(1); } 48%, 52% { transform: scale(0.88); } }
-@keyframes minigame-hand-ripple { 0%, 46% { opacity: 0; transform: scale(1); } 50% { opacity: 1; } 80%, 100% { opacity: 0; transform: scale(1.6); } }
-@keyframes minigame-hand-seek {
-  0%, 15% { transform: translate(-22px, 12px); } 35%, 45% { transform: translate(18px, 12px); }
-  65% { transform: translate(-2px, 12px); } 72%, 80% { transform: translate(-2px, 6px); } 90%, 100% { transform: translate(-22px, 12px); }
-}
-@keyframes minigame-hand-found { 0%, 72% { fill: color-mix(in srgb, var(--ds-on-dark) 25%, transparent); } 76%, 92% { fill: var(--ds-hairline); } 100% { fill: color-mix(in srgb, var(--ds-on-dark) 25%, transparent); } }
-@keyframes minigame-hand-drag {
-  0% { transform: translate(-24px, 10px); } 25% { transform: translate(-12px, 2px); } 50% { transform: translate(6px, 2px); }
-  75% { transform: translate(14px, -2px); } 90%, 100% { transform: translate(22px, 2px); }
-}
-@keyframes minigame-hand-trail { 0% { stroke-dashoffset: 100; } 90%, 100% { stroke-dashoffset: 0; } }
-@keyframes minigame-hand-needle { 0% { transform: translateX(-33px); } 66% { transform: translateX(15px); } 100% { transform: translateX(15px); } }
-@keyframes minigame-hand-time { 0%, 36%, 54%, 100% { transform: translate(-2px, 16px); } 42%, 48% { transform: translate(-2px, 10px); } }
-@keyframes minigame-hand-beat-tap { 0%, 30%, 100% { transform: translate(-2px, 16px); } 8%, 16% { transform: translate(-2px, 10px); } }
-@keyframes minigame-hand-beat { 0%, 12%, 100% { transform: scale(1); fill: var(--ds-hairline); } 4% { transform: scale(1.35); fill: var(--host-minigame-hand-beat-fill); } }
-.reduce-motion .minigame-hand *, .minigame-hand[data-still] * { animation: none !important; }
 /* How to play with keys: only where a keyboard is likely (a fine pointer that hovers). */
 .minigame-ready .minigame-keys { display: none; margin: var(--ds-space-2) 0 0; }
 @media (hover: hover) and (pointer: fine) { .minigame-ready .minigame-keys { display: block; } }
@@ -155,10 +83,9 @@
   color: var(--ds-on-dark);
   /* The scene's picture (or the use's bg) stays behind the field; the bottom darkens under the controls. */
   background: linear-gradient(to bottom, color-mix(in srgb, var(--ds-shade) 20%, transparent), color-mix(in srgb, var(--ds-shade) 15%, transparent) 45%, color-mix(in srgb, var(--ds-shade) 88%, transparent));
-  animation: minigame-in var(--motion-fast) var(--ease-out);
+  animation: ds-fade-in var(--motion-fast) var(--ease-out);
   outline: none;
 }
-@keyframes minigame-in { from { opacity: 0; } }
 /* A use's bg: its picture under the play, in place of the scene's, filling the layer as the scene's own does (the scene's
    drawer, CanalScene, has a height of its own and a caption pill, which the scene's background hides too). */
 .minigame-backdrop { position: absolute; inset: 0; z-index: -1; }
@@ -197,7 +124,7 @@
 .minigame-band-status { flex: 0 1 auto; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ds-on-dark-muted); }
 .minigame-layer .minigame-quit {
   flex: none;
-  min-width: 44px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: 0 var(--ds-space-3);
   border: var(--ds-edge-thin) solid color-mix(in srgb, var(--ds-on-dark) 32%, transparent);
@@ -223,17 +150,6 @@
 /* The host's effects over the stage (flashes, particles): never in the way of a press. */
 .minigame-fx { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
 .minigame-flash { position: absolute; inset: 0; }
-/* Particles and rings: a dark 2 px edge so they read over a bright photo (group3 6.4). */
-.minigame-burst-ring, .minigame-particle { position: absolute; display: block; translate: -50% -50%; }
-.minigame-burst-ring { border: var(--ds-edge-thick) solid var(--host-minigame-burst-ring-edge); border-radius: 50%; box-shadow: 0 0 0 var(--ds-edge) var(--host-minigame-hand-finger-line), inset 0 0 0 var(--ds-edge) var(--host-minigame-hand-finger-line); }
-.minigame-particle { filter: drop-shadow(0 0 1px var(--host-minigame-hand-finger-line)) drop-shadow(0 0 1px var(--host-minigame-hand-finger-line)); }
-.minigame-particle > i { display: block; width: 100%; height: 100%; }
-.minigame-particle-star > i {
-  background: var(--host-minigame-burst-ring-edge);
-  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-}
-.minigame-particle-dust > i { border-radius: 50%; background: var(--host-minigame-particle-dust-ground); }
-.minigame-particle-splash > i { border-radius: 50% 50% 50% 0; background: var(--host-minigame-particle-splash-ground); rotate: -45deg; }
 
 /* The host's count: 3・2・1・スタート in the middle of the field, 72 px, a pop as each comes (none with less motion). */
 .minigame-layer :is(.minigame-count, .minigame-finish) {
@@ -249,16 +165,16 @@
   text-align: center;
   pointer-events: none;
   /* A dark edge: readable over any photo. */
-  text-shadow: 0 0 2px var(--host-minigame-hand-finger-line), 0 0 2px var(--host-minigame-hand-finger-line), 0 2px 0 var(--host-minigame-hand-finger-line), 0 4px 10px color-mix(in srgb, var(--ds-shade) 50%, transparent);
-  transform: translateY(-50%);
+  text-shadow: 0 0 2px var(--host-minigame-hand-finger-line), 0 0 2px var(--host-minigame-hand-finger-line), 0 2px 0 var(--host-minigame-hand-finger-line), var(--ds-scene-text-shadow);
+  translate: 0 -50%;
 }
-.minigame-layer .minigame-count { font-size: var(--minigame-count-size); animation: minigame-count-in var(--motion-instant) var(--ease-out) both; }
+.minigame-layer .minigame-count { font-size: var(--minigame-count-size); animation: minigame-pop-in var(--motion-instant) var(--ease-out) both; }
 .minigame-layer .minigame-count[data-phase="go"] { color: var(--ds-light); font-size: var(--minigame-go-size); }
-@keyframes minigame-count-in { from { opacity: 0.4; transform: translateY(-50%) scale(1.3); } }
+/* The host's words and marks that burst in (the count, the finish word, ★): from a little larger, half seen. */
+@keyframes minigame-pop-in { from { opacity: 0.4; transform: scale(1.3); } }
 /* The finish word (「そこまで！」): 40 px for 0.5 s as the play ends. */
-.minigame-layer .minigame-finish { font-size: var(--minigame-finish-size); animation: minigame-finish-in 160ms var(--ease-out) both; }
+.minigame-layer .minigame-finish { font-size: var(--minigame-finish-size); animation: minigame-pop-in var(--motion-instant) var(--ease-out) both; }
 .minigame-layer .minigame-finish[data-level="great"] { color: var(--ds-light); }
-@keyframes minigame-finish-in { from { opacity: 0; transform: translateY(-50%) scale(1.4); } }
 /* High, under the band (finishAnchor "top"): off a key picture in the middle of the field (her scream). */
 .minigame-layer .minigame-finish[data-anchor="top"] { top: 22%; }
 /* Practice's cut-in: a dark band across the field, 「練習おわり」 small over 「次は本番！」, sliding in (at once
@@ -277,7 +193,7 @@
   pointer-events: none;
   transform: translateY(-50%);
 }
-.minigame-layer:not([data-still]) .minigame-cutin { animation: minigame-cutin-in 220ms var(--ease-out) both; }
+.minigame-layer:not([data-still]) .minigame-cutin { animation: minigame-cutin-in var(--motion-fast) var(--ease-out) both; }
 @keyframes minigame-cutin-in { from { opacity: 0; transform: translate(18%, -50%); } }
 .minigame-layer .minigame-cutin p { margin: 0; text-align: center; text-shadow: 0 0 2px var(--host-minigame-hand-finger-line), 0 2px 0 var(--host-minigame-hand-finger-line); }
 .minigame-layer .minigame-cutin-sub { color: var(--ds-on-dark); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
@@ -287,16 +203,16 @@
 .minigame-react {
   position: absolute;
   z-index: 8;
-  top: calc(var(--scene-top, 0px) + 52px);
+  top: calc(var(--scene-top, 0px) + var(--ds-press-small) + var(--ds-space-2));
   left: var(--ds-space-3);
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
   max-width: calc(100% - var(--ds-space-6));
   pointer-events: none;
-  animation: minigame-react-in 140ms var(--ease-out) both;
+  animation: minigame-react-in var(--motion-instant) var(--ease-out) both;
 }
-.minigame-react .character-face, .minigame-result-react .character-face { width: 64px; height: 64px; border: var(--ds-edge) solid var(--host-minigame-hand-finger-line); box-shadow: 0 2px 6px color-mix(in srgb, var(--ds-shade) 32%, transparent); }
+.minigame-react .character-face, .minigame-result-react .character-face { width: var(--ds-size-5); height: var(--ds-size-5); border: var(--ds-edge) solid var(--host-minigame-hand-finger-line); box-shadow: var(--ds-shadow-small); }
 .minigame-layer .minigame-react-line {
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
@@ -308,7 +224,7 @@
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-body);
 }
-@keyframes minigame-react-in { from { opacity: 0; transform: scale(0.85); transform-origin: 32px 32px; } }
+@keyframes minigame-react-in { from { opacity: 0; transform: scale(0.85); transform-origin: calc(var(--ds-size-5) / 2) 50%; } }
 
 /* The result card (ResultCard.tsx): at the bottom in the place of the play's controls, which are hidden as it comes
    (the dead 「振る」 under the card would still look pressable), so its buttons lie where the
@@ -331,7 +247,7 @@
   /* A card of the talk's light glass (.ds-glass.ds-card; 2026-11-27 user decision: not a near-opaque slate card edged
      in gold): the place shows on behind it, softened; its blur keeps the dead controls under it from being read. */
   text-align: center;
-  animation: minigame-result-in 220ms var(--ease-out) both;
+  animation: ds-rise-in var(--motion-fast) var(--ease-out) both;
 }
 /* Never under the band (its 44 px and a gap): a card taller than the room left scrolls inside. */
 .minigame-result {
@@ -348,7 +264,7 @@
 .minigame-result[data-compact] .minigame-star[data-big] { font-size: var(--ds-text-heading); }
 .minigame-layer .minigame-result[data-compact] .minigame-result-label { font-size: var(--ds-text-large); line-height: var(--ds-leading-tight); }
 .minigame-result[data-compact] .minigame-result-react { justify-content: center; gap: var(--ds-space-2); margin-top: var(--ds-space-1); }
-.minigame-result[data-compact] .minigame-result-react .character-face { flex: none; width: 36px; height: 36px; border-width: var(--ds-edge); }
+.minigame-result[data-compact] .minigame-result-react .character-face { flex: none; width: var(--ds-size-4); height: var(--ds-size-4); border-width: var(--ds-edge); }
 .minigame-result-texts { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-1); min-width: 0; }
 .minigame-result-react:not(:has(.character-face)) .minigame-result-texts { align-items: center; }
 .minigame-layer .minigame-result[data-compact] .minigame-result-score { font-size: var(--ds-text-note); line-height: var(--ds-leading-tight); }
@@ -356,21 +272,18 @@
 .minigame-layer .minigame-result[data-compact] .minigame-result-line { padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-control); font-size: var(--ds-text-note); line-height: var(--ds-leading-tight); }
 .minigame-result[data-compact] .minigame-result-actions { margin-top: var(--ds-space-1); }
 .minigame-result[data-compact] .minigame-result-actions > button { min-height: var(--ds-press-small); padding-top: var(--ds-space-2); padding-bottom: var(--ds-space-2); line-height: var(--ds-leading-body); }
-@keyframes minigame-result-in { from { opacity: 0; transform: translateY(12px); } }
 .minigame-result-head { display: flex; align-items: center; justify-content: center; gap: var(--ds-space-2); min-height: 0; }
 .minigame-result-head:empty { display: none; }
 /* ★ one by one (120 ms apart), ★3 bigger; an unearned one dim and outlined (not told by colour alone). */
 .minigame-stars { display: flex; align-items: flex-end; gap: var(--ds-space-1); font-size: var(--ds-text-heading); line-height: 1; }
-.minigame-star { color: transparent; -webkit-text-stroke: 1.5px var(--ds-ink-muted); animation: minigame-star-in var(--motion-fast) var(--ease-out) both; }
+.minigame-star { color: transparent; -webkit-text-stroke: 1.5px var(--ds-ink-muted); animation: minigame-pop-in var(--motion-fast) var(--ease-out) both; }
 .minigame-star[data-on] { color: var(--host-minigame-burst-ring-edge); -webkit-text-stroke: 1.5px var(--host-minigame-hand-finger-line); }
 .minigame-star[data-big] { font-size: var(--minigame-big-star-size); }
-@keyframes minigame-star-in { from { opacity: 0; transform: scale(1.6); } }
 .minigame-layer .minigame-result p { margin: 0; }
 .minigame-layer .minigame-result-label { font-size: var(--ds-text-heading); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
 .minigame-layer .minigame-result-score { font-size: var(--ds-text-large); font-weight: var(--ds-weight-bold); color: var(--ds-ink); }
 .minigame-layer .minigame-result-detail { font-size: var(--ds-text-note); color: var(--ds-ink-muted); }
 .minigame-result-react { display: flex; align-items: center; gap: var(--ds-space-2); margin-top: var(--ds-space-1); max-width: 100%; text-align: left; }
-.minigame-result-react .character-face { width: 56px; height: 56px; }
 .minigame-layer .minigame-result-line {
   padding: var(--ds-space-2) var(--ds-space-2);
   border-radius: var(--ds-radius-control);
@@ -389,7 +302,7 @@
    the buttons a bar of their own at the bottom in the controls' place, as on every other game. Between
    them the field shows, and a press there reaches the ended play, which takes none. */
 .minigame-layer .minigame-result[data-anchor="top"] {
-  top: calc(var(--scene-top, 0px) + 52px);
+  top: calc(var(--scene-top, 0px) + var(--ds-press-small) + var(--ds-space-2));
   justify-content: space-between;
   max-height: none;
   padding: 0;

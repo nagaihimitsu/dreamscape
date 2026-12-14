@@ -805,6 +805,19 @@ h3 {
   box-shadow: none;
   text-shadow: none;
 }
+/* A press straight on the scene or on the dark (a mini-game's start and its plays, 練習, おまかせ) that cannot be pressed
+   now, by its disabled or, mid-play, its aria-disabled: the plain light glass, its words muted, flat (2026-11-27 user
+   request: one UI; docs/14 「押せない物の形」). */
+:is(.primary.is-on-scene, .secondary.is-on-scene, .secondary.is-on-dark):is(:disabled, [aria-disabled="true"], [data-settling]) {
+  opacity: 1;
+  border-color: transparent;
+  background: var(--ds-glass-bg);
+  -webkit-backdrop-filter: var(--ds-glass-blur);
+  backdrop-filter: var(--ds-glass-blur);
+  color: var(--ds-ink-muted);
+  box-shadow: none;
+  text-shadow: none;
+}
 .app-shell {
   max-width: var(--ds-width-wide);
   min-height: 100dvh;

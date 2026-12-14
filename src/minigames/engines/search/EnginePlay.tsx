@@ -208,7 +208,7 @@ export function searchPlay<Params, Outcome extends string>(skin: SearchSkin<Para
           {auto !== null ? <p className="mg-engine-auto mg-search-auto">{skin.autoJa}</p> : (
             <div className="mg-search-buttons">
               {skin.buttons.map((button) => (
-                <button key={button.id} type="button" className={`${button.tone} mg-search-button`} data-testid={`minigame-button-${button.id}`}
+                <button key={button.id} type="button" className={`${button.tone === "secondary" ? "secondary is-on-dark" : "primary is-on-scene"} mg-search-button`} data-testid={`minigame-button-${button.id}`}
                   aria-disabled={!live || undefined} aria-describedby={`${hintId}-${button.id}`}
                   onClick={() => { if (live) act({ button: button.id }, clock.now()); }}>
                   {typeof button.labelJa === "function" ? button.labelJa(view) : button.labelJa}

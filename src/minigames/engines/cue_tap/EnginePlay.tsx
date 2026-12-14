@@ -192,7 +192,7 @@ export function cueTapPlay<Params, Outcome extends string>(skin: CueTapSkin<Para
             </div>
           )}
           {auto !== null ? <p className="mg-engine-auto mg-cue-tap-auto">{skin.autoJa}</p> : (
-            <button type="button" ref={button} className="primary mg-engine-action mg-cue-tap-action" data-testid="minigame-action" data-minigame-primary
+            <button type="button" ref={button} className="primary is-on-scene mg-engine-action mg-cue-tap-action" data-testid="minigame-action" data-minigame-primary
               aria-disabled={outcome !== null || undefined} aria-describedby={hintId}
               onPointerDown={(event) => {
                 if (event.button === 0) pointerPress.current = true;

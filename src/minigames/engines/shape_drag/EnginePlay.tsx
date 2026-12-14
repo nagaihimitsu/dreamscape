@@ -455,7 +455,7 @@ export function shapeDragPlay<Params, Outcome extends string>(skin: ShapeDragSki
           )}
           {auto === null && <p className="mg-engine-hint mg-shape-drag-hint" aria-live="polite" data-note={note ? true : undefined}>{note ?? skin.hintJa}</p>}
           {auto !== null ? <p className="mg-engine-auto mg-shape-drag-auto">{skin.autoJa}</p> : (
-            <button ref={doneButton} type="button" className="primary mg-engine-action mg-shape-drag-done" data-testid="minigame-action" data-minigame-primary
+            <button ref={doneButton} type="button" className="primary is-on-scene mg-engine-action mg-shape-drag-done" data-testid="minigame-action" data-minigame-primary
               aria-disabled={!ready || view.outcome !== null || undefined} aria-describedby={hintId} onClick={onDone}>{skin.doneJa}</button>
           )}
           <span id={hintId} className="sr-only">{skin.doneHintJa}</span>

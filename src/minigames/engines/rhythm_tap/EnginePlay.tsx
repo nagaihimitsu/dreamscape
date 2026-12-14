@@ -277,7 +277,7 @@ export function rhythmTapPlay<Params, Outcome extends string>(skin: RhythmTapSki
             {skin.partner && <span className="mg-rhythm-tap-flag" ref={flag}><span>{skin.partner.flagJa}</span></span>}
           </div>
           {auto !== null ? <p className="mg-engine-auto mg-rhythm-tap-auto">{skin.autoJa}</p> : (
-            <button ref={actionButton} type="button" className="primary mg-engine-action mg-rhythm-tap-action" data-testid="minigame-action" data-minigame-primary
+            <button ref={actionButton} type="button" className="primary is-on-scene mg-engine-action mg-rhythm-tap-action" data-testid="minigame-action" data-minigame-primary
               aria-disabled={idle || undefined} aria-describedby={hintId}
               onPointerDown={onPointer} onClick={onClickTap}>{skin.actionJa}</button>
           )}

@@ -1,7 +1,7 @@
 import type { MiniGameControl } from "../contract";
 
 // The instruction card's small hand (docs/13 2.6; group3 6.3-1): how a game is played, in one shared SVG per kind of
-// control, moving once round every 2.4 s (host.css). With less motion it stands still at the press. Decorative: the card's
+// control, moving once round every 2.4 s (skin.css). With less motion it stands still at the press. Decorative: the card's
 // goal line says the same in words.
 
 /** A pointing hand, its fingertip at (34, 16); dark-edged like the drawn art. */

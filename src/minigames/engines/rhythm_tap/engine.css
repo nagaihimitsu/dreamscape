@@ -21,7 +21,7 @@
   font-size: var(--ds-text-body);
   line-height: var(--ds-leading-body);
   text-wrap: balance;
-  text-shadow: 0 1px 2px color-mix(in srgb, var(--ds-shade) 70%, transparent);
+  text-shadow: var(--ds-scene-text-shadow);
 }
 /* The stop: smaller than the tap and above the lane (a fast thumb does not reach it by chance); filled plum with a palm,
    so it reads as a button apart from anything the field says (a speech bubble is white glass). */
@@ -42,22 +42,22 @@
   font-size: var(--ds-text-large);
   font-weight: var(--ds-weight-bold);
   letter-spacing: var(--ds-tracking-3);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--ds-shade) 50%, transparent);
+  box-shadow: var(--ds-shadow-small);
   touch-action: manipulation;
 }
 .mg-engine-rhythm-tap .mg-rhythm-tap-palm { width: 20px; height: 20px; fill: currentColor; }
-.mg-engine-rhythm-tap .mg-rhythm-tap-stop[aria-disabled="true"] { opacity: var(--ds-opacity-soft); }
+.mg-engine-rhythm-tap .mg-rhythm-tap-stop[aria-disabled="true"] { opacity: var(--ds-opacity-faint); }
 /* The partner has just stopped: the stop button lights (a white ring and a pulse; still: the ring only). */
 .mg-engine-rhythm-tap .mg-rhythm-tap-stop[data-partner="up"]:not([aria-disabled="true"]) {
   box-shadow: 0 0 0 var(--ds-edge-thick) var(--ds-game-mark), 0 0 16px color-mix(in srgb, var(--ds-game-mark) 88%, transparent);
-  animation: mg-rhythm-tap-stop-pulse 400ms ease-out 2;
+  animation: mg-rhythm-tap-stop-pulse var(--motion-scene) var(--ease-out) 2;
 }
 @keyframes mg-rhythm-tap-stop-pulse { 50% { transform: scale(1.1); } }
 /* The lane: marks come from the right and meet the ring at each beat. A hit lights the ring (brighter and thicker; right
    on the beat, white and thicker still: not colour alone); a missed mark turns hollow and dim and slides on. */
 .mg-engine-rhythm-tap .mg-rhythm-tap-lane {
   position: relative;
-  height: 48px;
+  height: var(--ds-press);
   margin: 0 0 var(--ds-space-3);
   overflow: hidden;
   border: var(--ds-edge-thin) solid var(--ds-action-edge);
@@ -189,5 +189,5 @@
   .mg-engine-rhythm-tap .mg-rhythm-tap-top { margin: 0; }
   .mg-engine-rhythm-tap .mg-rhythm-tap-top[data-stop] { position: absolute; z-index: var(--ds-layer-game-stop); top: var(--ds-space-2); left: var(--ds-space-3); min-height: 0; }
   .mg-engine-rhythm-tap .mg-rhythm-tap-controls.mg-engine-controls { padding-top: var(--ds-space-1); }
-  .mg-engine-rhythm-tap .mg-rhythm-tap-lane { height: 44px; margin-bottom: var(--ds-space-2); }
+  .mg-engine-rhythm-tap .mg-rhythm-tap-lane { height: var(--ds-press-small); margin-bottom: var(--ds-space-2); }
 }

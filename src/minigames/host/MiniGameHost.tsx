@@ -27,6 +27,7 @@ import {
 } from "./timing";
 import type { MiniGameEnvironment } from "./MiniGameProvider";
 import "./host.css";
+import "./skin.css";
 import { served } from "../../components/served";
 import { t } from "../../i18n";
 
@@ -523,14 +524,14 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
           <p>{t("ミニゲームを読み込めませんでした。")}</p>
           <div className="minigame-failed-actions">
             {load.status === "failed" && <button type="button" className="secondary is-on-scene" data-testid="minigame-retry" onClick={() => setAttempt((value) => value + 1)}>{t("もう一度")}</button>}
-            <button type="button" className="primary" data-testid="minigame-fallback" disabled={!armed} onClick={() => choose(taken(tag.auto))}>{t("おまかせで進める")}</button>
+            <button type="button" className="primary is-on-scene" data-testid="minigame-fallback" disabled={!armed} onClick={() => choose(taken(tag.auto))}>{t("おまかせで進める")}</button>
           </div>
         </div>
       ) : (
         <div className="minigame-card-actions" data-practice={practiceOffer ? true : undefined}>
           {practiceOffer && <button type="button" className="secondary is-on-scene minigame-practice" data-testid="minigame-practice"
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(true, false, event.currentTarget)}>{t("練習する")}</button>}
-          <button ref={startButton} type="button" className="primary minigame-start" data-testid="minigame-start"
+          <button ref={startButton} type="button" className="primary is-on-scene minigame-start" data-testid="minigame-start"
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(false, false, event.currentTarget)}>
             {load.status === "loading" ? t("読み込み中…") : definition.startJa} <span aria-hidden="true">→</span>
           </button>
