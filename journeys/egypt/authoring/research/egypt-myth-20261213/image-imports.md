@@ -122,3 +122,14 @@
 - 挿し絵の説明は、同じ本の9頁の図版 VI の説明（脇の部屋、アマシスの時代からの花崗岩の棺、部屋は64、ふたの上の石はさげすみの印だろうという見立て）を、PDF の頁の画像で読んで書いた。棺の重さ（マリエットは6万5千キロ以上と書く）は、後の測り方と違うので出していない。
 - カンビュセスがアピスの前にひざまずく墓碑（ルーヴル）の写真は、ウィキメディア・コモンズの問い合わせが回数の制限で断られたので、使っていない。
 - 囲む所（`# exhibit_focus:`）：小像＝額の三角 `0.32 0.28 0.1 0.12`。拡大して目で確かめた。
+
+## ダハシュールとメンフィス：`eg_cairo_dahshur.ink`・`eg_cairo_tour_dahshur.ink`（2026-12-14）
+
+| 画像（assets の id） | 展示の欄 | 元 | ライセンスの確かめ方 | 切り抜き |
+| --- | --- | --- | --- | --- |
+| `eg_img_cairo_dahshur_brick_pyramid_1857` 1600×1194 | `eg_exhibit_cairo_dahshur_brick_pyramid_1857` 化粧石をはがされたピラミッド（1857年ごろの写真） | Met 1973.608.2.1、Francis Frith「[Pyramid at Dahshûr]」（`https://www.metmuseum.org/art/collection/search/260973`。ca. 1857、鶏卵紙の焼き付け、15.4×20.8cm、The Elisha Whittelsey Collection, 1973）の配信の画像（3869×2904） | Met の API（`collectionapi.metmuseum.org/public/collection/v1/objects/260973`）の `isPublicDomain: true`（オープンアクセスの CC0） | 台紙の白い縁を外す（90,70,3790,2830 → 3700×2760） |
+| `eg_img_cairo_dahshur_nefer_amulet` 1059×1800 | `eg_exhibit_cairo_dahshur_nefer_amulet` ネフェルのお守り（メンフィスの場面で先に出す） | Met 26.7.1095「Nefer Amulet」（`https://www.metmuseum.org/art/collection/search/571948`。ファイアンス、H2.2cm、ca. 1386–1347 BCE、アメンヘテプ3世の墓 WV22、Carnarvon/Carter excavations 1915、Purchase, Edward S. Harkness Gift, 1926）の配信の画像 26.7.1095_front.nk.jpg（1064×1808） | Met の API（`collectionapi.metmuseum.org/public/collection/v1/objects/571948`）の `isPublicDomain: true`（オープンアクセスの CC0） | なし（縮小だけ） |
+
+- フリスの写真は、美術館の記録の題が「ダハシュールのピラミッド」だけで、どのピラミッドかは書かれていない（泥れんがの芯がむき出しの形から、黒いピラミッドかもしれないが、確かめていない）。展示の説明と台詞は「このあたりのピラミッド」とだけ言う。
+- 屈折ピラミッドの中の杉の梁と、上の部屋の王の名前の石の写真は、使えるライセンスの物を探していない。台詞は Wikipedia「Bent Pyramid」の記述に合わせ、画像は出していない。
+- 囲む所（`# exhibit_focus:`）：お守り＝下のふくらみ（心臓）`0.27 0.53 0.46 0.40`。縮小した画像で目で確かめた。

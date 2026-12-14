@@ -2359,6 +2359,32 @@
           "licenseName": "Public domain（1856年刊。著作権の保護期間が切れている）",
           "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
           "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_cairo_dahshur_brick_pyramid_1857",
+          "path": "assets/tourism/egypt/cairo_dahshur_brick_pyramid_1857.webp",
+          "width": 1600,
+          "height": 1194,
+          "altJa": "1857年ごろの古い写真。平らな砂の上に、外の石をはがされたピラミッドが、崩れかけた岩山のように立っている。上の方はごつごつした芯がむき出しで、裾は砂の斜面になって広がっている。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/260973",
+          "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Francis Frith／The Metropolitan Museum of Art「[Pyramid at Dahshûr]」（1973.608.2.1）／CC0",
+          "modificationJa": "メトロポリタン美術館配信の3869×2904pxの画像を、台紙の白い縁を除いて3700×2760pxに切り抜き、縦横比を保って1600×1194pxに縮小し、WebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_cairo_dahshur_nefer_amulet",
+          "path": "assets/tourism/egypt/cairo_dahshur_nefer_amulet.webp",
+          "width": 1059,
+          "height": 1800,
+          "altJa": "茶色の台の上に置かれた、縦に細長い小さなお守り。上に細い棒と横木が一本、下に、しずくのようにふくらんだ形がある。緑がかった青の焼き物で、ところどころ色が褪せている。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/571948",
+          "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：The Metropolitan Museum of Art「Nefer Amulet」（26.7.1095）／CC0",
+          "modificationJa": "メトロポリタン美術館配信の1064×1808pxの画像（26.7.1095_front.nk.jpg）を、縦横比を保って1059×1800pxに縮小し、WebP形式（品質80）に変換。切り抜き・描き足し・AI生成・色の変更なし。",
+          "checkedAt": "2026-12-14"
         }
       ]
     }

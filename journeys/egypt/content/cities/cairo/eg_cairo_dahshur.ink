@@ -1,235 +1,394 @@
 INCLUDE modules.ink
 -> DONE
 
-// ダハシュールの場所のファイル。メンフィスとダハシュールの日帰りツアー（cairo.data.json の tours の eg_cairo_tour_dahshur）の見学の行程 dahshur で開く
-// 観光地 cairo_dahshur の場面 eg_cairo_main_dahshur_battle（地図の出来事も同じID）。場面の中の順は 案内 → クイズ → 観察（-> observe -> は場面の終わり。段階3b）。
-// 相手は運転手兼ガイドのターレク（人物 eg_tarek。クイズの間は相手 enemy）。ツアーの行程の場面は eg_cairo_tour_dahshur.ink。
-// 販売で中を分ける所は cond("tour eg_cairo_tour_dahshur by web")（車と運転手だけ。案内は英語のカード）。
-// 案内は、クイズの3問の答え（角度を変えた理由・王が次にしたこと・ギザの大ピラミッドの王）を言わない。
-// メンフィスでのカード十二番の言い間違いは、クイズの終わりで言いかけてやめるところまで。本人に伝えるかの選択は、
-// 見学の後の場面（eg_cairo_tour_dahshur.ink の eg_cairo_tour_dahshur_to_car）。
-// 案内とクイズの事実の出典は、クイズ（クイズの欄と cairo.data.json の sources）と観察（tourism/catalog.json の eg_obs_cairo_dahshur_*）。
+// ダハシュールの場所のファイル。メンフィスとダハシュールの日帰りツアー（cairo.data.json の tours の eg_cairo_tour_dahshur）の見学の行程 dahshur で開く。
+// 観光地 cairo_dahshur の場面 eg_cairo_main_dahshur_battle（地図の出来事も同じID）。場面の中の順は 案内 → クイズ → 観察（-> observe -> は場面の終わり）。
+// 相手は運転手のターレク（人物 eg_tarek。クイズの間は相手 enemy）。ツアーの行程の場面は eg_cairo_tour_dahshur.ink。
+// 2026-12-14 に一から書き直した（前の「カード二十一番〜二十三番」の筋はやめた）。
+// 筋：
+// - ターレクは、客のあくびを数取器で数える運転手。行きの車で、ウェストカー・パピルスの三つ目の話（スネフェル王の話）は
+//   「お父さんの家」で話す、と約束した。問題を出しているあいだは、誰もあくびをしない（彼のやり方）。
+// - 案内：途中で気が変わったような形。残った化粧石（1857年の写真の、はがされたピラミッドと比べる）。北の入口の木の階段。
+// - 第1問：入口は、もう一つ（西の面の高い所）。北は沈まない星、西は日の沈む方、という見方（河江さん）。
+// - 中：低く長い下りの通路。持ち送りの天井。第2問：部屋の木の梁は、海の向こうから船で運んだ杉。
+//   パレルモ石の「杉を満たした船40艘」。上の部屋の石に王の名前がある（ターレクはまだ見つけていない）。
+// - 外の影で、三つ目の話：退屈した王、二十人の漕ぎ手と網、トルコ石の魚の飾り。第3問：「代わりより、わたしのがいい」。
+//   神官は湖の水を半分に重ねて拾った（12キュビトが24キュビトに）。彼女は胸のバッグの舟に触れる。
+// - 砂に描いた名前の輪：スネフェル（s・nfr・w）。メンフィスで覚えた「ネフェル」（心臓と気管）が入っている。
+//   完全になるまでピラミッドを三つ造った王。北の赤いピラミッドは、次の試し。でも、きれいに残ったのは、気の変わった方。
+// 事実の元：Wikipedia「Bent Pyramid」「Red Pyramid」「Sneferu」「Westcar Papyrus」「Cartouche」「Nefer」、
+//   観光・考古省（egymonuments.gov.eg）、Wikivoyage「Dahshur」、ブレステッド『Ancient Records of Egypt』1巻（1906年。パレルモ石）、
+//   ペトリ『Egyptian Tales』（1895年）と Nederhof のウェストカー・パピルスの英訳、河江肖剰さんの動画（二つの入口の見方）。
+// 架空【仮定】：ターレク、数取器、砂に描いた名前の輪、ターレクがまだ王の名前の石を見つけていないこと。
 
 ::: observation cairo_dahshur
 name: ダハシュールの屈折ピラミッド
-description: 砂の台地に立つ、途中で角度の変わったピラミッド。日帰りツアーの運転手兼ガイドが、番号を振ったカードの束を広げる。
+description: 砂の台地に立つ、途中で角度の変わったピラミッド。ふもとを、小さな人の列が歩いている。
 image_asset: eg_img_cairo_dahshur
-clues: eg_obs_cairo_dahshur_bend eg_obs_cairo_dahshur_casing
+clues: eg_obs_cairo_dahshur_bend eg_obs_cairo_dahshur_casing eg_obs_cairo_dahshur_visitors
 :::
 
 ::: clue eg_obs_cairo_dahshur_bend
 observation: cairo_dahshur
 kind: hotspot
 title: 折れ目
-description: 斜面の途中で、角度がゆるくなる。下は急な角度で積み始め、上は43度。石の重さで不安定になったため、と観光・考古省は書く。王の死が近く急いだ、などのほかの説もある。サッカラの階段ピラミッドと競おうとした王の、ダハシュールでの試み。
+description: 斜面の途中で、角度がゆるくなる。下は約54度、上は43度。急な角度で積んで不安定になったので上を緩めた、という見方が多いが、王の死が近くて急いだ、メイドゥムのピラミッドが崩れたのを見て用心した、などの説もある。上の部分は、石を水平に積んでいる。
 :::
 
 ::: clue eg_obs_cairo_dahshur_casing
 observation: cairo_dahshur
 kind: hotspot
 title: 残った化粧石
-description: 下の方の面は、磨いた石灰岩の化粧石が多く残って、なめらかに見える。ほかのピラミッドではほとんど剥がされた石。いちばん急な古典的なピラミッドなので、石を盗みに登るのが危なすぎた、と考えられている。
+description: 下の方の面に、磨いた白い石灰岩の化粧石が広く残る。ほかのピラミッドでは、ほとんどはがされた石。いちばん急な古典的なピラミッドなので、石を取りに登るのが危なかったから、と言われるが、本当の理由ははっきりしない。
 :::
 
-// 【観光案内】
+::: clue eg_obs_cairo_dahshur_visitors
+observation: cairo_dahshur
+kind: hotspot
+title: 小さな人の列
+description: ふもとを歩く人が、豆粒のように小さい。ピラミッドの高さは105メートル。それでも、ギザやサッカラより、訪れる人はずっと少ない。ダハシュールは、1996年まで軍の土地で、旅行者は入れなかった。
+:::
+
+::: exhibit eg_exhibit_cairo_dahshur_brick_pyramid_1857
+name: 化粧石をはがされたピラミッド（1857年ごろの写真）
+place: ニューヨークのメトロポリタン美術館
+description: イギリスの写真家フランシス・フリスが、1857年ごろにダハシュールで撮った写真です。
+description: 外を覆っていた化粧石がはがされ、中の芯がむき出しになって、砂の山のように崩れています。美術館の記録の題は「ダハシュールのピラミッド」で、どのピラミッドかは書かれていません。
+description: 屈折ピラミッドの面がなめらかに見えるのは、この化粧石が、今も広く残っているからです。
+photo_note: メトロポリタン美術館が公開している写真です（1973.608.2.1）
+image: eg_img_cairo_dahshur_brick_pyramid_1857
+:::
+
+::: exhibit eg_exhibit_cairo_dahshur_nefer_amulet
+name: ネフェルのお守り
+place: ニューヨークのメトロポリタン美術館
+description: 「よい」「美しい」を表す字「ネフェル」の形をした、小さなお守りです。焼き物の一種のファイアンスで、高さは2.2センチ。新王国・第18王朝、アメンヘテプ3世の時代（前1386〜前1347年ごろ）のもの。
+description: 下のふくらみは心臓、上にのびる管は気管と考えられています。昔は、弦楽器のリュートの形だと説明されたこともありました。
+description: この字は、町の名前「メン・ネフェル（メンフィス）」にも、王の名前「スネフェル」にも入っています。ルクソールの王家の谷の西の谷にある、アメンヘテプ3世の墓で、1915年のカーナーヴォン卿とカーターの発掘で見つかった物です。
+photo_note: メトロポリタン美術館が公開している写真です（26.7.1095）
+image: eg_img_cairo_dahshur_nefer_amulet
+:::
+
+// 【観光案内】頭の札のない普通の knot。場面が最初に呼ぶ。
+// クイズの答え（二つ目の入口・梁の木・漕ぎ手の返事）は言わない。
 === eg_cairo_dahshur_guide ===
 # background: eg_bg_cairo_dahshur
 # speaker: narrator
-車を降りると、風の音しかしなかった。砂の上に、形の変わったピラミッドが一つ立っている。
+車を降りると、風の音しかしなかった。砂の上に、形の変わったピラミッドが一つ、立っている。
 # speaker: narrator
-# photo: eg_album_c147 # photo_caption: 肩をすくめたピラミッド
-下の方は急な坂。途中から、角度がふっとゆるくなる。肩をすくめたような形だった。
+下の方は、急な坂。途中から、角度がふっとゆるくなる。
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: eg_cairo_dahshur_guide_001
-……途中で、折れてる？
+……途中で、気が変わったみたい
 # speaker: eg_tarek
-屈折ピラミッド。スネフェル王のピラミッドです
-{ cond("tour eg_cairo_tour_dahshur by web"):
-    # speaker: eg_tarek
-    ……ここからは、カードの二十一番です。どうぞ
-    # speaker: narrator
-    # photo: eg_album_c148 # photo_caption: 自分の束も握ったまま
-    そう言いながら、ターレクは自分の分の束も、胸の前で握ったままだった。
-}
+# term: eg_term_sneferu
+気が、変わったんです。スネフェル王の、屈折ピラミッド。下は五十四度くらいで積み始めて、途中から、四十三度
 { cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
-    # voice: eg_cairo_dahshur_guide_002
-    サッカラの階段のピラミッドと、ぜんぜん違う。段がなくて、坂になってる
+    # emotion: smile
+    サッカラの階段のピラミッドから、段がなくなって、坂になってる
     # speaker: eg_tarek
-    スネフェル王は、あのサッカラのピラミッドに負けないものを、と考えたそうです
-- else:
-    # speaker: eg_tarek
-    北のサッカラに、もっと古い、階段のピラミッドがあります。スネフェル王は、あれに負けないものを、と考えたそうです
+    はい。階段から、坂へ。そのあいだの、迷った跡です
 }
 # speaker: narrator
-# photo: eg_album_c149 # photo_caption: なめらかな化粧石
-近づくと、下の方の表面は、思ったよりなめらかだった。白っぽい石が、まだ多く残っている。
+近づくと、下の方の面は、思ったよりなめらかだった。白っぽい石が、日の光を平らに返している。
 # speaker: eg_tarek
 # term: eg_term_casing_stone
-外を覆っていた化粧石です。ギザのピラミッドでは、ほとんど剥がされてしまった石
+外を覆っていた化粧石です。ほかのピラミッドでは、ほとんど、はがされてしまった
+# speaker: narrator
+ターレクは、携帯電話の写真を一枚、こちらに向けた。色の褪せた、古い写真だった。
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_dahshur_brick_pyramid_1857
+砂の中に、崩れかけた山のようなものが立っている。
 # speaker: eg_tarek
-ここは角度が急すぎて、石を盗みに登るのが危なかった。……そう考えられています
+百七十年くらい前の、このあたりのピラミッドです。化粧石をはがされると、こうなる
+# speaker: heroine
+# reaction: heroine,surprised_big,sweat
+服を、はがされちゃったんだ……
+# speaker: heroine
+じゃあ、どうしてこっちは、はがされなかったんですか？
+# speaker: eg_tarek
+角度が急すぎて、石を取りに登るのが危なかった、と言う人がいます。……でも、本当は、よく分かっていません
+# speaker: narrator
+見回すと、ほかの旅行者は、数えるほどだった。土産物の呼び声も、ここにはない。
+# speaker: narrator
+北の面の、低い所に、木の階段が架かっていた。その上に、四角い黒い口が開いている。
+# speaker: eg_tarek
+入口は、あそこです。北
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_dahshur_guide_003
-困った角度のおかげで、きれいなまま残ったんだ
-# speaker: narrator
-見回すと、ほかの旅行者は数えるほどだった。土産物の呼び込みの声も、ここにはない。
-# speaker: heroine
-# voice: eg_cairo_dahshur_guide_004
-長いあいだ軍の土地で、旅行者は入れなかったんですよね。……人見知りのピラミッドだ
+ねえ、ターレクさん。お父さんの家に、着きましたよ。三つ目の話は？
 # speaker: eg_tarek
-……人見知り
-# speaker: narrator
-# photo: eg_album_c150 # photo_caption: 人見知りのピラミッド
-ターレクは、手のひらに束をのせて、カードの余白に何か書き足した。
-# speaker: heroine
-# emotion: neutral
-# voice: eg_cairo_dahshur_guide_005
-でも、どうして途中で折れちゃったんだろう。最初から、この形にしたかったのかな
+……中を、見てからです
 ->->
 
-// 【クイズ】1本の流れ（「::: quiz」の欄でクイズ）。
-// ターレクがカードを読む声で問題を出す（クイズの英文の「the driver says, holding a little card」）。
+// 【クイズ】1本の流れ（「::: quiz」の欄でクイズ）。ターレクのやり方：問題を出しているあいだは、誰もあくびをしない。
 === eg_cairo_main_dahshur_battle ===
 # scene
-# title: 途中で角度を変えた王
+# title: 退屈な王さま
 # on_done: count cairo_stories
 # person: eg_tarek
 # observe: cairo_dahshur
 -> eg_cairo_dahshur_guide ->
 # background: eg_bg_cairo_dahshur
-# speaker: narrator
-# photo: eg_album_c151 # photo_caption: 扇のように広げたカード
-ピラミッドの影の端で、ターレクは輪ゴムを外し、カードの束を扇のように広げた。
+# speaker: eg_tarek
+ここからは、問題を出しながら行きます
 { cond("tour eg_cairo_tour_dahshur by web"):
     # speaker: eg_tarek
-    # introduce: eg_tarek
-    問題を出すだけなら、口の分の料金に入りません
-    # speaker: heroine
-    # emotion: teasing
-    # voice: eg_cairo_main_dahshur_battle_006
-    それ、どういう計算ですか
-    # speaker: eg_tarek
-    社長の計算です。……たぶん
-- else:
-    # speaker: eg_tarek
-    ここからは、問題を出しながら案内します。社長のやり方です。自分で考えた答えは、覚えて帰れるから
+    ……運転手の、ひとり言の問題です
 }
-# speaker: narrator
-一枚を抜いて、背筋を伸ばす。読む声になった。
+# speaker: heroine
+# reaction: heroine,surprised,question
+問題？
 # speaker: eg_tarek
-カード二十一番
+問題を出しているあいだに、あくびをしたお客さまは、まだ、いません
+# speaker: heroine
+# reaction: heroine,happy,music
+作戦なんだ
+# speaker: eg_tarek
+父の作戦です。……一つ目
+# speaker: narrator
+ターレクは、木の階段の上の、黒い口を指さした。
 
-::: quiz eg_cairo_dahshur_bent_angle
+::: quiz eg_cairo_dahshur_west_door
 difficulty: easy
-question: 「途中の高さで折れたように見えるでしょう」と、運転手は小さなカードを手に言います。造った人たちは、なぜ角度を変えたのでしょう？
-answer: 王が、てっぺんを自分の好きな星に向けたかった。
-answer: 急な下の部分が不安定に見えたので、上をなだらかにした。
-answer: 新しい王が位に就き、上の部分を別の形にするよう命じた。
+question: 屈折ピラミッドの入口の一つは、この北の面の、低い所にあります。でも、入口はもう一つあります。どこにあるでしょう？
+answer: 東の面の、低い所
+answer: 西の面の、高い所
+answer: 南の面の、てっぺん近く
 correct: 2
-hint: 下の部分は急で、上の部分はなだらか。急なまま石を積み続けたら、どうなりそうだった？
-right: 屈折ピラミッドは、急な角度（約54〜55度）で積み始めましたが、途中で上を43度の緩い角度に変えました。エジプト観光・考古省の案内は、石の重さで不安定になったため、と書いています。急な角度のまま積むと崩れそうになったので、上を緩めた、という見方です（理由にはほかの説もあります）。
-wrong: 途中で折れたような形は、飾りでも、王の命令の変わり目でもありません。急な角度で積み始めたものの、石の重さで不安定になったため、上を緩い角度に変えたと考えられています。
+hint: 北は、夜も沈まない星の方角。もう一つは、毎日、太陽が沈んでいく方角。
+right: 二つ目の入口は、西の面の、地面から33メートルほどの高い所にあります。北の入口は下の部屋へ、西の入口は上の部屋へ通じ、二つは中の細い通路でつながっています。ピラミッドの入口がふつう北にあるのは、王が北の空の沈まない星へ向かうため、と考えられています。西は、日の沈む方角。太陽の信仰が強くなったこの時代に、西にも入口を造ったのだろう、という見方があります（入口が二つある理由は、はっきりとは分かっていません）。
+wrong: 二つ目の入口は、西の面の、地面から33メートルほどの高い所にあります。北の入口は下の部屋へ、西の入口は上の部屋へ通じ、中でつながっています。北は王が向かう沈まない星の方角、西は日の沈む方角、という見方があります。
 :::
 
 # background: eg_bg_cairo_dahshur
 { quiz_correct:
     # speaker: eg_tarek
-    そうです。急な坂のまま積み続けていたら、崩れていたかもしれない
+    西です。北は、星へ帰る道。西は、太陽が沈む道。……そう読む人がいます
 - else:
     # speaker: eg_tarek
-    急な坂のまま積むと、石の重さで危うくなった。それで途中から、ゆるい角度に変えた、と言われています
+    西の、高い所です。北は、星へ帰る道。西は、太陽が沈む道。……そう読む人がいます
 }
-# speaker: eg_tarek
-ほかの説もあります。王の命が残り少なくて、急いだのだ、という説も。カードには、いちばん多い説を書きました
-# speaker: heroine
-# emotion: teasing
-# voice: eg_cairo_main_dahshur_battle_002
-じゃあ、あの肩のところで、「ここまでにしとこう」って言ったんだ
-# speaker: eg_tarek
-……その説は、聞いたことがありません。カード二十二番
-
-::: quiz eg_cairo_dahshur_red_pyramid
-difficulty: medium
-question: 「王は、この折れたピラミッドに満足したでしょうか？」と、運転手はカードを読みながら尋ねます。王は次に何をしたのでしょう？
-answer: それを取り壊させ、石を新しい宮殿に使った。
-answer: ピラミッドを造るのをやめ、代わりに神殿を建てた。
-answer: 近くにもう一つのピラミッドを、最初からなだらかに造らせた。
-correct: 3
-hint: 王は、折れたピラミッドを壊さなかった。でも、それで満足したわけでもない。北を見て。
-right: 王スネフェルは満足せず、1kmほど北に、もう一つのピラミッドを造らせました。それが「赤いピラミッド」で、屈折ピラミッドの上の部分と同じ43度の緩い角度で、初めから積まれています。なめらかな面のピラミッドが初めてうまくいったのは、ここでした。折れたピラミッドは壊されず、そのまま残りました。
-wrong: 王は折れたピラミッドを壊したのでも、そのまま満足したのでもありません。すぐ北に、初めから緩い角度の「赤いピラミッド」を造らせました。なめらかな面のピラミッドが初めてうまくいったのは、そちらです。
-:::
-
-# background: eg_bg_cairo_dahshur
-{ quiz_correct:
-    # speaker: eg_tarek
-    はい。王は、満足しなかった
-- else:
-    # speaker: eg_tarek
-    王は、満足しませんでした。でも、壊しもしなかった
-}
-# speaker: narrator
-# photo: eg_album_c152 # photo_caption: 折れた方と、まっすぐな方
-ターレクが北を指さした。砂の向こうに、赤みがかった、低く広いピラミッドが見える。
-# speaker: eg_tarek
-赤いピラミッドです。初めから、こちらの上の部分と同じ、ゆるい角度で積んだ
-# speaker: eg_tarek
-面がまっすぐなピラミッドが初めてうまくいったのは、あちらだと言われています
-# speaker: narrator
-{heroine_name}は、二つのピラミッドを見比べていた。折れた方と、まっすぐな方。
-# speaker: heroine
-# voice: eg_cairo_main_dahshur_battle_003
-折れた方を壊さないで、すぐ近くで、もう一回やったんだ
-# speaker: narrator
-# photo: eg_album_c153 # photo_caption: 束の真ん中で止まる親指
-ターレクは、何も答えなかった。親指が、束の真ん中のあたりで止まっている。
-# speaker: eg_tarek
-……最後の問題です。カード二十三番
-
-::: quiz eg_cairo_dahshur_son_khufu
-difficulty: medium
-question: 「この王は、完全なピラミッドを造ろうと三度試みました」と運転手は言います。ついにギザの大ピラミッドを造ったのは誰でしょう？
-answer: 彼自身の息子クフ。父の試みから学んだ。
-answer: これらのピラミッドを夢で見た、外国の王。
-answer: 王家が絶えてずっと後の、働き手たち自身。
-correct: 1
-hint: この王は、形を変えながらピラミッドを三つ造った。その試しの先に、ギザのいちばん大きなピラミッドがある。
-right: スネフェルは長い治世の間に三つのピラミッドを造り、どれも前の失敗から学んで形を変えました。その試しの先で、完成した形にたどり着いたのは、息子のクフ（ケオプス）。ギザの大ピラミッドを造らせた王です。折れたピラミッドは、ギザのなめらかなピラミッドへの道の途中に立っています。
-wrong: ギザの大ピラミッドを造らせたのは、スネフェルの息子クフ（ケオプス）でした。父が形を変えながら三つのピラミッドで試したことの先に、息子の大ピラミッドがあります。
-:::
-
-# background: eg_bg_cairo_dahshur
-{ quiz_correct:
-    # speaker: eg_tarek
-    そうです。息子のクフ王。ギザの、いちばん大きなピラミッドの王です
-- else:
-    # speaker: eg_tarek
-    息子のクフ王です。父が三度試したことの先に、ギザの大ピラミッドがある
-}
-# speaker: heroine
-# reaction: heroine,surprised,exclamation
-# voice: eg_cairo_main_dahshur_battle_004
-ギザのピラミッドって、いきなりあの形でできたんじゃないんだ。お父さんの、折れたのと赤いのが、先にあって
-# speaker: eg_tarek
-社長は、ここをこう言います。ギザは清書で、ダハシュールは下書きだ、と
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_main_dahshur_battle_005
-わたし、下書きを見るの、好きです。どこで迷ったか、分かるから
+星の道と、夕日の道。二つも玄関がある家なんだ
+# speaker: eg_tarek
+わたしたちは、星の方から入ります
 # speaker: narrator
-# photo: eg_album_c154 # photo_caption: ギザは清書、ダハシュールは下書き
-ターレクは、少し驚いた顔をした。それから、カードの束に目を落とした。
-# speaker: eg_tarek
-社長は、カードを持たないガイドです。三十年、口だけで案内して、三十年、言い間違えてきた
-# speaker: eg_tarek
-わたしは、社長の言い間違いを全部聞いてから、三十七枚、書きました。……それでも
+木の階段を上がって、入口をくぐる。そこから、細い通路が、まっすぐ下へのびていた。
 # speaker: narrator
-# photo: eg_album_c155 # photo_caption: 胸に押しこんだ束
-そこで、言葉が切れた。ターレクは束に輪ゴムを掛け直し、上着の胸に押しこんだ。
+背中を丸めて、手すりにつかまって降りる。前を行く{heroine_name}の髪が、天井の石に触れそうだった。
+# speaker: heroine
+# reaction: heroine,surprised,sweat
+ひ、低い……。どこまで続くの、これ
 # speaker: eg_tarek
-……問題は、ここまでです。少し、歩いてきてください。車で待っています
+八十メートルくらいです
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+八十……！
+# speaker: narrator
+空気が、だんだんひんやりしてきた。最後の段を降りると、急に、頭の上が開けた。
+# speaker: narrator
+石の壁が、上へいくほど、一段ずつ内側へせり出している。天井は、見上げても暗くて、どこまであるのか分からない。
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+天井が……階段を、逆さにしたみたい
+# speaker: eg_tarek
+石を少しずつ内へずらして、天井を閉じています。ギザの大きなピラミッドの、中の大回廊と、同じ考え方です
+# speaker: narrator
+奥の部屋には、黒っぽい木の梁が、壁から壁へ、何本も渡してあった。石ばかりの中で、そこだけ、木の色だった。
+# speaker: eg_tarek
+二つ目。……あの木は、四千六百年前の、当時のままの木です
+
+::: quiz eg_cairo_dahshur_cedar
+difficulty: medium
+question: 屈折ピラミッドの部屋には、当時のままの木の梁が渡してあります。四千六百年前のこの木は、どこから来たのでしょう？
+answer: ナイルの岸に生えていた、ナツメヤシの幹
+answer: 海の向こうから、船で運んできた杉
+answer: 砂漠の下から掘り出した、もっと古い時代の木
+correct: 2
+hint: この王の時代の記録に、たくさんの船が、ある木を満たしてやって来た、と書いてある。
+right: 部屋の梁は、杉の木です。この王スネフェルの時代を記した年代記（パレルモ石）には、「杉の木を満たした船40艘を運んだ」と書かれ、杉で長さ100キュビトの船を造ったこと、王宮の扉を杉で作ったことも記されています。杉は、海の向こうのレバノンのあたりから運ばれたと考えられています。梁が何のためかは、ひびの入った部屋を支えるため、という見方と、葬りの支度のための木組みだった、という見方に分かれています。
+wrong: 梁は、海の向こうから船で運んだ杉の木です。この王の時代の年代記（パレルモ石）には、「杉の木を満たした船40艘を運んだ」と書かれています。杉は、レバノンのあたりから来たと考えられています。
+:::
+
+# background: eg_bg_cairo_dahshur
+{ quiz_correct:
+    # speaker: eg_tarek
+    杉です。海の向こうから、船で来た木
+- else:
+    # speaker: eg_tarek
+    杉です。エジプトの木ではありません。海の向こうから、船で来た
+}
+# speaker: eg_tarek
+この王の時代の記録に、こう書いてあります。「杉を満たした船、四十艘」
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+四十艘……。木を運ぶための、船の行列だ
+# speaker: eg_tarek
+その杉で、長さ五十メートルを超える船も造らせました。王宮の扉も、杉
+# speaker: narrator
+{heroine_name}は、胸のバッグの上から、そっと舟に触れた。
+# speaker: heroine
+わたしの舟は、何の木なんだろう。……考えたこと、なかった
+# speaker: eg_tarek
+彫った人に、聞くしかありません
+# speaker: narrator
+ターレクは、懐中電灯で、天井近くの石を、端から順に照らしていった。
+# speaker: eg_tarek
+上の部屋の石の一つに、王の名前が書いてある、と本にあります。それで、これがスネフェル王のピラミッドだと分かった
+# speaker: heroine
+どれですか？
+# speaker: eg_tarek
+……わたしは、まだ見つけられていません
+# speaker: heroine
+# reaction: heroine,happy,music
+ふふ。じゃあ、ターレクさんの、次の宿題
+# speaker: narrator
+長い通路を、今度は上りで戻る。外へ出ると、日の光が、白くまぶしかった。
+# speaker: narrator
+ピラミッドの東側に、細い影ができていた。三人で、その影の中に腰を下ろす。
+# speaker: eg_tarek
+お父さんの家に、着きました。三つ目の話を、します
+{ cond("tour eg_cairo_tour_dahshur by web"):
+    # speaker: eg_tarek
+    ……ひとり言です
+}
+# speaker: eg_tarek
+スネフェル王は、ある日、退屈していました。王宮の部屋という部屋を歩き回って、楽しいことを探したけれど、何もなかった
+# speaker: eg_tarek
+王は、巻物を読む神官のかしら、ジャジャエムアンクを呼びました。神官は言いました。「王宮の湖で、舟遊びをなさいませ」
+# speaker: eg_tarek
+「王宮のいちばん美しい娘たちに漕がせて、行ったり来たりするのを、ご覧なさい。岸の野原や、鳥の巣を眺めれば、お心が晴れます」
+# speaker: eg_tarek
+王は言いました。「金で飾った黒檀の櫂を、二十本。子を産んだことのない、髪を編んだ美しい娘を、二十人。それから、網を二十枚」
+# speaker: eg_tarek
+「娘たちの服を脱がせて、その網を着せよ」
+# speaker: heroine
+# reaction: heroine,surprised_big,interrobang
+……網？　服の代わりに？
+# speaker: eg_tarek
+……書いてあるとおりに、言いました
+# speaker: heroine
+# emotion: teasing
+王さまの退屈しのぎって、そういう……
+# speaker: narrator
+彼女は、ちらりとこちらを見た。目が、笑いをこらえている。
+# speaker: heroine
+# emotion: teasing_big
+今、想像した？
+* [「……してない」 # option: didnt]
+    # speaker: heroine
+    # emotion: teasing
+    目が、泳いでる
+* [「ちょっとだけ」 # option: a_little]
+    # speaker: heroine
+    # reaction: heroine,shy,sweat
+    正直……。聞いたわたしが、困るやつだ
+* [黙って、ターレクに続きをうながす # option: go_on]
+    # speaker: heroine
+    # emotion: teasing
+    あ、逃げた
+-
+# speaker: eg_tarek
+……続けます
+# speaker: eg_tarek
+娘たちは、湖を行ったり来たり漕ぎました。王の心は、晴れました
+# speaker: eg_tarek
+ところが、先頭で拍子をとっていた漕ぎ手の、編んだ髪がもつれて、飾りが一つ、水に落ちてしまった。新しいトルコ石の、魚の形の飾りです
+# speaker: eg_tarek
+その娘は、黙って、漕ぐのをやめました。すると、その側の娘たちも、みんな、漕ぐのをやめた
+# speaker: eg_tarek
+王が聞きました。「なぜ漕がない」。娘は言いました。「魚の飾りが、水に落ちました」
+# speaker: eg_tarek
+王は言いました。「漕げ。代わりを、わたしがやろう」
+# speaker: eg_tarek
+三つ目。……娘は、何と答えたでしょう
+
+::: quiz eg_cairo_dahshur_my_own
+difficulty: medium
+question: 湖で、トルコ石の魚の飾りを落として漕ぐのをやめた漕ぎ手に、スネフェル王は「漕げ。代わりをやろう」と言いました。漕ぎ手は、何と答えたでしょう？
+answer: 「では、二つください」
+answer: 「代わりより、わたしのがいいのです」
+answer: 「では、王さまが漕いでください」
+correct: 2
+hint: 新しい飾りをもらっても、それは、落としたあの飾りではない。
+right: 漕ぎ手は「代わりより、わたしのがいいのです」と答え、漕ぐのをやめたままでした。王は神官ジャジャエムアンクを呼び、神官は呪文で、湖の水の半分を、もう半分の上に重ねました。底の土器のかけらの上に落ちていた魚の飾りを拾って、持ち主に返します。まん中で12キュビト（6メートルほど）だった水の深さは、重ねたあと24キュビトになった、と書かれています。ウェストカー・パピルスで、クフ王の息子のバウエフラーが、父に語る話です。
+wrong: 漕ぎ手は、二つ欲しいとも、王に漕げとも言いませんでした。「代わりより、わたしのがいいのです」。王は神官を呼び、神官は湖の水の半分を、もう半分の上に重ねて、底の飾りを拾って返しました。
+:::
+
+# background: eg_bg_cairo_dahshur
+{ quiz_correct:
+    # speaker: eg_tarek
+    「代わりより、わたしのがいい」。……王さまに、そう言いました
+- else:
+    # speaker: eg_tarek
+    「代わりより、わたしのがいい」。娘は、王さまに、そう言いました
+}
+# speaker: eg_tarek
+それで、王は神官を呼びました。神官は呪文を唱えて、湖の水の半分を、もう半分の上に、重ねた
+# speaker: eg_tarek
+底が見えて、土器のかけらの上に、魚の飾りが落ちていた。神官はそれを拾って、娘に返しました。それから、水を元に戻した
+# speaker: heroine
+# reaction: heroine,surprised,question
+湖を、半分に折ったんだ……
+# speaker: eg_tarek
+まん中で六メートルくらいの深さが、重ねたら、十二メートル。……書いた人は、そこを、ちゃんと計算しています
+# speaker: eg_tarek
+王は、その日を、王宮のみんなと楽しく過ごしました。おしまいです
+# speaker: narrator
+{heroine_name}は、膝を抱えたまま、しばらく黙っていた。それから、胸のバッグから、白い帆の舟を出した。
+# speaker: heroine
+わかるな、その人の気持ち
+# speaker: heroine
+この舟にも、似た舟が、ほかにもあるんだって。でも、わたしは、これがいい。わたしが選んだ、これが
+# speaker: eg_tarek
+……漕ぎ手と、同じです
+# speaker: heroine
+# emotion: smile
+それに、王さまも、怒らなかったんだね。漕ぐのをやめられたのに
+# speaker: eg_tarek
+怒らないで、湖を、半分に折りました
+# speaker: eg_tarek
+この話の中で、王は、神官のことを「兄弟」と呼んでいます。……気さくな王さまに、書かれています
+# speaker: narrator
+ターレクは、指で、砂の上に細長い輪を描いた。輪の中に、小さな字を三つ並べる。
+# speaker: narrator
+たたんだ布のような形。棒に横木のついた、ふくらんだ形。それから、ひよこのような鳥。
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+あっ、真ん中の！　心臓と、のど……
+# speaker: eg_tarek
+ネフェルです。ス・ネフェル・ウ。スネフェル
+# speaker: eg_tarek
+意味は、「わたしを、完全にしてくれた」。……完全になるまで、ピラミッドを三つ造った王です
+# speaker: eg_tarek
+王の名前を、こういう輪で囲むようになったのも、この王の時代からです
+# speaker: narrator
+ターレクは、北を指さした。砂の向こうに、赤みがかった、低く広いピラミッドが見える。
+# speaker: eg_tarek
+赤いピラミッドです。次の試し。初めから、ゆるい角度で積みました。面がまっすぐなピラミッドが、初めてうまくいったのは、あちらです
+# speaker: heroine
+でも、外の石がきれいに残ってるのは、こっちなんですよね。……途中で、気が変わった方
+# speaker: eg_tarek
+……それも、どの本にも書いていません
+{
+- quiz_score == 3:
+    # speaker: eg_tarek
+    三つとも。……問題のあいだ、あくびは、ゼロでした
+- quiz_score == 2:
+    # speaker: eg_tarek
+    二つ。いい数です。全部当たると、次が、退屈になる
+- else:
+    # speaker: eg_tarek
+    外れた問題の話の方が、よく覚えます。……わたしは、そうでした
+}
+# speaker: narrator
+ターレクは、ポケットから数取器を出して、窓の数字を見た。0002。
+# speaker: eg_tarek
+記録が、続いています
+# speaker: eg_tarek
+少し、歩いてきてください。車を、日陰に回しておきます
 -> observe ->
 -> END

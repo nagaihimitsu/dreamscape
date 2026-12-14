@@ -308,8 +308,9 @@ description: サッカラまで乗せてくれたタクシーの運転手。運�
 ::: person eg_tarek
 name: ターレク
 character: eg_tarek
-title: 運転手兼ガイド
-description: ダハシュールとメンフィスへの日帰りツアーの運転手兼ガイド。番号を振った説明のカードを、三十七枚持っている。
+title: 運転手
+description: メンフィスとダハシュールへの日帰りツアーの運転手。父から譲られた数取器で、客のあくびを数える。あくび一回で、話を一つ。
+quote: 「あくび一回で、話を一つ」
 :::
 
 ::: person eg_abbas
