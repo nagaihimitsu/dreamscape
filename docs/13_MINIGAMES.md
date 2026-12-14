@@ -161,7 +161,7 @@ src/minigames/
 | `cue_tap` | `rooftop_chase` 屋根の上の追いかけっこ | カイロ、ハーン・ハリーリの観光地の場面の時点の場面（「先に着いていた話」） |
 | `search` | `fanous_glow` ランタンの模様 | カイロ、ハーン・ハリーリの観察の時点の場面（「一年中のランタン」） |
 | `search` | `letter_light` 手紙を灯りに透かす | カイロ、出発の時点の場面 |
-| `search` | `tower_lights` 夜の灯り探し | カイロ、カイロ・タワーの夜のデート（「小銭の塔」） |
+| `search` | `tower_lights` 夜の灯り探し | カイロ、カイロ・タワーの夜のデート（「縦の棒一本」） |
 | `search` | `balloon_spotting` 気球から見つけっこ | ルクソール、夜明けの熱気球のデート（「太陽にしか分からない言葉」） |
 | `step_pick` | `boat_haggle` はじめての値切り | カイロ、到着の時点の場面（ハーン・ハリーリの屋台） |
 | `step_pick` | `galabeya_haggle` 白いガラベーヤの値段 | ルクソール、市場の布屋の場面 |
