@@ -13557,7 +13557,7 @@
       {
         "id": "eg_cairo_main_islamic_cairo_battle",
         "placeId": "cairo_islamic_cairo",
-        "titleJa": "スープの門",
+        "titleJa": "門の話は、一日一つ",
         "activityMinutes": 90,
         "admissionCost": 440
       },
@@ -21762,26 +21762,6 @@
         "claimJa": "1749年以後にアブドゥッラフマーン・カトフダーが造った Bab al-Muzayinin（Gate of the Barbers。学生が門の外で頭を剃った）、Bab al-Shurba（Soup Gate。米のスープを配った）。学生は国ごとのリワークに分かれた。1735年に盲目の学生のリワーク。"
       }
     ],
-    "eg_cairo_islamic_empty_tomb": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Mosque-Madrasa of Sultan Hasan",
-        "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ハサンは司令官ヤルブガー・アル＝ウマリーに殺された。「Sultan Hasan's body was never found after he was killed and as such he was never buried here. Instead, the tomb is occupied by his two young sons.」"
-      }
-    ],
-    "eg_cairo_islamic_two_minarets": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Mosque-Madrasa of Sultan Hasan",
-        "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "4本の計画だったが1361年に1本が倒れ、下の初等学校の子どもを含む約300人が死亡。その後は造らなかった。南のミナレットはマムルーク建築で最も高い（当時の地面から84m）。"
-      }
-    ],
     "eg_cairo_khan_tombs_below": [
       {
         "publisher": "Wikipedia",
@@ -22742,6 +22722,58 @@
         "checkedAt": "2026-12-13",
         "claimType": "interpretation",
         "claimJa": "工事が始まった1830年代はじめ、ムハンマド・アリーはシリアに攻め入って主君のオスマン帝国に挑んでいた。コンスタンティノープルの大モスクの形を自分のものにして、野心を表した（調べ research/egypt-myth-20261213/sites/cairo_citadel_islamic.md の MA1 で読んだ文）。"
+      }
+    ],
+    "eg_cairo_islamic_portal_angle": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Mosque-Madrasa of Sultan Hasan",
+        "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "「It was built at an angle projecting 17 degrees outwards from the rest of the wall so as to be visible from the Citadel」（Behrens-Abouseif『Cairo of the Mamluks』2007 を引く。17度の数は本の頁では確かめていない）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Mosque-Madrasa of Sultan Hasan",
+        "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "「The construction of monumental buildings on this location was likely meant in part to create a pleasing sight for the Sultan to look down on from his palace in the Citadel」。"
+      },
+      {
+        "publisher": "MIT 4.614",
+        "title": "Mosque of Sultan Hasan",
+        "url": "https://web.mit.edu/4.614/www/mosquehasan.html",
+        "checkedAt": "2026-12-13",
+        "claimType": "interpretation",
+        "claimJa": "「The huge portal is oriented to impress the viewer coming from the Citadel」。"
+      }
+    ],
+    "eg_cairo_islamic_unfinished_portal": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Mosque-Madrasa of Sultan Hasan",
+        "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "門の飾りは仕上がっていない。「There are many examples of stone carvings whose initial outlines were drawn into the stone but were never carved out」（Williams 2018 を引く）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Mosque-Madrasa of Sultan Hasan",
+        "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "「it is likely that a master craftsman drew the outlines of the pattern into the stone and that apprentices were later responsible for carving it out; in this case, the second step was not completed」「there are floral chinoiserie motifs here which appear in other Mamluk crafts of the time but do not appear anywhere else in Mamluk architecture」。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Mosque-Madrasa of Sultan Hasan",
+        "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "「work appears to have continued even up to 1363, even after Sultan Hasan's death, before eventually ceasing」（台詞の「スルタンは、でき上がる前に亡くなり、工事はしばらく続いて止まった」）。"
       }
     ]
   },
@@ -24454,6 +24486,99 @@
               "checkedAt": "2026-12-13",
               "claimType": "legend",
               "claimJa": "旅行案内の言い方：オスマンの決まりでは、スルタンでなければ2本以上のミナレットのモスクを建てられなかったが、このモスクには2本ある。19世紀にそういう決まりがあったことを示す資料は、調べでは見つけていない（台本では、ラシードが「証文のない話」として買わない。調べ cairo_citadel_islamic.md の MA2）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_main_islamic_cairo_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "観光案内：入口の門は高さ38m。門の中の前室から、折れた通路で中庭へ。中庭の四方に大きなイーワーン、礼拝の方向のイーワーンがいちばん大きい。霊廟に柵の中の棺と、象牙を嵌めた大きな書見台。建て始めは1356年。"
+            },
+            {
+              "publisher": "Max Herz",
+              "title": "La mosquée du sultan Hassan au Caire（1899）",
+              "url": "https://archive.org/details/mosqueedusultanHassanauCaire00leca",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "観光案内の鎖とランプ：「A chacune des longues chaînes qui pendent encore de nos jours des plafonds des liouâns, était jadis suspendue une de ces lampes」「Le nombre des lampes en verre émaillé déposées au Musée ... provenant de la mosquée du sultan Hassan est de trente-quatre」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "観光案内と祖母の話の学院：「Each was centered on a small courtyard surrounded by four stories of living quarters and cells for students」。"
+            },
+            {
+              "publisher": "Max Herz",
+              "title": "La mosquée du sultan Hassan au Caire（1899）",
+              "url": "https://archive.org/details/mosqueedusultanHassanauCaire00leca",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "学派ごとに師1人と学生100人（アリー・ムバーラクが載せる寄進の文書を引く）：「chacun des quatre collèges peut comprendre cent étudiants dirigés par un cheikh」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "学生の窓が大きな中庭に向かない：「This may have been because the main courtyard was used as a mosque by members of the public and a greater measure of privacy or tranquility was desired for the students」（Behrens-Abouseif を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "祖母の父の自慢：マクリーズィーは、礼拝の方向のイーワーンがクテシフォンの宮殿のアーチより大きいと書いた。「The iwan of Sultan Hasan's mosque is not actually as large as that arch, but the comparison nonetheless emphasized the building's legendary reputation」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "祖母の「ピラミッドの石でできている、と聞いた」：「It is also believed that limestone from the Pyramids of Giza was quarried for use in the mosque's construction」（言われていること。どの石かは示されていない）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "頭が二つのミナレット：「The original northern minaret was said to be more monumental, and its summit was \"double-headed\" ... a feature that reappeared much later in the minaret of Sultan al-Ghuri at the al-Azhar Mosque」。北のミナレットは1659年に倒れ、17世紀に建て直された。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Mosque",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ガウリーのミナレット（1509年）は、上が2本の四角い塔に分かれ、それぞれに玉ねぎ形の頭（Rabbat 1996、Yeomans 2006 を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Mosque",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "祈りの間の柱：「The marble columns ... were reused from sites extant at different times in Egyptian history, from Pharaonic times through Roman rule to Coptic dominance」「The different heights of the columns were made level by using bases of varying thickness」（Rabbat 1996、Rivoira 1918 を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Mosque",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "スープの門（Bab al-Shurba）は、学生に米のスープを配った門（祖母の父がスープに並んだ話は、物語の中の作り話）。"
             }
           ]
         }
