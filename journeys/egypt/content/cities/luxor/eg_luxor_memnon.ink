@@ -2,29 +2,25 @@ INCLUDE modules.ink
 -> DONE
 
 ::: memory eg_luxor_date_memnon_memory
-title: 聞こえなかった、と書いた
-description: メムノンの巨像の前で、茶売りのガマールのノートに一行書いた。聞こえなかった。スプーンを鳴らしたのは、{heroine_name}だった。
+title: もう一度来るように
+description: メムノンの巨像の前で、茶売りのガマールのノートに一行書いた。聞こえなかった。メムノンは黙って迎えた。もう一度、ここへ来るように。
 :::
 
-// メムノンの巨像のデート（2026-11-30 作り直し。W3）。設計：drafts/REWRITE_20261130.md の2章・4章、STORY_DESIGN.md の5章。
-// 芯：道の向かいの木の下でお茶を売るガマールは、客に「石の声が聞こえたか、聞こえなかったか」を、名前・国・日付と一緒にノートに書かせる。
-//   巨像の足に旅人が字を刻んだ続きを、紙でやっているつもりの、決まりにうるさい人（自分の欲：ノートを正しく続けること）。
-//   書く前に「黙って聞く」のが彼の決まり。その沈黙の中で、彼女がお茶のグラスをスプーンで鳴らす（茶目っ気・体を動かす。
-//   ストラボンの「近くの誰かが鳴らしたのかもしれない」を、彼女がやってみせる形）。ガマールに見つかり、本気で叱られて、謝る（代償）。
-//   二度目の沈黙は本当に何も鳴らない（その場所ならではの体験）。最後に、二人でノートに一行書く。
-// 小話の出どころ（ルクソール A5）：アメンヘテプ3世の二体の像【事実】。ストラボンは朝に音を聞いたと書き、近くの人が鳴らしたかもしれないと疑った【事実】。
-//   地震で上が崩れた像が声を出した（ストラボンの記述）。ユリア・バルビッラは皇后サビナのお供で来て、石の声を聞いたと詩にし、
-//   ハドリアヌスの何年目・何月何日まで添えて左足に刻んだ【事実】（詩の文は個人の古典ブログの訳で読んだ。ここでは「聞いた」「お妃さまと一緒に来た」「日付」だけを使う）。
-//   後に上を積み直してから黙った（音が止んだ理由は【仮説】、直した皇帝は【伝説】なので、ガマールに「誰が直したかは、人によって言うことが違う」と言わせる）。
-//   小話はガマールの口から出す。地の文で講義しない。彼女は足もとまで歩いていって、自分の目で字を見る。
-// 噛み合い1回目：スプーンの「カン」に「聞こえた！」と乗る／「スプーンでしょ」と見抜く／黙ってもう一度耳をすます。
-// 噛み合い2回目：ガマールの「一行か、二行か。二人連れは一行で書く者が多い」。一行で／二行で／ペンを彼女に置き直す。
-//   どの道でも彼女が自分で書き、行の終わりに「スプーンは、わたし」と書き足す（行為で見せる。主題を台詞で言わない）。
-// 段階3以上は、次に来たらこのページを自分が探す、と彼女から言う。
-// ガマールは目を閉じていたが、音がしたから片目を開けただけ。
+// メムノンの巨像のデート。2026-12-14 に一から書き直した（題「もう一度来るように」。前は「聞こえた人のノート」）。
+// 芯：ローマ時代、北の巨像は朝に「鳴いた」。130年、皇帝ハドリアヌスと皇后サビナの一行が来た初日、像は黙っていた。
+//   一行の詩人ユリア・バルビッラは、像の足に「昨日メムノンが黙って皇后を迎えたのは、美しいサビナがもう一度ここへ来るように」と刻んだ。
+//   茶売りのガマールは、聞こえなかった客に、その詩を読んで聞かせる。{heroine_name}はスプーンでグラスを鳴らして、ストラボンの書いた
+//   「まわりにいた誰か」になる。ガマールは怒らずに、二千年ぶりの容疑者としてノートに書く（叱って一人で反省させる筋はやめた）。
+//   後ろの畑には、カルナックより大きかった王の神殿があり、獅子の顔の女神セクメトの像が数多く並んでいた。赤いカルカデと、
+//   赤く染めたビールで女神を酔わせて人を救った話（天の牝牛の書）。終わりは、彼女がバルビッラの言い訳を借りて、ノートに一行書く。
+// 噛み合い1回目：スプーンの「カン」に「聞こえた！」と乗る／「スプーンでしょ」と見抜く／自分も鳴らし返す。
+// 噛み合い2回目：ノートに何と書くか。言い訳を借りる／もう一度来ようと言う／ペンを彼女に渡す。どの道でも、彼女が自分で書く。
+// 事実の出典は scenes/catalog.json（Wikipedia の Colossi of Memnon・Julia Balbilla・Mortuary Temple of Amenhotep III・
+//   Book of the Heavenly Cow・Hibiscus tea、ストラボンの英訳ほか）。ガマールの店・ノート・詩を書き写したカード・最後の「カン」は、場面のための【仮定】。
+// セラペウムの推理クイズCを終えていれば、バルビッラがカンビュセスの悪口を書いたことに一言（Cの、ヘロドトスの話と棺のふた）。
 === eg_luxor_date_memnon ===
 # scene
-# title: 聞こえた人のノート
+# title: もう一度来るように
 # when: count luxor_stories >= 1
 # hint: ルクソールの観光を一つ終えてから
 # person: eg_gamal
@@ -39,84 +35,115 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_luxor_date_memnon_021
-    大きい……。座ってるだけなのに、こっちが見下ろされてるみたいです
+    大きい……。座ってるだけなのに、見下ろされてるみたいです
 - else:
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_luxor_date_memnon_022
-    大きい……。この人たち、道ばたで何千年も、車を見送ってるんだね
+    大きい……。この人たち、ずっとここで、通る車を見送ってるんだね
 }
 # speaker: narrator
-道の向かいの木の下に、プラスチックの椅子が一つ。小さな火の上でやかんが鳴っている。
-# speaker: narrator
-その横で、日に焼けた老人が分厚いノートを膝にのせていた。
+片方の像は、腰から上の積み方が違っていた。色の違う石の塊が、段になって重ねてある。
+# speaker: heroine
+あっちの人、上のほうだけ、つぎはぎみたい
 # speaker: eg_gamal
 # unnamed
-お茶。それから、ノート
+つぎはぎだ。ローマの人が、積んだ
 # speaker: narrator
-# photo: eg_album_l107 # photo_caption: お茶と、ノート
-老人は、お茶のグラスとノートを、同じくらい大事なもののように差し出した。
+道の向かいの木の下から、声がした。プラスチックの椅子と、小さな火にかけたやかん。日に焼けた老人が、こちらへ手招きしている。
 # speaker: eg_gamal
-# cutin: name
-ガマール。ここで、お茶を売っている。……ノートは売り物じゃない。書いてもらうものだ
-# speaker: narrator
-# photo: eg_album_l108 # photo_caption: テープで貼り直した表紙
-表紙は、何度もテープで貼り直してあった。めくると、いろいろな国の字で、名前と、日付と、短い一言が並んでいる。
+# unnamed
+お茶か。赤いのか
 # speaker: heroine
 # emotion: surprised
-# voice: eg_luxor_date_memnon_023
-すごい、いろんな字……。あ、これは読める。『聞こえなかった。暑かった』。……正直な人
+赤いの……？
+# speaker: narrator
+老人は、やかんとは別の鍋から、濃い赤の飲み物をグラスに注いだ。湯気が立っている。
 # speaker: eg_gamal
-みんな、書く。名前、国、日付。それから、聞こえたか、聞こえなかったか
+# unnamed
+カルカデ。花の茶だ。……エジプトでは、結婚式の乾杯も、これでする
+# speaker: narrator
+老人は、二人の顔を順に見た。それから、グラスを二つ、ぴたりと並べた。
+{
+- relationship_tone == "reserved" || relationship_tone == "strained":
+    # speaker: heroine
+    # reaction: heroine,shy,sweat
+    あ、あの、わたしたちは、その……乾杯とかじゃ
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    ……今の、わざと言いましたよね
+}
+# speaker: eg_gamal
+# cutin: name
+ガマール。ここで、茶を売っている。……昔なら、あの北の人の声を聞きに来た客に、売っていた
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: eg_luxor_date_memnon_024
-聞こえたか……？　何が、ですか
-// ここから小話。ガマールの言い分として、短く。彼女の相づちと笑いをはさんで、講義にしない。
+声……？
 # speaker: eg_gamal
-石の声だ。昔、地震で上が崩れたほうの、あっちの像が、朝になると声を出した。遠くから、みんな聞きに来た
+二千年前の話だ。地震で、あの像は腰から上が崩れた。それから、朝日が当たると、鳴くようになった
 # speaker: eg_gamal
 # term: eg_term_strabo
-ストラボンという学者も、二千年前に来た。聞いた、と書いた。それから、近くにいた誰かが鳴らしたのかもしれない、とも書いた
+ストラボンという学者が、聞きに来た。打つような音だった、と書いた
 # speaker: eg_gamal
-それ以来、ここに座っている人間は、みんな疑われる。……わしも、毎日だ
+それから、こうも書いた。台座から出たのか、像から出たのか、まわりにいた誰かが、わざと鳴らしたのか。……分からない、と
 # speaker: heroine
 # reaction: heroine,teasing,music
-# voice: eg_luxor_date_memnon_025
-ふふっ……。二千年分の、とばっちり
+ふふっ。学者さん、正直
 # speaker: eg_gamal
-あそこ。左の足を見てごらん。昔の人は、ノートじゃなくて、石に書いた
-# speaker: narrator
-# photo: eg_album_l109 # photo_caption: 足に、字がある
-{heroine_name}は、お茶のグラスを持ったまま、道を渡っていった。巨像の足もとの近くまで行って、背伸びをする。
+# term: eg_term_memnon
+ギリシアの人は、あの像をメムノンと呼んだ。トロイアで死んだ、暁の女神の息子だ。朝ごとに、母親にあいさつしている声だ、と
 # speaker: heroine
-# reaction: heroine,surprised,sparkle
-# voice: eg_luxor_date_memnon_026
-……字だ。ほんとに、足に字がある。細かいのが、びっしり
+本当は、アメンヘテプ3世なのに
 # speaker: eg_gamal
-皇帝のお妃さまのお供で来た女の人が、詩を刻んだ。わたしは石の声を聞いた。お妃さまと一緒に来た
-# speaker: eg_gamal
-それから、皇帝の何年目の、何月何日。……そう書いてある、と案内の人たちは言う
-# speaker: heroine
-# voice: eg_luxor_date_memnon_027
-日付まで……。ガマールさんのノートと、同じ書き方だ
-# speaker: eg_gamal
-同じだ。わしのノートは、あの足の続きだ
-# speaker: narrator
-# photo: eg_album_l110 # photo_caption: 聞こえた、が三人
-戻ってきた彼女に、ガマールはノートの最初のページを開いて見せた。太い字で、数が二つ書いてある。
-# speaker: eg_gamal
-聞こえた、が三人。一人は、わしのいとこ。一人は、耳の遠い人。一人は、うそつきだ。……残りは、みんな、聞こえなかった
+名前は、来た者が付ける。……昔のアラブの人は、二人を、シャマとタマと呼んだそうだ
 # speaker: heroine
 # emotion: smile
-# voice: eg_luxor_date_memnon_028
-今は、鳴らないんですか？
+シャマと、タマ。……急に、近所の人みたいになった
 # speaker: eg_gamal
-あとで、崩れた上を積み直した。それから、黙った。誰が積んだのかは、人によって言うことが違う
+足を、見てくるといい。昔の客は、ノートじゃなくて、足に書いた
+# speaker: narrator
+{heroine_name}は、グラスを持ったまま道を渡っていった。巨像の足もとまで行って、背伸びをする。
+# speaker: heroine
+# reaction: heroine,surprised,sparkle
+……字だ。足に、細かい字が、びっしり
 # speaker: eg_gamal
-書く前に、聞く。それが決まりだ。……黙って、しばらく
-// 一度目の沈黙。彼女がいたずらをする。こちらは目を閉じているので、音だけが先に来る。
+百七つある。ギリシアの字が六十一、ラテンの字が四十五、両方で書いたのが一つ。聞こえた、聞こえなかった、と書いてある
+# speaker: heroine
+二千年前の、観光客の書きこみ……。今なら、写真に一言つけて載せるのと、同じだ
+# speaker: narrator
+戻ってきた彼女に、ガマールは、角のすり切れたカードを一枚見せた。いろいろな国の言葉で、短い詩が書き写してある。日本語の行もあった。
+# speaker: eg_gamal
+日本の学生が、書いてくれた。左の足の詩だ
+# speaker: eg_gamal
+皇帝ハドリアヌスの一行に、バルビッラという詩人がいた。皇后サビナのお供で、ここへ来た
+# speaker: eg_gamal
+一日目。像は、黙っていた
+# speaker: heroine
+# emotion: surprised
+えっ。皇帝が来たのに？
+# speaker: eg_gamal
+それで、詩人は、こう刻んだ
+# speaker: narrator
+# letter: card
+昨日、メムノンは、黙って皇后を迎えた。
+# letter: card
+美しいサビナが、もう一度ここへ来るように。
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+言い訳、うまい……！
+# speaker: eg_gamal
+宮廷の詩人だ。言い訳も、仕事のうちだ
+# speaker: eg_gamal
+次の朝、像は鳴いた。皇后は喜んだ、と、続きに書いてある
+{ cond("done eg_cairo_special_c_serapeum"):
+    # speaker: eg_gamal
+    同じ詩人は、像の舌と耳を切ったのはカンビュセスだ、とも書いた。神の牛アピスを殺した、ひどい王だ、と
+    # speaker: heroine
+    # emotion: surprised
+    カンビュセス……。セラペウムで、アピスに棺を贈った王さまだって分かったのに。……二千年前の詩人も、ヘロドトスの悪口を信じてたんだ
+}
+# speaker: eg_gamal
+聞いてみるか。……決まりは、一つ。黙って、目を閉じる
 # speaker: narrator
 ガマールが目を閉じた。二人も、なんとなく目を閉じた。
 # speaker: narrator
@@ -127,11 +154,9 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
 # speaker: narrator
 すぐ近くで、澄んだ、軽く打つような音がした。
 # speaker: narrator
-# photo: eg_album_l111 # photo_caption: ……カン。
-目を開けると、{heroine_name}が、何もしていないような顔で、お茶のグラスとスプーンを持っていた。
+目を開けると、{heroine_name}が、何もしていないような顔で、グラスとスプーンを持っていた。
 # speaker: heroine
 # emotion: teasing
-# voice: eg_luxor_date_memnon_029
 ……今、聞こえなかった？
 * [「聞こえた！　石の声だ」 # option: first_heard]
     # profile: playful
@@ -139,20 +164,17 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,surprised,sweat
-        # voice: eg_luxor_date_memnon_030
-        えっ……信じちゃったの？
+        えっ……そんなにまっすぐ信じられると、白状しにくいんだけど
         # speaker: heroine
-        # voice: eg_luxor_date_memnon_031
-        ごめん、今の、わたし。そんなにまっすぐ信じられると、こっちが困る
+        # emotion: teasing
+        ……今の、わたし。ほら、スプーン
     - else:
         # speaker: heroine
         # reaction: heroine,teasing_big,music
-        # voice: eg_luxor_date_memnon_032
-        でしょ！　聞こえたよね！　じゃあノートには、『聞こえた気がする。隣の人も、そう言った』
+        でしょ！　聞こえたよね！　足に書いとかなきゃ。『聞こえた。隣の人も、そう言った』
         # speaker: heroine
         # emotion: teasing
-        # voice: eg_luxor_date_memnon_033
-        証人がいると、安心でしょ？　……ふふっ、だめ、顔が笑っちゃう
+        ……ふふっ、だめ、顔が笑っちゃう
     }
 * [「今の、スプーンでしょ」 # option: first_spoon]
     # profile: honest
@@ -160,174 +182,173 @@ description: メムノンの巨像の前で、茶売りのガマールのノー�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sigh
-        # voice: eg_luxor_date_memnon_034
         ……ばれるの、早すぎ。ちょっとくらい、乗ってくれてもいいのに
     - else:
         # speaker: heroine
         # emotion: teasing
-        # voice: eg_luxor_date_memnon_035
-        ばれた。……でも、ストラボンさんなら、疑いながら『聞いた』って書いてくれたと思うな
+        ばれた。……でも、ストラボンさんだって、疑いながら『聞いた』って書いたんだよ
     }
-* [黙って、もう一度耳をすます # option: first_listen_again]
-    # profile: attentive
+* [黙って、自分のグラスも鳴らし返す # option: first_ring_back]
+    # profile: bold
     # memory: eg_luxor_date_memnon_memory
     { romance_result == "negative":
         # speaker: narrator
-        返事をしないでいると、もう一度、カン、と鳴った。さっきより大きい。
+        カン、と鳴らし返すと、彼女は目を丸くした。
         # speaker: heroine
-        # emotion: teasing
-        # voice: eg_luxor_date_memnon_036
-        ……今のは？　今のは、聞こえたでしょ？
+        # emotion: exasperated
+        ちょっと。二人で鳴らしたら、どっちが鳴らしたか、分からなくなるでしょ
     - else:
         # speaker: narrator
-        返事をしないで目を閉じていると、隣で、そっとスプーンを置く音がした。
+        カン、と鳴らし返すと、彼女は口を押さえて、肩を震わせた。
         # speaker: heroine
-        # reaction: heroine,shy,sweat
-        # voice: eg_luxor_date_memnon_037
-        ……ごめん。ちゃんと聞いてる人の隣で、やることじゃなかった
+        # reaction: heroine,teasing_big,music
+        共犯だ……。二千年前にも、こういう二人、いたのかな
     }
 -
-// 代償。ガマールは本気で怒る。笑って許す人にしない。彼女は自分の言葉で謝り、二度目の沈黙を守る。
 # speaker: narrator
-# photo: eg_album_l112 # photo_caption: 片目だけ
 ガマールが、片目だけを開けていた。
 # speaker: eg_gamal
-……ストラボンの書いたとおりだ。近くにいた誰かが、鳴らした
+……ストラボンの書いた、まわりにいた誰かだ。二千年、探していた
 # speaker: heroine
 # reaction: heroine,surprised,sweat
-# voice: eg_luxor_date_memnon_038
 あ……
-# speaker: eg_gamal
-グラスとスプーンを返しなさい。それは、わしのお茶の道具だ。石の声の道具じゃない
 # speaker: narrator
-ガマールは、本当に怒っているようだった。差し出しかけていたノートを、膝の上に引っこめる。
+ガマールは、膝の上の分厚いノートを開いて、ゆっくりペンを走らせた。
+# speaker: eg_gamal
+容疑者。日本から。スプーン
 # speaker: heroine
-# emotion: serious
-# voice: eg_luxor_date_memnon_039
-……ごめんなさい。ガマールさんのノートは、本当にあったことを書くためのものなのに。わたし、ふざけました
-# speaker: narrator
-# photo: eg_album_l113 # photo_caption: 両手で返して、頭を下げる
-彼女はグラスとスプーンを両手で返して、頭を下げた。ガマールは、しばらく何も言わなかった。
-# speaker: eg_gamal
-……もう一度、聞きなさい。今度は、何も鳴らさずに
-# speaker: narrator
-二度目の沈黙は、さっきより長かった。彼女は両手を膝の上で組んで、一度もほどかなかった。
-# speaker: narrator
-# quiet: line
-トラックが一台。鳥が一羽。それきり、何も鳴らなかった。
+# emotion: shy
+……自首します
 # speaker: eg_gamal
 # local_word: eg_luxor_word_aywa
-アイワ。それでいい。……書きなさい
-# speaker: narrator
-ガマールはノートの新しいページを開いて、ペンを一本、二人の間に置いた。それから、二人の顔を順に見た。
+アイワ。正直な容疑者は、めずらしい
+# speaker: heroine
+でも、今は、本当に鳴らないんですか
 # speaker: eg_gamal
-一行か、二行か。……二人連れは、一行で書く者が多い
-{
-- relationship_tone == "reserved" || relationship_tone == "strained":
-    # speaker: heroine
-    # reaction: heroine,shy,sweat
-    # voice: eg_luxor_date_memnon_040
-    い、一行……？　あの、わたしたちは、その……
-- else:
-    # speaker: heroine
-    # reaction: heroine,shy,blush
-    # voice: eg_luxor_date_memnon_041
-    い、一行……？　ガマールさん、ノートのことになると、急に踏みこんでくるんですね
-}
-* [「一行で」 # option: second_one_line]
+確かに聞いた、という記録は、千八百年と少し前が最後だ。そのあとで、ローマの人が、崩れた上を積み直した。……それから、黙った
+# speaker: eg_gamal
+朝日で石が温まって、中の夜露が抜けるときの音だった、と言う学者もいる。上に積んだ重さで、止まったのだろう、と
+# speaker: heroine
+# emotion: worried
+直したら、黙っちゃったんだ。……直さないほうが、よかったのかな
+# speaker: eg_gamal
+直したから、まだ座っている
+# speaker: narrator
+ガマールは、巨像の後ろに広がる畑を、顎で指した。
+# speaker: eg_gamal
+あの二人は、門番だ。後ろに、王の神殿があった。そのころのカルナックより、大きかった
+# speaker: heroine
+# emotion: surprised
+えっ。でも、後ろ、畑しか……
+# speaker: eg_gamal
+毎年、川の水が来て、土台を食べた。地震も来た。後の王たちは、石を持っていった。……門番だけが、残った
+# speaker: eg_gamal
+神殿には、像が何百もあった。いちばん多かったのは、獅子の顔の女神。セクメトだ
+# speaker: heroine
+獅子の顔……。こわい女神さま？
+# speaker: eg_gamal
+こわい。だから、酔わせて、止めた
+# speaker: eg_gamal
+年を取った太陽の神に、人間が背いた。神は、娘の女神を、燃える目にして送った。女神は、背いた者を襲いつづけた
+# speaker: eg_gamal
+夕方になって、神は人間がかわいそうになった。ビールに赤い土を混ぜて、血のように見せて、夜のうちに野に満たした
+# speaker: eg_gamal
+朝、女神はそれを飲んで、酔って、おとなしく帰っていった。……人間は、それで助かった
+# speaker: narrator
+{heroine_name}は、手の中の赤いグラスを見下ろした。
+# speaker: heroine
+# emotion: teasing
+……これ、人類が助かった色だ
+# speaker: eg_gamal
+だから、うちは、赤いのも売る
+# speaker: heroine
+# emotion: smile
+じゃあ、女神さまに、乾杯
+# speaker: narrator
+グラスが、もう一度、カンと鳴った。今度は、誰も目を閉じていなかった。
+# speaker: eg_gamal
+書いていけ。名前、国、日付。聞こえたか、聞こえなかったか
+# speaker: narrator
+ガマールはノートの新しいページを開いて、ペンを一本、二人の間に置いた。
+# speaker: heroine
+聞こえなかった、って書くのかな。……なんだか、くやしい
+* [「バルビッラみたいに、言い訳を書いたら？」 # option: borrow_excuse]
+    # profile: playful
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: exasperated
+        言い訳って……。わたし、宮廷の詩人じゃないんだけど
+        # speaker: heroine
+        ……でも、借りるだけなら、いいかな
+    - else:
+        # speaker: heroine
+        # reaction: heroine,smile,sparkle
+        それ、いい。二千年前の言い訳を、借りちゃおう
+    }
+* [「もう一度来ようよ。そのとき、鳴るかも」 # option: come_again]
     # profile: bold
     { romance_result == "negative":
         # speaker: heroine
-        # emotion: worried
-        # voice: eg_luxor_date_memnon_042
-        ……そっちが決めちゃうの？　書くの、わたしなのに
-        # speaker: narrator
-        彼女は少し考えてから、ペンを取った。一行の真ん中に短い線を一本引いて、その両側に、一人ずつ名前を書いた。
+        # emotion: surprised
+        もう一度……？　ずいぶん先の約束、するんだね
         # speaker: heroine
-        # voice: eg_luxor_date_memnon_043
-        一行だけど、二つに分けた。……今日は、これで
+        ……じゃあ、そう書いておく。書いておけば、忘れないから
     - else:
         # speaker: heroine
-        # emotion: shy
-        # voice: eg_luxor_date_memnon_044
-        ……うん。一行で
-        # speaker: narrator
-        彼女はペンを取って、ゆっくり書いた。自分の名前と、今日の日付。少し迷ってから、『{player_name}と来た』。
+        # reaction: heroine,shy,blush
+        ……うん。じゃあ、そう書く
     }
-* [「二行で」 # option: second_two_lines]
-    # profile: honest
-    { romance_result == "negative":
-        # speaker: heroine
-        # voice: eg_luxor_date_memnon_045
-        ……そうだね。二行。そのほうが、ちゃんとしてる
-        # speaker: narrator
-        彼女は自分の行に名前と日付を書いて、ペンをこちらへ渡した。いつもより、少しだけ字が小さかった。
-    - else:
-        # speaker: heroine
-        # emotion: teasing
-        # voice: eg_luxor_date_memnon_046
-        二行ね。じゃあ、わたしの行は、わたしが好きに書く
-        # speaker: narrator
-        彼女は自分の行を書きおえると、ペンをこちらに渡して、下の行を指でとんとんと叩いた。
-        # speaker: heroine
-        # voice: eg_luxor_date_memnon_047
-        あなたの行。……何て書くか、ちゃんと見てるからね
-    }
-* [ペンを、彼女の前に置き直す # option: second_her_pen]
+* [ペンを、彼女の前に置き直す # option: her_pen]
     # profile: attentive
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        # voice: eg_luxor_date_memnon_048
-        え、わたしが決めるの？　……今、うまく逃げたでしょ
-        # speaker: narrator
-        それでも彼女はペンを取って、しばらくノートの上で手を止めていた。
-        # speaker: narrator
-        結局、一行に二人の名前を並べた。あいだを、少しだけあけて。
+        わたしが決めるの？　……今、うまく逃げたでしょ
+        # speaker: heroine
+        いいよ。二千年前のを、借りるから
     - else:
         # speaker: heroine
         # emotion: smile
-        # voice: eg_luxor_date_memnon_049
         ……うん。じゃあ、わたしが決める
-        # speaker: narrator
-        彼女は一行で書いた。名前と、今日の日付と、『{player_name}と来た』。
     }
 -
-// どの道でも、聞こえなかったと書き、行の終わりに自分のいたずらを書き足す。ガマールはそこで初めて笑う。
 # speaker: narrator
-彼女の字で、聞こえたか、聞こえなかったかの所には『聞こえなかった』。
+彼女はペンを取って、名前と、国と、今日の日付を書いた。それから、少し考えて、続けた。
 # speaker: narrator
-行の終わりには、小さな字で、もう一言書き足してあった。
+# letter: note
+聞こえなかった。
+# letter: note
+メムノンは、黙ってわたしたちを迎えた。
+# letter: note
+もう一度、ここへ来るように。
 # speaker: narrator
-# photo: eg_album_l117 # photo_caption: スプーンは、わたし
-『スプーンは、わたし』。
-# speaker: narrator
-ガマールはノートを受け取って、行を指でたどった。名前。国。日付。聞こえなかった。……スプーン。
+ガマールはノートを受け取って、行を指でたどった。それから、声を立てて笑った。
 # speaker: eg_gamal
-……スプーン、と書いたのか
-# speaker: narrator
-# photo: eg_album_l118 # photo_caption: 初めて声を立てて笑う
-彼は、初めて声を立てて笑った。最初のページを開いて、「聞こえなかった」の数に、線を一本足す。
+バルビッラより、うまい。あの人は、皇后のために書いた。……これは、書いた本人が、また来る
 # speaker: eg_gamal
-いい行だ。ストラボンより、正直だ
+一日目は、黙る。あの人は、そういう人だ
 { cond("stage >= 3"):
-    # speaker: narrator
-    # photo: eg_album_l119 # photo_caption: 木の下を離れるとき
-    道へ戻りかけて、彼女は木の下のノートのほうを、何度か振り返った。
     # speaker: heroine
     # emotion: teasing
-    # voice: eg_luxor_date_memnon_050
-    次に来たとき、あのページ、探そうね。ガマールさんのノート、何冊目になってるかな
-    # speaker: heroine
-    # voice: eg_luxor_date_memnon_051
-    探すのは、わたし。あなたは、お茶を二つ頼んでおいて
-- else:
-    # speaker: narrator
-    # photo: eg_album_l119 # photo_caption: 木の下を離れるとき
-    木の下を離れるとき、巨像は、トラックをまた一台見送った。
+    次に来たときも鳴らなかったら、どうしよっか
     # speaker: heroine
     # emotion: smile
-    # voice: eg_luxor_date_memnon_052
-    聞こえなかった、って書いたのに。なんだか、ちゃんと来たって気がする
+    ……また、言い訳を考えよう。二人で。それで、また来る
+- else:
+    # speaker: heroine
+    # emotion: smile
+    鳴らなかったのに、なんだか、ひとつ約束しちゃった
 }
+# speaker: narrator
+二人が道へ戻りかけたとき、後ろで、カン、と澄んだ音がした。
+# speaker: narrator
+振り返ると、ガマールが、空を見上げたまま、スプーンを一本、指先で回していた。
+# speaker: heroine
+# reaction: heroine,surprised,interrobang
+……今のは？
+# speaker: eg_gamal
+まわりにいた、誰かだ
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+ガマールさん……！　それ、二千年分、やってるでしょ
 -> END

@@ -3551,7 +3551,7 @@
       {
         "id": "eg_luxor_date_memnon",
         "placeId": "luxor_memnon",
-        "titleJa": "聞こえた人のノート",
+        "titleJa": "もう一度来るように",
         "activityMinutes": 45
       },
       {
@@ -6012,9 +6012,17 @@
               "publisher": "Wikipedia",
               "title": "Colossi of Memnon",
               "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "アメンヘテプ3世の2体の巨像。音は日の出から1〜2時間のうちに出たと伝えられ、ローマ時代の碑文が107ある（要約で読んだ）。"
+              "claimJa": "二体はアメンヘテプ3世の座像。北の像は腰から上が5段の別の砂岩で、後の積み直し（アブニーはセプティミウス・セウェルス帝に帰した）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Colossi of Memnon",
+              "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "前27年の地震で北の像が腰から上で崩れ、その後、日の出から1〜2時間のうちに「鳴く」と言われた。ストラボンは音を「打つような」と書き、台座からか、像からか、まわりの誰かがわざと鳴らしたのか分からないと書いた（『地理誌』17.1.46 を引く）。"
             },
             {
               "publisher": "LacusCurtius（Bill Thayer）",
@@ -6025,28 +6033,108 @@
               "claimJa": "ストラボンは、巨像の一体の座から朝ごとに音がすると聞き、自分もその場で音を聞いたが、どこから出たのかは疑わしいと書いた。"
             },
             {
-              "publisher": "Sententiae Antiquae",
-              "title": "Memnon's Speaking Stone: Two Poems by Julia Balbilla（2020-03-19）",
-              "url": "https://sententiaeantiquae.com/2020/03/19/memnons-speaking-stone-two-poems-by-julia-balbilla/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "130年、皇帝ハドリアヌスの妻サビナに同行したユリア・バルビッラは、石が語るのを聞いたという詩をメムノンの左足に刻んだ。"
-            },
-            {
               "publisher": "Wikipedia",
               "title": "Colossi of Memnon",
               "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
               "claimType": "legend",
-              "claimJa": "像を修復した年は分からない。セプティミウス・セウェルス帝が直したという地元の言い伝えがある（ページも「よりよい出典が要る」とする。要約で読んだ）。"
+              "claimJa": "ギリシアの人々は北の像をメムノン（トロイア戦争の英雄、暁の女神エオスの子、アキレウスに討たれた）と結びつけた。"
             },
             {
               "publisher": "Wikipedia",
               "title": "Colossi of Memnon",
               "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "19世紀にアブニーは「アラブの人々はこの像を Shama と Tama と呼んだ」と書いた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Colossi of Memnon",
+              "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "像にはローマ時代の書き込みが107あり、ギリシア語61、ラテン語45、両方の言葉が1。後20年から250年のもの。音を聞いたかどうかを書いたものもある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Colossi of Memnon",
+              "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "音の確かな最後の記録は196年。その後、上の段が積まれた（年は分からず、199年ごろセウェルス帝とするのは地元の言い伝え）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Colossi of Memnon",
+              "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+              "checkedAt": "2026-12-14",
               "claimType": "hypothesis",
-              "claimJa": "音の確かな最後の記録は196年で、上の段を積み直した重さのために音が止んだと考えられている（要約で読んだ）。"
+              "claimJa": "音は、温まって多孔の石の中の夜露が抜けるときの音だったのかもしれない。止んだのは、積み直した上の段の重さのためだろう。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Colossi of Memnon",
+              "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "二体は葬祭殿の入口を守っていた。神殿はテーベの墓地でいちばん大きく、当時のカルナック神殿より大きかった。毎年の増水が土台を削り、後の王たちが石を持ち去った。地震でも壊れた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Julia Balbilla",
+              "url": "https://en.wikipedia.org/wiki/Julia_Balbilla",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ユリア・バルビッラは、ハドリアヌス帝と皇后サビナの宮廷の詩人で、130年11月の訪れを記録し、巨像の足に3つの詩を刻んだ。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Julia Balbilla",
+              "url": "https://en.wikipedia.org/wiki/Julia_Balbilla",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "詩「一日目にメムノンを聞かなかったとき」：昨日メムノンは黙って皇后を迎えた、美しいサビナがもう一度ここへ来るように。……メムノンは突然語り、皇后は喜んだ。別の詩で、像の舌と耳を切ったのはカンビュセスで、神なるアピスを殺した王だと書いた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mortuary Temple of Amenhotep III",
+              "url": "https://en.wikipedia.org/wiki/Mortuary_Temple_of_Amenhotep_III",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "神殿には数百から数千の像があり、多くはライオンの頭の女神セクメトなどの神々の像だった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Book of the Heavenly Cow",
+              "url": "https://en.wikipedia.org/wiki/Book_of_the_Heavenly_Cow",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "「天の牝牛の書」：人間がラーに背き、ラーはハトホルを「ラーの目」として送る。生き残った人々は、ラーが血に似せて染めたビールをハトホルに飲ませ、酔わせて救われた。"
+            },
+            {
+              "publisher": "UC eScholarship（UCLA Encyclopedia of Egyptology）",
+              "title": "Nadine Guilhou, \"Myth of the Heavenly Cow\"（2010）",
+              "url": "https://escholarship.org/uc/item/2vh551hn",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "ラーは夕方に人間を哀れみ、ビールに赤土を混ぜて血に見せ、夜のうちに撒く。朝、女神はそれを飲んで酔い、おとなしく帰る。"
+            },
+            {
+              "publisher": "Project Gutenberg",
+              "title": "E. A. Wallis Budge『Legends of the Gods』（1912年）",
+              "url": "https://www.gutenberg.org/cache/epub/9411/pg9411.txt",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "バッジの英訳では、人間を襲う女神を「Sekhet（セクメト）」とも呼ぶ。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Hibiscus tea",
+              "url": "https://en.wikipedia.org/wiki/Hibiscus_tea",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "カルカデ（ハイビスカスの茶）は、エジプトとスーダンでは温かくして飲むことが多い。両国では、結婚式の乾杯をハイビスカスの茶でする習わしがある。"
             }
           ]
         },

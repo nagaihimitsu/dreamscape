@@ -321,6 +321,14 @@ image: eg_img_luxor_memnon
 photo_note: 画像は、彼が朝の音を聞きに訪ねたメムノンの巨像
 :::
 
+::: term eg_term_memnon
+name: メムノン
+category: legend
+line: ギリシア神話の英雄。暁の女神エオスの子。トロイアでアキレウスに討たれた。
+image: eg_img_luxor_memnon
+photo_note: 画像は、ギリシアの人がメムノンの名で呼んだ、アメンヘテプ3世の巨像
+:::
+
 ::: flag eg_cairo_rana_called
 note: イブン・トゥールーンの推理クイズCで、ラナが、今夜発つ友だちモナに自分から電話をかけた（推理クイズの終わりの選択肢で、どれを選んでも立つ）
 :::
