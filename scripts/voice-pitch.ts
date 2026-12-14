@@ -1,4 +1,4 @@
-// The pitch (F0) of a speech recording (2026-11-17, for casting the voices other than the heroine's: which models are
+// The pitch (F0) of a speech recording (for casting the voices other than the heroine's: which models are
 // high or low, and how far apart two voices of a scene are). A YIN-like tracker: the cumulative mean normalized
 // difference of 40 ms frames every 10 ms, searching 60-500 Hz, on 16 kHz mono samples (voice-pitch-cli.ts decodes the
 // files with ffmpeg). The repository version of the casting's scratch f0.py (same steps and numbers). Pure.

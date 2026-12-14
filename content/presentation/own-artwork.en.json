@@ -185,12 +185,6 @@
       ]
     },
     {
-      "noteJa": "Temporary standing portraits made for Dreamscape (SVG, shapes only)",
-      "paths": [
-        "assets/presentation/heroine_shy_placeholder.svg"
-      ]
-    },
-    {
       "noteJa": "Manga-style symbols made for Dreamscape (reaction marks, SVG line art)",
       "paths": [
         "assets/effects/anger.svg",
@@ -203,7 +197,6 @@
         "assets/effects/music.svg",
         "assets/effects/question.svg",
         "assets/effects/sigh.svg",
-        "assets/effects/sleep.svg",
         "assets/effects/sparkle.svg",
         "assets/effects/sweat.svg"
       ]

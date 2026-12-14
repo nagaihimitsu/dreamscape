@@ -10,8 +10,8 @@ import "./place-map.css";
 import "./travel-menu.css";
 import { t } from "../../i18n";
 
-/** The closest the small map comes (both marks still show with their labels; 2026-11-29: from 16, where two places a
- * street apart drew their marks over each other). */
+/** The closest the small map comes (both marks still show with their labels; at 16, two places a
+ * street apart would draw their marks over each other). */
 const INSET_MAX_ZOOM = 18;
 /** Room around the marks: the selected place's name above its disc (its 22-px radius, a gap and the name's line),
  * 「現在地」 under its ring and clear of the map's credit. */
@@ -72,7 +72,7 @@ function LeafletInsetMap({ L, here, there, name, visited = [], onView }: InsetPr
     const frame = container.current;
     if (!frame) return;
     // zoomSnap 0: the view fits the two marks exactly. On whole zoom steps it could come out up to twice as far,
-    // and two places far apart drew their marks over each other in the 136-px frame (2026-11-29, Delhi at 320 px).
+    // and two places far apart would draw their marks over each other in the 136-px frame (Delhi at 320 px).
     // Tiles and marks are pictures only: the credit's link stays the one thing a reader can reach.
     const { map, remove } = stillMap(L, frame, { map: { zoomSnap: 0 }, credit: { onTilesFailed: () => setTilesFailed(true) }, watchSize: true });
     marks.current = L.layerGroup().addTo(map);
@@ -103,8 +103,8 @@ function LeafletInsetMap({ L, here, there, name, visited = [], onView }: InsetPr
     const from = here && here.id !== there.id ? here : null;
     const stamp = (place: TravelPlace) => (visitedKey.split(" ").includes(place.id) ? " is-visited" : "");
     // Each name on the outer side of its mark: the selected place's above its disc and 「現在地」 under its ring, or the
-    // other way round when the selected place lies to the south (2026-11-29: two places a street apart north and south
-    // put both names between the marks, over the ring).
+    // other way round when the selected place lies to the south (else two places a street apart north and south
+    // would put both names between the marks, over the ring).
     const south = !!from && there.latitude < from.latitude;
     if (from) mark(L, from,`<span class="travel-map-marker is-here${stamp(from)}" aria-hidden="true">${MARK_GLYPH}</span><span class="travel-map-marker-label${south ? "" : " is-below"}" aria-hidden="true">${t("現在地")}</span>`, 32).addTo(group);
     mark(L, there,`<span class="travel-map-marker is-selected${here && !from ? " is-here" : ""}${stamp(there)}" aria-hidden="true">${MARK_GLYPH}</span><span class="travel-map-marker-label${south ? " is-below" : ""}" aria-hidden="true">${escapeHtml(name)}</span>`, 44).addTo(group);

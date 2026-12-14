@@ -2,7 +2,7 @@
 
 Dreamscape に都市を1つ足すときの、作業の順番の手引きです。どの作業を先にし、どれを同時に進められるかを示します。書き方の細かい決まりは、各手順に挙げた資料にあります。
 
-- ここに書いたコマンド・項目・ファイルは、2026-11-14 のリポジトリにあるものです（コマンドと検査の決まりは、この日にコードと照らした）。まだないものは「まだ仕組みがない」と書きます。
+- ここに書いたコマンド・項目・ファイルは、今のリポジトリにあるものを書きます。この手引きと `npm run content:build` の検査や[場面を1つにした形](../docs/17_ONE_SCENE.md)が食い違うときは、そちらに従い、この手引きを直します。まだないものは「[まだ仕組みがないこと](#5-まだ仕組みがないこと)」に書きます。
 - 決まりの元は [AGENTS.md](../AGENTS.md) です。この手引きと食い違うときは AGENTS.md に従います。
 - 手順と並べて読む手引き：[調べものの落とし穴集](RESEARCH_PITFALLS.md)（手順3〜5）、[シナリオ改稿のポイント](SCENARIO_EDITING_GUIDE.md)（手順10b）、[発注マニュアル](ORDERING_MANUAL.md)（手順13〜15・18）、[人物の声の作り方](CHARACTER_VOICE_GUIDE.md)（手順18）、[書いた場面をDebugで確かめる](DEBUG_CHECK_GUIDE.md)（手順10〜22）。AI と進めるときは [AIと決めごとを進める型](DECISION_GUIDE.md) と [AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md) も。
 - 手順の途中で使う手引き：[旅の数字の決め方](NUMBERS_GUIDE.md)（手順3・11・21）、[表現の道具を足すときの考え方](EXPRESSION_TOOLS_GUIDE.md)（手順16。新しい札が欲しくなったとき）、[無料の素材の探し方](FREE_ASSETS_GUIDE.md)（手順5・17）、[ミニゲームの手応えの作り方と確かめ方](MINIGAME_FEEL_GUIDE.md)（手順19）、[外の書き手とのやりとり](../docs/history/WRITER_HANDOFF_GUIDE.md)（手順10・10b。書き手に説明書を渡すときと、原稿を受け取ったとき）、[不具合を調べる手順](BUG_HUNT_GUIDE.md)（手順22。テストやCIで落ちたとき）。新しい仕組みや表現を調べて作るときは [「調べて → 方法を決めて → 作る」の進め方](RESEARCH_TO_BUILD_GUIDE.md)。
@@ -75,7 +75,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 地点・地図の出来事・経路 | `<旅行編>/cities/<都市ID>/<都市ID>.data.json` の `travel`（`places`・`events`・`routes`） | 最小 |
 | 宿と都市の設定 | 同じデータファイルの `travelSettings` | 最小 |
 | 交通判断台帳 | 同じデータファイルの `transit` | 乗り物を宣言した旅行編では最小 |
-| 観光写真と権利 | `<旅行編>/cities/<都市>/photos/tourism/…`（どの都市とも決めない写真は `<旅行編>/photos/tourism/…`）、`journey.data.json` の `tourism/catalog.json` の `assets` | 最小 |
+| 観光写真と権利 | `<旅行編>/cities/<都市>/photos/tourism/<フォルダ>/…`（どの都市とも決めない写真は `<旅行編>/photos/tourism/<フォルダ>/…`。フォルダは下の手順5）、`journey.data.json` の `tourism/catalog.json` の `assets` | 最小 |
 | 観光地（観察） | 案内の knot か観光地の場面の knot のすぐ上の `::: observation` の欄（2026-12-09 の段階3c-2 で `::: landmark` から名前を変えた）。英語の名前 `nameEn`・2枚目からの観察の写真 `observationImageAssetIds` は都市のデータファイルの `tourism/catalog.json` | 最小 |
 | 観察ポイント | 観察の欄の隣の `::: clue` の欄（観察は `observation:`）。`factId`・`relatedQuestionIds`・写真の上の範囲 `region`・出典 `sources` は都市のデータファイルの `tourism/catalog.json` | 観察を入れる観光地（場面の頭の `# observe:` で開く観察）では最小（ないと `journey:readiness` が `observations_missing`）。推理クイズの証拠にも要る |
 | 会話の背景 | `journey.data.json` の `romance/presentation.json` の `backgrounds` | 最小 |
@@ -191,7 +191,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 確かめ方と終わりの目安：
   - `npm run journey:transit -- --journey <旅行編ID>`：都市・乗り物ごとの判断の数、徒歩の経路がない向き、出典のない経路を出す。「特定できず」が残ると終了コード1。
   - `npm run content:build` の注意：徒歩の経路がなく、ほかの経路もないか逆向きにだけ徒歩がある向き、出典のない経路、どの都市も使わない乗り物（`unusedTransportModes`）。
-  - Debug で制作中の都市の地図と交通を見る：`/?debug&city=<都市ID>&scene=map`。
+  - Debug で制作中の都市の地図と交通を見る：`/?debug&city=<都市ID>`。
   - 終わりの目安：「特定できず」が0件。どの地点にも徒歩か借りない乗り物で行けて、21時までに宿へ帰れる。
 - インド編では：徒歩・オートリキシャ・地下鉄（2026-11-09 に切り替え。セーブ v15）。デリーのオートの運賃はデリー政府の告示から計算した。調査は [交通の調査記録](../journeys/golden_triangle/authoring/research/golden-triangle-transport-20261107/README.md)、台帳は `cities/delhi/delhi.data.json` の `transit`。
 
@@ -224,7 +224,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 目的：観光地とデートの背景、観察、答えの後の写真の種明かしに使う写真をそろえる。
 - 前に要るもの：手順2。都市データの登録（手順6）より先に要る（画像を先に置いてから都市のデータを書く）。
 - 作るもの：
-  - 写真のファイル：`<旅行編>/cities/<都市>/photos/tourism/<フォルダ>/<名前>.webp`（配信時は `assets/tourism/<フォルダ>/<名前>.webp`。インド編のフォルダは `manifest.json` の `authoring.imageDirectory` の `assets/tourism/india`）。
+  - 写真のファイル：`<旅行編>/cities/<都市>/photos/tourism/<フォルダ>/<名前>.webp`（どの都市とも決めない写真は `<旅行編>/photos/tourism/<フォルダ>/<名前>.webp`。配信時は `assets/tourism/<フォルダ>/<名前>.webp`）。観光写真は、旅行編ごとに `tourism/<フォルダ>/` の中に置き、`tourism/` の直下には置かない（2026-12-12のユーザー判断「そろえる。ミラノ編もmilanoにする」）。`<フォルダ>` は、その旅行編の `manifest.json` の `authoring.imageDirectory` に書く（エジプト編は `assets/tourism/egypt`、ミラノ編は `assets/tourism/milano`）。インド編のフォルダは、今は `india`（`assets/tourism/india`）。
   - 画像の台帳：`journey.data.json` の `tourism/catalog.json` の `assets` に、`id`・`path`（配信時のパス。写真の置き場の `photos/<x>` なら `assets/<x>`）・`width`・`height`・`altJa`・`isPlaceholder: false`・`sourceUrl`・`licenseName`・`licenseUrl`・`creditJa`・`modificationJa`・`checkedAt`。
   - 背景：`journey.data.json` の `romance/presentation.json` の `backgrounds` に `imageAssetId`（任意で `imagePosition`）。写真がない背景は `fallback: "neutral"`。
 - 守る決まり：
@@ -248,7 +248,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 確かめ方と終わりの目安：
   - `npm run content:build` が通る。旅行編ごとの1行（`Journey …`）で、都市・配信ファイル・カタログの数が増えたことを見る。
   - `npm run journey:readiness -- --journey <旅行編ID>` で、残りが脚本・クイズなどの未制作の項目だけになる。
-  - `npm run dev` のタイトル画面に準備中の旅行編が並ぶ（場合B）。`/?debug&city=<都市ID>&scene=map` で地図と交通を見る。
+  - `npm run dev` のタイトル画面に準備中の旅行編が並ぶ（場合B）。`/?debug&city=<都市ID>` で地図と交通を見る。
 - インド編では：3都市の地点・交通・背景を先に登録し（#1〜#3 の旅行の土台）、脚本はその後に足した。
 
 ### 手順7. 人物を設計する
@@ -336,7 +336,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 確かめ方と終わりの目安：
   - `npm run content:build`：全分岐を歩き、クイズの呼び方・推理の止まる所・選べる選択肢があるか・`then:` の数・出典などを確かめる。保存のたびに生成し直すなら `npm run dev:watch`（開発サーバーと一緒）か `npm run content:watch`。
   - `npm run journey:readthrough -- --journey <旅行編ID>`：観光地ごと・時点ごとの場面の並びと、`# at:` で置いた場面（時点の会話など）の行を道ごとに読む（何も検査しない。点検の読み物。観光案内・クイズの会話・デートなどの行は、並びに名前が出るだけ）。
-  - Debug 起動URL で場面を直接開く（例 `/?debug&city=<都市ID>&scene=battle&target=<クイズの場面のID>&progress=initial`。[Debug起動URL](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。
+  - Debug 起動URL で場面を直接開く（例 `/?debug&scene=<クイズの場面のID>&progress=initial`。[Debug起動URL](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。
   - 終わりの目安：`content:build` が通り、台本の点検（文章の規格のレビュー基準、キャラクターバイブル）が済む。書き終えたら、次の手順10bで編集者が改稿する。
 - インド編では：到着とエピローグは `cities/delhi/gt_delhi_hotel_hub.ink`、宿の屋上の告白と「待って」の後は `cities/agra/gt_agra_hotel_hub_dates.ink`（デリーには告白を置かない）、差し込みの場面は `cities/delhi/gt_delhi_inserts.ink`。
 

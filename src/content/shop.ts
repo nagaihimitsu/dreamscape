@@ -31,7 +31,7 @@ export const outfitSchema = z.object({
 /**
  * A city's shop (at most one per city): the name its card shows (short), what kind of shop it is, the heroine's few words
  * there (none: no line), the outfits it sells (the same journey's, in this order) and the photo of its free-time card
- * (a tourism asset of the same journey, 2026-11-25; none: the awning on the plain tile).
+ * (a tourism asset of the same journey; none: the awning on the plain tile).
  */
 export const shopSchema = z.object({
   id,

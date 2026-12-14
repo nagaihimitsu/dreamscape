@@ -5,7 +5,7 @@ import { bindItemReader } from "../src/story/items";
 import { bindMemoryReader } from "../src/story/memory";
 import { condWalk } from "./scene-conditions";
 
-// balance:report (the numeric balance pass, 2026-11-13): every source and sink of money and the
+// balance:report (the numeric balance pass): every source and sink of money and the
 // hidden relationship values of a journey, city by city, with where each comes from (file, scene,
 // choice) and the totals a budget decision needs. A developer tool on the last content:build's data
 // (src/content/generated/); it checks nothing and is never part of the game. The choices' effects are

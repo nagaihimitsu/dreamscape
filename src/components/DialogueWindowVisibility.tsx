@@ -38,22 +38,13 @@ export function useDialogueWindow() {
 type DialogueWindow = ReturnType<typeof useDialogueWindow>;
 
 /** 「隠す」 (U6): hides the window only; a tap anywhere on the scene shows it again. */
-export function DialogueWindowHide({
-  state,
-  onHide,
-}: {
-  state: DialogueWindow;
-  onHide?: () => void;
-}) {
+export function DialogueWindowHide({ state }: { state: DialogueWindow }) {
   return (
     <button
       className="text-button vn-window-hide"
       type="button"
       aria-label={t("会話ウィンドウを隠す")}
-      onClick={(event) => {
-        state.hide(event);
-        onHide?.();
-      }}
+      onClick={(event) => state.hide(event)}
     >
       <Icon name="eye-off" /><span className="dialogue-tool-word sr-only">{t("隠す")}</span>
     </button>

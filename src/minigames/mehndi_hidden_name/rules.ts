@@ -4,13 +4,12 @@ import { searchRules, type SearchGame, type SearchSetup } from "../engines/searc
 // them hides what was written there (the tag's `target`, chosen by the Jal Mahal date's flags through cond()). Pointing at
 // it first is found. Pointing at another is a wrong spot: she says it is only a petal, and the look goes on; finding the
 // writing after that is still `wrong_spot` (the story then remembers the wrong point). Wrong points never end the look
-// (2026-11-14 playtest: the story says the player found it): from the third wrong thing on she only hints the area (the
+// (the story says the player found it): from the third wrong thing on she only hints the area (the
 // field's: it counts the wrong things pointed at, not these places), and the find is always the player's. 「明日にする」
 // is later. There is no time limit and no idle limit (user decision 2026-11-13: the player looks as long as they like,
-// and 「逃げたね」 follows only their own 「明日にする」). Round 3 (2026-11-14: 「もっと楽しく」) made the look a hunt: a
-// smaller lamp, the real writing's glint, and her hand as the hot and cold (the field's: looks only). Round 4 (2026-11-17:
-// 「かんたんすぎる」) laid letter-like decorations across the palm, taken out again on 2026-12-02 (the user: 「偽の名前は
-// 消していいです」; the rules here were as they are). Nothing is random. Pure.
+// and 「逃げたね」 follows only their own 「明日にする」). The look is a hunt (2026-11-14: 「もっと楽しく」): a
+// smaller lamp, the real writing's glint, and her hand as the hot and cold (the field's: looks only). There are no
+// letter-like decorations (2026-12-02 user decision 「偽の名前は消していいです」). Nothing is random. Pure.
 
 export type MehndiOutcome = "found" | "wrong_spot" | "later";
 /**
@@ -67,7 +66,7 @@ export const mehndiSetupFor = (_tuning: MehndiTuning) => (params: MehndiParams):
   // Pointing is saying 「ここ」: she answers a wrong place, and the look goes on.
   wrongLimit: null,
   buttons: [{ id: "later", presses: 1, ends: "play" }],
-  // Only finding the place or 「明日にする」 ends the look (2026-11-13, 2026-11-14).
+  // Only finding the place or 「明日にする」 ends the look.
   timeLimitMs: null,
   idleMs: null,
   idleEnds: "play",

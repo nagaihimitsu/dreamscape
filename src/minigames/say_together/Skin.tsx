@@ -41,7 +41,7 @@ const STORY: SayScript = {
   hintJa: t("「せー」「の」の次から、彼女の言葉に合わせて「言う」"),
   actionHintJa: t("彼女が「せー」「の」と数えた次の拍から、言葉を1つずつ、彼女が言うのに合わせて押します（4回）。2つ目は少し遅れ、3つ目は伸ばして、息を吸ってから最後の言葉。最初の言葉がそろうと、声がそろいます。"),
 };
-/** Practice's warm-up: a plain count, not the story's words (2026-11-16). */
+/** Practice's warm-up: a plain count, not the story's words. */
 const WARMUP: SayScript = {
   count: [t("いち"), t("に")], words: [t("さん、"), t("し！")], held: null,
   hintJa: t("「いち」「に」の次から、彼女と一緒に「言う」（2回）"),

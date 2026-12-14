@@ -1,9 +1,9 @@
 /* The web font (Noto Sans JP) is linked from index.html, which starts loading it at once. */
-/* Two cascade layers, below every rule written without one (docs/14 「共通の部品」, 2026-12-12): the elements' plain
+/* Two cascade layers, below every rule written without one (docs/14 「共通の部品」): the elements' plain
    defaults (ds-base), then the shared parts (ds-parts: .primary, .secondary, .modal and the ds-* classes). A rule without a
    layer, as every screen's stylesheet is, always wins over both, whatever the order the stylesheets load in, so a screen
    places and lays out a part without restating how it looks. (A part's states, :hover, :disabled and [data-settling],
-   stay outside the layers, beside the focus ring, so they keep winning over a screen's look as before.) */
+   stay outside the layers, beside the focus ring, so they keep winning over a screen's look.) */
 @layer ds-base, ds-parts;
 :root {
   font-family: var(--ds-font-sans);
@@ -54,7 +54,7 @@
   --ds-focus-offset: 2px; /* the focus ring outside a control */
   --ds-focus-offset-in: -3px; /* the focus ring inside a picture that fills its box */
   --ds-photo-shade: color-mix(in srgb, var(--ds-shade) 50%, transparent); /* top of the gradient behind the header over a photo */
-  /* The light frosted glass over a scene (2026-11-25 user decisions; every pane since 2026-11-28): the place shows on,
+  /* The light frosted glass over a scene (2026-11-25 user decisions; every pane): the place shows on,
      softened, behind what is read. A bright, nearly white pane (an iPhone showed a thinner one going grey over a dark
      photo). A pressable on it stands on --ds-glass-press, a chosen one on --ds-glass-chosen. */
   --ds-glass-bg: color-mix(in srgb, var(--ds-light) 88%, transparent);
@@ -110,7 +110,6 @@
   /* The shadows: soft and wide, never a hard edge (2026-11-28 user decision: soft). */
   --ds-shadow-small: 0 2px 8px color-mix(in srgb, var(--ds-shade) 16%, transparent); /* a pill over a photo, a small mark */
   --ds-shadow: 0 8px 28px color-mix(in srgb, var(--ds-shade) 16%, transparent); /* a card, a pane of glass, a press */
-  --ds-shadow-up: 0 -4px 16px color-mix(in srgb, var(--ds-shade) 16%, transparent); /* a band at the foot of the screen, casting upward */
   --ds-shadow-large: 0 16px 48px color-mix(in srgb, var(--ds-shade) 32%, transparent); /* a window over everything, a photo shown large */
   --ds-action-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-shadow);
   --ds-action-pressed-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-shadow-small);
@@ -119,7 +118,7 @@
   --ds-press-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-glass-line), var(--ds-shadow);
   /* A press under the pointer that has no lighter ground of its own (a dark action, a choice on a scene): one lift. */
   --ds-hover-filter: brightness(1.1);
-  /* The screen's edges a phone keeps for itself (a notch, the home bar; 2026-11-29: one way to write them). */
+  /* The screen's edges a phone keeps for itself (a notch, the home bar; one way to write them). */
   --ds-safe-top: env(safe-area-inset-top, 0px);
   --ds-safe-bottom: env(safe-area-inset-bottom, 0px);
   --ds-safe-left: env(safe-area-inset-left, 0px);
@@ -158,7 +157,7 @@
   --ds-night-glass: color-mix(in srgb, var(--ds-light) 8%, transparent);
   --ds-night-glass-hover: color-mix(in srgb, var(--ds-light) 16%, transparent);
 
-  /* The typeface: one, Noto Sans JP, for every word (2026-11-28 user decision; the Mincho and Georgia are gone), but a
+  /* The typeface: one, Noto Sans JP, for every word (2026-11-28 user decision), but a
      photo's words, written on its print by hand in Klee One (2026-11-29 user decision: the print came back). Debug's
      codes keep the monospace; a stylesheet's own @font-face (a hand in a mini-game) is that thing's own. */
   --ds-font-sans: "Noto Sans JP", "Noto Sans", system-ui, sans-serif;
@@ -235,7 +234,7 @@
   --ds-radius-pane: 24px; /* a card, a notice, a bubble, a choice in a talk */
   --ds-radius-large: 32px; /* a pane of glass, a dialog, the talk's window */
   --ds-radius-pill: 999px; /* a pill: a chip, a status, a band's plate, a thin bar */
-  /* The layers, from the bottom (2026-11-26). Within a part, 0–9 order its own pieces; every layer above that is named
+  /* The layers, from the bottom. Within a part, 0–9 order its own pieces; every layer above that is named
      here, with what lies on it. Those marked (in a part) order a part's pieces over each other inside it. */
   --ds-layer-answer-effect: 10; /* (in a quiz) an answer's ○ or × over the question */
   --ds-layer-game-stop: 10; /* (in a mini-game) the rhythm game's stop, over its field */
@@ -273,7 +272,7 @@
   --motion-scene: 450ms; /* a scene's picture giving way to the next, a card coming in */
   --motion-slow: 700ms; /* someone stepping back off the stage, a thing flying away */
   --motion-long: 1400ms; /* the heroine walking to a new `# stand:` place (2026-11-27 user decision: slowly) */
-  /* A presentation longer than a motion (src/components/motion.ts PRESENT; 2026-11-29): four lengths. */
+  /* A presentation longer than a motion (src/components/motion.ts PRESENT): four lengths. */
   --present-short: 1800ms;
   --present-medium: 2400ms;
   --present-long: 2800ms;
@@ -287,7 +286,7 @@
   --ease-in-out: cubic-bezier(0.45, 0, 0.3, 1); /* moving from one place to another, breathing */
   --ease-in: cubic-bezier(0.5, 0, 0.75, 0.45); /* going away, flying into the bag */
 }
-/* The glass's edges on a phone held upright (the talk's window since 2026-11-27). */
+/* The glass's edges on a phone held upright (the talk's window). */
 @media (max-width: 700px) and (orientation: portrait) {
   :root {
     --ds-glass-feather: 24px;
@@ -317,7 +316,7 @@ body {
   from { opacity: 0; transform: scale(0.94); }
 }
 
-/* The talk's place (conversation.css, battle.css; 2026-11-27): the row of its controls at the scene's foot (a 44-px
+/* The talk's place (conversation.css, battle.css): the row of its controls at the scene's foot (a 44-px
    press and 4 px under it), which the window keeps above; on a phone held upright, its window's top this far above the
    scene's foot, and the room between for the window to grow down into. */
 :root {
@@ -444,8 +443,8 @@ h3 {
    outside the layers, below, as the focus ring is. */
 @layer ds-parts {
   /* Primary pressable (§2.3): a pane of smoked glass with a white hairline, the same press as a talk's choice
-     (--ds-action, 2026-11-25 user decision). It was an opaque slate rectangle; over a scene it cut the place off as a form's
-     part (2026-11-27 user remark on the mini-game's start on an iPhone), so every primary press is now the glass. Its white
+     (--ds-action, 2026-11-25 user decision), never an opaque rectangle: over a scene that cuts the place off as a form's
+     part (2026-11-27 user remark on the mini-game's start on an iPhone). Its white
      words keep 6:1 or more over any picture and on the light ground (its show-through counted at white). */
   .primary {
     display: flex;
@@ -470,12 +469,12 @@ h3 {
   /* A way on said by its arrow alone (2026-11-27 user decision: no words a tap tells; its name is for screen readers): the
      arrow at the right, where a worded button has it. */
   .primary.arrow-only { justify-content: flex-end; }
-  /* The one smaller primary (2026-12-12 plan): a dialog's way back beside a choice of the same row (the clue book's
+  /* The one smaller primary: a dialog's way back beside a choice of the same row (the clue book's
      「推理に戻る」), 48 px. */
   .primary.is-compact { min-height: var(--ds-press); padding: var(--ds-space-2) var(--ds-space-4); }
   /* Secondary pressable (§2.3): a pane of the glass to press (2026-11-27 user request: one UI), as a quiz's answer and the
-     mini-game's 練習: the glass's light ground with a fine edge and a soft shadow, the talk's choice's corner. It was
-     light ground with a 1.5-px dark edge, a form's part over the scene. On the glass its colours are the glass's
+     mini-game's 練習: the glass's light ground with a fine edge and a soft shadow, the talk's choice's corner, never
+     a form's part over the scene. On the glass its colours are the glass's
      (.ds-glass, below). */
   .secondary {
     width: 100%;
@@ -487,17 +486,17 @@ h3 {
     border-radius: var(--ds-radius-pane);
     box-shadow: var(--ds-press-shadow);
   }
-  /* The small one (2026-12-12 plan): a few side by side or in a list's row (旅の記録's extras, 旅の思い出's ways to look
+  /* The small one: a few side by side or in a list's row (旅の記録's extras, 旅の思い出's ways to look
      back, a save slot's 開く/セーブ, the offline rows), 44 px, at the body's size. Where it stands is the screen's. */
   .secondary.is-small { min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); }
-  /* The shared dialog frame (UI redesign stage 2.3; 2026-11-25 user decision: every screen in the one immersive look):
+  /* The shared dialog frame (2026-11-25 user decision: every screen in the one immersive look):
      a pane of the light glass (.ds-glass, Modal.tsx) over the place it opens on, which shows on behind it, softened and a
      little dimmed (its ::backdrop, below), with a title bar (ModalTitle) across its top. No edge line; a soft shadow. What
      lies in a dialog takes the glass's colours. A dialog of its own look (the end roll's night, a mini-game's stage) sets
      its own ground over this. Every dialog has the same room inside, 16 px (2026-12-12 user decision: 「16px」), set
      through --modal-pad-top / --modal-pad-inline so the title bar can reach its edges, and one of three widths: this one
      (--ds-width-narrow), .is-wide (the map, a photo, the clue book) or .is-full (the whole screen). Every dialog keeps
-     12 px of the scene round it (2026-11-14), so its rounded corners never touch the screen's edge. */
+     12 px of the scene round it, so its rounded corners never touch the screen's edge. */
   .modal {
     --modal-pad-top: var(--ds-space-4);
     --modal-pad-inline: var(--ds-space-4);
@@ -744,7 +743,7 @@ h3 {
   letter-spacing: var(--ds-tracking-3);
 }
 /* 旅の記録's header line: the couple's names (as text, never HTML) and 交際中. */
-/* 旅の音楽室, ミニゲーム集 and 「エンドロールを見る」 at the top of 旅の記録 (2026-11-14, 2026-11-20), two to a row (one alone, and
+/* 旅の音楽室, ミニゲーム集 and 「エンドロールを見る」 at the top of 旅の記録, two to a row (one alone, and
    the last of three, takes the row). */
 .records-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); margin: 0 0 var(--ds-space-4); }
 .records-extras > :last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -784,7 +783,7 @@ h3 {
 .scene-artwork[data-entering]:not([data-loaded]) { opacity: 0; }
 .scene-artwork[data-entering][data-loaded] { animation: ds-fade-in var(--motion-scene) var(--ease-out); }
 .reduce-motion .scene-artwork[data-entering][data-loaded] { animation: none; }
-/* The title art's colour of the time of day (CanalScene `tint`, 2026-11-13; time-of-day.ts titleArtTint): one still layer over
+/* The title art's colour of the time of day (CanalScene `tint`; time-of-day.ts titleArtTint): one still layer over
    the picture and under its caption, so the caption pill and the title card's text beside it keep their contrast. */
 .canal-scene-tint { position: absolute; inset: 0; pointer-events: none; }
 /* The art's caption: a display-only chip over the picture (.ds-chip.is-dark; §2.3, §2.4). */
@@ -884,7 +883,7 @@ h3 {
   letter-spacing: 0;
   line-height: var(--ds-leading-body);
 }
-/* The title's difficulty, folded (2026-11-19): the summary is a 44-px row over the form's width; open, its two fields stack. */
+/* The title's difficulty, folded: the summary is a 44-px row over the form's width; open, its two fields stack. */
 .name-form .difficulty-fields {
   grid-column: 1 / -1;
 }
@@ -902,7 +901,7 @@ h3 {
   font-size: var(--ds-text-note);
   color: var(--ds-ink);
 }
-/* The title's 「操作の案内を見る」 (2026-11-30): a checkbox and its words in one 44-px row, as the fold's summary above it. */
+/* The title's 「操作の案内を見る」: a checkbox and its words in one 44-px row, as the fold's summary above it. */
 .name-form .play-guide-choice {
   display: flex;
   align-items: center;
@@ -985,7 +984,7 @@ footer span {
 }
 /* The words of a talk in the game's Gothic face, easy to read over the glass at a glance (2026-11-25 user decisions:
    Gothic, not Mincho; Noto Sans JP, the face of the rest of the game, a web font every phone loads, so every phone
-   breaks the lines alike). Since 2026-11-28 every word is in it. */
+   breaks the lines alike). Every word of the game is in it. */
 .dialogue-text {
   font-family: var(--ds-font-sans);
   font-weight: var(--ds-weight-medium);
@@ -1025,10 +1024,6 @@ footer span {
   padding: var(--ds-space-1);
   font-size: var(--ds-text-small);
 }
-.reveal {
-  display: block;
-  margin: -13px 0 var(--ds-space-3) auto;
-}
 .next {
   display: flex;
   min-width: var(--ds-press-small);
@@ -1058,15 +1053,8 @@ footer span {
 .choices > :nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
 .choices > :nth-child(n + 4) { animation-delay: calc(3 * var(--motion-stagger)); }
 .reduce-motion .choices > * { animation: none; }
-.paused {
-  padding-top: var(--ds-space-4);
-}
-.paused p {
-  font-size: var(--ds-text-note);
-  margin-bottom: var(--ds-space-6);
-}
 /* A notice (a session's word, a save that cannot be opened): a card of the glass over the place (.ds-glass.ds-card;
-   2026-11-25: every screen in the one immersive look). */
+   2026-11-25 user decision: every screen in the one immersive look). */
 .notice {
   font-size: var(--ds-text-note);
   overflow-wrap: anywhere;
@@ -1223,7 +1211,7 @@ input[type="checkbox"] { accent-color: var(--ds-dark-2); }
     padding: var(--ds-space-2) var(--ds-space-3);
   }
 }
-/* ゲームの設定's groups (2026-11-14, regrouped 2026-11-19 and 2026-11-20): 文字と演出, 英語, 音と振動 and 旅, each under its
+/* ゲームの設定's groups: 文字と演出, 英語, 音と振動 and 旅, each under its
    heading with a hairline above (none under the title bar, nor under a status line above them), then 「制作者向け」 folded. */
 dialog.modal[aria-labelledby="settings-title"] > h3 {
   margin: var(--ds-space-4) 0 var(--ds-space-1);
@@ -1498,7 +1486,7 @@ dialog.modal .offline-summary {
   scroll-behavior: auto !important;
   transition: none !important;
 }
-/* Around a dialog, the place it opened on stays in sight, softened and a little dimmed (2026-11-25), so the dialog
+/* Around a dialog, the place it opened on stays in sight, softened and a little dimmed, so the dialog
    reads as a pane over the scene, not a page over a curtain. (Its values are written here: a ::backdrop does not take
    the page's custom properties in every browser.) */
 dialog.modal::backdrop {
@@ -1509,7 +1497,7 @@ dialog.modal::backdrop {
 /* A dialog comes into focus as it opens (2026-11-27 user decision, 案A 「ピントが合うように浮かび上がる」): the place
    around it softens and dims over a moment instead of at once, the pane rises and clears into place, and what it holds
    comes sharp after it, one part after another. It closes at once, so a quick second tap lands on what it leaves
-   behind, as before. The rise is a few pixels and never a scale: a point read from it at once still falls on its
+   behind. The rise is a few pixels and never a scale: a point read from it at once still falls on its
    buttons, and the expanded map's Leaflet keeps its scale. The blur is on the parts, never on the pane itself (a
    filter beside the pane's own backdrop-filter is drawn badly by some browsers). (The ::backdrop's values are
    written out: it does not take the page's custom properties in every browser.) */
@@ -1537,9 +1525,9 @@ dialog.modal[open]::backdrop {
 .reduce-motion dialog.modal[open]::backdrop,
 .reduce-motion dialog.modal[open] > * { animation: none; }
 
-/* No picture is dragged out of the game (main.tsx's dragstart does it in the other browsers; 2026-11-29). */
+/* No picture is dragged out of the game (main.tsx's dragstart does it in the other browsers). */
 img { -webkit-user-drag: none; }
-/* Words for screen readers only (2026-11-29: one way to hide them): .sr-only, and the words a part hides in one place
+/* Words for screen readers only (one way to hide them): .sr-only, and the words a part hides in one place
    of its own (the header's keys' words (2026-11-29 user decision: the marks alone), a case's clue kinds, the shop's quiet
    way in and a card's quiet 「行く」「待つ」「休む」 in the row until they have the focus). */
 .sr-only,
@@ -1635,21 +1623,6 @@ img { -webkit-user-drag: none; }
 .battle-paper {
   max-width: var(--ds-width);
 }
-.outcome {
-  font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-display);
-  line-height: var(--ds-leading-tight);
-  letter-spacing: var(--ds-tracking-1);
-  margin: var(--ds-space-4) 0;
-  color: var(--ds-ink);
-  overflow-wrap: anywhere;
-}
-.battle-screen .paused {
-  padding-top: var(--ds-space-6);
-}
-.battle-screen .paused h2 {
-  margin-bottom: var(--ds-space-4);
-}
 @media (max-width: 480px) {
   .intro-art .canal-scene.compact {
     height: 120px;
@@ -1676,7 +1649,7 @@ img { -webkit-user-drag: none; }
     gap: var(--ds-space-2);
   }
 }
-/* A short phone (320×568, 2026-11-14): 「旅をはじめる」 shows without scrolling. The title's header and art band are
+/* A short phone (320×568): 「旅をはじめる」 shows without scrolling. The title's header and art band are
    lower, and the two name fields sit side by side (the default names' line, the difficulty's folded line and the start under
    both, closer together). */
 @media (max-width: 480px) and (max-height: 620px) {
@@ -1690,7 +1663,7 @@ img { -webkit-user-drag: none; }
   .intro .lead {
     margin-bottom: var(--ds-space-2);
   }
-  /* The small 「旅のはじまり」 over the heading gives its row to the difficulty's folded line (2026-11-19). */
+  /* The small 「旅のはじまり」 over the heading gives its row to the difficulty's folded line. */
   .intro > .eyebrow {
     display: none;
   }

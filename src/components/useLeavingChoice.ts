@@ -3,8 +3,8 @@ import { MOTION } from "./motion";
 import { motionReduced } from "./reduced-motion";
 
 /**
- * The words of a choice just taken, leaving the scene (conversation-choices.css .vn-choice-exit; a date's since
- * 2026-11-25, every conversation's but a quiz's answers since 2026-12-07). Presentation only: the choice is saved
+ * The words of a choice just taken, leaving the scene (conversation-choices.css .vn-choice-exit;
+ * every conversation's but a quiz's answers). Presentation only: the choice is saved
  * already, and a reload has nothing to replay. None under reduced motion or on a hidden page; gone when its move ends,
  * or a moment after in case it never does.
  */

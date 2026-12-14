@@ -103,7 +103,7 @@
 .mg-roti-rolling-harbans-figure .character-figure { position: absolute; left: -50%; top: 0; width: 200%; height: auto; }
 .mg-roti-rolling-harbans-figure .character-figure img,
 .mg-roti-rolling-harbans-figure .character-figure svg { width: 100%; height: auto; object-position: center top; }
-/* His word: to the left of his figure, clear of it and over it (2026-11-14 playtest: its end ran under him), and held long
+/* His word: to the left of his figure, clear of it and over it (its end must not run under him), and held long
    enough to read (opaque about 1.6 s; it fades out after). Without his figure (Debug's room), from his corner. */
 .mg-roti-rolling-harbans-word {
   position: absolute;

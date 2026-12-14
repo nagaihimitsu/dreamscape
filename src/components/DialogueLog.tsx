@@ -10,10 +10,10 @@ export interface DialogueLogEntry {
   revision: number;
   speaker: string;
   text: string;
-  /** The line's `# em:` and `# em_shake:` words (2026-11-13): the log shows both in bold, without motion. */
+  /** The line's `# em:` and `# em_shake:` words: the log shows both in bold, without motion. */
   em?: string;
   emShake?: string;
-  /** A letter's line with its `# translation:` (2026-11-15): the text is English, this its Japanese, shown under it. */
+  /** A letter's line with its `# translation:`: the text is English, this its Japanese, shown under it. */
   translationJa?: string;
 }
 
@@ -94,7 +94,7 @@ export function DialogueLog({
       <button className="text-button" aria-label={t("会話ログ")} onClick={() => setOpen(true)}>
         <Icon name="log" /><span className="dialogue-tool-word sr-only">{label}</span>
       </button>
-      {/* A dialog for viewing (2026-11-14): 「× 閉じる」 in its title bar, a tap on the dimmed page around it, or Esc. */}
+      {/* A dialog for viewing: 「× 閉じる」 in its title bar, a tap on the dimmed page around it, or Esc. */}
       {open && (
         <Modal labelledBy={titleId} onClose={() => setOpen(false)} closeOnBackdrop>
           <ModalTitle id={titleId} onClose={() => setOpen(false)}>{t("会話ログ")}</ModalTitle>

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { SOUND_ID } from "./sounds";
 import { VOICE_ID } from "./voice-files";
 
-// What each scene's story lets the player hear (2026-11-13, 旅の音楽室): its `# voice:` lines with their text and the
+// What each scene's story lets the player hear (旅の音楽室): its `# voice:` lines with their text and the
 // tracks its `# bgm:` names, read statically from the Ink by content:build (scripts/scene-audio.ts) and written to
 // src/content/generated/scene-audio.json. The music room (src/features/journey/music-room.ts) lists those of the scenes
 // the player has completed. Keyed by story address: a place file's knot (`places/<file>.<knot>`) or, above its first knot, the file.

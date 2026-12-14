@@ -13,7 +13,7 @@ export function useJourneyLock(journeyId: string, storage: StorageLike, attempt:
   });
   const [generation, setGeneration] = useState(0);
   // The journey's one lock whatever the slot (journeyLockName): a slot switch gives a new storage but keeps holding it
-  // (2026-11-30: it was let go and asked again, the game's screen built twice and the lock free a moment for another tab).
+  // (let go and asked again, the game's screen would build twice and the lock be free a moment for another tab).
   const lockName = journeyLockName(storage);
 
   useEffect(() => {

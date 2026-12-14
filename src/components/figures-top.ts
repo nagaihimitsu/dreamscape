@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, type RefObject } from "react";
 
 // A line's item card keeps clear of the faces of the people on stage (2026-11-25 user decisions, after an iPhone: a card
-// over their faces hid how they looked as they spoke; a line's large photo no longer does, 2026-11-27: it shows at one
+// over their faces hides how they look as they speak; a line's large photo does not keep clear: it shows at one
 // size on every line). The layer measures the stage: where the highest head begins and where the lowest face ends (the
 // standing pictures are drawn from near their top edge, the chin about a fifth down), and where the dialogue window
 // begins. The card goes between the faces and the window when there is room enough there (alone or with others:

@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // 『最後の晩餐』（旧食堂）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
-// 観光案内、通常戦と、道中交流。
+// 観光案内、通常戦と、出会いの場面。
 
 ::: observation milano_last_supper
 name: The Last Supper
@@ -189,7 +189,7 @@ Maybe three seconds is fine as it is.
 The brother and sister turned the far corner. Just as they went around it, the brother raised his hand. This time, you both waved back without deciding what it meant.
 -> END
 
-// 道中交流「広場の無声映画」（knot の名前 mi_milano_supper_pantomime が交流のID）。
+// 出会いの場面「広場の無声映画」（knot の名前 mi_milano_supper_pantomime が場面のID）。
 // 『最後の晩餐』の訪問の本筋の後（# priority: +1）：バトルの結果を閉じた後（この場所にデートはないので、いつもバトルの直後）。条件はない。どの選択肢でも完了する。
 // バトルの最後に角を曲がった兄妹に、その先でまた会う。声を休める兄が、身振りで夕食を頼む。
 // 絵の人物が手と顔の向きで反応を伝えることは scenes/catalog.json の出典（館の解説）。

@@ -321,7 +321,6 @@ At the end of the line heading to the bus, Faiz walked along hugging his noteboo
 # background: gt_bg_delhi_red_fort
 # ambience: gt_amb_street_traffic
 # speaker: narrator
-# leave: enemy
 The Red Fort, after dark. You couldn't stop thinking about the first line of Kamla's list, and you were back in front of the Red Fort gate.
 # speaker: narrator
 # item_out: gt_delhi_kamla_memo 1

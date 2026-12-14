@@ -360,7 +360,6 @@ wrong: 1858年1月、最後のムガル皇帝バハードゥル・シャー・�
 # background: gt_bg_delhi_red_fort
 # ambience: gt_amb_street_traffic
 # speaker: narrator
-# leave: enemy
 赤い城、暗くなってから。カムラの一覧の一行目が気になって、二人はもう一度、レッド・フォートの城門の前に来ていた。
 # speaker: narrator
 # item_out: gt_delhi_kamla_memo 1

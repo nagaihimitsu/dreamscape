@@ -41,7 +41,7 @@
 
 観察・手がかり・人物・品物などの項目は、台本の登録の欄（`::: <種類> <ID>` から `:::` まで）に書いています（[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-2）。場面のある項目は、その場面の knot のすぐ上に、場面のない項目（人物・品物・言葉など）は `cities/mihon/mihon.ink` に置いています。欄に書けない項目（英語の名前・出典・位置・推理クイズの資料の組みなど）は、データファイルの `catalogs` に、カタログの種類の名前で入っていて、同じIDの欄と合わせて1つの項目になります。都市の項目は都市のデータファイル `cities/mihon/mihon.data.json` に、どの都市にも属さないもの（画像台帳・背景・名前付きの条件・絵など）は旅行編のデータファイル `journey.data.json` にあります（4c-1）。この文書でカタログの名前（`tourism/catalog.json`・`progression/story.json` など）を書いた所は、そのカタログの項目のことで、欄に書いたものも含みます。都市（`city`）・地点と経路（`travel`）・宿の設定（`travelSettings`）・交通判断台帳（`transit`）・クイズの問題の出典（`sources`）は、都市のデータファイル `cities/mihon/mihon.data.json` の欄です。
 
-画像は、旅行編全体のもの（リリの立ち絵）を `photos/` に、見本の街のもの（観光写真・アルバムの絵）を `cities/mihon/photos/` に置いています。サイトでのアドレスは、`assets/` の後に `photos/` の中と同じ道筋が続きます（`cities/mihon/photos/album/smp_album_market.webp` → `assets/album/smp_album_market.webp`。[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-4）。音・声・動画は `public/assets/` に置きます（見本にはありません）。
+画像は、旅行編全体のもの（リリの立ち絵）を `photos/` に、見本の街のもの（観光写真・アルバムの絵）を `cities/mihon/photos/` に置いています。サイトでのアドレスは、`assets/` の後に `photos/` の中と同じ道筋が続きます（`cities/mihon/photos/album/smp_album_market.webp` → `assets/album/smp_album_market.webp`。[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-4）。音・声・動画は `public/assets/` に置きます。見本には、朝市の案内の彼女の台詞1行の声（`public/assets/voice/smp_mihon_market_guide_001.mp3`。下の「推理クイズB」）だけがあります。
 
 各Inkの冒頭の `//` コメントに、その種類の脚本の規則を書いています。場所のファイル（都市のフォルダ `cities/mihon/` の台本）は、1つの場所の場面を knot ごとに1本にまとめる形です（knot の名前が場面のIDで、knot の頭の札で、時点・順番・地図に出る条件・題・後の行き先・終えたときの効果を決める）。場面の始まり方は3つで、地図の出来事から行く（出来事と同じIDの場面）、時点（`# at:`）に置く、ほかの場面の `# then: <場面>` で続く、のどれかです。観光地を訪ねると観光地の場面が始まり、案内（頭の札のない knot）はその場面から `-> <knot> ->` で呼び、観察は `-> observe ->` で開きます。案内・観察・クイズの順は、その書く順です（2026-12-09、[場面を1つにする](../../../docs/17_ONE_SCENE.md)の段階3b）。見本の Ink は、登録の欄だけを書いた `cities/mihon/mihon.ink` のほかは、どれも場所のファイルです。
 
@@ -57,7 +57,9 @@
 
 朝市の観光地の場面で、パン屋のサラの「誰も時間を守らない」という断言に、資料を1枚示します（クイズ3問の、第1問の後）。朝市の地点には、写真札を選んだときの彼女のひと言（`heroineLinesJa`）も書いています。
 
-- ファイル：`cities/mihon/smp_mihon_market.ink`、`cities/mihon/photos/tourism/sample_trip/mihon_market.png`、`cities/mihon/photos/album/smp_album_market.webp`
+案内の彼女の台詞「わ、三時パンのいい匂い。……」には、台詞の声の札 `# voice: smp_mihon_market_guide_001` を付けています。声のファイル `public/assets/voice/smp_mihon_market_guide_001.mp3` は録音ではなく、見本のために作った約0.3秒の小さな音（440Hzの音、48kHz・モノラル・32kbpsのMP3、約1.5KB。`ffmpeg -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=0.3" -af "volume=0.1,afade=t=in:d=0.03,afade=t=out:st=0.25:d=0.05" -ac 1 -c:a libmp3lame -b:a 32k -map_metadata -1 -fflags +bitexact -flags:a +bitexact -id3v2_version 0 -write_id3v1 0` で作った）です。「オフラインで遊ぶ」のE2E（`tests/e2e/offline.spec.ts`）が、通信のないときにこの声のファイルにサービスワーカーが応えることを確かめます（インド編を使わないため。2026-12-12）。
+
+- ファイル：`cities/mihon/smp_mihon_market.ink`、`cities/mihon/photos/tourism/sample_trip/mihon_market.png`、`cities/mihon/photos/album/smp_album_market.webp`、`public/assets/voice/smp_mihon_market_guide_001.mp3`
 - 項目のID：`smp_mihon_special_b_market`、`mihon_market`、`smp_bg_mihon_market`、`smp_img_mihon_market`、`smp_obs_mihon_market_rain`、`smp_obs_mihon_market_timer`、`smp_obs_mihon_market_rows`、`smp_mihon_market_b_q1`、`smp_mihon_market_b_q2`、`smp_mihon_market_b_q3`
 
 ### 推理クイズC（証拠連結）
@@ -140,7 +142,7 @@
 
 ### SNS（旅の記録の「SNS」）
 
-旅の記録の「SNS」に届く投稿の例です（2026-11-26。[SNS の仕様](../../SNS_PLAN.md)）。デート「三時までの席」を遊ぶと、その最後の行で時計塔の写真がアルバムに入り、その夜（21時の夜の画面か、ホテルで休んだとき）に、ヒロインの投稿が届きます。投稿は都市のフォルダのファイル `cities/<都市ID>/posts.ink` の knot に書き、場面としては流れません。投稿には、リリのいいね（`# likes:`）と、リリのコメントとヒロインの返事があります。SNS に出られるのは立ち絵のある人だけなので（立ち絵のない人の投稿・コメント・いいねはビルドが止めます）、見本の街では仮の立ち絵のあるリリだけが書きます。リリは「時点の場面と品物」の人なので、その部分を外すと、リリのコメントといいねも消えます。
+旅の記録の「SNS」に届く投稿の例です（2026-11-26。[SNS の仕様](../../SNS_GUIDE.md)）。デート「三時までの席」を遊ぶと、その最後の行で時計塔の写真がアルバムに入り、その夜（21時の夜の画面か、ホテルで休んだとき）に、ヒロインの投稿が届きます。投稿は都市のフォルダのファイル `cities/<都市ID>/posts.ink` の knot に書き、場面としては流れません。投稿には、リリのいいね（`# likes:`）と、リリのコメントとヒロインの返事があります。SNS に出られるのは立ち絵のある人だけなので（立ち絵のない人の投稿・コメント・いいねはビルドが止めます）、見本の街では仮の立ち絵のあるリリだけが書きます。リリは「時点の場面と品物」の人なので、その部分を外すと、リリのコメントといいねも消えます。
 
 - ファイル：`cities/mihon/posts.ink`
 - 項目のID：`smp_post_mihon_three_seats`

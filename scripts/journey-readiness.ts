@@ -146,7 +146,7 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
             problem(eventIssues, "quiz_scene_missing", `観光地の場面が未登録: ${event.id}`);
           const asset = input.tourism.assets.find((item) => item.id === landmark.imageAssetId);
           if (!asset || asset.isPlaceholder || !input.assetExists(asset.path)) problem(eventIssues, "observation_image_missing", `観察用画像が未完成: ${event.placeId}`);
-          // The observation's further photos (observationImageAssetIds; 2026-11-30), each named.
+          // The observation's further photos (observationImageAssetIds), each named.
           for (const assetId of observationPhotoIds(landmark).slice(1)) {
             const more = input.tourism.assets.find((item) => item.id === assetId);
             if (!more || more.isPlaceholder || !input.assetExists(more.path))

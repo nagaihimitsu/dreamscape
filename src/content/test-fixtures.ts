@@ -23,13 +23,23 @@ import { knotOf, storyFileOf } from "./story-address";
  * The sample journey (SAMPLE_JOURNEY_DIRECTORY) lives outside content/ and journeys/ and is
  * never copied: a test that needs it copies the folder itself, to the place
  * its check is about.
+ *
+ * `journeys` names the journeys to copy (all of them when left out). A build of
+ * one journey takes a tenth of the time of all of them, so a test file that reads
+ * and changes only Milan copies only Milan (`{ journeys: ["milano"] }`).
  */
-export async function prepareContentFixture(fixture: string): Promise<void> {
+export async function prepareContentFixture(fixture: string, options: { journeys?: readonly string[] } = {}): Promise<void> {
   const root = path.resolve(".");
   const characterAssets = path.join(root, "public/assets/characters");
-  const journeyImages = new Set(servedFolders(root).map((folder) => folder.directory).filter((directory) => directory !== path.join(root, "public")));
+  const all = journeyFolderIds(root);
+  const unknown = options.journeys?.filter((journeyId) => !all.includes(journeyId)) ?? [];
+  if (unknown.length) throw new Error(`No journey ${unknown.join(", ")}`);
+  const journeyIds = options.journeys ? all.filter((journeyId) => options.journeys!.includes(journeyId)) : all;
+  const skipped = all.filter((journeyId) => !journeyIds.includes(journeyId)).map((journeyId) => journeyDirectory(root, journeyId));
+  const journeyImages = new Set(servedFolders(root).map((folder) => folder.directory)
+    .filter((directory) => directory !== path.join(root, "public") && !skipped.some((journey) => directory.startsWith(journey + path.sep))));
   // The shared content and each journey's content layer (journeys/<journeyId>/content/; not its drafts, tools or tests).
-  const layers = [path.join(root, "content"), ...journeyFolderIds(root).map((journeyId) => journeyDirectory(root, journeyId))];
+  const layers = [path.join(root, "content"), ...journeyIds.map((journeyId) => journeyDirectory(root, journeyId))];
   for (const layer of layers)
     await cp(layer, path.join(fixture, path.relative(root, layer)), { recursive: true, filter: (source) => !journeyImages.has(source) });
   for (const directory of journeyImages) await linkFiles(directory, path.join(fixture, path.relative(root, directory)));
@@ -41,6 +51,16 @@ export async function prepareContentFixture(fixture: string): Promise<void> {
   await linkFiles(characterAssets, path.join(fixture, path.relative(root, characterAssets)));
   // content:build reads what the delivered voices say (a voice recorded up to the player's name passes only with it).
   copyVoiceRecords(root, fixture);
+}
+
+/**
+ * Make `fixture` again (emptied first) with `options` (prepareContentFixture), for a test whose journeys differ from
+ * those of its file's fixture (Milan's only, as a rule).
+ */
+export async function remakeContentFixture(fixture: string, options: { journeys?: readonly string[] }): Promise<void> {
+  await rm(fixture, { recursive: true, force: true });
+  await mkdir(fixture, { recursive: true });
+  await prepareContentFixture(fixture, options);
 }
 
 /**

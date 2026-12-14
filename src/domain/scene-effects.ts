@@ -60,7 +60,7 @@ export function choiceDisplay(state: Readonly<GameState>, option: SceneOption | 
   if (!option) return { show: "open" };
   if (option.requires?.some((condition) => !meets(state, condition))) return { show: "hidden" };
   for (const item of [option.give?.item, option.use]) if (item && !holds(state, item)) return { show: "hidden" };
-  // An outfit the party has already (2026-11-26): it is never bought or given twice.
+  // An outfit the party has already: it is never bought or given twice.
   if (option.outfit && (state.outfits ?? []).includes(option.outfit)) return { show: "hidden" };
   const money = -(option.money ?? 0);
   // A choice that decides a # then: (2.3, 4.4) is read as it decides it: after its own tags (applyChoiceEffects decides it then),
@@ -96,7 +96,7 @@ const addFlags = (state: GameState, flags: readonly string[] | undefined): GameS
   const added = (flags ?? []).filter((flag) => !state.storyProgress.flags.includes(flag));
   return added.length ? { ...state, storyProgress: { ...state.storyProgress, flags: [...state.storyProgress.flags, ...added] } } : state;
 };
-/** `# clue:` / `# on_done: clue` (2026-11-18): the clues heard, recorded in 手がかり帳 once (a clue found already stays as it is). */
+/** `# clue:` / `# on_done: clue`: the clues heard, recorded in 手がかり帳 once (a clue found already stays as it is). */
 const addClues = (state: GameState, clues: readonly string[] | undefined): GameState => {
   const added = [...new Set(clues ?? [])].filter((id) => !state.discoveredClueIds.includes(id));
   return added.length ? { ...state, discoveredClueIds: [...state.discoveredClueIds, ...added] } : state;
@@ -127,7 +127,7 @@ function applyChoiceTags(state: GameState, option: SceneOption, sceneId = ""): G
   next = addRelationship(next, option.rel);
   next = addFlags(next, option.set);
   next = addClues(next, option.clues);
-  // `# outfit:` (2026-11-26): the party's for the rest of the journey, as one bought at the shop; its 旅の図鑑 terms come with it.
+  // `# outfit:`: the party's for the rest of the journey, as one bought at the shop; its 旅の図鑑 terms come with it.
   if (option.outfit) {
     const outfit = getOutfit(option.outfit);
     if (!outfit || (next.outfits ?? []).includes(outfit.id)) throw new Error("服の記録が一致しません。");
@@ -135,7 +135,7 @@ function applyChoiceTags(state: GameState, option: SceneOption, sceneId = ""): G
   }
   const memories = (option.memory ?? []).filter((id) => !next.memories.includes(id));
   if (memories.length) next = { ...next, memories: [...next.memories, ...memories] };
-  // `# item:` (2026-11-27): as a scene's # on_done: item, an item recorded already (held, given, used, left behind) stays as it is.
+  // `# item:`: as a scene's # on_done: item, an item recorded already (held, given, used, left behind) stays as it is.
   for (const item of option.items ?? []) if (!(item in next.inventory)) next = { ...next, inventory: { ...next.inventory, [item]: "held" } };
   for (const [item, status] of [[option.give?.item, "gifted"], [option.use, "used"]] as const) {
     if (!item) continue;

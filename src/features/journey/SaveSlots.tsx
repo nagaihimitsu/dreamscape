@@ -10,7 +10,7 @@ import { economyLevelLabel } from "../../domain/difficulty";
 import "./save-slots.css";
 import { t } from "../../i18n";
 
-/** What a slot's row says of it (relationship values are never shown): with a save, its difficulty too (2026-11-19). */
+/** What a slot's row says of it (relationship values are never shown): with a save, its difficulty too. */
 function slotLine(summary: SlotSummary): { title: string; detail: string; difficulty?: string } {
   switch (summary.status) {
     case "empty": return { title: t("空き"), detail: t("まだ使っていません") };
@@ -83,7 +83,7 @@ export type SaveLoadMode = "save" | "load";
 export function SaveLoadDialog({ readSlots, current, autoSave, debug = false, notice, onSave, onLoad, onDelete, more, onClose }: {
   readSlots: () => SlotSummary[]; current: SaveSlot;
   /**
-   * 「ゲームの進行を自動保存する」 (moved here from ゲームの設定 on 2026-11-20): whether it is on, whether the setting can be
+   * 「ゲームの進行を自動保存する」: whether it is on, whether the setting can be
    * changed (the display settings could be read), and while it is on, when it last saved (journey-hud-text's autoSaveLine).
    */
   autoSave: { on: boolean; disabled: boolean; savedLine: string | null; onChange: (on: boolean) => void };
@@ -91,10 +91,10 @@ export function SaveLoadDialog({ readSlots, current, autoSave, debug = false, no
   /** Why turning automatic saving on or 保存データの消去 could not go on (said here, where it was asked). */
   notice?: { text: string; at: "autosave" | "delete" } | null;
   onSave: (slot: SaveSlot) => void; onLoad: (slot: SaveSlot) => void;
-  /** 「保存データの消去」 of the slot played (moved here from ゲームの設定 on 2026-11-20): its confirmation opens over this dialog. */
+  /** 「保存データの消去」 of the slot played: its confirmation opens over this dialog. */
   onDelete: () => void;
   /**
-   * The rest of the saved data, under 保存データの消去 (moved here from ゲームの設定 on 2026-11-20): オフラインで遊ぶ, 古い
+   * The rest of the saved data, under 保存データの消去: オフラインで遊ぶ, 古い
    * 保存データの整理 and the switch of journeys (each journey has slots of its own). What they open stacks over this dialog.
    */
   more?: ReactNode;

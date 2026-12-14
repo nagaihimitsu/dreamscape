@@ -39,7 +39,7 @@ export interface TagContext {
   miniGamePhotos?: Readonly<Record<string, string>>;
 }
 
-/** The speakers every line may name; any other `# speaker:` names a person of progression/story.json people (2026-11-11). */
+/** The speakers every line may name; any other `# speaker:` names a person of progression/story.json people. */
 export const RESERVED_SPEAKERS = ["narrator", "heroine", "player", "enemy"] as const;
 
 export interface StoryTags {
@@ -51,7 +51,7 @@ export interface StoryTags {
   reactions?: Partial<Record<ReactionTarget, DialogueReaction>>;
   optionId?: string;
   translationJa?: string;
-  /** `# ja:` (2026-11-30): the Japanese of a line the English version says in English (scripts/english.ts adds it). */
+  /** `# ja:`: the Japanese of a line the English version says in English (scripts/english.ts adds it). */
   japanese?: string;
   /** `# local_word: <id>`: the words of the country the line teaches (learned when it is shown in normal play). */
   localWordIds?: string[];
@@ -71,9 +71,9 @@ export interface StoryTags {
   call?: StoryCall;
   /** `# pause:`, `# shake:`, `# size:`, `# em:` and `# em_shake:`: how the line is shown (presentation only). */
   delivery?: LineDelivery;
-  /** `# photo:` with its `# photo_caption:`: the photo the line puts in the album (2026-11-11). */
+  /** `# photo:` with its `# photo_caption:`: the photo the line puts in the album. */
   photo?: StoryPhoto;
-  /** `# recall: <imageId>`: an album image shown faintly behind the line (scene tags, 2026-11-11; not put in the album). */
+  /** `# recall: <imageId>`: an album image shown faintly behind the line (scene tags; not put in the album). */
   recall?: string;
   /** `# phone: received` / `# phone: sent`: the line as a message on a phone's screen. */
   phone?: PhoneSide;
@@ -96,13 +96,13 @@ export interface StoryTags {
    */
   remembered?: true;
   /**
-   * `# unnamed` (2026-11-27; no value): the line's speaker, a person, has not given their name yet: the plate shows their
+   * `# unnamed` (no value): the line's speaker, a person, has not given their name yet: the plate shows their
    * call (`callJa` of progression/story.json people) instead. Written with its `# speaker: <person ID>`.
    */
   unnamed?: true;
   /** `# leave: <who>` (one tag per figure): who goes off the scene's stage at this line (src/components/scene-stage.ts). */
   leave?: string[];
-  /** `# together: <who> <who> [<who>]` (2026-11-15, three 2026-11-20): the two or three who stand opposite the heroine from this line (src/components/scene-stage.ts). */
+  /** `# together: <who> <who> [<who>]`: the two or three who stand opposite the heroine from this line (src/components/scene-stage.ts). */
   together?: string[];
   /** `# voice: <ID>`: the recording of the line, a journey's public/assets/voice/<ID>.mp3 (the line it is written on only). */
   voiceId?: string;
@@ -117,9 +117,9 @@ export interface StoryTags {
   itemShow?: string;
   /** `# item_out: <item ID> [<n>]`: the item taken out, its lines on a card while the line is on screen (the line it is written on only). */
   itemOut?: ItemOutTag;
-  /** `# weather: <kind>` / `# weather: stop`: the scene's weather from this line on (frame-reader.ts keeps it to the scene's end). */
-  weather?: WeatherKind | typeof WEATHER_STOP;
-  /** `# tint: off` / `# tint: on`: the colour of the time of day over the scene's picture, off or back on from this line. */
+  /** `# weather: <kind>`: the scene's weather from this line on (frame-reader.ts keeps it to the scene's end). */
+  weather?: WeatherKind;
+  /** `# tint: off`: no colour of the time of day over the scene's picture from this line on. */
   tint?: TintSwitch;
   /** `# ambience: <ID>` / `# ambience: stop` / `# ambience: default`: the scene's ambience from this line on (as `# bgm:`). */
   ambience?: string;
@@ -129,15 +129,13 @@ export interface StoryTags {
 
 /**
  * The scene's atmosphere tags (2026-11-13 user decision), presentation only, each from its line to the scene's end
- * (frame-reader.ts): `# weather:` a light layer of rain, drifting dust, floating colour powder or falling petals over the
- * scene's picture (`stop` ends it), `# tint:` the colour of the time of day over the picture (`off` for a picture that
- * already shows its own evening or night, `on` again), `# ambience:` the sound of the place under the music
- * (src/content/ambience.ts; `stop` silence, `default` the place's own again).
+ * (frame-reader.ts): `# weather:` a light layer of drifting dust or falling petals over the scene's picture, `# tint: off`
+ * no colour of the time of day over the picture (for a picture that already shows its own evening or night), `# ambience:`
+ * the sound of the place under the music (src/content/ambience.ts; `stop` silence, `default` the place's own again).
  */
-export const WEATHER_KINDS = ["rain", "dust", "colors", "petals"] as const;
+export const WEATHER_KINDS = ["dust", "petals"] as const;
 export type WeatherKind = (typeof WEATHER_KINDS)[number];
-export const WEATHER_STOP = "stop";
-export const TINT_SWITCHES = ["off", "on"] as const;
+export const TINT_SWITCHES = ["off"] as const;
 export type TintSwitch = (typeof TINT_SWITCHES)[number];
 /** An item's ID as `# item_show:` names it (content:build checks that the item exists in the story's journey). */
 export const ITEM_ID = /^[a-z][a-z0-9_]*$/u;
@@ -193,10 +191,10 @@ export type CutInKind = (typeof CUTIN_KINDS)[number];
 export const REMEMBERED_TAG = "remembered";
 
 /**
- * `# unnamed` (2026-11-27), written alone like `# remembered`: the line's speaker has not given their name yet, so their
+ * `# unnamed`, written alone like `# remembered`: the line's speaker has not given their name yet, so their
  * plate (and the conversation log) shows what the lines call them (`callJa`: 老人, 宿の娘) instead of their name. One
- * person keeps one ID before and after their name comes out (2026-11-27: a person was once declared twice, under the call
- * and under the name). It goes with the line's own `# speaker: <person ID>`, to the next `# speaker:`; the person needs a
+ * person keeps one ID before and after their name comes out (never declared twice, under the call and under the
+ * name). It goes with the line's own `# speaker: <person ID>`, to the next `# speaker:`; the person needs a
  * `callJa`. Not with `# cutin: name` (that line shows the name).
  */
 export const UNNAMED_TAG = "unnamed";
@@ -209,7 +207,7 @@ export const UNNAMED_TAG = "unnamed";
 export const LEAVE_WHO = ["heroine", "enemy"] as const;
 
 /**
- * `# together: <who> <who> [<who>]` (2026-11-15 user decision; three 2026-11-20): from its line, two or three people
+ * `# together: <who> <who> [<who>]` (2026-11-15 user decision): from its line, two or three people
  * stand opposite the heroine instead of one (src/components/scene-stage.ts). Each is the scene's `enemy` or a person of
  * progression/story.json people, all different, separated by a space. Whether each has a figure there is content:build's
  * walk's check (scene-walk.ts).
@@ -255,7 +253,7 @@ function readSceneTag(key: SceneTagKey, value: string, result: StoryTags): void 
  * The photo a line takes into the album when it is read (src/domain/album.ts): `# photo: <imageId>`, an album image
  * (the author's illustration at a journey's photos/album/<imageId>.<ext>, album-images.ts; never credited),
  * with an optional `# photo_caption: <text>` among the same line's tags. The picture shows large over the scene while
- * the line is on screen (LineStage's PhotoShowLayer; the default since 2026-11-25, `# photo_show: large` says the same);
+ * the line is on screen (LineStage's PhotoShowLayer; the default, `# photo_show: large` says the same);
  * `# photo_show: small` keeps it to the small card under the header, the writer's choice for a line that should not
  * stop the reading.
  */
@@ -274,8 +272,8 @@ export const photoShowsLarge = (photo: StoryPhoto | undefined): photo is StoryPh
  * How one line is shown, from its tags (presentation only; never the story or the game state):
  * `# pause: 600` waits that many milliseconds before its text starts (a tap shows it at once),
  * `# shake: window` shakes the dialogue window once, `# shake` (or `# shake: small`, `# shake: large`) the scene itself
- * once (its picture and its people; 2026-11-13), `# size: large` shows its text larger, `# em: <語>` shows the first <語>
- * of its text emphasised and `# em_shake: <語>` makes the first <語> tremble (2026-11-13; content:build checks that the
+ * once (its picture and its people), `# size: large` shows its text larger, `# em: <語>` shows the first <語>
+ * of its text emphasised and `# em_shake: <語>` makes the first <語> tremble (content:build checks that the
  * line's text has the word: scripts/line-emphasis.ts).
  */
 export interface LineDelivery {
@@ -286,8 +284,8 @@ export interface LineDelivery {
   em?: string;
   emShake?: string;
 }
-/** How hard a line's scene shake is: `# shake: small`, `# shake` alone (`normal`), `# shake: large`. */
-export const SCENE_SHAKE_SIZES = ["small", "normal", "large"] as const;
+/** How hard a line's scene shake is: `# shake: small`, `# shake` alone (`normal`). */
+export const SCENE_SHAKE_SIZES = ["small", "normal"] as const;
 export type SceneShakeSize = (typeof SCENE_SHAKE_SIZES)[number];
 /** The pause a line may take before its text starts (milliseconds). */
 export const LINE_PAUSE_MS = { min: 100, max: 3000 } as const;
@@ -307,8 +305,8 @@ function readDelivery(key: "pause" | "shake" | "size", value: string, delivery: 
       if (delivery.shake) throw new Error("Duplicate shake tag");
       return { ...delivery, shake: true };
     }
-    const size = value === "" ? "normal" : value === "small" || value === "large" ? value : undefined;
-    if (!size) throw new Error(`Invalid shake tag: ${value} (write # shake, # shake: small, # shake: large or # shake: window)`);
+    const size = value === "" ? "normal" : value === "small" ? value : undefined;
+    if (!size) throw new Error(`Invalid shake tag: ${value} (write # shake, # shake: small or # shake: window)`);
     if (delivery.sceneShake) throw new Error("Duplicate shake tag");
     return { ...delivery, sceneShake: size };
   }
@@ -370,19 +368,19 @@ export function parseStoryTags(
   for (const tag of tags) {
     const bare = tag.trim();
     if (bare === "later" || bare === "withhold") continue;
-    // `# remembered` alone (2026-11-16): checked with the line's speaker after the loop.
+    // `# remembered` alone: checked with the line's speaker after the loop.
     if (bare === REMEMBERED_TAG) {
       if (result.remembered) throw new Error("1つの行に # remembered が2つあります。1つにしてください（Duplicate remembered tag）。");
       result.remembered = true;
       continue;
     }
-    // `# unnamed` alone (2026-11-27): checked with the line's speaker after the loop.
+    // `# unnamed` alone: checked with the line's speaker after the loop.
     if (bare === UNNAMED_TAG) {
       if (result.unnamed) throw new Error("1つの行に # unnamed が2つあります。1つにしてください（Duplicate unnamed tag）。");
       result.unnamed = true;
       continue;
     }
-    // `# shake` alone: the scene's shake (2026-11-13).
+    // `# shake` alone: the scene's shake.
     if (bare === "shake") {
       result.delivery = readDelivery("shake", "", result.delivery ?? {});
       continue;
@@ -517,7 +515,7 @@ export function parseStoryTags(
       if (show !== undefined) throw new Error("Duplicate photo_show tag");
       show = value as PhotoShow;
     } else if (key === "photo_with") {
-      // The people the line's photo shows (the SNS's person pages; 2026-11-26): read with the photo by content:build
+      // The people the line's photo shows (the SNS's person pages): read with the photo by content:build
       // (scripts/sns-posts.ts photoWithOf), which keeps it to the source line of its # photo:. Nothing on screen.
       for (const personId of value.split(/\s+/u))
         if (!/^[a-z][a-z0-9_]*$/u.test(personId) || (context.personIds && !context.personIds.includes(personId)))
@@ -557,12 +555,12 @@ export function parseStoryTags(
       if (result.itemOut) throw new Error("Duplicate item_out tag");
       result.itemOut = out;
     } else if (key === "weather") {
-      if (!(WEATHER_KINDS as readonly string[]).includes(value) && value !== WEATHER_STOP)
-        throw new Error(`Invalid weather tag: ${value} (write ${[...WEATHER_KINDS, WEATHER_STOP].map((item) => `# weather: ${item}`).join(", ")})`);
+      if (!(WEATHER_KINDS as readonly string[]).includes(value))
+        throw new Error(`Invalid weather tag: ${value} (write ${WEATHER_KINDS.map((item) => `# weather: ${item}`).join(", ")})`);
       if (result.weather) throw new Error("Duplicate weather tag");
-      result.weather = value as WeatherKind | typeof WEATHER_STOP;
+      result.weather = value as WeatherKind;
     } else if (key === "tint") {
-      if (!(TINT_SWITCHES as readonly string[]).includes(value)) throw new Error(`Invalid tint tag: ${value} (write # tint: off or # tint: on)`);
+      if (!(TINT_SWITCHES as readonly string[]).includes(value)) throw new Error(`Invalid tint tag: ${value} (write # tint: off)`);
       if (result.tint) throw new Error("Duplicate tint tag");
       result.tint = value as TintSwitch;
     } else if (key === "ambience") {
