@@ -85,8 +85,8 @@
 ## 6. 撮って確かめる
 
 - 場面は [Debug 起動 URL](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url) で直接開きます。URL の最後に `&shot=1` を足すと、Debug の帯と印が消えて、遊ぶ人と同じ見た目になります。
-  - デート：`?debug&shot=1&city=delhi&scene=date&target=gt_delhi_date_agrasen_baoli`（1人・3人・選択肢が続けて出る）
-  - クイズの会話：`?debug&shot=1&city=delhi&scene=battle&target=gt_delhi_main_jama_masjid_battle`（2人と3人、名乗りが出る）
+  - デート：`?debug&shot=1&scene=gt_delhi_date_agrasen_baoli`（1人・3人・選択肢が続けて出る）
+  - クイズの会話：`?debug&shot=1&scene=gt_delhi_main_jama_masjid_battle`（2人と3人、名乗りが出る）
 - 撮る大きさは 390×844 を基本に、320×568（低い画面）、1280×800（広い画面）、844×390（横向き）を1回ずつ見ます。全部の組み合わせは撮りません（[画面を作り直す進め方 4.3](UI_REDESIGN_GUIDE.md#43-測るのは決める前に一度)）。
 - ユーザーに見せる画像は、画素の密度を2倍にして撮ります（Playwright の `deviceScaleFactor: 2`）。自分で確かめるだけなら1倍で足ります。
 - 前と後は、同じ場面・同じ行で撮って横に並べます。前の画面は `git stash` で変更を外して撮れます（撮り終えたら `git stash pop`）。

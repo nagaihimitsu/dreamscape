@@ -147,7 +147,6 @@
 }
 .vn-window-body:has(> .next) .dialogue-next-mark { display: none; }
 .vn-dialogue .fine-print, .vn-dialogue .eyebrow { color: var(--vn-muted); }
-.vn-dialogue .paused { color: var(--vn-text); }
 .vn-dialogue h1 { font-size: var(--ds-text-heading); margin: var(--ds-space-1) 0 var(--ds-space-2); color: var(--vn-text); }
 
 /* The app supplies the visible play area; exceptionally long text remains

@@ -184,7 +184,7 @@ describe("two registered cities through the real game runtime", () => {
     expect(cityState.completedCityIds).toEqual(["milano", "test_city"]);
     expect(cityState.inventory.mi_milano_blue_pick).toBe("left_behind");
     expect(validateGameState(cityState)).toEqual(cityState);
-  }, 120_000);
+  });
 
   it("keeps the record of an item given away in Milan through the departure, and the next city's save still checks it", () => {
     // The pick received at the Duomo and given to Tino at the Castello, as Milan is played through (game functions; docs/07: use

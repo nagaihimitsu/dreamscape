@@ -15,12 +15,7 @@
       },
       "defaultCostume": "default_01",
       "defaultPose": "standing_01",
-      "variants": [
-        {
-          "emotion": "shy",
-          "imagePath": "assets/presentation/heroine_shy_placeholder.svg"
-        }
-      ],
+      "variants": [],
       "costumes": [
         {
           "id": "default_01",

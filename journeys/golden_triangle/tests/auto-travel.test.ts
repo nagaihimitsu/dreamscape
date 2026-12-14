@@ -80,7 +80,7 @@ describe("automatic city transition after the epilogue on the three-city chain, 
     expect(test_jaipur.inventory.test_delhi_item).toBe("left_behind");
     expect(saveGame(storage, test_jaipur, test_agra).ok).toBe(true);
     expect(loadGame(storage)).toEqual({ status: "loaded", state: test_jaipur });
-  }, 120_000);
+  });
 
   it("does not switch to an unfinished next city or leave the final city once its epilogue is read", () => {
     const test_delhi = clearCity(fixtureStart("test_delhi"));
@@ -97,18 +97,18 @@ describe("automatic city transition after the epilogue on the three-city chain, 
       expect(loadGame(storage)).toEqual({ status: "loaded", state });
       expect(validateGameState(state)).toEqual(state);
     }
-  }, 120_000);
+  });
 
   it("does not change Milan's completed-city behavior", () => {
     const milan = clearCity(createGame());
     expect(milan.currentCityId).toBe("milano");
     expect(advanceCompletedJourneyCity(milan, milan.revision)).toBe(milan);
-  }, 120_000);
+  });
 
   it("still clears the city after a zero-score finale", () => {
     const completed = clearCity(fixtureStart("test_jaipur"), { answer: wrongAnswer });
     expect(completed.doneSceneIds).toContain("test_jaipur_final_battle");
     expect(completed.completedCityIds).toContain("test_jaipur");
     expect(completed.activeScene).toBeNull();
-  }, 120_000);
+  });
 });

@@ -4,7 +4,7 @@ import type { DebugGameAccess } from "../app/app-storage";
 import { weekdayLabel } from "../app/journey-hud-text";
 import type { GameState } from "../domain/game";
 import { getGameWeekday, getTimePeriod } from "../domain/travel";
-import { clockText, debugClockPresets, debugDayRange, debugRomanceStages, debugTimeRange, parseClockText, type DebugRomanceStage, type DebugScene } from "./debug-query";
+import { clockText, debugClockPresets, debugDayRange, debugRomanceStages, debugTimeRange, parseClockText, type DebugRomanceStage } from "./debug-query";
 import { metPersonIds } from "../domain/met-people";
 import { DebugBudgetFields } from "../app/DebugBudget";
 import {
@@ -99,21 +99,22 @@ const [minMinute, maxMinute] = debugTimeRange;
 const [minDay, maxDay] = debugDayRange;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-/** What 場面の確認's clock is for, by scene: free time's clock, the rest at the hotel, or the start of any other scene (2026-11-16). */
-const clockWording: Record<"free" | "hotel" | "other", { legend: string; note: string }> = {
+/** What 場面の確認's clock is for: free time's clock, the rest at the hotel (a scene of 「休む」), or the start of any other scene (2026-11-16). */
+export type DebugClockUse = "free" | "hotel" | "other";
+const clockWording: Record<DebugClockUse, { legend: string; note: string }> = {
   free: { legend: "街歩きの日時", note: "空欄は旅の進行のまま（多くは1日目 9:00）。夜は18:00から。21:00にすると一日の終わり（夜の画面か、ホテルで「休む」）になります。" },
   hotel: { legend: "休む日時", note: "空欄は旅の進行のまま。夜（18:00から）に休むと、遊びと同じく、その夜の場面が先に流れます。" },
   other: { legend: "場面を始める日時", note: "空欄は旅の進行のまま（多くは1日目 9:00）。夜は18:00から。場面の中で時刻によって分かれる所（cond(\"time night\") など）を見るときに使います。" },
 };
 
 /** 場面の確認's clock of the scene to open: the quick choices, an exact time and the day; empty keeps the progress's own. */
-export function DebugClockFields({ scene, time, day, onChange }: {
-  scene: DebugScene;
+export function DebugClockFields({ use, time, day, onChange }: {
+  use: DebugClockUse;
   time: number | undefined;
   day: number | undefined;
   onChange: (clock: { time: number | undefined; day: number | undefined }) => void;
 }) {
-  const wording = clockWording[scene === "free" || scene === "hotel" ? scene : "other"];
+  const wording = clockWording[use];
   return <fieldset className="debug-clock" data-testid="debug-clock">
     <legend>{wording.legend}</legend>
     <ClockPresets minute={time} onChoose={(minute) => onChange({ time: minute, day })} />
