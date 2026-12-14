@@ -13529,7 +13529,7 @@
       {
         "id": "eg_cairo_main_great_sphinx_battle",
         "placeId": "cairo_great_sphinx",
-        "titleJa": "スフィンクスに代わって",
+        "titleJa": "半分の答え",
         "activityMinutes": 90,
         "admissionCost": 1400
       },
@@ -21766,34 +21766,6 @@
         "claimJa": "約40万点がシェクターの働きでケンブリッジ大学へ。"
       }
     ],
-    "eg_cairo_great_sphinx_nose": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Great Sphinx of Giza",
-        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ナポレオンの砲撃説は俗説（「Contrary to a popular myth」）。1737年のノルデンの絵で鼻がない。顔に棒かのみの跡が2か所。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Great Sphinx of Giza",
-        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "マクリーズィーは1378年のサーイム・アッ＝ダフルの偶像破壊とする。10世紀から壊れていたとする記述や、14世紀のマムルークのせいとする書き手もいる（原典は開いていない）。"
-      }
-    ],
-    "eg_cairo_great_sphinx_stele_reused": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Dream Stele",
-        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "石板は高さ3.6m・重さ15トンの花崗岩。カフラー王の葬祭殿の入口のまぐさ石の再利用で、裏の軸受けの穴が神殿の敷居のものと合う。1818年にカヴィリアが砂を払ったときに再発見。"
-      }
-    ],
     "eg_cairo_great_sphinx_aish": [
       {
         "publisher": "Wiktionary（英語版）",
@@ -21810,6 +21782,22 @@
         "checkedAt": "2026-12-07",
         "claimType": "documented_fact",
         "claimJa": "アエーシ・バラディはエジプトの伝統の平たいパンで、焼くと中が一つの大きなポケットになる。「eish はアラビア語で『命』の意」。古代エジプトの人々が焼いて食べた平たく丸いパンの今の姿。2026-12-07 に開いて確かめた（記事には、出典の一部が信頼できないかもしれないという注意書きがある）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Egyptian cuisine",
+        "url": "https://en.wikipedia.org/wiki/Egyptian_cuisine",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "エジプトのパン「アエーシ（ʕeːʃ）」は、「生きる」を意味するセム語の根 ʕ-y-š から来た言葉。ʿayš は、標準のアラビア語で「命、暮らし、生計」の意味も持ち、同じ言葉であることは、パンがエジプトの暮らしのまん中にあることを示す、と言い伝えられている。"
+      },
+      {
+        "publisher": "British Museum（学校向けのヒエログリフの手引き）",
+        "title": "Hieroglyphs guide",
+        "url": "https://eportfolios.capilanou.ca/judysnaydon/wp-content/uploads/sites/7204/2019/09/E-Handout-British-Museum-Hieroglyphs-Guide.pdf",
+        "checkedAt": "2026-12-13",
+        "claimType": "legend",
+        "claimJa": "空の女神ヌトは、毎夜（日の入りに）太陽を飲み込み、朝（夜明けに）産んだ（swallowed the sun every night and gave birth to it in the morning）。"
       }
     ],
     "eg_cairo_islamic_barbers_gate": [
@@ -22591,6 +22579,116 @@
         "claimType": "documented_fact",
         "claimJa": "ウェストカー・パピルスは、クフ王の宮廷で、息子たちが王を楽しませるために昔の王や魔術師の不思議な話を語る物語。今はベルリンのエジプト博物館にある（P. 3033）。三つ目の話はバウエフラー（Baufra）が語り、スネフェル王の退屈を、神官ジャジャエムアンクの舟遊びが晴らす。"
       }
+    ],
+    "eg_cairo_great_sphinx_dream": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Dream Stele",
+        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "夢の碑文は、トトメス4世が王になった最初の年（前1401年ごろ）に、大スフィンクスの前脚の間に立てた花崗岩の碑。高さ3.6m、重さ15トン。もとは、前脚の間に造った屋根のない小さな祠の奥の壁だった。1818年、カヴィリアの発掘で見つかった。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Dream Stele",
+        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "碑文（Mallet の英訳）：王子トトメスは狩りの途中、真昼に、この大いなる神の影で休み、日が天頂にある時に眠った。神は、父が息子に話すように「わたしはおまえの父、ホルエムアケト＝ケプリ＝ラー＝アトゥム」と名乗り、白い冠と赤い冠と地上の王国を約束して、「わたしは手足のどこも痛む。わたしの横たわる聖所の砂が、わたしに迫ってきた。わたしの望むことをしておくれ」と言う。王子は目を覚まし、言葉を胸にしまった。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Dream Stele",
+        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "砂を払えば王にするという約束から、トトメス4世は跡継ぎではなく、碑は王位を正しく見せるためだった、という見方がある。一方、神に選ばれて王になる話は第18王朝によくある型で、碑文を王位の正しさの手がかりにはできない、とする見方もある（Bryan 1991）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Sphinx of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "スフィンクスの鼻は、少なくとも10世紀から壊れていたと記録される（トトメス4世の時代より、ずっと後）。"
+      }
+    ],
+    "eg_cairo_great_sphinx_akhet": [
+      {
+        "publisher": "National Geographic（Kitson Jazynka、2018年5月29日）",
+        "title": "Cairo explorer's guide: Giza plateau pyramids",
+        "url": "https://www.nationalgeographic.com/travel/article/cairo-explorer-guide-giza-plateau-pyramids",
+        "checkedAt": "2026-12-13",
+        "claimType": "interpretation",
+        "claimJa": "考古学者の河江肖剰さんは夏至（6月21日ごろ）を勧める。二つのピラミッドの間に日が沈み、地平線を意味するヒエログリフ「アケト」の形になる、と話す。"
+      },
+      {
+        "publisher": "Archaeology（2020年3月24日）",
+        "title": "春分の夕日とスフィンクスの短報",
+        "url": "https://archaeology.org/news/2020/03/24/200325-egypt-equinox-sphinx/",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "エジプトの観光・考古省によれば、春分と秋分には、夕日がスフィンクスの右の肩に沈む。夏至には、クフ王とカフラー王のピラミッドの間に沈む。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Akhet (hieroglyph)",
+        "url": "https://en.wikipedia.org/wiki/Akhet_(hieroglyph)",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "アケト（Gardiner N27）は、山の上に太陽がある形のヒエログリフで、「地平線」と訳される。大ピラミッドのエジプトの名「アケト・クフ」にも、この言葉が入る。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "大ピラミッドの元の名は「アケト・クフ（クフの地平線）」。2013年に見つかったメレルの日誌にも、この名で何十回も出てくる。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Sphinx of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "新王国の時代、スフィンクスは太陽の神「ホルエムアケト（地平線のホルス）」と結びつけられた。アメンヘテプ2世は、造られてから千年ほど後に、スフィンクスの北東にホルエムアケトの神殿を建てた。"
+      },
+      {
+        "publisher": "AERA（Ancient Egypt Research Associates）",
+        "title": "Mapping the Sphinx",
+        "url": "https://aeraweb.org/?p=1079",
+        "checkedAt": "2026-12-13",
+        "claimType": "interpretation",
+        "claimJa": "春分と秋分には、夕日がスフィンクス神殿の軸の線の上に沈み、その線はカフラー王のピラミッドの南の側へ続く。造った人の意図は、神殿の内部が仕上がっていたら、という仮定の言い方で論じられる（わざと並べたかは、意見が分かれる）。"
+      }
+    ],
+    "eg_cairo_sphinx_papyrus_direction": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Egyptian hieroglyphs",
+        "url": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ヒエログリフは横の行にも縦の列にも書き、上にあるものが先。形が左右で違う字の向きが、読む順を示す。人や動物の字が左を向いていれば、ほとんどいつも左から右へ読み、右を向いていれば逆。"
+      },
+      {
+        "publisher": "Fitzwilliam Museum（学校向けの資料）",
+        "title": "Writing",
+        "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_writing.pdf",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "動物は文の始まりのほうを向く。絵の横の説明の字は、その人物のほうを向く。"
+      },
+      {
+        "publisher": "British Museum（学校向けのヒエログリフの手引き）",
+        "title": "Hieroglyphs guide",
+        "url": "https://eportfolios.capilanou.ca/judysnaydon/wp-content/uploads/sites/7204/2019/09/E-Handout-British-Museum-Hieroglyphs-Guide.pdf",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "動物や人は文の始まりを向く。文はどの向きにも読め、途中で向きが変わることもある（Text could be read in any direction, sometimes changing part way through）。"
+      }
     ]
   },
   "catalogs": {
@@ -22957,19 +23055,59 @@
           "sources": [
             {
               "publisher": "Wikipedia",
-              "title": "Papyrus",
-              "url": "https://en.wikipedia.org/wiki/Papyrus",
-              "checkedAt": "2026-11-29",
+              "title": "Egyptian uniliteral signs",
+              "url": "https://en.wikipedia.org/wiki/Egyptian_uniliteral_signs",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "パピルスは安い紙に替わって使われなくなり、1700年代の終わりにはエジプトで作られなくなっていた。観光の店で売る今の作り方は、1962年にエジプトの技師ハッサン・ラガブが、1872年にフランスから持ち帰られた株で作り直したもの。作り方は、茎の芯を細く切って並べ、直角にもう一層並べ、湿っているうちに叩いて一枚にし、押して乾かし、磨く（文化の調査 S52。WebFetch の要約で読んだ）。"
+              "claimJa": "一つの子音を表す字（一子音字）は24。フクロウは m、口は r、丸いパン（bun）は t、取っ手の付いた籠は k。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ヒエログリフは、ふつう母音を書かない。今の読み方では、発音のために子音の間に e を足す。人や動物の字の向いている側から読む。"
             },
             {
               "publisher": "Wikipedia",
               "title": "Cartouche",
               "url": "https://en.wikipedia.org/wiki/Cartouche",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "カルトゥーシュは王の名を囲む輪で、悪いものから守る意味があった。フランス兵が、鉄砲の紙の薬莢（カルトゥーシュ）に形が似ていると名付けた（文化の調査 S55。WebFetch の要約で読んだ）。"
+              "claimJa": "カルトゥーシュは、中の字が王の名であることを示す楕円の輪。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Shen ring",
+              "url": "https://en.wikipedia.org/wiki/Shen_ring",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "シェンの輪は、棒に結んだひもの輪をかたどった字で、永遠の守りを表す。細長く伸ばした形がカルトゥーシュになり、王の名を囲んで守った。"
+            },
+            {
+              "publisher": "Museo Egizio（トリノ・エジプト博物館）",
+              "title": "Papyrus Cat.1993「The Tale of Isis and the Name of Re」",
+              "url": "https://collezionepapiri.museoegizio.it/en-GB/document/185/",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "「イシスとラーの名の物語」は、トリノのパピルス Cat.1993 にある。新王国・第20王朝。蛇とサソリよけの呪文を集めた魔術のパピルスの中の一話で、病人を苦しむ神になぞらえて、同じように治る力を呼ぶ呪文として使われた。"
+            },
+            {
+              "publisher": "Museo Egizio（トリノ・エジプト博物館）",
+              "title": "Papyrus Cat.1993「The Tale of Isis and the Name of Re」",
+              "url": "https://collezionepapiri.museoegizio.it/en-GB/document/185/",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "イシスはラーの秘密の名を知ろうとし、年老いたラーの口から垂れたよだれで蛇を作る。蛇がラーを噛み、毒を治せるのはイシスだけ。ラーは、息子ホルスにだけ伝えるという条件で名を明かし、毒は消えた。"
+            },
+            {
+              "publisher": "Project Gutenberg",
+              "title": "E. A. Wallis Budge『Legends of the Gods』（1912年）「The Legend of Ra and Isis」",
+              "url": "https://www.gutenberg.org/cache/epub/9411/pg9411.txt",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "イシスはラーのよだれを土と練って蛇の形にし、ラーが毎日通る道に置いた。イシスは「名を教えてください。自分の名を言う者は生きるのだから（he who uttereth his own name shall live）」と言い、ラーは「朝はケプリ、昼はラー、夕べはアトゥム」と名乗るが、イシスは、その中にあなたの名はないと言う。ラーは「わたしの名は、わたしの体から彼女の体へ移る」と言って名を渡した。秘密の名そのものは書かれていない。"
             }
           ]
         },
@@ -23427,6 +23565,83 @@
           ]
         },
         {
+          "id": "eg_cairo_main_great_sphinx_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia（日本語版）",
+              "title": "横浜鎖港談判使節団",
+              "url": "https://ja.wikipedia.org/wiki/%E6%A8%AA%E6%B5%9C%E9%8E%96%E6%B8%AF%E8%AB%87%E5%88%A4%E4%BD%BF%E7%AF%80%E5%9B%A3",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "池田長発の使節団は、1864年2月6日（文久3年12月29日）にフランスの軍艦で日本を出て、スエズから陸路でカイロへ向かい、途中、ギザの三大ピラミッドとスフィンクスを見学した。記事に「スフィンクス像前での池田使節団（1864年）」の写真がある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Sphinx of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "スフィンクスは台地の岩盤から彫った一枚岩で、台地はピラミッドなどの石切り場でもあった。胴の中ほどは周りより柔らかい石灰岩で大きく崩れ、頭を彫った層は固い石灰岩で浸食に強い。太陽の信仰に従い、顔は日の昇る東を向く。記事の写真に「Members of the Second Japanese Embassy to Europe (1863) in front of the Sphinx, 1864」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sphinx",
+              "url": "https://en.wikipedia.org/wiki/Sphinx",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "ギリシアの神話では、スフィンクスはテーバイの入口で、通る者に「声は一つなのに、四本足にも、二本足にも、三本足にもなるものは何か」と問い、答えられない者を絞め殺して食べた。オイディプスは「人（赤ん坊は這い、大人は二本の足で歩き、年をとると杖をつく）」と答え、負けたスフィンクスは高い岩から身を投げた（アポロドーロス 3.5.8）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Dream Stele",
+              "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "夢の碑文（Mallet の英訳）：王子トトメスは戦車を走らせ、ライオンや砂漠の獲物を狩り、的を射ていた。真昼に神の影で休んで眠り、神はホルエムアケト＝ケプリ＝ラー＝アトゥムと名乗って、白い冠と赤い冠を約束した。英訳は、目を覚ました王子が町の家へ急ごうと言い、供え物の話をするところで、欠けながら終わる。"
+            },
+            {
+              "publisher": "Project Gutenberg",
+              "title": "E. A. Wallis Budge『Legends of the Gods』（1912年）「The Legend of Ra and Isis」",
+              "url": "https://www.gutenberg.org/cache/epub/9411/pg9411.txt",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "ラーとイシスの話の英訳で、ラーは自分を「朝はケプリ、昼はラー、夕べはアトゥム（I am Khepera in the morning, and Ra at the time of his culmination, and Temu in the evening）」と名乗る。"
+            },
+            {
+              "publisher": "British Museum（学校向けのヒエログリフの手引き）",
+              "title": "Hieroglyphs guide",
+              "url": "https://eportfolios.capilanou.ca/judysnaydon/wp-content/uploads/sites/7204/2019/09/E-Handout-British-Museum-Hieroglyphs-Guide.pdf",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "空の女神ヌトは、毎夜（日の入りに）太陽を飲み込み、朝（夜明けに）産んだ。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Akhet (hieroglyph)",
+              "url": "https://en.wikipedia.org/wiki/Akhet_(hieroglyph)",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "アケトは、山の上に太陽がある形のヒエログリフで、「地平線」と訳される。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Egyptian cuisine",
+              "url": "https://en.wikipedia.org/wiki/Egyptian_cuisine",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "エジプトのパン「アエーシ（ʕeːʃ）」は、「生きる」の根 ʕ-y-š から来た言葉で、ʿayš は「命、暮らし」の意味も持つ。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Eish shamsi",
+              "url": "https://en.wikipedia.org/wiki/Eish_shamsi",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "アエーシ・シャムシ（عيش شمسي）は、エジプトの小麦の厚いパン。上エジプトではアエーシ・バラディに代わる土地の主食。名は「太陽のパン」の意味で、生地を日なたで膨らませる習わしから来たと考えられている。"
+            }
+          ]
+        },
+        {
           "id": "eg_cairo_saqqara_serdab",
           "sources": [
             {
@@ -23854,6 +24069,14 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "顔には鼻の付け根と鼻の下に、長い棒かのみを打ち込んだ跡がある（鼻はわざと壊された）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Sphinx of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ナポレオンの兵の砲撃で鼻が落ちたという話は、いちばん広まった言い伝え（俗説）。少なくとも10世紀から壊れていたと記録され、1737年のノルデンの絵に、もう鼻はない。"
             }
           ]
         },
@@ -23875,6 +24098,14 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "胴の中ほどは周りより柔らかい石灰岩でできていて大きく崩れた。頭を彫った層は固い石灰岩なので浸食に強い。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Sphinx of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "スフィンクスは台地の岩盤から彫った一枚岩の像。この台地は、ピラミッドなどの石を切り出す場所でもあった。"
             }
           ]
         },
@@ -24503,6 +24734,14 @@
               "checkedAt": "2026-12-07",
               "claimType": "documented_fact",
               "claimJa": "アエーシ・バラディはエジプトの伝統の平たいパンで、焼くと中が一つの大きなポケットになる。「eish はアラビア語で『命』の意」。古代エジプトの人々が焼いて食べた平たく丸いパンの今の姿。2026-12-07 に開いて確かめた（記事には、出典の一部が信頼できないかもしれないという注意書きがある）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Egyptian cuisine",
+              "url": "https://en.wikipedia.org/wiki/Egyptian_cuisine",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "アエーシ（ʕeːʃ）は「生きる」の根 ʕ-y-š から来た言葉。ʿayš は「命、暮らし」の意味も持つ。"
             }
           ]
         },
