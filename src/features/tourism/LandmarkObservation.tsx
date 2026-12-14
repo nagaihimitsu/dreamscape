@@ -83,7 +83,7 @@ function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, onProce
   return (
     <>
       {photo.isPlaceholder && (
-        <p className="image-placeholder-note">
+        <p className="ds-note image-placeholder-note">
           {t("仮画像です。実物の細部を再現した資料ではありません。")}
         </p>
       )}
@@ -112,7 +112,7 @@ function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, onProce
         {/* On a phone held upright, a sheet over the lower part of the observation (tourism.css): its heading and
             「説明を閉じる」 at its top, the explanation readable at once. */}
         {selected && detailOpen && (
-          <article ref={detailRef} className="discovery-detail observation-detail" data-testid="discovery-detail" aria-live="polite">
+          <article ref={detailRef} className="ds-note discovery-detail observation-detail" data-testid="discovery-detail" aria-live="polite">
             <span className="sr-only">{t("手がかり帳に記録しました。")}</span>
             {/* Found by this observation just now, whatever a scene may also give (heard: false). */}
             <ClueDetails clue={selected} heard={false} action={

@@ -26,7 +26,7 @@ export function ClueDetails({ clue, action, image, heard = isHeardClue(clue.id),
         {Array.from(
           new Set(clue.sources.map((source) => source.claimType)),
         ).map((type) => (
-          <span key={type} className="pill">
+          <span key={type} className="ds-chip is-dark">
             {claimLabels[type]}
           </span>
         ))}

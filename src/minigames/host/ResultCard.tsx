@@ -84,7 +84,7 @@ export function ResultCard({ label, rating, score, detail, face, line, retry, an
   const lineText = line && <p className="minigame-result-line">{line}</p>;
 
   // Low down the card is one card of the glass; high up its words and its buttons are a card each (host.css).
-  const glass = anchor === "top" ? "" : " ds-glass ds-card";
+  const glass = anchor === "top" ? "" : ` ds-glass ds-card${compact ? " is-tight" : ""}`;
   const part = anchor === "top" ? " ds-glass ds-card" : "";
   return (
     // A key held down from the play (its repeats) never presses the card's buttons.

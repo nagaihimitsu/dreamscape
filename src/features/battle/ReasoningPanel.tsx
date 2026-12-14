@@ -63,7 +63,7 @@ export function ReasoningPanel({
             ? t("相手の主張と食い違う証拠を1枚探しましょう。")
             : t("関連する2つの証拠を選びましょう。")}
         </p>
-        <div className="reasoning-claim">
+        <div className="ds-note reasoning-claim">
           <p className="fine-print">{view.claimantJa ? t("{name}の主張", { name: view.claimantJa }) : t("主張")}</p>
           <blockquote>{view.claimText}</blockquote>
         </div>

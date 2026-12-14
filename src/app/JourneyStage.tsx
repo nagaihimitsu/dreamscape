@@ -23,7 +23,7 @@ export function JourneyStage({ game, cityJa }: {
             ? t("{city} · 都市クリア", { city: cityJa })
             : story ? withNames(story.title!, game) : cityJa}
       </span>
-      <span>
+      <span className="ds-chip is-dark">
         {game.occasion?.kind === "arrive" && game.activeScene ? t("旅のはじまり")
           : game.occasion?.kind === "tour" && game.activeScene ? t("ツアーの移動")
           : isJourneyComplete(game) ? t("旅の思い出") : t("ふたりの街歩き")}

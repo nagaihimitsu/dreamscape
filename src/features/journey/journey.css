@@ -11,19 +11,8 @@
   color: var(--ds-ink);
   border-bottom: var(--ds-edge-thin) solid var(--ds-line);
 }
-.journey-stage span:last-child {
-  flex-shrink: 0;
-  padding: var(--ds-space-1) var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-dark-2);
-  color: var(--ds-on-dark);
-  font-weight: var(--ds-weight-bold);
-}
-@media (max-width: 480px) {
-  .journey-stage {
-    padding: var(--ds-space-2) var(--ds-space-6);
-  }
-}
+/* Where the journey is (「ふたりの街歩き」): the dark chip (.ds-chip.is-dark), kept whole. */
+.journey-stage .ds-chip { flex-shrink: 0; }
 
 .journey-selection { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-4) 0; font-size: var(--ds-text-small); }
 /* The caption's row when something sits beside it (the title's 「オフラインで遊ぶ」): the row keeps the caption's height, and

@@ -124,7 +124,7 @@ const DirectionPill = forwardRef<{ place: () => void }, { here: TravelPlace; pla
     }), [at]);
     const direction = isCurrent ? null : getDirection(here, place);
     // Its top is measured geometry (as the map's own marks), not a step of the room.
-    return <p ref={element} className={`place-card-direction${at?.side === "right" ? " is-right" : ""}`} style={at ? { top: at.top } : undefined}>
+    return <p ref={element} className={`ds-chip place-card-direction${at?.side === "right" ? " is-right" : ""}`} style={at ? { top: at.top } : undefined}>
       {direction ? t("現在地から{direction}", { direction: directionWord(direction) }) : t("現在地")}
     </p>;
   });

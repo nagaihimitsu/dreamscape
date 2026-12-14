@@ -64,11 +64,11 @@
   color: var(--ds-ink);
 }
 
-/* F20–F22: the remaining actions of the city, one pane of glass without a heading (.ds-glass.ds-pane.is-feathered). */
+/* F20–F22: the remaining actions of the city, one pane of glass without a heading, kept close
+   (.ds-glass.ds-pane.is-feathered.is-tight). */
 .free-time-extras {
   display: grid;
   gap: var(--ds-space-2);
-  padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-3);
 }
 /* A booked tour holds the departure (tour stage 2a): display only. */
 .free-time-tour-wait { margin: 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
@@ -77,7 +77,6 @@
 .app-shell.free-time-active { padding-bottom: 0; }
 
 /* 「画面の出典」's list of free time's photos (PhotoCredits.tsx's ScreenCredits). */
-.photo-credits-modal .modal-title-bar { margin-bottom: var(--ds-space-2); }
 .photo-credits-list { display: grid; gap: var(--ds-space-3); margin: var(--ds-space-2) 0 0; padding: 0; list-style: none; }
 /* The photo beside its name and what it shows; its credit, the changes and the links under both, across the row (in a
    column beside the photo, each long Latin word, 「2560×2224px」 or 「Wikimedia」, went down whole and left room at the

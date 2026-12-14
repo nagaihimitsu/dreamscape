@@ -207,9 +207,10 @@ Dreamscape の見た目（形・色・字・数値）の決まりの元になる
 | ガラス（質感だけ） | `.ds-glass` | 地 `--ds-glass-bg`（白88%）・曇り `--ds-glass-blur`・字 `--ds-ink`。上の面と線の地をガラスの値に向け直す（[ガラスの面](#ガラスの面)） |
 | 大きなガラスの面 | `.ds-pane` | 角 `large`（32px）・余白 `--ds-glass-padding`（16px）・影 `--ds-shadow`・縁なし |
 | 小さなガラスの札 | `.ds-card` | 角 `pane`（24px）・余白 12px 16px・影 `--ds-shadow`・縁なし |
+| 詰めた面・札 | `.ds-pane.is-tight`・`.ds-card.is-tight` | 余白だけ 8px 12px。≡メニューの一覧・その街ですることの欄・写真の札の案内・ミニゲームの説明の札・小さな結果の札。画面ごとに余白を書かない |
 | 知らせ | `.ds-toast` | 角 `pane`・余白 8px 16px・字 `body`（16px）・幅 `--ds-card-narrow` まで・影 `--ds-shadow`。始めに印のある知らせ（品物・写真の札）は `.has-mark` で始めの余白を 8px に |
 | 溶ける縁のガラスの面 | `.ds-pane.is-feathered` | スクロールしない面（街歩きの札・借りる乗り物・その街ですること・遊び方の案内）。ガラスを `::before` に描き、箱の外へ `--ds-glass-bleed` はみ出して `--ds-glass-mask` で場面へ溶ける。要素の地と影はなし |
-| ダイアログ | `.modal.ds-glass`（`Modal.tsx`） | ガラス・角 `large`・影 `--ds-shadow`・中の余白 16px（`--modal-pad-top`・`--modal-pad-inline`。スマホも同じ）・幅 `--ds-width-narrow`（560px）・高さの上限は画面の高さ−24px。周りに場面を12px以上残す |
+| ダイアログ | `.modal.ds-glass`（`Modal.tsx`） | ガラス・角 `large`・影 `--ds-shadow`・中の余白 16px（`--modal-pad-top`・`--modal-pad-inline`。スマホも同じ）・幅 `--ds-width-narrow`（560px）・高さの上限は画面の高さ−24px。周りに場面を12px以上残す。見出しの帯（`ModalTitle`）の下の間はどの窓も 8px（窓ごとに変えない） |
 | 広いダイアログ・画面いっぱいのダイアログ | `.modal.is-wide`・`.modal.is-full` | 広い：幅 `--ds-width`（680px。大きな地図・写真・手がかり帳）。いっぱい：画面の幅と高さ・余白なし・角なし（エンドロール・ミニゲーム集の遊ぶ画面） |
 | 行のあるダイアログ | `.modal.is-framed` | 見出しの帯・ひとりでスクロールする本文・足元の答えの行を縦に並べ、ダイアログ自身の余白はなし。各行が左右に 16px をとる（オフライン・古い保存データの整理・手がかり帳） |
 | 主ボタン（煙ったガラス） | `.primary` | 地 `--ds-action-fill`・角 `pane`・高さ `large`（56px）・余白 16px 24px・字 `body`。画面ごとに角や高さを変えない（旅の思い出の「次の旅へ」もオフラインの答えもこの形）。矢印だけの札（`.primary.arrow-only`）は矢印を右に置く |
@@ -224,6 +225,8 @@ Dreamscape の見た目（形・色・字・数値）の決まりの元になる
 | 切り替え（タブ） | `.ds-tab` | 明るい押す札の形・高さ `small`（44px）・字 `body` の太字。選んだ方（`aria-pressed`・`aria-selected`）は主ボタンと同じ煙ったガラス。セーブ・ロード、ノートのページ、旅の記録の「SNS・写真」 |
 | 一覧の行 | `.ds-row` | 地 `--ds-field`・縁 `--ds-edge-thin` の `--ds-field-edge`（灰色3）・角 `control`（16px）・余白 8px 12px・高さ `small`（2行の行は画面の側で `large`）。選んだ行（`aria-pressed`・`aria-current`）は選んだ地に `--ds-ink` の縁（`--ds-edge`）。セーブの枠・ミニゲーム集の行・旅の図鑑の札・街歩きの札の出来事の選択・旅の音楽室の曲と声・手がかり帳の「この証拠を選ぶ」（2026-12-13のユーザー判断「揃える」） |
 | 小さな札（チップ） | `.ds-chip`・`.ds-chip.is-dark` | 丸・字 `small`（12px）の太字・行の高さ `tight`・余白 4px 8px。明るい地と、写真や絵の上の煙ったガラス（曇り・`--ds-smoke-edge` と `--ds-shadow-small`）。場面の絵の札（`.scene-stamp`）・観察の写真の地名・写真札の印。移動・時の流れの札は演出の札としてこの部品にしない |
+| 面の中の札 | `.ds-note` | 選んだ地 `--ds-surface-chosen`・角 `control`（16px）・余白 8px 12px・字 `--ds-ink`。ガラスの面やダイアログの中に置く読む札：推理の主張・見つけた手がかりの説明・仮画像の断り・旅のSNSの彼女のメモ・古いデータの行。画面の側は外の間と並べ方だけ |
+| まだ何もない一行 | `.ds-empty` | 字 `body`（16px）・行の高さ `body`・字 `--ds-ink`・上下 8px。ノートの各ページの「まだ〜ありません」（手がかり帳・旅のことば・旅の展示室・アルバム・旅のSNS） |
 | 入力欄・選ぶ欄 | `.ds-field` | 地 `--ds-field`・縁 `--ds-edge-thin` の `--ds-field-edge`・角 `control`・高さ `--ds-press`（48px）・余白 8px 16px・字 `body`。名前・難しさ・手がかり帳の手がかりの選択・旅行編の選択（右に ⌄ の余白をとる） |
 
 ## 見出しの字の収め方

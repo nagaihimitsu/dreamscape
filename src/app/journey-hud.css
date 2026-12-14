@@ -209,9 +209,8 @@
   max-height: calc(100dvh - var(--hud-h) - var(--ds-space-2));
   overflow-y: auto;
   overscroll-behavior: contain;
-  /* A card of the glass over the scene (.ds-glass.ds-card; 2026-11-25 user decision: every screen in the one immersive look), its items
-     kept close as a list's. */
-  padding: var(--ds-space-2);
+  /* A card of the glass over the scene, kept close (.ds-glass.ds-card.is-tight; 2026-11-25 user decision: every screen in
+     the one immersive look). */
   animation: hud-menu-in var(--motion-short) var(--ease-out);
 }
 .hud-menu-panel[hidden] { display: none; }

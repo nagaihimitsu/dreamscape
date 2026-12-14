@@ -17,7 +17,6 @@
   background: transparent;
   color: inherit;
 }
-.sns-empty { margin: var(--ds-space-2) 0; color: var(--ds-ink-muted); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 
 /* A face: the person's icon in a round frame with a white ring; the portrait's face frame fills it (CharacterFace). */
 .sns-face {
@@ -271,7 +270,7 @@
 .sns-profile-text { min-width: 0; }
 .sns-profile .sns-page-title { margin: var(--ds-space-1) 0 var(--ds-space-1); font-size: var(--ds-text-heading); }
 .sns-intro { display: flex; flex-direction: column; font-size: var(--ds-text-body); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
-.sns-note { margin: var(--ds-space-4) 0 var(--ds-space-1); padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-2); border-radius: var(--ds-radius-control); background: var(--ds-surface-chosen); color: var(--ds-ink); }
+.sns-note { margin: var(--ds-space-4) 0 var(--ds-space-1); }
 .sns-note-head { display: flex; align-items: center; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-1); color: var(--ds-ink-muted); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-tight); }
 .sns-note-text { font-family: var(--ds-font-sans); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 /* Their photos (3 to a row) and the photos they are in (5 to a row): close squares, their reduced copies. */

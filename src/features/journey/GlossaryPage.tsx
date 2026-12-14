@@ -32,7 +32,7 @@ export function GlossaryPage({ journeyId, met, newIds, revealAll = false }: {
         <span aria-hidden="true">{glossaryProgress(book)}</span><span className="sr-only">{glossaryProgressSpoken(book)}</span>
       </p>
       {revealAll && <p className="fine-print glossary-debug-note">{t("Debug：まだ出会っていない言葉も「未入手」の印を付けて出しています。")}</p>}
-      {book.met === 0 && !revealAll && <p className="glossary-empty">{t("物語で初めて出会った言葉が、写真と一緒にここに入ります。")}</p>}
+      {book.met === 0 && !revealAll && <p className="ds-empty glossary-empty">{t("物語で初めて出会った言葉が、写真と一緒にここに入ります。")}</p>}
       {book.groups.map((group) => <section key={group.category} className="glossary-group" aria-labelledby={`glossary-group-${group.category}`}>
         <h3 id={`glossary-group-${group.category}`}>
           {group.titleJa}<span className="glossary-group-count" aria-hidden="true">{group.met} / {group.cards.length}</span>

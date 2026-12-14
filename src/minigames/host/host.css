@@ -54,7 +54,6 @@
 }
 .minigame-card-length { font-family: var(--ds-font-sans); font-size: var(--ds-text-note); font-weight: var(--ds-weight-bold); color: var(--ds-ink-muted); }
 .minigame-ready .minigame-card .minigame-card-goal { font-size: var(--ds-text-large); font-weight: var(--ds-weight-medium); line-height: var(--ds-leading-body); }
-.minigame-ready .minigame-card[data-brief] { padding: var(--ds-space-2) var(--ds-space-4); }
 .minigame-ready .minigame-card[data-brief] .minigame-card-goal { font-size: var(--ds-text-body); }
 /* 「練習する」 (left) and the start (right, the larger): the start the talk's press of smoked glass (.primary), 練習 the
    light press straight on the scene (.secondary.is-on-scene), quieter but as plain to see over the people and the place. */
@@ -343,7 +342,7 @@
 /* Compact (ResultCard's data-compact: a play 700 px high or less, or where the full card would cover more than 45% of
    the field): ★ beside the label on one row, a small face beside the score and her line, tight padding; the buttons stay
    44 px. The key picture of the field stays in view above it. */
-.minigame-layer .minigame-result[data-compact] { gap: var(--ds-space-1); padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2); }
+.minigame-layer .minigame-result[data-compact] { gap: var(--ds-space-1); }
 .minigame-result-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: var(--ds-space-2); max-width: 100%; }
 .minigame-result[data-compact] .minigame-stars { gap: var(--ds-space-1); font-size: var(--ds-text-large); }
 .minigame-result[data-compact] .minigame-star[data-big] { font-size: var(--ds-text-heading); }

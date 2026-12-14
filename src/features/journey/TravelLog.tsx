@@ -109,7 +109,7 @@ export function TravelLogDialog({ game, missedPhotos = false, photosNew = false,
  * Grey is not the only sign of one not taken: a line above the grid says what the grey ones are, and its button's name says so.
  */
 export function PhotoGrid({ photos, onOpen }: { photos: readonly LogPhoto[]; onOpen: (index: number) => void }) {
-  if (photos.length === 0) return <p className="travel-log-empty" data-testid="album-empty">{t("まだ写真はありません。")}</p>;
+  if (photos.length === 0) return <p className="ds-empty travel-log-empty" data-testid="album-empty">{t("まだ写真はありません。")}</p>;
   return <>
     {photos.some((photo) => photo.missed) &&
       <p className="travel-log-photos-note" data-testid="album-missed-note">{t("灰色の写真は、まだ残していない写真です。")}</p>}

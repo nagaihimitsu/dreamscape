@@ -109,7 +109,7 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
       {confirming ? <>
         <p>{t("次の{count}件（キー{keys}個）を消去します。元には戻せません。", { count: chosenItems.length, keys: chosenKeys })}</p>
         <ul className="old-data-list">
-          {chosenItems.map((item) => <li key={item.id}>
+          {chosenItems.map((item) => <li key={item.id} className="ds-note">
             <strong>{item.titleJa}</strong>
             <p className="old-data-impact">{item.impactJa}</p>
             <KeyList item={item} />
@@ -122,7 +122,7 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
         {!listing ? <p role="alert">{t("保存データを読み取れませんでした。ブラウザの保存設定を確認してください。")}</p>
           : items.length === 0 ? <p>{t("整理できる古い保存データはありません。")}</p>
           : <ul className="old-data-list">
-            {items.map((item) => <li key={item.id}>
+            {items.map((item) => <li key={item.id} className="ds-note">
               <label className="translation-setting">
                 <input type="checkbox" checked={chosen.includes(item.id)}
                   onChange={(event) => setChosen((ids) => event.target.checked ? [...ids, item.id] : ids.filter((id) => id !== item.id))} />

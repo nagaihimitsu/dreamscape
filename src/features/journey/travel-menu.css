@@ -77,8 +77,6 @@
   box-shadow: 0 0 0 var(--ds-edge) var(--ds-light);
 }
 
-.travel-choice-modal .modal-title-bar { margin-bottom: var(--ds-space-2); }
-
 .travel-choice-modal p { margin: var(--ds-space-2) 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .travel-choice-routes { display: grid; gap: var(--ds-space-1); }
 
