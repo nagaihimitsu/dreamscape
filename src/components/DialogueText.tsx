@@ -1,5 +1,5 @@
 import { isPressKey } from "./press-keys";
-import { motionReduced, systemMotionReduced } from "./reduced-motion";
+import { motionReduced } from "./reduced-motion";
 import { useContext, useEffect, useImperativeHandle, useMemo, useRef, useState, type CSSProperties, type Ref } from "react";
 import { JapaneseTapContext } from "./japanese-tap";
 import type { LineDelivery, SceneShakeSize } from "../content/tags";
@@ -149,7 +149,8 @@ export function DialogueText({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    const reduced = systemMotionReduced();
+    // Reduced motion (the system's setting or 「演出を短縮する」, 2026-12-13 user decision 「一度に出す」): the line at once.
+    const reduced = motionReduced(false, textRef.current);
     if (progressRef.current.text !== text) progressRef.current = { text, count: 0, paused: false, shaken: false };
     const progress = progressRef.current;
     const length = Array.from(text).length;

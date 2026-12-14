@@ -99,7 +99,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 
 - 公開先：https://nagaihimitsu.github.io/dreamscape/
 - `.github/workflows/pages.yml` が、`main` へのpushで本番ビルド（コンテンツの検証・型検査・`dist/` の検査を含む）を行い、成功した `dist/` をGitHub Pagesへ公開します。PRでは `ci.yml` の本番ビルドとフックの検査（`npm run lint`）だけが動きます。単体テスト・E2E・探索は手動（Actionsから実行）だけです（[CI](10_DEVELOPMENT_CHECKS.md#cigithub-actions)）。
-- 初めてのときだけ、リポジトリの **Settings → Pages → Build and deployment → Source: GitHub Actions** を選びます。設定の後は、Actionsの「Deploy to GitHub Pages」から手で実行することもできます。公開の設定とデプロイには、GitHub側の権限が要ります。
+- 初めてのときだけ、リポジトリの **Settings → Pages → Build and deployment → Source: GitHub Actions** を選びます。設定の後は、Actionsの「Deploy Dreamscape to GitHub Pages」から手で実行することもできます。公開の設定とデプロイには、GitHub側の権限が要ります。
 - 公開のたびに、ビルドに公開の番号が入ります（`DREAMSCAPE_RELEASE`。`pages.yml` がワークフローの実行番号を渡します。手元のビルドは0）。「オフラインで遊ぶ」で旅行編を端末に入れた人は、番号の小さい版を受け取りません。前の版に戻すときは、古い実行のやり直し（Re-run）ではなく、取り消しのコミットを `main` に入れるか、手動実行で新しく公開してください。`pages.yml` は名前を変えず、作り直さないでください：実行番号はワークフローのファイルごとに数えるので1に戻り、旅行編を入れた端末は、番号が前の値を超えるまで何も言わずに前の版のままになります（名前を変えず作り直さなければ、番号に手を入れることはありません。どうしても名前を変えるか作り直すときだけ、前のファイルの最後の実行番号を、ビルドの前の手順で足します。GitHub Actions の式では足し算ができないので、シェルで計算します。最後の番号が412なら `- run: echo "DREAMSCAPE_RELEASE=$(( ${{ github.run_number }} + 412 ))" >> "$GITHUB_ENV"` とし、ビルドの手順の `env` から `DREAMSCAPE_RELEASE` を外します）（[技術設計の「オフラインで遊ぶ」](02_TECH_ARCHITECTURE.md#オフラインで遊ぶ)）。
 - 旅行編の「公開中」（`manifest.json` の `status: "available"`）は、このソースでのビルドの登録状態です。サイトに出すには、別にGitHub Pagesへのデプロイが要ります。
 
@@ -175,5 +175,5 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
   - エジプト編：2都市を夜行列車で行き来する旅（カイロに戻ってカイロをクリアすると旅の終わり）、写真の観察（1つの観光地で何枚もの写真）、観光地や駅・列車の場面の推理クイズ、カイロの日帰りツアー、ミニゲーム、旅の図鑑、旅行編のBGM。英語版と台詞の声はまだありません。
   - 共通の仕組み：効果音・BGM・環境音（[技術設計の「UX/スマホ」](02_TECH_ARCHITECTURE.md#uxスマホ)）、Debugモード（上の「Debugモード」）。
 - 準備中の旅行編：ウズベキスタン編（4都市）、ルアンパパーン編（市街地）、スリランカ編（6都市）。どれもシナリオとクイズは未制作で、本番では「公開をお待ちください」の画面だけです。写真は開発サーバーだけで配信し、公開版（本番ビルド）には入れません。登録してある内容は[旅行編の制作手順](../authoring/JOURNEY_AUTHORING.md#ウズベキスタン編の例)にあります（スリランカ編は同じ手順の「スリランカ編」）。
-- 対象外：世界地図、3D、アカウント、オンラインの保存、恋人になった後の長い章。
+- 対象外：世界地図、3Dの街・3Dの場面（会話・地図・街歩きは平面の絵で描く。ミニゲーム「手のひらの模様」の手のひらだけは three.js で立体に描く。[技術設計の「読み込みを速くする工夫」](02_TECH_ARCHITECTURE.md#読み込みを速くする工夫)）、アカウント、オンラインの保存、恋人になった後の長い章。
 - 絵：観察と手がかり帳は、利用条件を確かめた実物の写真です。画像を登録していない会話の背景と、専用の絵を登録していないクイズの相手は、簡単なSVGの絵か抽象的な表示です。文字は Noto Sans JP（Google Fonts、SIL OFL）を読み込めたときに使い、読み込めなくてもシステムの文字で動きます。ミニゲーム「手のひらの模様」のローマ字の名前の字 Fasol SP Demo（Sasha Pavljenko のデモ版。商用を含めて無料、再販売は禁止）は、配布のままのファイルをゲームと一緒に配ります（`src/minigames/mehndi_hidden_name/fonts/`、利用許諾の写し `LICENSE-FasolSP.txt` と一緒に）。英字と空白だけに使い、ほかの字は Noto Sans JP で描きます。

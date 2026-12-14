@@ -65,7 +65,6 @@ clues:
 -> gt_agra_itimad_tomb_guide ->
 # background: gt_bg_agra_itimad_tomb
 # speaker: narrator
-# leave: enemy
 {heroine_name}は墓廟の前で振り返り、白い壁の色の石の模様を、もう一度見上げた。
 # speaker: heroine
 # reaction: heroine,happy,sparkle

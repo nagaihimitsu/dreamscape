@@ -54,7 +54,7 @@ describe("a tour step's moment (tour stages 2b, 3)", () => {
     for (const id of ["gt_agra_tour_morning", "gt_agra_tour_arrive", "gt_agra_tour_mathri", "gt_agra_tour_home"]) expect(done.seenSceneIds).toContain(id);
     // The record of the offer ends with the tour (a later scene reads a flag the tour's scenes set).
     expect(meets(done, { tourOffer: { tour: tourId, offer: offerId } })).toBe(false);
-  }, 60_000);
+  });
 
   it("draws a leg once its moment has moved the party, names it until the move, and tags the leg's scenes 「ツアー」", () => {
     const at = (occasion: Occasion | null, step = 0) => ({ tour: running(step), completedTourIds: [], occasion });

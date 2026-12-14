@@ -15,8 +15,8 @@ const gameSettings = new Map<symbol, boolean>();
 const listeners = new Set<() => void>();
 let watching = false;
 
-/** The system's reduced motion alone (what the game's 「演出を短縮する」 leaves as it is: the typing of a line). */
-export function systemMotionReduced(): boolean {
+/** The system's reduced motion alone. */
+function systemMotionReduced(): boolean {
   return typeof window !== "undefined" && !!window.matchMedia?.(QUERY).matches;
 }
 

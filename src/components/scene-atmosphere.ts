@@ -6,13 +6,13 @@ import { MOTION } from "./motion";
 // CharacterPortrait.tsx, DialogueText.tsx). Presentation only: nothing here reads the game state, and nothing of it is
 // random (nothing to save, and the same scene looks the same each time).
 
-/** How many drawn parts each weather has: colour puffs and petals; rain and dust are drawn by their layer alone. */
-export const WEATHER_PART_COUNTS: Readonly<Record<WeatherKind, number>> = { rain: 0, dust: 0, colors: 6, petals: 8 };
+/** How many drawn parts each weather has: petals; dust is drawn by its layer alone. */
+export const WEATHER_PART_COUNTS: Readonly<Record<WeatherKind, number>> = { dust: 0, petals: 8 };
 
 /**
- * One drawn part of a weather (a colour puff, a petal): where it is across the scene (`x`, percent), how long one
- * float or fall takes and where in it the part starts (a negative delay: the scene opens with the parts already on
- * their way), where it rests under reduced motion (`restY`, percent down the scene), its size (px) and its hue.
+ * One drawn part of a weather (a petal): where it is across the scene (`x`, percent), how long one fall takes and where
+ * in it the part starts (a negative delay: the scene opens with the parts already on their way), where it rests under
+ * reduced motion (`restY`, percent down the scene), its size (px) and its hue.
  */
 export type WeatherPart = { key: number; x: number; durationS: number; delayS: number; restY: number; size: number; hue: number };
 
@@ -20,25 +20,21 @@ export type WeatherPart = { key: number; x: number; durationS: number; delayS: n
 const spread = (index: number, salt: number) => ((index + 1) * 0.618034 + salt) % 1;
 const round = (value: number, digits = 1) => Math.round(value * 10 ** digits) / 10 ** digits;
 
-/** The colour powder's hues (Holi's pink, yellow, green, blue, orange and violet), one a puff in turn. */
-const POWDER_HUES = [330, 48, 140, 205, 24, 280] as const;
-
-/** The drawn parts of a weather (none for rain and dust), the same every time. */
+/** The drawn parts of a weather (none for dust), the same every time. */
 export function weatherParts(kind: WeatherKind): WeatherPart[] {
   const count = WEATHER_PART_COUNTS[kind];
-  const petals = kind === "petals";
   return Array.from({ length: count }, (_, index): WeatherPart => {
     // Across the width in even bands, each a little off its band's middle.
     const x = round(((index + 0.25 + spread(index, 0.1) * 0.5) / count) * 100);
-    const durationS = round(petals ? 9 + spread(index, 0.3) * 4 : 7 + spread(index, 0.5) * 3);
+    const durationS = round(9 + spread(index, 0.3) * 4);
     return {
       key: index,
       x,
       durationS,
       delayS: -round(spread(index, 0.7) * durationS),
-      restY: round(petals ? 12 + spread(index, 0.9) * 70 : 30 + spread(index, 0.2) * 45),
-      size: Math.round(petals ? 9 + spread(index, 0.4) * 5 : 90 + spread(index, 0.6) * 60),
-      hue: petals ? Math.round(338 + spread(index, 0.8) * 16) : POWDER_HUES[index % POWDER_HUES.length],
+      restY: round(12 + spread(index, 0.9) * 70),
+      size: Math.round(9 + spread(index, 0.4) * 5),
+      hue: Math.round(338 + spread(index, 0.8) * 16),
     };
   });
 }
@@ -47,7 +43,6 @@ export function weatherParts(kind: WeatherKind): WeatherPart[] {
 export const SCENE_SHAKES: Readonly<Record<SceneShakeSize, { px: number; ms: number }>> = {
   small: { px: 3, ms: MOTION.fast },
   normal: { px: 6, ms: MOTION.short },
-  large: { px: 10, ms: MOTION.scene },
 };
 
 /**
