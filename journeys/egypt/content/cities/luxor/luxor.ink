@@ -31,7 +31,7 @@ name: ハサン
 character: eg_hasan
 call: 作業着の男
 title: 王家の谷の墓の番
-description: 西岸の村の人。毎日、同じ墓の同じ数字を記録簿に写す。呪いの話はしない。
+description: 西岸の村の人。谷の墓の湿り気の数字を、毎日、記録簿に写す。人の息で壁が濡れるので、墓の口の前と中では口をきかず、鉛筆で書いて話す。
 :::
 
 ::: person eg_manar

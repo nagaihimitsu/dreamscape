@@ -1,135 +1,162 @@
 INCLUDE modules.ink
 -> DONE
 
-// 王家の谷の場所のファイル（2026-11-29、単位7b。2026-12-07、作り直し「上り舟と下り舟」の段2で手直し）。
-// 本筋の前の寄り道（歩いてきた収集家ラシードと、黙っている墓の番ハサン）→ 観光案内（その日の掲示・ツタンカーメン王墓の別の券）
-// → 本筋（ハサン）→ 観察。
-// 主題「言った言葉と書いた言葉」：カーターのその日の日誌は「Yes, it is wonderful」、有名な「wonderful things」は後の本の文（ルクソール A3-1）。
-// 職人の出勤簿には「サソリにひどく刺された」（A3-4）。ラシードは、名前の残らない職人の手に敬意を払う人（設計 4章）。
-// 彼の「ナビーラの工房の舟を直していたのは、若い弟子だった。名は聞きもしなかった」は、サイード（元の弟子）の前触れ。名は出さない。
-// 終わりに、最初の一段を見つけたのは水運びの少年だった、という話（調査 02 M2。言い伝えとして、本当かは分からないと言う）。
-// ツタンカーメンの「呪い」は、ここでは事実で崩さない（崩すのはタハリールの推理クイズB）。
+// 王家の谷の場所のファイル（2026-12-14 に一から書き直した。前の版「言った言葉、書いた言葉」の筋・声・写真には合わせていない）。
+// 本筋の題「黙って、見とれた」。入る墓は、ラムセス6世の墓（KV9）とセティ1世の墓（KV17）。クイズは6問。
+// 墓の番ハサン：毎日、谷の墓の湿り気の数字を記録簿に写す。人の息で壁が濡れるのを知っていて、墓の口の前と中では口をきかず、記録簿に書いて話す。
+// ラシード：墓を掘った手（名の残らない職人）を見に来た収集家。終わりに、ナビーラの工房の舟を直していた若い弟子の名を、四十年聞きもしなかったと言う（サイードの前触れ。名は出さない）。
+// 主題は「名前と、黙ること」。
+//   KV9：古代の旅人の落書き（いちばん多いのは名前。「ヒエログリフが読めない！」。医者ダドゥキオスの「松明を持って、黙って見とれた」）。門の書の門と蛇には名前がある。峰の女神メレトセゲル（沈黙を愛する女）。玄室の天井の二人のヌト。奥の柱は彫りかけ。
+//   KV17：見つけたベルツォーニは字が読めず、牛の墓と呼び、門の書の世界の人々を捕虜の行列と思った。井戸（縦穴）と鉄砲水。ハトホルの首飾りの場面（後に読める人が壁から切り取った）。天の牝牛の書の赤いビール。奥のトンネルの、半分だけ彫った最後の一段と、壁に残った工事の指示。
+//   外：職人の出勤簿（サソリ）。KV9 を掘った職人の小屋が、ツタンカーメンの墓の入口を三千年隠していた。
+// 噛み合いの選択は1回：KV9 の玄室で、彼女がこちらの手のひらに指で字を書く。何と書いたかは、終わりに関係の段階で少しだけ明かす。
+// 展示は2つ（ベルツォーニの図版。1820年）。門の書の世界の人々／ハトホルとセティ1世。
+// 囲む所（# exhibit_focus:）：人々＝ヌビアの人たち 0.01 0.24 0.55 0.72、リビアの人たち 0.56 0.27 0.43 0.72、上の字の帯 0 0 1 0.3／ハトホル＝冠 0.12 0.03 0.36 0.23、首飾り 0.3 0.3 0.22 0.13、つないだ手 0.38 0.56 0.14 0.13。
 
-// ───── 本筋の前の寄り道（SCENE_PLAN 7章 eg_luxor_valley_rashid）。
-// タクシー代を惜しんだラシードが、渡し船と徒歩で汗だくで着く（調査 交通 B5：宿から谷まで渡しを含めて歩いて約94分、
-// タクシーは片道 EGP 200。どちらもゲーム用の推定。出典は scenes/catalog.json）。日よけの下のハサンの隣に座りこんでいる。
-// 3択に正誤はない。どれでも、ハサンは「話すなら、谷の中で」と言って歩きだす。ラシードは「先に行きなさい」と日よけに残り、
-// 案内（二人だけ）の後、本筋の頭で「……追いついた」と来る。ハサンは名のるまで `# unnamed`（呼び名は luxor.ink の call）。
+::: exhibit eg_exhibit_luxor_kv17_peoples
+name: 門の書の、世界の人々
+place: 王家の谷（セティ1世の墓）
+description: セティ1世の墓の、柱の広間の壁。冥界の門を描いた「門の書」の一場面です。服も髪も肌の色もちがう人たちが、四人ずつ並んで歩いています。この図版には、赤い帯をかけたヌビアの人たちと、羽を挿し、入れ墨と模様の衣のリビアの人たちが写されています。
+description: 列の先頭にはハヤブサの頭の神ホルスがいて、エジプトの人、アジアの人、ヌビアの人、リビアの人を、あの世へ導いていきます。そのころのエジプトの人が知っていた、この世のすべての人です。同じ段には「一生」を意味する字が書かれています。
+description: 1817年にこの墓に入ったベルツォーニは、まだ字が読めませんでした。図版には「英雄が連れ帰った、エチオピア人とバビロニア人の捕虜」と題を付けています。
+photo_note: ベルツォーニが1820年に出した図版です（壁を写した色刷りの版画）
+image: eg_img_luxor_kv17_peoples
+:::
+
+::: exhibit eg_exhibit_luxor_kv17_hathor
+name: 首飾りを差し出す女神
+place: 王家の谷（セティ1世の墓）
+description: 牛の角と日輪の冠をかぶった女神が、セティ1世の片手を取り、もう片方の手で、メナトという首飾りを差し出しています。メナトは、女神ハトホルが持つ、守りと恵みのしるしです。
+description: ベルツォーニはこの図に「イシスが英雄を迎える」と題を付けました。今は、ハトホルの場面と見られています。
+description: この墓の、玄室へ下りる通路には、ハトホルが王の前でメナトを差し出す場面がいくつもありました。その壁の多くは、1828〜29年に、ヒエログリフの読み方を見つけたシャンポリオンと、仲間のロッセリーニが切り取り、今はパリとフィレンツェの博物館にあります。
+photo_note: ベルツォーニが1820年に出した図版です（壁を写した色刷りの版画）
+image: eg_img_luxor_kv17_hathor
+:::
+
+// ───── 本筋の前の寄り道。
+// 墓の口の前で、ラシードが三十分、ハサンに話しかけている。ハサンは口をきかず、記録簿に「静かに」と書いて見せるだけ。
+// 3択に正誤はない。どれでも、ハサンは墓の口から離れてから口を開き、なぜ黙るか（息の湿り気）を話して名のる。
+// ハサンは名のるまで `# unnamed`（呼び名は luxor.ink の call）。
 === eg_luxor_valley_rashid ===
 # scene
-# title: 足は、ただだ
+# title: 声は、中まで届く
 # at: scene eg_luxor_main_valley_of_kings_battle
 # priority: -1
 # person: eg_rashid
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
-# photo: eg_album_l040 # photo_caption: 膝まで白い埃
-谷の入口の日よけの下に、白い口ひげの老人が座りこんでいた。ハンカチで額を押さえている。
+日ざしが強く、谷の底は、もう白く焼けていた。
 # speaker: narrator
-靴は、膝の高さまで白い埃をかぶっていた。
+谷の道を少し歩いた所で、聞き覚えのある声がした。
+# speaker: eg_rashid
+……だから、わたしは中で騒ぐつもりはない。ここで、ひとつ聞きたいだけだ
+# speaker: narrator
+岩をくりぬいた墓の口の横に、日よけが張ってある。その下で、白い口ひげの老人が、折りたたみの椅子に座って、誰かに話しかけていた。
+# speaker: narrator
+相手は、作業着の男だった。しゃがんで、墓の口の横の壁に掛けた小さな計器を見ている。
+# speaker: narrator
+男は返事をしない。かわりに、膝の上の記録簿を、くるりと老人のほうへ向けた。
+# speaker: narrator
+# letter: note
+静かに。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-# voice: eg_luxor_valley_rashid_001
 ラシードさん！
-# speaker: eg_rashid
-……ああ。君たちか
 # speaker: narrator
-ラシードの隣では、作業着の男が、膝の上の記録簿に何か書いていた。ラシードの汗にも、こちらの声にも、目を上げない。
-# speaker: heroine
-# emotion: worried
-# voice: eg_luxor_valley_rashid_002
-大丈夫ですか。汗、すごいです
+作業着の男が、鉛筆の尻で、記録簿の「静かに」を二度たたいた。今度は、こちらに向けて。
 # speaker: eg_rashid
-宿から渡し船で西の岸へ渡って、そこから、歩いてきた
-# speaker: heroine
-# voice: eg_luxor_valley_rashid_003
-歩いて……ここまで？
-# speaker: eg_rashid
-タクシーは、片道二百ポンドだそうだ。わたしの足は、ただだ
-# speaker: heroine
-# emotion: teasing
-# voice: eg_luxor_valley_rashid_004
-# photo: eg_album_l041 # photo_caption: 汗も、ただですね
-汗も、ただですね
-# speaker: eg_rashid
-汗も、ただだ。……王の墓を見に来たのではない。墓を掘った手を、見に来た
-# speaker: heroine
-# voice: eg_luxor_valley_rashid_005
-手？
-# speaker: eg_rashid
-王の名は、壁にいくらでも残っている。掘った者の名は、残らない。手仕事というのは、たいてい、そういうものだ
-# speaker: eg_rashid
-この人に、掘った者たちの話を聞こうとした。谷のことなら彼だ、と村で言われた。……ところが、さっきから、このとおりだ
+……君たちもか
 # speaker: narrator
-# photo: eg_album_l042 # photo_caption: 鉛筆の先をなめる男
-作業着の男は、記録簿に数字を一つ書いて、鉛筆の先をなめた。
-* [「お仕事中に、ごめんなさい」 # option: sorry]
-    # speaker: heroine
-    # emotion: worried
-    # voice: eg_luxor_valley_rashid_006
-    ごめんなさい。お仕事の途中ですよね
-    # speaker: eg_hasan
-    # unnamed
-    ……邪魔じゃない。数字を写してるだけだ。毎日、同じ墓の、同じ数字を
-    # speaker: narrator
-    # photo: eg_album_l043 # photo_caption: 黙っていた男が、動く
-    男が、初めて記録簿から顔を上げた。ラシードではなく、こちらを見ている。
-* [「墓を掘った人たちのこと、知りたいです」 # option: workers]
-    # speaker: narrator
-    # photo: eg_album_l043 # photo_caption: 黙っていた男が、動く
-    作業着の男の鉛筆が止まった。
-    # speaker: eg_hasan
-    # unnamed
-    今、掘った人たち、と言ったな
-    # speaker: eg_rashid
-    わたしも、同じことを言った
-    # speaker: eg_hasan
-    # unnamed
-    あんたは、汗をかきながら言った。聞こえなかった
-* [「呪いの話は、しないんですか」 # option: curses]
-    # speaker: eg_hasan
-    # unnamed
-    しない
-    # speaker: narrator
-    # photo: eg_album_l043 # photo_caption: 黙っていた男が、動く
-    乾いた、短い声だった。
-    # speaker: eg_hasan
-    # unnamed
-    この谷に来る客は、ほとんどが呪いの話を聞きに来る。……だから、俺は言わない
-    # speaker: eg_rashid
-    わたしは、一度も呪いのことなど聞いていない
-    # speaker: eg_hasan
-    # unnamed
-    知ってる。だから、追い返さなかった
--
-# speaker: narrator
-作業着の男は立ち上がり、記録簿を脇にはさんだ。
-# speaker: eg_hasan
-# cutin: name
-ハサン。墓の番だ。仕事に戻る。……話すなら、谷の中で
-# speaker: narrator
-# photo: eg_album_l044 # photo_caption: 話すなら、谷の中で
-それだけ言うと、ハサンは谷の奥へ歩いていった。
+ラシードは声を落とした。
 # speaker: eg_rashid
-聞いたかね。谷の中で、だそうだ
+この人は、墓の口の前では、ひと言もしゃべらんのだ。わたしは、もう三十分、こうしている
 # speaker: narrator
-# photo: eg_album_l045 # photo_caption: 膝と値段の相談
-ラシードは膝に手をついて、ゆっくり立ち上がった。
-# speaker: eg_rashid
-膝が、値上げを言いだしている。……聞かなかったことにする
+{heroine_name}は、口に手を当てて、ささやき声にした。
 # speaker: heroine
 # emotion: smile
-# voice: eg_luxor_valley_rashid_007
-ゆっくり行きましょう。お墓は、逃げないから
+おはようございます。……ラシードさんは、どうして、ここに？
 # speaker: eg_rashid
-先に行きなさい。わたしは、膝と値段の相談をしてから行く
+墓を掘った手を、見に来た
+# speaker: eg_rashid
+王の墓なら、壁に王の名がいくらでもある。掘った者の名は、どこにもない。……その者たちの話を、谷のことならこの人だと村で聞いて、来たのだが
+# speaker: narrator
+男は計器の数字を記録簿に写して、鉛筆の先をなめた。それから、もう一行書いた。
+# speaker: narrator
+# letter: note
+外で。あとで。
+# speaker: eg_rashid
+外で、と言われても。ここは外だ
+# speaker: narrator
+男は首を振って、墓の口を指さした。それから、自分の口を指さした。
+* [小声で「何を書いてるんですか」と聞く # option: whisper]
+    # speaker: heroine
+    何を、書いてるんですか
+    # speaker: narrator
+    男は少し考えて、記録簿の頁をこちらに向けた。日付と時刻のとなりに、よく似た数字が、何十行も並んでいる。
+    # speaker: narrator
+    # letter: note
+    湿り気。
+* [黙って、記録簿の数字をのぞきこむ # option: peek]
+    # speaker: narrator
+    {heroine_name}は口を閉じたまま、記録簿の数字の列をのぞきこんだ。
+    # speaker: narrator
+    男は、記録簿を少し傾けて、見やすくしてくれた。日付と時刻のとなりに、よく似た数字が、何十行も並んでいる。
+    # speaker: narrator
+    # letter: note
+    湿り気。毎日、写す。
+* [身ぶりで「おはようございます」と伝える # option: gesture]
+    # speaker: narrator
+    {heroine_name}は胸に手を当てて、小さく頭を下げた。
+    # speaker: narrator
+    男は一度まばたきをして、同じように胸に手を当てた。それから、記録簿の数字の列を、指でとんとたたいた。
+    # speaker: narrator
+    # letter: note
+    湿り気。
+-
+# speaker: narrator
+男は立ち上がり、記録簿を脇にはさんで、日よけを出た。墓の口から、二十歩ほど離れる。
+# speaker: narrator
+そこで、初めて口を開いた。
+# speaker: eg_hasan
+# unnamed
+人の息は、濡れてる
+# speaker: eg_hasan
+# unnamed
+しゃべれば、もっと濡れる。客が千人来て、千人しゃべれば、壁の前の数字が上がる。濡れて、乾いて、また濡れて。それで、三千年もった色が、はがれる
+# speaker: heroine
+# emotion: serious
+だから、お墓の前では、しゃべらないんですか
+# speaker: eg_hasan
+# unnamed
+俺一人が黙っても、数字はたいして変わらん
+# speaker: eg_hasan
+# unnamed
+……でも、変わらんわけじゃない
+# speaker: eg_rashid
+律儀なことだ
+# speaker: eg_hasan
+# cutin: name
+ハサン。墓の番だ。……中に入るなら、俺の書くのを読め。声は、中まで届く
+# speaker: narrator
+それだけ言うと、ハサンは谷の奥へ歩いていった。次の墓の数字を写しに行くのだろう。
+# speaker: eg_rashid
+聞いたかね。三十分待って、ようやく名前だ
+# speaker: heroine
+# emotion: teasing
+名前を教えてもらえたなら、いいほうですよ。きっと
+# speaker: eg_rashid
+……そうかもしれん。名前というのは、思ったより、教えてもらえないものだ
+# speaker: narrator
+ラシードは椅子をたたんで、脇にかかえた。
+# speaker: eg_rashid
+わたしも、ついていく。膝が文句を言いだしたら、置いていってくれ
 -> END
 
 ::: observation luxor_valley_of_kings
 name: 王家の谷
 description: ナイルの西岸の乾いた谷。新王国の王たちが、ピラミッドではなく、岩を掘った地下の墓に葬られた。
 image_asset: eg_img_luxor_valley_of_kings
-clues: eg_obs_luxor_valley_of_kings_tombs eg_obs_luxor_valley_of_kings_cliffs eg_obs_luxor_valley_of_kings_entrance eg_clue_luxor_carter_diary
+clues: eg_obs_luxor_valley_of_kings_tombs eg_obs_luxor_valley_of_kings_cliffs eg_obs_luxor_valley_of_kings_entrance eg_clue_luxor_kv9_dadouchios
 :::
 
 ::: clue eg_obs_luxor_valley_of_kings_tombs
@@ -150,220 +177,619 @@ description: まわりを崖に囲まれた、人里離れた谷。トトメス1
 observation: luxor_valley_of_kings
 kind: hotspot
 title: 谷の入口
-description: 谷の入口の券売所には、その日に開いている墓の掲示がある。ふつうの券でいくつかの墓に入れ、特別な墓は別の券が要る。
+description: 谷の入口の券売所には、その日に開いている墓の掲示がある。ふつうの券でいくつかの墓に入れ、ラムセス6世の墓やセティ1世の墓は、別の券が要る。
 :::
 
-::: clue eg_clue_luxor_carter_diary
+::: clue eg_clue_luxor_kv9_dadouchios
 observation: luxor_valley_of_kings
 kind: document
-title: その日の日誌の言葉
-description: 1922年11月26日、扉の穴をのぞいたカーターは「何か見えるか」と聞かれた。その日の日誌に書いた答えは「ええ、素晴らしい」だけ。よく知られた「ええ、素晴らしいものが」は、後に出した本の文。
+title: 松明を持った医者の落書き
+description: ラムセス6世の墓の壁の上のほうに残る、ギリシャ語の落書き。「わたし、ダドゥキオス、学者にして医者は、来て、松明を持って、黙って見とれた」。名前のダドゥキオスは、「松明を持つ人」という言葉にかけてある。
 :::
 
 // 観光案内。
-// 券売所の掲示（開いている墓は日ごとの掲示：ルクソール A3 観察3）。
-// ツタンカーメン王墓は別の券（2人で EGP 1,400：ルクソール入場料の表）。入るかは選択肢。入ったらフラグ eg_luxor_tut_tomb_entered。
-// 墓の中は小話 A3-3（小さな王の小さな墓・絵は玄室の壁だけ・約5,000点・歴史の皮肉）。
-// クイズ2（なぜピラミッドでなく谷か）の答え（盗掘）は言わない。峰の形だけを見せる。
+// 券売所の掲示（開いている墓は日ごとの掲示）。ふつうの券のほかに、ラムセス6世の墓とセティ1世の墓の別の券（二人で EGP 440 と 4,000。出来事の入場料に入れた）。
+// 谷の上の峰クルンと、峰の女神メレトセゲル（沈黙を愛する女）。ラシードが話す。
 === eg_luxor_valley_of_kings_guide ===
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
-# photo: eg_album_l046 # photo_caption: 白い谷
 谷は、白かった。草が一本もない。崖も、道も、足もとの砂も、同じ色をしている。
-# speaker: heroine
-# voice: eg_luxor_valley_of_kings_guide_011
-王さまたちの谷。ピラミッドじゃなくて、岩の中のお墓なんだって
 # speaker: narrator
 券売所の横に、その日に開いている墓の名前を書いた掲示があった。
 # speaker: narrator
-# photo: eg_album_l047 # photo_caption: お墓にも、お休みの日
 彼女は掲示の前で、名前を指で一つずつたどった。上から下まで。もう一度、上から。
 # speaker: heroine
 # emotion: surprised
-# voice: eg_luxor_valley_of_kings_guide_012
 開いてるお墓、毎日ちがうんだ。……お墓にも、お休みの日があるんだね
 # speaker: narrator
-# term: eg_term_tutankhamun
-掲示のいちばん下に、別の券の墓が書いてあった。ツタンカーメン王の墓。二人で千四百ポンド。
+ふつうの券のほかに、別の券を二種類、二枚ずつ買った。ラムセス6世の墓と、セティ1世の墓。
+# speaker: narrator
+セティ1世の墓の券は、一人二千ポンドだった。
 # speaker: heroine
-# voice: eg_luxor_valley_of_kings_guide_005
-いちばん有名なお墓は、別の券なんだ。……どうする？
-* [「ツタンカーメンの墓にも入ろう」 # option: tut_yes]
-    # money: -1400
-    # set: eg_luxor_tut_tomb_entered
-    # speaker: heroine
-    # emotion: happy
-    # voice: eg_luxor_valley_of_kings_guide_006
-    いいの？　じゃあ、遠慮しないで入る
-    -> tut_tomb
-* [「入りたい？」と聞く # option: tut_ask]
-    # money: -1400
-    # set: eg_luxor_tut_tomb_entered
-    # rel: trust +1
-    # speaker: heroine
-    # voice: eg_luxor_valley_of_kings_guide_007
-    ……うん、入りたい。高いけど、ここまで来たんだもん
-    -> tut_tomb
-* [「今日は、ふつうの券の墓だけにしよう」 # option: tut_no]
-    # speaker: heroine
-    # voice: eg_luxor_valley_of_kings_guide_008
-    うん。いちばん有名なお墓を、外から見るだけ。……それはそれで、ちょっと贅沢かも
-    -> peak
-
-= tut_tomb
+# reaction: heroine,surprised_big,exclamation
+二千……！　ふつうの券より、ずっと高い
+# speaker: eg_rashid
+高い墓ほど、黙って見る値打ちがある。……と、自分に言い聞かせている
 # speaker: narrator
-ツタンカーメン王の墓は、思っていたより、ずっと小さかった。
-# speaker: narrator
-# photo: eg_album_l048 # photo_caption: 小さな王の小さな墓
-短い通路を下りると、すぐに玄室に着く。絵が描かれているのは、この部屋の壁だけだ。
-# speaker: narrator
-若くして王になり、九年ほどで亡くなった王の墓。この狭さに、五千点ほどの品が詰まっていた。
-# speaker: heroine
-# emotion: surprised
-# voice: eg_luxor_valley_of_kings_guide_009
-こんなに小さいお墓の王さまが、いちばん有名なんだ。……大きなお墓の王さまたちより
-# speaker: narrator
-歴史から消されかけた小さな王が、今は、どの王よりも名を知られている。
--> peak
-
-= peak
-# speaker: narrator
-# photo: eg_album_l049 # photo_caption: 谷の上の峰
 谷の上に、ピラミッドのような形の峰が、ひとつそびえていた。
 # speaker: heroine
-# voice: eg_luxor_valley_of_kings_guide_010
 あの山、ピラミッドみたい。……あれも、誰かが作ったのかな
+# speaker: eg_rashid
+あれは、神が作ったほうだ。今の名はクルン。角、という意味だ
+# speaker: eg_rashid
+昔は、あの峰に女神が住んでいた。コブラの姿の、メレトセゲル。……「沈黙を愛する女」という名だ
+# speaker: heroine
+# emotion: teasing
+沈黙を愛する……。ハサンさんの、守り神みたい
+# speaker: eg_rashid
+墓を掘った村の者たちが、拝んでいた女神だ。悪いことをした者には毒をくれて、謝れば、許してもくれたそうだ
+# speaker: eg_rashid
+……あの男が峰の下で黙っているのも、案外、そのへんの縁かもしれん
 ->->
 
 // ───── 本筋。
-// クイズ1：その日の日誌の言葉／2：なぜ谷か（盗掘と「誰にも見られず、誰にも聞かれず」）／3：職人の出勤簿の休みの理由。
-// 彼女はクイズ1の後に、日誌と本の違いを自分の言葉で受け取る（「言葉が追いつかなくて」）。
-// 頭の # on_done: で、会話の手がかり eg_clue_luxor_carter_diary を渡す。
-// ラシードがそばで聞いている（古い稿のエドマンドの役）。出勤簿の後に、彼が工房の舟を直していた若い弟子の話をする（サイードの前触れ）。
-// 終わりに、最初の一段を見つけた水運びの少年の話（言い伝え）。彼女が、自分の舟を彫った人と直した人を思う。
+// クイズ：1 KV9 の旅人の落書き／2 KV9 の天井のヌト／3 KV17 の井戸と鉄砲水／4 KV17 の門の書の世界の人々／5 KV17 の天の牝牛の書の赤いビール／6 外で、職人の出勤簿。
+// 墓の中では、ハサンの言葉は記録簿に書いた字（# letter: note）。外では話す。ラシードは、墓の中でときどき声が大きくなり、記録簿の「静かに」を見せられる。
+// 頭の # on_done: で、会話の手がかり eg_clue_luxor_kv9_dadouchios を渡す。
 === eg_luxor_main_valley_of_kings_battle ===
 # scene
-# title: 言った言葉、書いた言葉
+# title: 黙って、見とれた
 # on_done: count luxor_stories
-# on_done: clue eg_clue_luxor_carter_diary
+# on_done: clue eg_clue_luxor_kv9_dadouchios
 # person: eg_hasan
 # observe: luxor_valley_of_kings
 -> eg_luxor_valley_of_kings_guide ->
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
-# photo: eg_album_l050 # photo_caption: 同じ墓の、同じ数字
-墓の入口の日よけの下で、ハサンがしゃがんでいた。壁に掛けた小さな計器の数字を、記録簿に写している。
+ラムセス6世の墓の入口は、谷の道に向かって、大きく口を開けていた。隠すつもりなど、少しもない入口だった。
 # speaker: narrator
-数字を一つ写すたびに、鉛筆の先をなめる。急ぐ様子は少しもない。
-# speaker: eg_rashid
-……追いついた。谷の中だ。話してもらおう
+# term: eg_term_scarab
+入口の上に、大きな太陽の円盤。中に、フンコロガシと、羊の頭の太陽神がいる。その両側に、ひざまずいた二人の女神。
+# speaker: narrator
+入口から少し離れた日よけの下に、ハサンがいた。こちらを見て、小さくうなずく。
 # speaker: eg_hasan
 # introduce: eg_hasan
-約束はしてない。毎日、同じ墓の、同じ数字を写す。それが俺の仕事だ
+来たか。ここは、墓の口から離れてるから、話せる
 # speaker: eg_hasan
-……あんたたちは、呪いの話をしに来たのか
-# speaker: heroine
-# voice: eg_luxor_main_valley_of_kings_battle_010
-いいえ。お墓を見に来ました。……掘った人たちのお話も
-# speaker: eg_hasan
-なら、話す。そこの汗だくの人が勝手に聞くのは、止めない
+この墓は、ラムセス6世の墓だ。でも、掘り始めたのは5世だ。5世がここに葬られて、そのあと、叔父の6世が、自分の墓にした
 # speaker: eg_rashid
-寛大なことだ
-{ cond("flag eg_luxor_tut_tomb_entered"):
-    # speaker: eg_hasan
-    ツタンカーメンの墓には入ったか。……小さかったろう
+甥の墓を、叔父が使い直した。……つまり、中古だな
+{ cond("done eg_cairo_date_nmec"):
     # speaker: heroine
-    # voice: eg_luxor_main_valley_of_kings_battle_002
-    はい。思ってたより、ずっと
+    # emotion: teasing
+    文明博物館のアズィーザさんが言ってた。ラムセス2世の棺も、借り物だったって。……王さまって、意外と、お下がりを使うんだね
 }
 # speaker: eg_hasan
-# term: eg_term_howard_carter
-一九二二年の、十一月二十六日。カーターは、ろうそくで、扉の穴から中をのぞいた
-# speaker: eg_hasan
-後ろで待っていたカーナーヴォン卿が聞いた。何か見えるか、と
-# speaker: eg_rashid
-よく知られた答えがあったな。素晴らしいものが、だったか
-
-::: quiz eg_luxor_valley_of_kings_carter_diary
-difficulty: medium
-question: ハサンが言います。「1922年11月26日、カーターはろうそくの明かりで墓の中をのぞいた。カーナーヴォン卿が『何か見えるか』と聞いた」。その日、カーターは日誌にどんな答えを書いたでしょうか？
-answer: ええ、すばらしい物が。
-answer: まだです。ほこりと割れた石だけです。
-answer: ええ、すばらしい。
-correct: 3
-hint: よく知られた一言と、その日の日誌に書いた言葉が、同じだとは限らない。
-right: グリフィス研究所が公開しているカーターの発掘日誌の翻字では、11月26日の答えは「Yes, it is wonderful」です。有名な「Yes, wonderful things」は、カーターが後に出した本『ツタンカーメンの墓』の文でした。日誌には、熱い空気が逃げてろうそくの火が揺れ、目が慣れると不思議で美しい品々が積み重なって見えてきた、とも書かれています。その日に書いた言葉のほうが、短いのです。
-wrong: その日の日誌に書かれたのは「Yes, it is wonderful」でした。よく知られた「Yes, wonderful things」は、後に出した本の文です。
-:::
-
-# background: eg_bg_luxor_valley_of_kings
-{ quiz_correct:
-    # speaker: eg_hasan
-    そうだ。その日の日誌には、それだけ書いてある
-- else:
-    # speaker: eg_hasan
-    それは、後で出した本の言葉だ。その日の日誌に書いたのは、もっと短い
-}
+中に入ったら、俺は書く。読めない字は、聞くな。見ろ
 # speaker: narrator
-{heroine_name}は、少し考えてから言った。
-# speaker: heroine
-# voice: eg_luxor_main_valley_of_kings_battle_003
-# photo: eg_album_l051 # photo_caption: 言葉が追いつかなくて
-その日は、それしか言えなかったんだと思う。見たものに、言葉が追いつかなくて
-# speaker: eg_rashid
-言葉が、追いつかない。……値段が追いつかない品なら、わたしも何度か見た。そういうときは、黙って財布をしまう
-# speaker: eg_hasan
-本は、あとから書いた。言葉を足すのは、あとからでもできる
-# speaker: narrator
-ハサンは鉛筆で、谷の上の峰を指した。
-# speaker: eg_hasan
-この谷には、ピラミッドがない。ひとつも
+ハサンは記録簿を脇にはさんで、先に階段を下りていった。
 
-::: quiz eg_luxor_valley_of_kings_hidden_tombs
+# speaker: narrator
+# quiet: line
+中に入ると、音が消えた。
+# speaker: narrator
+まっすぐな通路が、ずっと奥まで下っていく。左の壁にも、右の壁にも、天井にも、すきまなく絵と字が描かれていた。
+# speaker: narrator
+黄色。赤。青。黒。……色が、きのう塗ったみたいに、強い。
+# speaker: narrator
+ハサンが、記録簿をこちらに向けた。
+# speaker: narrator
+# letter: note
+塗り直してない。三千年前の色。
+# speaker: narrator
+{heroine_name}は、声を出さずに、口だけで「うそ」と言った。
+# speaker: narrator
+片側の壁には、蛇が門の前でとぐろを巻いている絵が、何度も出てくる。ハサンが、その一つを鉛筆で指してから、書いた。
+# speaker: narrator
+# letter: note
+冥界の門。どの門にも、どの蛇にも、名前がある。
+# speaker: narrator
+# letter: note
+名前を知らないと、通れない。
+# speaker: narrator
+彼女はしばらく蛇の絵を見て、それから、ハサンの記録簿を指さし、自分の胸を指さして、にっこりした。
+# speaker: narrator
+……ハサンさんの名前は、もう知ってるから、通れる。たぶん、そう言いたいのだと思う。
+# speaker: narrator
+ハサンは、少しだけ口の端を動かした。それから、鉛筆で、壁のずっと上のほうを指した。
+# speaker: narrator
+絵の上に、黒いインクで、細い字がいくつも走り書きされていた。この墓の字とは、形がまるでちがう。
+# speaker: narrator
+# letter: note
+ギリシャの字。二千年くらい前の、旅人の落書き。
+# speaker: narrator
+# letter: note
+そのころは、通路が途中まで埋まってた。床が高かった。だから、落書きは上にある。
+# speaker: eg_rashid
+二千年前の、観光客か
+# speaker: narrator
+ラシードの声が、通路の奥まで響いた。ハサンが、記録簿の最初の頁を開いて、黙ってラシードに向けた。
+# speaker: narrator
+# letter: note
+静かに。
+# speaker: narrator
+ハサンは、もう一枚頁をめくって、こちらに向けた。
+# speaker: narrator
+# letter: note
+旅人が書いた言葉。一つ、当ててみろ。
+
+::: quiz eg_luxor_valley_of_kings_kv9_graffiti
 difficulty: easy
-question: 「この谷にピラミッドは一つもない」とハサンが言います。この時代の王たちは、なぜピラミッドの下ではなく、人けのない谷に葬られたのでしょうか？
-answer: カルナックの神官たちが、川の近くに新しいピラミッドを造ることを許さなかった。
-answer: 古いピラミッドが盗みに入られたのを知っていたので、墓を岩の中に隠した。
-answer: ここは地面がやわらかく、造るより掘るほうが早かった。
+question: ラムセス6世の墓の壁の上のほうに、二千年ほど前の旅人たちが、ギリシャ語などで落書きを残しています。この墓に本当に書かれている一文は、どれでしょう？
+answer: 「ここは偉大なラムセス6世の墓。その名を覚えて帰れ」
+answer: 「ヒエログリフが読めない！」
+answer: 「王の呪いがこわいので、ここで引き返した」
 correct: 2
-hint: ピラミッドは、遠くからでもよく見える。それは王にとって、いいことばかりだっただろうか。
-right: 観光・文化省の解説は、王たちは古いピラミッドが盗掘されたのを知っていたので、人里離れた谷の地下の墓を選んだ、と書いています。トトメス1世の墓を掘らせた高官イネニは「誰にも見られず、誰にも聞かれず」掘ったと記しました。それでも谷の上には、ピラミッドの形をした自然の峰がそびえ、神のしるしと見られていた、と同じ解説は書きます。王たちは、神が作ったピラミッドの下に眠ったのかもしれません。
-wrong: 省の解説によれば、王たちは盗掘を知っていて、目立たない谷の地下に墓を隠しました。高官イネニは、墓を「誰にも見られず、誰にも聞かれず」掘ったと書き残しています。
+hint: 旅人たちは、この墓が誰の墓なのか、ちゃんと分かっていませんでした。
+right: ラムセス6世の墓には、紀元前1世紀から紀元4世紀ごろの、千ほどの落書きが残っています（数えた資料では995）。多くはギリシャ語で、ラテン語やエジプトの民衆文字、コプト語のものもあります。その中に「ヒエログリフが読めない！」と書いた人がいます。そのころの旅人は、この墓を、トロイア戦争の英雄メムノンの墓だと思っていました。いちばん多い落書きは、旅人の名前です。「石棺のほかは、何も気に入らなかった！」と書いた人もいました。
+wrong: 本当に書かれているのは「ヒエログリフが読めない！」です。そのころの旅人は、この墓をトロイア戦争の英雄メムノンの墓だと思っていて、ラムセス6世の名は知りませんでした。呪いをこわがる話も、ずっと後の時代のものです。
 :::
 
 # background: eg_bg_luxor_valley_of_kings
 { quiz_correct:
-    # speaker: eg_hasan
-    そうだ。誰にも見られず、誰にも聞かれず。墓を掘らせた役人が、そう書き残した
+    # speaker: narrator
+    ハサンが、記録簿の端に、小さく丸を描いた。
 - else:
-    # speaker: eg_hasan
-    昔のピラミッドが盗まれたのを、王たちは知っていた。だから、隠した。誰にも見られず、誰にも聞かれず
+    # speaker: narrator
+    ハサンは首を振って、壁の上の、短い一行を鉛筆で指した。
 }
+# speaker: narrator
+# letter: note
+「ヒエログリフが読めない！」
+# speaker: narrator
+彼女は口を押さえて、肩をふるわせた。二千年前の誰かと、今、まったく同じ顔をしていたのだと思う。
+# speaker: narrator
+ハサンは、少し奥の壁の、もう一つの落書きを指した。それから、ゆっくり、長めに書いた。
+# speaker: narrator
+# letter: note
+「わたし、ダドゥキオス、学者にして医者は、来て、松明を持って、黙って見とれた」
+# speaker: narrator
+# letter: note
+名前が「松明を持つ人」という言葉にかけてある。しゃれだ。
+# speaker: narrator
+# letter: note
+いちばん好きな落書きだ。
+# speaker: narrator
+彼女は、その一行を、しばらく見上げていた。
+# speaker: narrator
+二千年前の医者が、松明を持って、ここで黙って立っていた。たぶん、今の自分たちと、同じ所で。
+# speaker: eg_rashid
+……二千年前の医者に、黙れと言われるとはな
+# speaker: narrator
+今度はラシードも、ちゃんと、ささやき声だった。
+
+# speaker: narrator
+通路の終わりの広間には、王が神々の前に立つ絵がいくつもあった。その中に、コブラの姿の女神がいた。
+# speaker: narrator
+ハサンが、女神を指して、それから、真上を指した。天井のずっと向こう、峰のほうを。
+# speaker: narrator
+# letter: note
+メレトセゲル。上の峰の女神。
+# speaker: narrator
+彼女は、さっきラシードから聞いた名前を思い出したらしい。壁の女神と、ハサンの顔を、見比べていた。
+# speaker: narrator
+広間の天井には、体を長く長く伸ばした女神が、天井の端から端まで横たわっていた。その体の中に、太陽と星と舟が、びっしり描かれている。
+# speaker: narrator
+次の通路を下り、また下りて、いちばん奥の部屋に出た。
+# speaker: narrator
+# quiet: line
+天井が、丸く高い。
+# speaker: narrator
+見上げると、その天井いっぱいに、さっきと同じ女神が、二人並んで、弓なりに体を伸ばしていた。手の先と足の先で、天井の端と端に触れている。
+# speaker: narrator
+二人の体の中を、小さな赤い円が、点々と進んでいく。
+# speaker: narrator
+# letter: note
+空の女神、ヌト。
+# speaker: narrator
+# letter: note
+口のところを見ろ。足のところを見ろ。
+
+::: quiz eg_luxor_valley_of_kings_nut_ceiling
+difficulty: medium
+question: ラムセス6世の玄室の天井いっぱいに、空の女神ヌトが二人並んで、弓なりに体を伸ばしています。体の中には、太陽が点々と描かれています。ヌトは、夕方の太陽をどうすると考えられていたでしょう？
+answer: 口から飲み込み、夜のあいだ体の中を旅させて、朝にまた産む
+answer: 腕に抱いて天の果てまで運び、朝まで眠らせる
+answer: 細かく砕いて夜空にまき、それが星になる
+correct: 1
+hint: 太陽は、毎朝、生まれたてでした。
+right: 空の女神ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を通らせて、朝に産むと考えられていました。日の入りはヌトに飲み込まれること、日の出はヌトから生まれることです。ラムセス6世の玄室の丸い天井には、昼の書と夜の書が描かれ、それを二人のヌトが囲んでいます。王も、太陽と同じように、夜明けに生まれ変わることを願いました。
+wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を通らせて、朝に産むと考えられていました。玄室の天井の二人のヌトは、昼の書と夜の書を囲んでいます。王も、太陽と同じように、夜明けに生まれ変わることを願いました。
+:::
+
+# background: eg_bg_luxor_valley_of_kings
+{ quiz_correct:
+    # speaker: narrator
+    ハサンが、また小さく丸を描いた。
+- else:
+    # speaker: narrator
+    ハサンは鉛筆で、女神の口から、体の中の赤い円をたどって、足の先までなぞってみせた。
+}
+# speaker: narrator
+# letter: note
+夕方に飲む。朝に産む。毎日。
+# speaker: narrator
+彼女は、天井の女神の口のあたりから、足の先まで、ゆっくり目でたどった。
+# speaker: narrator
+それから、両手を口の前で開いて、ぱくっと閉じてみせた。夕日を飲むまね。……真顔で。
+# speaker: narrator
+ラシードが、天井ではなく、いちばん奥の壁を見ていた。
+# speaker: narrator
+奥の壁の前に、柱が二本ある。でも、柱は壁から離れきっていない。半分、壁にくっついたままだった。
+# speaker: narrator
+ラシードは、杖がわりの傘で柱を指し、声を出さずに、口だけで言った。
+# speaker: narrator
+……彫りかけだ。
+# speaker: narrator
+掘りきる前に、王が死んだのか。仕事が間に合わなかったのか。ハサンは何も書かなかった。
+
+# speaker: narrator
+玄室を出る前に、{heroine_name}が、こちらの袖を引いた。
+# speaker: narrator
+声を出さずに、手のひらを上にして、と身ぶりで言う。差し出すと、彼女は人さし指で、こちらの手のひらに字を書きはじめた。
+# speaker: narrator
+一画。二画。三画。……くすぐったい。何の字か、さっぱり分からない。
+# speaker: narrator
+彼女は書き終えると、首をかしげて、こちらの顔をのぞきこんだ。読めた？　と目が言っている。
+* [「もう一回」と、手のひらを差し出す # option: palm_again]
+    # profile: attentive
+    { romance_result == "negative":
+        # speaker: narrator
+        彼女は少しむっとした顔で、さっきより速く書いた。……ますます読めない。
+        # speaker: narrator
+        最後に、手のひらをぺちんとたたかれた。
+    - else:
+        # speaker: narrator
+        彼女は、ゆっくり、もう一度書いた。さっきより、ていねいに。一画ずつ、こちらの目を見ながら。
+        # speaker: narrator
+        ……それでも、読めない。読めないまま、手のひらだけが熱くなった。
+    }
+* [彼女の手を取って、手のひらに書き返す # option: palm_back]
+    # profile: bold
+    { romance_result == "negative":
+        # speaker: narrator
+        彼女はくすぐったそうに手を引っこめて、こちらをにらんだ。……お墓の中で、ずるい。そういう顔だった。
+    - else:
+        # speaker: narrator
+        彼女の手のひらに、一文字だけ書く。
+        # speaker: narrator
+        彼女は目を丸くして、それから口を押さえて、肩をふるわせた。……声を出さずに笑うのは、難しいらしい。
+    }
+* [分かったふりをして、深くうなずく # option: palm_nod]
+    # profile: playful
+    { romance_result == "negative":
+        # speaker: narrator
+        彼女は、ぜったい読めてない、という目で、こちらをじっと見た。それから、そっぽを向いた。
+    - else:
+        # speaker: narrator
+        彼女はうたがわしそうに目を細めて、それから、こちらの手のひらに、大きく「？」を書いた。
+        # speaker: narrator
+        今度のは、読めた。
+    }
+-
+# speaker: narrator
+ハサンは、見なかったことにするように、天井のヌトを見上げていた。それから、記録簿に一行だけ書いて、こちらに向けた。
+# speaker: narrator
+# letter: note
+出る。
+
+# speaker: narrator
+外に出ると、光が白く、まぶしかった。
 # speaker: heroine
-# voice: eg_luxor_main_valley_of_kings_battle_004
-# photo: eg_album_l052 # photo_caption: 隠れてるのに、目印
-でも、上にはあの山がある。……隠れてるのに、目印みたい
+# emotion: smile
+……ぷはっ。もう、声、出していいんだよね？
+# speaker: heroine
+# reaction: heroine,happy,sparkle
+すごかった。色も、天井も。……あと、二千年前の人が、わたしと同じこと思ってた
+# speaker: heroine
+# emotion: teasing
+……さっきの字、読めなかったでしょ
+# speaker: heroine
+# emotion: teasing
+いいの。ヒエログリフと同じ。読めなくても、ちゃんと書いてあるの
+
+// ───── セティ1世の墓（KV17）へ。
+# speaker: narrator
+ハサンについて、谷の奥の、細い枝道へ入った。
 # speaker: eg_hasan
-神さまの作ったピラミッドだと、昔の人は見た。人の作ったのより、盗まれにくい
+次は、セティ1世の墓だ。この谷でいちばん長い。入口から奥まで、百三十七メートルある
+# speaker: eg_hasan
+見つけたのは、ベルツォーニというイタリアの男だ。一八一七年。雨が降ると水が集まる窪みを、勘で掘らせた
+# speaker: eg_rashid
+もとは、ロンドンの見世物小屋や大通りで、力自慢の芸をしていた男だ。二メートルを超える大男でな
+# speaker: heroine
+# reaction: heroine,surprised,question
+力持ちの人が、お墓を見つけたんですか
+# speaker: eg_hasan
+ベルツォーニは、字が読めなかった。……誰も読めなかった。読み方が分かるのは、五年あとだ
+# speaker: eg_hasan
+だから、読めないまま、壁の絵を写して、本にした
+# speaker: eg_hasan
+……中には、自分で勝手に付けた名前が、いろいろある。見れば、分かる
 { cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
-    # voice: eg_luxor_main_valley_of_kings_battle_005
-    サッカラで、将軍のお墓の話を聞きました。王さまになってから、この谷に新しいお墓を作った人
-    # speaker: eg_hasan
     # term: eg_term_horemheb
-    ホルエムヘブか。古いのを捨てて、ここへ来た。……みんな、最後はこの谷に来たがった
+    サッカラで、将軍から王さまになった人のお墓の話を聞きました。ホルエムヘブも、この谷に来たんですよね
+    # speaker: eg_hasan
+    来た。この墓の形は、ホルエムヘブの墓とよく似てる。まねた、と言っていい
 }
+# speaker: narrator
+セティ1世の墓の口の前で、ハサンは、もう何も言わなくなった。
+
+# speaker: narrator
+# quiet: line
+階段を下りると、空気がひやりとした。
+# speaker: narrator
+壁の絵は、彩色した浮き彫りだった。王の顔の線、神々の指の一本一本まで、石から浮き上がっている。
+# speaker: narrator
+階段の天井に、名前のついた神々が、ずらりと並んでいた。
+# speaker: narrator
+# letter: note
+全部、太陽。太陽の、別の名前。七十いくつある。
+# speaker: narrator
+彼女は指を折って数えはじめ、十を過ぎたところで、あきらめた。
+# speaker: narrator
+通路を下りきった所で、足もとが、急になくなった。
+# speaker: narrator
+深い縦穴が、通路をふさいでいた。今は渡し板がかかっているが、のぞくと、底が暗い。
+# speaker: narrator
+# letter: note
+井戸。
+
+::: quiz eg_luxor_valley_of_kings_well_flood
+difficulty: medium
+question: セティ1世の墓の通路の途中に、深い縦穴（「井戸」と呼ばれます）が口を開けています。盗人を止めるためのほかに、この穴が、もともと防ぐためのものだったと考えられているのは、何でしょう？
+answer: 王の名を消しに来る、次の王の職人たち
+answer: 夏の暑さで、壁の色があせること
+answer: まれな大雨のとき、谷に流れ込む鉄砲水
+correct: 3
+hint: この墓は、雨が降ると水の集まる窪みで見つかりました。
+right: 王家の谷のたいていの墓には、この「井戸」があります。初めは、まれな大雨で谷に流れ込む鉄砲水を、墓の奥へ入れないための本当の堰だったのかもしれない、と考えられています。後の時代には、魔法の意味を持つ穴になったようです。1817年、ベルツォーニはこの井戸で足を止めました。古代の盗人が残した縄が、さわっただけで粉になったと言います。盗人は、縄で井戸を越えていたのです。ベルツォーニは次の日、長い材木を渡して、向こう側へ進みました。
+wrong: もともとは、まれな大雨のときに谷へ流れ込む鉄砲水を、墓の奥へ入れないための堰だったのかもしれない、と考えられています。後には、魔法の意味を持つ穴になったようです。ベルツォーニは、ここで古代の盗人の縄を見つけました。
+:::
+
+# background: eg_bg_luxor_valley_of_kings
+{ quiz_correct:
+    # speaker: narrator
+    ハサンが、記録簿の端に、また丸を描いた。
+- else:
+    # speaker: narrator
+    ハサンは、記録簿に、波の線を何本か引いてみせた。
+}
+# speaker: narrator
+# letter: note
+水。この谷の、いちばんの敵。
+# speaker: narrator
+# letter: note
+ベルツォーニが、水を止めてた瓦礫をどけた。あとで、水が入った。
+# speaker: narrator
+ハサンは、壁の計器を指でたたいて、そこに出ている数字を写した。それが自分の仕事だと言うように。
+# speaker: narrator
+井戸の部屋の天井は、深い青に、黄色い星がいくつも散っていた。壁には、王が神々の前に立つ絵。その中に、さっきの峰の女神もいた。
+# speaker: narrator
+彼女はコブラの女神を見つけると、指でさして、それからハサンを指して、こっそり笑った。
+
+# speaker: narrator
+渡し板を越えると、四本の柱の広間に出た。
+# speaker: narrator
+# exhibit: eg_exhibit_luxor_kv17_peoples # exhibit_focus: 0.01 0.24 0.55 0.72
+壁の下の段に、人の行列が描かれていた。四人ずつ組になって、同じ向きに歩いていく。
+# speaker: narrator
+# exhibit: eg_exhibit_luxor_kv17_peoples # exhibit_focus: 0.56 0.27 0.43 0.72
+組ごとに、服も、髪も、肌の色もちがう。赤い帯を肩にかけた人たち。頭に羽を挿して、腕に入れ墨をした、模様の衣の人たち。
+# speaker: narrator
+# letter: note
+ベルツォーニは、これを、王が連れて帰った捕虜の行列だと思った。
+# speaker: narrator
+# letter: note
+本の題にも、そう書いた。
+# speaker: narrator
+ハサンは、行列の先頭を鉛筆で指した。ハヤブサの頭の神が、行列を導いている。
+
+::: quiz eg_luxor_valley_of_kings_four_peoples
+difficulty: hard
+question: 柱の広間の壁に、服も髪も肌の色もちがう人たちが、四人ずつ組になって歩いています。見つけたベルツォーニは「王が連れ帰った捕虜の行列」だと考えました。「門の書」のこの場面に、本当に描かれているのは何でしょう？
+answer: 王に貢ぎ物を届けに来た、よその国の使いたちの列
+answer: 神ホルスに導かれて、あの世へ向かう、エジプトの人・アジアの人・ヌビアの人・リビアの人
+answer: 王の墓を掘るために集められた、外国の職人たちの列
+correct: 2
+hint: 行列の先頭にいるのは、王ではなく、ハヤブサの頭の神です。
+right: 「門の書」の第5時間の、下の段の場面です。ハヤブサの頭の神ホルスが、四人ずつの組を、あの世へ導いていきます。組は、エジプトの人、アジアの人、ヌビアの人、リビアの人。そのころのエジプトの人が知っていた、この世のすべての人です。同じ段には「一生」を意味する字が書かれていて、どの人も、あの世へ迎えられ、その旅をすると考えられていました。字が読めなかったベルツォーニは、図版に「ユダヤ人の行列」「エチオピア人とバビロニア人の捕虜」と題を付けました。
+wrong: 描かれているのは、神ホルスに導かれてあの世へ向かう、エジプトの人・アジアの人・ヌビアの人・リビアの人です。そのころのエジプトの人が知っていた、この世のすべての人が、あの世へ迎えられると考えられていました。捕虜の行列だと思ったのは、字が読めなかったころのベルツォーニです。
+:::
+
+# background: eg_bg_luxor_valley_of_kings
+{ quiz_correct:
+    # speaker: narrator
+    ハサンが、丸を描いた。今度の丸は、少し大きかった。
+- else:
+    # speaker: narrator
+    ハサンは、行列の先頭の神と、うしろの人たちを、鉛筆で線につないでみせた。
+}
+# speaker: narrator
+# letter: note
+捕虜じゃない。みんな、あの世へ行く。エジプト人も、よその国の人も。
+# speaker: narrator
+# exhibit: eg_exhibit_luxor_kv17_peoples # exhibit_focus: 0 0 1 0.3
+彼女は、行列の上の字の帯を、端から端まで、ゆっくり見ていた。読めない字を、読めないまま。
+# speaker: narrator
+それから、こちらの手のひらに、また指で何か書いた。今度は短い。二画くらい。
+# speaker: narrator
+……やっぱり、読めない。でも、たぶん、いい意味だと思う。
+
+# speaker: narrator
+広間から、さらに下る通路に入った。
+# speaker: narrator
+壁に、ところどころ、四角くえぐられた跡があった。絵の途中で、壁が、きれいな四角に切り取られている。
+# speaker: narrator
+# exhibit: eg_exhibit_luxor_kv17_hathor # exhibit_focus: 0.12 0.03 0.36 0.23
+残っている壁に、牛の角と日輪の冠をかぶった女神が描かれていた。王の前に立ち、片手で、王の手を取っている。
+# speaker: narrator
+# exhibit: eg_exhibit_luxor_kv17_hathor # exhibit_focus: 0.3 0.3 0.22 0.13
+もう片方の手で、王に、何か首飾りのような物を差し出していた。
+# speaker: narrator
+# letter: note
+ハトホル。首飾りは、メナト。守りのしるし。
+# speaker: narrator
+# letter: note
+ベルツォーニは、「イシスが英雄を迎える」と題を付けた。
+# speaker: narrator
+彼女は、女神と王のつないだ手を、じっと見ていた。
+# speaker: narrator
+# exhibit: eg_exhibit_luxor_kv17_hathor # exhibit_focus: 0.38 0.56 0.14 0.13
+……手、つないでる。声を出さずに、唇がそう動いた。
+# speaker: narrator
+ラシードが、四角くえぐられた跡の前で、足を止めていた。
+# speaker: narrator
+ハサンが書いて、ラシードに見せた。ラシードはそれを読んで、こちらにも見せてくれた。
+# speaker: narrator
+# letter: note
+シャンポリオン。字を読めるようにした男。この通路の女神を、壁ごと切って、持っていった。
+# speaker: narrator
+# letter: note
+今は、パリと、フィレンツェにある。
+# speaker: narrator
+ラシードは、えぐられた跡の縁を、指でなぞるようにした。さわりはしなかった。
+# speaker: narrator
+読めなかった男は、壁を写して帰った。読めた男は、壁を切って帰った。……ラシードの顔は、そう考えているように見えた。
+
+# speaker: narrator
+通路のいちばん奥に、玄室があった。
+# speaker: narrator
+丸い天井は、黒に近い青だった。そこに、星をつないだ動物たちが描かれている。カバ。ワニ。ハヤブサの頭の人。牛。
+# speaker: narrator
+天井の下の、床の真ん中に、何もない場所があった。
+# speaker: narrator
+# term: eg_term_alabaster
+ハサンが書いた。
+# speaker: narrator
+# letter: note
+王の石棺が、あった所。白いアラバスター。光を当てると透けた。
+# speaker: narrator
+# letter: note
+今は、ロンドン。ベルツォーニが運んだ。縁に、自分の名前を彫った。Nの字が、裏返し。
+# speaker: narrator
+彼女は思わず吹き出しかけて、両手で口を押さえた。ハサンが、記録簿の「静かに」の頁を、そっと開いた。
+{ cond("done eg_cairo_date_nmec"):
+    # speaker: narrator
+    彼女が、ハサンの記録簿の余白を指で借りて、何か書いた。ハサンがうなずいて、こちらに見せてくれた。
+    # speaker: narrator
+    # letter: note
+    ラムセス2世も、ここにいた？
+    # speaker: narrator
+    # letter: note
+    いた。墓が荒らされたあと、神官が、息子を父の墓に移した。しばらく、親子で。
+    # speaker: narrator
+    彼女は、文明博物館で聞いた話を、ここで確かめたのだと思う。天井の星の動物たちを見上げて、小さくうなずいた。
+}
+# speaker: narrator
+玄室の脇に、小さな部屋が口を開けていた。中の四方の壁いっぱいに、字と絵が書かれている。
+# speaker: narrator
+壁に、大きな牛の絵があった。体に星をちりばめた牛の腹を、一人の神が、両腕を上げて支えている。
+# speaker: narrator
+# letter: note
+天の牝牛の書。人間が、滅ぼされかけた話。
+# speaker: narrator
+# letter: note
+太陽の神ラーが年をとって、人間たちが言うことを聞かなくなった。ラーは、娘の女神を送った。
+# speaker: narrator
+# letter: note
+女神は、止まらなかった。
+
+::: quiz eg_luxor_valley_of_kings_red_beer
+difficulty: medium
+question: 玄室の脇の小部屋の壁いっぱいに、「天の牝牛の書」が書かれています。年老いた太陽神ラーに人間たちが背き、ラーは娘の女神を送って罰させました。ところが女神は、人を襲うのをやめません。ラーは、どうやって女神を止めたでしょう？
+answer: ビールに赤い土を混ぜて血に見せ、夜のうちに野にまいて、女神を酔わせた
+answer: ナイルの流れを逆にして、女神の行く道を水でふさいだ
+answer: 夜を一晩だけ長くして、女神が眠っているあいだに隠れた
+correct: 1
+hint: 女神は、人の血を求めていました。
+right: ラーは、ビールに赤い土を混ぜて血のように見せ、夜のうちにエジプトじゅうにまかせました。朝、女神はそれを見つけて飲み、酔って、おとなしく帰っていきました。人間は救われましたが、ラーは地上を離れ、空の女神ヌトの姿である天の牝牛の背に乗って、天へ去ります。それから、神と人は離れて暮らすことになりました。この話のいちばん完全な写しが、このセティ1世の墓の小部屋にあります。いちばん古い写しは、ツタンカーメンの金張りの厨子の内側です。
+wrong: ラーは、ビールに赤い土を混ぜて血に見せ、夜のうちに野にまかせました。女神はそれを飲んで酔い、おとなしく帰っていきました。そのあとラーは、天の牝牛の背に乗って天へ去り、神と人は離れて暮らすことになりました。
+:::
+
+# background: eg_bg_luxor_valley_of_kings
+{ quiz_correct:
+    # speaker: narrator
+    ハサンが、記録簿の端に、丸を一つ足した。
+- else:
+    # speaker: narrator
+    ハサンは、記録簿に、ジョッキのような形を描いて、赤い色鉛筆はないので、鉛筆で塗りつぶした。
+}
+# speaker: narrator
+# letter: note
+ビールで、人間が助かった。
+# speaker: narrator
+ラシードが、ハサンの鉛筆を借りて、その下に書き足した。
+# speaker: narrator
+# letter: note
+乾杯の理由として、これ以上のものはない。
+# speaker: narrator
+彼女は、二人の書いた行を見比べて、声を出さずに、おなかを抱えた。
+# speaker: narrator
+牛の腹を支える神の絵を、彼女はもう一度見上げた。天へ去っていく神さまを、下から、ずっと支えている。
+# speaker: heroine
+# emotion: serious
+……
+# speaker: narrator
+何か言いかけて、彼女は、口をつぐんだ。ここでは、言わないことにしたらしい。
+
+# speaker: narrator
+玄室の奥の床に、暗い穴が、さらに下へ口を開けていた。柵がしてあって、その先は入れない。
+# speaker: narrator
+ハサンが、少し長く書いた。
+# speaker: narrator
+# letter: note
+トンネル。玄室の下を、もっと奥へ。百七十四メートル。
+# speaker: narrator
+# letter: note
+何十年も、宝の部屋があると思われてた。掘りきったら、何もなかった。
+# speaker: narrator
+# letter: note
+最後の一段は、半分だけ彫ってある。王が死んで、工事が止まったらしい。
+# speaker: narrator
+ハサンは、一度鉛筆を止めて、それから、もう一行書いた。
+# speaker: narrator
+# letter: note
+途中の扉の柱に、字が書いてあった。「扉の柱を上げよ。通路を広げよ」。
+# speaker: narrator
+ラシードが、その行を、長いこと見ていた。
+# speaker: narrator
+王の名でもない。神の名でもない。現場の誰かが、次に来る誰かに書いた、仕事の指示。
+# speaker: narrator
+ラシードは、柵の向こうの暗がりに向かって、帽子を少し持ち上げた。
+# speaker: narrator
+ハサンが、記録簿を閉じた。
+
+// ───── 外へ。職人の出勤簿、ラシードの弟子の話、ツタンカーメンの墓の入口。
+# speaker: narrator
+長い階段を上って、外に出た。谷の光が、まぶしい。
+# speaker: eg_rashid
+……ふう。百三十七メートル、下りて、上った。膝が、値上げを言いだしている
+# speaker: heroine
+# emotion: smile
+聞かなかったことに、しておきます
+# speaker: eg_rashid
+助かる
+# speaker: narrator
+ラシードは日よけの下の石に腰を下ろして、ハサンを見上げた。
+# speaker: eg_rashid
+さて。外だ。……今度こそ、聞かせてもらおう。あの扉に字を書いた者たちは、どこの誰だった
 # speaker: eg_hasan
-この墓を掘ったのは、近くの村の職人だ。王じゃない。神官でもない
+峰の向こうに、村があった。墓を掘る職人と、その家族だけの村だ
+# speaker: eg_hasan
+峰を越えて、この谷に通う。仕事が終われば、また峰を越えて、村に帰る
+# speaker: eg_hasan
+そいつらの出勤簿が、残ってる。石のかけらに、インクで書いたやつだ
 
 ::: quiz eg_luxor_valley_of_kings_scorpion_sting
 difficulty: medium
-question: 「この墓を掘った男たちは、近くの村に住んでいた」とハサンが言います。3000年以上前の、40人の職人の石の名簿には、彼らの休みの日が記されています。それについて何が書かれているでしょうか？
-answer: 休みの理由が書かれている。サソリに刺された、目が悪い、といった日々の暮らしの理由だ。
-answer: どの休みの日にも同じ一つの理由が書かれている。墓の呪いへの恐れだ。
-answer: 誰が仕事に来たかしか示していない。なぜ誰かが家にいたのかは、一度も書かれていない。
-correct: 1
-hint: 王の永遠の墓を作ったのも、毎日の暮らしを持つ人たちだった。
+question: 王の墓を掘った職人たちの村から、3000年以上前の、40人の職人の出勤簿が見つかっています。石灰岩のかけらに、インクで書かれたものです。この出勤簿には、職人たちが休んだ日について、何が書かれているでしょう？
+answer: どの休みの日にも、同じ一つの理由。王の墓の呪いがこわかった、と書かれている
+answer: 誰が来たかだけ。休んだ理由は、一度も書かれていない
+answer: 休んだ理由。サソリに刺された、目が悪い、といった、毎日の暮らしの理由
+correct: 3
+hint: 王の永遠の墓を作ったのも、毎日の暮らしを持つ人たちでした。
 right: 大英博物館にある石灰岩のかけら（EA 5634）は、40人の職人の出勤簿です。ラムセス2世の治世39〜40年、前1250年ごろのもので、休んだ日に理由が書き込まれています。「目の病」が2人、「サソリにひどく刺された」が1人。家族の女性の月のものも、何人もの記録に繰り返し出てきます。紹介の記事は「ビールを造っていた」などの理由も挙げています。王の永遠の墓は、ふつうの暮らしを持つ人たちが作りました。
 wrong: 出勤簿には、休んだ日の理由が書かれています。サソリにひどく刺された、目の病、家族の事情など、毎日の暮らしの理由です。
 :::
@@ -371,7 +797,7 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # background: eg_bg_luxor_valley_of_kings
 { quiz_correct:
     # speaker: eg_hasan
-    サソリに刺された。だから休んだ。三千年前も、同じだ
+    サソリに刺された。だから休んだ。……三千年前も、同じだ
 - else:
     # speaker: eg_hasan
     休んだ理由が書いてある。目の病。サソリにひどく刺された。……三千年前も、同じだ
@@ -381,67 +807,83 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # speaker: eg_rashid
 その男の名は、残っているのか
 # speaker: eg_hasan
-名簿には、ある。墓の壁には、ない
+出勤簿には、ある。墓の壁には、ない
 # speaker: eg_rashid
-そういうものだ
+……そういうものだ
 # speaker: narrator
-# photo: eg_album_l053 # photo_caption: 傘の先で、砂を一度
 ラシードは、杖がわりの傘の先で、足もとの砂を一度だけつついた。
 # speaker: eg_rashid
-ナビーラの工房の舟も、彫ったのは亭主だった。だが、傷んだのを直していたのは、若い弟子だ
+ルクソールで、四十年、舟を買い付けてきた。ナビーラの工房の舟もだ
+# speaker: eg_rashid
+彫ったのは、ナビーラの亭主だった。だが、傷んだ舟を直していたのは、若い弟子だった
 # speaker: eg_rashid
 ……その弟子の名を、わたしは四十年、聞きもしなかった
 # speaker: heroine
 # emotion: surprised
-# voice: eg_luxor_main_valley_of_kings_battle_011
-弟子さんが、いたんですか
+お弟子さんが、いたんですか
 # speaker: eg_rashid
 いた。口数の少ない若いのが。亭主が死んでからは、見なくなった
-# speaker: eg_hasan
-子どものころ、谷の入口で、呪いの話をして客を集める大人がいた
-# speaker: eg_hasan
-墓を掘ったのは、俺の村みたいな村の人間だ。その人たちが作った墓を、呪いの見世物にして、金を取ってた
-# speaker: eg_hasan
-……俺は、あれが嫌いだった
-# speaker: heroine
-# emotion: serious
-# voice: eg_luxor_main_valley_of_kings_battle_006
-だから、呪いの話はしないんですね。誰が作ったお墓か、知ってるから
-# speaker: narrator
-# photo: eg_album_l054 # photo_caption: 呪いの話をしない人
-ハサンは答えずに、記録簿に次の数字を書いた。
 # speaker: eg_rashid
-……今の話には、値段がつけられない。黙って、聞いておく
+わたしは、彫った者の名だけを覚えて、舟の値をつけてきた。……さっきの扉の字を書いた者の名を知りたがる資格は、本当は、あまりない
+# speaker: narrator
+ハサンは何も言わずに、記録簿に、次の数字を書き込んだ。それから、ふと顔を上げた。
+# speaker: eg_hasan
+名前は、今から聞けばいい。生きてる者の名なら、聞ける
+# speaker: narrator
+ラシードは、少し驚いた顔でハサンを見て、それから、小さく笑った。
+# speaker: eg_rashid
+……墓の番に、言われるとはな
 {
-- quiz_score == 3:
+- quiz_score >= 5:
     # speaker: eg_hasan
-    三つとも知ってたか。歩いてきた人より、あんたたちの方が谷を知ってる
-- quiz_score >= 1:
+    丸が、ほとんど埋まった。……歩いて谷を回る客でも、こうはいかない
+- quiz_score >= 2:
     # speaker: eg_hasan
     知らなかったことは、覚えて帰れ。それでいい
 - else:
     # speaker: eg_hasan
-    一つも知らなかったか。……それでいい。知ってると思って来る客より、ずっといい
+    ほとんど知らなかったか。……それでいい。知ってると思って来る客より、ずっといい
 }
-# speaker: heroine
-# voice: eg_luxor_main_valley_of_kings_battle_012
-ハサンさん。ツタンカーメンのお墓って、最初は、どうやって見つかったんですか
-# speaker: eg_hasan
-最初の一段は、砂の下から出た。カーターの記録では、作業員が見つけた、とある
-# speaker: eg_hasan
-……水を運んでいた子どもが、決められた所の外で砂を掘っていて見つけた、という話もある。本当かは、分からない
-# speaker: heroine
-# emotion: serious
-# voice: eg_luxor_main_valley_of_kings_battle_013
-名前の残らない誰かが、いちばん最初の一段を
-# speaker: eg_rashid
-そういう話は、たいてい、本当だ。値札がついていないからな
 # speaker: narrator
-# photo: eg_album_l055 # photo_caption: 峰を見上げ、舟を押さえる
-{heroine_name}は谷の上の峰を見上げ、それから、胸のバッグの上から、舟を押さえた。
+谷の入口へ戻る途中、ハサンが、ラムセス6世の墓の口の、すぐ下の窪みを指さした。
+# speaker: narrator
+# term: eg_term_tutankhamun
+低い石垣に囲まれた、小さな入口があった。
+# speaker: eg_hasan
+ツタンカーメンの墓だ
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+えっ。……こんなに、すぐ近くに？
+# speaker: eg_hasan
+さっきの6世の墓を掘った職人たちが、このすぐ上に、小屋を建てた。寝泊まりして、道具を置く小屋だ
+# speaker: eg_hasan
+ツタンカーメンの墓の入口は、その小屋の下に埋もれた。だから、そのあとの盗人には見つからなかった
+# speaker: eg_hasan
+# term: eg_term_howard_carter
+三千年あとに、カーターが、小屋の跡をどけて掘った。それで、最初の一段が出た
 # speaker: heroine
 # emotion: serious
-# voice: eg_luxor_main_valley_of_kings_battle_014
+……名前の残らない人たちの小屋が、いちばん有名な王さまを、ずっと隠してたんだ
+# speaker: eg_rashid
+そういうものだ。……いちばん大事な仕事は、たいてい、誰の名もつかずに終わる
+# speaker: narrator
+{heroine_name}は、谷の上の峰を見上げた。それから、胸のバッグの上から、舟を押さえた。
+# speaker: heroine
+# emotion: serious
 わたしの舟も、誰かが彫って、誰かが直したんだよね。……その人の名前、どこかに残ってるのかな
+# speaker: narrator
+ハサンは、記録簿を脇にはさんで、次の墓のほうへ歩いていった。日よけの下で、また何時間も、黙って数字を写すのだろう。
+{ cond("stage >= 3"):
+    # speaker: heroine
+    # emotion: shy
+    ……さっき、手のひらに書いた字。ヒント、ほしい？
+    # speaker: heroine
+    # emotion: teasing
+    二文字。……それ以上は、言わない。お墓の中で書いたことは、お墓の中のことだから
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    さっき手のひらに書いた字？　……教えない。ダドゥキオスさんだって、何を見とれたかまでは書いてないでしょ
+}
 -> observe ->
 -> END
