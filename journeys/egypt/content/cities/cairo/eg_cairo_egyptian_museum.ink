@@ -186,10 +186,10 @@ image: eg_img_cairo_museum_medjed
 # unnamed
 # term: eg_term_tutankhamun
 ツタンカーメンさまが、ギザの新しい館へお引っ越しになってから、日本のお客さまが、こちらへ来てくださらなくなりまして。それで館が、日本語の案内を作ることにしたのでございます
-{ cond("flag eg_luxor_tut_tomb_entered"):
+{ cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     # emotion: smile
-    ツタンカーメンなら、王家の谷のお墓で会ってきました
+    ツタンカーメンなら、王家の谷で、お墓の入口の前まで行ってきました
     # speaker: eg_farida
     # unnamed
     まあ。ご本人は、今もお墓でお休みでございますものね。……お引っ越しなさったのは、お荷物だけ

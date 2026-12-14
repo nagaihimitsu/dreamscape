@@ -3523,9 +3523,9 @@
       {
         "id": "eg_luxor_main_valley_of_kings_battle",
         "placeId": "luxor_valley_of_kings",
-        "titleJa": "言った言葉、書いた言葉",
-        "activityMinutes": 120,
-        "admissionCost": 1500
+        "titleJa": "黙って、見とれた",
+        "activityMinutes": 180,
+        "admissionCost": 5940
       },
       {
         "id": "eg_luxor_special_c_hatshepsut",
@@ -5083,42 +5083,6 @@
         "claimJa": "ルグランが1903年に第7塔門の前の中庭の北西の部分で見つけた。石の像700体超、青銅1万7千などが出た。作業は1907年まで。像の多くはカイロの博物館へ。像は新王国からプトレマイオス朝の終わりまでのもので神官を表す。出土品の一覧を含む発掘日誌は見つかっていない。"
       }
     ],
-    "eg_luxor_valley_of_kings_carter_diary": [
-      {
-        "publisher": "Griffith Institute, University of Oxford",
-        "title": "TAA i.2.1 Carter Season 1 transcription",
-        "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "11月26日：熱い空気が逃げてろうそくが揺れた。目が慣れると不思議で素晴らしい品々が積み重なって見えた。カーナーヴォン卿が 'Can you see anything' と聞き、私は Yes, it is wonderful と答えた。"
-      },
-      {
-        "publisher": "Griffith Institute, University of Oxford",
-        "title": "Carter, The Tomb of Tut.ankh.Amen, Volume I",
-        "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-03/Carter_The%20Tomb%20of%20Tut.ankh_.Amen_Volume%20I.pdf",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "本の文：\"Can you see anything?\" it was all I could do to get out the words, \"Yes, wonderful things.\"（刊行年は本の扉で確かめていない）"
-      }
-    ],
-    "eg_luxor_valley_of_kings_hidden_tombs": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities",
-        "title": "Valley of the Kings - Discover Egypt's Monuments",
-        "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "王たちは古王国・中王国のピラミッドの盗掘を知っていたので、人里離れた谷の地下の墓を選んだ。谷の崖から立ち上がるピラミッド形の峰の陰に葬られ、自然のピラミッドは神のしるしと見られた（省の解説）。"
-      },
-      {
-        "publisher": "Ministry of Tourism and Antiquities",
-        "title": "Valley of the Kings - Discover Egypt's Monuments",
-        "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "トトメス1世の墓を掘らせた高官イネニの言葉：「I oversaw the excavation of the cliff-tomb of his Person in privacy; none seeing, none hearing.」"
-      }
-    ],
     "eg_luxor_valley_of_kings_scorpion_sting": [
       {
         "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
@@ -5298,6 +5262,120 @@
         "claimType": "documented_fact",
         "claimJa": "1869年、クック社は太守から借りた蒸気船でナイルの旅を始めた。会社は英軍を上流のスーダンへ運んだ。"
       }
+    ],
+    "eg_luxor_valley_of_kings_kv9_graffiti": [
+      {
+        "publisher": "Science in Poland（PAP）",
+        "title": "In a pharaoh tomb, archaeologist examines the inscriptions of ancient tourists",
+        "url": "https://scienceinpoland.pl/en/news/news%2C414643%2Cin-a-pharaoh-tomb-archaeologist-examines-the-inscriptions--of-ancient-tourists.html",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "ウカシェヴィチ教授の調査。KV9 には千を超える旅人の書き込みがあり、旅人はここをメムノンの墓と考えた。書き込みの例：「I visited and I did not like anything except the sarcophagus!」「I admired!」「I can not read the hieroglyphs!」。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "KV9",
+        "url": "https://en.wikipedia.org/wiki/KV9",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "グレコ・ローマ時代、この墓はトロイア戦争のメムノンの墓とされ、よく訪ねられた。落書きは995、紀元前1世紀〜紀元4世紀。多くはギリシャ語で、ラテン語・デモティック・コプト語もある。黒いインク（ときに赤）で、壁の上のほうに書かれている（そのころは通路が途中まで埋まり、床が高かった）。いちばん多いのは旅人の名前。「I cannot read the hieroglyphs!」「I visited and I did not like anything except the sarcophagus!」。"
+      }
+    ],
+    "eg_luxor_valley_of_kings_nut_ceiling": [
+      {
+        "publisher": "Wikipedia",
+        "title": "KV9",
+        "url": "https://en.wikipedia.org/wiki/KV9",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "玄室の丸い天井には、昼の書と夜の書が描かれ、それを二人並んだ細長いヌトが囲む。第1の通路の終わりと広間の天井も、昼の書と夜の書を細長いヌトが囲む。"
+      },
+      {
+        "publisher": "観光考古省（egymonuments.gov.eg）",
+        "title": "Tomb of Ramesses VI (KV9)",
+        "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-ramesses-vi-kv9",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "天井は天文の図。王は太陽神のように夜明けに生まれ変わる。"
+      },
+      {
+        "publisher": "British Museum（学校向けのヒエログリフの手引き）",
+        "title": "Hieroglyphs guide",
+        "url": "https://eportfolios.capilanou.ca/judysnaydon/wp-content/uploads/sites/7204/2019/09/E-Handout-British-Museum-Hieroglyphs-Guide.pdf",
+        "checkedAt": "2026-12-13",
+        "claimType": "legend",
+        "claimJa": "ヌトは毎夜（日の入りに）太陽を飲み込み、朝（夜明けに）産んだ（swallowed the sun every night and gave birth to it in the morning）。"
+      }
+    ],
+    "eg_luxor_valley_of_kings_well_flood": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Valley of the Kings",
+        "url": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "たいていの墓にある「井戸」は、初めは鉄砲水を墓の奥へ入れないための本当の堰だったのかもしれず、後に象徴の穴として魔法の意味を持つようになったらしい。谷では、まれな激しい雷雨で鉄砲水が起きる。"
+      },
+      {
+        "publisher": "Wikipédia（フランス語）",
+        "title": "KV17",
+        "url": "https://fr.wikipedia.org/wiki/KV17",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "1817年、ベルツォーニは、ふだん雨水で満ちる窪みを勘で掘らせた。通路の先は十メートルほどの深さの広い井戸でふさがれ、何百年も前に盗人が残した縄は、さわるとすぐ粉になった。次の日、長い材木を渡して越えた。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "KV17",
+        "url": "https://en.wikipedia.org/wiki/KV17",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ベルツォーニは、鉄砲水を止めていた瓦礫をどけたので、その後、墓に水が入り、入口の浮き彫りなどが傷んだ。"
+      }
+    ],
+    "eg_luxor_valley_of_kings_four_peoples": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Book of Gates",
+        "url": "https://en.wikipedia.org/wiki/Book_of_Gates",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "第5時間の第4区分の下の段に、16人が4人ずつの組でホルスに導かれて、あの世へ向かう。4つはエジプト人（レメチュ）・アジアの人（アアム）・ヌビア人（ネヘシュ）・リビア人（テメフ）。同じ段に「一生」を意味する字がある。すべての人が迎えられ、あの世への旅をするので描かれる。セティ1世の墓では、ヌビア人は上半身が裸で赤い帯、アジアの人は2番目、リビア人は4番目。セティ1世の墓は、門の書の前半を柱の広間に描く。"
+      },
+      {
+        "publisher": "G. Belzoni（Internet Archive、図版集）",
+        "title": "Plates illustrative of the Researches and Operations of G. Belzoni in Egypt and Nubia",
+        "url": "https://archive.org/details/india.history.resource.100529",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "図版の説明：VI「捕虜から帰ってくるらしいエジプト人の行列」、VII「英雄プサムティスかその父が連れ帰ったらしいユダヤ人の行列」、VIII「英雄かその父ネコが捕虜にしたらしいエチオピア人とバビロニア人の行列」。どれもセティ1世の墓（ベルツォーニの呼び名はプサムティスの墓）の壁から。"
+      }
+    ],
+    "eg_luxor_valley_of_kings_red_beer": [
+      {
+        "publisher": "UEE（UCLA Encyclopedia of Egyptology）",
+        "title": "Nadine Guilhou, \"Myth of the Heavenly Cow\"（2010）",
+        "url": "https://escholarship.org/uc/item/2vh551hn",
+        "checkedAt": "2026-12-13",
+        "claimType": "legend",
+        "claimJa": "ラーは、ビールに赤い土（赤色オーカー）を混ぜて血に見せるよう命じ、夜のうちにまかせた。女神は飲んで酔い、おとなしく帰った。ラーは地上を離れ、ヌトの姿の天の牝牛に乗って天へ行き、シューが牝牛の腹を支える。最古の写しはツタンカーメン（KV62）のいちばん外の金張りの厨子の内側。セティ1世（KV17）では玄室に付いた小部屋の四方の壁に書かれ、いちばん完全。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Book of the Heavenly Cow",
+        "url": "https://en.wikipedia.org/wiki/Book_of_the_Heavenly_Cow",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "完全な写しは、セティ1世・ラムセス2世・ラムセス3世の墓の、玄室の脇の部屋にある。最古の写しはツタンカーメンのいちばん外の厨子（不完全）。"
+      },
+      {
+        "publisher": "Wikipédia（フランス語）",
+        "title": "KV17",
+        "url": "https://fr.wikipedia.org/wiki/KV17",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "玄室の脇の小部屋 Je に『天の牝牛の書』が書かれている。"
+      }
     ]
   },
   "catalogs": {
@@ -5436,12 +5514,12 @@
           "id": "eg_luxor_valley_rashid",
           "sources": [
             {
-              "publisher": "Wikivoyage",
-              "title": "Luxor",
-              "url": "https://en.wikivoyage.org/wiki/Luxor",
-              "checkedAt": "2026-11-29",
+              "publisher": "Wikipedia",
+              "title": "KV17",
+              "url": "https://en.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "東岸と西岸のあいだを、青い国営の渡し船が結ぶ（外国人 LE20、2025年10月の時点）。タクシーにメーターはなく、西岸への往復はおよそ LE200（要約で読んだ）。ラシードの「片道二百ポンドだそうだ」は人から聞いた値で、ゲームのタクシー代（transit の推定）に合わせた。"
+              "claimJa": "墓の地下の造りは、湿り気の変わりやすさと、多くの見学の人による傷みに弱く、見学は何度か制限された（2025年は公開）。ハサンの「人の息で壁の前の数字が上がる」は、この話をもとにした人物の言葉。数字は書いていない。"
             }
           ]
         },
@@ -5631,6 +5709,123 @@
               "claimJa": "音の確かな最後の記録は196年で、上の段を積み直した重さのために音が止んだと考えられている（要約で読んだ）。"
             }
           ]
+        },
+        {
+          "id": "eg_luxor_main_valley_of_kings_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "KV9",
+              "url": "https://en.wikipedia.org/wiki/KV9",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ラムセス5世が造り、葬られたが、叔父のラムセス6世が自分の墓に使い直した。入口は、スカラベと羊頭のラーを入れた円盤と、ひざまずくイシスとネフティス。通路の片側に門の書、反対側に洞窟の書。広間では王がメレトセゲルなどの神々の前に立つ。玄室は掘りきれず、奥の壁の2本の柱は壁とつながったまま。KV9 の工事の職人の小屋の下に、ツタンカーメンの墓の入口が埋もれ、守られた。落書きのダドゥキオスは「来て、松明を持って、黙って見とれた」と書き、名を「松明を持つ人」にかけた。"
+            },
+            {
+              "publisher": "観光考古省（egymonuments.gov.eg）",
+              "title": "Tomb of Ramesses VI (KV9)",
+              "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-ramesses-vi-kv9",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "ラムセス6世の墓の券は外国人 EGP 220（ゲームでは二人で 440 を、王家の谷の出来事の入場料に足した。今の値と公開は未確認）。"
+            },
+            {
+              "publisher": "観光考古省（egymonuments.gov.eg）",
+              "title": "Tomb of Sety I (KV17)",
+              "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-sety-i-kv17",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "セティ1世の墓の券は外国人 EGP 2000（ゲームでは二人で 4,000 を、王家の谷の出来事の入場料に足した。今の値と公開は未確認）。「ベルツォーニの墓」とも呼ばれる。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "王家の谷の案内（fpSGLcj_nJE、08:36〜09:10）",
+              "url": "https://www.youtube.com/watch?v=fpSGLcj_nJE",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "ラメセス6世の墓の壁の色は、後の時代に塗ったものではなく、もとの色のまま。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Book of Gates",
+              "url": "https://en.wikipedia.org/wiki/Book_of_Gates",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "冥界の門には名前があり、門を守る蛇にも名前がある（第2の門は蛇サア・セトが守り、門の名は「砂漠を見張る者」など）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "KV17",
+              "url": "https://en.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "約137 m。1817年10月16日、ベルツォーニが見つけた。シャンポリオンは1828〜29年に、鏡写しの場面のある通路から 2.26×1.05 m の壁を切り取った。ほかはロッセリーニとレプシウスが持ち出し、ルーヴル、フィレンツェ、ベルリンにある。"
+            },
+            {
+              "publisher": "Wikipédia（フランス語）",
+              "title": "KV17",
+              "url": "https://fr.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "入口の階段 C の天井に、太陽神の75の姿を並べる「ラーの連禱」。井戸の部屋（E）では、王がオシリス・イシス・ホルス・アヌビス・ハトホル・メレトセゲルらの神々の前に立ち、天井は濃い青に黄色い五芒星。通路 G は、シャンポリオンとロッセリーニがいくつもの絵を切り取り、ハトホルが王の前でメナトの首飾りを差し出す場面などが今パリとフィレンツェにある。玄室の丸い天井には、カバ・ワニ・ハヤブサの頭の人・牛などの星座。玄室の下の通路 K は、2007年から掘られ、扉の右の柱に設計者が「扉の柱を上げ、通路を広げよ」と書き、その先の階段の最後の段は半分だけ彫られていた。工事は王の死の知らせで止まったらしい。ベルツォーニの石棺の言葉「後ろに光を置くと透ける」。セティ1世の墓の形は、ホルエムヘブの墓とよく似ている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Seti I",
+              "url": "https://en.wikipedia.org/wiki/Seti_I",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "石棺の後ろの隠しトンネルは、1961年に宝の部屋を求めて掘られたが止まり、2010年にハワスの隊が掘りきった。全長174 m、最後の段は仕上げる前に捨てられ、隠し部屋はなかった。石棺はソーン博物館にある。"
+            },
+            {
+              "publisher": "Sir John Soane's Museum",
+              "title": "Sarcophagus of Seti I（M470）",
+              "url": "https://collections.soane.org/object-m470",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "ベルツォーニは最初、ミイラにされた牛を見つけて「アピスの墓」と呼んだ。石棺の縁の「G BELZONI」は本人が彫り、大文字の N が裏返し（理由は不明）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Giovanni Belzoni",
+              "url": "https://en.wikipedia.org/wiki/Giovanni_Belzoni",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "身長6フィート7インチ（約2 m）。ロンドンの見世物小屋や大通りで、力自慢の芸を見せていた。1817年10月18日、セティ1世の墓を見つけた。図版集は、ベルツォーニと妻の絵をもとに、版画家アリオが作った。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Meretseger",
+              "url": "https://en.wikipedia.org/wiki/Meretseger",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "名は「沈黙を愛する女」。デイル・エル＝メディーナの職人たちの守り神。王家の谷を見下ろす峰エル・クルン（「角」、420 m）と結びつく。盗みや誓いを破った職人をかんで毒で罰し、悔いた者は許して癒やすと考えられた。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "ルクソールの案内（wRmRFRdnKzg、53:35〜55:00）",
+              "url": "https://www.youtube.com/watch?v=wRmRFRdnKzg",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "盗掘にあったラムセス2世のミイラを、父セティ1世の墓へ移し、さらに別の場所へ移したことが、棺に書かれている。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "ツタンカーメンの墓の話（pZjc0W4rebE、10:50〜15:23）",
+              "url": "https://www.youtube.com/watch?v=pZjc0W4rebE",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "カーターは最後のシーズンに、ラメセス6世の墓の近くの古代の人足小屋の跡をどけて掘り、1922年11月に入口の階段を見つけた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Valley of the Kings",
+              "url": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "墓は、谷と王妃の谷のあいだの小さな谷にあるデイル・エル＝メディーナの村の職人が造り、テーベの丘を越えて通った。"
+            }
+          ]
         }
       ]
     },
@@ -5782,32 +5977,40 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "王家の谷の入口の券売所には、その日に開いている墓と閉じている墓の掲示がある。普通の券でいくつかの墓に入れ、特別な墓は別の券が要る（要約で読んだ。誰でも書けるウィキ）。"
+            },
+            {
+              "publisher": "観光考古省（egymonuments.gov.eg）",
+              "title": "Tomb of Ramesses VI (KV9)",
+              "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-ramesses-vi-kv9",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "ラムセス6世の墓の券は外国人 EGP 220（ゲームでは二人で 440 を、王家の谷の出来事の入場料に足した。今の値と公開は未確認）。"
+            },
+            {
+              "publisher": "観光考古省（egymonuments.gov.eg）",
+              "title": "Tomb of Sety I (KV17)",
+              "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-sety-i-kv17",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "セティ1世の墓の券は外国人 EGP 2000（ゲームでは二人で 4,000 を、王家の谷の出来事の入場料に足した。今の値と公開は未確認）。「ベルツォーニの墓」とも呼ばれる。"
             }
           ]
         },
         {
-          "id": "eg_clue_luxor_carter_diary",
-          "factId": "eg_fact_luxor_carter_diary",
+          "id": "eg_clue_luxor_kv9_dadouchios",
+          "factId": "eg_fact_luxor_kv9_dadouchios",
           "relatedQuestionIds": [
-            "eg_luxor_valley_of_kings_carter_diary"
+            "eg_luxor_valley_of_kings_kv9_graffiti"
           ],
           "region": null,
           "sources": [
             {
-              "publisher": "Griffith Institute, University of Oxford",
-              "title": "TAA i.2.1 Carter Season 1 transcription（Howard Carter の発掘日誌 1922–1923 の翻字）",
-              "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
-              "checkedAt": "2026-11-29",
+              "publisher": "Wikipedia",
+              "title": "KV9",
+              "url": "https://en.wikipedia.org/wiki/KV9",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "11月26日の日誌：カーナーヴォン卿が「Can you see anything」と聞き、カーターは「Yes, it is wonderful」と答えた。"
-            },
-            {
-              "publisher": "Griffith Institute, University of Oxford（PDF の掲載元）",
-              "title": "Carter, The Tomb of Tut.ankh.Amen, Volume I",
-              "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-03/Carter_The%20Tomb%20of%20Tut.ankh_.Amen_Volume%20I.pdf",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "後に出した本では、同じ場面の答えは「Yes, wonderful things」と書かれている。"
+              "claimJa": "「Δᾳδούχιος σχολαστικὸς ἰατ(ρὸς) ἦλθον κ(αὶ) ἐθαύμασα καὶ ἄεπος ἦλθα δᾳδοῦχος」＝「I, Dadouchios, scholastikos (and) physician came and admired in silence bearing a torch」。名前を「松明（δᾳδοῦχος）」にかけたしゃれ。旅人が松明の明かりで暗い通路を見たことを示す。"
             }
           ]
         },
@@ -6070,6 +6273,61 @@
               "checkedAt": "2026-12-07",
               "claimType": "hypothesis",
               "claimJa": "ハーゼムの写真・座席の夜行の切符・サラーハの帳面・案内板の遅れの札は、物語の上の架空の資料。"
+            }
+          ]
+        }
+      ]
+    },
+    "gallery/exhibits.json": {
+      "schemaVersion": 1,
+      "exhibits": [
+        {
+          "id": "eg_exhibit_luxor_kv17_peoples",
+          "sources": [
+            {
+              "publisher": "G. Belzoni（Internet Archive、図版集）",
+              "title": "Plates illustrative of the Researches and Operations of G. Belzoni in Egypt and Nubia",
+              "url": "https://archive.org/details/india.history.resource.100529",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "図版 VIII「英雄かその父ネコが捕虜にしたらしいエチオピア人とバビロニア人の行列」。セティ1世の墓（ベルツォーニの呼び名はプサムティスの墓）から。版の下に「From the Tombs of the Kings at Thebes, discovered by G. Belzoni」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Book of Gates",
+              "url": "https://en.wikipedia.org/wiki/Book_of_Gates",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "第5時間の第4区分の下の段で、ホルスが4人ずつの組（エジプト人・アジアの人・ヌビア人・リビア人）をあの世へ導く。同じ段に「一生」の字。セティ1世の墓のヌビア人は上半身が裸で、胸から腰へ太い赤い帯をかける。リビア人は横の巻き毛と、片方か両方の肩を出した長い衣。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_kv17_hathor",
+          "sources": [
+            {
+              "publisher": "G. Belzoni（Internet Archive、図版集）",
+              "title": "Plates illustrative of the Researches and Operations of G. Belzoni in Egypt and Nubia",
+              "url": "https://archive.org/details/india.history.resource.100529",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "図版 XVIII「女神イシスが英雄を不死の国で迎えるところと思われる図。プサムティスの墓などの等身大の像から」。"
+            },
+            {
+              "publisher": "Wikipédia（フランス語）",
+              "title": "KV17",
+              "url": "https://fr.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "通路 G の絵は、シャンポリオンとロッセリーニがいくつも切り取り、今はパリとフィレンツェにある。その中に、ハトホルが王の前でメナトの首飾りを持つ場面がある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "KV17",
+              "url": "https://en.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "シャンポリオンは1828〜29年の調査で、2.26×1.05 m の壁の一枚を切り取った。ほかはロッセリーニやレプシウスが持ち出し、ルーヴル、フィレンツェ、ベルリンにある。"
             }
           ]
         }
