@@ -22,7 +22,7 @@
         "id": "jaipur_amber_fort",
         "nameJa": "アンベール城",
         "nameEn": "Amber Fort and Palace",
-        "descriptionJa": "アンベール城は、ジャイプール中心部から約11km、町を見下ろす険しい丘の上に建つ城塞宮殿。かつてアンベールの王たちが暮らした城で、淡い黄色と桃色の砂岩で築かれている。城内はそれぞれに中庭を持つ四つの区画に分かれ、一般謁見の間ディーワーネ・アームなどが並ぶ世界遺産。",
+        "descriptionJa": "アンベール城は、ジャイプール中心部から約11km、町を見下ろす険しい丘の上に建つ城塞宮殿。かつてアンベールの王たちが暮らした城で、淡い黄色と桃色の砂岩で築かれている。城内はそれぞれに中庭を持つ四つの区画に分かれ、一般謁見の間ディーワーニ・アームなどが並ぶ世界遺産。",
         "latitude": 26.9859,
         "longitude": 75.8507,
         "backgroundId": "gt_bg_jaipur_amber_fort",
@@ -118,7 +118,7 @@
             "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/amber-fort",
             "checkedAt": "2026-11-11",
             "claimType": "documented_fact",
-            "claimJa": "城は四つの主要な区画に分かれ、それぞれに中庭がある。一般の人々のための広間ディーワーネ・アームがある。"
+            "claimJa": "城は四つの主要な区画に分かれ、それぞれに中庭がある。一般の人々のための広間ディーワーニ・アームがある。"
           }
         ],
         "landmarkIds": [
@@ -10328,7 +10328,7 @@
               "url": "https://en.wikipedia.org/wiki/Bagru_print",
               "checkedAt": "2026-11-26",
               "claimType": "documented_fact",
-              "claimJa": "ジャイプール近くの木版プリント（バグルー）でも、版はシーシャムやチークの堅い木を彫って作り、天然の染料には、青を出す藍がある。チッパーの人々が受け継ぐ技。"
+              "claimJa": "ジャイプール近くの木版プリント（バグル）でも、版はシーシャムやチークの堅い木を彫って作り、天然の染料には、青を出す藍がある。チッパーの人々が受け継ぐ技。"
             },
             {
               "publisher": "Incredible India（インド政府観光省）",
@@ -10579,7 +10579,7 @@
               "url": "https://www.rajasthantourplanner.com/Jaipur-Tour-Planner/Jaipur-Attractions/panna-meena-ka-kund.html",
               "checkedAt": "2026-11-08",
               "claimType": "documented_fact",
-              "claimJa": "パンナー・ミーナー・カ・クンドは雨水をためる16世紀の階段井戸で、女たちが集まって話をする場所だった。"
+              "claimJa": "パンナ・ミーナー・カ・クンドは雨水をためる16世紀の階段井戸で、女たちが集まって話をする場所だった。"
             },
             {
               "publisher": "Rajasthan Tour Planner",

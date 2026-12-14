@@ -1,8 +1,6 @@
 /* 旅の記録 (TravelLog.tsx): the shared frame, the 「SNS｜写真」 switch at its top (SnsView.tsx, sns.css) and the photos in a
    close grid (no side accents). Every pressable is 44 px. */
-.travel-log .modal-title-bar { margin-bottom: var(--ds-space-2); }
-.travel-log-empty { margin: var(--ds-space-1) 0 var(--ds-space-2); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
-/* 「SNS｜写真」: tabs (.ds-tab) side by side, the one shown the smoked glass, as the note's pages (2026-12-12: one form of
+/* 「SNS｜写真」: tabs (.ds-tab) side by side, the one shown the smoked glass, as the note's pages (one form of
    switch; it was a grey groove with the shown one raised white). */
 .travel-log-axes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-3); }
 .travel-log-axes button { position: relative; }
@@ -14,7 +12,7 @@
 .travel-log-photos-title { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); }
 .travel-log-photos-title .travel-log-count { margin-left: var(--ds-space-2); }
 .travel-log .journey-numbers { margin-top: var(--ds-space-4); }
-/* 「写真」: square thumbnails five to a row (2026-11-27; their 256-px copies), close together, each one a button (about 60 px
+/* 「写真」: square thumbnails five to a row (their 256-px copies), close together, each one a button (about 60 px
    on a 320-px phone); about seven on a wide screen. No pinch to change the rows (the browser's own zoom has the pinch). */
 .travel-log-grid {
   display: grid;
@@ -46,12 +44,11 @@
 .travel-log-grid .is-missed img { filter: grayscale(1); opacity: var(--ds-opacity-dim); }
 .photo-viewer-frame img.is-missed { filter: grayscale(1); }
 .album-meta { font-size: var(--ds-text-small); line-height: var(--ds-leading-body); color: var(--ds-ink-muted); overflow-wrap: anywhere; }
-/* 「‹」「›」 (2026-11-29: one form of turning a page; its name is for screen readers): the square tool (.ds-icon-button). */
+/* 「‹」「›」 (one form of turning a page; its name is for screen readers): the square tool (.ds-icon-button). */
 .album-page-count { flex: 1 1 auto; min-width: 3em; font-size: var(--ds-text-note); color: var(--ds-ink-muted); text-align: center; }
 /* The photo opened larger (the wide dialog, .is-wide): the whole picture, its time and place, 「前の写真」「次の写真」 at the foot with more than one. The frame is the
    picture's own shape (2026-11-13 user decision: no empty band around a wide picture on a phone held upright), as wide as
    the dialog and no taller than its share of the screen; a picture taller than that keeps its shape, narrower. */
-.album-photo-viewer .modal-title-bar { margin-bottom: var(--ds-space-2); }
 /* Sideways moves of a finger turn the photos (albumSwipeStep: far enough, or a quick flick); upright ones still scroll,
    and pinch still zooms. The picture goes along with the finger (useSwipe's --swipe-dx, on `translate` so that it stays
    apart from the coming-in's `transform`) and goes back when let go short; the photo turned to comes in from the side it
@@ -80,3 +77,12 @@
   .photo-viewer-frame img { max-height: 52dvh; }
 }
 .photo-viewer-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2); margin-bottom: var(--ds-space-1); }
+
+/* 旅の思い出 (JourneyMemories.tsx): the finished journey's screen, and a kept memory inside 旅の記録. */
+.journey-memories h1 { margin-bottom: var(--ds-space-2); }
+.memories-names { margin: 0 0 var(--ds-space-3); font-size: var(--ds-text-large); overflow-wrap: anywhere; }
+/* The ways to look back, two to a row on a phone (each a 44px target). */
+.memories-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); margin: var(--ds-space-4) 0 0; }
+.memories-next { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-large); }
+.memories-other { margin-top: var(--ds-space-4); }
+.kept-memory { margin: 0 0 var(--ds-space-1); }

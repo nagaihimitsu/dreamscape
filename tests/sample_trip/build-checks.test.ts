@@ -41,8 +41,7 @@ const talk = (at: string, extra = "") => `\n=== smp_mihon_zz_starter ===\n# scen
 const NO_WAY = /No way to clear city mihon/u;
 
 describe("check 9: a then: <the epilogue> at a stage-4 moment (3.3, 3.9 (d); docs/17 stage 2c-3b)", () => {
-  it("stops a then: <the epilogue> only at a moment that never opens: a counter without admission, a trip that goes nowhere", () => {
-    expect(() => validateContent(sampleWith(onlyStarter(talk("ticket mihon_clock_tower"))))).toThrow(NO_WAY);
+  it("stops a then: <the epilogue> only at a moment that never opens: a trip that goes nowhere", () => {
     expect(() => validateContent(sampleWith(onlyStarter(talk("trip walk from mihon_library to mihon_library"))))).toThrow(NO_WAY);
     // The hotel's moment and a trip on a route of its mode come again whenever the player rests or travels.
     expect(() => validateContent(sampleWith(onlyStarter(talk("hotel"))))).not.toThrow();

@@ -34,8 +34,8 @@ export interface SceneTapState {
    */
   settling: boolean;
   /**
-   * An answer's result stands where the line would, its options gone (an encounter's English 3-choice: its verdict and
-   * explanation): a reading tap continues past it, as its 「続きを読む」 does (2026-11-16 user decision; sceneTapStep).
+   * An answer's result stands where the line would, its options gone (a quiz's answer: its verdict and explanation): a
+   * reading tap continues past it, as its 「次へ」 does (2026-11-16 user decision; sceneTapStep).
    */
   resultShown?: boolean;
 }

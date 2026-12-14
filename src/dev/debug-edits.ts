@@ -1,4 +1,4 @@
-import { getCities, getCityContent, scenes, storyState, tourismClues } from "../content";
+import { cityNameJa, getCityContent, scenes, storyState, tourismClues } from "../content";
 import { sceneGivenClues } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { sceneWithoutMoment } from "../domain/scene-effects";
@@ -16,8 +16,8 @@ import { clockText, debugDayRange, debugRomanceStages, debugTimeRange, type Debu
 import { cityDateSceneIds, cityFinaleSceneId, finishMapScene, landmarkOfMapScene, withClues } from "./scenario-builders";
 
 /**
- * Debug's changes to a game state (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」; 2026-11-16
- * 恋の段階; 2026-11-18 the clues heard in conversation): the story flags a scene opens with or the running Debug game has, the
+ * Debug's changes to a game state (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」; also
+ * 恋の段階 and the clues heard in conversation): the story flags a scene opens with or the running Debug game has, the
  * clues a scene opens with, free time's clock, and the romance stage. Debug
  * only: what they give is never reached in play this way, but every result is a state the save's own check accepts
  * (validateGameState), so the game goes on from it with its real rules. Each throws a message for the person when it cannot
@@ -53,9 +53,8 @@ export function debugFlagGroups(cityId: string): DebugFlagGroup[] {
     const home = cities ? journeyCities.find((id) => cities.has(id)) : null;
     if (home !== undefined) groups.get(home)!.push({ id: flag.id, ...(flag.noteJa ? { noteJa: flag.noteJa } : {}) });
   }
-  const cityName = (id: string) => getCities().find((city) => city.id === id)?.nameJa ?? id;
   return [...groups].filter(([, flags]) => flags.length)
-    .map(([id, flags]) => ({ cityId: id, nameJa: id === null ? "どの場面も使っていないフラグ" : cityName(id), flags }));
+    .map(([id, flags]) => ({ cityId: id, nameJa: id === null ? "どの場面も使っていないフラグ" : cityNameJa(id), flags }));
 }
 
 /** The IDs of the flags Debug offers for a city (debugFlagGroups). */
@@ -81,13 +80,13 @@ export function withDebugFlags(state: GameState, ids: readonly string[]): GameSt
   return validateGameState({ ...state, storyProgress: { ...state.storyProgress, flags: [...state.storyProgress.flags, ...added] } });
 }
 
-/** A clue a scene gives (`# clue:`, `# on_done: clue`; 2026-11-18) with its card's title. */
+/** A clue a scene gives (`# clue:`, `# on_done: clue`) with its card's title. */
 export type DebugClue = { id: string; titleJa: string };
 /** The clues of one city of a journey (the city whose scene gives them). */
 export type DebugClueGroup = { cityId: string; nameJa: string; clues: DebugClue[] };
 
 /**
- * The clues Debug offers for a city (2026-11-18; the scene picker's 「手がかりを得たことにする」, a launch URL's `clues`): those of
+ * The clues Debug offers for a city (the scene picker's 「手がかりを得たことにする」, a launch URL's `clues`): those of
  * the city's journey that some scene gives in conversation. The save check keeps such a clue without a scene that opens its
  * observation (clueRecordAllowed with no scene started); a clue an observation finds is found by opening the observation, in Debug too.
  * Grouped by the city whose scene gives it (the journey's first), in the journey's order, the tourism catalog's order within one.
@@ -103,8 +102,7 @@ export function debugClueGroups(cityId: string): DebugClueGroup[] {
     const home = cities && journeyCities.find((id) => cities.has(id));
     if (home) groups.get(home)!.push({ id: clue.id, titleJa: clue.titleJa });
   }
-  const cityName = (id: string) => getCities().find((city) => city.id === id)?.nameJa ?? id;
-  return [...groups].filter(([, clues]) => clues.length).map(([id, clues]) => ({ cityId: id, nameJa: cityName(id), clues }));
+  return [...groups].filter(([, clues]) => clues.length).map(([id, clues]) => ({ cityId: id, nameJa: cityNameJa(id), clues }));
 }
 
 /** The IDs of the clues Debug offers for a city (debugClueGroups). */
@@ -146,8 +144,7 @@ export type DebugPersonGroup = { cityId: string; nameJa: string; people: DebugPe
 export function debugPersonGroups(cityId: string): DebugPersonGroup[] {
   const cityIds = journeyCityIds({ currentCityId: cityId });
   const entries = meetableEntries(cityIds);
-  const cityName = (id: string) => getCities().find((city) => city.id === id)?.nameJa ?? id;
-  return cityIds.map((id) => ({ cityId: id, nameJa: cityName(id),
+  return cityIds.map((id) => ({ cityId: id, nameJa: cityNameJa(id),
     people: entries.filter((entry) => entry.cityId === id).map((entry) => ({ id: entry.id, nameJa: entry.nameJa })) }))
     .filter((group) => group.people.length);
 }
@@ -219,7 +216,7 @@ export function cityStoryScenes(cityId: string): string[] {
 /**
  * The 話 Debug offers to play for a city (2026-11-25 user request 「〇〇のエピソードを終えた状態を得る」; the scene picker's
  * 「話を終えたことにする」, a launch URL's `stories`): cityStoryScenes, without those at a tour-only place (played on their tour:
- * scene=tour).
+ * the tour's scene ID as `scene`).
  */
 export function debugStories(cityId: string): DebugStory[] {
   const { travel } = getCityContent(cityId);
@@ -238,7 +235,7 @@ export function checkDebugStories(cityId: string, ids: readonly string[]): void 
   if (refused === cityFinaleSceneId(cityId))
     throw new Error(`場面「${refused}」は${city}の最後の場面です。その後の状態は、旅の進行を「都市クリア後」にして開きます。`);
   if (cityStoryScenes(cityId).includes(refused))
-    throw new Error(`場面「${refused}」はツアーで訪ねる場所の場面です。ツアーの場面（scene=tour）から遊んでください。`);
+    throw new Error(`場面「${refused}」はツアーで訪ねる場所の場面です。ツアーの場面のIDを scene に指定して遊んでください。`);
   throw new Error(`場面「${refused}」は${city}の地図から行く場面ではありません（データファイルの travel の events にある、場面のID）。`);
 }
 

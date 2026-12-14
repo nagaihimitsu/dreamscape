@@ -48,7 +48,7 @@
   background: var(--parasol-search-window-ground);
   box-shadow: 0 0 0 var(--ds-edge-thick) var(--parasol-search-window-shadow), 0 0 0 var(--ds-edge-heavy) var(--parasol-search-window-shadow-2), 0 6px 18px color-mix(in srgb, var(--ds-shade) 70%, transparent);
 }
-/* A short field (a 320×568 phone; 2026-11-14 playtest: a street about 250px tall, the customers over the umbrellas): the
+/* A short field (a 320×568 phone: a street about 250px tall, the customers over the umbrellas): the
    window takes more of the field's height, and the things a little less of its width, so the rows keep apart. */
 @container (max-height: 420px) {
   .mg-parasol-search-window { --u: calc(min(100cqw, 80cqh) / 240); height: min(90cqh, 100cqh - var(--ds-space-2), 150cqw); }

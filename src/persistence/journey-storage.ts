@@ -1,3 +1,4 @@
+import { CONTENT_ID_PATTERN } from "../content/content-id.ts";
 import { LEARNING_KEY, LOCAL_WORDS_KEY, MEMORY_KEY, READ_LINES_KEY, SAVE_KEY, type StorageLike } from "./keys.ts";
 
 export interface ScopedStorage extends StorageLike {
@@ -6,8 +7,6 @@ export interface ScopedStorage extends StorageLike {
   saveSlot: SaveSlot;
   otherSlotsInUse(): boolean;
 }
-
-const JOURNEY_ID = /^[a-z][a-z0-9_]*$/;
 
 /**
  * The save slots of a journey (2026-11-19 user decision: several saves of one journey, each with its own names). Only
@@ -43,7 +42,7 @@ export function journeyPhysicalKey(journeyId: string, key: string, slot: SaveSlo
  */
 export function parseJourneyPhysicalKey(physical: string): { journeyId: string; key: string; slot: SaveSlot } | null {
   const match = /^dreamscape\.journey\.([^.]+)\.(?:(?:slot(\d+)\.)?(?:(save\.v1)(\..+)?|(memory\.v1))|(learning\.v1)|(local-words\.v1)|read-lines\.v1)$/.exec(physical);
-  if (!match || !JOURNEY_ID.test(match[1])) return null;
+  if (!match || !CONTENT_ID_PATTERN.test(match[1])) return null;
   const slot = match[2] === undefined ? 1 : Number(match[2]);
   if (!isSaveSlot(slot)) return null;
   const key = match[3] ? `${SAVE_KEY}${match[4] ?? ""}` : match[5] ? MEMORY_KEY : match[6] ? LEARNING_KEY : match[7] ? LOCAL_WORDS_KEY : READ_LINES_KEY;
@@ -59,7 +58,7 @@ export function journeyStorage(
   journeyId: string,
   slot: SaveSlot = 1,
 ): ScopedStorage {
-  if (!JOURNEY_ID.test(journeyId)) throw new Error("Invalid journey ID");
+  if (!CONTENT_ID_PATTERN.test(journeyId)) throw new Error("Invalid journey ID");
   const mapKey = (key: string): string => journeyPhysicalKey(journeyId, key, slot);
   return {
     journeyId,

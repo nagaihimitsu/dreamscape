@@ -1,6 +1,7 @@
 /* 「セーブの枠」 (SaveSlots.tsx): one row per slot, told apart by its number and background, never a thick left line. */
 .save-slots { list-style: none; margin: var(--ds-space-2) 0 var(--ds-space-3); padding: 0; display: grid; gap: var(--ds-space-2); }
-/* A slot: a list's row (.ds-row), two lines tall. */
+/* A slot: a list's row (.ds-row), two lines tall; the one being played is the row's chosen look (aria-current) and says
+   「遊んでいる枠」. */
 .save-slot {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -8,7 +9,6 @@
   gap: var(--ds-space-2);
   min-height: var(--ds-press-large);
 }
-.save-slot.playing { background: var(--ds-surface-chosen); }
 .save-slot-number { display: grid; gap: var(--ds-space-1); min-width: 5.6em; font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); color: var(--ds-ink-muted); white-space: nowrap; }
 .save-slot-text { display: grid; gap: var(--ds-space-1); min-width: 0; }
 .save-slot-text strong { overflow-wrap: anywhere; }
@@ -22,9 +22,9 @@
 /* 「セーブ・ロード」: the two modes side by side, tabs (.ds-tab), the one shown filled (aria-pressed). */
 .save-load-modes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 var(--ds-space-2); }
 .save-load-modes .icon { width: var(--ds-icon); height: var(--ds-icon); }
-/* 自動保存 and 保存データの消去 under the slots (2026-11-20): set apart by a thin rule across, never a thick left line. */
+/* 自動保存 and 保存データの消去 under the slots: set apart by a thin rule across, never a thick left line. */
 .save-load-settings { margin-top: var(--ds-space-3); padding-top: var(--ds-space-2); border-top: var(--ds-edge-thin) solid var(--ds-line); }
-.save-load-settings .setting-note { margin: -8px 0 var(--ds-space-2) var(--ds-space-8); }
-/* The journey's choice (2026-11-20, from ゲームの設定): apart from the saved data above it by a thin rule across. */
+.save-load-settings .setting-note { margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-2) var(--ds-space-8); }
+/* The journey's choice: apart from the saved data above it by a thin rule across. */
 .save-load-journey { margin-top: var(--ds-space-3); border-top: var(--ds-edge-thin) solid var(--ds-line); }
 .save-load-journey .journey-selection { margin-bottom: 0; }

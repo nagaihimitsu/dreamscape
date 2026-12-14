@@ -20,7 +20,7 @@ import { t } from "../i18n";
 export const ExhibitShowContext = createContext<{ onOpen?: (shown: LineExhibit) => void }>({});
 
 /** A part of a picture as CSS places it over the picture (fractions as percentages). */
-export const focusStyle = (focus: ExhibitFocus) => ({
+const focusStyle = (focus: ExhibitFocus) => ({
   left: `${focus.x * 100}%`, top: `${focus.y * 100}%`, width: `${focus.width * 100}%`, height: `${focus.height * 100}%`,
 });
 
@@ -46,7 +46,7 @@ function ExhibitFrame({ exhibit, name, place, note, path, alt }: {
   const layer = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLButtonElement>(null);
   useAboveWindow(layer, frame);
-  return <div ref={layer} className="exhibit-show-layer" data-testid="exhibit-show">
+  return <div ref={layer} className="ds-show-layer" data-testid="exhibit-show">
     <button ref={frame} type="button" className="ds-glass ds-pane exhibit-show-frame" data-testid={`exhibit-show-${exhibit.id}`}
       aria-label={t("{name}を大きく見る", { name })} onClick={() => onOpen?.(exhibit)}>
       <span className="exhibit-show-picture">

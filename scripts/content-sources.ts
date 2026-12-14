@@ -103,7 +103,7 @@ export type ContentTree = {
   extraJourneyFolders?: Readonly<Record<string, string>>;
   files: ReadonlyMap<string, Buffer | null>;
   /**
-   * The voices recorded up to a name the player sets (2026-11-17): voice ID → what each says, from each journey's
+   * The voices recorded up to a name the player sets: voice ID → what each says, from each journey's
    * journeys/<journeyId>/authoring/voice/recorded.json (`spoken`; spokenUpToName). content:build lets only such a
    * voice's `# voice:` stand on a line with a name (voice-files.ts checkVoiceTags). Read with the tree, so a check of
    * the tree (and of a tree changed in memory) has it; a copy of content/ without these files has none.
@@ -850,17 +850,6 @@ export function parseSourceFile<T>(schema: { parse(value: unknown): T }, file: s
 function invalidContent(label: string, issues: readonly SchemaIssue[], error: unknown): string {
   return issues.length ? `Invalid content in ${label}:\n${schemaIssueLines(issues)}`
     : `Invalid content in ${label}: ${error instanceof Error ? error.message : String(error)}`;
-}
-
-/**
- * The part of the catalog `kind` that `file` gives (a file of the merged catalog's provenance): the core layer's catalog
- * file, or the `catalogs` part of a journey's data file. Undefined when the file gives none.
- */
-export function catalogPartOf(sources: Pick<ContentSources, "root" | "tree" | "dataFiles">, kind: CatalogKind, file: string): unknown {
-  const dataFile = sources.dataFiles.find((item) => item.file === file);
-  if (dataFile) return (dataFile.data.catalogs as Record<string, unknown> | undefined)?.[kind];
-  const bytes = sources.tree.files.get(toPosix(path.relative(sources.root, file)));
-  return bytes ? JSON.parse(bytes.toString("utf8")) as unknown : undefined;
 }
 
 /** The city's data file, or a clear error when no journey has it. */

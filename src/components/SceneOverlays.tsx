@@ -7,7 +7,7 @@ import { NameCutInPlate } from "./NameCutIn";
 import { WeatherLayer } from "./SceneAtmosphere";
 
 /**
- * The layers every talk's scene (a date, a guide, an epilogue, a quiz's talk, an encounter) lays over its picture, in
+ * The layers every scene lays over its picture, in
  * the one order they stack in: the weather, a remembered picture (# recall:), a photo shown large (# photo:), an exhibit
  * of 旅の展示室 (# exhibit:), the name cut-in (# cutin: name), the line's item on its card (# item_show:) and the item taken
  * out (# item_out:).

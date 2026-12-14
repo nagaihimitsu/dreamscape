@@ -18,10 +18,10 @@ import "./sns.css";
 import { served } from "../../components/served";
 import { t } from "../../i18n";
 
-// 旅の記録's 「SNS」 (2026-11-26・27 user decisions; authoring/SNS_PLAN.md 「画面」): the timeline of the nights (a night's two
+// 旅の記録's 「SNS」 (2026-11-26・27 user decisions; authoring/SNS_GUIDE.md 「画面」): the timeline of the nights (a night's two
 // cards, a photo a slide: the heroine's posts, and under them the people's), the comments and likes under each, the people
 // met and their pages, the heroine's page with 旅の数字. Read-only but for the player's like (a heart; no count anywhere;
-// the protagonist's face among those who like it, 2026-11-30).
+// the protagonist's face among those who like it).
 // Each page opens in place inside 旅の記録 and 「‹」 goes back to where the page before it was. A photo opens larger over it
 // (TravelLog's viewer).
 
@@ -130,7 +130,7 @@ function SnsTop({ game, openPostId, actions, onOpen }: { game: GameState; openPo
       <Faces faces={met.slice(-4).reverse()} size="sm" />
       <Icon name="chevron-right" />
     </button>}
-    {days.length === 0 && <p className="sns-empty" data-testid="sns-empty">{t("まだ投稿はありません。")}</p>}
+    {days.length === 0 && <p className="ds-empty sns-empty" data-testid="sns-empty">{t("まだ投稿はありません。")}</p>}
     {days.map((day) => <section key={`${day.cityId}:${day.day}`} className="sns-day" aria-labelledby={`sns-day-${day.cityId}-${day.day}`}>
       <DayHead day={day} onMet={() => onOpen({ kind: "people", day })} />
       {day.heroine.length > 0 && <SnsCard posts={day.heroine} startPostId={openPostId} actions={actions} />}
@@ -209,9 +209,9 @@ function SnsCard({ posts, startPostId, actions }: { posts: readonly SnsPostView[
       </div>
       {many && <>
         <button ref={prevButton} type="button" className="sns-turn is-prev" hidden={at === 0} onClick={() => go(-1)}>
-          <span aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span></button>
+          <span className="ds-turn-mark" aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span></button>
         <button ref={nextButton} type="button" className="sns-turn is-next" hidden={at === last} onClick={() => go(1)}>
-          <span aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span></button>
+          <span className="ds-turn-mark" aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span></button>
       </>}
     </div>
     {many && <div className="sns-dots" aria-hidden="true">
@@ -263,7 +263,7 @@ function Paper({ post, photo, actions }: { post: SnsPostView; photo: SnsPhotoVie
 const SPARKS = [-70, -35, 0, 35, 70];
 
 /**
- * The player's heart (2026-11-26): a line when not liked, red when liked; pressed again, taken back. No count. None on a past
+ * The player's heart: a line when not liked, red when liked; pressed again, taken back. No count. None on a past
  * post (`# past:`: from before the two met, it is only read). Liked, a heart rises from it and small ones fly out
  * (2026-11-30 user decision; none while motion is reduced), and the protagonist's face joins those who like it.
  */
@@ -377,7 +377,7 @@ function PersonPage({ game, personId, actions, onPost }: { game: GameState; pers
   const heroine = { id: SNS_HEROINE, nameJa: game.heroineName, characterId: "heroine" };
   return <article aria-label={t("{name}のページ", { name: page.face.nameJa })} data-testid="sns-person-page">
     <PageHead face={page.face} introJa={page.introJa} />
-    {noteJa && <aside className="sns-note" aria-label={t("{name}のメモ", { name: game.heroineName })}>
+    {noteJa && <aside className="ds-note sns-note" aria-label={t("{name}のメモ", { name: game.heroineName })}>
       <p className="sns-note-head"><Face face={heroine} size="xs" />{t("{name}のメモ", { name: game.heroineName })}</p>
       <p className="sns-note-text">{noteJa}</p>
     </aside>}

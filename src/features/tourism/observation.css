@@ -1,49 +1,9 @@
-/* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」). */
-:root {
-  --observation-viewport-ground: var(--ds-gray-1);
-}
 .observation-viewer {
   margin-block: var(--ds-space-6);
 }
-.observation-viewport {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--observation-viewport-ground);
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-  isolation: isolate;
-}
-.observation-viewport:active {
-  cursor: grabbing;
-}
-.observation-viewport:focus-visible {
-  outline: var(--ds-edge-thick) solid var(--ds-focus);
-  outline-offset: var(--ds-focus-offset);
-  box-shadow: var(--ds-focus-halo);
-}
-/* The arrow keys' line: shown only while the picture itself has keyboard focus (2026-11-11, the user's decision). */
-.observation-key-hint {
-  display: none;
-  flex: 0 0 100%;
-  margin: 0;
-  font-size: var(--ds-text-small);
-  line-height: var(--ds-leading-body);
-  color: var(--ds-ink-muted);
-}
-.observation-viewport:focus-visible ~ .observation-key-hint { display: block; }
-.observation-image {
-  position: absolute;
-  display: block;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
+/* The picture to look at (.ds-zoom-view, its tools .ds-zoom-tools and its arrow keys' line .ds-zoom-key-hint: styles.css),
+   its points, its 印 and 「進む」. The arrow keys' line takes a row of its own. */
+.observation-key-hint { flex: 0 0 100%; }
 .observation-hotspot {
   position: absolute;
   z-index: 1;
@@ -117,65 +77,13 @@
 }
 .reduce-motion .observation-hotspot.is-new > span,
 .reduce-motion .observation-hotspot:not(.is-found)::before { animation: none; }
-.observation-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  padding-block: var(--ds-space-3);
-}
-/* Zoom and 全体: the square tools (.ds-icon-button, 44 px as every page's arrows); 全体 says its word. */
-.observation-controls output {
-  min-width: 3.5em;
-  font-size: var(--ds-text-note);
-  text-align: center;
-}
-.observation-controls .observation-reset {
-  margin-left: auto;
-  padding-inline: var(--ds-space-3);
-  font-size: var(--ds-text-note);
-}
 .observation-options {
   display: flex;
   justify-content: flex-end;
-  margin: -4px 0 var(--ds-space-2);
+  margin: calc(-1 * var(--ds-space-1)) 0 var(--ds-space-2);
 }
-/* 印 on/off: a secondary pressable (.secondary), small and at its words' width. */
-.observation-marker-toggle {
-  width: auto;
-  min-height: var(--ds-press-small);
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-3);
-  font-size: var(--ds-text-small);
-}
-
-@media (max-width: 600px) {
-  .observation-viewer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 var(--ds-space-2);
-    margin: var(--ds-space-2) 0;
-  }
-  .observation-viewport {
-    grid-column: 1 / -1;
-  }
-  .observation-controls {
-    gap: var(--ds-space-1);
-    padding: var(--ds-space-2) 0;
-  }
-  .observation-controls output {
-    min-width: 2.8em;
-  }
-  .observation-controls .observation-reset {
-    padding-inline: var(--ds-space-2);
-  }
-  .observation-options {
-    align-items: center;
-    margin: 0;
-  }
-  .observation-marker-toggle {
-    padding-inline: var(--ds-space-2);
-  }
-}
+/* 印 on/off: the small light press (.secondary.is-small) at its words' width. */
+.observation-marker-toggle { width: auto; }
 
 .observation-overlay {
   position: absolute;
@@ -190,48 +98,42 @@
   pointer-events: none;
 }
 /* Over the photo (§2.4): the place as a display-only chip (.ds-chip.is-dark), 手がかり帳 as a dark pressable. */
-/* The place's name gives way (it wraps) before 手がかり帳, which keeps its word on one line (2026-11-14, the phone UI
-   audit: 「手がか／り帳」 under a long name). */
+/* The place's name gives way (it wraps) before 手がかり帳, which keeps its word on one line (never
+   「手がか／り帳」 under a long name). */
 .observation-location { min-width: 0; overflow-wrap: anywhere; }
 .observation-overlay .notebook-button {
   flex: none;
+  width: auto;
   pointer-events: auto;
-  border: 0;
-  background: var(--ds-action-fill);
-  -webkit-backdrop-filter: var(--ds-smoke-blur);
-  backdrop-filter: var(--ds-smoke-blur);
-  box-shadow: var(--ds-action-shadow);
-  color: var(--ds-action-ink);
-  text-shadow: var(--ds-action-text-shadow);
+  font-size: var(--ds-text-note);
   white-space: nowrap;
 }
 .observation-options { align-items: center; gap: var(--ds-space-1); }
 .observation-marker-toggle { white-space: nowrap; }
-/* 「進む」 on its own row under the toolbar, its wide part (2026-11-14, the phone UI audit: it was the row's smallest
+/* 「進む」 on its own row under the toolbar, its wide part (not the row's smallest
    button). */
 .observation-next { display: flex; align-items: stretch; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-2); }
 .observation-next .observation-proceed {
   flex: 1 1 auto;
   width: auto;
   min-width: 0;
-  min-height: var(--ds-press);
   margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-4);
-  font-size: var(--ds-text-body);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
 }
 .observation-next .observation-proceed > span { font-size: var(--ds-text-heading); font-weight: var(--ds-weight-regular); }
 @media (max-width: 600px) {
-  .observation-controls { gap: var(--ds-space-1); min-width: 0; }
-  .observation-controls output { min-width: 2.5em; }
-  .observation-controls .observation-reset { padding-inline: var(--ds-space-1); white-space: nowrap; }
-  .observation-options { gap: var(--ds-space-1); }
+  .observation-viewer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--ds-space-2);
+    margin: var(--ds-space-2) 0;
+  }
+  .observation-viewport { grid-column: 1 / -1; }
+  .observation-options { align-items: center; gap: var(--ds-space-1); margin: 0; }
   .observation-marker-toggle { padding-inline: var(--ds-space-1); }
   .observation-next { flex: 1 0 100%; grid-column: 1 / -1; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 var(--ds-space-2); }
 }
 
-/* More than one photo to look at (2026-11-30, a landmark's observationImageAssetIds): ‹ › at the photo's sides, as the SNS's
+/* More than one photo to look at (a landmark's observationImageAssetIds): ‹ › at the photo's sides, as the SNS's
    cards turn (sns.css .sns-turn; none at either end), and a dot per photo at its foot on a smoke pill (the place's pill's
    ground). A finger's swipe across the whole photo turns it too; the photo turned to comes in from the side it was pulled
    from, as 旅の記録's photos (travel-log.css; none with less motion). */
@@ -254,18 +156,6 @@
 .observation-turn.is-prev { left: 0; }
 .observation-turn.is-next { right: 0; }
 .observation-turn[hidden] { display: none; }
-.observation-turn > span[aria-hidden] {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--ds-light);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-heading);
-  line-height: 1;
-  box-shadow: var(--ds-shadow-small);
-}
 .observation-dots {
   position: absolute;
   z-index: 2;

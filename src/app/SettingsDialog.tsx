@@ -23,7 +23,7 @@ function CreatorSettings({ initiallyOpen, children }: { initiallyOpen: boolean; 
 }
 
 /**
- * ゲームの設定 (2026-11-14 user decision; regrouped 2026-11-19 and 2026-11-20): only the player's preferences, in groups under
+ * ゲームの設定 (2026-11-14 user decision): only the player's preferences, in groups under
  * their headings, the most used first — 文字と演出, 英語 (English play only), 音と振動, 旅 — then the creator's tools, folded
  * away (open while Debug mode is on). The saved data (自動保存, 保存データの消去, 古い保存データの整理, オフラインで遊ぶ) and
  * the switch of journeys are セーブ・ロード's; the credits are 「画面の出典」's (≡メニュー) and the title's (2026-11-20 user
@@ -52,14 +52,14 @@ export function SettingsDialog({ game, display, vibrationAvailable, names, creat
 }) {
   const { value, error, update } = display;
   const locked = !!error;
-  return <Modal labelledBy="settings-title" onClose={onClose} settlePresses>
+  return <Modal labelledBy="settings-title" className="settings-dialog" onClose={onClose} settlePresses>
     <ModalTitle id="settings-title" onClose={onClose}>{t("ゲームの設定")}</ModalTitle>
     {/* Why the display settings cannot change (another tab changed them, or the browser refuses): above every group they belong to. */}
     {error && <p role="status">{error}</p>}
     <h3>{t("文字と演出")}</h3>
     <label className="translation-setting">
       {t("文字送り")} {" "}
-      <select aria-label={t("文字送り")} value={value.dialogueSpeed} disabled={locked}
+      <select className="ds-field is-select" aria-label={t("文字送り")} value={value.dialogueSpeed} disabled={locked}
         onChange={(event) => update({ dialogueSpeed: Number(event.target.value) })}>
         <option value={45}>{t("ゆっくり")}</option>
         <option value={25}>{t("ふつう")}</option>
@@ -87,11 +87,11 @@ export function SettingsDialog({ game, display, vibrationAvailable, names, creat
     <SettingCheck checked={value.bgm} disabled={locked} onChange={(on) => update({ bgm: on })}>{t("BGMを流す")}</SettingCheck>
     {value.bgm && <VolumeSetting label={t("BGMの大きさ")} value={value.bgmVolume} disabled={locked} onChange={(volume) => update({ bgmVolume: volume })} />}
     <SettingCheck checked={value.ambience} disabled={locked} onChange={(on) => update({ ambience: on })}
-      note={value.ambience && t("場所の音（雨・市場・鳥の声など）を、BGMの半分の大きさで流します。")}>{t("環境音を流す")}</SettingCheck>
+      note={value.ambience && t("場所の音（風・市場・鳥の声など）を、BGMの半分の大きさで流します。")}>{t("環境音を流す")}</SettingCheck>
     {vibrationAvailable && <SettingCheck checked={value.vibration} disabled={locked} onChange={(on) => update({ vibration: on })}
       note={value.vibration && t("品物や手がかりを手に入れたときに、端末が短く震えます。")}>{t("振動する")}</SettingCheck>}
     {/* 旅: the names, and how the journey plays — how tight money is (chosen at the title, kept for the journey)
-        and the mini-games played for the player (2026-11-20: from 文字と演出). */}
+        and the mini-games played for the player. */}
     <h3>{t("旅")}</h3>
     {names ? <form className="name-form" onSubmit={(event) => {
       event.preventDefault();

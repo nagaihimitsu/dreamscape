@@ -2,7 +2,7 @@ import { z } from "zod";
 import { servedFileId } from "./served-file";
 import { SOUND_ID, soundEntrySchema, soundSourceSchema } from "./sounds";
 
-// The background music (2026-11-12): one MP3 a track at a layer's `public/assets/bgm/<ID>.mp3` (the root public/ for the
+// The background music: one MP3 a track at a layer's `public/assets/bgm/<ID>.mp3` (the root public/ for the
 // shared tracks, a journey's public/ for that journey's own), served at `assets/bgm/<ID>.mp3` (all public/ folders are
 // served as one, so an ID names one file in the whole build). Each layer lists its tracks and where they come from in
 // its presentation/music.json (`sources` and `tracks` as in sounds.json), and says which track plays where (`play`): the
@@ -32,7 +32,7 @@ export function trackIdOf(assetPath: string): string | undefined {
 }
 
 /** A track's ID as a play value or a tag names it (content:build checks that the track exists and may play there). */
-const trackRef = z.string().regex(SOUND_ID, "Expected a track ID of a-z, 0-9 and _");
+export const trackRef = z.string().regex(SOUND_ID, "Expected a track ID of a-z, 0-9 and _");
 
 /** The free time's three tracks by the game clock: morning 05:00–11:59, day 12:00–17:59, night 18:00–04:59. */
 export const freeTimeMusicSchema = z.object({ morning: trackRef, day: trackRef, night: trackRef }).strict();
@@ -45,7 +45,7 @@ export const rootMusicPlaySchema = z.object({
   freeTime: freeTimeMusicSchema,
   /** The night screen and the night's visuals. */
   night: trackRef,
-  /** A scene at a place (sightseeing, a quiz, a date, an encounter) whose place has no track of its own (`places`). */
+  /** A scene at a place whose place has no track of its own (`places`). */
   place: trackRef,
   /** The scenes at a city's arrival (`# at: arrive <city>`). */
   arrival: trackRef,

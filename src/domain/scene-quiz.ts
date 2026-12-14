@@ -83,8 +83,8 @@ export function settleSceneStep(active: ActiveScene, scene: SceneEntry, step: St
 export function returnFromSceneCall(state: GameState, active: ActiveScene, variables: Record<string, string | number | boolean> = {}): GameState {
   const scene = runningScene(active);
   // Every answer so far, the one on its explanation included, is passed now.
-  const step = selectStoryChoice(active.storyId, active.storyState, active.frame, 0, state.memories,
-    { ...quizVariables(active.answers ?? []), ...variables }, sceneStoryVariables(state), state.inventory, sceneConditionReader(state));
+  const step = selectStoryChoice(active.storyId, active.storyState, active.frame, 0,
+    { ...quizVariables(active.answers ?? []), ...variables }, sceneStoryVariables(state), sceneConditionReader(state));
   const chosen = [...active.chosen, { optionId: "_call" }];
   return { ...state, revision: state.revision + 1, activeScene: settleSceneStep({ ...withoutCall(active), chosen }, scene, step) };
 }
@@ -171,7 +171,7 @@ export function sceneReasoningContext(state: GameState): { claimText: string; pr
     const lines: string[] = [];
     let found: { text: string; speaker: string }[] = [];
     // The clue book never stops the screen: content:build stops a helper that errors or reaches a choice.
-    try { found = readStoryKnotLines(knot, variables, sceneConditionReader(state), state.memories, state.inventory); }
+    try { found = readStoryKnotLines(knot, variables, sceneConditionReader(state)); }
     catch { found = []; }
     for (const line of found)
       if ((!spokenOnly || line.speaker === "enemy" || line.speaker === "person") && line.text !== lines.at(-1)) lines.push(line.text);

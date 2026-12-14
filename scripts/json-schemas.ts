@@ -37,8 +37,6 @@ export const journeyManifestSchema = z.object({
   ...journeyEntrySchema.shape,
   authoring: journeyAuthoringSchema.optional(),
 }).strict();
-/** The key order of every manifest (the schema's): the tools and journey:new keep it, so manifests read alike. */
-export const MANIFEST_KEY_ORDER: readonly string[] = Object.keys(journeyManifestSchema.shape);
 
 /**
  * A schema file and where its kind of file lives: below every content layer (the core `content/`, each journey folder and

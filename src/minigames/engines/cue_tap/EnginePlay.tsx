@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type Componen
 import type { MiniGamePlayProps, MiniGameRules } from "../../contract";
 import { useFrameDraws } from "../frame-draws";
 import { cueTapCounts, cueTapEnd, cueTapMeter, cueTapMoment, cueTapZones, type CueTapRecord, type CueTapTuning } from "./engine";
+import "../engine.css";
 import "./engine.css";
 
 // The cue_tap engine's play (docs/13 2.2): the field a skin draws, a meter whose needle crosses the zone where the thing
@@ -52,7 +53,7 @@ export interface CueTapSkin<Params, Outcome extends string> {
   /** What the button does, read out with it. */
   actionHintJa: string;
   /**
-   * In practice (its short, simple play: 2026-11-16), the hint and the read-out in place of hintJa and actionHintJa, which
+   * In practice (its short, simple play), the hint and the read-out in place of hintJa and actionHintJa, which
    * describe the real play's twists the practice does not have. Without them, practice shows the real play's.
    */
   practiceHintJa?: string;
@@ -177,12 +178,12 @@ export function cueTapPlay<Params, Outcome extends string>(skin: CueTapSkin<Para
     };
     const { Field, Gauge } = skin;
     return (
-      <div className="mg-engine-cue-tap" onKeyDown={onKey}>
-        <div className="mg-cue-tap-field" onPointerDown={onPointer} aria-hidden="true">
+      <div className="mg-engine mg-engine-cue-tap" onKeyDown={onKey}>
+        <div className="mg-engine-field mg-cue-tap-field" onPointerDown={onPointer} aria-hidden="true">
           <Field params={params} still={still} seed={seed} cast={cast} names={names} art={art} sound={sound} vibrate={vibrate} frames={frames} />
         </div>
-        <div className="mg-cue-tap-controls" data-minigame-controls>
-          {auto === null && <p className="mg-cue-tap-hint">{(practice && skin.practiceHintJa) || skin.hintJa}</p>}
+        <div className="mg-engine-controls mg-cue-tap-controls" data-minigame-controls>
+          {auto === null && <p className="mg-engine-hint mg-cue-tap-hint">{(practice && skin.practiceHintJa) || skin.hintJa}</p>}
           {Gauge ? <Gauge still={still} frames={frames} /> : Gauge === null ? null : (
             <div className="mg-cue-tap-meter" aria-hidden="true">
               <span className="mg-cue-tap-meter-near" style={span(meter.zones.near)} />
@@ -190,8 +191,8 @@ export function cueTapPlay<Params, Outcome extends string>(skin: CueTapSkin<Para
               <span className="mg-cue-tap-meter-needle" ref={needle} />
             </div>
           )}
-          {auto !== null ? <p className="mg-cue-tap-auto">{skin.autoJa}</p> : (
-            <button type="button" ref={button} className="primary mg-cue-tap-action" data-testid="minigame-action" data-minigame-primary
+          {auto !== null ? <p className="mg-engine-auto mg-cue-tap-auto">{skin.autoJa}</p> : (
+            <button type="button" ref={button} className="primary is-on-scene mg-engine-action mg-cue-tap-action" data-testid="minigame-action" data-minigame-primary
               aria-disabled={outcome !== null || undefined} aria-describedby={hintId}
               onPointerDown={(event) => {
                 if (event.button === 0) pointerPress.current = true;

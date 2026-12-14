@@ -1,9 +1,9 @@
 /* The web font (Noto Sans JP) is linked from index.html, which starts loading it at once. */
-/* Two cascade layers, below every rule written without one (docs/14 「共通の部品」, 2026-12-12): the elements' plain
+/* Two cascade layers, below every rule written without one (docs/14 「共通の部品」): the elements' plain
    defaults (ds-base), then the shared parts (ds-parts: .primary, .secondary, .modal and the ds-* classes). A rule without a
    layer, as every screen's stylesheet is, always wins over both, whatever the order the stylesheets load in, so a screen
    places and lays out a part without restating how it looks. (A part's states, :hover, :disabled and [data-settling],
-   stay outside the layers, beside the focus ring, so they keep winning over a screen's look as before.) */
+   stay outside the layers, beside the focus ring, so they keep winning over a screen's look.) */
 @layer ds-base, ds-parts;
 :root {
   font-family: var(--ds-font-sans);
@@ -54,7 +54,7 @@
   --ds-focus-offset: 2px; /* the focus ring outside a control */
   --ds-focus-offset-in: -3px; /* the focus ring inside a picture that fills its box */
   --ds-photo-shade: color-mix(in srgb, var(--ds-shade) 50%, transparent); /* top of the gradient behind the header over a photo */
-  /* The light frosted glass over a scene (2026-11-25 user decisions; every pane since 2026-11-28): the place shows on,
+  /* The light frosted glass over a scene (2026-11-25 user decisions; every pane): the place shows on,
      softened, behind what is read. A bright, nearly white pane (an iPhone showed a thinner one going grey over a dark
      photo). A pressable on it stands on --ds-glass-press, a chosen one on --ds-glass-chosen. */
   --ds-glass-bg: color-mix(in srgb, var(--ds-light) 88%, transparent);
@@ -110,7 +110,6 @@
   /* The shadows: soft and wide, never a hard edge (2026-11-28 user decision: soft). */
   --ds-shadow-small: 0 2px 8px color-mix(in srgb, var(--ds-shade) 16%, transparent); /* a pill over a photo, a small mark */
   --ds-shadow: 0 8px 28px color-mix(in srgb, var(--ds-shade) 16%, transparent); /* a card, a pane of glass, a press */
-  --ds-shadow-up: 0 -4px 16px color-mix(in srgb, var(--ds-shade) 16%, transparent); /* a band at the foot of the screen, casting upward */
   --ds-shadow-large: 0 16px 48px color-mix(in srgb, var(--ds-shade) 32%, transparent); /* a window over everything, a photo shown large */
   --ds-action-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-shadow);
   --ds-action-pressed-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-shadow-small);
@@ -119,11 +118,13 @@
   --ds-press-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-glass-line), var(--ds-shadow);
   /* A press under the pointer that has no lighter ground of its own (a dark action, a choice on a scene): one lift. */
   --ds-hover-filter: brightness(1.1);
-  /* The screen's edges a phone keeps for itself (a notch, the home bar; 2026-11-29: one way to write them). */
+  /* The screen's edges a phone keeps for itself (a notch, the home bar; one way to write them). */
   --ds-safe-top: env(safe-area-inset-top, 0px);
   --ds-safe-bottom: env(safe-area-inset-bottom, 0px);
   --ds-safe-left: env(safe-area-inset-left, 0px);
   --ds-safe-right: env(safe-area-inset-right, 0px);
+  /* The header's height (JourneyHud measures it into .app-shell); this is its height until it is measured. */
+  --hud-h: calc(96px + var(--ds-safe-top));
   --ds-emphasis: #a3243b; /* an emphasised word in a talk (# em:): 5:1 on the glass */
   --ds-speaker: var(--ds-gray-3); /* the name band of a speaker without colours of their own: white words 6.4:1 */
   --ds-speaker-edge: var(--ds-gray-4);
@@ -158,7 +159,7 @@
   --ds-night-glass: color-mix(in srgb, var(--ds-light) 8%, transparent);
   --ds-night-glass-hover: color-mix(in srgb, var(--ds-light) 16%, transparent);
 
-  /* The typeface: one, Noto Sans JP, for every word (2026-11-28 user decision; the Mincho and Georgia are gone), but a
+  /* The typeface: one, Noto Sans JP, for every word (2026-11-28 user decision), but a
      photo's words, written on its print by hand in Klee One (2026-11-29 user decision: the print came back). Debug's
      codes keep the monospace; a stylesheet's own @font-face (a hand in a mini-game) is that thing's own. */
   --ds-font-sans: "Noto Sans JP", "Noto Sans", system-ui, sans-serif;
@@ -235,7 +236,7 @@
   --ds-radius-pane: 24px; /* a card, a notice, a bubble, a choice in a talk */
   --ds-radius-large: 32px; /* a pane of glass, a dialog, the talk's window */
   --ds-radius-pill: 999px; /* a pill: a chip, a status, a band's plate, a thin bar */
-  /* The layers, from the bottom (2026-11-26). Within a part, 0–9 order its own pieces; every layer above that is named
+  /* The layers, from the bottom. Within a part, 0–9 order its own pieces; every layer above that is named
      here, with what lies on it. Those marked (in a part) order a part's pieces over each other inside it. */
   --ds-layer-answer-effect: 10; /* (in a quiz) an answer's ○ or × over the question */
   --ds-layer-game-stop: 10; /* (in a mini-game) the rhythm game's stop, over its field */
@@ -264,7 +265,7 @@
      uses these stops, in its own stylesheet, under reduced motion (.reduce-motion on the page's root: the system's setting
      or the game's 「演出を短縮する」, src/components/reduced-motion.ts). What closes or leaves is never animated: it goes at once (but for someone on a
      scene's stage, who steps back off it). The lengths: six (2026-11-28 user decision: six patterns at most); a timer in
-     the code that waits for one takes it from src/app/motion.ts (MOTION), which the tests hold to these. A presentation
+     the code that waits for one takes it from src/components/motion.ts (MOTION), which the tests hold to these. A presentation
      longer than 1.4 s (a title card, the packing, a ride, time passing, a breath, the weather) is that thing's own
      length, the same in its stylesheet and its code. */
   --motion-instant: 120ms; /* a press's answer, a small mark */
@@ -273,7 +274,7 @@
   --motion-scene: 450ms; /* a scene's picture giving way to the next, a card coming in */
   --motion-slow: 700ms; /* someone stepping back off the stage, a thing flying away */
   --motion-long: 1400ms; /* the heroine walking to a new `# stand:` place (2026-11-27 user decision: slowly) */
-  /* A presentation longer than a motion (src/components/motion.ts PRESENT; 2026-11-29): four lengths. */
+  /* A presentation longer than a motion (src/components/motion.ts PRESENT): four lengths. */
   --present-short: 1800ms;
   --present-medium: 2400ms;
   --present-long: 2800ms;
@@ -287,7 +288,7 @@
   --ease-in-out: cubic-bezier(0.45, 0, 0.3, 1); /* moving from one place to another, breathing */
   --ease-in: cubic-bezier(0.5, 0, 0.75, 0.45); /* going away, flying into the bag */
 }
-/* The glass's edges on a phone held upright (the talk's window since 2026-11-27). */
+/* The glass's edges on a phone held upright (the talk's window). */
 @media (max-width: 700px) and (orientation: portrait) {
   :root {
     --ds-glass-feather: 24px;
@@ -317,7 +318,7 @@ body {
   from { opacity: 0; transform: scale(0.94); }
 }
 
-/* The talk's place (conversation.css, battle.css; 2026-11-27): the row of its controls at the scene's foot (a 44-px
+/* The talk's place (conversation.css, battle.css): the row of its controls at the scene's foot (a 44-px
    press and 4 px under it), which the window keeps above; on a phone held upright, its window's top this far above the
    scene's foot, and the room between for the window to grow down into. */
 :root {
@@ -367,6 +368,13 @@ body {
   a {
     color: inherit;
   }
+  /* Headings and paragraphs start with no room of their own; in this layer, so a part's room (.ds-empty) wins over it. */
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
 }
 button,
 a,
@@ -413,12 +421,6 @@ h1[tabindex="-1"]:focus-visible:not([data-quiet-focus]) {
   box-shadow: var(--ds-focus-halo);
 }
 h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
-h1,
 h2 {
   font-family: var(--ds-font-sans);
   font-weight: var(--ds-weight-bold);
@@ -444,8 +446,8 @@ h3 {
    outside the layers, below, as the focus ring is. */
 @layer ds-parts {
   /* Primary pressable (§2.3): a pane of smoked glass with a white hairline, the same press as a talk's choice
-     (--ds-action, 2026-11-25 user decision). It was an opaque slate rectangle; over a scene it cut the place off as a form's
-     part (2026-11-27 user remark on the mini-game's start on an iPhone), so every primary press is now the glass. Its white
+     (--ds-action, 2026-11-25 user decision), never an opaque rectangle: over a scene that cuts the place off as a form's
+     part (2026-11-27 user remark on the mini-game's start on an iPhone). Its white
      words keep 6:1 or more over any picture and on the light ground (its show-through counted at white). */
   .primary {
     display: flex;
@@ -470,12 +472,13 @@ h3 {
   /* A way on said by its arrow alone (2026-11-27 user decision: no words a tap tells; its name is for screen readers): the
      arrow at the right, where a worded button has it. */
   .primary.arrow-only { justify-content: flex-end; }
-  /* The one smaller primary (2026-12-12 plan): a dialog's way back beside a choice of the same row (the clue book's
-     「推理に戻る」), 48 px. */
-  .primary.is-compact { min-height: var(--ds-press); padding: var(--ds-space-2) var(--ds-space-4); }
+  /* The smaller primary, 48 px and bold as a talk's choice: a card's or a bar's own way on (街歩きの札・地図の「行く」, the shop's
+     「店に入る」・「買う」, 観察's 「進む」・手がかり帳, the play guide's ›, Debug's answer) and a dialog's way back beside a
+     choice (the clue book's 「推理に戻る」). Where it stands and how wide: the screen's. */
+  .primary.is-compact { min-height: var(--ds-press); padding: var(--ds-space-2) var(--ds-space-4); font-weight: var(--ds-weight-bold); }
   /* Secondary pressable (§2.3): a pane of the glass to press (2026-11-27 user request: one UI), as a quiz's answer and the
-     mini-game's 練習: the glass's light ground with a fine edge and a soft shadow, the talk's choice's corner. It was
-     light ground with a 1.5-px dark edge, a form's part over the scene. On the glass its colours are the glass's
+     mini-game's 練習: the glass's light ground with a fine edge and a soft shadow, the talk's choice's corner, never
+     a form's part over the scene. On the glass its colours are the glass's
      (.ds-glass, below). */
   .secondary {
     width: 100%;
@@ -487,17 +490,47 @@ h3 {
     border-radius: var(--ds-radius-pane);
     box-shadow: var(--ds-press-shadow);
   }
-  /* The small one (2026-12-12 plan): a few side by side or in a list's row (旅の記録's extras, 旅の思い出's ways to look
+  /* The small one: a few side by side or in a list's row (旅の記録's extras, 旅の思い出's ways to look
      back, a save slot's 開く/セーブ, the offline rows), 44 px, at the body's size. Where it stands is the screen's. */
   .secondary.is-small { min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); }
-  /* The shared dialog frame (UI redesign stage 2.3; 2026-11-25 user decision: every screen in the one immersive look):
+  /* Straight on the scene, with no glass pane under it (a mini-game's 練習する and its retry): the light glass itself, so
+     it reads over the people and the place; under the pointer the glass's bar. */
+  .secondary.is-on-scene {
+    --ds-surface: var(--ds-glass-bg);
+    --ds-surface-chosen: var(--ds-glass-bar);
+    -webkit-backdrop-filter: var(--ds-glass-blur);
+    backdrop-filter: var(--ds-glass-blur);
+  }
+  /* On the dark (the night): a pane of the night's glass with the white hairline of a pressable and white words, as a
+     light ground would light the night like a form. */
+  .secondary.is-on-dark {
+    --ds-surface: var(--ds-night-glass);
+    --ds-surface-chosen: var(--ds-night-glass-hover);
+    border-color: var(--ds-action-edge);
+    color: var(--ds-on-dark);
+    -webkit-backdrop-filter: var(--ds-glass-blur);
+    backdrop-filter: var(--ds-glass-blur);
+  }
+  /* What deletes (a confirmation's 「消去する」): the primary's shape, on the light ground with the danger's edge and words. */
+  .danger-button {
+    width: 100%;
+    min-height: var(--ds-press-large);
+    padding: var(--ds-space-4) var(--ds-space-6);
+    border: var(--ds-edge) solid var(--ds-danger-edge);
+    border-radius: var(--ds-radius-pane);
+    background: var(--ds-surface);
+    color: var(--ds-danger);
+    font-size: var(--ds-text-body);
+    line-height: var(--ds-leading-body);
+  }
+  /* The shared dialog frame (2026-11-25 user decision: every screen in the one immersive look):
      a pane of the light glass (.ds-glass, Modal.tsx) over the place it opens on, which shows on behind it, softened and a
      little dimmed (its ::backdrop, below), with a title bar (ModalTitle) across its top. No edge line; a soft shadow. What
      lies in a dialog takes the glass's colours. A dialog of its own look (the end roll's night, a mini-game's stage) sets
      its own ground over this. Every dialog has the same room inside, 16 px (2026-12-12 user decision: 「16px」), set
      through --modal-pad-top / --modal-pad-inline so the title bar can reach its edges, and one of three widths: this one
      (--ds-width-narrow), .is-wide (the map, a photo, the clue book) or .is-full (the whole screen). Every dialog keeps
-     12 px of the scene round it (2026-11-14), so its rounded corners never touch the screen's edge. */
+     12 px of the scene round it, so its rounded corners never touch the screen's edge. */
   .modal {
     --modal-pad-top: var(--ds-space-4);
     --modal-pad-inline: var(--ds-space-4);
@@ -530,10 +563,26 @@ h3 {
   .modal.is-framed {
     --modal-pad-top: 0;
     --modal-pad-inline: 0;
+    height: 760px;
     padding: 0;
     overflow: hidden;
   }
   .modal.is-framed[open] { display: flex; flex-direction: column; }
+  /* Its body, under the band: it alone scrolls; 8 px under the band (as in every dialog), the dialog's 16 px at its sides
+     and foot. */
+  .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--ds-space-2) var(--ds-space-4) var(--ds-space-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Its foot, under the body: it stays, a hairline over it, the dialog's 16 px at its sides and foot. */
+  .modal-foot {
+    flex: none;
+    padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
+    border-top: var(--ds-edge-thin) solid var(--ds-line);
+  }
 
   /* The light frosted glass, the look alone (2026-11-25 user decision: every pane over a scene in the one immersive look):
      88% white over the blurred scene, the glass's ink. On it a card's, a row's and a press's ground, the chosen ground, the
@@ -563,6 +612,22 @@ h3 {
     border: 0;
     border-radius: var(--ds-radius-pane);
     box-shadow: var(--ds-shadow);
+  }
+  /* A pane or a card kept close (a list's items, a line in place of a row, a short or a compact card): 8 px 12 px. */
+  :is(.ds-pane, .ds-card).is-tight { padding: var(--ds-space-2) var(--ds-space-3); }
+  /* A note set inside a pane (a claim, a clue's explanation, her memo, an old save's line): the chosen ground, 8 px 12 px. */
+  .ds-note {
+    padding: var(--ds-space-2) var(--ds-space-3);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-surface-chosen);
+    color: var(--ds-ink);
+  }
+  /* The line a page shows while it has nothing yet (「まだ写真はありません。」): the words' size, 8 px above and under. */
+  .ds-empty {
+    margin: var(--ds-space-2) 0;
+    color: var(--ds-ink);
+    font-size: var(--ds-text-body);
+    line-height: var(--ds-leading-body);
   }
   /* A notice under the header (an item, a clue, a photo's card, a save): a card one line high, a phone's card wide. */
   .ds-toast {
@@ -616,6 +681,19 @@ h3 {
     color: var(--ds-ink);
     font-size: var(--ds-text-heading);
     line-height: 1;
+  }
+  /* A photo's ‹ › over the photo itself (旅のSNS's cards, 観察's photos): a white disc inside its clear 44 px button. */
+  .ds-turn-mark {
+    display: grid;
+    place-items: center;
+    width: var(--ds-size-4);
+    height: var(--ds-size-4);
+    border-radius: 50%;
+    background: var(--ds-light);
+    color: var(--ds-ink);
+    font-size: var(--ds-text-heading);
+    line-height: 1;
+    box-shadow: var(--ds-shadow-small);
   }
   /* One of a few ways to look at a thing (a tab, a switch): the light press, and the chosen one the dark glass of a primary
      press, as a talk's choice (docs/14 「ガラスの面」). */
@@ -693,18 +771,136 @@ h3 {
     color: var(--ds-ink);
     font-size: var(--ds-text-body);
   }
+  /* A select: the field with its own chevron (⌄) in the ink near its end, its words clear of it (the system's box and
+     arrow give way). */
+  .ds-field.is-select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: var(--ds-space-8);
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+  /* A picture to look at closely, zoomed with two fingers or ＋ − and moved with a finger or the arrow keys (viewport.ts):
+     an observation's photo (ObservationViewer.tsx) and an exhibit opened larger (ExhibitEntryDialog.tsx), the one part as
+     the observation's (the user's decision). Its box is 4:3 over the darkest grey; the picture is placed by its centre. */
+  .ds-zoom-view {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ds-gray-1);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    isolation: isolate;
+  }
+  .ds-zoom-image {
+    position: absolute;
+    display: block;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  /* Its tools under it: − the scale ＋ (.ds-icon-button, 44 px), and 全体, which says its word, at the row's end. */
+  .ds-zoom-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    padding-block: var(--ds-space-3);
+  }
+  .ds-zoom-tools output {
+    min-width: 3.5em;
+    font-size: var(--ds-text-note);
+    text-align: center;
+  }
+  .ds-zoom-tools .ds-zoom-reset {
+    margin-left: auto;
+    padding-inline: var(--ds-space-3);
+    font-size: var(--ds-text-note);
+  }
+  /* The arrow keys' line: on the screen only while the picture itself has the keyboard's focus (the user's decision;
+     screen readers have the picture's own help). */
+  .ds-zoom-key-hint {
+    display: none;
+    margin: 0;
+    color: var(--ds-ink-muted);
+    font-size: var(--ds-text-small);
+    line-height: var(--ds-leading-body);
+  }
+  @media (max-width: 600px) {
+    .ds-zoom-tools { gap: var(--ds-space-1); min-width: 0; padding: var(--ds-space-2) 0; }
+    .ds-zoom-tools output { min-width: 2.5em; }
+    .ds-zoom-tools .ds-zoom-reset { padding-inline: var(--ds-space-1); white-space: nowrap; }
+  }
+  /* The layer where a line's large picture stands on the scene, right above the dialogue window: a photo's print
+     (photo-show.css) and an exhibit's frame (exhibit-show.css). Its foot is the window's top, its choices included
+     (--photo-bottom, PhotoShow.tsx's useAboveWindow); its top no higher than under the header and its notices
+     (--notices-h). It lets every tap through to the scene but on the picture itself. */
+  .ds-show-layer {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    --photo-top: calc(var(--scene-top, 0px) + max(clamp(8px, 2dvh, var(--ds-space-6)), calc(var(--notices-h, 0px) + var(--ds-space-2))));
+    padding: var(--photo-top) var(--ds-space-4) calc(var(--photo-bottom, 0px) + var(--ds-space-2));
+    pointer-events: none;
+    animation: ds-fade-in var(--motion-scene) var(--ease-out);
+  }
+  /* A short landscape screen: the picture may begin right under the header. */
+  @media (max-height: 500px) {
+    .ds-show-layer { --photo-top: calc(var(--scene-top, 0px) + var(--ds-space-2)); }
+  }
 }
+/* A picture to look at closely, while it is held or has the keyboard's focus (its arrow keys' line then shows); the layer
+   of a line's large picture, at once with less motion. */
+.ds-zoom-view:active { cursor: grabbing; }
+.ds-zoom-view:focus-visible {
+  outline: var(--ds-edge-thick) solid var(--ds-focus);
+  outline-offset: var(--ds-focus-offset);
+  box-shadow: var(--ds-focus-halo);
+}
+.ds-zoom-view:focus-visible ~ .ds-zoom-key-hint { display: block; }
+.reduce-motion .ds-show-layer { animation: none; }
 /* The parts' states: under the pointer a light press takes the chosen ground; one that cannot be pressed now is flat
    (docs/14 「押せない物の形」). */
 :is(.ds-icon-button, .ds-tab, .ds-row):hover:enabled:not(:where([data-settling], [aria-pressed="true"], [aria-selected="true"])) {
   background: var(--ds-surface-chosen);
 }
-:is(.ds-icon-button, .ds-tab, .ds-row):disabled,
-:is(.ds-icon-button, .ds-tab, .ds-row)[data-settling] {
+.secondary:hover:enabled:not(:where([data-settling])) { background: var(--ds-surface-chosen); }
+.primary:hover:enabled:not(:where([data-settling])) {
+  filter: var(--ds-hover-filter);
+}
+.primary:active:enabled:not(:where([data-settling])) { translate: 0 1px; box-shadow: var(--ds-action-pressed-shadow); }
+.primary:focus-visible { box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-focus-halo); }
+/* Every pane to press that cannot be pressed now looks the same: its own ground and ink, no edge and no shadow; the reason
+   stays in the text beside it (§2.1; 2026-11-27 user request: one UI). */
+:is(.primary, .secondary, .danger-button, .ds-icon-button, .ds-tab, .ds-row):disabled,
+:is(.primary, .secondary, .danger-button, .ds-icon-button, .ds-tab, .ds-row)[data-settling] {
   opacity: 1;
   border-color: transparent;
   background: var(--ds-disabled-bg);
   color: var(--ds-disabled-ink);
+  box-shadow: none;
+  text-shadow: none;
+}
+/* A press straight on the scene or on the dark (a mini-game's start and its plays, 練習, おまかせ) that cannot be pressed
+   now, by its disabled or, mid-play, its aria-disabled: the plain light glass, its words muted, flat (2026-11-27 user
+   request: one UI; docs/14 「押せない物の形」). */
+:is(.primary.is-on-scene, .secondary.is-on-scene, .secondary.is-on-dark):is(:disabled, [aria-disabled="true"], [data-settling]) {
+  opacity: 1;
+  border-color: transparent;
+  background: var(--ds-glass-bg);
+  -webkit-backdrop-filter: var(--ds-glass-blur);
+  backdrop-filter: var(--ds-glass-blur);
+  color: var(--ds-ink-muted);
   box-shadow: none;
   text-shadow: none;
 }
@@ -744,11 +940,11 @@ h3 {
   letter-spacing: var(--ds-tracking-3);
 }
 /* 旅の記録's header line: the couple's names (as text, never HTML) and 交際中. */
-/* 旅の音楽室, ミニゲーム集 and 「エンドロールを見る」 at the top of 旅の記録 (2026-11-14, 2026-11-20), two to a row (one alone, and
+/* 旅の音楽室, ミニゲーム集 and 「エンドロールを見る」 at the top of 旅の記録, two to a row (one alone, and
    the last of three, takes the row). */
 .records-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); margin: 0 0 var(--ds-space-4); }
 .records-extras > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-.records-kept { width: 100%; margin: var(--ds-space-3) 0 var(--ds-space-4); }
+.records-kept { margin: var(--ds-space-3) 0 var(--ds-space-4); }
 
 /* 「と」 between the names in 旅の記録 (on --ds-surface). */
 .amp {
@@ -784,7 +980,7 @@ h3 {
 .scene-artwork[data-entering]:not([data-loaded]) { opacity: 0; }
 .scene-artwork[data-entering][data-loaded] { animation: ds-fade-in var(--motion-scene) var(--ease-out); }
 .reduce-motion .scene-artwork[data-entering][data-loaded] { animation: none; }
-/* The title art's colour of the time of day (CanalScene `tint`, 2026-11-13; time-of-day.ts titleArtTint): one still layer over
+/* The title art's colour of the time of day (CanalScene `tint`; time-of-day.ts titleArtTint): one still layer over
    the picture and under its caption, so the caption pill and the title card's text beside it keep their contrast. */
 .canal-scene-tint { position: absolute; inset: 0; pointer-events: none; }
 /* The art's caption: a display-only chip over the picture (.ds-chip.is-dark; §2.3, §2.4). */
@@ -828,16 +1024,19 @@ h3 {
   border: var(--ds-edge-thin) solid var(--ds-line);
   box-shadow: var(--ds-shadow);
 }
-.intro-art + .paper.intro {
-  margin-top: -16px;
+/* The title card and 交際開始's card rise over their picture by a step, and the picture's caption stays clear of their
+   rounded top. */
+.intro-art + .paper.intro,
+.paper.ending {
+  margin-top: calc(-1 * var(--ds-space-4));
 }
-/* The caption stays clear of the card's rounded top. */
-.intro-art .scene-stamp {
-  transform: translateY(-16px);
+.intro-art .scene-stamp,
+.canal-scene:has(+ .paper.ending) .scene-stamp {
+  transform: translateY(calc(-1 * var(--ds-space-4)));
 }
 @media (max-width: 700px) {
   .paper.intro:not(.ds-glass) { border-width: var(--ds-edge-thin) 0 0; }
-  .paper.intro {
+  .paper:is(.intro, .ending) {
     border-radius: var(--ds-radius-pane) var(--ds-radius-pane) 0 0;
   }
 }
@@ -859,23 +1058,11 @@ h3 {
   width: 100%;
   min-width: 0;
 }
-/* Debug's password: the field's look written out (Debug's own form). */
+/* Debug's password: the field (.ds-field) across the form. */
 .debug-mode-password input {
   width: 100%;
   min-width: 0;
-  min-height: var(--ds-press);
-  background: var(--ds-field);
-  border: var(--ds-edge-thin) solid var(--ds-field-edge);
-  border-radius: var(--ds-radius-control);
-  padding: var(--ds-space-2) var(--ds-space-4);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-body);
 }
-.primary:hover:enabled:not(:where([data-settling])) {
-  filter: var(--ds-hover-filter);
-}
-.primary:active:enabled:not(:where([data-settling])) { translate: 0 1px; box-shadow: var(--ds-action-pressed-shadow); }
-.primary:focus-visible { box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-focus-halo); }
 .name-form .primary {
   margin-top: var(--ds-space-2);
 }
@@ -884,7 +1071,7 @@ h3 {
   letter-spacing: 0;
   line-height: var(--ds-leading-body);
 }
-/* The title's difficulty, folded (2026-11-19): the summary is a 44-px row over the form's width; open, its two fields stack. */
+/* The title's difficulty, folded: the summary is a 44-px row over the form's width; open, its two fields stack. */
 .name-form .difficulty-fields {
   grid-column: 1 / -1;
 }
@@ -902,7 +1089,7 @@ h3 {
   font-size: var(--ds-text-note);
   color: var(--ds-ink);
 }
-/* The title's 「操作の案内を見る」 (2026-11-30): a checkbox and its words in one 44-px row, as the fold's summary above it. */
+/* The title's 「操作の案内を見る」: a checkbox and its words in one 44-px row, as the fold's summary above it. */
 .name-form .play-guide-choice {
   display: flex;
   align-items: center;
@@ -954,16 +1141,6 @@ h3 {
   margin-top: var(--ds-space-6);
   text-align: center;
 }
-/* A display-only label (§2.3): a flat dark pill without an edge. */
-.pill {
-  font-size: var(--ds-text-small);
-  letter-spacing: var(--ds-tracking-3);
-  background: var(--ds-dark-2);
-  color: var(--ds-on-dark);
-  padding: var(--ds-space-1) var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-}
-
 footer {
   text-align: center;
   font-family: var(--ds-font-sans);
@@ -985,7 +1162,7 @@ footer span {
 }
 /* The words of a talk in the game's Gothic face, easy to read over the glass at a glance (2026-11-25 user decisions:
    Gothic, not Mincho; Noto Sans JP, the face of the rest of the game, a web font every phone loads, so every phone
-   breaks the lines alike). Since 2026-11-28 every word is in it. */
+   breaks the lines alike). Every word of the game is in it. */
 .dialogue-text {
   font-family: var(--ds-font-sans);
   font-weight: var(--ds-weight-medium);
@@ -1025,10 +1202,6 @@ footer span {
   padding: var(--ds-space-1);
   font-size: var(--ds-text-small);
 }
-.reveal {
-  display: block;
-  margin: -13px 0 var(--ds-space-3) auto;
-}
 .next {
   display: flex;
   min-width: var(--ds-press-small);
@@ -1058,15 +1231,8 @@ footer span {
 .choices > :nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
 .choices > :nth-child(n + 4) { animation-delay: calc(3 * var(--motion-stagger)); }
 .reduce-motion .choices > * { animation: none; }
-.paused {
-  padding-top: var(--ds-space-4);
-}
-.paused p {
-  font-size: var(--ds-text-note);
-  margin-bottom: var(--ds-space-6);
-}
 /* A notice (a session's word, a save that cannot be opened): a card of the glass over the place (.ds-glass.ds-card;
-   2026-11-25: every screen in the one immersive look). */
+   2026-11-25 user decision: every screen in the one immersive look). */
 .notice {
   font-size: var(--ds-text-note);
   overflow-wrap: anywhere;
@@ -1110,7 +1276,7 @@ footer span {
 }
 /* The title bar: a display-only band of the glass, nearly opaque (--ds-glass-bar, so what scrolls under it does not
    show through), with a hairline under it, that stays at the top while the dialog scrolls; the heading wraps, the
-   close keeps its 44 px. */
+   close keeps its 44 px. Under it, one room in every dialog: 8 px. */
 .modal-title-bar {
   position: sticky;
   /* Chrome and Safari hold a sticky box inside the scroller's padding: reach its edge. */
@@ -1121,7 +1287,7 @@ footer span {
   justify-content: space-between;
   gap: var(--ds-space-2) var(--ds-space-3);
   min-height: var(--ds-press-large);
-  margin: calc(-1 * var(--modal-pad-top, 0px)) calc(-1 * var(--modal-pad-inline, 0px)) var(--ds-space-4);
+  margin: calc(-1 * var(--modal-pad-top, 0px)) calc(-1 * var(--modal-pad-inline, 0px)) var(--ds-space-2);
   padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) max(var(--ds-space-4), var(--modal-pad-inline, 0px));
   background: var(--ds-glass-bar);
   -webkit-backdrop-filter: var(--ds-glass-blur);
@@ -1170,6 +1336,11 @@ footer span {
   gap: var(--ds-space-2);
   margin-top: var(--ds-space-4);
 }
+/* In a dialog of rows' foot (.modal-foot) the answers are its first thing, each a large press's height. */
+.modal-foot .modal-answers {
+  margin-top: 0;
+  grid-auto-rows: minmax(var(--ds-press-large), auto);
+}
 .modal-answers > :is(button, a) {
   width: 100%;
   min-height: var(--ds-press);
@@ -1195,61 +1366,58 @@ footer span {
 }
 .modal .translation-setting input {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: var(--ds-icon);
+  height: var(--ds-icon);
   margin: var(--ds-space-1) 0 0;
 }
 /* Checkboxes in the dark of the pressables (the native box keeps its size and focus). */
 input[type="checkbox"] { accent-color: var(--ds-dark-2); }
-/* The text speed select fills its 44 px row instead of the browser's ~19 px box (field look, stage 2.3). */
-.modal .translation-setting select { min-height: var(--ds-press-small); margin: -10px 0; padding: 0 var(--ds-space-2); border: var(--ds-edge-thin) solid var(--ds-field-edge); border-radius: var(--ds-radius-control); background: var(--ds-field); color: var(--ds-ink); }
+/* The text speed select (.ds-field.is-select, 48 px) reaches past its row's room above and below, centred on its words. */
+.modal .translation-setting select { margin: calc(-1 * var(--ds-space-3)) 0; }
 /* 「声の大きさ」 and 「効果音の大きさ」: the slider fills its 44 px row between its label and its value (the row's input rule sizes checkboxes). */
 .modal .volume-setting { align-items: center; }
 .modal .volume-setting input[type="range"] { flex: 1 1 auto; width: auto; min-width: 0; height: var(--ds-press-small); margin: -10px 0; accent-color: var(--ds-dark-2); }
 .volume-value { flex: none; min-width: 3em; text-align: end; }
 @media (max-width: 600px) {
-  dialog.modal[aria-labelledby="settings-title"] .modal-title-bar {
-    margin-bottom: var(--ds-space-2);
-  }
-  dialog.modal[aria-labelledby="settings-title"] .name-form {
+  dialog.modal.settings-dialog .name-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--ds-space-2) var(--ds-space-2);
     margin-bottom: var(--ds-space-1);
   }
-  dialog.modal[aria-labelledby="settings-title"] .name-form .secondary {
+  dialog.modal.settings-dialog .name-form .secondary {
     grid-column: 1 / -1;
     min-height: var(--ds-press-small);
     margin: 0;
     padding: var(--ds-space-2) var(--ds-space-3);
   }
 }
-/* ゲームの設定's groups (2026-11-14, regrouped 2026-11-19 and 2026-11-20): 文字と演出, 英語, 音と振動 and 旅, each under its
+/* ゲームの設定's groups: 文字と演出, 英語, 音と振動 and 旅, each under its
    heading with a hairline above (none under the title bar, nor under a status line above them), then 「制作者向け」 folded. */
-dialog.modal[aria-labelledby="settings-title"] > h3 {
+dialog.modal.settings-dialog > h3 {
   margin: var(--ds-space-4) 0 var(--ds-space-1);
   padding-top: var(--ds-space-3);
   border-top: var(--ds-edge-thin) solid var(--ds-line);
   font-size: var(--ds-text-body);
   font-weight: var(--ds-weight-bold);
 }
-dialog.modal[aria-labelledby="settings-title"] > .modal-title-bar + h3,
-dialog.modal[aria-labelledby="settings-title"] > .modal-title-bar + [role="status"] + h3 {
+dialog.modal.settings-dialog > .modal-title-bar + h3,
+dialog.modal.settings-dialog > .modal-title-bar + [role="status"] + h3 {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
 }
-dialog.modal[aria-labelledby="settings-title"] .name-form .secondary { margin-top: 0; }
-/* A checkbox's note and a sound's volume sit under its label (past the 18-px box and its 10-px gap), so each reads as part
+dialog.modal.settings-dialog .name-form .secondary { margin-top: 0; }
+/* A checkbox's note and a sound's volume sit under its label (past the 20-px box and its 8-px gap), so each reads as part
    of the setting above it. */
-dialog.modal[aria-labelledby="settings-title"] .setting-note {
-  margin: -8px 0 var(--ds-space-2) var(--ds-space-8);
+dialog.modal.settings-dialog .setting-note {
+  margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-2) var(--ds-space-8);
 }
-dialog.modal[aria-labelledby="settings-title"] .setting-sub {
+dialog.modal.settings-dialog .setting-sub {
   margin-left: var(--ds-space-8);
 }
 
 /* 旅's line about money, under the names (or the line that they cannot change now). */
-dialog.modal[aria-labelledby="settings-title"] .name-form + .fine-print { margin: var(--ds-space-2) 0 0; }
+dialog.modal.settings-dialog .name-form + .fine-print { margin: var(--ds-space-2) 0 0; }
 /* 「解説の出典」: the quiz explanation's sources, first under the title bar, each a link on its own 44-px row. */
 dialog.modal .fact-sources h3 { margin: 0 0 var(--ds-space-1); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); }
 dialog.modal .fact-sources ul { margin: 0 0 var(--ds-space-3); padding: 0; list-style: none; }
@@ -1302,7 +1470,7 @@ dialog.modal .offline-summary {
 }
 /* The title's line under the journey choice while offline: the chosen journey is not on the device. */
 .intro > .offline-hint {
-  margin: -8px 0 var(--ds-space-3);
+  margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-3);
   line-height: var(--ds-leading-body);
 }
 /* 「制作者向け」: Debug mode and its tools, folded away for players; its summary a 44-px row like the group headings. */
@@ -1319,20 +1487,6 @@ dialog.modal .offline-summary {
   line-height: var(--ds-leading-body);
 }
 .settings-creator .debug-mode-setting { margin-top: var(--ds-space-1); }
-.secondary:hover:enabled:not(:where([data-settling])) { background: var(--ds-surface-chosen); }
-/* Disabled (§2.1): its own ground and ink, no edge and no shadow; the reason stays in the text beside it. Every light pane
-   to press (--ds-press-shadow) that cannot be pressed looks the same (2026-11-27 user request: one UI). */
-.primary:disabled,
-.secondary:disabled,
-.primary[data-settling],
-.secondary[data-settling] {
-  opacity: 1;
-  background: var(--ds-disabled-bg);
-  color: var(--ds-disabled-ink);
-  border-color: transparent;
-  box-shadow: none;
-  text-shadow: none;
-}
 .modal .name-form {
   margin-bottom: var(--ds-space-6);
 }
@@ -1396,7 +1550,14 @@ dialog.modal .offline-summary {
      it shows a change (--change-h, below). */
   .app-shell.mobile-play-active {
     position: relative;
-    --scene-top: calc(var(--hud-h, calc(96px + var(--ds-safe-top))) + var(--change-h, 0px));
+    --scene-top: calc(var(--hud-h) + var(--change-h, 0px));
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-width: 1280px;
+    margin: 0 auto;
   }
   .mobile-play-active > .journey-hud {
     position: absolute;
@@ -1417,7 +1578,7 @@ dialog.modal .offline-summary {
   .mobile-play-active > main > .relationship-change-region {
     position: absolute;
     z-index: var(--ds-layer-change-note);
-    top: var(--hud-h, calc(96px + var(--ds-safe-top)));
+    top: var(--hud-h);
     left: 0;
     right: 0;
   }
@@ -1428,15 +1589,9 @@ dialog.modal .offline-summary {
     top: var(--scene-top);
     left: 0;
     right: 0;
-  }
-  .app-shell.mobile-play-active {
-    height: 100dvh;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    max-width: 1280px;
-    margin: 0 auto;
+    flex: none;
+    max-height: 30%;
+    overflow-y: auto;
   }
   .mobile-play-active > .masthead,
   .mobile-play-active > .journey-stage,
@@ -1455,11 +1610,6 @@ dialog.modal .offline-summary {
   .mobile-play-active > main > .tourism-screen {
     flex: 1 1 0;
     min-height: 0;
-  }
-  .mobile-play-active > main > .notice {
-    flex: none;
-    max-height: 30%;
-    overflow-y: auto;
   }
 }
 /* An unusually short portrait viewport needs natural page scrolling, while
@@ -1498,7 +1648,7 @@ dialog.modal .offline-summary {
   scroll-behavior: auto !important;
   transition: none !important;
 }
-/* Around a dialog, the place it opened on stays in sight, softened and a little dimmed (2026-11-25), so the dialog
+/* Around a dialog, the place it opened on stays in sight, softened and a little dimmed, so the dialog
    reads as a pane over the scene, not a page over a curtain. (Its values are written here: a ::backdrop does not take
    the page's custom properties in every browser.) */
 dialog.modal::backdrop {
@@ -1509,7 +1659,7 @@ dialog.modal::backdrop {
 /* A dialog comes into focus as it opens (2026-11-27 user decision, 案A 「ピントが合うように浮かび上がる」): the place
    around it softens and dims over a moment instead of at once, the pane rises and clears into place, and what it holds
    comes sharp after it, one part after another. It closes at once, so a quick second tap lands on what it leaves
-   behind, as before. The rise is a few pixels and never a scale: a point read from it at once still falls on its
+   behind. The rise is a few pixels and never a scale: a point read from it at once still falls on its
    buttons, and the expanded map's Leaflet keeps its scale. The blur is on the parts, never on the pane itself (a
    filter beside the pane's own backdrop-filter is drawn badly by some browsers). (The ::backdrop's values are
    written out: it does not take the page's custom properties in every browser.) */
@@ -1537,9 +1687,9 @@ dialog.modal[open]::backdrop {
 .reduce-motion dialog.modal[open]::backdrop,
 .reduce-motion dialog.modal[open] > * { animation: none; }
 
-/* No picture is dragged out of the game (main.tsx's dragstart does it in the other browsers; 2026-11-29). */
+/* No picture is dragged out of the game (main.tsx's dragstart does it in the other browsers). */
 img { -webkit-user-drag: none; }
-/* Words for screen readers only (2026-11-29: one way to hide them): .sr-only, and the words a part hides in one place
+/* Words for screen readers only (one way to hide them): .sr-only, and the words a part hides in one place
    of its own (the header's keys' words (2026-11-29 user decision: the marks alone), a case's clue kinds, the shop's quiet
    way in and a card's quiet 「行く」「待つ」「休む」 in the row until they have the focus). */
 .sr-only,
@@ -1579,7 +1729,6 @@ img { -webkit-user-drag: none; }
 }
 .paper.ending {
   position: relative;
-  margin-top: -16px;
 }
 /* The title and 交際開始 over their place's picture (2026-11-25 user decision: every screen in the one immersive look). The
    picture fills the screen behind the page (its band keeps its place and height, and its caption stays on it), the
@@ -1606,13 +1755,6 @@ img { -webkit-user-drag: none; }
   color: var(--ds-on-dark);
 }
 .app-shell:has(.intro-art .scene-artwork) > .masthead :is(.brand, .brand span, .edition) { color: var(--ds-on-dark); }
-/* The picture's caption stays clear of the card's rounded top. */
-.canal-scene:has(+ .paper.ending) .scene-stamp {
-  transform: translateY(-16px);
-}
-@media (max-width: 700px) {
-  .paper.ending { border-radius: var(--ds-radius-pane) var(--ds-radius-pane) 0 0; }
-}
 .ending h1 {
   font-size: var(--ds-text-heading);
 }
@@ -1634,21 +1776,6 @@ img { -webkit-user-drag: none; }
 }
 .battle-paper {
   max-width: var(--ds-width);
-}
-.outcome {
-  font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-display);
-  line-height: var(--ds-leading-tight);
-  letter-spacing: var(--ds-tracking-1);
-  margin: var(--ds-space-4) 0;
-  color: var(--ds-ink);
-  overflow-wrap: anywhere;
-}
-.battle-screen .paused {
-  padding-top: var(--ds-space-6);
-}
-.battle-screen .paused h2 {
-  margin-bottom: var(--ds-space-4);
 }
 @media (max-width: 480px) {
   .intro-art .canal-scene.compact {
@@ -1676,7 +1803,7 @@ img { -webkit-user-drag: none; }
     gap: var(--ds-space-2);
   }
 }
-/* A short phone (320×568, 2026-11-14): 「旅をはじめる」 shows without scrolling. The title's header and art band are
+/* A short phone (320×568): 「旅をはじめる」 shows without scrolling. The title's header and art band are
    lower, and the two name fields sit side by side (the default names' line, the difficulty's folded line and the start under
    both, closer together). */
 @media (max-width: 480px) and (max-height: 620px) {
@@ -1690,7 +1817,7 @@ img { -webkit-user-drag: none; }
   .intro .lead {
     margin-bottom: var(--ds-space-2);
   }
-  /* The small 「旅のはじまり」 over the heading gives its row to the difficulty's folded line (2026-11-19). */
+  /* The small 「旅のはじまり」 over the heading gives its row to the difficulty's folded line. */
   .intro > .eyebrow {
     display: none;
   }
@@ -1720,39 +1847,17 @@ img { -webkit-user-drag: none; }
   min-height: var(--ds-press-small);
   margin-top: var(--ds-space-1);
 }
-/* 「古い保存データの整理」 keeps one size in both steps (the list and its confirmation): the shared title band
-   on top, the text under it (only it scrolls), the buttons side by side at its foot. 「消去せず戻る」 appears exactly
+/* 「古い保存データの整理」 keeps one size in both steps (the list and its confirmation): a dialog of rows (.is-framed,
+   its .modal-body and .modal-foot), the buttons side by side at its foot. 「消去せず戻る」 appears exactly
    where 「選んだデータを消去する」 was (the left half) and 「消去する」 where the line of what is chosen was, so a second
    tap at the same place never reaches 「消去する」. */
-dialog.old-data {
-  /* A dialog of rows (.is-framed), as tall as it may be up to this (the dialog's own cap, styles.css .modal). */
-  height: 760px;
-}
-.old-data-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  padding: var(--ds-space-3) var(--ds-space-4);
-}
-.old-data-actions {
-  flex: none;
-  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
-  border-top: var(--ds-edge-thin) solid var(--ds-line);
-}
-.old-data-actions .modal-answers {
-  margin-top: 0;
-  grid-auto-rows: minmax(56px, auto);
-}
 .old-data-list {
   list-style: none;
   margin: var(--ds-space-3) 0;
   padding: 0;
 }
 .old-data-list > li {
-  padding: var(--ds-space-2) var(--ds-space-3);
   margin-bottom: var(--ds-space-2);
-  background: var(--ds-surface-chosen);
-  border-radius: var(--ds-radius-control);
 }
 .old-data-list .translation-setting {
   align-items: center;
@@ -1850,10 +1955,6 @@ dialog.old-data .old-data-notice:focus {
   font-size: var(--ds-text-small);
   letter-spacing: var(--ds-tracking-2);
 }
-/* 16 px text: phones do not zoom into the field (its look: the text fields above). */
-.debug-mode-password input {
-  min-height: var(--ds-press);
-}
 .debug-mode-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1861,23 +1962,10 @@ dialog.old-data .old-data-notice:focus {
 }
 .debug-mode-actions .primary {
   justify-content: center;
-  min-height: var(--ds-press);
-  padding: var(--ds-space-2) var(--ds-space-3);
   text-align: center;
-}
-.danger-button {
-  width: 100%;
-  margin-top: var(--ds-space-3);
-  padding: var(--ds-space-3) var(--ds-space-4);
-  border: var(--ds-edge) solid var(--ds-danger-edge);
-  border-radius: var(--ds-radius-control);
-  color: var(--ds-danger);
-  background: var(--ds-surface);
-  min-height: var(--ds-press);
 }
 
 /* A complete view of the photograph, including details hidden by portraits. */
-dialog.date-background-viewer .modal-title-bar { margin-bottom: var(--ds-space-2); }
 dialog.date-background-viewer > img {
   display: block;
   width: 100%;
@@ -1897,4 +1985,27 @@ dialog.date-background-viewer .background-credit p { margin: var(--ds-space-2) 0
 .language-choice [aria-pressed="true"] {
   text-decoration: none;
   font-weight: var(--ds-weight-bold);
+}
+
+/* A heading's words (FitText.tsx; docs/02_TECH_ARCHITECTURE.md「見出しの字の収め方」): a block as wide as the heading, at
+   the scale FitText measured (--fit-scale, of the heading's own size, which the heading keeps). They wrap as any Japanese
+   text (a long Latin word anywhere: overflow-wrap), and two lines are balanced (no lone 「間）」 below). Safari has had text-wrap: balance since 17.5. */
+.fit-text {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font-size: calc(var(--fit-scale, 1) * 1em);
+  overflow-wrap: anywhere;
+  line-break: strict;
+  text-wrap: balance;
+}
+
+/* Just under the header (z-index 20) and over everything else on the page:
+   the scenes (12 at most), the free-time map (isolated) and its later bands. */
+.dismiss-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-layer-dismiss);
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
 }

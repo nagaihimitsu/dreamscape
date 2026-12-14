@@ -3,17 +3,6 @@
   max-width: var(--ds-width);
   margin: auto;
 }
-/* 手がかり帳 on the page: a secondary pressable (§2.3). */
-.notebook-button {
-  color: var(--ds-ink);
-  background: var(--ds-surface);
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  padding: var(--ds-space-2) var(--ds-space-4);
-  font-size: var(--ds-text-note);
-  min-height: var(--ds-press);
-}
 .tourism-observation {
   padding: 0 var(--ds-space-6);
 }
@@ -22,9 +11,6 @@
 
 .discovery-detail {
   margin-top: var(--ds-space-4);
-  padding: var(--ds-space-6);
-  background: var(--ds-surface-chosen);
-  border-radius: var(--ds-radius-control);
 }
 /* A found clue's explanation fades in as it opens (no movement: its 「説明を閉じる」 takes
    a press at once); choosing another clue changes it in place. */
@@ -107,20 +93,13 @@
 
 .image-placeholder-note {
   margin: 0 var(--ds-space-6) var(--ds-space-4);
-  padding: var(--ds-space-3);
   font-size: var(--ds-text-small);
-  background: var(--ds-surface-chosen);
 }
 .notebook-clue {
   padding: var(--ds-space-6) 0;
 }
 .notebook-clue + .notebook-clue {
   border-top: var(--ds-edge-thin) solid var(--ds-line);
-}
-.empty-clues {
-  font-size: var(--ds-text-body);
-  line-height: var(--ds-leading-reading);
-  margin: var(--ds-space-4) 0;
 }
 @media (max-width: 480px) {
   .tourism-observation {
@@ -135,11 +114,6 @@
     margin-left: var(--ds-space-6);
     margin-right: var(--ds-space-6);
   }
-
-  .cluebook-body {
-    padding-left: var(--ds-space-4);
-    padding-right: var(--ds-space-4);
-  }
 }
 
 /* Keep the actual observation surface and its controls together on phones.
@@ -153,7 +127,6 @@
   .tourism-screen > .image-placeholder-note {
     order: 2;
     margin: var(--ds-space-1) var(--ds-space-4);
-    padding: var(--ds-space-2) var(--ds-space-2);
   }
   .tourism-screen > .tourism-observation { order: 3; }
 
@@ -200,7 +173,7 @@
   .mobile-observation-active .observation-options { flex: none; }
   /* 「進む」 on a row of its own under the toolbar. */
   .mobile-observation-active .observation-next { flex: 1 0 100%; margin: 0 0 var(--ds-space-1); }
-  /* A found clue's explanation (2026-11-14, the phone UI audit: it opened at the screen's bottom edge in a 159-px
+  /* A found clue's explanation (not at the screen's bottom edge in a 159-px
      scroll box): a sheet over the lower part of the observation, its heading and 「説明を閉じる」 at its top, readable
      at once. It is as tall as its text, up to the room under the picture or 60 % of the screen, whichever is more:
      on a short phone it lies over the picture's lower part, which stays draggable above it with its other points;
@@ -223,6 +196,8 @@
     --ds-surface: var(--ds-glass-press);
     --ds-surface-chosen: var(--ds-glass-chosen);
     --ds-line: var(--ds-glass-line);
+    --ds-field: var(--ds-glass-press);
+    --ds-disabled-bg: var(--ds-glass-disabled);
     border: 0;
     border-radius: var(--ds-radius-large) var(--ds-radius-large) 0 0;
     background: var(--ds-glass-bg);
@@ -299,5 +274,4 @@
   .mobile-observation-active .observation-detail { flex: none; }
 }
 /* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
-.notebook-button:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 

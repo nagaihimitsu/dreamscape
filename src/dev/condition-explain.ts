@@ -1,6 +1,6 @@
 // Debug only (the development server, or a production build with Debug mode on): what a condition (src/content/condition-schemas.ts) reads and why
 // it is false. The game itself gives no reason text for a condition (hidden values stay hidden).
-import { getCities, getOutfit, getTour, tourismClues } from "../content";
+import { cityNameJa, getOutfit, getTour, tourismClues } from "../content";
 import { encounters } from "../content/encounters";
 import { insertedSceneTitle } from "../domain/scene";
 import { transportLabel } from "../content/transport";
@@ -14,7 +14,6 @@ export type ExplainedNode = { kind: "all" | "any" | "not" | "atLeast" | "leaf"; 
 
 const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"];
 const ITEM_STATUS_LABELS = { held: "を持っている", obtained: "を手に入れた", gifted: "を渡した", used: "を使った", left_behind: "を置いてきた" } as const;
-const cityName = (id: string) => getCities().find((city) => city.id === id)?.nameJa ?? id;
 const range = (prefix: string, { atLeast, atMost }: { atLeast?: number; atMost?: number }) =>
   atLeast !== undefined && atMost !== undefined ? `${prefix}${atLeast}〜${atMost}日目`
     : atLeast !== undefined ? `${prefix}${atLeast}日目以降` : `${prefix}${atMost}日目まで`;
@@ -24,7 +23,7 @@ const bounds = ({ atLeast, atMost }: { atLeast?: number; atMost?: number }) =>
 
 /** One leaf in Japanese (names from the content; the ID when the content lacks it). */
 function leafLabel(state: Readonly<GameState>, leaf: Leaf): string {
-  if ("cityCompleted" in leaf) return `${cityName(leaf.cityCompleted)}の旅を終えた`;
+  if ("cityCompleted" in leaf) return `${cityNameJa(leaf.cityCompleted)}の旅を終えた`;
   if ("sceneDone" in leaf) return `場面「${insertedSceneTitle(leaf.sceneDone)}」を終えた`;
   if ("sceneSeen" in leaf) return `場面「${insertedSceneTitle(leaf.sceneSeen)}」を見た`;
   if ("sceneStarted" in leaf) return `場面「${insertedSceneTitle(leaf.sceneStarted)}」が始まった（流れている間も）`;
@@ -88,7 +87,7 @@ export function otherCityItemsMissing(state: Readonly<GameState>, condition: Con
     if (isLeaf(node)) {
       const item = "item" in node ? encounters.items.find((entry) => entry.id === node.item.id) : undefined;
       if (item && "item" in node && item.cityId !== state.currentCityId)
-        missing.set(`${item.id} ${node.item.is}`, { itemId: item.id, cityId: item.cityId, cityNameJa: cityName(item.cityId),
+        missing.set(`${item.id} ${node.item.is}`, { itemId: item.id, cityId: item.cityId, cityNameJa: cityNameJa(item.cityId),
           statusJa: ITEM_STATUS_LABELS[node.item.is] });
       return;
     }

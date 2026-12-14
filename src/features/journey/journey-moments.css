@@ -1,4 +1,4 @@
-/* The journey's moments (JourneyMoments.tsx, 2026-11-11): the title card, the recap of a resumed game, the packing and the
+/* The journey's moments (JourneyMoments.tsx): the title card, the recap of a resumed game, the packing and the
    credit roll. Every animation stops under reduced motion (the system's setting or 「演出を短縮する」): .is-reduced / .is-still,
    read once by each moment, and the page's .reduce-motion. No card has a side accent line; parts are told apart by headings and grounds. */
 
@@ -194,7 +194,7 @@
 .packing-scene.is-reduced, .packing-scene.is-reduced .packing-items li,
 .reduce-motion .packing-scene, .reduce-motion .packing-items li { animation: none; }
 
-/* ── 出発の確認の品物 ── (DepartureLuggage, 2026-11-13) in the departure's dialog: each part told by its small heading, the
+/* ── 出発の確認の品物 ── (DepartureLuggage) in the departure's dialog: each part told by its small heading, the
    items as icon and name in a wrapping row; what stays behind dimmed a little, as in the packing. No side accent. */
 .departure-items { margin: var(--ds-space-4) 0 0; }
 .departure-items h3 { margin: 0 0 var(--ds-space-2); color: var(--ds-ink-muted); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-2); line-height: var(--ds-leading-body); }
@@ -204,10 +204,10 @@
 .departure-items.is-left img { opacity: var(--ds-opacity-dim); }
 .departure-items + .primary { margin-top: var(--ds-space-6); }
 
-/* ── 話の終わりの「完」の判 ── (ChapterStamp, 2026-11-13) a round seal in red-brown ink (#8a3324; the same ink as 旅の記録's small
-   seal, city.css) on light ground, a double ring, tilted a little, in the middle of the screen. It takes no tap. It drops from
-   large to a little under its size and settles (lands at 16 %: its sound, STAMP_LAND_MS), holds and fades over 1.6 s;
-   reduced motion: it fades in and out in place. The ink on the light ground: about 7:1, 6.5:1 over the night screen. */
+/* ── 話の終わりの「完」の判 ── (ChapterStamp) a round seal in the words' ink (--ds-ink) on the light ground (--ds-surface),
+   a double ring, tilted a little, in the middle of the screen; its size (152 px) is the seal's own drawn shape, as a
+   presentation's. It takes no tap. It drops from large to a little under its size and settles (lands at 16 %: its sound,
+   STAMP_LAND_MS), holds and fades, 1.8 s in all (--present-short); reduced motion: it fades in and out in place. */
 .chapter-stamp {
   position: fixed;
   z-index: var(--ds-layer-stamp);
@@ -234,7 +234,7 @@
   transform: rotate(-8deg);
   animation: chapter-stamp-drop var(--present-short) both;
 }
-/* The title is the writer's name, never cut short (docs/14 「見出しの字の収め方」, 2026-11-29): FitText fits it from the
+/* The title is the writer's name, never cut short (docs/14 「見出しの字の収め方」): FitText fits it from the
    note's size down to the smallest (12px) in up to three lines. */
 .chapter-stamp-title {
   display: block;

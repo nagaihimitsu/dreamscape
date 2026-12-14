@@ -3,6 +3,7 @@ import type { TagContext } from "../content/tags";
 import type { AnyMiniGameDefinition } from "./contract";
 import { MINI_GAMES, miniGameDefinition } from "./registry";
 import { MINI_GAME_ART_SPRITE_EXTENSIONS } from "./art";
+import { CONTENT_ID_PATTERN } from "../content/content-id";
 
 // A line's `# minigame:` (docs/13 3.1), one form for every game:
 //   # minigame: <gameId> [auto <outcome>] [prefix <word>] [bg <backgroundId>] [art.<slot> <imageId>] [retry yes] [<key> <value>]…
@@ -33,12 +34,12 @@ export interface MiniGameTag {
 /** A tag's prefix: lowercase letters and digits (the option IDs are `<prefix>_<outcome>`). */
 export const MINI_GAME_PREFIX = /^[a-z][a-z0-9]*$/u;
 /** A game's own key (and an art slot's ID): lowercase letters, digits and `_`. */
-export const MINI_GAME_KEY = /^[a-z][a-z0-9_]*$/u;
+export const MINI_GAME_KEY = CONTENT_ID_PATTERN;
 /** The host's keys, never a game's own. */
 export const MINI_GAME_HOST_KEYS = ["auto", "prefix", "bg", "retry"] as const;
 /**
  * The game's key that only its practice sets (the definition's `practice: { params: { warmup: "yes" } }`: the short,
- * simple practice play, 2026-11-16). A story tag never writes it: written there, the story's one real play would be the
+ * simple practice play). A story tag never writes it: written there, the story's one real play would be the
  * practice's (refused with a message).
  */
 export const MINI_GAME_PRACTICE_KEY = "warmup";

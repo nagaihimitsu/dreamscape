@@ -1,7 +1,7 @@
 import type { MiniGameRules } from "../contract";
 import {
-  stepPickAutoRecord, stepPickEnding, stepPickMoodPush, stepPickRoutine, stepPickStanding, stepPickStretchAt, type StepPickRecord, type StepPickStanding,
-  type StepPickStretch, type StepPickTuning,
+  stepPickAutoRecord, stepPickEnding, stepPickMoodPush, stepPickRoutine, stepPickStanding, stepPickStretchAt, stepPickStretchMs as ms, type StepPickRecord,
+  type StepPickStanding, type StepPickStretch, type StepPickTuning,
 } from "../engines/step_pick/engine";
 
 // The carved boat's haggle (docs/13 2.4): a step_pick skin with moods, at Adly's stall in Khan el-Khalili on the evening of
@@ -51,7 +51,6 @@ export const BOAT_NUMBERS = {
 } as const;
 export type BoatNumbers = { readonly [Key in keyof typeof BOAT_NUMBERS]: number };
 
-const ms = (value: number) => Math.max(1, Math.round(value));
 const closed = (look: BoatLook, length: number): StepPickStretch => ({ mood: "closed", ms: ms(length), look });
 const open = (look: BoatLook, length: number): StepPickStretch => ({ mood: "open", ms: ms(length), look });
 

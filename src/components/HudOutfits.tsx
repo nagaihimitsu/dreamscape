@@ -4,7 +4,6 @@ import { Icon } from "./icons";
 import { CloseButton } from "./Modal";
 import { useHeaderPopover } from "./useHeaderPopover";
 import "./held-items.css";
-import "./hud-outfits.css";
 import { served } from "./served";
 
 import { t } from "../i18n";
@@ -66,7 +65,7 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
             {options.map((option) => {
               const isWorn = option.id === worn;
               return <li key={option.id ?? ":usual"}>
-                <button type="button" className="hud-outfit" aria-pressed={isWorn} disabled={!canChange && !isWorn}
+                <button type="button" className="ds-row hud-outfit" aria-pressed={isWorn} disabled={!canChange && !isWorn}
                   data-testid={`hud-outfit-${option.id ?? "usual"}`}
                   onClick={() => { if (canChange && !isWorn) onWear(option.id); }}>
                   <span className="hud-outfit-figure" aria-hidden="true">

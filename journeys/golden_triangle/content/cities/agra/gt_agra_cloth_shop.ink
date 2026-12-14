@@ -24,7 +24,7 @@ photo_asset: gt_img_agra_cloth_shop
 ::: outfit gt_salwar_kameez_navy
 costume: salwar_kameez_01
 name: 紺のサルワール・カミーズ
-description: 膝下まである長い上着（カミーズ）に、足首ですぼまるゆったりしたズボン（サルワール）、肩には透ける薄布（ドゥパッタ）を合わせるインドの装い。紺の地に、銀の糸で刺した小さな花（ザルドージー）。
+description: 膝下まである長い上着（カミーズ）に、足首ですぼまるゆったりしたズボン（サルワール）、肩には透ける薄布（ドゥパッター）を合わせるインドの装い。紺の地に、銀の糸で刺した小さな花（ザルドージー）。
 price: 1800
 bought_line: ズボンなのに、ちゃんとよそ行きなんだね。……これなら、一日じゅう歩いても平気そう
 terms: gt_term_salwar_kameez gt_term_dupatta

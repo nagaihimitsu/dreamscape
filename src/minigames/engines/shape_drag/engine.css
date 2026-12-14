@@ -1,17 +1,12 @@
-/* The shape_drag engine (EnginePlay.tsx): the skin's backdrop fills the field, the square board sits in its middle as large
-   as the field allows, the controls sit at the bottom in thumb reach. */
+/* The shape_drag engine (EnginePlay.tsx; the frame: ../engine.css): the skin's backdrop fills the field, the square board
+   sits in its middle as large as the field allows. */
 /* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
 :root {
-  --shape-drag-meter-fill-ground: #b5b8bf;
-  --shape-drag-hint-ink: #ffffff;
+  --shape-drag-meter-fill-ground: var(--ds-gray-4);
+  --shape-drag-hint-ink: var(--ds-light);
 }
-.mg-engine-shape-drag { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
 .mg-engine-shape-drag .mg-shape-drag-field {
-  position: relative;
   display: grid;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
   place-items: center;
   container-type: size;
 }
@@ -29,8 +24,6 @@
   cursor: grab;
 }
 .mg-engine-shape-drag .mg-shape-drag-board[data-rolling] { cursor: grabbing; }
-.mg-engine-shape-drag .mg-shape-drag-controls { flex: none; padding: var(--ds-space-2) var(--ds-space-4) calc(16px + var(--ds-safe-bottom)); }
-.mg-engine-shape-drag .mg-shape-drag-hint { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); text-align: center; text-shadow: 0 1px 2px color-mix(in srgb, var(--ds-shade) 70%, transparent); text-wrap: balance; }
 /* The skin's meter over the hint: its name, a bar with a mark (where the outcome changes), the value in words. The bar
    fills brighter past the mark (and the words say the number: not colour alone). */
 .mg-engine-shape-drag .mg-shape-drag-meter { display: flex; gap: var(--ds-space-2); align-items: center; margin: 0 0 var(--ds-space-2); }
@@ -50,7 +43,7 @@
   bottom: 0;
   border-radius: var(--ds-radius-control);
   background: var(--shape-drag-meter-fill-ground);
-  transition: width 160ms ease-out;
+  transition: width var(--motion-fast) var(--ease-out);
 }
 .mg-engine-shape-drag .mg-shape-drag-meter-fill[data-over] { background: var(--ds-game-mark); box-shadow: 0 0 8px color-mix(in srgb, var(--ds-game-mark) 70%, transparent); }
 .mg-engine-shape-drag .mg-shape-drag-meter-mark {
@@ -64,32 +57,9 @@
   transform: translateX(-50%);
 }
 .mg-engine-shape-drag .mg-shape-drag-meter-text { flex: none; min-width: 4.5em; font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); text-align: right; }
-.mg-engine-shape-drag .mg-shape-drag-done {
-  justify-content: center;
-  width: 100%;
-  min-height: var(--ds-press-large);
-  font-size: var(--ds-text-heading);
-  font-weight: var(--ds-weight-bold);
-  letter-spacing: var(--ds-tracking-4);
-  text-align: center;
-  touch-action: manipulation;
-}
-.mg-engine-shape-drag .mg-shape-drag-done[aria-disabled="true"] { background: var(--ds-smoke); box-shadow: var(--ds-smoke-edge); color: var(--ds-on-dark-muted); }
-.mg-engine-shape-drag .mg-shape-drag-auto {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--ds-press-large);
-  margin: 0;
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-smoke);
-  font-size: var(--ds-text-body);
-}
 @media (max-height: 620px) {
-  .mg-engine-shape-drag .mg-shape-drag-controls { padding-top: var(--ds-space-1); }
-  .mg-engine-shape-drag .mg-shape-drag-hint { margin-bottom: var(--ds-space-1); font-size: var(--ds-text-note); }
+  .mg-engine-shape-drag .mg-shape-drag-controls.mg-engine-controls { padding-top: var(--ds-space-1); }
   .mg-engine-shape-drag .mg-shape-drag-meter { margin-bottom: var(--ds-space-1); }
-  .mg-engine-shape-drag .mg-shape-drag-done, .mg-engine-shape-drag .mg-shape-drag-auto { min-height: var(--ds-press-large); }
 }
 /* A warning in place of the hint (the skin's: 「生地がうすくなってきた」): brighter and bold. */
 .mg-engine-shape-drag .mg-shape-drag-hint[data-note] { color: var(--shape-drag-hint-ink); font-weight: var(--ds-weight-bold); }

@@ -9,12 +9,12 @@ import {
 } from "../audio/voice-element";
 import { served } from "./served";
 
-// The voices of lines (2026-11-12): a line's `# voice: <ID>` (src/content/tags.ts) plays its recording, a journey's
+// The voices of lines: a line's `# voice: <ID>` (src/content/tags.ts) plays its recording, a journey's
 // public/assets/voice/<ID>.mp3, as the line's text starts. Played through the page's one AudioContext (made and woken on a
 // user's gesture: src/audio/audio-context.ts), the most recently used voices kept decoded in memory, one voice at a time.
 // While a voice plays, the background music and the ambience are halved (src/audio/bgm.ts duckForVoice,
 // src/audio/ambience.ts). Presentation only: a voice that cannot load or play is skipped in silence and the game goes on.
-// Debug's speed of the voices (2026-11-13, src/audio/voice-rate.ts; 1× with Debug mode off): a voice at another rate
+// Debug's speed of the voices (src/audio/voice-rate.ts; 1× with Debug mode off): a voice at another rate
 // plays on the voice element with its pitch kept (src/audio/voice-element.ts), and a new rate applies to the voice
 // playing at once. Auto mode, the music's lowering and its return follow the voice's own end, which comes after its
 // length ÷ the rate.
@@ -91,7 +91,7 @@ function finish(current: Voice, state: "ended" | null) {
   current.done(state);
 }
 
-// How loud the voice playing is, for the mouth of a moving standing picture (LivePortrait.tsx, 2026-11-19): every voice
+// How loud the voice playing is, for the mouth of a moving standing picture (LivePortrait.tsx): every voice
 // is also led into one analyser of the page's audio (a silent branch: it adds nothing to what is heard).
 let tap: { audio: BaseAudioContext; analyser: AnalyserNode; samples: Float32Array<ArrayBuffer> } | null = null;
 const tappedElements = new WeakSet<GainNode>();
@@ -306,7 +306,7 @@ function playVoice(voiceId: string, onDone: Done): () => void {
 }
 
 /**
- * Loads the voice `voiceId` ahead of its line (2026-11-13, the background loading: src/media/preload.ts): into the decoded
+ * Loads the voice `voiceId` ahead of its line (the background loading: src/media/preload.ts): into the decoded
  * voices once the page's audio has been made (it then starts at once), before that only its file (the browser's cache).
  * Nothing while 「台詞の声を出す」 is off. Settles when it has loaded or failed.
  */

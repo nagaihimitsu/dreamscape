@@ -481,8 +481,9 @@
   {
    "family": "Noto Serif JP",
    "weight": 700,
-   "file": "src/fonts/noto-serif-jp-japanese-700-normal.woff2",
-   "sha256": "de75b108868476b379f406989c782daacf56e8695b3e6dba7471fd4f9e6c8d77",
+   "file": "src/fonts/noto-serif-jp-700-subset.woff2",
+   "sha256": "a4aeecec8a4267f0d912c99ad841342c9d24de784ce402e057b60f8ce7eb104c",
+   "sourceSha256": "de75b108868476b379f406989c782daacf56e8695b3e6dba7471fd4f9e6c8d77",
    "version": "Version 2.003-H1;hotconv 1.1.1;makeotfexe 2.6.0",
    "copyright": "(c) 2017-2024 Adobe (http://www.adobe.com/).",
    "licenseName": "SIL Open Font License 1.1",
@@ -493,8 +494,8 @@
    "upstream": "https://github.com/notofonts/noto-cjk",
    "checkedAt": "2026-11-17",
    "usedForJa": "旅の名前「インド／ゴールデントライアングル編」、地図の都市名、地図の名前「北インド」、スタンプのカタカナ",
-   "changes": "The font file is unchanged (as it is in the package). The outlines of 18 characters (デリーアグラジャイプル北ンド・ゴト編) were copied into src/js/glyphs.js, which the movie draws its type from; that file is a derivative of the font and stays under the OFL (the copyright notices are in its header). The stamps (デリー アーグラ ジャイプール) are drawn with the font file itself. Only pictures of the type are in the movie; no font file is part of it.",
-   "changesJa": "フォントのファイルは変更なし（パッケージのまま）。表示する 18 文字（デリーアグラジャイプル北ンド・ゴト編）の輪郭を src/js/glyphs.js に写して、その輪郭で文字を描く（フォントの派生物なので OFL のまま。著作権表示は glyphs.js の先頭にある）。スタンプの文字（デリー アーグラ ジャイプール）はフォントのファイルそのもので描く。動画に入るのは文字の絵だけで、フォントのファイルは含まれない。",
+   "changes": "Only the 18 characters the movie shows are kept in the font file (src/tools/make_fonts.py; sourceSha256 is that of the package's file it was made from). The outlines of 18 characters (デリーアグラジャイプル北ンド・ゴト編) were copied into src/js/glyphs.js, which the movie draws its type from; that file is a derivative of the font and stays under the OFL (the copyright notices are in its header). The stamps (デリー アーグラ ジャイプール) are drawn with the font file itself. Only pictures of the type are in the movie; no font file is part of it.",
+   "changesJa": "フォントのファイルは、ムービーが表示する 18 文字だけを残したもの（src/tools/make_fonts.py。元にしたパッケージのファイルの sha256 は sourceSha256）。表示する 18 文字（デリーアグラジャイプル北ンド・ゴト編）の輪郭を src/js/glyphs.js に写して、その輪郭で文字を描く（フォントの派生物なので OFL のまま。著作権表示は glyphs.js の先頭にある）。スタンプの文字（デリー アーグラ ジャイプール）はフォントのファイルそのもので描く。動画に入るのは文字の絵だけで、フォントのファイルは含まれない。",
    "inThisFolder": true
   },
   {

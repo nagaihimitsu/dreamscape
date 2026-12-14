@@ -3,6 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ComponentType, type K
 import type { MiniGamePlayProps, MiniGameRules } from "../../contract";
 import { useFrameDraws } from "../frame-draws";
 import { rhythmTapJudge, rhythmTapOpens, rhythmTapPerfect, type RhythmTapRecord, type RhythmTapSummary, type RhythmTapTuning } from "./engine";
+import "../engine.css";
 import "./engine.css";
 
 // The rhythm_tap engine's play (docs/13 2.2): the field a skin draws, a lane whose marks slide to a ring at each beat
@@ -247,11 +248,11 @@ export function rhythmTapPlay<Params, Outcome extends string>(skin: RhythmTapSki
     const Field = skin.Field;
     const idle = over || stopped;
     return (
-      <div className="mg-engine-rhythm-tap" onKeyDown={onKey} onKeyUp={onKeyUp}>
-        <div className="mg-rhythm-tap-field" onPointerDown={onPointer} aria-hidden="true">
+      <div className="mg-engine mg-engine-rhythm-tap" onKeyDown={onKey} onKeyUp={onKeyUp}>
+        <div className="mg-engine-field mg-rhythm-tap-field" onPointerDown={onPointer} aria-hidden="true">
           <Field params={params} still={still} seed={seed} cast={cast} names={names} art={art} sound={sound} vibrate={vibrate} frames={frames} />
         </div>
-        <div className="mg-rhythm-tap-controls" data-minigame-controls>
+        <div className="mg-engine-controls mg-rhythm-tap-controls" data-minigame-controls>
           <div className="mg-rhythm-tap-top" data-stop={(auto === null && !!skin.stop) || undefined}>
             {auto === null && <p className="mg-rhythm-tap-hint">{skin.hintJa}</p>}
             {auto === null && skin.stop && (
@@ -275,8 +276,8 @@ export function rhythmTapPlay<Params, Outcome extends string>(skin: RhythmTapSki
             ))}
             {skin.partner && <span className="mg-rhythm-tap-flag" ref={flag}><span>{skin.partner.flagJa}</span></span>}
           </div>
-          {auto !== null ? <p className="mg-rhythm-tap-auto">{skin.autoJa}</p> : (
-            <button ref={actionButton} type="button" className="primary mg-rhythm-tap-action" data-testid="minigame-action" data-minigame-primary
+          {auto !== null ? <p className="mg-engine-auto mg-rhythm-tap-auto">{skin.autoJa}</p> : (
+            <button ref={actionButton} type="button" className="primary is-on-scene mg-engine-action mg-rhythm-tap-action" data-testid="minigame-action" data-minigame-primary
               aria-disabled={idle || undefined} aria-describedby={hintId}
               onPointerDown={onPointer} onClick={onClickTap}>{skin.actionJa}</button>
           )}

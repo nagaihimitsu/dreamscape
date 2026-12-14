@@ -129,7 +129,7 @@ export function OfflinePlayDialog({ onClose, journeys }: { onClose: () => void; 
     {confirm
       ? <ModalTitle id="offline-title" headingRef={heading}>{confirm.title}</ModalTitle>
       : <ModalTitle id="offline-title" headingRef={heading} onClose={onClose} closeTestId="offline-close">{t("オフラインで遊ぶ")}</ModalTitle>}
-    <div className="offline-body" ref={body} data-testid="offline-play">
+    <div className="modal-body offline-body" ref={body} data-testid="offline-play">
       {confirm ? <>
         {confirm.body.map((text) => <p key={text}>{text}</p>)}
         <p className="fine-print">{confirm.fine}</p>
@@ -149,7 +149,7 @@ export function OfflinePlayDialog({ onClose, journeys }: { onClose: () => void; 
         {!view.blocked && view.foot.map((text) => <p key={text} className="fine-print offline-foot">{text}</p>)}
       </>}
     </div>
-    {confirm && <div className="offline-answers">
+    {confirm && <div className="modal-foot">
       <ModalAnswers
         cancel={<button type="button" className="secondary" onClick={back}>{confirm.cancel}</button>}
         action={<ConfirmActionButton className={confirm.danger ? "danger-button" : "primary"} onClick={confirmed}>{confirm.action}</ConfirmActionButton>} />

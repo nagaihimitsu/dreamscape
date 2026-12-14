@@ -38,7 +38,7 @@
             "url": "https://sam.uz/en/places/registon",
             "checkedAt": "2026-11-04",
             "claimType": "documented_fact",
-            "claimJa": "ティムールの時代には交易の広場であり、ウルグベクの時代に公的な中心としての性格が強まった。"
+            "claimJa": "ティムールの時代には交易の広場であり、ウルグ・ベクの時代に公的な中心としての性格が強まった。"
           },
           {
             "publisher": "Uzbekistan Travel",
@@ -46,7 +46,7 @@
             "url": "https://uzbekistan.travel/en/o/registan/",
             "checkedAt": "2026-11-04",
             "claimType": "documented_fact",
-            "claimJa": "ティムールの時代には交易の広場であり、ウルグベクの時代に公的な中心としての性格が強まった。"
+            "claimJa": "ティムールの時代には交易の広場であり、ウルグ・ベクの時代に公的な中心としての性格が強まった。"
           },
           {
             "publisher": "sam.uz（独立都市ガイド）",
@@ -267,7 +267,7 @@
       },
       {
         "id": "samarkand_ulugh_beg_observatory",
-        "nameJa": "ウルグベク天文台",
+        "nameJa": "ウルグ・ベク天文台",
         "nameEn": "Ulugh Beg Observatory",
         "latitude": 39.67506,
         "longitude": 67.00534,
@@ -286,7 +286,7 @@
             "url": "https://sam.uz/en/places/ulugbek-rasadxonasi",
             "checkedAt": "2026-11-04",
             "claimType": "documented_fact",
-            "claimJa": "ウルグベクの天文台では、岩盤を掘った大型観測器の地下部分が残っている。"
+            "claimJa": "ウルグ・ベクの天文台では、岩盤を掘った大型観測器の地下部分が残っている。"
           },
           {
             "publisher": "sam.uz（独立都市ガイド）",
@@ -298,7 +298,7 @@
           },
           {
             "publisher": "Dreamscape ゲーム編集",
-            "title": "ウルグベク天文台 ゲーム内利用設定",
+            "title": "ウルグ・ベク天文台 ゲーム内利用設定",
             "url": "https://sam.uz/en/places/ulugbek-rasadxonasi",
             "checkedAt": "2026-11-04",
             "claimType": "hypothesis",
@@ -8329,7 +8329,7 @@
       {
         "id": "uz_samarkand_date_ulugh_beg_observatory",
         "placeId": "samarkand_ulugh_beg_observatory",
-        "titleJa": "ウルグベク天文台でひと休み",
+        "titleJa": "ウルグ・ベク天文台でひと休み",
         "contentStatus": "pending_content",
         "activityMinutes": 75,
         "admissionCost": 150000

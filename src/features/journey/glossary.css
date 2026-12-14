@@ -4,10 +4,8 @@
 
 /* 「旅の図鑑」 in ≡メニュー: the shared frame, how far it has come under its title, then a group per category (told apart
    by its heading) of small square cards, three or more to a row on a phone. */
-.glossary-modal .modal-title-bar { margin-bottom: var(--ds-space-1); }
 .glossary-progress { margin: 0 0 var(--ds-space-1); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
 .glossary-debug-note { margin: 0 0 var(--ds-space-1); }
-.glossary-empty { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
 .glossary-group h3 {
   display: flex;
   align-items: baseline;
@@ -32,7 +30,6 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: 100%;
   height: 100%;
   /* A list's row (.ds-row) holding its photo edge to edge. */
   padding: 0;
@@ -87,7 +84,6 @@ button.glossary-card:not([data-met]) .glossary-card-photo img { opacity: var(--d
 
 /* A card opened larger: the photo whole and its words; 「閉じる」 in the title bar, which stays at the top while the dialog
    scrolls. */
-.glossary-entry .modal-title-bar { margin-bottom: var(--ds-space-1); }
 .glossary-entry-subtitle { margin: 0 0 var(--ds-space-2); color: var(--ds-ink-muted); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .glossary-entry-photo {
   display: block;
@@ -100,3 +96,29 @@ button.glossary-card:not([data-met]) .glossary-card-photo img { opacity: var(--d
 }
 .glossary-entry-photo-note { margin: var(--ds-space-1) 0 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 .glossary-entry-line { margin: var(--ds-space-2) 0 0; font-size: var(--ds-text-body); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
+
+/* The words of the country (2026-11-11 user decision). */
+
+/* A word in its own script (Devanagari, Thai, Cyrillic…): the system's fonts fill in the glyphs the game's
+   Japanese font lacks; no letter spacing and no Japanese width feature, which break scripts whose letters
+   join; a line height with room for marks above and below the letters. */
+.local-word-script {
+  font-family: var(--ds-font-sans);
+  letter-spacing: 0;
+  font-feature-settings: normal;
+  font-size: var(--ds-text-heading);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-body);
+}
+
+/* 「その国の言葉」 (LocalWords): the cities in the order their first word was learned, a row for each word. */
+.local-words { padding-bottom: var(--ds-space-3); }
+.local-words h3 { margin: var(--ds-space-4) 0 var(--ds-space-1); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
+.local-words-list { margin: 0; padding: 0; list-style: none; }
+.local-word { padding: var(--ds-space-2) 0 0; border-top: var(--ds-edge-thin) solid var(--ds-line); }
+.local-word > p { margin: 0; overflow-wrap: anywhere; }
+.local-word-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--ds-space-3); }
+.local-word-reading { font-size: var(--ds-text-note); line-height: var(--ds-leading-body); color: var(--ds-ink-muted); }
+.local-word-meaning { font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
+.local-word .local-word-note { margin-top: var(--ds-space-1); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); color: var(--ds-ink-muted); }
+.local-word .local-word-sources { margin-top: var(--ds-space-1); }

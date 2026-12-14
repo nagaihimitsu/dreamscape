@@ -4,7 +4,7 @@ import { holdOfflineDownloads, onOfflineEvent, useOfflineStatus, useOnline, type
 import { offlineEntryMark, offlineSummary, offlineToast } from "./offline-summary";
 
 /**
- * 「オフラインで遊ぶ」 (2026-11-17; src/offline/): what this device keeps of the journeys, for the entries on the title and
+ * 「オフラインで遊ぶ」 (src/offline/): what this device keeps of the journeys, for the entries on the title and
  * in セーブ・ロード and the dialog they open (GameApp). Not in Debug, nor on a page given another storage (a test's): the
  * entries belong to the game's own page (`entries`). A journey being loaded starts no new file while the opening movie
  * streams (`opening`, the movie on screen or null). In the game (`inGame`) with the dialog closed, what happened to a journey's loading is a short word

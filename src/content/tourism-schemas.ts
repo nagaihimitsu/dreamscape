@@ -110,7 +110,7 @@ export const landmarkSchema = z
     descriptionJa: japanese,
     imageAssetId: id,
     /**
-     * More photos its observation shows after imageAssetId, in this order (2026-11-30): the player turns between them, and a
+     * More photos its observation shows after imageAssetId, in this order: the player turns between them, and a
      * hotspot is on the one its clue names (the clue's imageAssetId). Each is an asset of the catalog, none twice nor the
      * imageAssetId again (content:build checks). Without it, the one photo.
      */

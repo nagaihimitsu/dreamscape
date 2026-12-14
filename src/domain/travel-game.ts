@@ -81,7 +81,7 @@ export function isCompletedTravelEvent(state: GameState, eventId: string): boole
 }
 /**
  * The scenes the current city's map starts that free time's row shows as a locked card with their writer's hint while Debug
- * mode is on (`# hint:`, 2026-11-13; a scene's from docs/17 stage 4b-1; photo-cards.ts rowCards; players never see them): a
+ * mode is on (`# hint:`; docs/17 stage 4b-1; photo-cards.ts rowCards; players never see them): a
  * scene with a hint whose map condition (`# when:` / `# until:`) does not hold now, and that is not done (unless it repeats).
  */
 export function hintedLockedScenes(state: GameState): { sceneId: string; hintJa: string }[] {
@@ -114,7 +114,7 @@ export const reasonJa: Record<string, string> = {
   route: t("この移動経路はまだ利用できません。"),
 };
 /**
- * The same two reasons where the party is already at the event's place (2026-11-23): no arrival to wait for, and, at the
+ * The same two reasons where the party is already at the event's place: no arrival to wait for, and, at the
  * hotel, no way back: the scene itself would end after the day's end (21:00).
  */
 const hereReasonJa: Record<string, string> = { closed: t("今の時間には、この出来事を始められません。") };
@@ -188,9 +188,9 @@ export function beginTravelEvent(state: GameState, eventId: string, mode: Travel
   // A ride by vehicle counts once the trip changes place (walking and starting an event here do not).
   const rides = mode !== WALK_MODE_ID && event.placeId !== state.travel.currentPlaceId
     ? { ...state.travel.rideCounts, [mode]: (state.travel.rideCounts[mode] ?? 0) + 1 } : state.travel.rideCounts;
-  // The trip's and the ticket counter's scenes (stage 4) run first when any runs there: the trip's at the place it
+  // The trip's scenes (stage 4) run first when any runs there, at the place it
   // leaves, so the party moves after them (the occasion's "move" part); fare and admission are paid now either way.
-  const prefix = eventPrefix(state, eventId, { from: state.travel.currentPlaceId, to: event.placeId, modeId: mode, arrivalMinute: availability.plan.arrivalMinute });
+  const prefix = eventPrefix(state, { from: state.travel.currentPlaceId, to: event.placeId, modeId: mode, arrivalMinute: availability.plan.arrivalMinute });
   const moved = { ...state, travelBudget: availability.plan.remainingBudget + tourKeepBack(state).money,
     travel: { ...state.travel, returnReserve: availability.plan.returnReserve, returnDeadline: DAY_END,
       ...(prefix.trip ? {} : { ...moveToPlace(state.travel, event.placeId), minute: availability.plan.arrivalMinute, rideCounts: rides }) } };

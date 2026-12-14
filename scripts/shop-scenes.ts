@@ -1,6 +1,6 @@
 import type { SceneEntry } from "../src/content/scene-schemas";
 
-// Build checks of a shop's scenes and of `# outfit:` (2026-11-26; pure, on the scene table). Stops only what would break the
+// Build checks of a shop's scenes and of `# outfit:` (pure, on the scene table). Stops only what would break the
 // game or the save: an outfit no shop of the scene's journey sells (the save check keeps an outfit only when one does,
 // src/domain/outfits.ts validateOutfits), a shop of another city, and a `# then:` in a shop's scene (free time's shop has no
 // move or epilogue to run after it yet).

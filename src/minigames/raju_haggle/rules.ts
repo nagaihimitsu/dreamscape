@@ -1,4 +1,4 @@
-import { stepPickRules, type StepPickMap, type StepPickStretch, type StepPickTuning } from "../engines/step_pick/engine";
+import { stepPickRules, stepPickStretchMs as ms, type StepPickMap, type StepPickStretch, type StepPickTuning } from "../engines/step_pick/engine";
 
 // Raju's haggle (docs/13 2.4): a step_pick skin with moods, the staring contest Raju's own line sets up (「じっと見られる
 // と、ぼく、ちょっとずつ負けちゃう」). Round 3: a contest you read. Raju is never still: he boasts (chin up, the map held
@@ -52,7 +52,7 @@ export type RajuTuning = {
   peekMs: number;
   backMs: number;
 };
-// A stare that ignores him does not work (2026-11-14 playtest: one a second, never reading him, reached ₹30): after a
+// A stare that ignores him does not work (one a second, never reading him, must not reach ₹30): after a
 // landed stare he is on guard a while (recoverMs), his boasts at ₹40 are long and he takes a moment to turn away, so a
 // steady starer bounces off him (as tuned: one a second never reaches ₹30; any steady pace from 0.6 to 1.6 s about
 // 1 in 6, against 7 in 10 before), while one who stares in his wobbles still gets there.
@@ -63,7 +63,6 @@ export const RAJU_HAGGLE_TUNING: RajuTuning = {
   turnMs: 1100, peekMs: 1500, backMs: 1300,
 };
 
-const ms = (value: number) => Math.max(1, Math.round(value));
 const boast = (length: number, look: RajuLook = "boast"): StepPickStretch => ({ mood: "closed", ms: ms(length), look });
 const wobble = (length: number): StepPickStretch => ({ mood: "open", ms: ms(length), look: "wobble" });
 

@@ -12,7 +12,7 @@
  * relationship and the clues found (only those the save check keeps).
  * Never imported by production code (scripts/dist-guard.ts checks the build).
  */
-import { getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type QuizQuestion, type Tour } from "../content";
+import { cityNameJa, getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type QuizQuestion, type Tour } from "../content";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { bookTour as bookTourOffer, continueTour, getTourOffers } from "../domain/tour";
 import { getJourneyForCity, sceneRunsIn } from "../content/journeys";
@@ -412,7 +412,7 @@ export function departFromClearedCity(state: GameState, arrive: Arrive = settleA
   const read = withEpilogueRead(state);
   const departed = advanceOccasion(departToNextCity(read, read.revision), () => 0);
   if (departed === read) throw new Error(`${state.currentCityId} から次の都市へ出発できませんでした。`);
-  return arrive(settleScenes(departed, 0));
+  return arrive(departed);
 }
 
 /**
@@ -438,7 +438,7 @@ function startOfCity(cityId: string, visited: Set<string>, names?: Names, arrive
   if (hub) {
     const start = startOfCity(hub.id, chain, names);
     const departed = advanceOccasion(departToNextCity(start, start.revision), () => 0);
-    const arrived = arrive(settleScenes(departed, 0));
+    const arrived = arrive(departed);
     if (arrived.currentCityId !== cityId) throw new Error("行き来の都市へ出発できませんでした。");
     return arrived;
   }
@@ -489,7 +489,7 @@ function tourOf(state: GameState, eventId: string): Tour | undefined {
   const { travel } = getCityContent(state.currentCityId);
   const event = travel.events.find((item) => item.id === eventId);
   if (!event || !isTourOnlyPlace(travel.places.find((place) => place.id === event.placeId))) return undefined;
-  const tour = getCityTours(state.currentCityId).find((item) => item.steps.some((step) => step.kind === "event" && step.eventId === eventId));
+  const tour = tourOfEvent(state.currentCityId, eventId);
   if (!tour) throw new Error(`${eventId} はツアー専用の地点の出来事ですが、それを開くツアーがありません。`);
   return tour;
 }
@@ -553,25 +553,23 @@ export function playTour(initial: GameState, tourId: string, options: CityPlayOp
 }
 
 /**
- * Debug's tour scene (scene=tour): the tour booked at the start of its city; with `stepId` (an event step's ID), its morning
- * played until that step's scene opens (earlier steps played through: their scenes, and a leg's scenes and narration with their
- * first choices, tour stages 2b, 3).
+ * A scene of a tour (`# at: tour <tour> <step>`, or a scene the map starts at a tour-only place, which the tour's event step opens;
+ * tour stage 2a), as play meets it: the tour booked from `state` (bookTour), the night at the hotel, and the tour played (its
+ * scenes with their first choices, a choice without a `# then:` first; quizzes answered right) until the scene starts.
  */
-export function tourScene(state: GameState, tourId: string, stepId?: string): GameState {
-  const tour = getTour(tourId);
-  if (!tour) throw new Error(`ツアー「${tourId}」はありません。`);
-  const step = stepId === undefined ? undefined : tour.steps.findIndex((item) => item.id === stepId);
-  if (step !== undefined && (step < 0 || tour.steps[step].kind !== "event"))
-    throw new Error(`「${stepId}」は${tour.titleJa}の見学の行程ではありません（行程：${tour.steps.filter((item) => item.kind === "event").map((item) => item.id).join("、")}）。`);
-  let current = bookTour(state, tourId);
-  if (step === undefined) return current;
-  current = settleScenes(restAtHotel(current), 0);
-  for (let count = 0; current.tour?.status === "running" && current.tour.step < step; count++) {
-    if (count > 20) throw new Error(`ツアー ${tourId} の行程 ${stepId} まで進められませんでした。`);
-    current = playTourStep(current);
+export function startTourScene(state: GameState, tourId: string, sceneId: string, ticket: number): GameState {
+  let current = restAtHotel(bookTour(state, tourId));
+  for (let step = 0; current.activeScene?.sceneId !== sceneId; step++) {
+    if (step > MAX_STEPS || !isSceneOpen(current))
+      throw new Error(`場面 ${sceneId} はツアー ${tourId} で始まりませんでした（条件が合わないか、先の場面が終わらせました）。`);
+    current = sceneStep(current, ticket);
   }
-  if (current.tour?.status !== "running" || current.tour.step !== step) throw new Error(`ツアー ${tourId} の行程 ${stepId} まで進められませんでした。`);
   return validateGameState(current);
+}
+
+/** The tour whose event step opens a map event (tour stage 2a: an event at a tour-only place), if any. */
+export function tourOfEvent(cityId: string, eventId: string): Tour | undefined {
+  return getCityTours(cityId).find((item) => item.steps.some((step) => step.kind === "event" && step.eventId === eventId));
 }
 
 type Values = Pick<GameState, "affection" | "trust" | "spark">;
@@ -614,7 +612,7 @@ export function atPlace(state: GameState, placeId: string): GameState {
   const { travel } = getCityContent(state.currentCityId);
   const place = travel.places.find((item) => item.id === placeId);
   if (!place) throw new Error("この街に場面の地点が見つかりません。");
-  if (isTourOnlyPlace(place)) throw new Error("ツアー専用の地点です。ツアーの場面（scene=tour）から開けます。");
+  if (isTourOnlyPlace(place)) throw new Error("ツアー専用の地点です。ツアーの場面から開けます。");
   const returnReserve = minimumHomeFare(getUsableRoutes(state), placeId, state.travel.hotelPlaceId, state.travel.minute);
   if (returnReserve === undefined || returnReserve > state.travelBudget)
     throw new Error("この地点からホテルへの帰り道を確認できません。");
@@ -653,19 +651,6 @@ export function openLandmarkAt(state: GameState, landmarkId: string): GameState 
  */
 export function openLandmarkObservation(state: GameState, landmarkId: string, ticket: number = rollTickets.positive): GameState {
   return playToObservation(openLandmarkAt(state, landmarkId), landmarkId, {}, ticket);
-}
-
-/**
- * Open a quiz scene (Debug's クイズ; docs/17 stages 2c-2, 2c-3a): a landmark's as its map event opens it (openLandmarkScene), the
- * city's last map scene (cityFinaleSceneId) from its map event after the city's earlier ones (startFinaleInsertScene; before the
- * clear only).
- */
-export function openQuizScene(state: GameState, sceneId: string, ticket: number): GameState {
-  if (landmarkOfMapScene(sceneId)) return openLandmarkScene(state, sceneId);
-  if (sceneId !== cityFinaleSceneId(state.currentCityId)) throw new Error(`場面 ${sceneId} はクイズの場面（観光地の scene: か都市の最後の場面）ではありません。`);
-  if (state.completedCityIds.includes(state.currentCityId))
-    throw new Error("フィナーレのクイズは都市クリアの前に開けます。旅の進行を「旅の開始時」にしてください。");
-  return startFinaleInsertScene(state, sceneId, ticket);
 }
 
 /** Play the open encounter with its first selectable choice to its end, and let its moment go on (another encounter or the main part). */
@@ -735,10 +720,10 @@ function departToLandmark(initial: GameState, landmarkId: string, ticket: number
 const cityScene = (id: string, cityId: string) => insertedScenes().find((item) => item.id === id && item.cityId === cityId);
 
 /**
- * Debug's 「場面の確認」 of an encounter: startInsertedScene, except that a landmark whose scene was played (Debug's cleared city)
- * cannot be departed to again, so its scene is opened as 「場面から始める」 opens it (its map event's occasion, played through to the
- * scene; 2026-11-30, the scenes after a main part). Tests that meet an encounter by its moment keep startInsertedScene, which
- * refuses it.
+ * Debug's opener of a scene at a landmark's moment: startInsertedScene, except that a landmark whose scene was played (Debug's
+ * cleared city) cannot be departed to again, so its scene is opened as its map event opens it and played through to the scene
+ * (landmarkOccasionUntil; 2026-11-30, the scenes after a main part). Tests that meet a scene by its moment keep startInsertedScene,
+ * which refuses it.
  */
 export function startDebugInsertedScene(state: GameState, sceneId: string, ticket: number): GameState {
   try {
@@ -747,7 +732,7 @@ export function startDebugInsertedScene(state: GameState, sceneId: string, ticke
     const encounter = cityScene(sceneId, state.currentCityId);
     const landmarkId = encounter && sceneLandmarkId(encounter);
     if (!landmarkId || observedLandmarkOfScene(sceneId) || !state.seenSceneIds.includes(landmarkSceneId(landmarkId) ?? "")) throw error;
-    return startOccasionScene(state, landmarkId, sceneId, [], ticket);
+    return landmarkOccasionUntil(state, landmarkId, sceneId, ticket);
   }
 }
 
@@ -756,11 +741,7 @@ export function startInsertedScene(state: GameState, sceneId: string, ticket: nu
   const landmarkId = encounter && sceneLandmarkId(encounter);
   // Met from the landmark's observation (`# at: observe`; docs/17 stage 3a).
   const observes = !!observedLandmarkOfScene(sceneId);
-  const unmetRule = (at: GameState) => {
-    const when = sceneById(sceneId)?.when;
-    const unmet = when ? unmetConditionLabels(at, when) : [];
-    return `この進行状態では交流を始められません。必要な進行や品物を確認してください。${unmet.length ? `入場の条件を満たしていません：${unmet.join("、")}` : ""}`;
-  };
+  const unmetRule = (at: GameState) => sceneDidNotStart(at, sceneId);
   if (encounter && !landmarkId) throw new Error(`この場面は観光地の場面の時点の場面ではありません（${sceneId}）。時点を開く操作で流してください。`);
   if (landmarkId && !observes) {
     // The landmark's scene (its guide, its observation's scenes, its quiz) and the scenes after it are played with correct
@@ -789,16 +770,12 @@ export function startInsertedScene(state: GameState, sceneId: string, ticket: nu
 }
 
 /**
- * 「場面から始める」 (the unified event design 4.8, decision 6 (a)): open the landmark's scene the ordinary way
- * (from the map when it shows there, else as its map event opens it: openMapEventScene) and play it with the real functions — the
- * first selectable choice, correct answers, the observation's 「進む」 — until the scene `from` starts. `prep`: scenes
- * played first (each at its own moment, also with the real functions), for the items `from` needs. Without `from`, it
- * stops at the occasion's first stop. When `from` does not come, it says which parts of its condition are false and
- * which scenes give the items they name.
+ * Debug's `prep`: scenes of the city at a landmark's moment played first (each at its own moment, with the real functions:
+ * startInsertedScene, then its first choices to the end of its moment), for the items the scene to open needs. Another city's
+ * scene is refused (its items are an earlier city's: the item design §2.7).
  */
-export function startOccasionScene(state: GameState, landmarkId: string, from: string | undefined, prep: readonly string[], ticket: number): GameState {
+export function playPrepScenes(state: GameState, prep: readonly string[], ticket: number): GameState {
   let current = state;
-  const cityNameJa = (cityId: string) => getCities().find((city) => city.id === cityId)?.nameJa ?? cityId;
   for (const id of prep) {
     // prep= plays the city's own scenes (an earlier city's scene, and the items it gives, are not played here).
     const owner = insertedScenes().find((item) => item.id === id)?.cityId;
@@ -808,27 +785,42 @@ export function startOccasionScene(state: GameState, landmarkId: string, from: s
     current = playSceneFirstChoice(current, ticket);
     for (let step = 0; isSceneOpen(current) && step < MAX_STEPS; step++) current = playOccasionStep(current, ticket);
   }
-  const sceneId = landmarkSceneId(landmarkId);
-  if (!sceneId) throw new Error(`観光地 ${landmarkId} の場所には、地図が始める場面がありません。`);
-  const mode = [WALK_MODE_ID, ...getTransportModes(current.currentCityId).map((item) => item.id)]
-    .find((item) => getTravelEventAvailability(current, sceneId, item).available);
-  let next = mode ? act(current, (s) => beginTravelEvent(s, sceneId, mode, s.revision, () => ticket), `${landmarkId} へ出発`)
-    : openMapEventScene(current, sceneId, ticket);
-  if (!from) return validateGameState(next);
-  for (let step = 0; next.activeScene?.sceneId !== from; step++) {
-    if (!isSceneOpen(next) || step > MAX_STEPS) {
-      const rule = sceneById(from)?.when;
-      const unmet = rule ? unmetConditionLabels(next, rule) : [];
-      // An item of an earlier city: Debug starts without it, and prep= plays only this city's scenes (the item design §2.7).
-      const earlier = rule ? otherCityItemsMissing(next, rule) : [];
-      const givers = insertedScenes().filter((item) => item.cityId === next.currentCityId && rule && (item.done.items ?? []).some((itemId) => JSON.stringify(rule).includes(`"${itemId}"`)))
-        .map((item) => item.id);
-      throw new Error(`場面 ${from} はこの時点で始まりませんでした。${unmet.length ? `偽の部品：${unmet.join("、")}。` : ""}` +
-        `${earlier.length ? `${earlier.map((item) => `${item.cityNameJa}の品物 ${item.itemId} ${item.statusJa}こと`).join("、")}が要ります` +
-          "（Debug は前の都市を本筋（到着・クイズ（観光地の場面。案内と観察を含む）・フィナーレと、エピローグの後に次の都市へ進む旅行編ではエピローグ）に沿って遊んでから始まるので、デート・差し込み・道中交流でしかもらえない品物や、" +
-          "選択肢で渡した・使った記録はないことがあります。prep= は同じ都市の場面だけを流します）。" : ""}` +
-        `${givers.length ? `品物をくれる場面：${givers.join("、")}（prep= で先に流せます）。` : ""}`);
-    }
+  return validateGameState(current);
+}
+
+/**
+ * Why a scene did not start where Debug opened it (Debug only; the game names no reasons): the parts of its `# when:` that are
+ * false, an earlier city's item it needs (Debug starts a city without the items only a scene off the main line gives), and the
+ * scenes of the city that give an item it names (`prep=` plays them first).
+ */
+function sceneDidNotStart(state: GameState, sceneId: string): string {
+  const rule = sceneById(sceneId)?.when;
+  const unmet = rule ? unmetConditionLabels(state, rule) : [];
+  // An item of an earlier city: Debug starts without it, and prep= plays only this city's scenes (the item design §2.7).
+  const earlier = rule ? otherCityItemsMissing(state, rule) : [];
+  const givers = insertedScenes().filter((item) => item.cityId === state.currentCityId && rule && (item.done.items ?? []).some((itemId) => JSON.stringify(rule).includes(`"${itemId}"`)))
+    .map((item) => item.id);
+  return `場面 ${sceneId} はこの時点で始まりませんでした。${unmet.length ? `偽の部品：${unmet.join("、")}。` : ""}` +
+    `${earlier.length ? `${earlier.map((item) => `${item.cityNameJa}の品物 ${item.itemId} ${item.statusJa}こと`).join("、")}が要ります` +
+      "（Debug は前の都市を本筋（到着・クイズ（観光地の場面。案内と観察を含む）・フィナーレと、エピローグの後に次の都市へ進む旅行編ではエピローグ）に沿って遊んでから始まるので、デート・差し込み・道中交流でしかもらえない品物や、" +
+      "選択肢で渡した・使った記録はないことがあります。prep= は同じ都市の場面だけを流します）。" : ""}` +
+    `${givers.length ? `品物をくれる場面：${givers.join("、")}（prep= で先に流せます）。` : ""}`;
+}
+
+/**
+ * A landmark's scene opened the ordinary way (from the map when it shows there, else as its map event opens it:
+ * openMapEventScene) and played with the real functions — the first selectable choice, correct answers, the observation's
+ * 「進む」 — until the scene `sceneId` (one of its moment) starts; when it does not, sceneDidNotStart says why.
+ */
+function landmarkOccasionUntil(state: GameState, landmarkId: string, sceneId: string, ticket: number): GameState {
+  const hostId = landmarkSceneId(landmarkId);
+  if (!hostId) throw new Error(`観光地 ${landmarkId} の場所には、地図が始める場面がありません。`);
+  const mode = [WALK_MODE_ID, ...getTransportModes(state.currentCityId).map((item) => item.id)]
+    .find((item) => getTravelEventAvailability(state, hostId, item).available);
+  let next = mode ? act(state, (s) => beginTravelEvent(s, hostId, mode, s.revision, () => ticket), `${landmarkId} へ出発`)
+    : openMapEventScene(state, hostId, ticket);
+  for (let step = 0; next.activeScene?.sceneId !== sceneId; step++) {
+    if (!isSceneOpen(next) || step > MAX_STEPS) throw new Error(sceneDidNotStart(next, sceneId));
     next = playOccasionStep(next, ticket);
   }
   return validateGameState(next);
@@ -864,7 +856,7 @@ export function startShopScene(state: GameState, sceneId: string, ticket: number
   const scene = sceneById(sceneId);
   if (!scene || !isShopScene(sceneId)) throw new Error(`${sceneId} は店の場面（# at: shop）ではありません。`);
   if (!sceneRunsIn(scene, state.currentCityId))
-    throw new Error(`${sceneId} は${scene.cityId ? getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId : `旅行編 ${scene.journeyId}`}の場面です。`);
+    throw new Error(`${sceneId} は${scene.cityId ? cityNameJa(scene.cityId) : `旅行編 ${scene.journeyId}`}の場面です。`);
   let current = scene.when ? withCondition(state, scene.when) : state;
   const unmet = scene.when ? unmetConditionLabels(current, scene.when) : [];
   if (unmet.length) throw new Error(`店の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
@@ -887,13 +879,13 @@ export function isArrivalInsert(sceneId: string): boolean {
 }
 
 /**
- * The arrival moment played as settleArrival plays it (its logo, its scenes with their first choices), but
- * stopped where the scene starts; throws when the moment ends without it (its condition unmet, or it ran already).
+ * The arrival moment played as settleArrival plays it (its logo, its scenes with their first choices; from a city left before
+ * it, the departure's scenes first), but stopped where the scene starts; throws when the moment ends without it (its condition unmet, or it ran already).
  */
 function arrivalUntil(initial: GameState, sceneId: string, ticket: number): GameState {
   let state = initial;
   for (let line = 0; state.activeScene?.sceneId !== sceneId; line++) {
-    if (!(state.occasion?.kind === "arrive" && state.activeScene) || line > MAX_STEPS)
+    if (!isSceneOpen(state) || line > MAX_STEPS)
       throw new Error(`到着の時点の場面 ${sceneId} は、到着の時点で始まりませんでした（条件が合わないか、もう流れました）。`);
     state = sceneStep(state, ticket);
   }
@@ -1067,7 +1059,7 @@ export function startHotelInsertScene(state: GameState, sceneId: string, ticket:
   const scene = sceneById(sceneId);
   if (!scene || !isHotelInsert(sceneId)) throw new Error(`${sceneId} は宿の時点（# at: hotel）の場面ではありません。`);
   if (!sceneRunsIn(scene, state.currentCityId))
-    throw new Error(`${sceneId} は${scene.cityId ? getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId : `旅行編 ${scene.journeyId}`}の場面です。`);
+    throw new Error(`${sceneId} は${scene.cityId ? cityNameJa(scene.cityId) : `旅行編 ${scene.journeyId}`}の場面です。`);
   const needed = [scene.when, ...conds.map((text) => {
     if (!Object.hasOwn(sceneConditions.conditions, text)) throw new Error(`場面の条件が見つかりません: ${text}`);
     return sceneConditions.conditions[text];
@@ -1088,40 +1080,62 @@ export function startHotelInsertScene(state: GameState, sceneId: string, ticket:
 }
 
 /**
- * Open a date (a scene the map starts; docs/17 stage 4b) at its place as its map event opens it, with a saved reaction ticket,
- * after Debug's records of what its `when` needs (withCondition: the dates counted, the stage, a confession deferred or
- * rejected before, the day or night…; never a relationship value or `confession_ready`): Debug's relationship values decide a
- * confession's answer and her answer to a deferral, never by chance.
+ * Debug's opener of a scene the map starts (docs/17: the map event has the scene's ID), or of a scene at one (`# at: scene <it>`,
+ * `hostId`), with a saved reaction ticket: the map scene's occasion opened as its map event opens it (openMapEventScene) at its
+ * place, after Debug's records of what its `when` (and the scene's own) needs (withCondition: the dates counted, the stage, a
+ * confession deferred or rejected before, the day or night…; never a relationship value or `confession_ready`), so Debug's
+ * relationship values decide a confession's answer and her answer to a deferral, never by chance. A landmark's scene gets no
+ * records (its `when` is checked as the map checks it: startMapScene; a scene done before is not checked again). The occasion is
+ * played as a player plays it (the scenes before with their first choices, a choice without a `# then:` first; quizzes answered
+ * right) until the scene `sceneId` is on screen.
  */
-export function startDateScene(state: GameState, sceneId: string, ticket: number): GameState {
-  const scene = sceneWithoutMoment(sceneId);
-  if (!scene || !getCityContent(state.currentCityId).travel.events.some((event) => event.id === sceneId))
-    throw new Error(`${sceneId} は${getCityContent(state.currentCityId).city.nameJa}の地図から行く場面ではありません。`);
-  const ready = scene.when ? withCondition(state, scene.when) : state;
-  const placed = validateGameState(atPlace(ready, scenePlaceId(state.currentCityId, sceneId)));
-  const unmet = scene.when ? unmetConditionLabels(placed, scene.when) : [];
-  if (unmet.length) throw new Error(`この進行状態ではデートを始められません。デートの条件を満たしていません：${unmet.join("、")}`);
-  const next = openMapEventScene(placed, sceneId, ticket);
-  if (next === placed) throw new Error(`デート ${sceneId} を始められませんでした（ほかの場面が開いています）。`);
-  return validateGameState(next);
+export function openMapSceneUntil(state: GameState, hostId: string, sceneId: string, ticket: number): GameState {
+  const host = sceneWithoutMoment(hostId);
+  const { travel, city } = getCityContent(state.currentCityId);
+  if (!host || !travel.events.some((event) => event.id === hostId)) throw new Error(`${hostId} は${city.nameJa}の地図から行く場面ではありません。`);
+  const landmark = landmarkOfMapScene(hostId);
+  const needed = landmark ? [] : [host.when, sceneId === hostId ? undefined : sceneById(sceneId)?.when]
+    .filter((condition): condition is Condition => condition !== undefined);
+  const ready = needed.reduce(withCondition, state);
+  let current: GameState;
+  if (landmark) {
+    current = startMapScene(ready, hostId);
+    if (current === ready) {
+      const unmet = host.when ? unmetConditionLabels(ready, host.when) : [];
+      throw new Error(`この進行状態では場面 ${hostId} を始められません（${unmet.length ? `条件：${unmet.join("、")}` : "ほかの場面が開いています"}）。`);
+    }
+  } else {
+    const placed = validateGameState(atPlace(ready, scenePlaceId(state.currentCityId, hostId)));
+    const unmet = needed.flatMap((condition) => unmetConditionLabels(placed, condition));
+    if (unmet.length) throw new Error(`この進行状態では場面 ${hostId} を始められません。条件を満たしていません：${unmet.join("、")}`);
+    current = openMapEventScene(placed, hostId, ticket);
+    if (current === placed) throw new Error(`場面 ${hostId} を始められませんでした（ほかの場面が開いています）。`);
+  }
+  for (let step = 0; current.activeScene?.sceneId !== sceneId; step++) {
+    if (step > MAX_STEPS || !isSceneOpen(current)) throw new Error(sceneDidNotStart(current, sceneId));
+    current = sceneStep(current, ticket);
+  }
+  return validateGameState(current);
 }
 
 /**
  * From after the city's finale (playFinale): its epilogue on screen (docs/17 stage 2c-3b), as play reaches it: the scenes before
  * it played with their first choices (a choice without a `# then:` first), and, where the epilogue waits (the sample's: its
- * last morning opens it), a night or two at the hotel.
+ * last morning opens it), a night or two at the hotel. With `sceneId`, played until that scene (one at the epilogue: `# at: scene
+ * <the epilogue>`) is on screen instead.
  */
-export function openEpilogueScene(initial: GameState): GameState {
+export function openEpilogueScene(initial: GameState, sceneId?: string): GameState {
+  const reached = (state: GameState) => (sceneId ? state.activeScene?.sceneId === sceneId : epilogueOnScreen(state));
   const settle = (start: GameState) => {
     let state = start;
-    for (let step = 0; isSceneOpen(state) && !epilogueOnScreen(state); step++) {
+    for (let step = 0; isSceneOpen(state) && !reached(state); step++) {
       if (step > MAX_STEPS) throw new Error("エピローグの前の場面を終えられませんでした。");
       state = sceneStep(state, 0);
     }
     return state;
   };
   let state = settle(initial);
-  for (let nights = 0; !epilogueOnScreen(state) && nights < 2; nights++) state = settle(restAtHotel(state));
-  if (!epilogueOnScreen(state)) throw new Error("エピローグを開けませんでした。旅の進行を「フィナーレの後」にしてください。");
+  for (let nights = 0; !reached(state) && nights < 2; nights++) state = settle(restAtHotel(state));
+  if (!reached(state)) throw new Error(sceneId ? sceneDidNotStart(state, sceneId) : "エピローグを開けませんでした。旅の進行を「フィナーレの後」にしてください。");
   return validateGameState(state);
 }

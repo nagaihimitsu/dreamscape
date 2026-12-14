@@ -25,11 +25,11 @@ export function nightButtons(game: GameState, actions: readonly NightAction[], n
 
 /**
  * The night screen (docs/02 「一日の終わり」): free time at 21:00 or later while night actions are open, or something came on the
- * SNS tonight (GameApp, getDayEnd; 2026-11-27). The whole screen under the header is the night of the day's end card (the night
+ * SNS tonight (GameApp, getDayEnd). The whole screen under the header is the night of the day's end card (the night
  * colour, the crescent moon and the stars) with 「夜も更けました。」, a button for each night action open now, then 「ホテルで
  * 休む」; apart under them (2026-11-27 user decision: made again for the SNS, no headlines) the SNS's card when something came
  * tonight (`sns`: its faces, words and first comment; it opens 旅の記録's 「SNS」 at that post), the heroine's line of the night
- * and today's route when there are any (NightRecap; 2026-11-11). Each button opens what its control in free time
+ * and today's route when there are any (NightRecap). Each button opens what its control in free time
  * opens (the tours' sheet and the cancel's dialog here, the epilogue, the departure's dialog); the free-time
  * screen (its photo cards included) is not there meanwhile. The screen is the game's state, not a saved mark: when a flow comes
  * back at 21:00 or later it shows again with what is left. Taps are held as it appears and when its buttons change (the second
@@ -94,8 +94,8 @@ export function NightLeaving({ cityId, buttons, recap, sns = null, reduceMotion,
   reduceMotion: boolean;
   onEnd: () => void;
 }) {
-  // 「ホテルで休みました。」 stays until a tap anywhere or Enter, Space or Esc (2026-11-15 user decision: it used to fade by itself
-  // after 2 s while the player was still reading today's route).
+  // 「ホテルで休みました。」 stays until a tap anywhere or Enter, Space or Esc (2026-11-15 user decision: fading by itself
+  // after 2 s, it would go while the player is still reading today's route).
   const { reduced, announced, end } = useNightCard({ reduceMotion, ms: null, reducedMs: null, onEnd });
   // The night's rest from this screen: the same sound as the card of a rest the game took by itself (NightRest).
   useEffect(() => playSe("night_rest"), []);
@@ -127,7 +127,7 @@ function NightLayout({ rootRef, cityId, line, recap, sns = null, onOpenSns, butt
       <h1 className="night-screen-line" tabIndex={-1}>{line}</h1>
       <div className="night-screen-actions">
         {buttons.map((button) => <button key={button.kind} type="button" data-testid={`night-action-${button.kind}`}
-          className={button.kind === "rest" ? "night-screen-rest" : "secondary"} onClick={() => onPress?.(button.kind)}>{button.label}</button>)}
+          className={button.kind === "rest" ? "night-screen-rest" : "secondary is-on-dark"} onClick={() => onPress?.(button.kind)}>{button.label}</button>)}
         {/* Where the buttons were (their room stays): how the leaving ends. */}
       </div>
       {/* Under the buttons, so the night's actions stay in view on a short phone (the screen scrolls to the rest), and apart

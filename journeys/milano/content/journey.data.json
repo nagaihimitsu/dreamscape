@@ -157,7 +157,7 @@
       "assets": [
         {
           "id": "mi_milano_darsena_finale_photo",
-          "path": "assets/tourism/dates/darsena.webp",
+          "path": "assets/tourism/milano/dates/darsena.webp",
           "width": 1600,
           "height": 1200,
           "altJa": "ミラノのダルセナの水辺。岸辺の建物と、空や建物を映す水面が見える。",
@@ -170,7 +170,7 @@
         },
         {
           "id": "mi_milano_novecento_window_photo",
-          "path": "assets/tourism/dates/novecento.webp",
+          "path": "assets/tourism/milano/dates/novecento.webp",
           "width": 1600,
           "height": 1067,
           "altJa": "ミラノのノヴェチェント美術館フォンタナ室の窓から見るドゥオモ。手前にピアノがあり、ネオン作品そのものは写っていない。",
@@ -183,7 +183,7 @@
         },
         {
           "id": "mi_milano_last_supper_photo",
-          "path": "assets/tourism/last-supper.webp",
+          "path": "assets/tourism/milano/last-supper.webp",
           "width": 2560,
           "height": 1422,
           "altJa": "レオナルド・ダ・ヴィンチ『最後の晩餐』。中央のキリストを囲んで十二使徒が食卓につき、上には奥行きのある天井、下部中央には後世の出入口の跡が見える。",
@@ -196,7 +196,7 @@
         },
         {
           "id": "mi_milano_duomo_photo",
-          "path": "assets/tourism/duomo-milano.webp",
+          "path": "assets/tourism/milano/duomo-milano.webp",
           "width": 2560,
           "height": 2224,
           "altJa": "ミラノ大聖堂の正面。淡い大理石の壁、尖塔の上の人物像、中央の大窓と入口が、広場から見える。",
@@ -209,7 +209,7 @@
         },
         {
           "id": "mi_milano_galleria_photo",
-          "path": "assets/tourism/galleria-milano.webp",
+          "path": "assets/tourism/milano/galleria-milano.webp",
           "width": 2200,
           "height": 1641,
           "altJa": "ガッレリア・ヴィットーリオ・エマヌエーレ2世の内部。鉄の線で区切られたガラス屋根の下を通路が伸び、両側に店舗やカフェの席が並ぶ。",
@@ -222,7 +222,7 @@
         },
         {
           "id": "mi_milano_castello_courtyard_photo",
-          "path": "assets/tourism/castello-sforzesco.webp",
+          "path": "assets/tourism/milano/castello-sforzesco.webp",
           "width": 2400,
           "height": 1539,
           "altJa": "スフォルツェスコ城の主中庭。煉瓦の高い壁とボーナ・ディ・サヴォイアの塔に囲まれ、人々が歩いている。",
@@ -235,7 +235,7 @@
         },
         {
           "id": "mi_milano_la_scala_date_photo",
-          "path": "assets/tourism/dates/la_scala.webp",
+          "path": "assets/tourism/milano/dates/la_scala.webp",
           "width": 1600,
           "height": 1025,
           "altJa": "スカラ座の歴史ある建物の外観",
@@ -248,7 +248,7 @@
         },
         {
           "id": "mi_milano_navigli_date_photo",
-          "path": "assets/tourism/dates/navigli.webp",
+          "path": "assets/tourism/milano/dates/navigli.webp",
           "width": 1600,
           "height": 1066,
           "altJa": "夕暮れのナヴィリオ・グランデと運河沿いの街並み",
@@ -261,7 +261,7 @@
         },
         {
           "id": "mi_milano_san_satiro_date_photo",
-          "path": "assets/tourism/dates/san_satiro.webp",
+          "path": "assets/tourism/milano/dates/san_satiro.webp",
           "width": 1600,
           "height": 1066,
           "altJa": "サン・サティロ教会内部のブラマンテによる遠近法の偽後陣",
@@ -274,7 +274,7 @@
         },
         {
           "id": "mi_milano_navigli_night_date_photo",
-          "path": "assets/tourism/dates/navigli_night.webp",
+          "path": "assets/tourism/milano/dates/navigli_night.webp",
           "width": 1600,
           "height": 911,
           "altJa": "夜のナヴィリオ・グランデの運河と灯り",
@@ -287,7 +287,7 @@
         },
         {
           "id": "mi_milano_brera_date_photo",
-          "path": "assets/tourism/dates/brera.webp",
+          "path": "assets/tourism/milano/dates/brera.webp",
           "width": 1242,
           "height": 1600,
           "altJa": "ブレラ絵画館に展示されたフランチェスコ・アイエツ《接吻》",
@@ -300,7 +300,7 @@
         },
         {
           "id": "mi_milano_roastery_exterior_date_photo",
-          "path": "assets/tourism/dates/palazzo_broggi.webp",
+          "path": "assets/tourism/milano/dates/palazzo_broggi.webp",
           "width": 1600,
           "height": 1200,
           "altJa": "ロースタリーが入るパラッツォ・ブロッジの外観。店内ではありません。",
@@ -313,7 +313,7 @@
         },
         {
           "id": "mi_milano_brera_courtyard_case_photo",
-          "path": "assets/tourism/brera-courtyard.webp",
+          "path": "assets/tourism/milano/brera-courtyard.webp",
           "width": 1920,
           "height": 1440,
           "altJa": "ブレラ宮殿の中庭。回廊と柱、中央に白い像が見える。カメリーノの祭壇画は写っていない。",

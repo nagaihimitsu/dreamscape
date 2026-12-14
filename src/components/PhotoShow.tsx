@@ -9,7 +9,7 @@ import { printPlace } from "./photo-place";
 import "./photo-show.css";
 import { served } from "./served";
 
-// A line's `# photo:` shown on the scene (2026-11-12; the default since 2026-11-25, `# photo_show: small` keeps it to the
+// A line's `# photo:` shown on the scene (the default; `# photo_show: small` keeps it to the
 // small card): the picture on its pane of glass, smaller than the scene (2026-11-28 user decision: the photo goes with
 // the line, as a part of the words, not a turn of its own before them), right above the dialogue window, while its line
 // is on screen; the line writes itself on and reads on as any other, and a tap anywhere reads on. A photo just put in
@@ -177,7 +177,7 @@ function PhotoPrint({ imageId, path, caption }: { imageId: string; path: string;
       window.removeEventListener("resize", measure);
     };
   }, [imageId]);
-  return <div ref={layer} className="photo-show-layer" data-testid="photo-show" data-taken={taken || undefined}>
+  return <div ref={layer} className="ds-show-layer" data-testid="photo-show" data-taken={taken || undefined}>
     <PrintBody ref={ref} path={path} caption={caption} stamp={stamp} />
     {taken && <span className="photo-show-flash" aria-hidden="true" />}
   </div>;
@@ -205,7 +205,7 @@ export type PrintFlight = { key: number; imageId: string; caption?: string; box:
 
 /**
  * The print of a photo just taken that has just gone with its line (GameApp), in the header's own layer over the screen: from where it was, it
- * shrinks and flies to where the album is, 「旅の記録」 (`toRecords`: the header shows it; 2026-11-29, also over a talk),
+ * shrinks and flies to where the album is, 「旅の記録」 (`toRecords`: the header shows it, also over a talk),
  * or else it fades where it was. Fading only under reduced motion (photo-show.css).
  */
 export function PhotoShowFlight({ flight, toRecords }: { flight: PrintFlight; toRecords: boolean }) {

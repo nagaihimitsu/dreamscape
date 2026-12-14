@@ -27,7 +27,7 @@ function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, onProce
   const landmark = landmarks.find((item) => item.id === landmarkId)!;
   const asset = tourismAssets.find((item) => item.id === landmark.imageAssetId)!;
   const clues = landmark.clueIds.map((id) => tourismClues.find((item) => item.id === id)!);
-  // The observation's photos (2026-11-30): the landmark's, then its observationImageAssetIds. The one shown is this visit's
+  // The observation's photos: the landmark's, then its observationImageAssetIds. The one shown is this visit's
   // (not saved; a visit opens on the first), and only the hotspots on it are marked.
   const photoIds = observationPhotoIds(landmark);
   const [photoAt, setPhotoAt] = useState({ landmarkId: landmark.id, index: 0 });
@@ -83,7 +83,7 @@ function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, onProce
   return (
     <>
       {photo.isPlaceholder && (
-        <p className="image-placeholder-note">
+        <p className="ds-note image-placeholder-note">
           {t("仮画像です。実物の細部を再現した資料ではありません。")}
         </p>
       )}
@@ -110,9 +110,9 @@ function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, onProce
           onSelect={(id) => selectClue(id, false)}
         />
         {/* On a phone held upright, a sheet over the lower part of the observation (tourism.css): its heading and
-            「説明を閉じる」 at its top, the explanation readable at once (2026-11-14, the phone UI audit). */}
+            「説明を閉じる」 at its top, the explanation readable at once. */}
         {selected && detailOpen && (
-          <article ref={detailRef} className="discovery-detail observation-detail" data-testid="discovery-detail" aria-live="polite">
+          <article ref={detailRef} className="ds-note discovery-detail observation-detail" data-testid="discovery-detail" aria-live="polite">
             <span className="sr-only">{t("手がかり帳に記録しました。")}</span>
             {/* Found by this observation just now, whatever a scene may also give (heard: false). */}
             <ClueDetails clue={selected} heard={false} action={
@@ -124,7 +124,7 @@ function LandmarkObservation({ game, landmarkId, onDiscover, onNotebook, onProce
         )}
         <details className="tourism-credits">
           <summary>{t("画像の出典と利用条件")}</summary>
-          {/* The photo shown (2026-11-30: one of the observation's photos). */}
+          {/* The photo shown (one of the observation's photos). */}
           <p>{photo.creditJa}</p>
           <p>{photo.modificationJa}</p>
           <p><a href={photo.sourceUrl} target="_blank" rel="noreferrer">{t("画像の出典")}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.licenseName}</a></p>

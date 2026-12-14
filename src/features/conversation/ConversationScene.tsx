@@ -25,9 +25,8 @@ import "./conversation-choices.css";
 
 // The parts of a conversation screen (useConversation runs its hooks): the scene with its picture, figures, window and
 // tools (ConversationScene), the line in the window (ConversationLine), the choices above it (ConversationChoices) and
-// the window's 「→」 (NextButton). A date, a guide, an arrival, an epilogue or a tour
-// leg, an encounter and a quiz's talk (with its questions and their explanations) are the whole scene; a quiz's
-// reasoning keeps a layout of its own (SceneScreen, battle.css).
+// the window's 「→」 (NextButton). A scene's talk (with a quiz's questions and their explanations) is the whole scene; a
+// quiz's reasoning keeps a layout of its own (SceneScreen, battle.css).
 
 /** The 「→」 that goes on at a part's end: its words for screen readers alone (2026-11-27 user decision: no words). */
 export function NextButton({ testId, label, disabled, onPress }: { testId: string; label: string; disabled?: boolean; onPress: () => void }) {
@@ -98,13 +97,13 @@ export type SceneStaging = Pick<StoryFrame, "weather" | "tint" | "recall" | "pho
 export type SceneRoot = { [attribute: `data-${string}`]: string | boolean | undefined; onClickCapture?: MouseEventHandler<HTMLDivElement> };
 
 /**
- * A conversation's scene (a date, a guide, an arrival, an epilogue or a tour leg, an encounter, a quiz's talk): its
+ * A conversation's scene: its
  * picture under the time of day's colour, what the line brings over it (SceneOverlays), its heading, who stands there
  * (StageCast), the window with the speaker's name band over it, the window's body (`children`) and the choices above it,
  * the talk's tools, the place of a mini-game's play (MiniGameSlot) and what lies over the whole scene (`over`).
  */
 export function ConversationScene({ talk, dress, className, testId, root, hasChoices, picture, minute, staging, atmosphere, itemOut,
-  itemsHeld = false, heading, pictureAlt, cast, plate, window: dialogue, choices, tools = true, over, children }: {
+  itemsHeld = false, heading, cast, plate, window: dialogue, choices, tools = true, over, children }: {
   talk: Conversation;
   /** The scene and the city whose outfits dress its figures (SceneDress). */
   dress: { sceneId?: string; cityId?: string };
@@ -124,8 +123,6 @@ export function ConversationScene({ talk, dress, className, testId, root, hasCho
   /** A title card over the scene holds the items the line shows (an arrival's). */
   itemsHeld?: boolean;
   heading?: ReactNode;
-  /** The picture's words for screen readers (a guide's landmark photo). */
-  pictureAlt?: string;
   /**
    * Who stands there: `shown` (the default; an encounter's quiz has no one), `opposite` when someone may stand opposite
    * her though no one does yet (the default: someone does), how she looks and how a figure opposite her does.
@@ -155,7 +152,6 @@ export function ConversationScene({ talk, dress, className, testId, root, hasCho
         <SceneOverlays weather={air?.weather} recall={staging?.recall} photo={staging?.photo} exhibit={staging?.exhibit} nameCut={talk.nameCut} itemShow={itemsHeld ? undefined : staging?.itemShow}
           aboveHeads={keepsAboveHeads(staging?.speaker)} quiet={!!staging?.quiet} itemOut={itemsHeld ? undefined : itemOut} />
         {heading}
-        {pictureAlt !== undefined && <span className="sr-only">{pictureAlt}</span>}
         {cast.shown !== false && <StageCast layerRef={talk.stageLayer} stage={talk.stage} focus={talk.focus} leaving={talk.leaving}
           opposite={cast.opposite ?? !!talk.stage.opposite} heroine={{ ...cast.heroine, stand: staging?.stand }} lookOf={cast.lookOf}
           reduceMotion={talk.reduceMotion} cueKey={talk.lineKey} />}

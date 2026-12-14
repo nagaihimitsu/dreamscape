@@ -5,6 +5,7 @@ import {
   stepPickCounted, stepPickEnding, stepPickRoutine, stepPickStanding, stepPickStretchAt,
   type StepPickEnding, type StepPickMood, type StepPickPushResult, type StepPickRecord, type StepPickTuning,
 } from "./engine";
+import "../engine.css";
 import "./engine.css";
 import { t } from "../../../i18n";
 
@@ -198,27 +199,27 @@ export function stepPickPlay<Params, Outcome extends string>(skin: StepPickSkin<
     };
     const Field = skin.Field;
     return (
-      <div className="mg-engine-step-pick">
-        <div className="mg-step-pick-field" aria-hidden="true">
+      <div className="mg-engine mg-engine-step-pick">
+        <div className="mg-engine-field mg-step-pick-field" aria-hidden="true">
           <Field params={params} available={available} still={still} seed={seed} cast={cast} names={names} art={art} sound={sound} vibrate={vibrate}
             tuning={tuning} view={view} frames={frames} />
         </div>
-        <div className="mg-step-pick-controls" data-minigame-controls>
-          {auto === null && <p className="mg-step-pick-hint">{live && !canTake && skin.takeClosedJa ? skin.takeClosedJa : skin.hintJa}</p>}
-          {auto !== null ? <p className="mg-step-pick-auto">{skin.autoJa}</p> : (
+        <div className="mg-engine-controls mg-step-pick-controls" data-minigame-controls>
+          {auto === null && <p className="mg-engine-hint mg-step-pick-hint">{live && !canTake && skin.takeClosedJa ? skin.takeClosedJa : skin.hintJa}</p>}
+          {auto !== null ? <p className="mg-engine-auto mg-step-pick-auto">{skin.autoJa}</p> : (
             <div className="mg-step-pick-buttons">
               {/* The push button first (the focus starts there; Tab goes on to the take and the leave button). */}
-              <button type="button" className="primary mg-step-pick-push" data-testid="minigame-action" data-minigame-primary
+              <button type="button" className="primary is-on-scene mg-step-pick-push" data-testid="minigame-action" data-minigame-primary
                 aria-disabled={!live || undefined} aria-describedby={`${hintId}-push`}
                 onClick={(event) => { if (live) push(clock.at(event.timeStamp)); }}>{skin.pushJa}</button>
-              <button ref={takeButton} type="button" className="primary mg-step-pick-take" data-testid="minigame-take"
+              <button ref={takeButton} type="button" className="primary is-on-scene mg-step-pick-take" data-testid="minigame-take"
                 aria-disabled={!canTake || undefined} aria-describedby={`${hintId}-take`}
                 aria-label={detail ? t("{label}（{detail}）", { label: skin.takeJa, detail }) : undefined}
                 onClick={(event) => onTake(event.timeStamp)}>
                 <span>{skin.takeJa}</span>
                 {detail && <small className="mg-step-pick-take-detail">{detail}</small>}
               </button>
-              <button type="button" className="secondary mg-step-pick-leave" data-testid="minigame-leave"
+              <button type="button" className="secondary is-on-scene mg-step-pick-leave" data-testid="minigame-leave"
                 aria-disabled={!live || undefined} aria-describedby={`${hintId}-leave`}
                 onClick={(event) => { if (live) finish("leave", clock.at(event.timeStamp)); }}>{skin.leaveJa}</button>
               <span id={`${hintId}-push`} className="sr-only">{skin.pushHintJa}</span>

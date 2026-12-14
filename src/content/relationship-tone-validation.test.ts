@@ -5,11 +5,7 @@ import { validateRelationshipToneSource } from "../../scripts/ink-validation";
 const header = `VAR player_name = ""
 VAR heroine_name = ""
 VAR romance_result = "neutral"
-VAR affection_delta = 0
-VAR trust_delta = 0
-VAR spark_delta = 0
 VAR relationship_tone = "reserved"
-VAR relationship_tone_before = "reserved"
 VAR relationship_tone_after = "reserved"
 `;
 const choices = ["a", "b", "c"].map((id) => `* [選択${id} # option: ${id}]

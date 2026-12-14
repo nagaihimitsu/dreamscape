@@ -1,18 +1,16 @@
 import { Story } from "inkjs";
 import { SimpleJson } from "inkjs/engine/SimpleJson";
 import { z } from "zod";
-import { presentation, scenes, stories, tagContext } from "../content";
+import { scenes, stories, tagContext } from "../content";
 import { knotOf, storyFileOf } from "../content/story-address";
 import { fnvHash } from "../content/fingerprint";
+import { contentId } from "../content/content-id";
 import {
   CUTIN_KINDS, ITEM_ID, LEAVE_WHO, LETTER_KINDS, LINE_PAUSE_MS, parseStoryTags, PHONE_SIDES, PHOTO_SHOWS, QUIET_SPANS, SCENE_SHAKE_SIZES, STAND_POSITIONS, STORY_CALLS,
   TOGETHER_MAX, WEATHER_KINDS, type StoryCall,
 } from "../content/tags";
 import { readStoryFrame, STACK_MAX, storyChoicesOf, type FrameSticky, type Speaker, type StoryStep } from "./frame-reader";
 import { DEFAULT_BACKGROUND_ID } from "../content/default-background";
-import { bindMemoryReader } from "./memory";
-import { bindItemReader, type ItemStatus } from "./items";
-import { encounters } from "../content/encounters";
 import { REACTION_MARKS } from "../content/dialogue-reactions";
 import { ALBUM_IMAGE_ID } from "../content/album-images";
 import { TERM_ID } from "../content/glossary";
@@ -27,7 +25,7 @@ import { playerLatinName } from "../domain/name-romaji";
 export type { Speaker, StoryFrame } from "./frame-reader";
 import type { StoryFrame } from "./frame-reader";
 const speakerSchema = z.enum(["narrator", "heroine", "player", "enemy", "person"]);
-const imageIdSchema = z.string().regex(/^[a-z][a-z0-9_]*$/u);
+const imageIdSchema = contentId;
 /** A line's album image (`# photo:`, `# recall:`): its file name, which may start with a digit (src/content/album-images.ts). */
 const albumImageIdSchema = z.string().regex(ALBUM_IMAGE_ID);
 export const storyFrameSchema = z
@@ -35,7 +33,7 @@ export const storyFrameSchema = z
     text: z.string(),
     japanese: z.string().min(1).optional(),
     speaker: speakerSchema,
-    speakerPersonId: z.string().regex(/^[a-z][a-z0-9_]*$/u).optional(),
+    speakerPersonId: contentId.optional(),
     background: z.string(),
     emotion: z.string(),
     emotionExplicit: z.literal(true).optional(),
@@ -48,7 +46,7 @@ export const storyFrameSchema = z
       shake: z.literal(true).optional(),
       sceneShake: z.enum(SCENE_SHAKE_SIZES).optional(),
       large: z.literal(true).optional(),
-      // `# em:` and `# em_shake:` (2026-11-13): the words of the line shown emphasised and trembling.
+      // `# em:` and `# em_shake:`: the words of the line shown emphasised and trembling.
       em: z.string().min(1).optional(),
       emShake: z.string().min(1).optional(),
     }).strict().optional(),
@@ -58,19 +56,19 @@ export const storyFrameSchema = z
       show: z.enum(PHOTO_SHOWS).optional(),
     }).strict().optional(),
     localWordIds: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/u)).min(1).optional(),
-    // `# term:` (旅の図鑑, 2026-11-13): the terms the line names first.
+    // `# term:` (旅の図鑑): the terms the line names first.
     termIds: z.array(z.string().regex(TERM_ID)).min(1).optional(),
-    // `# exhibit:` with its `# exhibit_focus:` (旅の展示室, 2026-12-13): the exhibit the line shows above the window.
+    // `# exhibit:` with its `# exhibit_focus:` (旅の展示室): the exhibit the line shows above the window.
     exhibit: z.object({ id: z.string().regex(EXHIBIT_ID), focus: exhibitFocusSchema.optional() }).strict().optional(),
-    // `# mention: off` (2026-11-28): no tab of a known term or word the line's text names.
+    // `# mention: off`: no tab of a known term or word the line's text names.
     mentionOff: z.literal(true).optional(),
     // The scene tags (frame-reader.ts stageFrame): presentation only.
     recall: albumImageIdSchema.optional(),
-    // The line before recalled the same picture (2026-11-16): it stays up, no new sound.
+    // The line before recalled the same picture: it stays up, no new sound.
     recallKept: z.literal(true).optional(),
-    // `# remembered` (2026-11-16): the line is its speaker's earlier words, heard again.
+    // `# remembered`: the line is its speaker's earlier words, heard again.
     remembered: z.literal(true).optional(),
-    // `# unnamed` (2026-11-27): the speaking person has not given their name yet (the plate shows their call).
+    // `# unnamed`: the speaking person has not given their name yet (the plate shows their call).
     unnamed: z.literal(true).optional(),
     phone: z.object({
       side: z.enum(PHONE_SIDES),
@@ -78,7 +76,7 @@ export const storyFrameSchema = z
     }).strict().optional(),
     letter: z.object({
       kind: z.enum(LETTER_KINDS),
-      // A line's `# translation:` (2026-11-15): the Japanese under its English; an earlier line with one keeps it.
+      // A line's `# translation:`: the Japanese under its English; an earlier line with one keeps it.
       translationJa: z.string().min(1).optional(),
       earlier: z.array(z.union([z.string().min(1), z.object({ text: z.string().min(1), translationJa: z.string().min(1) }).strict()]))
         .min(1).max(STACK_MAX).optional(),
@@ -88,18 +86,18 @@ export const storyFrameSchema = z
     cutin: z.enum(CUTIN_KINDS).optional(),
     // `# introduce:` (docs/17 stage 2c): the person the line introduces.
     introduce: imageIdSchema.optional(),
-    // `# leave:` (2026-11-13): who goes off the scene's stage at the line, as written (heroine, enemy or a person's ID).
+    // `# leave:`: who goes off the scene's stage at the line, as written (heroine, enemy or a person's ID).
     leave: z.array(imageIdSchema).min(1).optional(),
-    // `# together:` (2026-11-15, three 2026-11-20): the two or three who stand opposite the heroine from the line, as written (enemy or a person's ID).
+    // `# together:`: the two or three who stand opposite the heroine from the line, as written (enemy or a person's ID).
     together: z.array(imageIdSchema).min(2).max(TOGETHER_MAX).optional(),
     voiceId: z.string().regex(VOICE_ID).optional(),
     seId: z.string().regex(SOUND_ID).optional(),
     // `# bgm:` (a track's ID or `stop`), kept to the scene's end (frame-reader.ts); a frame saved without it has the scene's usual track.
     bgm: z.string().regex(SOUND_ID).optional(),
-    // The scene's atmosphere (2026-11-13; presentation only): a line's item card, and the weather, the tint switched off
+    // The scene's atmosphere (presentation only): a line's item card, and the weather, the tint switched off
     // and the ambience kept to the scene's end like `# bgm:` (frame-reader.ts).
     itemShow: z.string().regex(ITEM_ID).optional(),
-    // `# item_out:` (2026-11-15; presentation only): the item taken out on the line, and the shown line it reads.
+    // `# item_out:` (presentation only): the item taken out on the line, and the shown line it reads.
     itemOut: z.object({ itemId: z.string().regex(ITEM_ID), line: z.number().int().min(1).optional() }).strict().optional(),
     weather: z.enum(WEATHER_KINDS).optional(),
     tint: z.literal("off").optional(),
@@ -121,7 +119,7 @@ export const storyFrameSchema = z
           .object({
             index: z.number().int().nonnegative(),
             text: z.string().min(1),
-            optionId: z.string().regex(/^[a-z][a-z0-9_]*$/u).optional(),
+            optionId: contentId.optional(),
             call: z.enum(STORY_CALLS).optional(),
           })
           .strict(),
@@ -154,7 +152,7 @@ const noConditions: StoryConditionReader = (text) => { throw new Error(`この�
 
 /**
  * A story file's compiled JSON as Ink reads it (its own reader, which keeps a whole-number float such as 1.0 a float),
- * read once per file: every step of a scene builds its story from it again (2026-11-29: reading the text was most of a
+ * read once per file: every step of a scene builds its story from it again (reading the text would be most of a
  * tap's work on a slow phone). Ink builds its runtime from the object without changing it.
  */
 const readStories = new Map<string, { text: string; read: Record<string, unknown> }>();
@@ -169,12 +167,9 @@ function compiledStory(file: string): Record<string, unknown> {
   return read;
 }
 
-function runtime(address: string, saved?: string, memoryIds: readonly string[] = [], inventory: Readonly<Record<string, ItemStatus>> = {},
-  conditions: StoryConditionReader = noConditions): Story {
+function runtime(address: string, saved?: string, conditions: StoryConditionReader = noConditions): Story {
   const story = new Story(compiledStory(storyFileOf(address) ?? ""));
-  bindMemoryReader(story, memoryIds, Object.keys(presentation.memories));
-  bindItemReader(story, inventory, encounters.items.map((item) => item.id));
-  // Read-only and the same for the same state, so Ink may read it ahead (like has_memory).
+  // Read-only and the same for the same state, so Ink may read it ahead.
   story.BindExternalFunction("cond", (text: unknown) => {
     if (typeof text !== "string") throw new Error("条件の書き方が正しくありません。");
     return conditions(text);
@@ -218,14 +213,12 @@ export function beginStory(
   storyId: string,
   names: StoryNames,
   variables: Record<string, string | number | boolean> = {},
-  memoryIds: readonly string[] = [],
-  inventory: Readonly<Record<string, ItemStatus>> = {},
   initialBackground = DEFAULT_BACKGROUND_ID,
   conditions?: StoryConditionReader,
   /** Say whether the first line came from inside this knot (a flow battle's claim). */
   originKnot?: string,
 ): StoryStep {
-  const story = runtime(storyId, undefined, memoryIds, inventory, conditions);
+  const story = runtime(storyId, undefined, conditions);
   const { player_name, heroine_name, player_name_latin } = nameVariables(names);
   story.variablesState.$("player_name", player_name);
   story.variablesState.$("heroine_name", heroine_name);
@@ -240,13 +233,11 @@ export function continueStory(
   storyId: string,
   saved: string,
   previous: StoryFrame,
-  memoryIds: readonly string[] = [],
   optionalVariables: Record<string, string | number | boolean> = {},
-  inventory: Readonly<Record<string, ItemStatus>> = {},
   conditions?: StoryConditionReader,
   originKnot?: string,
 ): StoryStep {
-  const story = runtime(storyId, saved, memoryIds, inventory, conditions);
+  const story = runtime(storyId, saved, conditions);
   setOptionalVariables(story, optionalVariables);
   if (!story.canContinue) throw new Error("会話を進められません。");
   return readFrame(story, previous, [], undefined, originKnot);
@@ -274,7 +265,7 @@ function readAhead(story: Story, previous: StoryFrame, count: number, lines: Sto
 }
 
 /**
- * The lines a saved story is about to show (2026-11-13, the background loading of their pictures and voices:
+ * The lines a saved story is about to show (for the background loading of their pictures and voices:
  * src/media/preload-ahead.ts), read on throwaway copies of it, so the story, its save and the game are not changed (each
  * step of the game reads a fresh copy of the saved state in the same way). From the line on screen (`previous`, with its
  * saved state `saved`): the next `reach.lines` lines up to a choice or the end; where they stop at choices (or the line on
@@ -282,17 +273,17 @@ function readAhead(story: Story, previous: StoryFrame, count: number, lines: Sto
  * battle's call, which the game takes itself, is not). The effects of the lines and choices are not applied: a line that
  * depends on them may differ from what the game shows. Never throws: a story that cannot be read ahead gives what was read.
  */
-export function peekStory(storyId: string, saved: string, previous: StoryFrame, memoryIds: readonly string[],
-  inventory: Readonly<Record<string, ItemStatus>>, conditions: StoryConditionReader | undefined, reach: PeekReach): StoryPeek {
+export function peekStory(storyId: string, saved: string, previous: StoryFrame, conditions: StoryConditionReader | undefined,
+  reach: PeekReach): StoryPeek {
   const peek: StoryPeek = { lines: [], choices: [] };
   try {
-    const story = runtime(storyId, saved, memoryIds, inventory, conditions);
+    const story = runtime(storyId, saved, conditions);
     if (!previous.choices.length) readAhead(story, previous, reach.lines, peek.lines);
     const last = peek.lines.at(-1) ?? previous;
     if (!last.choices.length || last.choices.some((choice) => choice.call) || story.canContinue) return peek;
     const atChoices = story.state.ToJson();
     for (const choice of last.choices.slice(0, reach.choices)) {
-      const branch = runtime(storyId, atChoices, memoryIds, inventory, conditions);
+      const branch = runtime(storyId, atChoices, conditions);
       const tags = branch.currentChoices.find((item) => item.index === choice.index)?.tags ?? [];
       branch.ChooseChoiceIndex(choice.index);
       const lines: StoryFrame[] = [];
@@ -319,10 +310,8 @@ export function selectStoryChoice(
   /** The frame the choice was made at; undefined starts a fresh one (a battle's call returns as a scene starts, stage 5). */
   previous: StoryFrame | undefined,
   index: number,
-  memoryIds: readonly string[] = [],
   variables: Record<string, string | number | boolean> = {},
   optionalVariables: Record<string, string | number | boolean> = {},
-  inventory: Readonly<Record<string, ItemStatus>> = {},
   /** Read on the state after the choice's effects, so the lines after the choice read the new values. */
   conditions?: StoryConditionReader,
   /** The background of a fresh frame (no `previous`). */
@@ -331,7 +320,7 @@ export function selectStoryChoice(
   /** The sticky parts of a fresh frame (no `previous`): `# bgm:`, `# weather:`, `# tint:` and `# ambience:` kept over a call. */
   initialSticky?: FrameSticky,
 ): StoryStep {
-  const story = runtime(storyId, saved, memoryIds, inventory, conditions);
+  const story = runtime(storyId, saved, conditions);
   for (const [name, value] of Object.entries(variables)) {
     if (!story.variablesState.GlobalVariableExistsWithName(name))
       throw new Error(`シナリオの変数が見つかりません: ${name}`);
@@ -353,10 +342,8 @@ export function readStoryKnotLines(
   address: string,
   variables: Record<string, string | number | boolean>,
   conditions?: StoryConditionReader,
-  memoryIds: readonly string[] = [],
-  inventory: Readonly<Record<string, ItemStatus>> = {},
 ): { text: string; speaker: Speaker }[] {
-  const story = runtime(address, undefined, memoryIds, inventory, conditions);
+  const story = runtime(address, undefined, conditions);
   for (const [name, value] of Object.entries(variables))
     if (story.variablesState.GlobalVariableExistsWithName(name)) story.variablesState.$(name, value);
   let ended = false;
@@ -403,10 +390,8 @@ export function validateStorySnapshot(
     choiceCount: number;
     variables?: Record<string, string | number | boolean>;
   },
-  memoryIds: readonly string[] = [],
-  inventory: Readonly<Record<string, ItemStatus>> = {},
 ): void {
-  const story = runtime(storyId, saved, memoryIds, inventory);
+  const story = runtime(storyId, saved);
   if (
     !tagContext.backgroundIds.includes(frame.background) ||
     !tagContext.emotionIds.includes(frame.emotion) ||

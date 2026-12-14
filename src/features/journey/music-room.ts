@@ -9,7 +9,7 @@ import { t } from "../../i18n";
 // from what the game and this device keep (no new saved data): the tracks of the places visited and the `# bgm:` of the
 // scenes completed, and, of those scenes' `# voice:` lines (content:build's index, scene-audio.json), only the ones this
 // device has read (read-skip's record, src/components/read-skip.ts), so the branch not taken is never shown. It opens once
-// the journey is over (a reward after clearing it, 2026-11-25; GameApp's isJourneyComplete). Pure: MusicRoom.tsx gives it the content and plays what is chosen through the game's own
+// the journey is over (a reward after clearing it; GameApp's isJourneyComplete). Pure: MusicRoom.tsx gives it the content and plays what is chosen through the game's own
 // players. Nothing here reads a relationship value.
 
 export { sceneCompleted, type RoomGame, type RoomScene } from "../../domain/scene-completed";
@@ -53,7 +53,6 @@ function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneName
   if ("arrive" in at) return t("{city}に着いた日", { city: names.city(at.arrive) });
   if ("hotel" in at) return t("{city}のホテルで", { city: names.city(cityId) });
   if ("trip" in at) return t("{city}の移動中に", { city: names.city(cityId) });
-  if ("ticket" in at) return t("{place}の窓口で", { place: names.place(cityId, at.ticket) });
   if ("shop" in at) return t("{city}の店で", { city: names.city(cityId) });
   if ("scene" in at) return t("「{scene}」で", { scene: names.scene(at.scene) });
   // At an observation (docs/17 stage 3a): where it is.

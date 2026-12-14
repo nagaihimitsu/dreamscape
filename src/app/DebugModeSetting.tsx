@@ -84,6 +84,7 @@ export function DebugModeSetting({ debugMode }: { debugMode: ReturnType<typeof u
             パスワード
             <input
               ref={field}
+              className="ds-field"
               type="text"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -97,7 +98,7 @@ export function DebugModeSetting({ debugMode }: { debugMode: ReturnType<typeof u
           {wrongAttempts > 0 && <p key={wrongAttempts} role="alert">パスワードが違います。</p>}
           <div className="debug-mode-actions">
             <button type="button" className="secondary" onClick={cancel}>やめる</button>
-            <button type="submit" className="primary" disabled={!password.trim()}>オンにする</button>
+            <button type="submit" className="primary is-compact" disabled={!password.trim()}>オンにする</button>
           </div>
         </form>
       ) : <button ref={start} type="button" className="secondary" onClick={ask}>Debugモードをオンにする</button>}

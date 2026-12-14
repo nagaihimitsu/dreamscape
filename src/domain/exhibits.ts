@@ -1,7 +1,7 @@
 import { exhibits as contentExhibits, type ListedExhibit } from "../content";
-import { getJourneyForCity } from "../content/journeys";
 import { lineOnScreen } from "./album";
 import type { GameState } from "./game-state-schema";
+import { journeyEntryIds } from "./glossary";
 
 // 旅の展示室 (2026-12-13 user decision): a line's `# exhibit:` puts the exhibit it shows in the save's 旅の展示室 the first time
 // the line is on screen in a game, as 旅の図鑑 takes a line's terms (glossary.ts). Pure rules: the game's action
@@ -19,9 +19,7 @@ export const metExhibits = (state: Pick<GameState, "exhibits">): readonly string
  */
 export function recordExhibits(state: GameState, exhibits: readonly Pick<ListedExhibit, "id" | "journeyId">[] = contentExhibits): GameState {
   const id = lineOnScreen(state)?.frame.exhibit?.id;
-  if (!id || metExhibits(state).includes(id)) return state;
-  const journeyId = getJourneyForCity(state.currentCityId)?.id;
-  if (!exhibits.some((exhibit) => exhibit.id === id && exhibit.journeyId === journeyId)) return state;
+  if (!id || metExhibits(state).includes(id) || !journeyEntryIds(state, exhibits).has(id)) return state;
   return { ...state, exhibits: [...metExhibits(state), id] };
 }
 
@@ -30,8 +28,8 @@ export function recordExhibits(state: GameState, exhibits: readonly Pick<ListedE
  * the save is not loaded and its data is kept (persistence loadGame).
  */
 export function validateExhibits(state: GameState, exhibits: readonly Pick<ListedExhibit, "id" | "journeyId">[] = contentExhibits): void {
-  const journeyId = getJourneyForCity(state.currentCityId)?.id;
+  const ofJourney = journeyEntryIds(state, exhibits);
   for (const id of metExhibits(state))
-    if (!exhibits.some((exhibit) => exhibit.id === id && exhibit.journeyId === journeyId))
+    if (!ofJourney.has(id))
       throw new Error("旅の展示室の展示の参照先が見つかりません。");
 }

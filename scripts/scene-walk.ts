@@ -11,8 +11,6 @@ import type { MiniGameUse } from "../src/minigames/uses";
 import type { SceneKind, StoryStateCatalog } from "../src/content/scene-schemas";
 import { sceneStageOf, stageAfter, stageExit, standsOnStage, stageLine, type Stage, type StageScene } from "../src/components/scene-stage";
 import type { Speaker } from "../src/story/frame-reader";
-import { bindItemReader } from "../src/story/items";
-import { bindMemoryReader } from "../src/story/memory";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
 import { condWalk } from "./scene-conditions";
 
@@ -64,8 +62,6 @@ export type SceneWalkInput = {
   headThen?: boolean;
   /** What the scene keeps back to pay when done (an inserted scene's `# on_done: money -X`). */
   done?: SceneDone;
-  itemIds: readonly string[];
-  memoryIds: readonly string[];
   /** Romance choice points: the knot whose choice points are counted (a date's own knot) and how many each path must meet (A14). */
   romanceChoices?: { knot: string; count: number };
   /**
@@ -94,7 +90,7 @@ function stopKey(choices: readonly Choice[]): string {
 const sameLeaf = (left: Leaf, right: Leaf) => JSON.stringify(left) === JSON.stringify(right);
 
 /**
- * A mini-game's choice set (`# minigame:`, 2026-11-13): one choice per outcome of the game, by option ID (the outcome, or
+ * A mini-game's choice set (`# minigame:`): one choice per outcome of the game, by option ID (the outcome, or
  * `<prefix>_<outcome>`), nothing else. The game ends on an outcome whatever the player has, so each outcome is always
  * choosable there (no `# requires:`, gift, use or payment that is not guaranteed there), or the game declares fallbacks for
  * it (definition `fallback`) that reach one that always is: the play then takes that one (docs/13 4.2). So at least one
@@ -154,7 +150,7 @@ function gatherStaging(staging: LineStaging, tags: StoryTags): void {
  * who does not stand there at the line (with the line's own comings: they may say the line they leave on). The cues are
  * the ones the screens read from the line's tags: her reaction (which brings her back after her `# leave:` in a scene
  * that has her from the start), the enemy's, and in a
- * bare `# scene` an emotion on the narration (hers) or on the enemy's line (theirs). A line's `# together:` (2026-11-15; three 2026-11-20) must
+ * bare `# scene` an emotion on the narration (hers) or on the enemy's line (theirs). A line's `# together:` must
  * name two or three people who stand there: it stops the build for a person without a figure, the enemy where the scene
  * has none for them, and two names of one figure (checkTogether).
  */
@@ -180,7 +176,7 @@ function walkStage(previous: Stage | undefined, line: { speaker: Speaker; person
 }
 
 /**
- * Throws when a line's `# together:` names someone who cannot stand opposite her in this scene (2026-11-15; the tag's form,
+ * Throws when a line's `# together:` names someone who cannot stand opposite her in this scene (the tag's form,
  * two or three different IDs of enemy or declared people, is parseStoryTags'): a person without a figure (characterId in
  * progression/story.json people), the enemy where the scene has no figure for `# speaker: enemy` (a scene without a
  * `# person:` with a figure), or two names of the same figure (a person's other name). Japanese first.
@@ -232,7 +228,7 @@ export function walkScene(walked: SceneWalkInput): number {
   for (const assignment of assignments) for (const result of profiled ? ["positive", "negative"] : [undefined]) for (const latin of latinValues) {
     type Path = { saved: string;
       /** The choice to take once `saved` is loaded, after setting `variables` (the step from a choice point's checkpoint is
-       * taken by the path's own story: building a story for the step alone doubled a walk's stories, 2026-11-30). */
+       * taken by the path's own story: building a story for the step alone would double a walk's stories). */
       choose?: { index: number; variables?: Record<string, string | number | boolean> };
       overrides: Record<string, boolean>; trueTexts: string[]; spent: string[]; thens: number; romance: number; speaker: Speaker;
       /** The scene's quizzes called so far, its score and whether it reached its reasoning stop. */
@@ -249,8 +245,6 @@ export function walkScene(walked: SceneWalkInput): number {
     const make = (overrides: Record<string, boolean>, trueTexts: string[]) => {
       const story = storyFrom(input.compiled);
       story.onError = (message) => { throw new Error(message); };
-      bindMemoryReader(story, [], input.memoryIds);
-      bindItemReader(story, {}, input.itemIds);
       story.BindExternalFunction("cond", (text: unknown) => {
         if (typeof text !== "string" || !Object.hasOwn(assignment, text)) throw new Error(`Unknown cond text: ${String(text)}`);
         const value = Object.hasOwn(overrides, text) ? overrides[text] : assignment[text];
@@ -411,8 +405,8 @@ export function walkScene(walked: SceneWalkInput): number {
         if (!option) return true;
         if (option.requires?.some((condition) => !requiredLeaves(condition).length || requiredLeaves(condition).some((leaf) => !guaranteed(leaf)))) return false;
         for (const item of [option.give?.item, option.use].filter((value): value is string => !!value)) if (!itemGuaranteed(item)) return false;
-        // An outfit is hidden once the party has it (choiceDisplay; a shop may sell it first): never sure (2026-11-30: a choice
-        // point of outfits alone counted as open, and with every outfit bought it showed no choice and could not go on).
+        // An outfit is hidden once the party has it (choiceDisplay; a shop may sell it first): never sure (else a choice
+        // point of outfits alone would count as open, and with every outfit bought it would show no choice and could not go on).
         if (option.outfit) return false;
         // The head's # when: and the path's true conds guarantee money (less what the path paid before); once a then: is decided
         // on the path (the head's or a choice's), or by this choice, what the then: keeps back may take it (2.3): only a choice
@@ -451,7 +445,7 @@ export function walkScene(walked: SceneWalkInput): number {
           overrides[`item ${item} ${option?.give?.item === item ? "gifted" : "used"}`] = true;
         }
         for (const flag of option?.set ?? []) overrides[`flag ${flag}`] = true;
-        // A clue the choice records (# clue:; 2026-11-18): a later cond("clue …") of the scene reads it as true.
+        // A clue the choice records (# clue:): a later cond("clue …") of the scene reads it as true.
         for (const id of option?.clues ?? []) overrides[`clue ${id}`] = true;
         visit({ ...path, saved: checkpoint, choose: { index: choice.index }, overrides, trueTexts, spent, thens: path.thens + (option?.then ? 1 : 0),
           autoChain: game && option && autoOptions.includes(option.id) ? [...path.autoChain, gameAt] : [],

@@ -27,8 +27,8 @@ import {
 /**
  * A catalog as the game holds it (src/content/game-catalogs.ts: the shared part's, with each opened journey's part added
  * in place), which content:build wrote as its schema gives it (scripts/game-forms.ts gameForm, which also makes sure that
- * checking it again would change nothing): the game reads it without checking it again (2026-11-29: on a slow phone those
- * checks were a large part of the start). Only its type comes from the schema.
+ * checking it again would change nothing): the game reads it without checking it again (on a slow phone those
+ * checks would be a large part of the start). Only its type comes from the schema.
  */
 const trusted = <S extends z.ZodType>(kind: string) => gameCatalog<z.output<S>>(kind);
 // English play shows no Japanese beside its English (2026-11-29 user decision): no Japanese words of a post (withoutJapaneseHelp).
@@ -52,7 +52,7 @@ export const localWords: readonly LocalWord[] = trusted<typeof localWordsCatalog
 /**
  * The scenes content:build listed (place files, today's encounter catalogs; scene-schemas.ts).
  * content:build checks the file against generatedScenesSchema as it writes it (scripts/content-outputs.ts), and the schema
- * fills nothing in: the game does not check it again (2026-11-29: the largest check of the title's start on a slow phone).
+ * fills nothing in: the game does not check it again (it would be the largest check of the title's start on a slow phone).
  */
 const generatedScenes = gameCatalog<GeneratedScenes>("scenes.json");
 export const scenes: readonly SceneEntry[] = generatedScenes.scenes;
@@ -63,7 +63,7 @@ export const landmarks = tourism.landmarks;
 export const tourismAssets = tourism.assets;
 export const tourismClues = tourism.clues;
 /**
- * The clues a scene gives (`# clue:`, `# on_done: clue`; 2026-11-18), read from the scene list each time (the unit tests
+ * The clues a scene gives (`# clue:`, `# on_done: clue`), read from the scene list each time (the unit tests
  * add scenes to it): the save check accepts them without a scene that opens their observation, and 手がかり帳 shows them as heard.
  */
 export const sceneGivenClueIds = (): ReadonlySet<string> => sceneGivenClues(scenes);
@@ -96,6 +96,10 @@ export function getCityContent(cityId: string): CityContent {
   const content = cityContents[cityId];
   if (!content) throw new Error(`Unknown city: ${cityId}`);
   return content;
+}
+/** A city's Japanese name, or its ID when the city is not loaded. */
+export function cityNameJa(cityId: string): string {
+  return cityContents[cityId]?.city.nameJa ?? cityId;
 }
 /**
  * The background a city's scenes start with: the city's own story background
@@ -153,7 +157,7 @@ export const snsData: SnsData = { schemaVersion: 1, posts: [], images: [], photo
 /**
  * A journey's part as content:build writes it (scripts/content-outputs.ts journeyParts): its cities' travel,
  * its translations, album images and SNS in their schemas' form (scripts/game-forms.ts), read without checking them again
- * (2026-11-29: on a slow phone, checking インド・ゴールデントライアングル編's part took about 0.2 s as it arrived).
+ * (on a slow phone, checking インド・ゴールデントライアングル編's part takes about 0.2 s as it arrives).
  */
 type JourneyPart = {
   marker: string; journeyId: string; stories: Record<string, string>;
@@ -302,7 +306,7 @@ export const tagContext = {
   exhibitIds: [] as string[],
   /** The people a line's `# speaker: <person ID>` may name (progression/story.json people of the journeys loaded). */
   personIds: [] as string[],
-  /** The people a line's `# unnamed` may name: those with a call (callJa) until they give their name (2026-11-27). */
+  /** The people a line's `# unnamed` may name: those with a call (callJa) until they give their name. */
   calledPersonIds: [] as string[],
   /** The pictures a # minigame:'s art.<slot> may name (ID → served path). */
   miniGameArt: {} as Record<string, string>,

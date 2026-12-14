@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { conditionSchema } from "./condition-schemas";
 import { contentId as id } from "./content-id";
-import { servedFileId } from "./served-file";
+import { SERVED_FILE_ID, servedFileId } from "./served-file";
 import { japaneseText } from "./text-language";
 
-// SNS (旅の記録's 「SNS」, 2026-11-26 user decisions; authoring/SNS_PLAN.md): the posts content:build reads from each journey's
+// SNS (旅の記録's 「SNS」, 2026-11-26 user decisions; authoring/SNS_GUIDE.md): the posts content:build reads from each journey's
 // `cities/<city>/posts.ink` (scripts/sns-posts.ts) into src/content/generated/sns.json and each journey's part. A knot is one post, a stitch one
 // comment; they are never played as scenes. What has arrived, and the player's likes, are the save's (src/domain/sns.ts).
 // Light module (zod only): the runtime parses each journey part's SNS with it.
@@ -13,7 +13,7 @@ import { japaneseText } from "./text-language";
 export const SNS_IMAGE_FOLDER = "assets/sns";
 export const SNS_IMAGE_EXTENSIONS = ["webp", "png", "jpg", "jpeg"] as const;
 /** An SNS picture's ID: its file name without the extension (as an album image's). */
-export const SNS_IMAGE_ID = /^[a-z0-9_]+$/u;
+export const SNS_IMAGE_ID = SERVED_FILE_ID;
 
 /** The ID of a served path that names an SNS picture (`assets/sns/<ID>.<webp|png|jpg|jpeg>`, directly in the folder). */
 export function snsImageIdOf(assetPath: string): string | undefined {
@@ -57,7 +57,7 @@ export const snsLikeSchema = z.object({ personId: id, when: conditionSchema.opti
  * One post (a knot). `author`: `# post:`. `imageIds`: `# images:` (album images, or for a person also SNS pictures; the
  * heroine's show only the photos taken). `where`: `# where:` (a person's post only: a place of its city, or a name).
  * `when`: `# when:` and `# until:`. `line`: its one line. `likes`: `# likes:`. `comments`: its stitches, in order.
- * `past`: `# past: <いつ>` (2026-11-27): a person's post from before the two met (「去年の冬」), never delivered: it is read on
+ * `past`: `# past: <いつ>`: a person's post from before the two met (「去年の冬」), never delivered: it is read on
  * their page once they are met, always the same (no condition, no later comment, no heroine's word, no like of the player).
  */
 export const snsPostSchema = z.object({

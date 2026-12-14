@@ -1,4 +1,4 @@
-import { cityContents, getAlbumImage, getSnsImage, snsData, storyState } from "../../content";
+import { cityContents, cityNameJa, getAlbumImage, getSnsImage, snsData, storyState } from "../../content";
 import { pictureThumbPath } from "../../content/derived-images";
 import { getJourneyForCity } from "../../content/journeys";
 import { PLAYER_ICON } from "../../content/code-images";
@@ -14,7 +14,7 @@ import { withNames } from "../romance/names";
 import { placeDisplayName } from "./travel-labels";
 import { t } from "../../i18n";
 
-// What the SNS's screens read (2026-11-26 user decisions; authoring/SNS_PLAN.md 「画面」): pure readers of the save's SNS
+// What the SNS's screens read (2026-11-26 user decisions; authoring/SNS_GUIDE.md 「画面」): pure readers of the save's SNS
 // record (src/domain/sns.ts) and the content, the names set filled in. The timeline (snsTimeline), the people met
 // (snsMetPeople), a person's page (snsPersonPage), the heroine's page (snsHeroinePage) and what came on a night
 // (snsNightArrivals). What is new to the player (the dots) is the screen's own memory of the tab: each post and comment
@@ -35,9 +35,9 @@ export type SnsPhotoView = { imageId: string; path?: string; thumbPath?: string;
 /** A comment as shown: its writer, its lines (the comment, then the replies) and the night it came (none on a past post). */
 export type SnsCommentView = { id: string; writer: SnsFace; lines: (SnsText & { speaker: SnsFace })[]; arrived?: SnsNight };
 /**
- * A post as shown. `likers`: the faces of those who like it (postLikers), the protagonist's first while the player likes it
- * (2026-11-30); `liked`: the player likes it. `arrived`: the night
- * it came; a past post (`# past:`, 2026-11-27) has none but `pastJa`, when it was posted (「去年の冬」), and no player's like.
+ * A post as shown. `likers`: the faces of those who like it (postLikers), the protagonist's first while the player likes it;
+ * `liked`: the player likes it. `arrived`: the night
+ * it came; a past post (`# past:`) has none but `pastJa`, when it was posted (「去年の冬」), and no player's like.
  */
 export type SnsPostView = {
   id: string; author: SnsFace; photos: SnsPhotoView[]; line: SnsText; comments: SnsCommentView[]; likers: SnsFace[]; liked: boolean;
@@ -51,7 +51,6 @@ export type SnsPostView = {
  */
 export type SnsDay = { cityId: string; cityNameJa: string; day: number; met: SnsFace[]; heroine: SnsPostView[]; posts: SnsPostView[] };
 
-const cityName = (cityId: string) => cityContents[cityId]?.city.nameJa ?? cityId;
 const journeyOf = (game: Pick<GameState, "currentCityId">) => getJourneyForCity(game.currentCityId)?.id ?? "";
 
 /** The face of the heroine or a person on the SNS (the heroine's outfit: progression/story.json `heroineSns`). */
@@ -129,7 +128,7 @@ export function snsPostView(game: Readonly<GameState>, postId: string): SnsPostV
 
 /** A post's own page's heading: its night (「デリー · 2日目」), or for a past post its writer and when (「モヌ · 去年の冬」). */
 export function snsPostPageTitle(view: Pick<SnsPostView, "arrived" | "pastJa" | "author">): string {
-  if (view.arrived) return t("{city} · {day}日目", { city: cityName(view.arrived.cityId), day: view.arrived.day });
+  if (view.arrived) return t("{city} · {day}日目", { city: cityNameJa(view.arrived.cityId), day: view.arrived.day });
   return view.pastJa ? `${view.author.nameJa} · ${view.pastJa}` : view.author.nameJa;
 }
 
@@ -149,7 +148,7 @@ export function snsTimeline(game: Readonly<GameState>): SnsDay[] {
     if (!view) continue;
     let day = days.find((item) => sameNight(item, record));
     if (!day) {
-      day = { cityId: record.cityId, cityNameJa: cityName(record.cityId), day: record.day, met: metOn(game, record), heroine: [], posts: [] };
+      day = { cityId: record.cityId, cityNameJa: cityNameJa(record.cityId), day: record.day, met: metOn(game, record), heroine: [], posts: [] };
       days.push(day);
     }
     if (view.author.id === SNS_HEROINE) day.heroine.push(view);
@@ -170,7 +169,7 @@ export function snsMetPeople(game: Readonly<GameState>): { cityId: string; cityN
     .sort((a, b) => cities.indexOf(a.cityId) - cities.indexOf(b.cityId));
   for (const entry of met) {
     let group = groups.find((item) => item.cityId === entry.cityId);
-    if (!group) groups.push(group = { cityId: entry.cityId, cityNameJa: cityName(entry.cityId), people: [] });
+    if (!group) groups.push(group = { cityId: entry.cityId, cityNameJa: cityNameJa(entry.cityId), people: [] });
     const intro = storyState.people.find((person) => person.id === entry.id)?.sns?.introJa?.[0];
     group.people.push({ ...snsFace(game, entry.id), ...(intro ? { introFirstJa: withNames(intro, game) } : {}) });
   }
@@ -207,7 +206,7 @@ export function snsPersonPage(game: Readonly<GameState>, personId: string): SnsP
     introJa: (person.sns?.introJa ?? []).map((line) => withNames(line, game)),
     note: {
       ...(person.titleJa ? { titleJa: withNames(person.titleJa, game) } : {}),
-      ...(time ? { met: { cityNameJa: cityName(time.cityId), day: time.day,
+      ...(time ? { met: { cityNameJa: cityNameJa(time.cityId), day: time.day,
         ...(placeName(game, time.cityId, time.placeId) ? { placeNameJa: placeName(game, time.cityId, time.placeId) } : {}) } } : {}),
     },
     photos: [...views.filter((view) => view.author.id === personId).reverse(),
@@ -248,12 +247,12 @@ export function snsNightArrivals(game: Readonly<GameState>, night: Pick<SnsNight
   return { posts, comments, faces };
 }
 
-/** Whether the journey has an SNS: some post written for it (without, 旅の記録 shows 「写真」 alone; 2026-11-26). */
+/** Whether the journey has an SNS: some post written for it (without, 旅の記録 shows 「写真」 alone). */
 export const journeyHasSns = (game: Pick<GameState, "currentCityId">): boolean =>
   snsData.posts.some((post) => post.journeyId === journeyOf(game));
 
 /**
- * The night screen's SNS card (2026-11-27): the faces of who wrote tonight (snsNightArrivals; the heroine's own only when
+ * The night screen's SNS card: the faces of who wrote tonight (snsNightArrivals; the heroine's own only when
  * nothing else came), its words and the first of
  * what came, the post it opens. 「SNS にコメントが届きました」 and the first comment when a comment came, else 「SNS に新しい
  * 投稿があります」 and the first post's line. Null for a quiet night. No count (the faces say that some came).

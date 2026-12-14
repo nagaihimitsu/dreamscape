@@ -104,8 +104,8 @@ describe("place files", () => {
     // Stage 4 opens the other moments of 2.3 and their positions; a position a moment lacks stops (A2). Tour stages 2b, 3: a tour's step.
     expect(head("# at: hotel\n# at: hotel x_hotel\n# priority: -1\n")).toMatchObject({ at: [{ hotel: "any" }, { hotel: "x_hotel" }] });
     expect(head("# at: trip walk from x_a to x_b\n# priority: -1\n")).toMatchObject({ at: [{ trip: "walk", from: "x_a", to: "x_b" }] });
-    expect(head("# at: arrive x\n# at: scene smp_x_finale\n# at: depart x\n# at: ticket x_gate\n# priority: -1\n")?.at)
-      .toEqual([{ arrive: "x" }, { scene: "smp_x_finale" }, { depart: "x" }, { ticket: "x_gate" }]);
+    expect(head("# at: arrive x\n# at: scene smp_x_finale\n# at: depart x\n# priority: -1\n")?.at)
+      .toEqual([{ arrive: "x" }, { scene: "smp_x_finale" }, { depart: "x" }]);
     // An arrival's scenes come before its city-name logo by a negative number, after it by a positive one (docs/17 stage 1-3).
     expect(head("# at: arrive x\n# priority: +1\n")).toMatchObject({ at: [{ arrive: "x" }], priority: 1 });
     expect(() => head("# at: arrive x\n# priority: after logo\n")).toThrow("# priority: takes a whole number (");

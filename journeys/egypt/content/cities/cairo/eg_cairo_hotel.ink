@@ -1080,7 +1080,7 @@ INCLUDE modules.ink
 川の上で、彼女は「少しだけ、待ってて」と言っていた。
 -> END
 
-// エピローグ。progression/journey.json のカイロのフィナーレの epilogueStoryId がこの knot を指す。読むと旅が終わる（宿の場所のファイルに置く決まり）。
+// エピローグ。カイロのフィナーレの場面（eg_cairo_giza_pyramids.ink）の頭の # then: がこの knot を指す。読むと旅が終わる（宿の場所のファイルに置く決まり）。
 // 推理クイズC（ナズレット・エル＝サンマンのファイル、epilogue の -1）の後の、同じ夜明け。場所は、ふもとの町のパン屋の前（DESIGN 6章「エピローグ」）。
 // ハーゼムの泣き笑い（「ばあちゃん、全部わかってて売らせたんだ」）、サイードの「明日の朝四時に来い」、ラシードが言い値どおりにパンを買う、
 // サラーハの「返済の予定：毎朝のパンの売り上げから」と最初の一枚。すり替えの朝の主人公の受け方（フラグ3つ）で、ハーゼムの一言が変わる。
@@ -1257,7 +1257,7 @@ title: 光の朝を
 description: カイロの宿の屋上で。毎朝のパンを一枚ずつ持って、たとえ話をやめた彼女が、声で言った返事。
 :::
 
-// 彼女の返事（kind: answer。needsDeferred）。告白のデート（ナイルのファルーカ、eg_cairo_nile_felucca.ink の eg_cairo_date_confession）で
+// 彼女の返事（# confession: answer。頭の # when: deferred）。告白のデート（ナイルのファルーカ、eg_cairo_nile_felucca.ink の eg_cairo_date_confession）で
 // 「少しだけ、待ってて」と言われ、宿で一度眠った朝から（eg_cairo_answer_ready）、昼のうち。場所は宿の屋上。
 // 返事は、場面を始めたときの関係の状態で決まる（confession_result：accepted か rejected。もう一度の保留にはならない）。乱数で決めない。
 // 川の上では舟のたとえ話で言いかけてやめた。ここでは、たとえ話をやめて、声で言う。

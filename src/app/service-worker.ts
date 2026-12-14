@@ -5,7 +5,7 @@ import { browserTakeover, takeOver } from "./worker-takeover";
  * Registers the service worker (src/sw/service-worker.ts, built to `sw.js` beside index.html) once the page has loaded,
  * so it never competes with the page's own files: later visits then read the game's files from the browser
  * (src/sw/cache-rules.ts). Production builds only (src/main.tsx). Nothing of it shows to the player, except
- * 「オフラインで遊ぶ」 (2026-11-17), where the player may keep a journey on the device: with `offline` (the game's own
+ * 「オフラインで遊ぶ」, where the player may keep a journey on the device: with `offline` (the game's own
  * page, not Debug's), a device that keeps one then looks for a newer build of it (src/offline/offline-status.ts). A
  * page that came around the worker (a forced reload) on a device that keeps another build is loaded anew first. The
  * saves are in localStorage and never pass through the worker.

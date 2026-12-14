@@ -54,25 +54,23 @@ export function ChoiceList({ label, className, children }: { label: string; clas
 }
 
 /**
- * A conversation's choices, in any number (a date's replies, an encounter's and its quiz's, a guide's, an arrival's, an
- * epilogue's, a quiz's talk's): a row each (ChoiceRow). The choice point (`point`: a new one waits again) takes a press
+ * A conversation's choices, in any number (a scene's replies, a quiz's answers): a row each (ChoiceRow). The choice point (`point`: a new one waits again) takes a press
  * only a moment after it opens (`open`: the line it answers is shown; useChoiceGuard), and one press: `onChoose` says
  * whether the game took it, and one it refused leaves the choices as they were. A choice taken sounds ui_confirm and is
  * handed to `onTaken` (the words that leave the scene: the conversation's choice.leave; a quiz's answers do not leave).
  */
-export function Choices({ point, open, choices, label = t("選択肢"), onChoose, onTaken, testId }: {
+export function Choices({ point, open, choices, label = t("選択肢"), onChoose, onTaken }: {
   point: string;
   open: boolean;
   choices: readonly ChoiceView[];
   label?: string;
   onChoose: (index: number) => boolean;
   onTaken?: (text: string) => void;
-  testId?: string;
 }) {
   const guard = useChoiceGuard(point, open);
   return <ChoiceList label={label}>
     {choices.map((choice, ordinal) => <ChoiceRow key={choice.index} text={choice.text} price={choice.price} reason={choice.reason}
-      disabled={!guard.armed} testId={testId} mark={choiceMark(ordinal)} onPress={() => {
+      disabled={!guard.armed} mark={choiceMark(ordinal)} onPress={() => {
         guard.take(() => {
           if (!onChoose(choice.index)) return false;
           playSe("ui_confirm");

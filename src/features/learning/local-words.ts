@@ -3,9 +3,10 @@ import { cityContents, localWords as catalogWords, type LocalWord } from "../../
 import { LOCAL_WORDS_KEY, type StorageLike } from "../../persistence";
 import { openIdList, writeIdList } from "../../persistence/id-list";
 import { getJourneyForCity } from "../../content/journeys";
+import { CONTENT_ID_PATTERN } from "../../content/content-id";
 
 /**
- * The words of the country (2026-11-11 user decision; 英語ノートの「その国の言葉」 until 2026-11-20, then ≡メニュー's
+ * The words of the country (2026-11-11 user decision; ≡メニュー's
  * 「旅のことば」). A line's `# local_word: <id>` teaches
  * a word of learning/local-words.json when the line is shown in normal play; this device remembers it per journey
  * (LOCAL_WORDS_KEY: `{ "schemaVersion": 1, "ids": [...] }`, in the order learned), never the save. Learning a word again
@@ -13,8 +14,6 @@ import { getJourneyForCity } from "../../content/journeys";
  * and an unreadable stored record is never overwritten (AGENTS.md). Debug sessions pass their own memory storage, so
  * Debug never reads or writes the normal record. No score and no mastery.
  */
-
-const WORD_ID = /^[a-z][a-z0-9_]*$/u;
 
 /** The record after learning `ids`: the new ones added last, in their order; the same array when every one was known. */
 export function learnWords(learned: readonly string[], ids: readonly string[]): readonly string[] {
@@ -37,7 +36,7 @@ export type LearnedWords = { ids: readonly string[]; writable: boolean };
  * only (never written over the stored one).
  */
 export function openLearnedWords(storage: StorageLike): LearnedWords {
-  return openIdList(storage, LOCAL_WORDS_KEY, WORD_ID, true);
+  return openIdList(storage, LOCAL_WORDS_KEY, CONTENT_ID_PATTERN, true);
 }
 
 /**

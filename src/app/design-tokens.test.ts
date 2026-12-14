@@ -286,6 +286,10 @@ const partErrors = (css: string, path: string) => {
 /** The steps of a scale defined in styles.css: its custom properties with this prefix. */
 const stepsOf = (root: string, prefix: string) => [...new Set([...root.matchAll(new RegExp(`(${prefix}[\\w-]*)\\s*:`, "g"))].map(([, name]) => name))];
 
+/** A mini-game's own drawing (its skin.css): the shapes, shadows, sizes and moves of a picture keep their own; its frame
+ * (host.css, engines/*.css: the start card, the result card, the presses) is the screens' UI and keeps the rules. */
+const drawing = (path: string) => /^src\/minigames\/[\w-]+\/skin\.css$/.test(path);
+
 describe("the design's rules", () => {
   // Six patterns at most of each (2026-11-28 user decision), with 0, white and black.
   it("keeps each scale to six steps at most", () => {
@@ -299,7 +303,7 @@ describe("the design's rules", () => {
     expect(stepsOf(root, "--ds-edge")).toHaveLength(4);
     expect(stepsOf(root, "--ds-opacity-")).toHaveLength(4);
     expect(stepsOf(root, "--ds-gray-")).toHaveLength(6);
-    expect(stepsOf(root, "--ds-shadow")).toHaveLength(4);
+    expect(stepsOf(root, "--ds-shadow")).toHaveLength(3);
     expect(stepsOf(root, "--ds-press").filter((name) => !name.endsWith("-shadow"))).toHaveLength(3);
     expect(stepsOf(root, "--ds-icon")).toHaveLength(4);
     expect(stepsOf(root, "--ds-width")).toHaveLength(3);
@@ -441,13 +445,32 @@ describe("the design's rules", () => {
 
   it("finds the stylesheets", () => expect(STYLESHEETS.length).toBeGreaterThan(50));
 
+  // The shared parts (2026-12-12 user decision: one look for the same kind of thing): what styles.css's layer ds-parts
+  // draws is what docs/14 「共通の部品」 lists, so a part is never added, renamed or dropped in one place only.
+  it("draws in the layer ds-parts the shared parts that docs/14 lists, and no other", () => {
+    const css = read("src/app/styles.css");
+    const start = css.indexOf("@layer ds-parts {");
+    let end = start;
+    for (let depth = 0, at = css.indexOf("{", start); at < css.length; at++) {
+      if (css[at] === "{") depth++;
+      else if (css[at] === "}" && --depth === 0) { end = at; break; }
+    }
+    const classes = (text: string) => [...text.matchAll(/\.([a-z][\w-]*)/g)].map(([, name]) => name);
+    const drawn = new Set([...css.slice(start, end).matchAll(/([^{}]+)\{/g)].flatMap(([, selector]) => classes(selector)));
+    const doc = readFileSync(new URL("../../docs/14_DESIGN_RULES.md", import.meta.url), "utf8");
+    const section = doc.slice(doc.indexOf("## 共通の部品"), doc.indexOf("\n## ", doc.indexOf("## 共通の部品") + 1));
+    const listed = new Set([...section.matchAll(/`(\.[^`]+)`/g)].flatMap(([, code]) => classes(code)));
+    expect([...drawn].filter((name) => !listed.has(name))).toEqual([]);
+    expect([...listed].filter((name) => name.startsWith("ds-") && !drawn.has(name))).toEqual([]);
+  });
+
   for (const path of STYLESHEETS) {
     it(`${path} takes its type, room, edges, corners, shadows and layers from the rules`, () => {
       const css = read(path);
-      const wrong = typeErrors(css, path.startsWith("src/minigames/"));
+      const wrong = typeErrors(css, drawing(path));
       for (const [, name] of css.matchAll(/var\((--ds-[\w-]+)/g)) if (!defined.has(name)) wrong.push(`${name} (not defined in styles.css)`);
       wrong.push(...alphaErrors(css), ...mediaErrors(css));
-      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css, /scene-atmosphere\.css$|character-portrait\.css$/.test(path)), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css), ...partErrors(css, path));
+      if (!drawing(path)) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css, /scene-atmosphere\.css$|character-portrait\.css$/.test(path)), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css), ...partErrors(css, path));
       expect(wrong).toEqual([]);
     });
   }

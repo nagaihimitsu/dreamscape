@@ -284,7 +284,7 @@ function cardFace(game: GameState, card: RowCard, recommendedId: string | null |
   swipeable: boolean;
 } {
   const swipeable = takesSwipe(card);
-  // 「待機」's, the tour's and the shop's own photos when the city registers them (2026-11-25), else their marks on the plain tile.
+  // 「待機」's, the tour's and the shop's own photos when the city registers them, else their marks on the plain tile.
   const photos = getCardPhotos(game.currentCityId);
   if (card.kind === "wait")
     return { testId: "travel-wait", name: t("待機"), available: true, top: null, bottom: null, swipeable,
@@ -297,14 +297,14 @@ function cardFace(game: GameState, card: RowCard, recommendedId: string | null |
         ? <CardPhoto asset={hotelPhoto} />
         : <PlainTile><Icon name="bed" /></PlainTile> };
   }
-  // The city's shop (2026-11-20): its name over an awning, at the right end of the row.
+  // The city's shop: its name over an awning, at the right end of the row.
   if (card.kind === "shop")
     return { testId: "travel-shop", name: card.nameJa, available: true, top: null, bottom: null, swipeable,
       photo: photos.shop ? <CardPhoto asset={photos.shop} /> : <PlainTile><Icon name="shop" /></PlainTile> };
   if (card.kind === "tour")
     return { testId: "travel-tour", name: t("ツアー"), available: true, top: game.tour?.status === "booked" ? t("予約済み") : null, bottom: null, swipeable,
       photo: photos.tour ? <CardPhoto asset={photos.tour} /> : <PlainTile><Icon name="ticket" /></PlainTile> };
-  // A scene not open yet (2026-11-13, # hint:): a grey silhouette with a lock, its name the writer's hint (nothing else).
+  // A scene not open yet (# hint:): a grey silhouette with a lock, its name the writer's hint (nothing else).
   if (card.kind === "locked")
     return { testId: `travel-locked-${card.sceneId}`, name: card.hintJa, available: false, top: null, bottom: null, swipeable,
       photo: <span className="photo-card-plain photo-card-silhouette"><Icon name="lock" /></span> };

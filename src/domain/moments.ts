@@ -7,7 +7,7 @@ import { WALK_MODE_ID } from "../content/transport";
  * The moments of the unified event design (stage 4, 2.3): the place a scene the map starts opens at, and a place a
  * `# then: move` goes to (docs/17 stage 3c-2), the city's departure and an arrival, the hotel's night, a trip by a mode (at the
  * place it leaves) and the ticket counter of an admission; a step of a running tour (tour stages 2b, 3); a city's shop, gone
- * into from free time (2026-11-26). Which inserted scenes run at a moment and in what order (2.4, 2.5): the negative
+ * into from free time. Which inserted scenes run at a moment and in what order (2.4, 2.5): the negative
  * priorities before the main part, the positive ones after the main group; the same priority in
  * written order within a place file, then by file name. Pure: reads the scene list content:build wrote.
  */
@@ -16,7 +16,6 @@ export type Moment =
   | { kind: "arrive"; cityId: string }
   | { kind: "hotel"; cityId: string; placeId: string }
   | { kind: "trip"; cityId: string; modeId: string; from: string; to: string }
-  | { kind: "ticket"; cityId: string; placeId: string }
   | { kind: "tour"; tourId: string; stepId: string }
   | { kind: "shop"; shopId: string }
   /** A place a `# then: move` went to (docs/17 stage 3c-2): its `# at: place` scenes, with no main part. */
@@ -37,7 +36,6 @@ export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "
     case "hotel": return "hotel" in at && (at.hotel === "any" ? sceneRunsIn(scene, moment.cityId) : at.hotel === moment.placeId);
     case "trip": return "trip" in at && sceneRunsIn(scene, moment.cityId) && at.trip === moment.modeId &&
       (!at.from || at.from === moment.from) && (!at.to || at.to === moment.to);
-    case "ticket": return "ticket" in at && at.ticket === moment.placeId;
     case "tour": return "tour" in at && at.tour === moment.tourId && at.step === moment.stepId;
     case "shop": return "shop" in at && at.shop === moment.shopId;
     case "place": return "place" in at && at.place === moment.placeId;

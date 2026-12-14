@@ -28,6 +28,7 @@ import { ItemShowLayer } from "../components/ItemShow";
 import { ItemOutLayer, itemOutCard } from "../components/ItemOut";
 import { DIALOGUE_WINDOW_ATTRIBUTE, shakeScene, shakeWindow } from "../components/DialogueText";
 import { JourneyHud } from "../app/JourneyHud";
+import { createNoticeStore } from "../app/notice-store";
 import { useItemShowLeave } from "../app/useItemShowLeave";
 import { ALBUM_PHOTO_NOTICE_MS, AlbumPhotoNotice, FIRST_ALBUM_PHOTO_NOTICE_MS, type AlbumPhotoNoticeState } from "../features/journey/AlbumPhotoNotice";
 import { ChapterStamp } from "../features/journey/JourneyMoments";
@@ -46,6 +47,7 @@ import {
 } from "./effects-room";
 import "../components/stage-cast.css";
 import "../features/conversation/conversation.css";
+import "./dev-room.css";
 import "./effects-room.css";
 
 // Debug's 「音と演出の見本」 (2026-11-13 user request): every registered sound, track, ambience track and voice to hear, and
@@ -92,8 +94,8 @@ function placeName(placeId: string): string {
 }
 const AMBIENCE_PLACES = ambiencePlaces(parsedAmbience.success ? parsedAmbience.data.journeys : {}, placeName);
 
-const WEATHER_LABELS: Readonly<Record<WeatherKind, string>> = { rain: "雨", dust: "砂ぼこり", colors: "色粉（ホーリー）", petals: "花びら" };
-const SHAKE_LABELS: Readonly<Record<SceneShakeSize, string>> = { small: "小（small）", normal: "ふつう", large: "大（large）" };
+const WEATHER_LABELS: Readonly<Record<WeatherKind, string>> = { dust: "砂ぼこり", petals: "花びら" };
+const SHAKE_LABELS: Readonly<Record<SceneShakeSize, string>> = { small: "小（small）", normal: "ふつう" };
 const DUCKS: readonly { duck: MusicDuck; labelJa: string }[] = [
   { duck: "none", labelJa: "下げない" },
   { duck: "quiz", labelJa: "クイズの問い（こもる）" },
@@ -183,12 +185,12 @@ export function EffectsRoom({ onClose }: { onClose: () => void }) {
   const voicePercent = Math.round(sound.voiceVolume * 100);
 
   return (
-    <main className="effects-room" data-testid="effects-room">
-      <header className="effects-room-head">
+    <main className="dev-room effects-room" data-testid="effects-room">
+      <header className="dev-room-head">
         <h1 ref={heading} tabIndex={-1}>音と演出の見本</h1>
-        <button type="button" className="effects-room-close" onClick={onClose}>場面の確認へ戻る</button>
+        <button type="button" className="dev-room-close" onClick={onClose}>場面の確認へ戻る</button>
       </header>
-      <p className="effects-room-note">
+      <p className="dev-room-note">
         Debug専用の確認の部屋です。登録されている効果音・BGM・環境音・声を一つずつ鳴らし、天気・揺れ・品物の札・上の帯の手応えなどの演出を、遊ばずにゲームと同じ部品で見られます。
         セーブ・クイズと旅のことばの記録・ゲームの設定・ゲームの進行は何も変えません。ここでの音の設定はこの部屋だけのもので（初めはゲームの初期値）、閉じると流している音はすべて止まります。ただし「台詞の声の速さ」はDebugの設定で、ゲームの設定の「制作者向け」の欄と同じ値がこの端末に残ります。
       </p>
@@ -426,7 +428,8 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
   const [photoNotice, setPhotoNotice] = useState<AlbumPhotoNoticeState | null>(null);
   const [stamp, setStamp] = useState<{ key: number; card: ChapterStampCard } | null>(null);
   const [status, setStatus] = useState("");
-  const [saveMark, setSaveMark] = useState(0);
+  // The header's notices (the save's ribbon), its own store as GameApp's (notice-store.ts).
+  const [notices] = useState(createNoticeStore);
   const line = useRef<HTMLParagraphElement>(null);
   const itemLeave = useItemShowLeave(itemShow, game?.inventory, replaced);
   const outLeave = useItemShowLeave(itemOut?.itemId, game?.inventory, replaced);
@@ -510,10 +513,10 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
         holdNotices={!!photoNotice || !!itemShow || !!itemLeave || !!itemOut || !!outLeave} itemFlight={itemLeave} itemOutFlight={outLeave}
         onSaveLoad={() => {
           playSe("save");
-          setSaveMark((count) => count + 1);
+          notices.markSaved();
           setStatus("セーブの印と音だけを出しました（何も保存していません）。");
         }}
-        saveMark={saveMark} onRecords={notShown("旅の記録")} onNote={() => {
+        notices={notices} onRecords={notShown("旅の記録")} onNote={() => {
           setClue((last) => ({ ...last, unseen: false }));
           setStatus("ノート（手がかり帳）は、見本では開きません（点は消えました）。");
         }}
@@ -554,7 +557,7 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
     <div className="effects-room-chips">
       {WEATHER_KINDS.map((kind) => <button key={kind} type="button" className="effects-room-chip" aria-pressed={weather === kind}
         onClick={() => setWeather(kind)}>{WEATHER_LABELS[kind]}</button>)}
-      <button type="button" className="effects-room-chip" aria-pressed={weather === undefined} onClick={() => setWeather(undefined)}>止める（stop）</button>
+      <button type="button" className="effects-room-chip" aria-pressed={weather === undefined} onClick={() => setWeather(undefined)}>なし</button>
     </div>
 
     <h3>揺れ（# shake）</h3>

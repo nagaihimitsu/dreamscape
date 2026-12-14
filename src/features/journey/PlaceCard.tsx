@@ -31,6 +31,11 @@ import { t } from "../../i18n";
  * The name of a card under the row (visible, or for readers only where the chosen row right above names it). No
  * selected mark before it (user decision 2026-11-11): the chosen card and the map already show the choice.
  */
+/**
+ * A card's pane: on the page a pane of glass over the city's picture; in the expanded map (the one place its name is a
+ * visible heading) none, its words lying on the dialog's own glass (place-map.css .travel-map-selection).
+ */
+export const cardPane = (heading: boolean) => (heading ? "" : " ds-glass ds-pane is-feathered");
 function CardName({ id, name, heading }: { id: string; name: string; heading: boolean }) {
   return <h2 id={id} className={heading ? "place-card-name" : "sr-only"}><FitText text={name} /></h2>;
 }
@@ -80,7 +85,7 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
   const events = entry.events.map((choice) => <PlaceEvent key={choice.event.id} game={game} placeId={place.id} choice={choice} several={several}
     chosen={choice.event.id === chosen} onChoose={() => onPlan({ eventId: choice.event.id })}
     way={{ isCurrent, selected, api, scope, picked: plan.mode, onPick: (mode) => onPlan({ mode }), quietGo, go }} />);
-  return <section className={`place-card ds-glass ds-pane is-feathered${entry.available ? "" : " is-unavailable"}`} data-testid="place-card" data-place-id={place.id}
+  return <section className={`place-card${cardPane(heading)}${entry.available ? "" : " is-unavailable"}`} data-testid="place-card" data-place-id={place.id}
     data-armed={selected && api.armed ? "true" : undefined} aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={name} heading={heading} />
     {place.descriptionJa && <p className="place-card-hook">{place.descriptionJa}</p>}
@@ -99,7 +104,7 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
 
 /**
  * The direction over the small map's top-left corner, or wherever over it it covers no mark, label or credit
- * (pillPlace; 2026-11-29: 「現在地から西」 covered 「最後の晩餐」 at 320 px). Placed each time the map's view settles
+ * (pillPlace; at 320 px 「現在地から西」 can cover 「最後の晩餐」). Placed each time the map's view settles
  * (PlaceInsetMap's onView).
  */
 const DirectionPill = forwardRef<{ place: () => void }, { here: TravelPlace; place: TravelPlace; isCurrent: boolean }>(
@@ -119,7 +124,7 @@ const DirectionPill = forwardRef<{ place: () => void }, { here: TravelPlace; pla
     }), [at]);
     const direction = isCurrent ? null : getDirection(here, place);
     // Its top is measured geometry (as the map's own marks), not a step of the room.
-    return <p ref={element} className={`place-card-direction${at?.side === "right" ? " is-right" : ""}`} style={at ? { top: at.top } : undefined}>
+    return <p ref={element} className={`ds-chip place-card-direction${at?.side === "right" ? " is-right" : ""}`} style={at ? { top: at.top } : undefined}>
       {direction ? t("現在地から{direction}", { direction: directionWord(direction) }) : t("現在地")}
     </p>;
   });
@@ -202,7 +207,7 @@ function WayPicker({ cityId, placeId, eventId, routes, isCurrent, selected, api,
   const cost = (shown: RouteChoice["route"]) => `${aboutMinutes(shown.minutes)} · ${formatMoneyForCity(cityId, shown.cost)}`;
   return <div className="place-card-ways">
     {several && <div className="place-card-modes" role="group" aria-label={t("移動手段")}>
-      {routes.map((choice) => <button key={choice.route.mode} type="button" className="place-card-mode" data-testid={`travel-mode-${eventId}-${choice.route.mode}`}
+      {routes.map((choice) => <button key={choice.route.mode} type="button" className="ds-tab place-card-mode" data-testid={`travel-mode-${eventId}-${choice.route.mode}`}
         aria-pressed={choice.route.mode === way?.route.mode} disabled={!choice.available} onKeyDown={ignoreRepeat}
         onClick={() => onPick(choice.route.mode)}>
         <span>{label(choice.route.mode)}</span>
@@ -212,7 +217,7 @@ function WayPicker({ cityId, placeId, eventId, routes, isCurrent, selected, api,
     {!several && quietGo && !isCurrent && <p className={`place-card-way${way ? "" : " is-unavailable"}`}>
       {label(route.mode)}<span className="place-card-mode-cost"> {cost(route)}</span>
     </p>}
-    {go && <button type="button" className={`primary place-card-go${quietGo ? " is-quiet" : ""}`} data-testid={`travel-go-${eventId}`} data-mode={route.mode}
+    {go && <button type="button" className={`primary is-compact place-card-go${quietGo ? " is-quiet" : ""}`} data-testid={`travel-go-${eventId}`} data-mode={route.mode}
       disabled={!way || !selected} onKeyDown={ignoreRepeat}
       onClick={(click) => { if (way) api.pressRoute(placeId, eventId, way.route.mode, pressKindOf(click), scope); }}>
       <span>{isCurrent ? t("ここで始める") : several ? t("行く") : t("{mode}で行く", { mode: label(route.mode) })}</span>
@@ -229,12 +234,12 @@ function WayPicker({ cityId, placeId, eventId, routes, isCurrent, selected, api,
 type CardOption = { key: string; testId: string; label: string; cost: string | null; available: boolean };
 
 /**
- * 「待機」's waits and 「ホテル」's ways home (2026-11-14, the UI audit): pressing one only chooses it (the swipe up
+ * 「待機」's waits and 「ホテル」's ways home: pressing one only chooses it (the swipe up
  * waits or rests), so they are chips, not buttons that look like actions; the chosen one is the smoked glass, with no
  * mark (2026-11-28 user decision: a place's ways have none). Pressing the chosen one again calls `onAgain` (the row
  * nudges the photo card's swipe cue: what waits or rests is the swipe). One choice is a line of plain text (nothing to
- * choose; 2026-11-27: not bold, so it does not read as a button), greyed when it cannot be taken; a tap on it nudges the
- * cue too (it did nothing before).
+ * choose; not bold, so it does not read as a button), greyed when it cannot be taken; a tap on it nudges the
+ * cue too.
  */
 function CardOptions({ label, options, chosenKey, onPick, onAgain }: {
   label: string;
@@ -251,7 +256,7 @@ function CardOptions({ label, options, chosenKey, onPick, onAgain }: {
   }
   return <div className="place-card-options" role="group" aria-label={label}>{options.map((option) => {
     const chosen = option.key === chosenKey;
-    return <button key={option.key} type="button" className="place-card-option" data-testid={option.testId} aria-pressed={chosen}
+    return <button key={option.key} type="button" className="ds-tab place-card-option" data-testid={option.testId} aria-pressed={chosen}
       disabled={!option.available} onKeyDown={ignoreRepeat} onClick={() => (chosen ? onAgain?.() : onPick(option.key))}>
       <span className="place-card-option-text">{option.label}{option.cost && <span className="place-card-mode-cost">{option.cost}</span>}</span>
     </button>;
@@ -259,7 +264,7 @@ function CardOptions({ label, options, chosenKey, onPick, onAgain }: {
 }
 
 /**
- * The expanded map's bar for a place (2026-11-14, the UI audit: pinned at the dialog's foot, so it never sits below the
+ * The expanded map's bar for a place (pinned at the dialog's foot, so it never sits below the
  * fold after a marker press): the name, the chosen way with its time and fare (else why it cannot go now), and 「行く」 (「ここで始める」 at the current place). It takes what the card above chose (`plan`, as the photo
  * card's swipe does) through the shared selection's pressRoute, only while the place is the selection.
  */
@@ -278,7 +283,7 @@ export function PlaceGoBar({ game, entry, api, plan }: { game: GameState; entry:
       <span className="map-go-bar-name">{placeDisplayName(game, place)}</span>
       <span className={`map-go-bar-detail${way ? "" : " is-unavailable"}`}>{detail}</span>
     </p>
-    <button type="button" className="primary map-go-bar-go" data-testid={`travel-go-${event.event.id}`} data-mode={route.mode}
+    <button type="button" className="primary is-compact map-go-bar-go" data-testid={`travel-go-${event.event.id}`} data-mode={route.mode}
       disabled={!way || !selected} onKeyDown={ignoreRepeat}
       onClick={(click) => { if (way) api.pressRoute(place.id, event.event.id, way.route.mode, pressKindOf(click), "dialog"); }}>
       {isCurrent ? t("ここで始める") : t("行く")}
@@ -300,7 +305,7 @@ export function StayGoBar({ game, api, picked }: { game: GameState; api: TravelS
       <span className="map-go-bar-name">{t("ホテル")}</span>
       {detail && <span className={`map-go-bar-detail${way ? "" : " is-unavailable"}`}>{detail}</span>}
     </p>
-    <button type="button" className="primary map-go-bar-go" data-testid="travel-sleep-go" data-mode={way?.route.mode}
+    <button type="button" className="primary is-compact map-go-bar-go" data-testid="travel-sleep-go" data-mode={way?.route.mode}
       disabled={!way || !selected} onKeyDown={ignoreRepeat}
       onClick={(click) => { if (way) api.pressSleepRoute(way.route.mode, way.route.viaPlaceId ?? null, pressKindOf(click), "dialog"); }}>
       {t("休む")}
@@ -354,7 +359,7 @@ export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", h
   const way = chooseSleepWay(options, picked);
   const chosenKey = way && sleepWayKey(way.route);
   const cost = (route: SleepOption["route"]) => `${aboutMinutes(route.minutes)} · ${formatMoneyForCity(cityId, route.cost)}`;
-  return <section className="place-card ds-glass ds-pane is-feathered" data-testid="stay-card" data-armed={selected && api.armed ? "true" : undefined} aria-labelledby={`${id}-name`}>
+  return <section className={`place-card${cardPane(heading)}`} data-testid="stay-card" data-armed={selected && api.armed ? "true" : undefined} aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={t("ホテル")} heading={heading} />
     <div className="place-card-event">
       <h3 className="place-card-event-title">{t("休む")}</h3>
@@ -369,7 +374,7 @@ export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", h
           label: sleepWayJa(game, route, true), cost: cost(route), available: plan.ok,
         }))} />}
         {way && usesAssistance(way.plan) && <p className="fine-print">{t("この帰り方では、宿泊費の不足分が補助されます。")}</p>}
-        {go && <button type="button" className={`primary place-card-go${quietGo ? " is-quiet" : ""}`} data-testid="travel-sleep-go" data-mode={way?.route.mode}
+        {go && <button type="button" className={`primary is-compact place-card-go${quietGo ? " is-quiet" : ""}`} data-testid="travel-sleep-go" data-mode={way?.route.mode}
           disabled={!way || !selected} onKeyDown={ignoreRepeat}
           onClick={(click) => { if (way) api.pressSleepRoute(way.route.mode, way.route.viaPlaceId ?? null, pressKindOf(click), scope); }}>
           <span>{t("休む")}</span>
@@ -408,14 +413,14 @@ export function WaitCard({ game, options, wait, onPick, onAgain, onWait, heading
 }) {
   const id = useId();
   const chosenKey = wait && waitKey(wait);
-  return <section className="place-card ds-glass ds-pane is-feathered" data-testid="wait-card" aria-labelledby={`${id}-name`}>
+  return <section className={`place-card${cardPane(heading)}`} data-testid="wait-card" aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={t("待機")} heading={heading} />
     <p className="place-card-hook">{t("今いる場所で時間を進めます。")}</p>
     <div className="place-card-ways">
       <CardOptions label={t("待ち方")} chosenKey={chosenKey} onPick={onPick} onAgain={onAgain} options={options.map((option) => ({
         key: waitKey(option), testId: `travel-wait-option-${waitKey(option)}`, label: options.length === 1 ? waitLineJa(option, game.travel.minute) : waitLabelJa(option), cost: null, available: option.available,
       }))} />
-      <button type="button" className={`primary place-card-go${quietGo ? " is-quiet" : ""}`} data-testid="travel-wait-go" disabled={!wait}
+      <button type="button" className={`primary is-compact place-card-go${quietGo ? " is-quiet" : ""}`} data-testid="travel-wait-go" disabled={!wait}
         onKeyDown={ignoreRepeat} onClick={() => { if (wait) onWait(wait); }}>
         <span>{t("待つ")}</span>
         {wait && <span className="place-card-go-cost">{t("{time}まで", { time: formatTravelTime(game.travel.minute + wait.minutes) })}</span>}
@@ -427,12 +432,12 @@ export function WaitCard({ game, options, wait, onPick, onAgain, onWait, heading
 
 /** The tour's card: what a tour is, then today's tours line (a booked tour with its cancel, 「ツアーを見る」 and its sheet). */
 /**
- * A locked scene's card under the row (2026-11-13, `# hint:`): 「まだ行けません」 and the writer's hint, nothing else (no
+ * A locked scene's card under the row (`# hint:`): 「まだ行けません」 and the writer's hint, nothing else (no
  * place, no title, no reason): it cannot be chosen to go, and nothing on it is pressable.
  */
 export function LockedCard({ hintJa, heading = true }: { hintJa: string; heading?: boolean }) {
   const id = useId();
-  return <section className="place-card place-card-locked ds-glass ds-pane is-feathered" data-testid="locked-card" aria-labelledby={`${id}-name`}>
+  return <section className={`place-card place-card-locked${cardPane(heading)}`} data-testid="locked-card" aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={t("まだ行けません")} heading={heading} />
     <p className="place-card-hook">{hintJa}</p>
   </section>;
@@ -445,7 +450,7 @@ export function TourCard({ game, onBook, onCancel, heading = true }: {
   heading?: boolean;
 }) {
   const id = useId();
-  return <section className="place-card ds-glass ds-pane is-feathered" data-testid="tour-card" aria-labelledby={`${id}-name`}>
+  return <section className={`place-card${cardPane(heading)}`} data-testid="tour-card" aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name={t("ツアー")} heading={heading} />
     <p className="place-card-hook">{t("明日の朝9:00にホテルを出る日帰りのツアーです。")}</p>
     <TravelTours game={game} onBook={onBook} onCancel={onCancel} />

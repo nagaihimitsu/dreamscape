@@ -5,14 +5,14 @@ import {
 import { t } from "../../i18n";
 
 // The cloth flap (docs/13 2.4): a cue_tap skin with a script. Hidden in a niche of the stepwell, the player spreads the
-// cloth once as Jasmeet, coming down the stairs, stands on the gold step in front of it. She knows a pigeon is waiting
+// cloth once as Jasmeet, coming down the stairs, stands on the target step in front of it. She knows a pigeon is waiting
 // somewhere, so she does not come down at one pace: three steady steps (the count), a stop on the third while a boy runs
 // down past her and past the niche (a decoy: not her), a step to the fourth where she freezes instead of stepping on (the
-// beat the count expects does not come) and reaches a foot toward the gold step and draws it back (a feint), a step back
+// beat the count expects does not come) and reaches a foot toward the target step and draws it back (a feint), a step back
 // up, and then she psyches herself up, bobbing on the third step in time (いち、にの…), holds on the bob she would go on
-// (another beat that does not come), and on the next leaps two steps down onto the gold step (the climax).
+// (another beat that does not come), and on the next leaps two steps down onto the target step (the climax).
 // A far-off tap still tells its side: spread while she is still up the stairs (early), or after she has passed (late).
-// Practice (its `warmup` key, 2026-11-16) is a walk of its own, short and plain, never a rehearsal of this one
+// Practice (its `warmup` key) is a walk of its own, short and plain, never a rehearsal of this one
 // (CLOTH_WARMUP_PLAN): from the second step she comes down three steady steps onto the gold step and on, with wider
 // windows; no stop, no boy, no freeze, no feint, no bobs, no leap. Nothing is random: the same walk every time. Pure.
 
@@ -27,11 +27,11 @@ export interface ClothFlapParams {
 /** Whether a play is practice's short plain walk (its `warmup` key). */
 export const clothWarmup = (params: ClothFlapParams): boolean => params.warmup === "yes";
 
-/** Her walk's places: the steps from the top (0) to the gold one in front of the niche, and on down. */
+/** Her walk's places: the steps from the top (0) to the target one in front of the niche, and on down. */
 export const CLOTH_STEPS = {
-  /** The gold step in front of the niche. */
-  gold: 5,
-  /** The step she stops on (while the boy runs past), and the one she freezes on in front of the gold one. */
+  /** The target step in front of the niche. */
+  target: 5,
+  /** The step she stops on (while the boy runs past), and the one she freezes on in front of the target one. */
   wary: 3,
   freeze: 4,
   /** The last step she stands on when nothing happens (she goes on down past the niche, then stops and looks back). */
@@ -39,7 +39,7 @@ export const CLOTH_STEPS = {
 } as const;
 
 /**
- * The flap's tuning (E1; Debug's room edits these numbers): her walk and the windows. She stands on the gold step exactly
+ * The flap's tuning (E1; Debug's room edits these numbers): her walk and the windows. She stands on the target step exactly
  * through the perfect window (from cleanEarlyMs before its beat to cleanLateMs after it), so a perfect flap always finds
  * her on it, an early one before she lands on it, a late one stepping off it.
  */
@@ -54,7 +54,7 @@ export const CLOTH_TUNING = {
   /** The boy appears at the top this long after she lands on the third step, and runs down at this pace. */
   boyAfterMs: 380,
   boyStepMs: 200,
-  /** On the fourth step: her foot reaches toward the gold step this long after she lands (and is drawn back after feintMs). */
+  /** On the fourth step: her foot reaches toward the target step this long after she lands (and is drawn back after feintMs). */
   feintAfterMs: 470,
   feintMs: 260,
   /** She steps back up this long after landing on the fourth step; the step back takes backMs. */
@@ -62,14 +62,14 @@ export const CLOTH_TUNING = {
   backMs: 320,
   /**
    * Back on the third step, she bobs in time this far apart from bobAfterMs after landing: on the third bob she holds
-   * (the beat the bobs count to), and leapAfterMs after it, off the beat, she leaps two steps down onto the gold one (in
+   * (the beat the bobs count to), and leapAfterMs after it, off the beat, she leaps two steps down onto the target one (in
    * leapMs): it no longer comes on a bob, so only the leap itself tells it.
    */
   bobAfterMs: 380,
   bobMs: 420,
   leapAfterMs: 260,
   leapMs: 230,
-  /** After the gold step (no flap), her hurried steps on down. */
+  /** After the target step (no flap), her hurried steps on down. */
   hurryMs: 300,
   cleanEarlyMs: 70,
   cleanLateMs: 110,
@@ -87,7 +87,7 @@ export type ClothPose = "walk" | "wary" | "freeze" | "gather" | "hold";
 export interface ClothPlan {
   moves: readonly ClothMove[];
   poses: readonly { from: number; pose: ClothPose }[];
-  /** Her foot reached toward the gold step and drawn back (none in practice's walk). */
+  /** Her foot reached toward the target step and drawn back (none in practice's walk). */
   feint: { lift: number; back: number } | null;
   /** Her bobs on the third step before the leap (the times of their lowest points; she holds on the third; none in practice's). */
   bobs: readonly number[];
@@ -119,25 +119,25 @@ export function clothPlan(t: ClothTuning): ClothPlan {
   const toFreeze = onWary + t.waryMs;
   moves.push({ from: CLOTH_STEPS.wary, to: CLOTH_STEPS.freeze, lift: toFreeze, land: toFreeze + t.moveMs, kind: "step" });
   const onFreeze = toFreeze + t.moveMs;
-  // On the fourth she freezes where her next step would start, reaches a foot toward the gold step, steps back up.
+  // On the fourth she freezes where her next step would start, reaches a foot toward the target step, steps back up.
   const feintLift = onFreeze + t.feintAfterMs;
   const back = onFreeze + t.freezeMs;
   moves.push({ from: CLOTH_STEPS.freeze, to: CLOTH_STEPS.wary, lift: back, land: back + t.backMs, kind: "back" });
-  // Back on the third, she bobs in time (いち、にの…), holds on the third bob, and suddenly leaps onto the gold step.
+  // Back on the third, she bobs in time (いち、にの…), holds on the third bob, and suddenly leaps onto the target step.
   const bobs = [0, 1, 2].map((index) => back + t.backMs + t.bobAfterMs + index * t.bobMs);
   const held = bobs[2];
   const leap = held + t.leapAfterMs;
-  const onGold = leap + t.leapMs;
-  moves.push({ from: CLOTH_STEPS.wary, to: CLOTH_STEPS.gold, lift: leap, land: onGold, kind: "leap" });
+  const onTarget = leap + t.leapMs;
+  moves.push({ from: CLOTH_STEPS.wary, to: CLOTH_STEPS.target, lift: leap, land: onTarget, kind: "leap" });
   // She stands on it through the perfect window, then hurries on down.
-  const goldStand = t.cleanEarlyMs + t.cleanLateMs;
-  const hurryMove = Math.max(80, t.hurryMs - goldStand);
-  let lift = onGold + goldStand;
-  for (let k = CLOTH_STEPS.gold; k < CLOTH_STEPS.last; k += 1) {
+  const targetStand = t.cleanEarlyMs + t.cleanLateMs;
+  const hurryMove = Math.max(80, t.hurryMs - targetStand);
+  let lift = onTarget + targetStand;
+  for (let k = CLOTH_STEPS.target; k < CLOTH_STEPS.last; k += 1) {
     moves.push({ from: k, to: k + 1, lift, land: lift + hurryMove, kind: "hurry" });
     lift += t.hurryMs;
   }
-  const moment = onGold + t.cleanEarlyMs;
+  const moment = onTarget + t.cleanEarlyMs;
   const end = moves[moves.length - 1].land + 160;
   const script: CueTapScript = {
     start: t.settleMs, moment, end,
@@ -145,13 +145,13 @@ export function clothPlan(t: ClothTuning): ClothPlan {
     // leap shows it (her crouch says it is coming, not when).
     read: { guessAt: held + t.bobMs + t.leapMs + t.cleanEarlyMs, tellAt: leap },
     traps: [
-      // The boy on the gold step: not her (a smaller figure in a red cap, much quicker, no mark lights for him).
-      { kind: "decoy", at: boy[CLOTH_STEPS.gold - 1].land + t.cleanEarlyMs, tellAt: boyStart },
-      // The gold step's beat at her pace from the fourth: it does not come (she freezes where her next step would start).
+      // The boy on the target step: not her (a smaller figure in a red cap, much quicker, no mark lights for him).
+      { kind: "decoy", at: boy[CLOTH_STEPS.target - 1].land + t.cleanEarlyMs, tellAt: boyStart },
+      // The target step's beat at her pace from the fourth: it does not come (she freezes where her next step would start).
       { kind: "rest", at: onFreeze + t.stepMs + t.cleanEarlyMs, tellAt: onFreeze + stand },
-      // Her foot reaching toward the gold step, and drawn back: where it would have landed.
+      // Her foot reaching toward the target step, and drawn back: where it would have landed.
       { kind: "feint", at: feintLift + t.moveMs + t.cleanEarlyMs, tellAt: feintLift },
-      // The bob her bobbing counts to: she holds on it instead of leaving the step (a leap from it would land on the gold step).
+      // The bob her bobbing counts to: she holds on it instead of leaving the step (a leap from it would land on the target step).
       { kind: "rest", at: held + t.leapMs + t.cleanEarlyMs, tellAt: held },
     ],
   };
@@ -170,13 +170,13 @@ export function clothPlan(t: ClothTuning): ClothPlan {
 /**
  * Practice's walk (2026-11-16, the user's decision: practice is shorter and simpler than the real play, never its
  * rehearsal): the one tap only. Already two steps down (a start of its own), she comes down three steady steps onto the
- * gold step, stands on it through wider windows than the story's (a tap as she is seen to land on it is in time), and
+ * target step, stands on it through wider windows than the story's (a tap as she is seen to land on it is in time), and
  * steps on past the niche; a third of the story's walk or less. Its timing is its own: its moment comes before she has
  * even stopped once in the story's (a flap timed in practice is early there). The same in Debug's room (its edited numbers
  * are the story's walk's).
  */
 export const CLOTH_WARMUP = {
-  /** The step she stands on at the start (the marks of the first two lit; the gold one is the fifth). */
+  /** The step she stands on at the start (the marks of the first two lit; the target one is the fifth). */
   fromStep: 2,
   /** She stands there this long (taps do not count yet), then comes down at her steady pace (a step's move in moveMs). */
   settleMs: 600,
@@ -193,15 +193,15 @@ function clothWarmupPlan(): ClothPlan {
   const { fromStep, settleMs, stepMs, moveMs, cleanEarlyMs, cleanLateMs, nearEarlyMs, nearLateMs } = CLOTH_WARMUP;
   const moves: ClothMove[] = [];
   let at = settleMs;
-  for (let k = fromStep; k < CLOTH_STEPS.gold; k += 1) {
+  for (let k = fromStep; k < CLOTH_STEPS.target; k += 1) {
     moves.push({ from: k, to: k + 1, lift: at, land: at + moveMs, kind: "step" });
     at += stepMs;
   }
-  const onGold = moves[moves.length - 1].land;
-  const moment = onGold + cleanEarlyMs;
-  // She stands on the gold step through the perfect window, then one step on past the niche (and stops, as in the story's).
+  const onTarget = moves[moves.length - 1].land;
+  const moment = onTarget + cleanEarlyMs;
+  // She stands on the target step through the perfect window, then one step on past the niche (and stops, as in the story's).
   const off = moment + cleanLateMs;
-  moves.push({ from: CLOTH_STEPS.gold, to: CLOTH_STEPS.gold + 1, lift: off, land: off + moveMs, kind: "step" });
+  moves.push({ from: CLOTH_STEPS.target, to: CLOTH_STEPS.target + 1, lift: off, land: off + moveMs, kind: "step" });
   const script: CueTapScript = { start: settleMs, moment, end: off + moveMs + 160, read: { guessAt: moment, tellAt: settleMs }, traps: [] };
   return {
     moves, poses: [{ from: 0, pose: "walk" }], feint: null, bobs: [], boy: [], script,
@@ -213,7 +213,7 @@ export const CLOTH_WARMUP_PLAN = clothWarmupPlan();
 /**
  * The fake-out a flap fell for, for the score line (like the cricket's 「高い球に振った」; the words of the early outcome's
  * note), or null (the seconds off: during her steady first steps, or her leap itself): her stop on the third step, the boy
- * running past (until she steps on), her stop on the fourth, her foot reached toward the gold step and her step back up,
+ * running past (until she steps on), her stop on the fourth, her foot reached toward the target step and her step back up,
  * her bobbing and the held bob.
  */
 export function clothTrapJa(plan: ClothPlan, tapMs: number): string | null {

@@ -105,11 +105,11 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
     {confirming
       ? <ModalTitle id="old-data-title" headingRef={heading}>{t("選んだ保存データを消去しますか？")}</ModalTitle>
       : <ModalTitle id="old-data-title" headingRef={heading} onClose={onClose}>{t("古い保存データの整理")}</ModalTitle>}
-    <div className="old-data-body" ref={body}>
+    <div className="modal-body" ref={body}>
       {confirming ? <>
         <p>{t("次の{count}件（キー{keys}個）を消去します。元には戻せません。", { count: chosenItems.length, keys: chosenKeys })}</p>
         <ul className="old-data-list">
-          {chosenItems.map((item) => <li key={item.id}>
+          {chosenItems.map((item) => <li key={item.id} className="ds-note">
             <strong>{item.titleJa}</strong>
             <p className="old-data-impact">{item.impactJa}</p>
             <KeyList item={item} />
@@ -122,7 +122,7 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
         {!listing ? <p role="alert">{t("保存データを読み取れませんでした。ブラウザの保存設定を確認してください。")}</p>
           : items.length === 0 ? <p>{t("整理できる古い保存データはありません。")}</p>
           : <ul className="old-data-list">
-            {items.map((item) => <li key={item.id}>
+            {items.map((item) => <li key={item.id} className="ds-note">
               <label className="translation-setting">
                 <input type="checkbox" checked={chosen.includes(item.id)}
                   onChange={(event) => setChosen((ids) => event.target.checked ? [...ids, item.id] : ids.filter((id) => id !== item.id))} />
@@ -135,11 +135,11 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
         <p className="fine-print">{t("開いている旅行編のセーブ、今の版で読み込めるセーブ、この版にある旅行編のクイズと旅のことばの記録、表示設定などは一覧に出ず、消去しません。ほかのサイトのデータにも触れません。")}</p>
       </>}
     </div>
-    {confirming ? <div className="old-data-actions">
+    {confirming ? <div className="modal-foot">
       <ModalAnswers
         cancel={<button type="button" className="secondary" onClick={back}>{t("消去せず戻る")}</button>}
         action={<ConfirmActionButton className="danger-button" disabled={working} onClick={() => void remove()}>{t("消去する")}</ConfirmActionButton>} />
-    </div> : items.length > 0 && <div className="old-data-actions">
+    </div> : items.length > 0 && <div className="modal-foot">
       <div className="modal-answers">
         <button type="button" className="danger-button" ref={removeButton} disabled={!chosenItems.length || footSettling}
           onClick={() => { setNotice(null); setConfirming(true); setFocusRequest({ target: "heading" }); }}>{t("選んだデータを消去する")}</button>

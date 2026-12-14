@@ -1,8 +1,9 @@
 /* The held items' button sits in the header's row of pressables (journey-hud.css
    gives it the same frame as the other tools); its detail hangs from the header. */
 .held-items { flex: none; }
-/* At least 44×44; the bag grows with its word when the text is enlarged. */
-.held-item-button {
+/* At least 44×44; the bag (and 「服」's hanger) grows with its word when the text is enlarged. */
+.held-item-button,
+.hud-outfits-button {
   min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: 0;
@@ -58,7 +59,7 @@
   /* Before HeldItems measures where the detail starts (the header at the screen's top). */
   max-height: calc(100dvh - 100% - var(--ds-space-4));
   overflow-y: auto;
-  /* A card of the glass over the scene (.ds-glass.ds-card; 2026-11-25), as ≡メニュー's panel. */
+  /* A card of the glass over the scene (.ds-glass.ds-card), as ≡メニュー's panel. */
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-note);
   line-height: var(--ds-leading-body);
@@ -67,7 +68,7 @@
 .held-item-detail-heading strong { overflow-wrap: anywhere; padding-top: var(--ds-space-2); }
 .held-item-detail p { margin: var(--ds-space-1) 0 0; overflow-wrap: anywhere; }
 /* Its close is the dialogs' 「× 閉じる」 (.modal-close), at the heading's right. */
-.held-item-detail-heading .held-item-close { margin: -4px -4px 0 0; }
+.held-item-detail-heading .held-item-close { margin: calc(-1 * var(--ds-space-1)) calc(-1 * var(--ds-space-1)) 0 0; }
 .held-item-list { margin: var(--ds-space-1) 0 0; padding: 0; list-style: none; display: grid; gap: var(--ds-space-3); }
 /* Only the items themselves (the list's own rows): a note's lines inside an item are a list of their own. */
 .held-item-list > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--ds-space-2); align-items: start; }
@@ -154,3 +155,30 @@
 }
 .reduce-motion .held-item-button [data-spent] { animation: none; }
 .reduce-motion .held-item-ghost { animation-name: held-item-ghost-fade; animation-duration: var(--motion-scene); }
+
+/* The header's 「服」 (HudOutfits.tsx): the held items' button (above) and panel; journey-hud.css gives the
+   button the frame of the header's other tools. Its choices a column
+   of a list's rows (.ds-row; the one she wears is the row's chosen look and says 「着ています」: not colour alone). */
+.hud-outfits { flex: none; }
+.hud-outfits-list { margin: var(--ds-space-2) 0 0; padding: 0; list-style: none; display: grid; gap: var(--ds-space-2); }
+.hud-outfit {
+  /* A list's row (.ds-row): her small picture, the outfit's name and 「着ています」 on the one she wears. */
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: var(--ds-press-large);
+}
+.hud-outfit[aria-pressed="true"] { cursor: default; }
+.hud-outfit-figure {
+  display: block;
+  width: 40px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-surface-chosen);
+}
+.hud-outfit-figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hud-outfit-name { min-width: 0; overflow-wrap: anywhere; }
+.hud-outfit-worn { color: var(--ds-here); font-size: var(--ds-text-small); white-space: nowrap; }
+.hud-outfits-detail .hud-outfits-note { margin: var(--ds-space-2) 0 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }

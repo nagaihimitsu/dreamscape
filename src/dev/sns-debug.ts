@@ -1,9 +1,9 @@
-// Debug only (authoring/SNS_PLAN.md 「Debugでの確認」; the development server, or a production build with Debug mode on): for
+// Debug only (authoring/SNS_GUIDE.md 「Debugでの確認」; the development server, or a production build with Debug mode on): for
 // each post of the running journey, what has arrived (the post, its comments and likes, each with its night) and what has
 // not, with the reason and its condition's parts read now (condition-explain.ts), so a writer can check when each comes.
 // It reads the game's own rules (src/domain/sns.ts): a post or comment is checked only at night, so a condition true now
 // still waits for the next night. The players' screens never show it, and it changes nothing in the save.
-import { cityContents, snsData } from "../content";
+import { cityNameJa, snsData } from "../content";
 import { getJourneyForCity } from "../content/journeys";
 import type { Condition } from "../content/condition-schemas";
 import { SNS_HEROINE, snsCommentId, type SnsComment, type SnsPost } from "../content/sns";
@@ -39,9 +39,8 @@ export type SnsDebugPost = {
  */
 export type SnsDebugCity = { cityId: string; cityNameJa: string; reached: boolean; posts: SnsDebugPost[]; pastCount: number };
 
-const cityName = (cityId: string) => cityContents[cityId]?.city.nameJa ?? cityId;
 /** A night as Debug writes it: 「デリー 2日目 21:00」. */
-export const snsNightLabel = (night: SnsNight) => `${cityName(night.cityId)} ${night.day}日目 ${formatTravelTime(night.minute)}`;
+export const snsNightLabel = (night: SnsNight) => `${cityNameJa(night.cityId)} ${night.day}日目 ${formatTravelTime(night.minute)}`;
 const leaves = (node: ExplainedNode): SnsDebugPart[] => node.kind === "leaf" ? [{ label: node.label, value: node.value }]
   : node.kind === "not" ? [{ label: `次ではない：${leaves(node.children[0]).map((part) => part.label).join("／")}`, value: node.value }]
     : node.children.flatMap(leaves);
@@ -99,7 +98,7 @@ export function snsDebugCities(state: Readonly<GameState>): SnsDebugCity[] {
   return cityIds.map((cityId, index) => {
     const all = snsData.posts.filter((post) => post.cityId === cityId && (!journey || post.journeyId === journey.id));
     const posts = all.filter((post) => !post.past);
-    return { cityId, cityNameJa: cityName(cityId), reached: index <= here, posts: posts.map((post) => postRow(state, post, index <= here)),
+    return { cityId, cityNameJa: cityNameJa(cityId), reached: index <= here, posts: posts.map((post) => postRow(state, post, index <= here)),
       pastCount: all.length - posts.length };
   }).filter((city) => city.posts.length > 0 || city.pastCount > 0);
 }

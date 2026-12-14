@@ -7,6 +7,7 @@ import {
   type ShapeClassifier, type ShapeDragRecord, type ShapeDragTuning, type ShapeMeasures, type ShapePoint, type ShapeRollMark, type ShapeState,
   type ShapeStroke,
 } from "./engine";
+import "../engine.css";
 import "./engine.css";
 import { t } from "../../../i18n";
 
@@ -431,8 +432,8 @@ export function shapeDragPlay<Params, Outcome extends string>(skin: ShapeDragSki
     const fieldProps = { params, still, seed, cast, names, art, view };
     const { Backdrop, Board } = skin;
     return (
-      <div className="mg-engine-shape-drag" onKeyDown={onKey}>
-        <div className="mg-shape-drag-field">
+      <div className="mg-engine mg-engine-shape-drag" onKeyDown={onKey}>
+        <div className="mg-engine-field mg-shape-drag-field">
           <div className="mg-shape-drag-backdrop" aria-hidden="true"><Backdrop {...fieldProps} /></div>
           <div className="mg-shape-drag-board" ref={board} aria-hidden="true" data-rolling={view.pin ? true : undefined}
             onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}
@@ -440,7 +441,7 @@ export function shapeDragPlay<Params, Outcome extends string>(skin: ShapeDragSki
             <Board {...fieldProps} />
           </div>
         </div>
-        <div className="mg-shape-drag-controls" data-minigame-controls>
+        <div className="mg-engine-controls mg-shape-drag-controls" data-minigame-controls>
           {meter && (
             <div className="mg-shape-drag-meter" data-testid="minigame-meter">
               <span className="mg-shape-drag-meter-label">{meter.labelJa}</span>
@@ -452,9 +453,9 @@ export function shapeDragPlay<Params, Outcome extends string>(skin: ShapeDragSki
               <span className="mg-shape-drag-meter-text">{meter.textJa}</span>
             </div>
           )}
-          {auto === null && <p className="mg-shape-drag-hint" aria-live="polite" data-note={note ? true : undefined}>{note ?? skin.hintJa}</p>}
-          {auto !== null ? <p className="mg-shape-drag-auto">{skin.autoJa}</p> : (
-            <button ref={doneButton} type="button" className="primary mg-shape-drag-done" data-testid="minigame-action" data-minigame-primary
+          {auto === null && <p className="mg-engine-hint mg-shape-drag-hint" aria-live="polite" data-note={note ? true : undefined}>{note ?? skin.hintJa}</p>}
+          {auto !== null ? <p className="mg-engine-auto mg-shape-drag-auto">{skin.autoJa}</p> : (
+            <button ref={doneButton} type="button" className="primary is-on-scene mg-engine-action mg-shape-drag-done" data-testid="minigame-action" data-minigame-primary
               aria-disabled={!ready || view.outcome !== null || undefined} aria-describedby={hintId} onClick={onDone}>{skin.doneJa}</button>
           )}
           <span id={hintId} className="sr-only">{skin.doneHintJa}</span>

@@ -156,7 +156,7 @@ export function useDebugVoiceRate(storage: DebugModeStorage) {
 }
 
 /**
- * Debug's 撮影の形 (shot mode, 2026-11-16: screenshots that should look like play had been taken with Debug's styles or code
+ * Debug's 撮影の形 (shot mode: screenshots that should look like play, without Debug's styles or code
  * changed for the time being): while it is on, the play screens leave out Debug's own marks (the relationship-change strip and the
  * scene's conditions, the locked cards, the mini-games' 「結果を選ぶ」, 「移動画面に戻る（Debug）」, 「未入手」 in 旅の図鑑, and on
  * Debug's page its bar and 「この時点の候補」), so a screenshot looks like play; turned off, they come back as they are now.

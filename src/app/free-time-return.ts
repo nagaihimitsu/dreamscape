@@ -3,7 +3,7 @@ import { screenFor } from "../domain/screen";
 
 /**
  * Debug's 「移動画面に戻る（Debug）」 (user decision 2026-11-11): while Debug mode is on, ≡メニュー on a
- * screen other than free time (a conversation, an encounter and its quiz, a date, a tour's leg…)
+ * screen other than free time (a scene)
  * offers to go back to the free-time screen as it last was, undoing everything since: fares and
  * admission, the time, items spent or gained, flags, relationship values, memories, the records
  * of events and encounters, the place (so the move that opened the event is undone too),

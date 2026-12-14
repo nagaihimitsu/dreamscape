@@ -4,7 +4,7 @@ import { t } from "../../i18n";
 
 /**
  * `golgappa_duel` (a skin of `rhythm_tap`): the Chandni Chowk date's golgappa duel. The vendor drops a golgappa into her
- * leaf bowl, then into the player's, his hand changing pace as he goes (round 3, 2026-11-14): slow, faster, a feint (his
+ * leaf bowl, then into the player's, his hand changing pace as he goes: slow, faster, a feint (his
  * hand winds up over the player's bowl and gives nothing: a bite then fills the choke gauge by two), one held a while,
  * a double, then quicker to her 14th; the player taps 「食べる」 as each one lands in theirs, and presses 「バス」 when they
  * have had enough. She bluffs at her 12th (her palm half up: 「バ……なんてね」), says the next is her last after her

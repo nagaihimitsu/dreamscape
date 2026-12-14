@@ -18,7 +18,7 @@ import { t } from "../../i18n";
 // cusped arch over it, a sill under it), and through it the old city's street from above: the far pavement with five
 // stalls, the road with three people walking to and fro under umbrellas (a cow, an auto-rickshaw and a cycle-rickshaw
 // among them), the near pavement under the window with five stalls. Three rounds, the three things the heroine later
-// tells the seller she saw, each a different kind of looking (round 3, 2026-11-14): her old parasol (compare: a looked-at
+// tells the seller she saw, each a different kind of looking: her old parasol (compare: a looked-at
 // umbrella slides aside to show who is under it; hers stays aside after); then the customers come to the stalls and the
 // argument with her comes in bursts (arms flung up, its ₹ in a jagged burst), while two others throw the same arms up
 // between the bursts, glad (♪!) or stretching (ん〜) in the same burst with no ₹ (watch: the feints); then three children
@@ -505,7 +505,7 @@ function Customer({ gesture, place, ring, art }: { gesture: ParasolGesture; plac
   const reach = r * 2.4;
   // They face the stall: up from the far lane's edge toward the far pavement, down toward the near one.
   const face = place.y < ROW.road ? -1 : 1;
-  // Arms flung up toward the stall, big enough to read on a phone (2026-11-14 playtest: 1–2px lines read as nothing): a dark
+  // Arms flung up toward the stall, big enough to read on a phone (1–2px lines read as nothing): a dark
   // edge, the arm, a hand at its end. The argument and the two feints throw up the same arms; only the argument has the ₹.
   const arm = (from: readonly [number, number], to: readonly [number, number]) => (
     <g key={`${from.join()}-${to.join()}`}>
@@ -532,8 +532,8 @@ function Customer({ gesture, place, ring, art }: { gesture: ParasolGesture; plac
     argue: ["#d0a03a", "#24262b"], ask: ["#4f6fa8", "#24262b"], laugh: ["#a8486a", "#24262b"], wave: ["#5f8f5a", "#24262b"], basket: ["#e2dccb", "#24262b"],
     cheer: ["#c8642a", "#24262b"], stretch: ["#7a6aa8", "#24262b"],
   };
-  // The argument's mark: a jagged burst with the ₹!, a size larger than the others' (2026-11-14 playtest: the marks were
-  // 10–16 px on a phone), out toward the stall. The two feints shout too, in the same burst: glad (♪!) and stretching
+  // The argument's mark: a jagged burst with the ₹!, a size larger than the others' (marks of
+  // 10–16 px are too small on a phone), out toward the stall. The two feints shout too, in the same burst: glad (♪!) and stretching
   // (ん〜), in their own colour: the ₹ is what tells the argument (round 3 playtest: the feints must read as feints).
   const burst = (ink: string, text: string) => (
     <g transform={`translate(0 ${fixed(face * r * 1.5)}) scale(1.35)`}>
@@ -814,8 +814,8 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
   }, [frames, still]);
   // What the play needs moves with less motion too (on the round's clock): round 2's bursts and feints, round 3's handover
   // and the children running off (the tomato child to the side street's mouth, where the round's own time runs out). Once
-  // the play has ended, all of it stays as it was at that moment (2026-11-14 playtest: the children jumped back to the
-  // round's start, and the find's ring or her point landed away from the tap).
+  // the play has ended, all of it stays as it was at that moment (else the children would jump back to the
+  // round's start, and the find's ring or her point land away from the tap).
   useEffect(() => {
     return frames((ms) => {
       const shown = latestView.current;

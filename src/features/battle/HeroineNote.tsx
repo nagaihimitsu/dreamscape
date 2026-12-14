@@ -1,6 +1,6 @@
 import { CharacterFace } from "../../components/CharacterPortrait";
 import { SceneDress } from "../../components/scene-dress";
-import "./HeroineNote.css";
+import "./heroine-note.css";
 
 /**
  * A few words of the heroine's by the quiz card: her small face and a speech bubble headed by
@@ -8,8 +8,7 @@ import "./HeroineNote.css";
  * already says who speaks (the quiz hint and the town-walk place line; 2026-11-19 user decision). The text is shown as written: quotation marks are the author's to add.
  * Presentation only; it never holds input back.
  */
-export function HeroineNote({ id, className, label, hideLabel = false, text, emotion, cityId, testId }: {
-  id?: string;
+export function HeroineNote({ className, label, hideLabel = false, text, emotion, cityId, testId }: {
   className?: string;
   /** The bubble's heading, e.g. her name, or 「{name}の耳打ち」 for a hint. */
   label: string;
@@ -23,7 +22,7 @@ export function HeroineNote({ id, className, label, hideLabel = false, text, emo
 }) {
   const face = <CharacterFace characterId="heroine" emotion={emotion} />;
   return (
-    <div id={id} className={`heroine-note${className ? ` ${className}` : ""}`} data-testid={testId}>
+    <div className={`heroine-note${className ? ` ${className}` : ""}`} data-testid={testId}>
       {cityId === undefined ? face : <SceneDress cityId={cityId}>{face}</SceneDress>}
       <p className={`heroine-note-bubble${hideLabel ? " heroine-note-bubble--unlabeled" : ""}`}>
         <span className={hideLabel ? "sr-only" : "heroine-note-name"}>{label}<span className="sr-only">：</span></span>

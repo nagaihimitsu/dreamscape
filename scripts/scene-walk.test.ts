@@ -23,7 +23,7 @@ const walk = (source: string, extra: Partial<Parameters<typeof walkScene>[0]> = 
   const { compiled, scenes } = scenesOf(source);
   const scene = scenes[0];
   return walkScene({ compiled, start: scene.story.knot, label: scene.id, context, variables: {}, conds: scene.conds, options: scene.options,
-    ...(scene.when ? { when: scene.when } : {}), headThen: !!scene.then, done: scene.done, itemIds: ["smp_x_card"], memoryIds: [], ...extra });
+    ...(scene.when ? { when: scene.when } : {}), headThen: !!scene.then, done: scene.done, ...extra });
 };
 // A scene at a place's moment: it may take a then: (a scene at # at: observe may not; docs/17 stage 3a).
 const talk = (head: string, body: string) => `${top}\n=== smp_x_talk ===\n# scene\n# at: place x\n# priority: +1\n${head}${body}`;
@@ -146,7 +146,7 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
     expect(scenesAt("place x_square", "+1")[0]).toMatchObject({ cityId: "x", at: [{ place: "x_square" }], priority: 1 });
     expect(scenesAt("hotel x_hotel")[0].cityId).toBe("x");
     expect(scenesAt("trip walk from x_hotel to x_tower")[0].at).toEqual([{ trip: "walk", from: "x_hotel", to: "x_tower" }]);
-    expect(() => scenesAt("ticket y_gate")).toThrow("Unknown place in # at: ticket y_gate");
+    expect(() => scenesAt("place y_gate")).toThrow("Unknown place in # at: place y_gate");
     expect(() => scenesAt("depart y")).toThrow("Unknown city in # at: depart y");
     // A bare hotel or a trip without places names no city: the city of the folder that holds the file; outside a city folder, it stops.
     expect(scenesAt("hotel", "-1", { folderCityId: "x" })[0].cityId).toBe("x");
@@ -253,20 +253,18 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
     expect(thenLoopErrors([ride("trip x_bike from x_tower", { move: "x_tower", by: "x_bike" }), ride("trip x_bike to x_gate", { move: "x_tower", by: "x_bike" })], context)).toEqual([]);
   });
 
-  it("stops a scene that always moves elsewhere before a map scene (also at its place and ticket counter) or on the way home of 「休む」", () => {
+  it("stops a scene that always moves elsewhere before a map scene (also at its place) or on the way home of 「休む」", () => {
     const routes = [route("x_gate", "x_hotel", "walk"), route("x_tower", "x_hotel", "walk"), route("x_tower", "x_hotel", "x_bike"), route("x_park", "x_hotel", "x_taxi", 4),
       route("x_hotel", "x_gate", "walk"), route("x_park", "x_gate", "x_taxi", 4), route("x_pier", "x_hotel", "x_boat"), route("x_gate", "x_pier", "x_boat"),
       route("x_isle", "x_hotel", "x_boat", 6), route("x_gate", "x_isle", "x_boat", 6)];
     const context = { routes: () => routes, hotel: () => "x_hotel",
-      mapScenesAt: (place: string) => (place === "x_square" ? [{ id: "smp_x_final", admission: true }] : []) };
+      mapScenesAt: (place: string) => (place === "x_square" ? [{ id: "smp_x_final" }] : []) };
     const away = (at: string, priority = "-1") => ({ ...scenesAt(at, priority, { folderCityId: "x" })[0], repeat: "always" as const, then: { move: "x_gate" } });
-    // Before a map scene (# at: scene; docs/17 stages 2b, 3c-1), at its place and at its ticket counter.
+    // Before a map scene (# at: scene; docs/17 stages 2b, 3c-1) and at its place.
     expect(thenLoopErrors([away("scene smp_x_final")], context)[0]).toMatch(/An endless then: loop: .*before the scene smp_x_final/u);
     expect(thenLoopErrors([away("place x_square")], context)[0]).toMatch(/before the scene smp_x_final/u);
-    expect(thenLoopErrors([away("ticket x_square")], context)[0]).toMatch(/before the scene smp_x_final/u);
-    // After the map scene, a ticket counter that does not open (no admission), a condition: not stopped.
+    // After the map scene, a condition: not stopped.
     expect(thenLoopErrors([away("scene smp_x_final", "+1")], context)).toEqual([]);
-    expect(thenLoopErrors([away("ticket x_square")], { ...context, mapScenesAt: () => [{ id: "smp_x_final", admission: false }] })).toEqual([]);
     expect(thenLoopErrors([{ ...away("scene smp_x_final"), when: { flag: "f" } }], context)).toEqual([]);
     expect(thenLoopWarnings([{ ...away("scene smp_x_final"), when: { flag: "f" } }], context)[0]).toContain("A then: loop left only conditionally");
     // The trip home of 「休む」, read from where the then: move leaves the party (the next 「休む」 leaves there): on foot (a walk home

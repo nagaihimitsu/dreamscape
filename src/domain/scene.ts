@@ -156,7 +156,7 @@ function beginScene(state: GameState, scene: SceneEntry, nextRoll: () => number)
   const storyId = storyOf(scene);
   const confession = confessionOutcome(state, scene);
   const tickets = drawSceneTickets(scene, nextRoll);
-  const step = beginStory(storyId, state, { ...variables(state), ...(confession ? { confession_result: confession } : {}) }, state.memories, state.inventory,
+  const step = beginStory(storyId, state, { ...variables(state), ...(confession ? { confession_result: confession } : {}) },
     getCityStoryBackground(state.currentCityId, state.travel.currentPlaceId), sceneConditionReader(state));
   const next = { ...state, revision: state.revision + 1 };
   // A scene that opens on a quiz (no line before it) waits at its question (on an observation: at it).
@@ -280,8 +280,8 @@ export function chooseScene(state: GameState, index: number, expectedRevision: n
   const next = applied.state;
   const profile = "profile" in applied ? applied.profile : undefined;
   const chosen = [...active.chosen, { optionId: option?.id ?? `_${choice.index}`, ...(profile ? { result: profile.result, chance: profile.chance } : {}) }];
-  const step = selectStoryChoice(activeStoryId(active), active.storyState, active.frame, index, next.memories, {},
-    { ...variables(next), ...(profile ? { romance_result: profile.result } : {}) }, next.inventory, sceneConditionReader(next));
+  const step = selectStoryChoice(activeStoryId(active), active.storyState, active.frame, index, {},
+    { ...variables(next), ...(profile ? { romance_result: profile.result } : {}) }, sceneConditionReader(next));
   return { ...next, revision: state.revision + 1, activeScene: settleSceneStep({ ...active, chosen }, scene, step) };
 }
 
@@ -298,7 +298,7 @@ export function advanceScene(state: GameState, expectedRevision: number): GameSt
   if (active.call) return state;
   if (frameCall(active.frame)) return { ...state, revision: state.revision + 1, activeScene: enterSceneCall(active, scene) };
   if (active.frame.choices.length || active.frame.ended) return state;
-  const step = continueStory(activeStoryId(active), active.storyState, active.frame, state.memories, variables(state), state.inventory, sceneConditionReader(state));
+  const step = continueStory(activeStoryId(active), active.storyState, active.frame, variables(state), sceneConditionReader(state));
   return { ...state, revision: state.revision + 1, activeScene: settleSceneStep(active, scene, step) };
 }
 
@@ -358,7 +358,7 @@ function validateItemUses(state: GameState): void {
     if (use.optionId === undefined) return status === "used" && !!tagged.done.use?.includes(id);
     const option = sceneOption(tagged, use.optionId);
     const running = state.activeScene?.sceneId === tagged.id && state.activeScene.chosen.some((item) => item.optionId === option?.id);
-    // (A city epilogue's choice, 2026-11-29: エジプト編 leaves the boat model at the inn, is a scene's from docs/17 stage 2c-3b.)
+    // (A city epilogue's choice: エジプト編 leaves the boat model at the inn, is a scene's from docs/17 stage 2c-3b.)
     return !!option && (status === "gifted" ? option.give?.item : option.use) === id && (
       state.doneSceneIds.includes(tagged.id) ||
         state.seenSceneIds.includes(tagged.id) || running);
@@ -379,7 +379,7 @@ function validateSceneMoment(state: GameState, scene: SceneEntry, observer: Scen
   // The scene a "scene" occasion plays (its main part; docs/17 stage 2b): started from the map or by a # then: <scene>.
   if (occasion?.kind === "scene" && occasion.sceneId === scene.id && occasion.at === "main:scene") return;
   if (!occasion || !occasion.started.includes(scene.id)) return fail();
-  // A step of the occasion's sequence (a map scene's, or a stage-4 moment's: its trip, ticket counter, hotel, …).
+  // A step of the occasion's sequence (a map scene's, or a stage-4 moment's: its trip, hotel, …).
   const step = occasionSteps(occasion).find((item) => "scene" in item && item.scene === scene.id);
   if (occasion.at !== scene.id || !step) fail();
 }
@@ -438,7 +438,7 @@ function validateRunningScene(state: GameState, active: ActiveScene): SceneEntry
   if ((active.tickets?.length ?? 0) !== scene.options.filter((option) => option.profile).length || !scene.confession !== !active.confession ||
       (scene.confession === "answer" && active.confession === "deferred")) fail();
   validateStorySnapshot(activeStoryId(active), active.storyState, active.frame,
-    { playerName: state.playerName, heroineName: state.heroineName, choiceCount: active.chosen.length }, state.memories, state.inventory);
+    { playerName: state.playerName, heroineName: state.heroineName, choiceCount: active.chosen.length });
   validateSceneCalls(active, scene);
   return scene;
 }

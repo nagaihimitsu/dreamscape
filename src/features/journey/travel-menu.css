@@ -1,14 +1,11 @@
-.travel-menu { margin: var(--ds-space-1) 0 0; }
-.travel-menu h2 { margin: var(--ds-space-4) 0 var(--ds-space-2); font-size: var(--ds-text-large); }
-
 .travel-rentals { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-3); margin: var(--ds-space-1) 0; }
 .travel-rented { margin: 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); }
-.travel-rent-open { width: auto; min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); font-size: var(--ds-text-note); }
+.travel-rent-open { width: auto; }
 /* Tours (tour stage 2a): the same place-action line as the rentals; the sheet's cards. */
 .travel-tours { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-3); margin: var(--ds-space-1) 0; }
 .travel-tour-booked { margin: 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-/* (Scoped: the shared .secondary is loaded later and would widen the line's buttons.) */
-.travel-tours .travel-tour-open { width: auto; min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); font-size: var(--ds-text-note); }
+/* At its words' width (.secondary.is-small is as wide as its place). */
+.travel-tours .travel-tour-open { width: auto; }
 .travel-tour-card { margin: var(--ds-space-3) 0 0; padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-2); border: var(--ds-edge-thin) solid var(--ds-line); border-radius: var(--ds-radius-control); }
 .travel-tour-card h3 { margin: 0; font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
 .travel-choice-modal .travel-tour-when { display: inline-block; margin: var(--ds-space-2) 0 0; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-pill);
@@ -17,7 +14,7 @@
 .travel-tour-itinerary li { padding: 0 0; }
 .travel-tour-end { color: var(--ds-ink-muted); }
 .travel-tour-seller { font-weight: var(--ds-weight-bold); }
-/* What one offer adds (2026-11-26: a guide, a shared car), right under its button. */
+/* What one offer adds (a guide, a shared car), right under its button. */
 .travel-tour-offer-note { margin: var(--ds-space-1) 0 var(--ds-space-2); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .travel-map-frame .leaflet-control-zoom a { display: grid; place-items: center; width: var(--ds-press-small); height: var(--ds-press-small); line-height: 1; }
 .travel-map-marker-wrap { background: transparent; border: 0; }
@@ -80,16 +77,11 @@
   box-shadow: 0 0 0 var(--ds-edge) var(--ds-light);
 }
 
-.travel-choice-modal .modal-title-bar { margin-bottom: var(--ds-space-2); }
-
 .travel-choice-modal p { margin: var(--ds-space-2) 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .travel-choice-routes { display: grid; gap: var(--ds-space-1); }
 
 /* Free time's cards over the city's picture (UI redesign §3.4, §2.4): every
-   block has its own opaque light ground; the map block, its notes and the list
-   card follow each other inside the travel-menu section, which is what the
-   sticky map block stays over. */
-.free-time-hub .travel-menu { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; }
+   block has its own opaque light ground. */
 /* F4: the rentals' line, a pane of glass (.ds-glass.ds-pane.is-feathered) kept as low as its press. */
 .free-time-hub .travel-rentals {
   margin: 0;
@@ -142,14 +134,12 @@
 }
 .travel-map-marker-wrap:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); border-radius: 50%; box-shadow: var(--ds-focus-halo); }
 
-.travel-routes { display: grid; gap: var(--ds-space-2); }
 .travel-route {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--ds-space-1) var(--ds-space-2);
-  width: 100%;
   min-height: var(--ds-press-small);
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);

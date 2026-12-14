@@ -40,7 +40,7 @@ import { t } from "../../i18n";
 /**
  * Free time as B案「写真札で旅先を選ぶ」 (docs/02 「街歩きの画面」): the epilogue's button, one row of photo cards (「待機」,
  * the places, sightseeing and dates alike, then the tour when the city has one, then 「ホテル」, then the city's shop when
- * it has one (2026-11-20); the first place's
+ * it has one; the first place's
  * card is chosen first; the chosen card is the selection, and its card under the row has the waits, the event and the
  * way to choose and a small map, the booking, or the ways home; a swipe up departs with that event and way, waits the
  * chosen wait or rests by the chosen way home, only the chosen card flying; in the row a sideways drag or a swipe up may
@@ -81,7 +81,7 @@ export function PhotoCardFreeTime({
   const nudgeCue = useCueNudge(hub);
   const [mapOpen, setMapOpen] = useState(false);
   const [pick, setPick] = useState<string | null>(null);
-  // A new day (after a rest; 2026-11-14, the UI audit): the row starts again at the first place's card, with 「30分待つ」
+  // A new day (after a rest): the row starts again at the first place's card, with 「30分待つ」
   // and the fastest way home, so a habitual swipe up never waits or rests again by yesterday's choice (adjusted while
   // rendering; the selection follows the row: the sync below).
   const day = game.travel.day;
@@ -100,11 +100,11 @@ export function PhotoCardFreeTime({
   const { current, nearby, other, candidates, recommendedId, nearestId } = api.destinations;
   const places = useMemo(() => [...nearby, ...other], [nearby, other]);
   const tour = getTourOffers(game).length > 0 || game.tour?.status === "booked";
-  // The city's shop (2026-11-20): its card at the right end of the row; a talking shop's swipe up goes in while one of its
-  // scenes can run (2026-11-28).
+  // The city's shop: its card at the right end of the row; a talking shop's swipe up goes in while one of its
+  // scenes can run.
   const shopName = currentShop(game)?.nameJa ?? null;
   const shopEnters = shopScenesNow(game).length > 0;
-  // The map's scenes not open yet whose writer gave a hint (# hint:, 2026-11-13): with Debug mode on only, locked cards after the
+  // The map's scenes not open yet whose writer gave a hint (# hint:): with Debug mode on only, locked cards after the
   // places', never chosen to go (players never see them: a scene joins the row as a new card once it opens).
   const locked = useMemo(() => (debug ? hintedLockedScenes(game) : []), [game, debug]);
   const lockedKey = locked.map((scene) => `${scene.sceneId}:${scene.hintJa}`).join("\n");
@@ -132,7 +132,7 @@ export function PhotoCardFreeTime({
   }), [chosen]);
   usePreloadDestination(game, chosenWays);
   const waitOptions = useMemo(() => getTravelWaitOptions(game), [game]);
-  // No place can be gone to now: whether the money is why, for good in this city (budget-dead-end.ts; B1, 2026-11-13).
+  // No place can be gone to now: whether the money is why, for good in this city (budget-dead-end.ts; B1).
   const noPlace = !cards.some((card) => card.kind === "place" && card.entry.available);
   const outOfMoney = useMemo(() => noPlace && isBudgetDeadEnd(game), [noPlace, game]);
   const wait = chooseWait(waitOptions, waitPick);
@@ -154,7 +154,7 @@ export function PhotoCardFreeTime({
     const step = syncRow(cards, chosen, target, { fromMap });
     if (step && "turn" in step) {
       // Turned to the card the map chose: what was picked there (the hotel's way home) stays, so the row departs as the
-      // map's bar showed (2026-11-30: it went back to the fastest way).
+      // map's bar showed (not by the fastest way).
       if (fromMap) setPickedOn(step.turn);
       setPick(step.turn);
     }
@@ -255,8 +255,8 @@ export function PhotoCardFreeTime({
 
     <section className="photo-menu" aria-label={t("{city}の行き先", { city: city.nameJa })} data-testid="travel-menu">
       {/* 「待機」 is named only while one of its waits can be made (late in the evening none can). Out of money for good in this
-          city, the line says so and points to ロード instead (B1, 2026-11-13: running short is part of play, and nothing ends the trip). */}
-      {noPlace && <p className="photo-menu-note ds-glass ds-pane is-feathered">{outOfMoney
+          city, the line says so and points to ロード instead (B1: running short is part of play, and nothing ends the trip). */}
+      {noPlace && <p className="photo-menu-note ds-glass ds-pane is-feathered is-tight">{outOfMoney
         ? t("旅行予算が足りず、この街で今できることがありません。メニューの「セーブ・ロード」で前のセーブに戻れます。")
         : wait ? t("今すぐ行ける場所はありません。「ホテル」で休むか、「待機」で時間を待てます。") : t("今すぐ行ける場所はありません。「ホテル」で休めます。")}</p>}
       <div className="photo-stage">
@@ -286,7 +286,7 @@ export function PhotoCardFreeTime({
 const NUDGE_MS = 800;
 
 /**
- * The chosen 「待機」 wait or way home pressed again (2026-11-14, the UI audit: a press there only chooses): the chosen
+ * The chosen 「待機」 wait or way home pressed again (a press there only chooses): the chosen
  * photo card's swipe cue nudges (photo-free-time.css `data-nudge`), since the swipe up is what waits or rests. In the
  * row only (the list and the expanded map show their own 「待つ」 and 「休む」).
  */
@@ -311,7 +311,7 @@ const JOIN_DELAY_MS = MOTION.fast;
 const JOIN_MS = MOTION.long;
 
 /**
- * The cards new to the row (2026-11-13, photo-cards.ts newCardIds): a destination the story opened (a date whose `when:`
+ * The cards new to the row (photo-cards.ts newCardIds): a destination the story opened (a date whose `when:`
  * came true, a night's encounter...) or a tour on offer, found against the cards the row has shown in this city during
  * this play (`seenCards`, GameApp's memory; without it nothing joins). When some appear (as the screen opens after a
  * scene, or while it shows), `onJoin` hears them in the row's order, they are dealt in (photo-free-time.css) and

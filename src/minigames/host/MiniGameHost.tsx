@@ -27,6 +27,7 @@ import {
 } from "./timing";
 import type { MiniGameEnvironment } from "./MiniGameProvider";
 import "./host.css";
+import "./skin.css";
 import { served } from "../../components/served";
 import { t } from "../../i18n";
 
@@ -234,7 +235,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
   }, []);
   const sound = useCallback((id: string, level?: { volume?: number; rate?: number }) => {
     if (definition?.sounds.includes(id)) playSound(id, level);
-    else if (import.meta.env.DEV) console.warn(`The mini-game ${tag.id} rings ${id}, which its definition's sounds do not list`);
+    else if (import.meta.env.DEV) console.warn(`ミニゲーム ${tag.id} が、定義の sounds にない効果音 ${id} を鳴らそうとしました`);
   }, [definition, tag.id]);
   /** The play's vibration: not just after the host's finish vibrated (that one is felt already). */
   const playVibrate = useCallback((kind: VibrationKind) => {
@@ -269,7 +270,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
     const current = runRef.current;
     if (!definition || !current || endedRef.current) return;
     if (!definition.outcomes.some((item) => item.id === outcome)) {
-      if (import.meta.env.DEV) console.error(`The mini-game ${tag.id} ended with ${outcome}, which is none of its outcomes`);
+      if (import.meta.env.DEV) console.error(`ミニゲーム ${tag.id} が、結果にない ${outcome} で終わろうとしました`);
       return;
     }
     endedRef.current = true;
@@ -280,7 +281,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
       try {
         rating = played.rules.rate(options.record, current.practice ? practiceParams.ok && practiceParams.value : params.ok && params.value) ?? null;
       } catch (error) {
-        if (import.meta.env.DEV) console.error(`The mini-game ${tag.id} could not rate its play`, error);
+        if (import.meta.env.DEV) console.error(`ミニゲーム ${tag.id} の遊びの評価ができませんでした`, error);
       }
     }
     const takenOutcome = definition.outcomes.find((item) => item.id === outcomeTaken);
@@ -334,7 +335,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
         timersHere.push(window.setTimeout(() => playSound("applause"), still ? 0 : 3 * MINI_GAME_STAR_STEP_MS));
     }
     // 「次へ」 by itself only while the page is seen: a hidden page waits, and the card's time starts again as it comes back
-    // (2026-11-30: it went on unseen, and the card's ★ and word were never seen), as practice's cut-in waits.
+    // (else it would go on unseen, and the card's ★ and word never be seen), as practice's cut-in waits.
     let advance: number | undefined;
     const waitToAdvance = () => {
       window.clearTimeout(advance);
@@ -467,7 +468,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
   };
   const isQuit = (event: SyntheticEvent) => (event.target as Element | null)?.closest?.("[data-minigame-quit], .minigame-result");
   const onLayerPointer = (event: PointerEvent) => {
-    // 「おまかせ」: a tap anywhere skips to its outcome (2026-11-13: less waiting).
+    // 「おまかせ」: a tap anywhere skips to its outcome (less waiting).
     if (event.button !== 0 || isQuit(event) || endedRef.current || paused || auto === null) return;
     if (runRef.current && performance.now() - runRef.current.startedAt < MINI_GAME_START_GUARD_MS) return;
     end(auto);
@@ -510,7 +511,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
 
   return (
     <div className="choices minigame-ready" data-testid="minigame" data-game={tag.id}>
-      <div className="minigame-card ds-glass ds-card" data-brief={brief || undefined} data-testid="minigame-card">
+      <div className={`minigame-card ds-glass ds-card${brief ? " is-tight" : ""}`} data-brief={brief || undefined} data-testid="minigame-card">
         {definition.controls && auto === null && <HandDemo kind={definition.controls} still={still} />}
         <div className="minigame-card-text">
           {!brief && <p className="minigame-card-title">{definition.titleJa}
@@ -522,15 +523,15 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
         <div className="minigame-failed" role="alert">
           <p>{t("ミニゲームを読み込めませんでした。")}</p>
           <div className="minigame-failed-actions">
-            {load.status === "failed" && <button type="button" className="secondary" data-testid="minigame-retry" onClick={() => setAttempt((value) => value + 1)}>{t("もう一度")}</button>}
-            <button type="button" className="primary" data-testid="minigame-fallback" disabled={!armed} onClick={() => choose(taken(tag.auto))}>{t("おまかせで進める")}</button>
+            {load.status === "failed" && <button type="button" className="secondary is-on-scene" data-testid="minigame-retry" onClick={() => setAttempt((value) => value + 1)}>{t("もう一度")}</button>}
+            <button type="button" className="primary is-on-scene" data-testid="minigame-fallback" disabled={!armed} onClick={() => choose(taken(tag.auto))}>{t("おまかせで進める")}</button>
           </div>
         </div>
       ) : (
         <div className="minigame-card-actions" data-practice={practiceOffer ? true : undefined}>
-          {practiceOffer && <button type="button" className="secondary minigame-practice" data-testid="minigame-practice"
+          {practiceOffer && <button type="button" className="secondary is-on-scene minigame-practice" data-testid="minigame-practice"
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(true, false, event.currentTarget)}>{t("練習する")}</button>}
-          <button ref={startButton} type="button" className="primary minigame-start" data-testid="minigame-start"
+          <button ref={startButton} type="button" className="primary is-on-scene minigame-start" data-testid="minigame-start"
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(false, false, event.currentTarget)}>
             {load.status === "loading" ? t("読み込み中…") : definition.startJa} <span aria-hidden="true">→</span>
           </button>
@@ -544,7 +545,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
         <div className="minigame-debug" role="group" aria-label="結果を選ぶ（Debug）">
           <p className="fine-print">Debug：結果を選ぶ</p>
           {definition.outcomes.map((item) => (
-            <button key={item.id} type="button" className="secondary" data-testid={`minigame-debug-${item.id}`} disabled={!armed || !!run}
+            <button key={item.id} type="button" className="secondary is-small" data-testid={`minigame-debug-${item.id}`} disabled={!armed || !!run}
               onClick={() => choose(taken(item.id))}>
               {item.labelJa}（{item.id}{taken(item.id) !== item.id ? ` → 今は ${taken(item.id)}` : ""}）</button>
           ))}

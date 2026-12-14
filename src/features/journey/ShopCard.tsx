@@ -10,7 +10,8 @@ import { currentShop, shopOutfits, shopTalks, type ShopOutfitChoice } from "../.
 import { shopScenesNow } from "../../domain/occasion";
 import { HeroineNote } from "../battle/HeroineNote";
 import { withNames } from "../romance/names";
-import "./shop-card.css";
+import "./photo-free-time.css";
+import { cardPane } from "./PlaceCard";
 import { FitText } from "../../components/FitText";
 import { ignoreRepeat } from "../../components/press-keys";
 import { served } from "../../components/served";
@@ -28,7 +29,7 @@ function outfitPicture(costume: string): string | null {
  * with her small standing picture in it, its description and price. 「買う」 asks once more in a dialog (the budget after
  * it), then pays once (outfits.ts buyOutfit); an outfit bought offers 「着てみる」 (or says she wears it). Bought outfits
  * stay the party's for the rest of the journey: the header's 「服」 changes between them and 普段の服.
- * A talking shop (2026-11-26: scenes at `# at: shop <shop>`, outfits.ts shopTalks) has no 「買う」: its 「店に入る」 opens its
+ * A talking shop (scenes at `# at: shop <shop>`, outfits.ts shopTalks) has no 「買う」: its 「店に入る」 opens its
  * scenes, where the price is agreed and the outfit is got, and each outfit not owned shows what the shop first asks (言い値).
  * In the row a swipe up on the shop's photo card goes in, as the other destinations go (2026-11-28 user decision), and its
  * 「店に入る」 is for screen readers and keys only (`quietGo`).
@@ -55,13 +56,13 @@ export function ShopCard({ game, onBuy, onWear, onEnter, heading = true, quietGo
   const boughtOutfit = choices.find((choice) => choice.outfit.id === bought && choice.owned)?.outfit;
   // Her words about what was just bought, else her words about the shop (none: no note).
   const line = boughtOutfit ? boughtOutfit.boughtLineJa : shop.heroineLineJa;
-  return <section className="place-card shop-card ds-glass ds-pane is-feathered" data-testid="shop-card" aria-labelledby={`${id}-name`}>
+  return <section className={`place-card shop-card${cardPane(heading)}`} data-testid="shop-card" aria-labelledby={`${id}-name`}>
     <h2 id={`${id}-name`} className={heading ? "place-card-name" : "sr-only"}><FitText text={shop.nameJa} /></h2>
     <p className="place-card-hook">{shop.descriptionJa}</p>
     {/* A new note when something is bought, so it comes in again (place-card-heroine). */}
     {line && <HeroineNote key={boughtOutfit?.id ?? "shop"} className="place-card-heroine" label={game.heroineName} hideLabel
       text={withNames(line, game)} emotion={boughtOutfit ? "happy" : "smile"} cityId={cityId} testId="shop-heroine-line" />}
-    {canEnter && <button type="button" className={`primary shop-enter${quietGo ? " is-quiet" : ""}`} data-testid="shop-enter"
+    {canEnter && <button type="button" className={`primary is-compact shop-enter${quietGo ? " is-quiet" : ""}`} data-testid="shop-enter"
       onKeyDown={ignoreRepeat} onClick={() => onEnter()}>{t("店に入る")}</button>}
     <ul className="shop-outfits" aria-label={t("売っている服")}>
       {choices.map((choice) => {
@@ -78,10 +79,10 @@ export function ShopCard({ game, onBuy, onWear, onEnter, heading = true, quietGo
             {choice.owned
               ? worn
                 ? <p className="shop-outfit-state" data-testid="shop-outfit-worn">{t("着ています")}</p>
-                : <button type="button" className="secondary shop-outfit-action" data-testid="shop-outfit-wear" onClick={() => onWear(outfit.id)}>{t("着てみる")}</button>
+                : <button type="button" className="secondary is-small shop-outfit-action" data-testid="shop-outfit-wear" onClick={() => onWear(outfit.id)}>{t("着てみる")}</button>
               : talks
                 ? <p className="shop-outfit-asking" data-testid="shop-outfit-asking">{t("店の言い値 {price}", { price: money(outfit.price) })}</p>
-                : <button type="button" className="primary shop-outfit-action" data-testid="shop-outfit-buy" disabled={!choice.available}
+                : <button type="button" className="primary is-compact shop-outfit-action" data-testid="shop-outfit-buy" disabled={!choice.available}
                 onClick={() => setConfirm(choice)}>
                 <span>{t("買う")}</span><span className="shop-outfit-price">{money(outfit.price)}</span>
               </button>}

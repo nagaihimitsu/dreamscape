@@ -11,19 +11,8 @@
   color: var(--ds-ink);
   border-bottom: var(--ds-edge-thin) solid var(--ds-line);
 }
-.journey-stage span:last-child {
-  flex-shrink: 0;
-  padding: var(--ds-space-1) var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-dark-2);
-  color: var(--ds-on-dark);
-  font-weight: var(--ds-weight-bold);
-}
-@media (max-width: 480px) {
-  .journey-stage {
-    padding: var(--ds-space-2) var(--ds-space-6);
-  }
-}
+/* Where the journey is (「ふたりの街歩き」): the dark chip (.ds-chip.is-dark), kept whole. */
+.journey-stage .ds-chip { flex-shrink: 0; }
 
 .journey-selection { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-4) 0; font-size: var(--ds-text-small); }
 /* The caption's row when something sits beside it (the title's 「オフラインで遊ぶ」): the row keeps the caption's height, and
@@ -32,9 +21,8 @@
 .journey-selection-head > label { flex: none; white-space: nowrap; }
 .journey-selection-head > .text-button { display: inline-flex; align-items: flex-end; min-height: var(--ds-press-small); margin: -26px -5px -6px auto; padding: 0 var(--ds-space-1) var(--ds-space-2); font-size: var(--ds-text-small); line-height: inherit; white-space: nowrap; }
 .journey-select { position: relative; display: block; }
-/* The journey select looks like the text fields (stage 2.2) with its own chevron (⌄). */
-.journey-select-value { display: block; padding: var(--ds-space-3) var(--ds-space-8) var(--ds-space-3) var(--ds-space-2); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
-.journey-select-value::after { content: ""; position: absolute; top: 50%; right: var(--ds-space-4); width: 8px; height: 8px; border-right: var(--ds-edge) solid var(--ds-ink); border-bottom: var(--ds-edge) solid var(--ds-ink); transform: translateY(-70%) rotate(45deg); }
+/* The journey's name, shown in the select's look (.ds-field.is-select); the real select lies clear over it. */
+.journey-select-value { display: block; line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 .journey-select select { position: absolute; inset: 0; width: 100%; height: 100%; min-height: var(--ds-press); margin: 0; opacity: 0; font-size: var(--ds-text-body); cursor: pointer; }
 /* The select is transparent, so its focus ring is drawn on the value box. Browsers
    without :has() (Safari before 15.4) show it whenever the select has focus;

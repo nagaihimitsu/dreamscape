@@ -7,8 +7,8 @@ import { resolveRomanceChoice } from "./romance-random";
 import { advanceScene, chooseScene } from "./scene";
 import { sceneById, sceneTicketIndex } from "./scene-effects";
 
-// Debug's opener of a date: the map scene at its place, as its map event opens it (docs/17 stage 4b).
-const seed: DebugSettings = { scene: "date", id: "mi_milano_novecento_date_01", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" };
+// Debug's opener of a date by its scene ID: the map scene at its place, as its map event opens it (docs/17 stage 4b).
+const seed: DebugSettings = { scene: "mi_milano_novecento_date_01", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" };
 
 function untilChoice(initial: GameState): GameState {
   let state = initial;
@@ -25,11 +25,11 @@ describe("applying a date choice's saved random result", () => {
   ] as const)("applies only saved random deltas at stage %i and roll %i", (stage, roll, outcome) => {
     // The third choice of the first moment: its option ID and # profile: in the date's knot.
     const currentId = "first_bold";
-    const scene = sceneById(seed.id)!;
+    const scene = sceneById(seed.scene!)!;
     const option = scene.options.find((item) => item.id === currentId)!;
     expect(option.profile).toBe("bold");
     const ready = untilChoice(createDebugState({ ...seed, roll: roll === 0 ? "positive" : "negative", affection: stage === 1 ? 0 : 10, trust: stage === 1 ? 0 : 10, spark: stage === 1 ? 0 : 10 }));
-    expect(ready.activeScene?.sceneId).toBe(seed.id);
+    expect(ready.activeScene?.sceneId).toBe(seed.scene);
     // Stage is independent of the current relationship values; use a valid
     // current state to confirm the saved random result isn't applied twice.
     const prepared = stage === 1 ? ready : validateGameState({ ...ready, romanceStage: 4 });

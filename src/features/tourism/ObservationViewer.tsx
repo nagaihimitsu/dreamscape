@@ -2,13 +2,17 @@ import { t } from "../../i18n";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   constrainView,
+  distance,
   fittedSize,
   focusRegion,
   INITIAL_VIEW,
+  KEY_STEP,
   MAX_SCALE,
+  midpoint,
   MIN_SCALE,
   regionCenter,
   transformGesture,
+  ZOOM_STEP,
   type ImageRegion,
   type Point,
   type Size,
@@ -28,7 +32,7 @@ interface ObservationPoint {
 }
 
 /**
- * The observation's photos (2026-11-30, a landmark's observationImageAssetIds): the one shown (`index`, from 0), how many,
+ * The observation's photos (a landmark's observationImageAssetIds): the one shown (`index`, from 0), how many,
  * and turning to the one before (-1) or after (+1).
  */
 export interface ObservationPhotos {
@@ -46,18 +50,12 @@ interface Props {
   discoveredIds: string[];
   selectedId: string | null;
   focusRequest?: number;
-  inert?: boolean;
   landmarkName: string;
   onNotebook: () => void;
   onProceed: () => void;
   onSelect: (id: string) => void;
 }
 
-const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
-const midpoint = (a: Point, b: Point): Point => ({
-  x: (a.x + b.x) / 2,
-  y: (a.y + b.y) / 2,
-});
 // Keep the surrounding artwork visible when a clue is selected. Players can
 // still zoom closer themselves without the viewer changing their gesture.
 const CLUE_FOCUS_SCALE = 1.2;
@@ -68,7 +66,6 @@ export function ObservationViewer({
   discoveredIds,
   selectedId,
   focusRequest = 0,
-  inert = false,
   landmarkName,
   onNotebook,
   onProceed,
@@ -258,14 +255,14 @@ export function ObservationViewer({
   }
 
   const fitted = fittedSize(asset, viewport);
-  const proceed = <button type="button" className="primary arrow-only observation-proceed" data-testid="observation-proceed" aria-label={t("進む")} onClick={onProceed}>
+  const proceed = <button type="button" className="primary is-compact arrow-only observation-proceed" data-testid="observation-proceed" aria-label={t("進む")} onClick={onProceed}>
     <span aria-hidden="true">→</span>
   </button>;
   return (
-    <div className="observation-viewer" inert={inert}>
+    <div className="observation-viewer">
       <div
         ref={viewportRef}
-        className="observation-viewport"
+        className="ds-zoom-view observation-viewport"
         data-testid="observation-viewport"
         data-scale={view.scale}
         data-x={view.x}
@@ -282,10 +279,10 @@ export function ObservationViewer({
         onKeyDown={(event) => {
           if (event.target !== event.currentTarget) return;
           const steps: Record<string, Point> = {
-            ArrowLeft: { x: 60, y: 0 },
-            ArrowRight: { x: -60, y: 0 },
-            ArrowUp: { x: 0, y: 60 },
-            ArrowDown: { x: 0, y: -60 },
+            ArrowLeft: { x: KEY_STEP, y: 0 },
+            ArrowRight: { x: -KEY_STEP, y: 0 },
+            ArrowUp: { x: 0, y: KEY_STEP },
+            ArrowDown: { x: 0, y: -KEY_STEP },
           };
           const step = steps[event.key];
           if (step) {
@@ -303,10 +300,10 @@ export function ObservationViewer({
             );
           } else if (event.key === "+" || event.key === "=") {
             event.preventDefault();
-            zoom(1.4);
+            zoom(ZOOM_STEP);
           } else if (event.key === "-") {
             event.preventDefault();
-            zoom(1 / 1.4);
+            zoom(1 / ZOOM_STEP);
           } else if (event.key === "0") {
             event.preventDefault();
             updateView(INITIAL_VIEW);
@@ -315,13 +312,13 @@ export function ObservationViewer({
       >
         <div className="observation-overlay">
           <span className="ds-chip is-dark observation-location">{landmarkName}</span>
-          <button type="button" className="notebook-button fx-host" onPointerDown={(event) => event.stopPropagation()} onClick={onNotebook}>
+          <button type="button" className="primary is-compact notebook-button fx-host" onPointerDown={(event) => event.stopPropagation()} onClick={onNotebook}>
             {t("手がかり帳")}<NotebookCueMarks />
           </button>
         </div>
         <img
           key={asset.path}
-          className="observation-image"
+          className="ds-zoom-image observation-image"
           data-turn={turn === 1 ? "next" : turn === -1 ? "prev" : undefined}
           data-testid="observation-image"
           src={served(asset.path)}
@@ -363,15 +360,15 @@ export function ObservationViewer({
               </button>
             );
           })}
-        {/* More than one photo (2026-11-30): ‹ › at its sides (none at either end), as the SNS's cards, and a dot per photo. */}
+        {/* More than one photo: ‹ › at its sides (none at either end), as the SNS's cards, and a dot per photo. */}
         {many && <>
           <button ref={prevButton} type="button" className="observation-turn is-prev" data-testid="observation-photo-prev" hidden={!canTurn(-1)}
             onPointerDown={(event) => event.stopPropagation()} onClick={() => turnPhoto(-1)}>
-            <span aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span>
+            <span className="ds-turn-mark" aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span>
           </button>
           <button ref={nextButton} type="button" className="observation-turn is-next" data-testid="observation-photo-next" hidden={!canTurn(1)}
             onPointerDown={(event) => event.stopPropagation()} onClick={() => turnPhoto(1)}>
-            <span aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span>
+            <span className="ds-turn-mark" aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span>
           </button>
           <span className="observation-dots" aria-hidden="true">
             {Array.from({ length: photos!.count }, (_, index) =>
@@ -380,14 +377,14 @@ export function ObservationViewer({
         </>}
       </div>
       {many && <p className="sr-only" aria-live="polite" data-testid="observation-photo-count">{t("写真 {index} / {count}", { index: photos!.index + 1, count: photos!.count })}</p>}
-      <div className="observation-controls" aria-label={t("画像の拡大と縮小")}>
+      <div className="ds-zoom-tools observation-controls" aria-label={t("画像の拡大と縮小")}>
         <button
           type="button"
           className="ds-icon-button"
           data-testid="zoom-out"
           aria-label={t("画像を縮小")}
           disabled={view.scale <= MIN_SCALE}
-          onClick={() => zoom(1 / 1.4)}
+          onClick={() => zoom(1 / ZOOM_STEP)}
         >
           −
         </button>
@@ -398,14 +395,14 @@ export function ObservationViewer({
           data-testid="zoom-in"
           aria-label={t("画像を拡大")}
           disabled={view.scale >= MAX_SCALE}
-          onClick={() => zoom(1.4)}
+          onClick={() => zoom(ZOOM_STEP)}
         >
           ＋
         </button>
         <button
           type="button"
           data-testid="zoom-reset"
-          className="ds-icon-button observation-reset"
+          className="ds-icon-button ds-zoom-reset"
           aria-label={t("画像全体を見る")}
           onClick={() => updateView(INITIAL_VIEW)}
         >
@@ -416,14 +413,14 @@ export function ObservationViewer({
         <button
           type="button"
           data-testid="toggle-markers"
-          className="secondary observation-marker-toggle"
+          className="secondary is-small observation-marker-toggle"
           aria-pressed={!markersVisible}
           onClick={() => setMarkersVisible((visible) => !visible)}
         >
           {markersVisible ? t("印を隠す") : t("印を表示")}
         </button>
       </div>
-      {/* 「進む」 on a row of its own under the toolbar, the row's wide part (2026-11-14, the phone UI audit: it was the
+      {/* 「進む」 on a row of its own under the toolbar, the row's wide part (not the
           smallest button). */}
       <div className="observation-next">
         {proceed}
@@ -435,7 +432,7 @@ export function ObservationViewer({
       </p>
       {/* On screen only while the picture itself has keyboard focus (2026-11-11, the user's decision); screen
           readers have the line above. */}
-      <p className="observation-key-hint" aria-hidden="true">{t("矢印キーで移動できます。")}</p>
+      <p className="ds-zoom-key-hint observation-key-hint" aria-hidden="true">{t("矢印キーで移動できます。")}</p>
     </div>
   );
 }

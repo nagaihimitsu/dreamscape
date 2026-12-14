@@ -17,8 +17,8 @@ export interface HudState {
  * - "all": every part, also the budget (and free time's own tool, 地図). Such a scene while it waits for a choice (one of
  *   the story's, a quiz's answer, the evidence of a reasoning quiz), and every other screen (free
  *   time, the observation, 交際開始).
- * - "quiet": such a scene, waiting for no choice, while its line is quiet (`# quiet:`, the scene tags of
- *   2026-11-11): the whole header steps aside. At a choice it shows "all" again.
+ * - "quiet": such a scene, waiting for no choice, while its line is quiet (`# quiet:`, a scene
+ *   tag): the whole header steps aside. At a choice it shows "all" again.
  * The parts that "talk" and "quiet" leave out keep their room (journey-hud.css), so nothing under the
  * header moves when they show at a choice.
  */

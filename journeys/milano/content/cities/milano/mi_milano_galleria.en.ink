@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // ガッレリアの場所のファイル。
-// 観光案内、通常戦、道中交流と会話、デート（告白を除く特別なデートも、地図の出来事がガッレリアにある）。
+// 観光案内、通常戦、出会いの場面と会話、デート（告白を除く特別なデートも、地図の出来事がガッレリアにある）。
 // 訪問の流れ：案内 → 観察 → 「回らない願掛け」 → 「券を一枚」 → バトル → 「リナの紋章室」。観察の後の場面は、終わると次の場面か観察へ戻る。
 
 ::: observation milano_galleria_vittorio_emanuele_ii
@@ -195,7 +195,7 @@ Your hand stopped when you were deleting it.
 Yeah. Because it was a nice sound. That was the part I hated most.
 -> END
 
-// 道中交流「回らない願掛け」（knot の名前 mi_milano_galleria_fortune が交流のID。2026-11-13 に 1場面1ファイル・encounters/catalog.json から移した）。
+// 出会いの場面「回らない願掛け」（knot の名前 mi_milano_galleria_fortune が場面のID）。
 // ガッレリアの観察で「進む」を押した後（# at: observe と # priority: の番号の順）に始まり、終わると観察に戻る。どの選択肢でも完了する（「また今度」はない）。
 // 観察を開き直すと、また会える（# repeat: always。前のカタログと同じ）。
 // 雄牛がどこの紋章かは言わない（観察の資料と、バトルの第3問の答え）。言い伝えは言い伝えとして言う（出典は scenes/catalog.json）。
@@ -269,7 +269,7 @@ With strangers, he only talks about shoes. If you listen to the end, that's plen
 The ticket you got had just one notch cut in its corner.
 -> END
 
-// 道中交流「リナの紋章室」（knot の名前 mi_milano_galleria_print が交流のID。2026-11-13 の改稿で「券を一枚、手の中へ」（galleria_ticket_press）をまとめた）。
+// 出会いの場面「リナの紋章室」（knot の名前 mi_milano_galleria_print が場面のID。2026-11-13 の改稿で「券を一枚、手の中へ」（galleria_ticket_press）をまとめた）。
 // ガッレリアの場所（milano_galleria）の本筋の後（# priority: +1）：ガッレリアのバトルの結果を閉じた後と、ガッレリアのデートの後に始まる。願掛けを見た後だけ。
 // 券（願掛けの後の会話でもらう）を持っていれば、刷る版を選ぶ：雄牛・屋根・列の少年に譲る（くじの代わりの「候補から選ぶ」。どれも正誤はない）。
 // 券がなければ（今の版のセーブで願掛けを終えた人も）、見本を見るか、4ユーロで実演。どちらの道にも「また今度」があり、同じ場所の後の時点（デートの後）にまた会える。
@@ -449,7 +449,7 @@ description: You chose time together without rushing an answer.
 :::
 
 // デート（本筋）。
-// 「待って」の後に、夜だけ出る（JSON の when の time night。2026-11-13）。「今日は返事をしない」と言った日には返事をせず、次の日以降の昼に、
+// 「待って」の後に、夜だけ出る（# when: time night。2026-11-13）。「今日は返事をしない」と言った日には返事をせず、次の日以降の昼に、
 // ダルセナで彼女から返事をする（mi_milano_darsena.ink の mi_milano_answer_01）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === mi_milano_reassurance_01 ===

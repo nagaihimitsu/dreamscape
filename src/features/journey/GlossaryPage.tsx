@@ -11,10 +11,10 @@ import { t } from "../../i18n";
 const photoOf = (term: ListedTerm) => tourismAssets.find((asset) => asset.id === term.imageId);
 
 /**
- * 「旅の図鑑」, the page of ≡メニュー's 「ノート」 (NoteDialog.tsx; its own item 2026-11-13, one dialog with 英語ノート since
- * 2026-11-20): the journey's terms as small cards by group (glossary-book.ts), with how
+ * 「旅の図鑑」, the page of ≡メニュー's 「ノート」 (NoteDialog.tsx):
+ * the journey's terms as small cards by group (glossary-book.ts), with how
  * far the save has come (「12 / 30」). A term met shows its photo (the square `thumb` content:build makes: the original
- * may be 1920 px for a tile of about 80, 2026-12-11) and name (「NEW」 on one met since 旅の図鑑 was last
+ * may be 1920 px for a tile of about 80) and name (「NEW」 on one met since 旅の図鑑 was last
  * opened, `newIds`); a term not met yet is an empty card with neither. A card opens larger in its own dialog: the photo
  * whole, the name with its reading or other name, its group and the line, 「閉じる」 in its title bar, over the note,
  * which it closes back to. The photo's credit is not shown here (2026-11-15 user decision): ゲームの設定 →
@@ -32,7 +32,7 @@ export function GlossaryPage({ journeyId, met, newIds, revealAll = false }: {
         <span aria-hidden="true">{glossaryProgress(book)}</span><span className="sr-only">{glossaryProgressSpoken(book)}</span>
       </p>
       {revealAll && <p className="fine-print glossary-debug-note">{t("Debug：まだ出会っていない言葉も「未入手」の印を付けて出しています。")}</p>}
-      {book.met === 0 && !revealAll && <p className="glossary-empty">{t("物語で初めて出会った言葉が、写真と一緒にここに入ります。")}</p>}
+      {book.met === 0 && !revealAll && <p className="ds-empty glossary-empty">{t("まだ出会った言葉はありません。")}</p>}
       {book.groups.map((group) => <section key={group.category} className="glossary-group" aria-labelledby={`glossary-group-${group.category}`}>
         <h3 id={`glossary-group-${group.category}`}>
           {group.titleJa}<span className="glossary-group-count" aria-hidden="true">{group.met} / {group.cards.length}</span>

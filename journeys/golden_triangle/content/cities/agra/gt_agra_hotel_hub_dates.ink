@@ -9,7 +9,7 @@ INCLUDE modules.ink
 // （告白の記録は前のまま）、このデートは遊んだことになるので、アーグラではもう告白できない。告白した選択肢は gt_agra_confessed を立てる
 // （ジャイプールの告白の言い出し・彼女からの告白が読む）。
 // 告白のデートが出るのは、断られた後に新しい通常デートを1つ終えてから（# when: date_since_rejection。2026-11-15 から書く人が決める）。
-// 旅で最初の告白なので、今は通らない（このデートを繰り返せるように JSON の repeatable にしたときに通る）。
+// 旅で最初の告白なので、今は通らない（このデートを繰り返せるように頭に # repeat: always を書いたときに通る）。
 
 // 【3】
 === gt_agra_date_confession ===
@@ -226,10 +226,9 @@ INCLUDE modules.ink
 // 告白の前置き。返事（confession_result）はデートを始めたときに決まっているので、前置きもそれで分ける。
 // 交際が始まる道だけ、彼女から屋上に誘い、背中の字を明かす（交際は旅で1回なので、背中の字も1回）。ロータス寺院のデートを
 // した人に明かす（あの場面では読めない。「読めなかった」と答えた人には、約束どおり声で言い直す形で）。
-// 断る・「待って」の道は、主人公から誘って言い出す。前に告白していれば、挑み直しの言い出しにする。
+// 断る・「待って」の道は、主人公から誘って言い出す。
 // 告白のデートは、ほかのデートと同じく各都市で1回（2026-11-13。返事にかかわらず思い出になる）。アーグラは旅で最初の告白なので、
-// 下の cond("done gt_agra_date_confession")・cond("done gt_agra_date_reassurance") は、この告白のデートを繰り返せるように
-// （JSON の repeatable）したときだけ真になる（声の収録があるので消さない）。
+// 前の告白や「待って」の後のデートを受けた言い出しはない（それはジャイプールの前置きにある）。
 // 【3】手伝いの knot：告白の前置き（選択なし）
 === gt_agra_confession_lead ===
 # speaker: narrator
@@ -237,32 +236,13 @@ INCLUDE modules.ink
 しばらく、二人とも黙っていた。彼女の肩の向こうで、白いドームが夜に浮かんでいる。
 {
 - confession_result == "accepted":
-    {
-    - cond("done gt_agra_date_reassurance"):
-        # speaker: heroine
-        # emotion: serious
-        # voice: gt_agra_confession_lead_001
-        この前の続き、したくて、屋上に誘ったの。答えは、わたしから言いたかったから
-        # speaker: heroine
-        # voice: gt_agra_confession_lead_002
-        でも、わたしが答える前に、もう一回だけ、聞かせてほしい。今度は、ちゃんと受け取るから
-    - cond("done gt_agra_date_confession"):
-        # speaker: heroine
-        # emotion: serious
-        # voice: gt_agra_confession_lead_003
-        今夜は、わたしが誘ったの。前に言ってくれたこと、あれからずっと考えてた
-        # speaker: heroine
-        # voice: gt_agra_confession_lead_004
-        だから、もう一回だけ、聞かせてほしい。今度は、ちゃんと受け取るから
-    - else:
-        # speaker: heroine
-        # emotion: serious
-        # voice: gt_agra_confession_lead_005
-        話したいことがあって、屋上に誘ったの。わたしたちの話は、こっち向きでしたかったから
-        # speaker: heroine
-        # voice: gt_agra_confession_lead_006
-        でも、その前に。……何か言いかけてる顔、ずっとしてるよ。先に、聞かせて
-    }
+    # speaker: heroine
+    # emotion: serious
+    # voice: gt_agra_confession_lead_005
+    話したいことがあって、屋上に誘ったの。わたしたちの話は、こっち向きでしたかったから
+    # speaker: heroine
+    # voice: gt_agra_confession_lead_006
+    でも、その前に。……何か言いかけてる顔、ずっとしてるよ。先に、聞かせて
     {
     - cond("flag gt_delhi_back_word_secret"):
         // 「読めなかった」と答えた人：ロータス寺院で約束したとおり、声で言い直す。
@@ -294,31 +274,16 @@ INCLUDE modules.ink
         書いたときは、声に出す勇気がなかったの。……はい、言った。じゃあ、次はそっちの番
     }
 - else:
-    {
-    - cond("done gt_agra_date_confession"):
-        # speaker: narrator
-        屋上に誘ったのは、今夜もこちらだった。彼女も、たぶん分かっている。
-        # speaker: narrator
-        縁に腰かけたまま、こちらが口を開くのを待っていた。
-        { cond("done gt_agra_date_reassurance"):
-            # speaker: narrator
-            答えは彼女から、と一度は言われていた。それでも、言わずにいられなかった。
-        }
-        # speaker: heroine
-        # voice: gt_agra_confession_lead_009
-        話、あるんでしょ。いいよ。最後まで、ちゃんと聞く
-    - else:
-        # speaker: narrator
-        夕食のあと、少し涼もうと屋上に誘ったのは、こちらだった。彼女は縁に腰かけて、洗濯物が風に揺れるのを眺めている。
-        言うなら、今だと思った。
-        # speaker: heroine
-        # voice: gt_agra_confession_lead_010
-        ん？　どうしたの、改まった顔して
-    }
+    # speaker: narrator
+    夕食のあと、少し涼もうと屋上に誘ったのは、こちらだった。彼女は縁に腰かけて、洗濯物が風に揺れるのを眺めている。
+    言うなら、今だと思った。
+    # speaker: heroine
+    # voice: gt_agra_confession_lead_010
+    ん？　どうしたの、改まった顔して
 }
 - ->->
 
-// 【3】「待って」と言われた後のデート（kind: reassurance。JSON の needsDeferred で出る。噛み合いの選択は1回）
+// 【3】「待って」と言われた後のデート（頭の # when: deferred で出る。噛み合いの選択は1回）
 === gt_agra_date_reassurance ===
 # scene
 # title: チャイが冷めるまで

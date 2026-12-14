@@ -1,4 +1,4 @@
-/* 操作の案内 (PlayGuide.tsx, 2026-11-30): the screen dimmed but for what the page names, a white ring round each, a
+/* 操作の案内 (PlayGuide.tsx): the screen dimmed but for what the page names, a white ring round each, a
    finger showing the way over the chosen card, and a pane of the light glass at the foot with the page's words. The
    motion stops under reduced motion (the system's setting or 「演出を短縮する」: .is-reduced, read once, and the page's
    .reduce-motion): the finger then rests on the card. */
@@ -120,7 +120,7 @@
   font-size: var(--ds-text-note);
   line-height: var(--ds-leading-body);
 }
-/* The header's tools two by two (2026-11-30: seven of them, the header kept in view over a low phone's screen). */
+/* The header's tools two by two (seven of them, the header kept in view over a low phone's screen). */
 .play-guide-tools {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--ds-space-3) var(--ds-space-4);
@@ -146,6 +146,6 @@
 /* The talk's three tools, one under another. */
 .play-guide-tools.is-row { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-2); }
 /* The way on, its arrow alone, at the foot's right beside the page's count. */
-.play-guide-next { width: auto; min-width: var(--ds-size-5); min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-4); }
+.play-guide-next { width: auto; min-width: var(--ds-size-5); }
 .play-guide.is-reduced .play-guide-card,
 .reduce-motion .play-guide-card { animation: none; }

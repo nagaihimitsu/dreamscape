@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CONTENT_ID_PATTERN } from "./content-id";
 import { japaneseText } from "./text-language";
 
 import { t } from "../i18n";
@@ -10,7 +11,7 @@ import { t } from "../i18n";
 // which src/content/index.ts reads. Light module (zod only).
 
 /** A term's ID, as `# term:` names it (the journey's prefix first, e.g. gt_term_golgappa). */
-export const TERM_ID = /^[a-z][a-z0-9_]*$/u;
+export const TERM_ID = CONTENT_ID_PATTERN;
 
 /**
  * What a term is, in the order 旅の図鑑 shows its groups. 2026-11-25 user decision: design (patterns, crafts, ornament), place
@@ -56,8 +57,8 @@ export const glossaryTermSchema = z.object({
   category: z.enum(GLOSSARY_CATEGORIES),
   lineJa: japaneseText,
   photoNoteJa: optionalText,
-  // The words a line's text is searched for, to show the term's tab on a line after it was met (src/content/mentions.ts;
-  // 2026-11-28): without it, its name and its other name; [] for none.
+  // The words a line's text is searched for, to show the term's tab on a line after it was met (src/content/mentions.ts):
+  // without it, its name and its other name; [] for none.
   mentionsJa: z.array(z.string().trim().min(1)).optional(),
   imageId: z.string().regex(TERM_ID, "Expected the ID of a tourism photo (tourism/catalog.json assets)"),
 }).strict();

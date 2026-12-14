@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { journeyDirectory } from "./content-layout";
 import { z } from "zod";
-import { catalogPartOf, cityLayer, contentLayers, displayPath, journeyLayer, loadContentSources, parseCatalog, readJourneyCatalog,
+import { cityLayer, contentLayers, displayPath, journeyLayer, loadContentSources, parseCatalog, readJourneyCatalog,
   readJourneyManifests, requireCity, selectJourneys, storyFile } from "./content-sources";
 import { writeContentMirror } from "./content-outputs";
 
@@ -149,12 +149,6 @@ describe("loadContentSources with journey layers", () => {
     expect(sources.catalogs["journeys/catalog.json"]!.value).toEqual({ schemaVersion: 1, journeys: [
       { id: "golden_triangle", cities: [{ id: "jaipur" }, { id: "delhi" }] }, { id: "milano", cities: [{ id: "milano" }] },
     ] });
-    // A file's own part of a catalog: a core file's JSON, a data file's catalogs[kind].
-    expect(catalogPartOf(sources, "encounters/catalog.json", path.join(root, `${GT}/cities/jaipur/jaipur.data.json`)))
-      .toEqual({ schemaVersion: 1, items: [JAIPUR_ITEM] });
-    expect(catalogPartOf(sources, "encounters/catalog.json", path.join(root, "content/encounters/catalog.json")))
-      .toEqual({ schemaVersion: 1, items: [{ id: "core_item" }] });
-    expect(catalogPartOf(sources, "encounters/catalog.json", path.join(root, `${MILANO}/cities/milano/milano.data.json`))).toBeUndefined();
   });
 
   it("reads the cities and tours of the data files, the scenarios with their city folder and the scenes' quizzes of their quiz blocks", () => {

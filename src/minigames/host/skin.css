@@ -1,0 +1,73 @@
+/* The host's own drawing (docs/13 2.6): the hand that shows how to play on the instruction card (HandDemo.tsx), and the
+   bursts and particles over the stage (juice.ts). As a skin's drawing, its shapes, sizes and moves are the picture's own
+   (the design's checks leave a skin.css out, src/app/design-tokens.test.ts); its colours are named once here. */
+/* The colours of the host's drawing, named once (docs/14 「デザインの決まり」); its dark line also edges the host's
+   words and faces over the scene (host.css). */
+:root {
+  --host-minigame-hand-finger-fill: #f6dcc4;
+  --host-minigame-hand-finger-line: #2a211c;
+  --host-minigame-hand-beat-fill: #ffffff;
+  --host-minigame-burst-ring-edge: #ffffff;
+  --host-minigame-particle-dust-ground: #d8bf94;
+  --host-minigame-particle-splash-ground: #e8f4ff;
+}
+
+/* The hand (HandDemo.tsx): 52 px, 36 in the one-line card; one round in 2.4 s (--present-medium); still at the press with less motion. */
+.minigame-hand { flex: none; width: 52px; height: 52px; overflow: hidden; }
+.minigame-card[data-brief] .minigame-hand { width: 36px; height: 36px; }
+.minigame-hand-finger { fill: var(--host-minigame-hand-finger-fill); stroke: var(--host-minigame-hand-finger-line); stroke-width: 2; stroke-linejoin: round; transform: translate(-2px, 4px); }
+.minigame-hand-button { fill: var(--ds-hairline); stroke: var(--host-minigame-hand-finger-line); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+.minigame-hand-ripple { fill: none; stroke: var(--ds-hairline); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.minigame-hand-spot { fill: color-mix(in srgb, var(--ds-on-dark) 32%, transparent); stroke: var(--host-minigame-hand-finger-line); stroke-width: 1.5; }
+.minigame-hand-spot-hit { fill: var(--ds-hairline); }
+.minigame-hand-trail { fill: none; stroke: var(--ds-hairline); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.minigame-hand-meter { fill: color-mix(in srgb, var(--ds-on-dark) 32%, transparent); stroke: var(--host-minigame-hand-finger-line); stroke-width: 1.5; }
+.minigame-hand-zone { fill: var(--ds-game-mark); }
+.minigame-hand-needle { fill: var(--ds-on-dark); stroke: var(--host-minigame-hand-finger-line); stroke-width: 1; }
+.minigame-hand-beat { fill: var(--ds-hairline); stroke: var(--host-minigame-hand-finger-line); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.minigame-hand[data-kind="tap-target"] .minigame-hand-finger { transform: translate(-2px, 6px); }
+.minigame-hand[data-kind="drag"] .minigame-hand-finger { transform: translate(6px, 0); }
+.minigame-hand[data-kind="timing"] .minigame-hand-finger,
+.minigame-hand[data-kind="rhythm"] .minigame-hand-finger { transform: translate(-2px, 10px); }
+.minigame-hand:not([data-still]) .minigame-hand-finger { animation: var(--present-medium) ease-in-out infinite; }
+.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-finger { animation-name: minigame-hand-tap; }
+.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-button { animation: minigame-hand-press var(--present-medium) infinite; }
+.minigame-hand:not([data-still])[data-kind="tap"] .minigame-hand-ripple { animation: minigame-hand-ripple var(--present-medium) infinite; }
+.minigame-hand:not([data-still])[data-kind="tap-target"] .minigame-hand-finger { animation-name: minigame-hand-seek; }
+.minigame-hand:not([data-still])[data-kind="tap-target"] .minigame-hand-spot-hit { animation: minigame-hand-found var(--present-medium) infinite; }
+.minigame-hand:not([data-still])[data-kind="drag"] .minigame-hand-finger { animation-name: minigame-hand-drag; animation-timing-function: linear; }
+.minigame-hand:not([data-still])[data-kind="drag"] .minigame-hand-trail { animation: minigame-hand-trail var(--present-medium) linear infinite; }
+.minigame-hand:not([data-still])[data-kind="timing"] .minigame-hand-finger { animation-name: minigame-hand-time; }
+.minigame-hand:not([data-still])[data-kind="timing"] .minigame-hand-needle { animation: minigame-hand-needle var(--present-medium) linear infinite; }
+.minigame-hand:not([data-still])[data-kind="rhythm"] .minigame-hand-finger { animation: minigame-hand-beat-tap 0.6s ease-in-out infinite; }
+.minigame-hand:not([data-still])[data-kind="rhythm"] .minigame-hand-beat { animation: minigame-hand-beat var(--present-medium) infinite; }
+@keyframes minigame-hand-tap { 0%, 30%, 62%, 100% { transform: translate(-2px, 12px); } 45%, 52% { transform: translate(-2px, 4px); } }
+@keyframes minigame-hand-press { 0%, 44%, 56%, 100% { transform: scale(1); } 48%, 52% { transform: scale(0.88); } }
+@keyframes minigame-hand-ripple { 0%, 46% { opacity: 0; transform: scale(1); } 50% { opacity: 1; } 80%, 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes minigame-hand-seek {
+  0%, 15% { transform: translate(-22px, 12px); } 35%, 45% { transform: translate(18px, 12px); }
+  65% { transform: translate(-2px, 12px); } 72%, 80% { transform: translate(-2px, 6px); } 90%, 100% { transform: translate(-22px, 12px); }
+}
+@keyframes minigame-hand-found { 0%, 72% { fill: color-mix(in srgb, var(--ds-on-dark) 25%, transparent); } 76%, 92% { fill: var(--ds-hairline); } 100% { fill: color-mix(in srgb, var(--ds-on-dark) 25%, transparent); } }
+@keyframes minigame-hand-drag {
+  0% { transform: translate(-24px, 10px); } 25% { transform: translate(-12px, 2px); } 50% { transform: translate(6px, 2px); }
+  75% { transform: translate(14px, -2px); } 90%, 100% { transform: translate(22px, 2px); }
+}
+@keyframes minigame-hand-trail { 0% { stroke-dashoffset: 100; } 90%, 100% { stroke-dashoffset: 0; } }
+@keyframes minigame-hand-needle { 0% { transform: translateX(-33px); } 66% { transform: translateX(15px); } 100% { transform: translateX(15px); } }
+@keyframes minigame-hand-time { 0%, 36%, 54%, 100% { transform: translate(-2px, 16px); } 42%, 48% { transform: translate(-2px, 10px); } }
+@keyframes minigame-hand-beat-tap { 0%, 30%, 100% { transform: translate(-2px, 16px); } 8%, 16% { transform: translate(-2px, 10px); } }
+@keyframes minigame-hand-beat { 0%, 12%, 100% { transform: scale(1); fill: var(--ds-hairline); } 4% { transform: scale(1.35); fill: var(--host-minigame-hand-beat-fill); } }
+.reduce-motion .minigame-hand *, .minigame-hand[data-still] * { animation: none !important; }
+
+/* Particles and rings: a dark 2 px edge so they read over a bright photo (group3 6.4). */
+.minigame-burst-ring, .minigame-particle { position: absolute; display: block; translate: -50% -50%; }
+.minigame-burst-ring { border: var(--ds-edge-thick) solid var(--host-minigame-burst-ring-edge); border-radius: 50%; box-shadow: 0 0 0 var(--ds-edge) var(--host-minigame-hand-finger-line), inset 0 0 0 var(--ds-edge) var(--host-minigame-hand-finger-line); }
+.minigame-particle { filter: drop-shadow(0 0 1px var(--host-minigame-hand-finger-line)) drop-shadow(0 0 1px var(--host-minigame-hand-finger-line)); }
+.minigame-particle > i { display: block; width: 100%; height: 100%; }
+.minigame-particle-star > i {
+  background: var(--host-minigame-burst-ring-edge);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.minigame-particle-dust > i { border-radius: 50%; background: var(--host-minigame-particle-dust-ground); }
+.minigame-particle-splash > i { border-radius: 50% 50% 50% 0; background: var(--host-minigame-particle-splash-ground); rotate: -45deg; }

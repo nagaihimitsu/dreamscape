@@ -360,7 +360,6 @@ wrong: 1858年1月、最後のムガル皇帝バハードゥル・シャー・�
 # background: gt_bg_delhi_red_fort
 # ambience: gt_amb_street_traffic
 # speaker: narrator
-# leave: enemy
 赤い城、暗くなってから。カムラの一覧の一行目が気になって、二人はもう一度、レッド・フォートの城門の前に来ていた。
 # speaker: narrator
 # item_out: gt_delhi_kamla_memo 1
@@ -441,8 +440,8 @@ wrong: 1858年1月、最後のムガル皇帝バハードゥル・シャー・�
 
 ::: quiz gt_delhi_finale_ladies_coach
 difficulty: easy
-question: アマンは、祖母がデリーメトロの「女性車両」の話をしたので、祖母が混乱していると考えています。祖母の言うことは正しいですか？
-answer: いいえ。デリーメトロの列車に、特別な車両は一つもない。
+question: アマンは、祖母がデリー・メトロの「女性車両」の話をしたので、祖母が混乱していると考えています。祖母の言うことは正しいですか？
+answer: いいえ。デリー・メトロの列車に、特別な車両は一つもない。
 answer: はい。進行方向の先頭車両は、女性専用になっている。
 answer: 日曜日だけ。一両が祖父母のために確保される。
 correct: 2
@@ -489,7 +488,7 @@ wrong: デリー・メトロには女性専用車両があり、進行方向の�
 
 ::: quiz gt_delhi_finale_moonlight_square
 difficulty: medium
-question: 彼女のメモには「月が水に落ちた所で、最後の買い物」とあります。オールドデリーで最もよく当てはまる場所はどこですか？
+question: 彼女のメモには「月が水に落ちた所で、最後の買い物」とあります。オールド・デリーで最もよく当てはまる場所はどこですか？
 answer: そこの池に映った月にちなんで名付けられた、チャンドニー・チョーク。
 answer: 満月の夜にだけ開く、川沿いの市場。
 answer: 池が月の形をしている、ロータス寺院。

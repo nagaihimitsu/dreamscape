@@ -1,5 +1,4 @@
 import { createPortal } from "react-dom";
-import "./dismiss-layer.css";
 
 /**
  * A transparent layer over the whole page, under the header, while one of the

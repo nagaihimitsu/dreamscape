@@ -56,7 +56,7 @@
 .battle-screen .battle-paper {
   position: relative;
   z-index: 1;
-  margin: -12px auto 0;
+  margin: calc(-1 * var(--ds-space-3)) auto 0;
 }
 .battle-screen[data-phase] .battle-paper {
   flex: 1 1 0;
@@ -369,7 +369,7 @@
   .battle-quiz-choices .heroine-note-bubble { padding: var(--ds-space-1) var(--ds-space-3) var(--ds-space-1); line-height: var(--ds-leading-body); }
   .battle-quiz-choices .heroine-note .character-face { width: var(--ds-size-4); height: var(--ds-size-4); }
 }
-/* ためと決め (2026-11-13; answer-beat.ts CORRECT_HOLD_MS): while a right answer is held still, the options stay as they were
+/* ためと決め (answer-beat.ts CORRECT_HOLD_MS): while a right answer is held still, the options stay as they were
    tapped (nothing else comes yet) and the chosen one sits pressed in a little; then its white pulse (a ring of light, no
    movement of its own) comes with quiz_correct, its mark and the explanation. Reduced motion: no hold, a shorter glow.
    Purely presentational: the saved answer is already locked before these play. */
@@ -423,7 +423,7 @@
   color: var(--ds-ink);
 }
 
-/* The quiz's whispered hint (a HeroineNote, HeroineNote.css) comes in like a panel. */
+/* The quiz's whispered hint (a HeroineNote, heroine-note.css) comes in like a panel. */
 .hint-whisper { animation: ds-rise-in var(--motion-fast) var(--ease-out); }
 .reduce-motion .hint-whisper { animation: none; }
 

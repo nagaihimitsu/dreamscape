@@ -5,7 +5,6 @@ import { Modal, ModalTitle } from "../../components/Modal";
 import type { LineCard } from "../../components/LineCards";
 import { LocalWordBody } from "../learning/LocalWords";
 import "./glossary.css";
-import "../learning/local-words.css";
 import { served } from "../../components/served";
 import { t } from "../../i18n";
 
@@ -30,7 +29,7 @@ export function GlossaryEntryDialog({ term, met = true, onClose }: { term: Liste
   </Modal>;
 }
 
-/** A word of 旅のことば opened larger from a line (2026-11-28): as on its page, the word, its reading, meaning, note and sources. */
+/** A word of 旅のことば opened larger from a line: as on its page, the word, its reading, meaning, note and sources. */
 export function LocalWordEntryDialog({ word, onClose }: { word: LocalWord; onClose: () => void }) {
   return <Modal labelledBy="local-word-entry-title" className="glossary-entry local-word-entry" onClose={onClose} closeOnBackdrop>
     <ModalTitle id="local-word-entry-title" eyebrow={t("旅のことば")} onClose={onClose} closeTestId="local-word-entry-close">{word.word}</ModalTitle>

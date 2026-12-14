@@ -1,13 +1,13 @@
-// The voices of lines (2026-11-12): a recording of one line, one file each at a journey's
+// The voices of lines: a recording of one line, one file each at a journey's
 // `public/assets/voice/<ID>.mp3`, served at `assets/voice/<ID>.mp3` (all journeys' public/ folders are served as one,
 // so an ID names one file in the whole build). The file name without `.mp3` is the ID a line's `# voice:` names
 // (src/content/tags.ts). Nothing registers them: content:build checks the tags against the files
 // (scripts/voice-files.ts), and the game derives a voice's URL from its ID (src/components/useVoice.ts).
 
-import { servedFileId } from "./served-file";
+import { SERVED_FILE_ID, servedFileId } from "./served-file";
 
 /** A voice's ID: its file name without `.mp3`. */
-export const VOICE_ID = /^[a-z0-9_]+$/u;
+export const VOICE_ID = SERVED_FILE_ID;
 /** The folder below a journey's `public/` that holds its voices (served at the same path). */
 export const VOICE_FOLDER = "assets/voice";
 const VOICE_EXTENSION = "mp3";

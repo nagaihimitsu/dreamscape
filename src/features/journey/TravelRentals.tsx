@@ -22,7 +22,7 @@ export function TravelRentals({ game, onRent }: { game: GameState; onRent: (mode
   const forTwo = getJourneyForCity(game.currentCityId)?.farePartySize === 2;
   return <div className="travel-rentals ds-glass ds-pane is-feathered" data-testid="travel-rentals">
     {rented.length > 0 && <p className="travel-rented">{t("{modes}を借りています（{city}にいるあいだ）", { modes: rented.join(t("・")), city: city.nameJa })}</p>}
-    {offers.length > 0 && <button type="button" className="secondary travel-rent-open" onClick={() => setOpen(true)}>
+    {offers.length > 0 && <button type="button" className="secondary is-small travel-rent-open" onClick={() => setOpen(true)}>
       {t("{modes}を借りる", { modes: offers.map((choice) => choice.mode.nameJa).join(t("・")) })}
     </button>}
     {open && <Modal labelledBy="travel-rent-title" className="travel-choice-modal" onClose={() => setOpen(false)} closeOnBackdrop>

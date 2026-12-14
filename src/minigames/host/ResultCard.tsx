@@ -5,7 +5,7 @@ import { MINI_GAME_RESULT_GUARD_MS, MINI_GAME_SCORE_COUNT_MS, MINI_GAME_STAR_STE
 import { t } from "../../i18n";
 
 // The result card (docs/13 2.6; group3 6.3-5): at the bottom, in the place of the play's controls, which the host hides
-// as it comes (2026-11-14, the phone UI audit: they still looked pressable under it), so its buttons are where the
+// as it comes (they would still look pressable under it), so its buttons are where the
 // thumb was; with `resultAnchor: "top"` its words go high, under the band (the field's key picture is low), and its
 // buttons stay at the bottom. ★ one by one (a rated play only), the outcome's label, the score counted up from 0, the
 // heroine's face and line, and its buttons. Every press in its first moment is dropped (a finger still tapping the play
@@ -83,13 +83,16 @@ export function ResultCard({ label, rating, score, detail, face, line, retry, an
   const detailLine = detail && <p className="minigame-result-detail" aria-hidden="true">{detail}</p>;
   const lineText = line && <p className="minigame-result-line">{line}</p>;
 
+  // Low down the card is one card of the glass; high up its words and its buttons are a card each (host.css).
+  const glass = anchor === "top" ? "" : ` ds-glass ds-card${compact ? " is-tight" : ""}`;
+  const part = anchor === "top" ? " ds-glass ds-card" : "";
   return (
     // A key held down from the play (its repeats) never presses the card's buttons.
-    <section ref={card} className="minigame-result ds-glass ds-card" data-anchor={anchor} data-compact={compact || undefined} data-testid="minigame-result"
+    <section ref={card} className={`minigame-result${glass}`} data-anchor={anchor} data-compact={compact || undefined} data-testid="minigame-result"
       aria-label={t("結果")}
       onKeyDown={(event) => { if (event.repeat) event.preventDefault(); }}>
       {/* Its words: part of the card low down (no box of its own there), a card of their own high up (host.css). */}
-      <div ref={body} className="minigame-result-body">
+      <div ref={body} className={`minigame-result-body${part}`}>
         {compact ? (
           <>
             <div className="minigame-result-title">{head}{labelLine}</div>
@@ -110,7 +113,7 @@ export function ResultCard({ label, rating, score, detail, face, line, retry, an
           </>
         )}
       </div>
-      <div className="minigame-result-actions">
+      <div className={`minigame-result-actions${part}`}>
         {buttons.retry && <button type="button" className="secondary" data-testid="minigame-again" onClick={guarded(onRetry)}>{t("もう一回")}</button>}
         {buttons.next && <button ref={primary} type="button" className="primary arrow-only" data-testid="minigame-next" data-minigame-card-primary
           aria-label={t("次へ")} onClick={guarded(onNext)}><span aria-hidden="true">→</span></button>}

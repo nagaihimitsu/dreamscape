@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // ブレラ絵画館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
-// 観光案内、特殊戦C、道中交流とデート。
+// 観光案内、特殊戦C、出会いの場面とデート。
 
 ::: observation milano_brera_case
 name: Pinacoteca di Brera
@@ -232,7 +232,7 @@ The brother walked off, and only the sister stayed, holding the cloth. {heroine_
 Why do the colors of these clothes tell a bigger story than just these two people's? I want one piece of proof from inside the picture and one from outside.
 ->->
 
-// 道中交流「モデルは五秒」（knot の名前 mi_milano_brera_sitter が交流のID）。
+// 出会いの場面「モデルは五秒」（knot の名前 mi_milano_brera_sitter が場面のID）。
 // ブレラ絵画館の観察で「進む」を押した後（# at: observe と # priority: の番号の順）に始まり、終わると観察に戻る。条件はない。どの選択肢でも完了する。
 // 絵画館の絵が、正式な設立の前から美術学校の学生が学べるように集められたことは scenes/catalog.json の出典。
 // 観察の後に流れるので、推理クイズの答え（《接吻》の衣装と1859年の展覧会、マンテーニャの視点）には触れない。

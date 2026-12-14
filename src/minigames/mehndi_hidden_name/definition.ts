@@ -3,21 +3,21 @@ import { defineMiniGame } from "../contract";
 import { t } from "../../i18n";
 
 /**
- * `mehndi_hidden_name` (a skin of `search`): the Jaipur hotel's night, her palm with the mehndi drawn at Jal Mahal (since
- * 2026-12-02 in 3D with three.js, its henna after the album's photos of that night: palm3d.ts, pattern.ts). The night is
+ * `mehndi_hidden_name` (a skin of `search`): the Jaipur hotel's night, her palm with the mehndi drawn at Jal Mahal (in 3D
+ * with three.js, its henna after the album's photos of that night: palm3d.ts, pattern.ts). The night is
  * dim; a small lamp, its light, brings out the letters where it is held. Somewhere in the pattern there is writing that
- * pretends to be pattern (the tag's `target`: the thumb's base, the peacock feather's base, the central vine). Round 3
- * (2026-11-14) made the look a hunt: the lamp's pool is small; the real writing glints now and then; her hand is the
+ * pretends to be pattern (the tag's `target`: the thumb's base, the peacock feather's base, the central vine). The look
+ * is a hunt: the lamp's pool is small; the real writing glints now and then; her hand is the
  * hot and cold (her fingers curl in with the lamp near the writing, and she teases 「ふふ……どうかな」 and more, or, where she
  * does not know what is there, 「ん？　そこ、何か……」; the lamp held long elsewhere, 「そこ、じっと見すぎ」; again and again,
- * a few seconds apart). Round 4's letter-like decorations (2026-11-17) were taken out on 2026-12-02 (the user: 「偽の名前は
+ * a few seconds apart). There are no letter-like decorations (2026-12-02 user decision 「偽の名前は
  * 消していいです」); the writing is pointed at on its letters too. The player drags the lamp over
  * her palm and taps where the writing is (`found`), or holds the lamp still over it (a ring: 「離すと、ここ」) and lifts the
- * finger: what is lit is what is pointed at (2026-11-14 playtest). A place where there is none gets her word ("only a
+ * finger: what is lit is what is pointed at. A place where there is none gets her word ("only a
  * petal") and the look goes on; finding the writing after one is `wrong_spot` (the story remembers it). Her words follow
  * the wrong places pointed at, each once: at the second she warns (「次も外れたら、教えちゃうね」), and from the third she
- * only hints the area (a dotted ring, 「このへん、かな」): the find is always the player's (2026-11-14).
- * Or the player presses 「明日にする」 (`later`). No time limit (2026-11-13): only those end the look, so the game does not
+ * only hints the area (a dotted ring, 「このへん、かな」): the find is always the player's.
+ * Or the player presses 「明日にする」 (`later`). No time limit: only those end the look, so the game does not
  * run on time (`timed: false`: a hidden page needs no 「続ける」; no `durationSec` on its card). The scene's own music goes
  * on (`music: "scene"`: the hotel night's waltz, a quiet romance scene). An attitude, not a
  * skill (it may stand for how the player looks at her hand): no rating and no practice (a practice would show the place).
@@ -34,8 +34,8 @@ import { t } from "../../i18n";
  * flicker and nothing pulses; the writing, which cannot glint then, keeps a faint steady sheen in the lamp's light. The outcome is read out by the host.
  */
 /**
- * How to play, one line during the play, and the start card's (`goalJa`) in the same words (2026-11-13 playtest: they said
- * it two ways).
+ * How to play, one line during the play, and the start card's (`goalJa`) in the same words (so it is never said
+ * two ways).
  */
 export const MEHNDI_HINT_JA = t("なぞって灯りを動かし、模様にまぎれた文字を押す");
 

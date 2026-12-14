@@ -1,5 +1,5 @@
 /* B案「写真札で旅先を選ぶ」 (docs/02 「街歩きの画面」). Every text sits on its own ground over the background: the photo
-   cards' mats, and the light glass of the cards under them (.ds-glass, 2026-11-25); pressables on the
+   cards' mats, and the light glass of the cards under them (.ds-glass); pressables on the
    glass keep the redesign's shape (a 1.5-px dark edge, 12-px corners), display-only pills have no edge, and no card has
    a thick accent line on its left (AGENTS.md). */
 
@@ -57,10 +57,9 @@
 }
 .reduce-motion .free-time-tint { transition: none; }
 .photo-menu { display: flex; flex-direction: column; gap: var(--ds-space-2); }
-/* A line in place of the row (.ds-glass.ds-pane.is-feathered), kept close as a note's. */
+/* A line in place of the row, kept close (.ds-glass.ds-pane.is-feathered.is-tight). */
 .photo-menu-note {
   margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-3);
   font-size: var(--ds-text-note);
   line-height: var(--ds-leading-body);
 }
@@ -117,7 +116,7 @@
   transform: scale(var(--card-scale));
   pointer-events: auto;
 }
-/* The side cards show their photo only (2026-11-14, the UI audit: scaled to 0.38 their names and marks were about 6 px
+/* The side cards show their photo only (scaled to 0.38, their names and marks would be about 6 px
    tall): the name, the swipe cue and the marks over the photo fade in as a card comes to the centre (its --card-scale
    past 0.7) and are whole on the chosen card. The card's mat keeps its fill (what the place holds); readers hear every
    card's name and marks (its label). */
@@ -126,7 +125,7 @@
 }
 .photo-cards:not(.is-list) > li > .photo-card :is(.photo-card-text, .photo-card-chip) { opacity: var(--card-text); }
 /* Each card keeps its own height, centred in the row (2026-11-20 user decision: no wide band of the fill below a side
-   card; since 2026-11-25 the name lies on the photo, so no card has a band under it). */
+   card; the name lies on the photo, so no card has a band under it). */
 .photo-cards:not(.is-list) > li { align-items: center; }
 /* Fingers scroll the row; a mouse keeps the scrollbar. */
 @media (pointer: coarse) {
@@ -159,7 +158,7 @@
 }
 .photo-card[aria-current="true"] {
   background: var(--ds-surface-chosen);
-  box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-dark-2), var(--ds-shadow);
+  box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-ink), var(--ds-shadow);
 }
 /* Over the city (2026-11-25 user decision) the cards lie on the street as prints: no dark edge (its line would draw a
    form over the picture), a shadow cast on the picture under them, and the chosen one held up in a soft white light
@@ -168,9 +167,9 @@
   border-color: transparent;
   box-shadow: var(--ds-shadow);
 }
-/* In the row each card is the photo itself (2026-11-25 user decisions, after free time on an iPhone: the slate band of
-   the name under the photo was a form's part laid over the city; then, the immersion before the colours decided
-   earlier): the photo fills the card, with no frame or fill of what the place holds, and the name lies on the photo's
+/* In the row each card is the photo itself (2026-11-25 user decisions, after free time on an iPhone: a band of the name
+   under the photo is a form's part laid over the city; the immersion before the colours decided earlier): the
+   photo fills the card, with no frame or fill of what the place holds, and the name lies on the photo's
    foot over a shade, in white (8:1 or more on the shade's foot), the swipe's cue under it (no mark of a story or a date:
    docs/17 stage 5). The chosen card is held up in a thin white ring and a soft white light (it is also the largest: never the colour
    alone). A card without a photo (待機, the tour, the shop, a place without one, a date not open yet) is a pane of the
@@ -264,9 +263,6 @@
   -webkit-backdrop-filter: var(--ds-smoke-blur);
   backdrop-filter: var(--ds-smoke-blur);
 }
-.photo-cards .photo-card:not(.is-locked)[aria-current="true"] {
-  box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-dark-2), var(--ds-shadow-large), 0 0 26px color-mix(in srgb, var(--ds-light) 32%, transparent);
-}
 .photo-card-photo {
   position: relative;
   display: block;
@@ -292,7 +288,7 @@
 .photo-card.is-unavailable .photo-card-photo > img,
 .photo-card.is-unavailable .photo-card-plain { opacity: var(--ds-opacity-soft); }
 .photo-card.is-unavailable .photo-card-name { color: var(--ds-ink-muted); }
-/* A date not open yet (2026-11-13, # hint:): a grey silhouette with a dashed edge and a lock, its name the writer's hint
+/* A date not open yet (# hint:): a grey silhouette with a dashed edge and a lock, its name the writer's hint
    in two lines at most (the card under the row shows it whole). Nothing on it departs. */
 .photo-card.is-locked {
   border-style: dashed;
@@ -350,7 +346,7 @@
   left: 50%;
   width: 7px;
   height: 7px;
-  margin-left: -4px;
+  margin-left: calc(-1 * var(--ds-space-1));
   border-top: var(--ds-edge) solid currentColor;
   border-left: var(--ds-edge) solid currentColor;
   transform: rotate(45deg);
@@ -380,7 +376,7 @@
 .reduce-motion .photo-card-cue::after { top: 1px; }
 .reduce-motion .photo-cards:not(.is-list) .photo-card[data-cue] { animation: none; }
 
-/* The chosen wait or way home pressed again (PhotoCardFreeTime useCueNudge, 2026-11-14 the UI audit: such a press only
+/* The chosen wait or way home pressed again (PhotoCardFreeTime useCueNudge: such a press only
    chooses): the cue shows the swipe that waits or rests. The card hops up twice and both chevrons rise together; under
    reduced motion the chevrons only blink twice where they stand. The card's own lift stays first in the list, so it does
    not run again when the nudge ends. */
@@ -473,7 +469,7 @@
   pointer-events: none;
 }
 
-/* A card new to the row (PhotoCardFreeTime useJoiningCards, 2026-11-13): a destination the story opened is dealt in.
+/* A card new to the row (PhotoCardFreeTime useJoiningCards): a destination the story opened is dealt in.
    After JOIN_DELAY_MS (the screen has appeared; card_new sounds then) it springs up from small with a white gleam that
    fades as it settles. Its slot keeps its place throughout (only the card moves), and the motion stays inside the row's
    padding, which clips. In the list it slides in from the side. Reduced motion: it fades in with the gleam, unmoving. */
@@ -592,87 +588,27 @@
 /* The way: the modes in one row, each with its time and fare (pressing one only chooses it), or the one way as a line;
    then the button that goes (in the row for screen readers and keys only: a swipe up departs). 「待機」's waits and
    「ホテルに戻る」's ways home are chips (below), then the same button (「待つ」, 「休む」). On the glass (2026-11-25 user
-   decision: the immersion first) a mode or chip is the light pane to press (--ds-press-shadow), the chosen one the
-   smoked glass of the talk's choices with its white hairline, one that cannot be chosen the disabled press (flat, a faint
-   grey, its words muted: styles.css, 2026-11-27 one UI). */
+   decision: the immersion first) a mode or a wait is a tab to choose (.ds-tab: the light press, the chosen one the
+   smoked glass of the talk's choices, one that cannot be chosen the flat disabled press). */
 .place-card-ways { display: grid; gap: var(--ds-space-2); margin-top: var(--ds-space-1); }
 .place-card-modes { display: flex; gap: var(--ds-space-2); }
-.place-card-mode {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: var(--ds-press-small);
-  margin: 0;
-  padding: var(--ds-space-1) var(--ds-space-2);
-  border: var(--ds-edge-thin) solid transparent;
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-press-shadow);
-  color: var(--ds-ink);
-  font: inherit;
-  font-size: var(--ds-text-note);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-tight);
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-.place-card-mode[aria-pressed="true"] {
-  border-color: transparent;
-  background: var(--ds-action-fill);
-  color: var(--ds-action-ink);
-  box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge);
-  text-shadow: var(--ds-action-text-shadow);
-}
-.place-card-mode:disabled,
-.place-card-option:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; cursor: default; }
+.place-card-mode { flex: 1 1 0; flex-direction: column; gap: 0; min-width: 0; overflow-wrap: anywhere; }
 .place-card-mode-cost { display: block; font-size: var(--ds-text-small); font-weight: var(--ds-weight-medium); }
-/* 「待機」's waits and 「ホテルに戻る」's ways home (PlaceCard CardOptions, 2026-11-14 the UI audit): a press only chooses,
-   so they are chips, not the filled look of a button that acts: pills with the modes' thin edge, the chosen one on the
-   modes' smoked glass with no mark (2026-11-28 user decision: the modes have none). Their longer words wrap the row,
-   each chip at least about eight characters wide; one that cannot be chosen is the disabled press. */
+/* 「待機」's waits and 「ホテルに戻る」's ways home (PlaceCard CardOptions): a press only chooses, so they are tabs as the
+   modes (.ds-tab, no mark: 2026-11-28 user decision). Their longer words wrap the row, each at least about eight
+   characters wide. */
 .place-card-options { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
-.place-card-option {
-  display: inline-flex;
-  flex: 1 1 8em;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  min-height: var(--ds-press-small);
-  margin: 0;
-  padding: var(--ds-space-1) var(--ds-space-4);
-  border: var(--ds-edge-thin) solid transparent;
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-press-shadow);
-  color: var(--ds-ink);
-  font: inherit;
-  font-size: var(--ds-text-note);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-tight);
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-.place-card-option[aria-pressed="true"] {
-  border-color: transparent;
-  background: var(--ds-action-fill);
-  color: var(--ds-action-ink);
-  box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge);
-  text-shadow: var(--ds-action-text-shadow);
-}
+.place-card-option { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; }
 .place-card-option-text { min-width: 0; }
 /* The one way (and the one wait or way home): display only (no edge, no ground), greyed while it cannot be taken. Plain
-   weight like the card's other prose (2026-11-27: bold, 「30分待つ」 read as a button that did nothing). */
+   weight like the card's other prose (bold, 「30分待つ」 would read as a button that does nothing). */
 .place-card-way { margin: 0 var(--ds-space-1); font-size: var(--ds-text-note); font-weight: var(--ds-weight-regular); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 .place-card-way .place-card-mode-cost { display: inline; }
 .place-card-way.is-unavailable { color: var(--ds-ink-muted); }
 .place-card .place-card-go {
   flex-wrap: wrap;
   gap: var(--ds-space-1) var(--ds-space-2);
-  min-height: var(--ds-press);
   margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-4);
-  font-size: var(--ds-text-body);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
 }
 .place-card-go > span { min-width: 0; overflow-wrap: anywhere; }
 .place-card-go-cost { margin-left: auto; font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); }
@@ -703,14 +639,7 @@
   top: var(--ds-space-2);
   left: var(--ds-space-2);
   margin: 0;
-  padding: 0 var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-surface);
   box-shadow: var(--ds-shadow-small);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-small);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
   pointer-events: none;
 }
 /* The top-right corner when a mark is in the top-left one (PlaceCard's DirectionPill). */
@@ -718,3 +647,41 @@
 
 /* The tour's line inside its card: no pill of its own. */
 .free-time-hub .place-card .travel-tours { margin: 0; padding: 0; background: none; box-shadow: none; }
+
+/* The city's shop's card under free time's row (ShopCard.tsx): the place card's glass, then each outfit it
+   sells as a row: the heroine's small standing picture in it beside its name, description, price and 「買う」 (or
+   「着てみる」 / 「着ています」 once bought). */
+.shop-outfits { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 0; padding: 0; list-style: none; }
+.shop-outfit {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  align-items: start;
+  padding-top: var(--ds-space-2);
+  border-top: var(--ds-edge-thin) solid var(--ds-line);
+}
+/* The whole figure (the picture is 2:3), on the chosen ground so a white outfit still has an edge. */
+.shop-outfit-figure {
+  display: block;
+  width: 64px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-surface-chosen);
+}
+.shop-outfit-figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.shop-outfit-text { display: grid; gap: var(--ds-space-1); min-width: 0; }
+.shop-outfit-name { margin: 0; font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
+.shop-outfit-description { margin: 0; font-size: var(--ds-text-small); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
+.shop-card .shop-outfit-action {
+  flex-wrap: wrap;
+  gap: var(--ds-space-1) var(--ds-space-2);
+  margin: var(--ds-space-1) 0 0;
+  line-height: var(--ds-leading-body);
+}
+.shop-outfit-price { margin-left: auto; font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); }
+.shop-outfit-state { margin: var(--ds-space-1) 0 0; color: var(--ds-here); font-size: var(--ds-text-note); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
+/* A talking shop: 「店に入る」 under her words, and what the shop first asks for each outfit not owned (the price is
+   agreed inside). */
+.shop-card .shop-enter { margin: var(--ds-space-2) 0 var(--ds-space-2); }
+.shop-outfit-asking { margin: var(--ds-space-1) 0 0; color: var(--ds-ink-muted); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }

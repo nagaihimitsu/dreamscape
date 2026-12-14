@@ -43,7 +43,7 @@
   min-height: min(720px, 78dvh);
   overflow: hidden;
   /* Clipped, never a scroll box: a figure standing `apart` reaches past the right edge, and a focus or scroll into view
-     must not shift the whole scene (and a play over it) sideways (2026-11-13: 22 px in the Nahargarh hide-and-seek). */
+     must not shift the whole scene (and a play over it) sideways (22 px in the Nahargarh hide-and-seek). */
   overflow: clip;
   background: var(--ds-scene-ground);
 }
@@ -147,7 +147,6 @@
 }
 .vn-window-body:has(> .next) .dialogue-next-mark { display: none; }
 .vn-dialogue .fine-print, .vn-dialogue .eyebrow { color: var(--vn-muted); }
-.vn-dialogue .paused { color: var(--vn-text); }
 .vn-dialogue h1 { font-size: var(--ds-text-heading); margin: var(--ds-space-1) 0 var(--ds-space-2); color: var(--vn-text); }
 
 /* The app supplies the visible play area; exceptionally long text remains
@@ -162,7 +161,7 @@
 @media (max-width: 700px) and (orientation: portrait) {
   .vn-scene .vn-dialogue {
     width: calc(100% - var(--ds-space-4));
-    margin-bottom: calc(8px + var(--vn-controls-row) + var(--line-card-room));
+    margin-bottom: calc(var(--ds-space-2) + var(--vn-controls-row) + var(--line-card-room));
     max-height: calc(100% - var(--ds-space-4) - var(--vn-controls-row) - var(--line-card-room));
   }
   .vn-scene .vn-window-body { padding: 0 var(--ds-glass-padding) calc(var(--vn-head-height) - var(--vn-head-overhang)); }
@@ -196,3 +195,6 @@
     max-height: 100%;
   }
 }
+
+/* An encounter's place photo, filling its scene (SceneScreen). */
+.encounter-background { width: 100%; height: 100%; display: block; object-fit: cover; }

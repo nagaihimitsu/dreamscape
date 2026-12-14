@@ -64,7 +64,6 @@ She put the package carefully in her bag, and the two of you walked toward the g
 # background: gt_bg_jaipur_amber_fort
 # speaker: narrator
 # term: gt_term_miniature
-# leave: enemy
 In front of the souvenir shop by the gate, {heroine_name} put her hand on the package in her bag. It was the miniature of this fort that she had just bought for herself at the stall in the courtyard.
 # speaker: narrator
 # photo: gt_album_j010 # photo_caption: Thirty Copies at the Shop Front

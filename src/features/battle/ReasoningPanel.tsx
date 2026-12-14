@@ -38,7 +38,7 @@ export function ReasoningPanel({
 }) {
   const { kind, count, selected, canSubmit } = view;
   // Back from the clue book (「推理に戻る」, its ×, Esc) with the evidence chosen: the now enabled submit comes into
-  // view and takes the focus (2026-11-14, the phone UI audit: on a short phone it stayed below the fold). After the
+  // view and takes the focus (on a short phone it would stay below the fold). After the
   // book's own return of the focus, which runs as it goes (Modal), before this effect of the same render.
   const submit = useRef<HTMLButtonElement>(null);
   const bookWasOpen = useRef(false);
@@ -63,7 +63,7 @@ export function ReasoningPanel({
             ? t("相手の主張と食い違う証拠を1枚探しましょう。")
             : t("関連する2つの証拠を選びましょう。")}
         </p>
-        <div className="reasoning-claim">
+        <div className="ds-note reasoning-claim">
           <p className="fine-print">{view.claimantJa ? t("{name}の主張", { name: view.claimantJa }) : t("主張")}</p>
           <blockquote>{view.claimText}</blockquote>
         </div>

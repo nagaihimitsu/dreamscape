@@ -283,11 +283,11 @@ export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
       case "rel": option.rel = parseRelationship(tag.value, option.rel); break;
       case "money": option.money = (option.money ?? 0) + signedInteger(tag.value, `# money: ${where}`); break;
       case "set": option.set = [...(option.set ?? []), ident(tag.value, "# set:")]; break;
-      // A clue heard in conversation (2026-11-18): recorded in 手がかり帳 when the choice is chosen.
+      // A clue heard in conversation: recorded in 手がかり帳 when the choice is chosen.
       case "clue": option.clues = [...(option.clues ?? []), ident(tag.value, "# clue:")]; break;
-      // An outfit got with the choice (2026-11-26): bought with its # money:, or given.
+      // An outfit got with the choice: bought with its # money:, or given.
       case "outfit": if (option.outfit) throw new Error(`One # outfit: per choice ${where}`); option.outfit = ident(tag.value, "# outfit:"); break;
-      // An item got with the choice (2026-11-27): held from then on, as a scene's # on_done: item (an item recorded already stays as it is).
+      // An item got with the choice: held from then on, as a scene's # on_done: item (an item recorded already stays as it is).
       case "item": option.items = [...(option.items ?? []), ident(tag.value, "# item:")]; break;
       case "memory": option.memory = [...(option.memory ?? []), ident(tag.value, "# memory:")]; break;
       case "profile": if (option.profile) throw new Error(`One # profile: per choice ${where}`); option.profile = ident(tag.value, "# profile:"); break;
@@ -341,7 +341,6 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
   { pattern: /^depart\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ depart: match[1] }) },
   { pattern: /^arrive\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ arrive: match[1] }) },
   { pattern: /^hotel(?:\s+([a-z][a-z0-9_]*))?$/u, read: (match) => ({ hotel: match[1] ?? "any" }) },
-  { pattern: /^ticket\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ ticket: match[1] }) },
   { pattern: /^tour\s+([a-z][a-z0-9_]*)\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ tour: match[1], step: match[2] }) },
   { pattern: /^shop\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ shop: match[1] }) },
   { pattern: /^scene\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ scene: match[1] }) },
@@ -365,7 +364,7 @@ export function parseAt(value: string): SceneAt {
     if (match) return form.read(match);
   }
   throw new Error(`# at: takes place <place>, depart <city>, ` +
-    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step>, shop <shop>, scene <scene> ` +
+    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], tour <tour> <step>, shop <shop>, scene <scene> ` +
     `or observe <observation>: ${value}`);
 }
 
@@ -373,7 +372,7 @@ export function parseAt(value: string): SceneAt {
 export function positionProblem(at: SceneAt, priority: number | undefined): string | undefined {
   const kind = Object.keys(at)[0] as string;
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");
-  if (priority !== undefined && priority > 0 && (kind === "trip" || kind === "ticket" || kind === "depart"))
+  if (priority !== undefined && priority > 0 && (kind === "trip" || kind === "depart"))
     return `# at: ${name} has no positive priority (A2; the scenes after it are written at the next moment's negative priority: the arrival's, the map event's)`;
   return undefined;
 }
@@ -392,7 +391,7 @@ export type PlaceHead = {
   done: SceneDone;
   then?: SceneThen;
   sources?: "none";
-  /** `# hint:` (2026-11-13; docs/17 stage 4b-1): a map scene's locked card's words in free time while its map condition does not hold. */
+  /** `# hint:` (docs/17 stage 4b-1): a map scene's locked card's words in free time while its map condition does not hold. */
   hint?: string;
   /** `# observe: <observation>` (docs/17 stage 3a): the observation the scene's `-> observe ->` opens. */
   observe?: string;
@@ -452,7 +451,7 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
         `（# confession, or # confession: answer）。`);
     confession = confessionText === "answer" ? "answer" : "confess";
   }
-  // `# hint:` (2026-11-13; a scene's from docs/17 stage 4b-1): the words of the locked card of a scene the map starts.
+  // `# hint:` (docs/17 stage 4b-1): the words of the locked card of a scene the map starts.
   if (hint !== undefined && at.length > 0)
     throw new Error(`# hint: は、地図から行く場面（# at: のない # scene）の頭の札です：${knot.name} は # at: のある場面です` +
       `（# hint: is the head tag of a scene the map starts）。`);

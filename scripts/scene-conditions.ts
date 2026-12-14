@@ -1,4 +1,3 @@
-import type { Story } from "inkjs";
 import type { Condition } from "../src/content/condition-schemas";
 import { parseConditionText } from "../src/content/condition-text";
 
@@ -38,23 +37,6 @@ export function parseSceneConditions(texts: readonly string[]): Record<string, C
   }));
 }
 
-/** The texts the compiled story passes to `cond` (literal arguments only: readSceneConditions refused the others). */
-export function compiledConditionTexts(compiled: string): string[] {
-  const texts = new Set<string>();
-  const visit = (value: unknown): void => {
-    if (Array.isArray(value)) {
-      value.forEach((item, index) => {
-        if (item && typeof item === "object" && !Array.isArray(item) && (item as Record<string, unknown>)["x()"] === "cond" &&
-            value[index - 1] === "/str" && typeof value[index - 2] === "string" && value[index - 3] === "str")
-          texts.add((value[index - 2] as string).replace(/^\^/u, ""));
-        visit(item);
-      });
-    } else if (value && typeof value === "object") Object.values(value).forEach(visit);
-  };
-  visit(JSON.parse(compiled));
-  return [...texts].sort();
-}
-
 /** The truth values one walk gives the texts. */
 export type CondAssignment = Readonly<Record<string, boolean>>;
 
@@ -66,32 +48,4 @@ export function condWalk(texts: readonly string[]): { assignments: CondAssignmen
   const all = (value: boolean) => Object.fromEntries(texts.map((text) => [text, value]));
   const alone = texts.length > 1 ? texts.map((text) => ({ ...all(false), [text]: true })) : [];
   return { assignments: texts.length ? [all(false), all(true), ...alone] : [{}] };
-}
-
-/** Bind `cond` to the walk's values (a text outside them stops the walk: the build did not read it). */
-export function bindCondAssignment(story: Story, assignment: CondAssignment): void {
-  story.BindExternalFunction("cond", (text: unknown) => {
-    if (typeof text !== "string" || !Object.hasOwn(assignment, text)) throw new Error(`Unknown cond text: ${String(text)}`);
-    return assignment[text];
-  }, true);
-}
-
-/**
- * Run `walk` once per assignment of the compiled story's texts, with a binder for each Story
- * it creates; an error names the assignment it happened with. Returns the walks' sum.
- */
-export function forEachCondAssignment(compiled: string, walk: (bind: (story: Story) => void) => number | void): number {
-  const texts = compiledConditionTexts(compiled);
-  const { assignments } = condWalk(texts);
-  let total = 0;
-  for (const assignment of assignments) {
-    try {
-      total += walk((story) => bindCondAssignment(story, assignment)) ?? 0;
-    } catch (error) {
-      if (!texts.length) throw error;
-      const shown = texts.map((text) => `cond("${text}") ${assignment[text] ? "true" : "false"}`).join(", ");
-      throw new Error(`${error instanceof Error ? error.message : String(error)} (with ${shown})`, { cause: error });
-    }
-  }
-  return total;
 }

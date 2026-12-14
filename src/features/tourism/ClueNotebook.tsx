@@ -66,7 +66,7 @@ export function ClueBookPage({
   const currentSelected = !!current && !!reasoning?.selectedIds.includes(current.id);
   const canSelectCurrent = !!current && !!reasoning?.caseClueIds.includes(current.id);
   const unreadDocument = !!current && readableDocumentIds.includes(current.id) && !discoveredIds.includes(current.id) && !!onDiscoverDocument && !reasoning;
-  // A clue a scene gives, once recorded, was heard in conversation (2026-11-18): said so, and shown without its landmark's
+  // A clue a scene gives, once recorded, was heard in conversation: said so, and shown without its landmark's
   // photo. Not found yet (a reasoning quiz's case file), it is a case file like the others.
   const heard = !!current && discoveredIds.includes(current.id) && isHeardClue(current.id);
   // The mark over it (a reasoning quiz's) already says it was heard: no heading of its kind says it again.
@@ -100,7 +100,7 @@ export function ClueBookPage({
           <label className="clue-picker">
             <span className="sr-only">{t("表示する手がかり")}</span>
             <select
-              className="ds-field"
+              className="ds-field is-select"
               data-testid="clue-picker"
               value={current?.id ?? ""}
               onChange={(event) => setCurrentId(event.target.value)}
@@ -126,14 +126,14 @@ export function ClueBookPage({
           </button>
         </div>
       )}
-      <div className="cluebook-body" data-testid="cluebook" ref={readingArea}>
+      <div className="modal-body cluebook-body" data-testid="cluebook" ref={readingArea}>
         <p className="sr-only">
           {reasoning
             ? t("ケース資料は未発見でも読めます。何度開いても、時間制限やペナルティはありません。")
             : t("見つけたことは、何度でも読み返せます。")}
         </p>
         {clues.length === 0 ? (
-          <p className="empty-clues">
+          <p className="ds-empty empty-clues">
             {t("まだ手がかりはありません。")}
           </p>
         ) : (
@@ -144,7 +144,7 @@ export function ClueBookPage({
               key={current.id}
             >
               {reasoning && (
-                <p className="case-provenance">{caseProvenanceLabel(discoveredIds.includes(current.id), heard)}</p>
+                <p className="ds-chip case-provenance">{caseProvenanceLabel(discoveredIds.includes(current.id), heard)}</p>
               )}
               {unreadDocument ? <>
                 <h3><FitText text={current.titleJa} /></h3>
@@ -155,7 +155,7 @@ export function ClueBookPage({
         )}
       </div>
       {reasoning && (
-        <footer className="case-footer">
+        <footer className="modal-foot case-footer">
           <p aria-live="polite">
             {t("{count} / {max} 枚を選択", { count: reasoning.selectedIds.length, max: reasoning.maxSelections })}
             {reasoning.selectionEnabled &&
@@ -167,7 +167,7 @@ export function ClueBookPage({
           <div className="case-footer-actions">
             {canSelectCurrent && current && (
               <button
-                className="case-select"
+                className="ds-row case-select"
                 data-testid={`select-evidence-${current.id}`}
                 aria-pressed={currentSelected}
                 disabled={!reasoning.canToggle(current.id)}

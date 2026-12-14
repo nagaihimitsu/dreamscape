@@ -13,7 +13,7 @@ import type { FrameStaging, Speaker, StoryFrame } from "../../story/frame-reader
 import type { TourismAsset } from "../../content/tourism-schemas";
 import { Choices, type ChoiceView } from "../conversation/Choices";
 import { ConversationChoices, ConversationLine, ConversationScene } from "../conversation/ConversationScene";
-import "./encounter.css";
+import "../conversation/conversation.css";
 import { served } from "../../components/served";
 import { CityArrivalLogo } from "./CityArrivalLogo";
 import { t } from "../../i18n";

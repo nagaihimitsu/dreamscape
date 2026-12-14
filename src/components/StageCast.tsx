@@ -17,7 +17,7 @@ export interface StageLook {
 }
 
 /**
- * Who stands on a conversation's stage (a date, a guide, an epilogue, an encounter, a quiz's talk): with someone who may stand opposite
+ * Who stands on a scene's stage: with someone who may stand opposite
  * her, the two side by side (stage-cast.css), the person alone in the middle while she is off stage; else she
  * stands alone in the middle. Her portrait keeps its place in the tree, so it is not drawn again when they come in. Two
  * or three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another

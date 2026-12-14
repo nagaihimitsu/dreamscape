@@ -9,7 +9,7 @@ INCLUDE modules.ink
 // （告白の記録は前のまま）、このデートは遊んだことになるので、アーグラではもう告白できない。告白した選択肢は gt_agra_confessed を立てる
 // （ジャイプールの告白の言い出し・彼女からの告白が読む）。
 // 告白のデートが出るのは、断られた後に新しい通常デートを1つ終えてから（# when: date_since_rejection。2026-11-15 から書く人が決める）。
-// 旅で最初の告白なので、今は通らない（このデートを繰り返せるように JSON の repeatable にしたときに通る）。
+// 旅で最初の告白なので、今は通らない（このデートを繰り返せるように頭に # repeat: always を書いたときに通る）。
 
 // 【3】
 === gt_agra_date_confession ===
@@ -195,10 +195,9 @@ When I face the Taj, I feel like I'm inside someone's famous love story. This wa
 // 告白の前置き。返事（confession_result）はデートを始めたときに決まっているので、前置きもそれで分ける。
 // 交際が始まる道だけ、彼女から屋上に誘い、背中の字を明かす（交際は旅で1回なので、背中の字も1回）。ロータス寺院のデートを
 // した人に明かす（あの場面では読めない。「読めなかった」と答えた人には、約束どおり声で言い直す形で）。
-// 断る・「待って」の道は、主人公から誘って言い出す。前に告白していれば、挑み直しの言い出しにする。
+// 断る・「待って」の道は、主人公から誘って言い出す。
 // 告白のデートは、ほかのデートと同じく各都市で1回（2026-11-13。返事にかかわらず思い出になる）。アーグラは旅で最初の告白なので、
-// 下の cond("done gt_agra_date_confession")・cond("done gt_agra_date_reassurance") は、この告白のデートを繰り返せるように
-// （JSON の repeatable）したときだけ真になる（声の収録があるので消さない）。
+// 前の告白や「待って」の後のデートを受けた言い出しはない（それはジャイプールの前置きにある）。
 // 【3】手伝いの knot：告白の前置き（選択なし）
 === gt_agra_confession_lead ===
 # speaker: narrator
@@ -206,26 +205,11 @@ When I face the Taj, I feel like I'm inside someone's famous love story. This wa
 For a while, neither of you spoke. Beyond her shoulder, the white dome floated in the night.
 {
 - confession_result == "accepted":
-    {
-    - cond("done gt_agra_date_reassurance"):
-        # speaker: heroine
-        # emotion: serious
-        I wanted to continue from last time, so I asked you up to the roof. I wanted to give the answer myself.
-        # speaker: heroine
-        But before I answer, I want to hear it once more. This time, I'll really take it in.
-    - cond("done gt_agra_date_confession"):
-        # speaker: heroine
-        # emotion: serious
-        Tonight, I'm the one who asked. I've been thinking about what you said ever since.
-        # speaker: heroine
-        So I want to hear it just once more. This time, I'll really take it in.
-    - else:
-        # speaker: heroine
-        # emotion: serious
-        I asked you to the roof because there's something I want to say. I wanted to talk about us facing this way.
-        # speaker: heroine
-        But first. ...You've had that face, like you're about to say something, this whole time. Tell me first.
-    }
+    # speaker: heroine
+    # emotion: serious
+    I asked you to the roof because there's something I want to say. I wanted to talk about us facing this way.
+    # speaker: heroine
+    But first. ...You've had that face, like you're about to say something, this whole time. Tell me first.
     {
     - cond("flag gt_delhi_back_word_secret"):
         // 「読めなかった」と答えた人：ロータス寺院で約束したとおり、声で言い直す。
@@ -251,29 +235,15 @@ For a while, neither of you spoke. Beyond her shoulder, the white dome floated i
         When I wrote them, I didn't have the courage to say it out loud. ...There, I said it. Now it's your turn.
     }
 - else:
-    {
-    - cond("done gt_agra_date_confession"):
-        # speaker: narrator
-        It was you who asked her up to the roof again tonight. She probably knew.
-        # speaker: narrator
-        Still sitting on the edge, she waited for you to open your mouth.
-        { cond("done gt_agra_date_reassurance"):
-            # speaker: narrator
-            She had once told you that the answer would come from her. Even so, you couldn't help but say it.
-        }
-        # speaker: heroine
-        You have something to say, right? Okay. I'll listen to the end.
-    - else:
-        # speaker: narrator
-        After dinner, it was you who asked her up to the roof to cool off. She sat on the edge, watching the laundry sway in the wind.
-        You thought, if you were going to say it, it was now.
-        # speaker: heroine
-        Hm? What's wrong? You have such a serious face.
-    }
+    # speaker: narrator
+    After dinner, it was you who asked her up to the roof to cool off. She sat on the edge, watching the laundry sway in the wind.
+    You thought, if you were going to say it, it was now.
+    # speaker: heroine
+    Hm? What's wrong? You have such a serious face.
 }
 - ->->
 
-// 【3】「待って」と言われた後のデート（kind: reassurance。JSON の needsDeferred で出る。噛み合いの選択は1回）
+// 【3】「待って」と言われた後のデート（頭の # when: deferred で出る。噛み合いの選択は1回）
 === gt_agra_date_reassurance ===
 # scene
 # title: Until the Chai Gets Cold

@@ -35,8 +35,8 @@
           "imageAssetId": "uz_img_samarkand_siyob_bazaar"
         },
         "uz_bg_samarkand_ulugh_beg_observatory": {
-          "nameJa": "ウルグベク天文台",
-          "captionJa": "サマルカンド ／ ウルグベク天文台の観測遺構",
+          "nameJa": "ウルグ・ベク天文台",
+          "captionJa": "サマルカンド ／ ウルグ・ベク天文台の観測遺構",
           "fallback": "neutral",
           "imageAssetId": "uz_img_samarkand_ulugh_beg_observatory"
         },
@@ -469,7 +469,7 @@
           "path": "assets/tourism/uzbekistan/samarkand_ulugh_beg_observatory.webp",
           "width": 1600,
           "height": 1198,
-          "altJa": "ウルグベク天文台に残る観測装置の遺構。地下へ続く二本の曲線状の石造物と、その両側の階段が見える。",
+          "altJa": "ウルグ・ベク天文台に残る観測装置の遺構。地下へ続く二本の曲線状の石造物と、その両側の階段が見える。",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_observatory.JPG",
           "licenseName": "CC BY-SA 2.5",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",

@@ -13,8 +13,14 @@ import type { GameState } from "./game-state-schema";
 /** The terms of the save's 旅の図鑑, in the order met (a save written before 旅の図鑑 has none). */
 export const metTerms = (state: Pick<GameState, "glossary">): readonly string[] => state.glossary ?? [];
 
-/** The journey of the save's city (its terms are the ones its 旅の図鑑 may hold). */
-const journeyOf = (state: Pick<GameState, "currentCityId">) => getJourneyForCity(state.currentCityId)?.id;
+/**
+ * The IDs of `entries` (the content's terms, or its exhibits) of the save's journey: the ones its 旅の図鑑 (or 旅の展示室) may
+ * hold.
+ */
+export function journeyEntryIds(state: Pick<GameState, "currentCityId">, entries: readonly { id: string; journeyId: string }[]): Set<string> {
+  const journeyId = getJourneyForCity(state.currentCityId)?.id;
+  return new Set(entries.filter((entry) => entry.journeyId === journeyId).map((entry) => entry.id));
+}
 
 /**
  * The state with the terms of the line on screen added to 旅の図鑑, in the line's order (two tags on a line: their cards
@@ -36,9 +42,8 @@ export function meetTerms<S extends Pick<GameState, "glossary" | "currentCityId"
   terms: readonly Pick<ListedTerm, "id" | "journeyId">[] = glossaryTerms): S {
   if (!named.length) return state;
   const met = metTerms(state);
-  const journeyId = journeyOf(state);
-  const fresh = [...new Set(named)].filter((id) => !met.includes(id) &&
-    terms.some((term) => term.id === id && term.journeyId === journeyId));
+  const ofJourney = journeyEntryIds(state, terms);
+  const fresh = [...new Set(named)].filter((id) => !met.includes(id) && ofJourney.has(id));
   return fresh.length ? { ...state, glossary: [...met, ...fresh] } : state;
 }
 
@@ -64,8 +69,8 @@ export const termsToShow = (added: readonly string[], skipping: boolean): string
  * the save is not loaded and its data is kept (persistence loadGame).
  */
 export function validateGlossary(state: GameState): void {
-  const journeyId = journeyOf(state);
+  const ofJourney = journeyEntryIds(state, glossaryTerms);
   for (const id of metTerms(state))
-    if (!glossaryTerms.some((term) => term.id === id && term.journeyId === journeyId))
+    if (!ofJourney.has(id))
       throw new Error("旅の図鑑の言葉の参照先が見つかりません。");
 }

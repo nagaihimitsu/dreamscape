@@ -1,4 +1,4 @@
-import { cityContents, encounters, getAlbumImage } from "../../content";
+import { cityContents, cityNameJa, encounters, getAlbumImage } from "../../content";
 import { derivedImagePath } from "../../content/derived-images";
 import { getJourneyForCity } from "../../content/journeys";
 import { getPlacePhoto } from "../../content/place-photo";
@@ -33,8 +33,6 @@ export function journeyAlbumContent(currentCityId: string): AlbumContent {
   };
 }
 
-const cityNameJa = (cityId: string) => cityContents[cityId]?.city.nameJa ?? cityId;
-
 // ── 話の始まりの題名の札 ─────────────────────────────────────────────────────────────
 
 /** Whether the occasion has run or started its main part: its scene. */
@@ -49,7 +47,7 @@ function storySceneBegun(state: GameState, sceneId: string): boolean {
 
 /**
  * The 話 (a titled scene the map starts, storyScene; docs/17 stage 2b) whose first part began with this change (`previous` to
- * `next`): its scene opened, before which only the trip's, the ticket counter's and the inserted scenes ran. Only one not done
+ * `next`): its scene opened, before which only the trip's and the inserted scenes ran. Only one not done
  * yet: a replay of a done one shows no title. A load or a resumed save is no change, so a scene the save brings back shows none either.
  */
 export function openingStoryId(previous: GameState, next: GameState): string | null {
@@ -223,7 +221,7 @@ const packedView = (item: (typeof encounters.items)[number]): PackedItem =>
   ({ id: item.id, nameJa: item.nameJa, ...(item.iconPath ? { iconPath: item.iconPath } : {}) });
 
 /**
- * What a departure would take and leave now (the departure's dialog 「{都市}へ出発」, 2026-11-13): the held items that go on
+ * What a departure would take and leave now (the departure's dialog 「{都市}へ出発」): the held items that go on
  * to the next city (registered to be carried through the journey: isCarriedItem, as leaveForNextCity keeps them; on a round
  * trip, `roundTrip`, every held item) and those that stay in this city, in the catalog's order. Both empty when nothing is held.
  */

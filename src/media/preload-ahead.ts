@@ -22,7 +22,7 @@ import { preloadMedia, type PreloadSource } from "./preload";
 import type { PreloadPriority, PreloadRequest } from "./preload-queue";
 import { aheadMedia, type MediaCatalog, type SceneLook } from "./scene-media";
 
-// What the game is about to show, for the background loading (2026-11-13; src/media/preload.ts loads it): the lines ahead
+// What the game is about to show, for the background loading (src/media/preload.ts loads it): the lines ahead
 // of the story scene on screen, read on a copy of its saved state (src/story/runtime.ts peekStory); during free time its
 // photo cards, and the first lines of the scene the chosen card would open (computed with the game's own rules on a
 // copy of the state, never saved); on the title, the first lines of the new journey's arrival. Journey-agnostic: every
@@ -53,7 +53,7 @@ export const contentMediaCatalog: MediaCatalog = {
 /** The story scene on screen: its story, where it is (its saved state and the line on screen) and how it dresses its stage. */
 export type SceneStory = { storyId: string; storyState: string; frame: StoryFrame; look: SceneLook };
 
-/** The landmark's photo, if it has one: a guide or an encounter there shows it throughout (SceneLook photo). */
+/** The landmark's photo, if it has one: a scene there shows it throughout (SceneLook photo). */
 function landmarkPhoto(landmarkId: string | null | undefined): Pick<SceneLook, "photo"> {
   const assetId = landmarks.find((landmark) => landmark.id === landmarkId)?.imageAssetId;
   const path = assetId ? tourismAssets.find((asset) => asset.id === assetId)?.path : undefined;
@@ -94,7 +94,7 @@ const NOT_YET_REACH: PeekReach = { lines: 2, choices: 0, choiceLines: 0 };
 export function sceneRequests(state: GameState, reach: PeekReach = ON_SCREEN_REACH): PreloadRequest[] {
   const scene = sceneStoryOnScreen(state);
   if (!scene) return [];
-  const ahead = peekStory(scene.storyId, scene.storyState, scene.frame, state.memories, state.inventory, sceneConditionReader(state), reach);
+  const ahead = peekStory(scene.storyId, scene.storyState, scene.frame, sceneConditionReader(state), reach);
   return aheadMedia(scene.frame, ahead, scene.look, contentMediaCatalog);
 }
 
@@ -115,7 +115,7 @@ export function freeTimeRequests(cityId: string, priority: PreloadPriority): Pre
 }
 
 /**
- * A landmark's further observation photos (2026-11-30, observationImageAssetIds; its own photo is the scene's): "soon" while
+ * A landmark's further observation photos (observationImageAssetIds; its own photo is the scene's): "soon" while
  * a scene's observation (`-> observe ->`; docs/17 stage 3a) is open, and "idle" while a scene that opens it (`# observe:`)
  * reads on.
  */

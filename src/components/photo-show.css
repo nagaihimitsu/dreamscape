@@ -1,4 +1,4 @@
-/* A line's photo on the scene (PhotoShow.tsx; 2026-11-12, the default since 2026-11-25; 2026-11-28 user decision: smaller,
+/* A line's photo on the scene (PhotoShow.tsx; the default; 2026-11-28 user decision: smaller,
    right above the dialogue window, with the line, as a part of its words): the album picture as a print, a white border
    with square corners and a wider margin under it, a little tilted, where its caption is written by hand and its stamp
    (the place and 「n日目 hh:mm」) is pressed in a date stamp's orange (2026-11-29 user decision: the print came back from
@@ -6,8 +6,8 @@
    included (--photo-bottom, measured), and no higher than the area under the header and the notices there
    (--notices-h). Nothing dims the scene round it: the people and the place stay as they are, and a tap anywhere (the
    print too) reads on. The picture keeps its own ratio, at most 40 % of the screen's height and the width of a dialog
-   (2026-11-29 user decision: as large as before 2026-11-28, 「画面に表示される写真はもっと大きかったはず」; it had been made
-   a quarter), and less where the room above the window is shorter (--photo-room, measured). Over a line's choices it is as large as over a line
+   (2026-11-29 user decision:
+   「画面に表示される写真はもっと大きかったはず」), and less where the room above the window is shorter (--photo-room, measured). Over a line's choices it is as large as over a line
    without them (2026-11-29 user decision): the room is measured down to the window's top, and the talk goes down for
    the print into the room under the window (--photo-drop on the scene); only what still does not fit makes the picture
    smaller (--photo-fit), so the print never rises under the header. The album's pictures are the author's own art (never
@@ -18,20 +18,7 @@
   --photo-print-stamp: #b4532a;
 }
 
-.photo-show-layer {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  /* The print's highest top (from the scene's top): under the header and its notices. */
-  --photo-top: calc(var(--scene-top, 0px) + max(clamp(8px, 2dvh, var(--ds-space-6)), calc(var(--notices-h, 0px) + var(--ds-space-2))));
-  padding: var(--photo-top) var(--ds-space-4) calc(var(--photo-bottom, 0px) + var(--ds-space-2));
-  pointer-events: none;
-  animation: ds-fade-in var(--motion-scene) var(--ease-out);
-}
+/* Its layer over the scene, right above the dialogue window: the shared .ds-show-layer (styles.css), as an exhibit's. */
 
 /* The print: as wide as its picture, which keeps its ratio within the width and the height allowed (a block, not a
    flex column, so the picture is never stretched); the margin's words wrap within it. */
@@ -56,10 +43,10 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  /* 40 % of the screen at most (as before 2026-11-28), and within the room above the window, less the margin under it (its caption
+  /* 40 % of the screen at most, and within the room above the window, less the margin under it (its caption
      on a line); smaller only where the print would still be over the talk once the talk has gone down for it
      (--photo-fit, PhotoShow.tsx); never smaller than a small picture. */
-  max-height: max(64px, min(40dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-6)), var(--photo-fit, 100dvh)));
+  max-height: max(var(--ds-size-5), min(40dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-6)), var(--photo-fit, 100dvh)));
   border-radius: 0;
 }
 .photo-print-margin {
@@ -151,14 +138,8 @@
   100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(8deg) scale(var(--to-scale, 0.2)); }
 }
 
-/* A short landscape screen: the print may begin right under the header. */
-@media (max-height: 500px) {
-  .photo-show-layer { --photo-top: calc(var(--scene-top, 0px) + var(--ds-space-2)); }
-}
-
 /* Reduced motion and 「演出を短縮する」: no flash, no flight; the print comes at once, developed, and goes by fading where
    it was. */
-.reduce-motion .photo-show-layer,
 .reduce-motion .photo-print,
 .reduce-motion [data-taken] > .photo-print,
 .reduce-motion .photo-print img,
