@@ -16,7 +16,6 @@ export type Moment =
   | { kind: "arrive"; cityId: string }
   | { kind: "hotel"; cityId: string; placeId: string }
   | { kind: "trip"; cityId: string; modeId: string; from: string; to: string }
-  | { kind: "ticket"; cityId: string; placeId: string }
   | { kind: "tour"; tourId: string; stepId: string }
   | { kind: "shop"; shopId: string }
   /** A place a `# then: move` went to (docs/17 stage 3c-2): its `# at: place` scenes, with no main part. */
@@ -37,7 +36,6 @@ export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "
     case "hotel": return "hotel" in at && (at.hotel === "any" ? sceneRunsIn(scene, moment.cityId) : at.hotel === moment.placeId);
     case "trip": return "trip" in at && sceneRunsIn(scene, moment.cityId) && at.trip === moment.modeId &&
       (!at.from || at.from === moment.from) && (!at.to || at.to === moment.to);
-    case "ticket": return "ticket" in at && at.ticket === moment.placeId;
     case "tour": return "tour" in at && at.tour === moment.tourId && at.step === moment.stepId;
     case "shop": return "shop" in at && at.shop === moment.shopId;
     case "place": return "place" in at && at.place === moment.placeId;

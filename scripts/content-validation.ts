@@ -725,8 +725,6 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       throw new Error(`# at: hotel ${moment.hotel} names no hotel (${scene.id}): the hotel of ${scene.cityId} is ${cityTravel?.settings.hotelPlaceId} (A2)`);
     if ("trip" in moment && moment.trip !== "walk" && !sceneTravels.some(({ travel }) => travel.routes.some((route) => route.mode === moment.trip)))
       throw new Error(`# at: trip ${moment.trip} names no mode of ${scene.cityId ?? `any city of the journey ${scene.journeyId}`} (${scene.id}; walk, or a mode of its routes, A2)`);
-    if ("ticket" in moment && !eventsAtPlace(moment.ticket).some((event) => (event.admissionCost ?? 0) > 0))
-      sceneWarn(`${scene.id}: # at: ticket ${moment.ticket} never runs (no destination there charges admission; the ticket counter opens only with an admission)`);
     if ("depart" in moment && !cityDeparts(moment.depart))
       sceneWarn(`${scene.id}: # at: depart ${moment.depart} never runs (the city has no next city and no round trip, so its departure never opens)`);
     if ("trip" in moment && !sceneTravels.some(({ travel }) => travel.routes.some((route) => route.mode === moment.trip && route.fromPlaceId !== route.toPlaceId &&
@@ -815,7 +813,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     hotel: (cityId) => travels.find(({ city: item }) => item.id === cityId)?.settings.hotelPlaceId,
     rental: (cityId, modeId) => !!journeyCatalog.journeys.find((item) => item.cities.some((planned) => planned.id === cityId))
       ?.transportModes.some((mode) => mode.id === modeId && mode.rental),
-    mapScenesAt: (placeId) => scenesAtPlace(placeId).map((id) => ({ id, admission: (eventsAtPlace(placeId).find((event) => event.id === id)?.admissionCost ?? 0) > 0 })),
+    mapScenesAt: (placeId) => scenesAtPlace(placeId).map((id) => ({ id })),
     departs: cityDeparts,
   };
   // docs/17 stage 2b: the scenes the map and # then: <scene> start, and # at: scene (scene-links.ts).

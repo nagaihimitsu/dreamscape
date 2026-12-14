@@ -341,7 +341,6 @@ const AT_FORMS: { pattern: RegExp; read: (match: RegExpExecArray) => SceneAt }[]
   { pattern: /^depart\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ depart: match[1] }) },
   { pattern: /^arrive\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ arrive: match[1] }) },
   { pattern: /^hotel(?:\s+([a-z][a-z0-9_]*))?$/u, read: (match) => ({ hotel: match[1] ?? "any" }) },
-  { pattern: /^ticket\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ ticket: match[1] }) },
   { pattern: /^tour\s+([a-z][a-z0-9_]*)\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ tour: match[1], step: match[2] }) },
   { pattern: /^shop\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ shop: match[1] }) },
   { pattern: /^scene\s+([a-z][a-z0-9_]*)$/u, read: (match) => ({ scene: match[1] }) },
@@ -365,7 +364,7 @@ export function parseAt(value: string): SceneAt {
     if (match) return form.read(match);
   }
   throw new Error(`# at: takes place <place>, depart <city>, ` +
-    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], ticket <place>, tour <tour> <step>, shop <shop>, scene <scene> ` +
+    `arrive <city>, hotel [<place>], trip <mode> [from <place>] [to <place>], tour <tour> <step>, shop <shop>, scene <scene> ` +
     `or observe <observation>: ${value}`);
 }
 
@@ -373,7 +372,7 @@ export function parseAt(value: string): SceneAt {
 export function positionProblem(at: SceneAt, priority: number | undefined): string | undefined {
   const kind = Object.keys(at)[0] as string;
   const name = Object.entries(at).map(([key, value]) => `${key} ${value}`).join(" ");
-  if (priority !== undefined && priority > 0 && (kind === "trip" || kind === "ticket" || kind === "depart"))
+  if (priority !== undefined && priority > 0 && (kind === "trip" || kind === "depart"))
     return `# at: ${name} has no positive priority (A2; the scenes after it are written at the next moment's negative priority: the arrival's, the map event's)`;
   return undefined;
 }

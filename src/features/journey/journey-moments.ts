@@ -49,7 +49,7 @@ function storySceneBegun(state: GameState, sceneId: string): boolean {
 
 /**
  * The 話 (a titled scene the map starts, storyScene; docs/17 stage 2b) whose first part began with this change (`previous` to
- * `next`): its scene opened, before which only the trip's, the ticket counter's and the inserted scenes ran. Only one not done
+ * `next`): its scene opened, before which only the trip's and the inserted scenes ran. Only one not done
  * yet: a replay of a done one shows no title. A load or a resumed save is no change, so a scene the save brings back shows none either.
  */
 export function openingStoryId(previous: GameState, next: GameState): string | null {

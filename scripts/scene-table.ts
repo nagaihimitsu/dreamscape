@@ -22,7 +22,7 @@ export type PlaceTableInput = {
   compiled: string;
   /** The city of each observation (`::: observation`; `# observe:`, `# at: observe`). */
   landmarkCity: (landmarkId: string) => string | undefined;
-  /** The city of a transport place (`# at: place <place>`, `hotel <place>`, `ticket <place>`, `trip … from/to <place>`). */
+  /** The city of a transport place (`# at: place <place>`, `hotel <place>`, `trip … from/to <place>`). */
   placeCity?: (placeId: string) => string | undefined;
   /** Whether a city exists (`# at: epilogue|depart|arrive <city>`). */
   cityExists?: (cityId: string) => boolean;
@@ -208,7 +208,6 @@ function momentCity(input: PlaceTableInput, moment: SceneAt, label: string): str
     return city;
   };
   if ("place" in moment) return known(input.placeCity?.(moment.place), "place");
-  if ("ticket" in moment) return known(input.placeCity?.(moment.ticket), "place");
   if ("hotel" in moment) return moment.hotel === "any" ? null : known(input.placeCity?.(moment.hotel), "place");
   if ("trip" in moment) {
     const cities = [moment.from, moment.to].filter((place): place is string => !!place).map((place) => known(input.placeCity?.(place), "place"));
@@ -349,8 +348,8 @@ export type ThenLoopContext = {
   departs?: (cityId: string) => boolean;
   /** The city's hotel (「休む」 is a trip there). */
   hotel?: (cityId: string) => string | undefined;
-  /** The map scenes at the place, and whether each charges admission (its ticket counter opens then). */
-  mapScenesAt?: (placeId: string) => readonly { id: string; admission: boolean }[];
+  /** The map scenes at the place. */
+  mapScenesAt?: (placeId: string) => readonly { id: string }[];
 };
 type Loop = { sure: boolean; stops: boolean; text: string };
 type Verdict = "yes" | "maybe" | "no";
@@ -448,20 +447,19 @@ function restChain(scenes: readonly SceneEntry[], context: ThenLoopContext, scen
 
 /**
  * Whether a moment of a scene runs again after its head's `then: move` to the place (the place's moment, which the move opens
- * (docs/17 stage 3c-2), its ticket counter, or the trip there by the mode the move takes).
+ * (docs/17 stage 3c-2), or the trip there by the mode the move takes).
  */
 function runsAtMoveTarget(scene: SceneEntry, moment: SceneAt, then: { move: string; by?: string }, context: ThenLoopContext): Verdict {
   const placeId = then.move;
   if ("place" in moment) return moment.place === placeId ? "yes" : "no";
-  if ("ticket" in moment) return moment.ticket === placeId ? "yes" : "no";
   if (!("trip" in moment) || (moment.to && moment.to !== placeId) || moment.from === placeId) return "no";
   return tripLoop(context, thenCity(scene), moment, then);
 }
 
 /**
- * The then: loop a scene repeated always makes with its head (A12, 3.3 check 10), if any: a `then: move` to a place whose moment,
- * ticket counter or trip runs it again; a `then: move` from before a moment's main step the game needs (stage 4: the hotel's night,
- * also on the trip home of 「休む」, a map scene, also at its place and its ticket counter, the departure), which
+ * The then: loop a scene repeated always makes with its head (A12, 3.3 check 10), if any: a `then: move` to a place whose moment
+ * or trip runs it again; a `then: move` from before a moment's main step the game needs (stage 4: the hotel's night,
+ * also on the trip home of 「休む」, a map scene, also at its place, the departure), which
  * drops that step each time the moment comes.
  */
 function thenLoopOf(scenes: readonly SceneEntry[], scene: SceneEntry, context: ThenLoopContext): Loop | undefined {
@@ -485,9 +483,8 @@ function droppedStep(scenes: readonly SceneEntry[], scene: SceneEntry, then: { m
   const blocked = scene.at.flatMap((moment): { text: string; sure: boolean }[] => {
     if ("hotel" in moment) return before ? [{ text: "the night", sure: true }] : [];
     if ("depart" in moment) return context.departs?.(moment.depart) ?? true ? [{ text: `the departure from ${moment.depart}`, sure: true }] : [];
-    // Before a map scene (docs/17 stage 2b), at its place or its ticket counter: the occasion ends at the move, so that scene never comes.
-    const mapScenes = "place" in moment ? (before ? context.mapScenesAt?.(moment.place) ?? [] : [])
-      : "ticket" in moment ? (context.mapScenesAt?.(moment.ticket) ?? []).filter((item) => item.admission) : [];
+    // Before a map scene (docs/17 stage 2b), at its place: the occasion ends at the move, so that scene never comes.
+    const mapScenes = "place" in moment && before ? context.mapScenesAt?.(moment.place) ?? [] : [];
     if (mapScenes.length) return mapScenes.map((item) => ({ text: `the scene ${item.id}`, sure: true }));
     if ("scene" in moment) return before ? [{ text: `the scene ${moment.scene}`, sure: true }] : [];
     // The trip home of 「休む」 (to the hotel, or anywhere); a move to the hotel itself gets there (the night comes next time).

@@ -32,7 +32,7 @@ import { registerOccasionHooks } from "./occasion-hooks";
  * Stage 4 adds the other moments of 2.3, each opened only when a scene runs there (otherwise the
  * game goes on as before): the scenes around a map scene's main part (`place <place>` matches them too, and a `# then: move`
  * there), a trip's scenes at the place it leaves (the
- * "move" part applies the move afterwards) and the ticket counter's before the entry, the hotel's
+ * "move" part applies the move afterwards), the hotel's
  * before and after the night (the "sleep" part; the party is at the hotel at its arrival time first,
  * decision 44), the city's departure (then the next city's arrival) and an arrival
  * (its scenes before the city-name logo, the logo, then its scenes after it in number order: docs/17 1-3).
@@ -70,27 +70,23 @@ function runningTourStep(state: Readonly<GameState>, eventId?: string): Occasion
 }
 
 /**
- * The trip and ticket steps before a map event's moment (stage 4): the trip's scenes run at the place it
- * leaves when any runs at that trip (the move waits for them), the ticket counter's when the event charges
- * admission and any runs there. Otherwise none: the caller has moved already, as before.
+ * The trip step before a map event's moment (stage 4): the trip's scenes run at the place it
+ * leaves when any runs at that trip (the move waits for them). Otherwise none: the caller has moved already, as before.
  */
-export type OccasionPrefix = { trip?: OccasionTrip; ticket?: string };
-export function eventPrefix(state: Readonly<GameState>, eventId: string, trip: OccasionTrip | undefined): OccasionPrefix {
-  const event = getCityContent(state.currentCityId).travel.events.find((item) => item.id === eventId);
+export type OccasionPrefix = { trip?: OccasionTrip };
+export function eventPrefix(state: Readonly<GameState>, trip: OccasionTrip | undefined): OccasionPrefix {
   const tripRuns = !!trip && trip.from !== trip.to && momentHasScenes(tripMoment(state.currentCityId, trip.modeId, trip.from, trip.to));
-  const ticketRuns = !!event && (event.admissionCost ?? 0) > 0 && momentHasScenes({ kind: "ticket", cityId: state.currentCityId, placeId: event.placeId });
-  return { ...(tripRuns ? { trip } : {}), ...(ticketRuns && event ? { ticket: event.placeId } : {}) };
+  return tripRuns ? { trip } : {};
 }
-/** An occasion with its prefix: the "move" and "ticket" parts before its own. */
+/** An occasion with its prefix: the "move" part before its own. */
 const withPrefix = (occasion: Occasion, prefix: OccasionPrefix): Occasion => ({ ...occasion,
-  ...(prefix.trip ? { trip: prefix.trip } : {}), ...(prefix.ticket ? { ticket: prefix.ticket } : {}),
-  parts: [...(prefix.trip ? ["move" as const] : []), ...(prefix.ticket ? ["ticket" as const] : []), ...occasion.parts] });
+  ...(prefix.trip ? { trip: prefix.trip } : {}),
+  parts: [...(prefix.trip ? ["move" as const] : []), ...occasion.parts] });
 
 /**
  * Open the occasion of a map event (4.2) after its departure was paid (beginTravelEvent), and run it
  * to its first stop. Returns the state unchanged when nothing could start (the caller then refuses
- * the departure as before). `prefix` (stage 4): a trip still to make (the state has not moved yet) and
- * the ticket counter.
+ * the departure as before). `prefix` (stage 4): a trip still to make (the state has not moved yet).
  */
 export function openEventOccasion(state: GameState, eventId: string, nextRoll: () => number = secureRomanceRoll, prefix: OccasionPrefix = {}): GameState {
   if (sceneRunning(state) || state.occasion) return state;
@@ -98,7 +94,7 @@ export function openEventOccasion(state: GameState, eventId: string, nextRoll: (
   if (!own) return state;
   const opened = advanceOccasion(withOccasion(state, withPrefix(own, prefix)), nextRoll);
   // Nothing of the occasion started (its main part refused): no departure.
-  return opened.occasion?.ran.some((part) => part !== "move" && part !== "ticket") || opened.occasion?.started.length || sceneRunning(opened) ? opened : state;
+  return opened.occasion?.ran.some((part) => part !== "move") || opened.occasion?.started.length || sceneRunning(opened) ? opened : state;
 }
 
 /** The sequence of an occasion (4.3): negative scenes, each main part, positive scenes. */
@@ -114,12 +110,10 @@ function sequence(occasion: Occasion): Step[] {
     // (A rest at the hotel itself makes no trip: its move part only reads the time.)
     prefix.push(...(occasion.trip.from === occasion.trip.to ? [] : momentSchedule(tripMoment(city, occasion.trip.modeId, occasion.trip.from, occasion.trip.to)).before.map((scene) => ({ scene }))),
       { part: "move" });
-  if (occasion.parts.includes("ticket") && occasion.ticket && city)
-    prefix.push(...momentSchedule({ kind: "ticket", cityId: city, placeId: occasion.ticket }).before.map((scene) => ({ scene })), { part: "ticket" });
   return [
     ...prefix,
     ...schedule.before.map((scene) => ({ scene })),
-    ...occasion.parts.filter((part) => part !== "move" && part !== "ticket").map((part): Step => ({ part })),
+    ...occasion.parts.filter((part) => part !== "move").map((part): Step => ({ part })),
     ...schedule.after.map((scene) => ({ scene })),
   ];
 }
@@ -176,10 +170,9 @@ function startPart(state: GameState, part: OccasionPart, nextRoll: () => number)
   switch (part) {
     // A scene without # at: (docs/17 stage 2b): its head # then: is decided as it starts (beginMomentScene).
     case "scene": return occasion.sceneId ? beginMomentScene(state, occasion.sceneId, nextRoll) : undefined;
-    // Stage 4: the steps that change the state and go on (no stop): the trip's move, the ticket counter's entry
-    // (admission was paid on departing), the night, the departure (then the next city's arrival opens).
+    // Stage 4: the steps that change the state and go on (no stop): the trip's move, the night, the departure (then the
+    // next city's arrival opens).
     case "move": return applyTrip(state);
-    case "ticket": return state;
     // Tour stages 2b, 3: a leg's move (its scenes before it, the narration and the in-car talk among them, run first).
     case "leg_move": return moveTourLeg(state);
     case "sleep": return sleep(state);
@@ -395,7 +388,7 @@ function runThen(state: GameState, nextRoll: () => number): GameState {
   const home = "fare" in timing ? { cost: timing.fare } : getTravelHomeRoutes(closed, then.move).sort(compareRouteCost)[0];
   const trip: OccasionTrip = { from: closed.travel.currentPlaceId, to: then.move, modeId: then.modeId, arrivalMinute: arrival };
   // The trip's scenes (stage 4) run first when any runs there: the move waits for them.
-  const prefix = eventPrefix(closed, "", trip);
+  const prefix = eventPrefix(closed, trip);
   const paid: GameState = { ...closed, travel: { ...closed.travel, returnReserve: home?.cost ?? closed.travel.returnReserve } };
   const rides = then.modeId !== WALK_MODE_ID && then.move !== closed.travel.currentPlaceId
     ? { ...closed.travel.rideCounts, [then.modeId]: (closed.travel.rideCounts[then.modeId] ?? 0) + 1 } : closed.travel.rideCounts;
@@ -416,9 +409,9 @@ export function validateOccasionState(state: GameState): void {
   const occasion = state.occasion;
   if (!occasion) return;
   const fail = (): never => { throw new Error("時点の記録が一致しません。元のデータは保管されています。"); };
-  const prefix = occasion.parts.filter((part) => part === "move" || part === "ticket");
-  const own = occasion.parts.filter((part) => part !== "move" && part !== "ticket");
-  if ((occasion.parts.includes("move") !== !!occasion.trip) || (occasion.parts.includes("ticket") !== !!occasion.ticket) ||
+  const prefix = occasion.parts.filter((part) => part === "move");
+  const own = occasion.parts.filter((part) => part !== "move");
+  if ((occasion.parts.includes("move") !== !!occasion.trip) ||
       prefix.some((part, index) => occasion.parts[index] !== part) ||
       (occasion.trip && !getCityContent(state.currentCityId).travel.places.some((place) => place.id === occasion.trip!.to)) ||
       (occasion.trip && !occasion.ran.includes("move") && state.travel.currentPlaceId !== occasion.trip.from)) fail();
@@ -435,18 +428,18 @@ export function validateOccasionState(state: GameState): void {
         (occasion.eventId !== null ? occasion.eventId !== scene.id : prefix.length > 0)) fail();
   } else if (occasion.kind === "place") {
     // A place a then: move went to (docs/17 stage 3c-2): of this city, no map event nor main part; its trip (when its scenes ran first) goes there.
-    if (occasion.cityId !== state.currentCityId || occasion.eventId !== null || state.travel.activeEvent || own.length > 0 || occasion.ticket ||
+    if (occasion.cityId !== state.currentCityId || occasion.eventId !== null || state.travel.activeEvent || own.length > 0 ||
         !getCityContent(state.currentCityId).travel.places.some((place) => place.id === occasion.place) ||
         (occasion.trip && occasion.trip.to !== occasion.place)) fail();
   } else if (occasion.kind === "shop") {
     if (occasion.cityId !== state.currentCityId || getCityShop(state.currentCityId)?.id !== occasion.shop || occasion.eventId !== null ||
         state.travel.activeEvent || state.tour?.status === "running" || occasion.parts.length || occasion.trip ||
-        occasion.ticket || occasion.then) fail();
+        occasion.then) fail();
   } else if (occasion.kind === "hotel" || occasion.kind === "depart" || occasion.kind === "arrive" || occasion.kind === "tour") {
     // A stage-4 moment of its own: its city (the current one), its fixed main parts, no map event.
     const parts = { hotel: ["move", "sleep"], depart: ["depart"], arrive: ["logo"], tour: ["leg_move"] }[occasion.kind];
     if (occasion.cityId !== state.currentCityId || occasion.eventId !== null || state.travel.activeEvent ||
-        occasion.parts.join() !== parts.join() || occasion.ticket || (occasion.kind === "hotel") !== !!occasion.trip ||
+        occasion.parts.join() !== parts.join() || (occasion.kind === "hotel") !== !!occasion.trip ||
         (occasion.kind === "hotel" && occasion.trip!.to !== state.travel.hotelPlaceId)) fail();
   }
   if (occasion.ran.some((part) => !occasion.parts.includes(part)) || new Set(occasion.started).size !== occasion.started.length ||

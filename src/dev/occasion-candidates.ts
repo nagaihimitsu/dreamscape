@@ -22,8 +22,7 @@ const positionOf = (id: string) => {
   const priority = sceneById(id)?.priority;
   return typeof priority === "number" ? (priority > 0 ? `+${priority}` : String(priority)) : priority ?? "なし";
 };
-const partNames = { move: "移動", ticket: "入場",
-  sleep: "眠る", depart: "出発", logo: "都市の名前の絵", leg_move: "区間の移動", scene: "場面" } as const;
+const partNames = { move: "移動", sleep: "眠る", depart: "出発", logo: "都市の名前の絵", leg_move: "区間の移動", scene: "場面" } as const;
 const sceneName = (id: string) => sceneById(id)?.title ?? insertedSceneTitle(id);
 
 /** The candidate table of the running occasion (null when none runs), and the map conditions in free time. */
@@ -82,7 +81,7 @@ export function occasionCandidates(state: GameState): OccasionCandidates {
   const tourStep = occasion.tour ? `${occasion.tour.id} ${occasion.tour.step}` : undefined;
   // A place a `# then: move` went to (docs/17 stage 3c-2), by its name.
   const placeName = occasion.place && (getCityContent(state.currentCityId).travel.places.find((item) => item.id === occasion.place)?.nameJa ?? occasion.place);
-  const title = (occasion.trip ? `移動（${occasion.trip.modeId}：${occasion.trip.from} → ${occasion.trip.to}）→ ` : "") + (occasion.ticket ? "窓口 → " : "") +
+  const title = (occasion.trip ? `移動（${occasion.trip.modeId}：${occasion.trip.from} → ${occasion.trip.to}）→ ` : "") +
     (occasion.kind === "tour" ? `${kindNames.tour}：${tourStep}`
       : `${kindNames[occasion.kind]}：${placeName ?? occasion.shop ?? occasion.sceneId ?? occasion.eventId ?? occasion.cityId}${tourStep ? `（ツアー：${tourStep}）` : ""}`);
   return { title, rows, hiddenChoices, mapConditions };

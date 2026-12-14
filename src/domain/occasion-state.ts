@@ -8,14 +8,14 @@ import { stableContentId } from "./stable-id";
  * schema reads it.
  */
 /**
- * The main steps (本筋の組, 0) of the moments: stage 4: the trip's move (place, time, rides) and the ticket counter's entry before
+ * The main steps (本筋の組, 0) of the moments: stage 4: the trip's move (place, time, rides) before
  * a map event's moment, the hotel's sleep, the departure (the items left behind,
  * then the next city), an arrival's city-name logo (its scenes, the arrival's conversation among them, come before it by a
  * negative priority, after it by a positive one; docs/17 1-3); tour stages 2b and 3: a tour leg's move ("leg_move": the leg's
  * place and minutes; its scenes, the leg's narration among them, come before it); docs/17 stage 2b: a scene without `# at:` the map
  * or a `# then: <scene>` starts ("scene": its `# at: scene` scenes come before it by a negative priority, after it by a positive one).
  */
-export const OCCASION_PARTS = ["move", "ticket", "sleep", "depart", "logo", "leg_move", "scene"] as const;
+export const OCCASION_PARTS = ["move", "sleep", "depart", "logo", "leg_move", "scene"] as const;
 export type OccasionPart = (typeof OCCASION_PARTS)[number];
 const part = z.enum(OCCASION_PARTS);
 
@@ -44,7 +44,18 @@ export const OCCASION_KINDS = ["place", "hotel", "depart", "arrive", "tour", "sh
 export const occasionTourSchema = z.object({ id: stableContentId, step: stableContentId }).strict();
 export type OccasionTour = z.infer<typeof occasionTourSchema>;
 
-export const occasionSchema = z.object({
+/**
+ * The ticket counter (`# at: ticket`, its "ticket" part and the occasion's `ticket`) is gone: no scene ever ran there. A save
+ * that still holds them is read without them, as before they existed.
+ */
+const withoutTicketCounter = (value: unknown): unknown => {
+  if (!value || typeof value !== "object" || Array.isArray(value) || !("ticket" in value)) return value;
+  const { ticket: _ticket, ...rest } = value as Record<string, unknown>;
+  const drop = (parts: unknown) => Array.isArray(parts) ? parts.filter((item) => item !== "ticket") : parts;
+  return { ...rest, parts: drop(rest.parts), ran: drop(rest.ran) };
+};
+
+const occasionObjectSchema = z.object({
   /**
    * Stage 4: a rest at the hotel, the city's departure, an arrival; tour stages 2b, 3: a running tour's leg (its
    * scenes, its narration, its move); a city's shop; docs/17 stage 2b: a scene without `# at:` (`sceneId`), from the map
@@ -64,8 +75,6 @@ export const occasionSchema = z.object({
   sceneId: stableContentId.optional(),
   /** The trip before the moment (stage 4; the "move" part applies it). */
   trip: occasionTripSchema.optional(),
-  /** The ticket counter's place (stage 4; the "ticket" part is the entry, admission paid on departing). */
-  ticket: stableContentId.optional(),
   /** The place a `# then: move` went to (docs/17 stage 3c-2): its `# at: place` scenes run, with no main part. */
   place: stableContentId.optional(),
   /** The map event it opened for (null: no map event, e.g. a `# then:`'s). */
@@ -89,4 +98,5 @@ export const occasionSchema = z.object({
    */
   logo: z.literal(true).optional(),
 }).strict();
-export type Occasion = z.infer<typeof occasionSchema>;
+export const occasionSchema = z.preprocess(withoutTicketCounter, occasionObjectSchema);
+export type Occasion = z.infer<typeof occasionObjectSchema>;

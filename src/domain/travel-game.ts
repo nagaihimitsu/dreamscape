@@ -188,9 +188,9 @@ export function beginTravelEvent(state: GameState, eventId: string, mode: Travel
   // A ride by vehicle counts once the trip changes place (walking and starting an event here do not).
   const rides = mode !== WALK_MODE_ID && event.placeId !== state.travel.currentPlaceId
     ? { ...state.travel.rideCounts, [mode]: (state.travel.rideCounts[mode] ?? 0) + 1 } : state.travel.rideCounts;
-  // The trip's and the ticket counter's scenes (stage 4) run first when any runs there: the trip's at the place it
+  // The trip's scenes (stage 4) run first when any runs there, at the place it
   // leaves, so the party moves after them (the occasion's "move" part); fare and admission are paid now either way.
-  const prefix = eventPrefix(state, eventId, { from: state.travel.currentPlaceId, to: event.placeId, modeId: mode, arrivalMinute: availability.plan.arrivalMinute });
+  const prefix = eventPrefix(state, { from: state.travel.currentPlaceId, to: event.placeId, modeId: mode, arrivalMinute: availability.plan.arrivalMinute });
   const moved = { ...state, travelBudget: availability.plan.remainingBudget + tourKeepBack(state).money,
     travel: { ...state.travel, returnReserve: availability.plan.returnReserve, returnDeadline: DAY_END,
       ...(prefix.trip ? {} : { ...moveToPlace(state.travel, event.placeId), minute: availability.plan.arrivalMinute, rideCounts: rides }) } };

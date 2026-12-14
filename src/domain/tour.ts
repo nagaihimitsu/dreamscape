@@ -190,7 +190,7 @@ function enterStep(state: GameState, tour: Tour, from: number, nextRoll: () => n
     const step = item.step;
     const event = getCityContent(tour.cityId).travel.events.find((entry) => entry.id === step.eventId);
     if (!event) throw new Error(`ツアーの観光地イベントを始められません: ${step.eventId}`);
-    // The visit of a map event without its fare or admission (the tour's price includes them): no trip and no ticket counter.
+    // The visit of a map event without its fare or admission (the tour's price includes them): no trip.
     const prepared: GameState = { ...current, tour: { ...record, step: item.index },
       travel: { ...current.travel, minute: item.start, activeEvent: { eventId: event.id, placeId: event.placeId, endMinute: item.end } } };
     const opened = openEventOccasion(prepared, event.id, nextRoll);
@@ -269,7 +269,7 @@ export function validateTourState(state: GameState): void {
     return;
   }
   if (travel.day !== record.bookedDay + 1 || !item || item.step.kind !== "event" || travel.currentPlaceId !== item.placeId ||
-      state.occasion?.eventId !== item.step.eventId || state.occasion.trip || state.occasion.ticket ||
+      state.occasion?.eventId !== item.step.eventId || state.occasion.trip ||
       travel.activeEvent?.eventId !== item.step.eventId || travel.activeEvent.placeId !== item.placeId || travel.activeEvent.endMinute !== item.end ||
       travel.minute < item.start || travel.minute > item.end || travel.returnReserve !== 0) fail();
 }
