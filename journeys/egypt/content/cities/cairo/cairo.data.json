@@ -13550,7 +13550,7 @@
       {
         "id": "eg_cairo_main_citadel_battle",
         "placeId": "cairo_citadel",
-        "titleJa": "値段を間違えた取引",
+        "titleJa": "時計のお返し",
         "activityMinutes": 90,
         "admissionCost": 1100
       },
@@ -21677,37 +21677,9 @@
         "publisher": "Wikipedia",
         "title": "Muhammad Ali Mosque",
         "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
-        "checkedAt": "2026-11-29",
+        "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
         "claimJa": "時計塔は1846年ごろルイ・フィリップが、コンコルド広場のルクソールのオベリスクと交換に贈った。ファルーク王が「the long-defunct clock」を修理させた。"
-      }
-    ],
-    "eg_cairo_citadel_closed_gate": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Muhammad Ali's rise to power",
-        "url": "https://en.wikipedia.org/wiki/Muhammad_Ali%27s_rise_to_power",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "1811-03-01、トゥースーンの叙任式に招かれたマムルークの長たちは、コーヒーを飲み、坂を下りて門で閉じ込められ撃たれた。470人が入り、逃れた者はほとんどいない（この段落の一部に要出典の印がある）。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Cairo Citadel",
-        "url": "https://en.wikipedia.org/wiki/Cairo_Citadel",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "上の城塞から Bab al-Azab へ下る道で撃たれた。"
-      }
-    ],
-    "eg_cairo_citadel_one_survivor": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Muhammad Ali's rise to power",
-        "url": "https://en.wikipedia.org/wiki/Muhammad_Ali%27s_rise_to_power",
-        "checkedAt": "2026-11-29",
-        "claimType": "legend",
-        "claimJa": "「folklore has it that one of the Mamluk beys succeeded in escaping by leaping with his horse from the ramparts」。別の話では門で待っていて逃げ、シリアへ。"
       }
     ],
     "eg_cairo_coptic_hanging_on": [
@@ -22736,6 +22708,40 @@
         "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
         "claimJa": "スルタン・アシュラフ・ハリールの暗殺に加わったラージーンは、荒れはてていたこのモスクに隠れた。マムルーク朝の書き手によれば、元のミナレットの跡に隠れてみじめな一年を過ごし、神が救いスルタンにしてくれるならモスクを直すと誓った（Swelim 2015 を引用。原典は開いていない）。スルタンになった彼は1296年に大きな修復を始め、中庭の真ん中の泉と丸屋根の建物、木の説教壇（1296年の銘）などが今に残る。"
+      }
+    ],
+    "eg_cairo_citadel_ottoman_form": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Muhammad Ali Mosque",
+        "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "最初の設計はフランス人技師パスカル・コストの新マムルーク風の案（1827年）で、ムハンマド・アリーは採らなかった。工事は1832年に、まったく違うオスマン風でやり直された。モスクはすっかりオスマンの形で、イスタンブールのシェフザーデ・モスクとスルタン・アフメト・モスクと同じ配置。それまでのカイロのオスマン時代の建物は、オスマン風とマムルーク風を混ぜていた。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Egyptian–Ottoman War (1831–1833)",
+        "url": "https://en.wikipedia.org/wiki/Egyptian%E2%80%93Ottoman_War_(1831%E2%80%931833)",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "第1次エジプト・オスマン戦争（1831〜1833年）は、ムハンマド・アリーが、ギリシャ独立戦争でスルタンを助けた見返りとしてシリアの支配を求めたことから起きた、オスマン帝国とエジプトの戦争。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Muhammad Ali Mosque",
+        "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "オスマン帝国の盛期の形を手本にしたのは、エジプトを越えたイスラーム世界とのつながりを表したらしい（Al-Asad 1992 を引く）。マムルーク風との断絶は、エジプトに新しい秩序を作り、イスタンブールからの独立を強めようとしたことを表したらしい（Al-Asad、Williams 2018、Sanders 2008 を引く）。"
+      },
+      {
+        "publisher": "Gale, Encyclopedia of the Modern Middle East and North Africa (encyclopedia.com)",
+        "title": "Muhammad Ali Mosque",
+        "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/muhammad-ali-mosque",
+        "checkedAt": "2026-12-13",
+        "claimType": "interpretation",
+        "claimJa": "工事が始まった1830年代はじめ、ムハンマド・アリーはシリアに攻め入って主君のオスマン帝国に挑んでいた。コンスタンティノープルの大モスクの形を自分のものにして、野心を表した（調べ research/egypt-myth-20261213/sites/cairo_citadel_islamic.md の MA1 で読んだ文）。"
       }
     ]
   },
@@ -24371,6 +24377,83 @@
               "checkedAt": "2026-12-14",
               "claimType": "hypothesis",
               "claimJa": "聖金曜日に歌う賛歌「ゴルゴタ」は、古代エジプトの神官が王の葬送の儀式で使った旋律から来たのかもしれない。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_main_citadel_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Muhammad Ali Mosque",
+              "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "モスクはそれまでのカイロの建物と違い、すっかりオスマン風。ミナレットは2本で、バルコニーが2つ、先がとがった円錐の帽子。祈りの間は、中央の丸屋根（直径21m、高さ52m）を4つの半円の丸屋根と四隅の4つの小さな丸屋根が囲み、4本の太い柱が支える。中庭の真ん中に木の屋根の清めの泉、北西の壁の上に時計塔。ムハンマド・アリーは祈りの間の隅の、青銅の透かしの柵の奥に葬られている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Muhammad Ali Mosque",
+              "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ムハンマド・アリーは、建物には向かないアラバスターを、衰えていた国内の産業を盛り立てるために使うと言い張った。"
+            },
+            {
+              "publisher": "Museum With No Frontiers, Discover Islamic Art (Tarek Torky)",
+              "title": "Mosque of Muhammad Ali Pasha",
+              "url": "https://islamicart.museumwnf.org/database_item.php?id=monument;ISL;eg;Mon01;21;en",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "祈りの間の壁と4本の柱は、高さ11mまで、エジプトの大理石かアラバスターの板で覆われている（調べ cairo_citadel_islamic.md の MA5）。"
+            },
+            {
+              "publisher": "Gale, Encyclopedia of the Modern Middle East and North Africa (encyclopedia.com)",
+              "title": "Muhammad Ali Mosque",
+              "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/muhammad-ali-mosque",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "アラバスターは大理石より柔らかく、それまで主に壺などの小さな物に使われた石で、ベニ・スエフの近くの石切り場から来た。天井から大きな輪の灯りが多く下がる（調べ cairo_citadel_islamic.md の MA5・観察の点8）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Luxor Obelisks",
+              "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ルクソール神殿の門の前に、2本のオベリスクが一対で立っていた。1本はパリのコンコルド広場へ移され、もう1本は今もルクソールに立っている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Cairo Citadel",
+              "url": "https://en.wikipedia.org/wiki/Cairo_Citadel",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "アン＝ナースィル・ムハンマドの宮殿アブラク宮殿（1313〜14年。赤と黒の縞の石組みから名づけられた）などのマムルーク朝の建物は、1825年に新しいモスクのために取り壊された（Rabbat 1995 を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Muhammad Ali Mosque",
+              "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "古いマムルーク朝の宮殿を壊し、瓦礫で埋めて、モスクの台を作った。"
+            },
+            {
+              "publisher": "Satoshi Kawamoto, ITU A|Z Vol 12 No 2 (2015)",
+              "title": "Courtyards and Ottoman mosques in the 15th and 16th centuries: Symbolism, mimesis and demise",
+              "url": "https://www.az.itu.edu.tr/jfa/article/download/416/411/958",
+              "checkedAt": "2026-12-13",
+              "claimType": "interpretation",
+              "claimJa": "15〜16世紀のオスマン帝国では、中庭の有無・丸屋根の大きさ・ミナレットの数・材料と飾りが、建てた人の位を表すのに使われた。回廊の中庭は、スルタンでない人には厳しく禁じられていたらしい（調べ cairo_citadel_islamic.md の MA2）。"
+            },
+            {
+              "publisher": "Sacred Destinations",
+              "title": "Muhammad Ali Mosque, Cairo",
+              "url": "https://www.sacred-destinations.com/egypt/cairo-muhammad-ali-mosque",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "旅行案内の言い方：オスマンの決まりでは、スルタンでなければ2本以上のミナレットのモスクを建てられなかったが、このモスクには2本ある。19世紀にそういう決まりがあったことを示す資料は、調べでは見つけていない（台本では、ラシードが「証文のない話」として買わない。調べ cairo_citadel_islamic.md の MA2）。"
             }
           ]
         }
