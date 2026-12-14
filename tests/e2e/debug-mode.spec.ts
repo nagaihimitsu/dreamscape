@@ -117,7 +117,7 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
   await expect(page.getByTestId("debug-panel")).toBeVisible({ timeout: debugTimeout });
   // 「オフラインで遊ぶ」 belongs to the game's own page: 場面の確認 has no way into it.
   await expect(page.getByText("オフラインで遊ぶ")).toHaveCount(0);
-  await page.goto(`/${debugQueryString({ dataMode: "real", cityId: "milano", scene: "date", target: "mi_milano_brera_date_01",
+  await page.goto(`/${debugQueryString({ dataMode: "real", scene: "mi_milano_brera_date_01",
     progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" })}`);
   await expect(page.getByTestId("debug-session")).toBeVisible({ timeout: debugTimeout });
   await readUntilReplies(page);
@@ -161,7 +161,7 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
 
 // User decision 2026-11-16: the production build has none of the served files (photos, pictures, sounds) of a journey
 // players cannot open yet. Its Debug still opens such a journey's cities: the map and routes of a city still drawn on
-// the map only (scene=map) and 仮の場面 (copies of a playable city, with that city's photos). Neither asks for a file
+// the map only (its map and transport: the city alone in the URL) and 仮の場面 (copies of a playable city, with that city's photos). Neither asks for a file
 // the build left out: the error guard fails on a missing image. Debug mode is on from the start (the test above turns
 // it on through ゲームの設定).
 test("production Debug opens the cities of a journey players cannot open yet without a file the build left out", { tag: tier.prod }, async ({ page }) => {
@@ -174,13 +174,13 @@ test("production Debug opens the cities of a journey players cannot open yet wit
   for (const journey of journeyCatalog().journeys.filter((item) => !journeyFilesShip(item))) {
     const [city] = journey.cities;
     if (generated<{ productionStatus: string }>(`cities/${city.id}.json`).productionStatus === "prototype") {
-      await page.goto(`/${debugQueryString({ dataMode: "real", cityId: city.id, scene: "map" })}`);
+      await page.goto(`/${debugQueryString({ dataMode: "real", cityId: city.id })}`);
       await expect(page.getByTestId("debug-prototype-preview")).toBeVisible({ timeout: debugTimeout });
       opened += 1;
     }
-    // 仮の場面 replace the cities of a journey with no scene of its own yet (src/dev/test-cities.ts).
+    // 仮の場面 replace the cities of a journey with no scene of its own yet (src/dev/test-cities.ts): its landmark's scene, `<city>_battle`.
     if (!journey.cities.some((item) => authored.has(item.id))) {
-      await page.goto(`/${debugQueryString({ dataMode: "fixture", cityId: city.id, scene: "tourism" })}`);
+      await page.goto(`/${debugQueryString({ dataMode: "fixture", cityId: city.id, scene: `${city.id}_battle` })}`);
       await expect(page.getByTestId("debug-session")).toBeVisible({ timeout: debugTimeout });
       await expect.poll(async () => (await images()).length, `${city.id}: 仮の場面 show the photos of the city they copy`).toBeGreaterThan(0);
       await expect.poll(async () => (await images()).every((image) => image.complete)).toBe(true);

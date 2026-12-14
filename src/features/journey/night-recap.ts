@@ -71,7 +71,7 @@ export type MarkBox = { x: number; y: number; width: number; height: number };
 export type MarkNudge = { dx: number; dy: number };
 
 /**
- * How far each mark of the route's map moves so that none hides another (2026-11-13: places close together hid each other's
+ * How far each mark of the route's map moves so that none hides another (places close together would hide each other's
  * numbers, as Delhi's Red Fort under the hotel's 「1・3・5」). Two marks that overlap (less than `gap` apart) move apart along
  * the axis that needs less, each half the way: the one lower (or further right) on, the other back; marks at one spot part
  * vertically, the later one down. Round after round until none overlaps (at most `rounds`). Marks that do not overlap stay

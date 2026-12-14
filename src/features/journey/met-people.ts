@@ -21,7 +21,7 @@ export function declaresPeople(game: Readonly<GameState>): boolean {
 }
 
 /**
- * 旅の記録's 「出会った人」 (2026-11-11 user decision; widened 2026-11-13): the people met so far (src/domain/met-people.ts
+ * 旅の記録's 「出会った人」 (2026-11-11 user decision): the people met so far (src/domain/met-people.ts
  * metPeople), grouped by their city in the journey's travel order, in a city in the order met; the names set are filled in.
  */
 export function metPeopleGroups(game: Readonly<GameState>): MetPeopleGroup[] {

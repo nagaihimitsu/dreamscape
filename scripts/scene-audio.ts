@@ -2,7 +2,7 @@ import { BGM_DEFAULT, BGM_STOP } from "../src/content/music";
 import type { SceneAudio } from "../src/content/scene-audio";
 import { taggedLines } from "./line-tag-text";
 
-// content:build's index of what each scene lets the player hear (2026-11-13, 旅の音楽室; src/content/scene-audio.ts):
+// content:build's index of what each scene lets the player hear (旅の音楽室; src/content/scene-audio.ts):
 // the `# voice:` lines with their text and the tracks `# bgm:` names, read statically from each story's source
 // (line-tag-text.ts), so a line in a branch no walk takes counts too. A place file's tags go under their knot's address
 // (its name, docs/16 stage 4c-3; a helper knot's under its own: the scene table lists the knots each scene calls); a tag

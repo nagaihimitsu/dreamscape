@@ -350,7 +350,7 @@ export function englishInkSource(source: string, english: ReadonlyMap<number, En
     const translate = translator(index);
     const inner = parts.inner.flatMap(translate);
     const words = parts.text ? texts[index] : "";
-    // A line said in English keeps its Japanese as `# ja:` (2026-11-30: 「日本語訳あり」 shows it when the line is tapped).
+    // A line said in English keeps its Japanese as `# ja:` (「日本語訳あり」 shows it when the line is tapped).
     // Not a choice's (its brackets), and not a line whose Japanese holds a `#` (it would read as a tag).
     const japanese = parts.text && words !== parts.text && !parts.prefix.endsWith("[") && !parts.text.includes("#")
       ? [{ key: JAPANESE_TAG, value: parts.text }] : [];

@@ -9,7 +9,7 @@ import type { ContentWarning } from "./content-report";
 import { layerOfFile, servingLayer } from "./image-rights";
 import { withoutComments } from "./place-files";
 
-// content:build's sound effects (2026-11-12; src/content/sounds.ts): each layer's presentation/sounds.json against the
+// content:build's sound effects (src/content/sounds.ts): each layer's presentation/sounds.json against the
 // MP3 files of its public/assets/se/, the `# se:` tags of the stories and the `se` of the journeys' transport modes, and
 // the volumes the game reads (src/content/generated/sound-volumes.json). Pure checks of the loaded sources (no file is
 // read). Light module (no content loading): unit tests use it directly.

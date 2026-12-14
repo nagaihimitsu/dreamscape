@@ -8,7 +8,7 @@ import { withoutComments } from "./place-files";
  * The names the player sets, as a story's text writes them (src/features/romance/names.ts fills them in), with what
  * messages call them: no recording can say them (2026-11-13 user decision). {player_address}, the heroine's way of
  * calling the protagonist, is made from the protagonist's name (getPlayerAddress), and {player_name_latin}, the name in
- * Latin letters (2026-11-16), from the name or its reading captured as it was typed, so both count as that name.
+ * Latin letters, from the name or its reading captured as it was typed, so both count as that name.
  */
 export const PLAYER_SET_NAMES = [
   { placeholder: "{player_name}", nameJa: "主人公の名前", nameEn: "the protagonist's name" },
@@ -24,9 +24,9 @@ export const PLAYER_SET_NAMES = [
 export const saysPlayerSetName = (text: string) =>
   PLAYER_SET_NAMES.some((name) => text.includes(name.placeholder) || text.includes(`【${name.nameJa}】`));
 
-// content:build's voices (2026-11-12; src/content/voice-files.ts): the recordings of each journey's
+// content:build's voices (src/content/voice-files.ts): the recordings of each journey's
 // public/assets/voice/<ID>.mp3 and the `# voice:` tags of the journeys' stories. Where they come from is the manifest's
-// voiceCredits (2026-11-13), the image-rights check reads only images (image-rights.ts isImagePath), and a file
+// voiceCredits, the image-rights check reads only images (image-rights.ts isImagePath), and a file
 // no line names is an unused public file (content-report.ts, a warning). Pure checks of the loaded sources (no file is
 // read). Light module (no content loading).
 
@@ -64,7 +64,7 @@ export function voiceTagsOf(source: string): VoiceTag[] {
 }
 
 /**
- * Throws at the first manifest whose `voiceCredits` (where the journey's voices come from, 2026-11-13; shown in
+ * Throws at the first manifest whose `voiceCredits` (where the journey's voices come from; shown in
  * 「出典・権利の一覧」) credits voices its journey does not have: no file in its voice folder. `file` is the manifest as
  * messages show it. Japanese first, English after.
  */

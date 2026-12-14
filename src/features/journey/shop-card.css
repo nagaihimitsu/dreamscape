@@ -1,4 +1,4 @@
-/* The city's shop's card under free time's row (ShopCard.tsx; 2026-11-20): the place card's glass, then each outfit it
+/* The city's shop's card under free time's row (ShopCard.tsx): the place card's glass, then each outfit it
    sells as a row: the heroine's small standing picture in it beside its name, description, price and 「買う」 (or
    「着てみる」 / 「着ています」 once bought). */
 .shop-outfits { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 0; padding: 0; list-style: none; }
@@ -35,7 +35,7 @@
 }
 .shop-outfit-price { margin-left: auto; font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); }
 .shop-outfit-state { margin: var(--ds-space-1) 0 0; color: var(--ds-here); font-size: var(--ds-text-note); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
-/* A talking shop (2026-11-26): 「店に入る」 under her words, and what the shop first asks for each outfit not owned (the price is
+/* A talking shop: 「店に入る」 under her words, and what the shop first asks for each outfit not owned (the price is
    agreed inside). */
 .shop-card .shop-enter { width: 100%; min-height: var(--ds-press); margin: var(--ds-space-2) 0 var(--ds-space-2); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); }
 .shop-outfit-asking { margin: var(--ds-space-1) 0 0; color: var(--ds-ink-muted); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }

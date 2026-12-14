@@ -20,7 +20,7 @@ const RECAP_SCREENS = /^(free|night):/u;
  * never brings one back (no save format change for them):
  * - the title card of a 話 whose scene began, after any ride's or night's art (`effectPlaying`) and the packing;
  *   while it waits a hidden mark keeps the scene from reading on (`data-obstructs-dialogue`);
- * - the stamp 「完」 of a 話 first done (2026-11-13; a date is one: 2026-11-20), once no
+ * - the stamp 「完」 of a 話 first done (a date is one), once no
  *   ride's or night's art, packing or title card covers it; it takes nothing, and one covered after it began is not replayed;
  * - city_clear as a city is cleared (docs/17 stage 3c-1);
  * - the packing of a departure, which GameApp shows in place of the screen (the next city's arrival waits for it);
@@ -58,7 +58,7 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
   });
   const recap = useMemo(() => (game && recapScreen !== null && recapScreen === screen ? resumeRecap(game) : null), [game, recapScreen, screen]);
   const roll = useMemo(() => (endRoll && game ? endRollOf(game) : null), [endRoll, game]);
-  // 旅の数字 at the top of the credit roll (2026-11-13; journey-numbers.ts).
+  // 旅の数字 at the top of the credit roll (journey-numbers.ts).
   const numbers = useMemo(() => (roll && game ? journeyNumbers(game, learnedWords) : null), [roll, game, learnedWords]);
 
   /** A saved change (previous → next): the moments it starts. */

@@ -1,8 +1,8 @@
-// Which file a moving standing picture reads from where (LivePortrait.tsx, 2026-11-20): an outfit's own layers from its
+// Which file a moving standing picture reads from where (LivePortrait.tsx): an outfit's own layers from its
 // folder (characters.json `avatar`), and its face drawings from the face folder it shares with the character's other
 // outfits (`avatarFace`) or else from its own built/sprites/. The names are mesh-avatar's (createMeshAvatar `assets`).
 //
-// The drawings are served as light WebP (2026-11-29, as the still pictures: scripts/image-optimization.ts
+// The drawings are served as light WebP (as the still pictures: scripts/image-optimization.ts
 // PORTRAIT_WEBP), their lossless originals kept in authoring/; the hair mask, read and never drawn, stays a PNG.
 // mesh-avatar asks for every picture by a `.png` name, so its names map to the served files here.
 

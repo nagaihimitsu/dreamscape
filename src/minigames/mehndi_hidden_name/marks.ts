@@ -5,8 +5,8 @@ import { t } from "../../i18n";
 // Where things lie on her palm, and what a point of the lamp or a finger points at (docs/13 2.2, 2.10). Pure: no React and
 // no browser (the story checks read this file through the definition's load()). The six places are what the look counts
 // (rules.ts), and the writing has a room at its target. The writing is pointed at on its letters (its box), not only
-// near its place (at the thumb a tap on the name's first letter was nearer no place: it did nothing). Round 4's
-// letter-like decorations (2026-11-17) were taken out on 2026-12-02 (the user: 「偽の名前は消していいです」). Nothing is random.
+// near its place (at the thumb a tap on the name's first letter is nearer no place). There are no
+// letter-like decorations (2026-12-02 user decision 「偽の名前は消していいです」). Nothing is random.
 
 /** The places, where the eye stops in the pattern (their names say what is drawn there, never what hides in it). */
 export const MEHNDI_PLACES: Record<MehndiSpot, { x: number; y: number; labelJa: string }> = {
@@ -23,10 +23,10 @@ export const MEHNDI_HIT = 30;
  * Where the writing lies at each target: its centre, its slant and the room it has. Every room, with the tall strokes and
  * the tails of the largest size, lies inside the palm's outline, and its centre within a point's reach of the place
  * (MEHNDI_HIT). No line of the pattern touches it: the writing is ringed with a thin line of skin that shows in the lamp's
- * light (pattern.ts; 2026-12-02, in place of the vine's and the feather's gaps). At the thumb, the name
+ * light (pattern.ts). At the thumb, the name
  * lies level under the spiral in a room of 52: its tall strokes anywhere along the room about 2.5 clear of the spiral's
- * lines (past their half width), its tails 2 inside the palm's edge, its centre 28 from the place (2026-11-17: slanted
- * −22° in a room of 54, as measured on 2026-11-16, the tall strokes of a long name ran into the spiral's last turn, and the
+ * lines (past their half width), its tails 2 inside the palm's edge, its centre 28 from the place (slanted
+ * −22° in a room of 54, the tall strokes of a long name would run into the spiral's last turn, and the
  * tails of one ending in g, j, p, q or y out past the palm's edge; level, a short name keeps the largest size).
  * Measured from the shapes drawn.
  */
@@ -73,7 +73,7 @@ export function mehndiSpotAt(x: number, y: number, reach = MEHNDI_HIT): number |
 
 /**
  * Whether a point of the lamp (in the hand's units) is near the place to point at for the writing (her hand's hot and cold):
- * centred on the place a point finds, so it never fires nearer another place (2026-11-14 playtest: the thumb's tell fired
+ * centred on the place a point finds, so it never fires nearer another place (else the thumb's tell could fire
  * with the lamp nearer the central vine).
  */
 export function mehndiNear(x: number, y: number, target: MehndiTarget, units = MEHNDI_TUNING.nearUnits): boolean {
@@ -113,8 +113,8 @@ export interface MehndiMark {
 export const MEHNDI_WRITING_MARK = "writing";
 
 /**
- * The things drawn for a play that can be pointed at by themselves: the writing alone. The letter-like decorations of
- * round 4 (2026-11-17) are gone (the user's word of 2026-12-02: 「偽の名前は消していいです」).
+ * The things drawn for a play that can be pointed at by themselves: the writing alone. There are no letter-like
+ * decorations (the user's word of 2026-12-02: 「偽の名前は消していいです」).
  */
 export function mehndiMarks(params: MehndiParams, latin: string | null): MehndiMark[] {
   const writing = MEHNDI_WRITING[params.target];

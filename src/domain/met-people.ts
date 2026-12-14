@@ -3,7 +3,7 @@ import { getJourneyForCity } from "../content/journeys";
 import type { GameState } from "./game-state-schema";
 import type { MetTime } from "./met-times";
 
-// The people met on the journey (2026-11-11 user decision; widened 2026-11-13), from the records the game keeps, never a
+// The people met on the journey (2026-11-11 user decision), from the records the game keeps, never a
 // relationship value; 旅の記録's 「出会った人」 (src/features/journey/met-people.ts) lists them. And the record of when and
 // where each was first met (met-times.ts): the action that first lists a person records it (applyPlayerAction).
 

@@ -24,8 +24,8 @@ const RIDE_REDUCED_MS = MOTION.scene;
  * 2026-11-11); it stands still under reduced motion. The transition's length is unchanged.
  * Under it, when both places of the ride are known (`route`), a map card: the two places
  * as dots with their names and a straight dotted line that draws itself from the place left to
- * the place reached over the ride (2026-11-13; ride-map.ts), whole at once under reduced motion.
- * Since 2026-11-26 (user request) it is larger, over the OpenStreetMap tiles of the same view, and
+ * the place reached over the ride (ride-map.ts), whole at once under reduced motion.
+ * It is larger (2026-11-26 user request), over the OpenStreetMap tiles of the same view, and
  * the party's mark goes along the line as it draws, the view drawing a little nearer to the place reached.
  * Like the rest of the transition it is a picture only (aria-hidden).
  * It lies on a dark ground over the whole screen (2026-11-25 user request), dark from its first frame: the place reached does
@@ -51,7 +51,7 @@ export function TravelTransition({ mode, route, held = false, reduceMotion = fal
   // Once a ride (useTravelEffects gives each its own key).
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  // It ends by itself (1.8 s; reduced motion 0.45 s), or at once on a tap or Enter, Space or Esc (2026-11-13), as the
+  // It ends by itself (1.8 s; reduced motion 0.45 s), or at once on a tap or Enter, Space or Esc, as the
   // night cards do: the taps are held a moment as it comes and as it goes (the double tap that started the ride).
   const { end } = useNightCard({ reduceMotion: reduced, ms: RIDE_MS, reducedMs: RIDE_REDUCED_MS, onEnd: () => onEndRef.current() });
   const onRails = railKinds.has(mode.kind);

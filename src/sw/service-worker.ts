@@ -1,12 +1,12 @@
 /**
- * The service worker (2026-11-13: load faster on later visits). The build (scripts/service-worker-build.ts) makes it
+ * The service worker (to load faster on later visits). The build (scripts/service-worker-build.ts) makes it
  * `sw.js` beside index.html, with the versions of its caches and the page's entry script; src/app/service-worker.ts
  * registers it in production builds. Its scope is index.html's folder (the GitHub Pages sub-path).
  *
  * - The page and the other unhashed files of the site: the network first (a new version shows at once), the last copy
  *   when offline. Built files named after their content and served pictures and sounds: the cache first (cache-rules.ts).
- * - It caches nothing until asked for: nothing is downloaded ahead of play unless the player chooses 「オフラインで遊ぶ」
- *   (2026-11-17). Then that journey's files are kept apart (the cache `dreamscape.offline`, which the page fills and
+ * - It caches nothing until asked for: nothing is downloaded ahead of play unless the player chooses 「オフラインで遊ぶ」.
+ *   Then that journey's files are kept apart (the cache `dreamscape.offline`, which the page fills and
  *   this worker only reads: src/offline/state.ts) and answered first, whole or in the asked part, and the kept build
  *   is the one that opens, online too (offline-rules.ts). A device that keeps nothing is answered as before.
  * - A page of the first visit sends what it has already loaded, which the worker copies from the browser's HTTP cache.

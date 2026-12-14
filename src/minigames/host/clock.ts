@@ -4,7 +4,7 @@ import type { PlayClock } from "../contract";
 // from one requestAnimationFrame loop, so they stop with it. The driver is the browser's (performance.now and
 // requestAnimationFrame); a test passes its own.
 //
-// Two more stops (2026-11-13, the host's flow): a lead (the host's 3・2・1 before 「スタート！」: the play's time stays 0
+// Two more stops (the host's flow): a lead (the host's 3・2・1 before 「スタート！」: the play's time stays 0
 // and its frames draw the start, its timers wait, an input in it falls before 0) and a hit-stop (`hold`: the time stands
 // still for a few tens of milliseconds while the frames go on drawing the same moment).
 

@@ -1,7 +1,7 @@
 import { emphasisSpans } from "../src/content/emphasis";
 import { taggedLines } from "./line-tag-text";
 
-// content:build's checks of a line's emphasis (2026-11-13; src/content/tags.ts): `# em: <語>` shows the first <語> of
+// content:build's checks of a line's emphasis (src/content/tags.ts): `# em: <語>` shows the first <語> of
 // the line's text emphasised, `# em_shake: <語>` makes it tremble. Read statically from the Ink source (line-tag-text.ts),
 // so a line in a branch no walk takes counts too; the word is matched in the line's raw text as written (a name is
 // matched as {heroine_name}). Light module (no content loading): unit tests use it directly. Japanese first, English after.

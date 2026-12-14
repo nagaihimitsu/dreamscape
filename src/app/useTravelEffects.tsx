@@ -200,7 +200,7 @@ export function useTravelEffects({ getCurrent, commit, nextRomanceRoll, reduceMo
   const playing = queue.length > 0;
   /** The night screen is fading to the morning (GameApp keeps its page as at night meanwhile). */
   const nightLeaving = current?.kind === "night_left";
-  /** While it shows 「ホテルで休みました。」, the night it rested from: the header keeps that clock until the tap (2026-11-15). */
+  /** While it shows 「ホテルで休みました。」, the night it rested from: the header keeps that clock until the tap. */
   const nightLeavingClock = current?.kind === "night_left" ? current.clock : null;
   /** A ride's visual is on screen (the music is lowered under it), or a night's (the night's music plays): src/audio/scene-music.ts. */
   const riding = current?.kind === "move";

@@ -15,7 +15,7 @@ export const MOTION: Readonly<Record<"instant" | "fast" | "short" | "scene" | "s
 };
 
 /**
- * The three ways of motion, the same as styles.css's --ease-* (2026-11-28): a motion the code plays itself (Web Animations)
+ * The three ways of motion, the same as styles.css's --ease-*: a motion the code plays itself (Web Animations)
  * takes its way from here.
  */
 export const EASE: Readonly<Record<"out" | "inOut" | "in", string>> = {

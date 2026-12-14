@@ -2,7 +2,7 @@ import { z } from "zod";
 import { servedFileId } from "./served-file";
 import { SOUND_ID, soundEntrySchema, soundSourceSchema } from "./sounds";
 
-// The background music (2026-11-12): one MP3 a track at a layer's `public/assets/bgm/<ID>.mp3` (the root public/ for the
+// The background music: one MP3 a track at a layer's `public/assets/bgm/<ID>.mp3` (the root public/ for the
 // shared tracks, a journey's public/ for that journey's own), served at `assets/bgm/<ID>.mp3` (all public/ folders are
 // served as one, so an ID names one file in the whole build). Each layer lists its tracks and where they come from in
 // its presentation/music.json (`sources` and `tracks` as in sounds.json), and says which track plays where (`play`): the

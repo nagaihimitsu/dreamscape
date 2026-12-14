@@ -7,7 +7,7 @@ INCLUDE modules.ink
 // ───── 都市エピローグ：都市フィナーレのあとに読む短い締めくくり。ほかと同じ場面（# scene）で、# at: を書かず、
 //   ほかの場面の # then: smp_mihon_epilogue が開く（下の「この街の最後の朝」と、任意の部分の街の終わりの場面
 //   smp_mihon_city_end.ink のフィナーレの後の広場）。終えると都市クリア（# on_done: clear）。
-// - 日本語の選択肢と、選択肢のすぐ次の行の効果の札（# rel: など）を書ける（段階3a）。# effect は置かない。
+// - 日本語の選択肢と、選択肢のすぐ次の行の効果の札（# rel: など）を書ける（段階3a）。
 //   効果のある選択肢には # option: を付ける。
 // - romance_stage（1〜4）と ending_reached で少しだけ分岐してよい。全組合せで台詞が出るようにする。
 // - # speaker: enemy は、場面の最初の # person:（ここではフィナーレの相手のハンナ）の名前で表示される。ほかの人は progression/story.json の people に宣言すれば、# speaker: <人物ID> で話せる。

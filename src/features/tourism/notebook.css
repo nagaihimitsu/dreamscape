@@ -62,7 +62,7 @@ dialog.modal.clue-notebook {
 .clue-picker { flex: 1; min-width: 0; }
 /* The clue to show: the field (.ds-field) across the row. */
 .clue-picker select { width: 100%; }
-/* 「‹」「›」 (2026-11-29: one form of turning a page, as the album's and SNS's; its name is for screen readers): the square
+/* 「‹」「›」 (one form of turning a page, as the album's and SNS's; its name is for screen readers): the square
    tool (.ds-icon-button). */
 .clue-notebook .notebook-clue { padding: 0; }
 .clue-notebook .notebook-clue .case-provenance,
@@ -83,26 +83,9 @@ dialog.modal.clue-notebook {
 .case-selected .case-provenance {
   background: var(--ds-surface-chosen);
 }
-/* Choosing a clue as evidence: a secondary pressable; chosen = the selected-row look. */
-.case-select {
-  width: 100%;
-  min-height: var(--ds-press);
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-3);
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-note);
-}
-.case-select[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-ink), var(--ds-shadow);
-  background: var(--ds-surface-chosen);
-  font-weight: var(--ds-weight-bold);
-}
-/* A clue that cannot be chosen now: the disabled press; the chosen one keeps its look. */
-.case-select:disabled:not([aria-pressed="true"]) { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
+/* Choosing a clue as evidence: a list's row (.ds-row), its chosen look the row's (aria-pressed); its words
+   centred, as the 「推理に戻る」 beside it. */
+.case-select { text-align: center; }
 .case-image {
   position: relative;
   margin: var(--ds-space-1) 0 0;

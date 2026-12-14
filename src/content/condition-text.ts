@@ -20,18 +20,18 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `money >= 300` / `money <= 0` (2a) | `money` |
  * | `stage >= 2` / `stage <= 3` (2a) | `romanceStage` |
  * | `couple` (2a) | `couple` |
- * | `date_since_rejection` (no rejection waits: a date counted since it; 2026-11-15) | `dateSinceRejection` |
- * | `rejected` (the last confession's answer was a rejection; 2026-11-29) | `rejected` |
+ * | `date_since_rejection` (no rejection waits: a date counted since it) | `dateSinceRejection` |
+ * | `rejected` (the last confession's answer was a rejection) | `rejected` |
  * | `deferred` (the last confession was deferred, her answer waits; docs/17 stage 4a) | `deferred` |
- * | `confession_ready` (a confession would be accepted now; 2026-11-15) | `confessionReady` |
+ * | `confession_ready` (a confession would be accepted now) | `confessionReady` |
  * | `flag <flag>` (3a) | `flag` |
  * | `met <person>` (3a) | `met` |
  * | `condition <name>` (3a) | `condition` |
- * | `clue <clue>` (found in an observation or heard in a scene; 2026-11-18) | `clue` |
- * | `tour <tour> by <offer>` (booked or running through that offer; 2026-11-26) | `tourOffer` |
- * | `outfit <outfit>` (the party owns it; 2026-11-26) | `outfit` |
- * | `comment <post>.<comment>` (the SNS comment has arrived; 2026-11-26) | `snsComment` |
- * | `liked <post>` (the player likes the SNS post now; 2026-11-26) | `snsLiked` |
+ * | `clue <clue>` (found in an observation or heard in a scene) | `clue` |
+ * | `tour <tour> by <offer>` (booked or running through that offer) | `tourOffer` |
+ * | `outfit <outfit>` (the party owns it) | `outfit` |
+ * | `comment <post>.<comment>` (the SNS comment has arrived) | `snsComment` |
+ * | `liked <post>` (the player likes the SNS post now) | `snsLiked` |
  * | `count <name> >= 3` / `count <name> <= 2` (a count the scenes add to with `# on_done: count`; docs/17 stage 2b) | `count` |
  */
 const whole = (value: string) => (/^[1-9][0-9]*$/u.test(value) ? Number(value) : undefined);
@@ -122,51 +122,4 @@ export function parseConditionText(text: string): Condition {
 export function combineWhenUntil(when: readonly Condition[], until: readonly Condition[]): Condition | undefined {
   const parts = [...when, ...(until.length ? [{ not: until.length === 1 ? until[0] : { any: [...until] } }] : [])];
   return parts.length === 0 ? undefined : parts.length === 1 ? parts[0] : { all: parts };
-}
-
-const NAMED: Record<string, string> = {
-  sceneSeen: "seen", sceneDone: "done", sceneStarted: "started",
-  cityCompleted: "city",
-  rented: "rented", time: "time", flag: "flag", met: "met", condition: "condition", clue: "clue", outfit: "outfit", snsComment: "comment",
-  snsLiked: "liked",
-};
-const FLAGS: Record<string, string> = {
-  couple: "couple", dateSinceRejection: "date_since_rejection", rejected: "rejected", deferred: "deferred", confessionReady: "confession_ready",
-};
-const RANGES: Record<string, string> = { cityDay: "day", journeyDay: "journey_day", money: "money", romanceStage: "stage" };
-const range = (value: { atLeast?: number; atMost?: number }) => (value.atLeast !== undefined ? `>= ${value.atLeast}` : `<= ${value.atMost}`);
-
-/**
- * The text form of a condition one part (or `not` and one part) is: what parseConditionText reads back into it.
- * Undefined for any other condition (`all`・`any`, or a form the text does not have).
- */
-export function conditionText(condition: Condition): string | undefined {
-  const text = (() => {
-    const entries = Object.entries(condition as Record<string, unknown>);
-    if (entries.length !== 1) return undefined;
-    const [[key, value]] = entries;
-    if (key === "not") {
-      const inner = conditionText(value as Condition);
-      return inner && !inner.startsWith("not ") ? `not ${inner}` : undefined;
-    }
-    const object = value as Record<string, unknown>;
-    if (key in NAMED) return typeof value === "string" ? `${NAMED[key]} ${value}` : undefined;
-    if (key in FLAGS) return value === true ? FLAGS[key] : undefined;
-    if (key in RANGES) return `${RANGES[key]} ${range(object)}`;
-    switch (key) {
-      case "item": return `item ${String(object.id)} ${String(object.is)}`;
-      case "rides": return `rides ${String(object.mode)} >= ${String(object.atLeast)}`;
-      case "relationship": return `rel ${String(object.axis)} ${range(object)}`;
-      case "tourOffer": return `tour ${String(object.tour)} by ${String(object.offer)}`;
-      case "count": return `count ${String(object.name)} ${range(object)}`;
-      case "weekday": return Array.isArray(value) ? `weekday ${value.join(",")}` : undefined;
-    }
-    return undefined;
-  })();
-  if (text === undefined) return undefined;
-  try {
-    return JSON.stringify(parseConditionText(text)) === JSON.stringify(condition) ? text : undefined;
-  } catch {
-    return undefined;
-  }
 }

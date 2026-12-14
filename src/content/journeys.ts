@@ -6,7 +6,7 @@ import { englishPreview, inEnglish } from "../i18n";
  * The journeys (each journey's manifest.json, in manifest order), from the list of the journeys the page reads first
  * (src/content/journey-index.ts). content:build checks the catalog against journeyCatalogSchema as it writes it
  * (scripts/content-outputs.ts journeyCatalogOf), and the schema fills nothing in: the game does not check it again
- * (2026-11-29: the title's first file then does without the schemas' code before it shows).
+ * (so the title's first file does without the schemas' code before it shows).
  */
 const catalog = journeyIndex.journeys;
 /**
@@ -25,7 +25,7 @@ export const englishOffered = catalog.some(englishOpen);
 export const journeys = inEnglish ? catalog.map((journey) => (englishOpen(journey) ? journey : { ...journey, status: "preparing" as const })) : catalog;
 /**
  * The journey the title screen opens on a device that remembers none: the first available journey in manifest
- * order (content:build requires one). The title lists the journeys in that order (2026-11-29: インド編 first).
+ * order (content:build requires one). The title lists the journeys in that order (インド編 first).
  */
 export const firstJourneyId = (journeys.find((journey) => journey.status === "available") ?? catalog.find((journey) => journey.status === "available"))!.id;
 /**
