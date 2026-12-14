@@ -23228,6 +23228,22 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "ナイルの流れは南から北へ、吹く風は北から南へ。墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（「上りの舟と下りの舟、二つで一組」「死んだ人が、どっちへも行けるように」の元。舟大工・工房・十二艘は架空）。"
+            },
+            {
+              "publisher": "University of St Andrews（Mark-Jan Nederhof）",
+              "title": "Hieroglyphs: meanings of signs（Gardiner の記号の表）",
+              "url": "https://sites.cs.st-andrews.ac.uk/people/mn31/egyptian/unicode/tablemeaning.html",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "「P2（帆を張った舟）Det. xntj, \"sail upstream\"」「P1（舟）Det. boat, ship, travel by water」「P5（帆）Log. or det. TAw, \"breath\". Det. wind, sail」。帆を張った舟の字は「川を上る（南へ行く）」の決め字、帆だけの字は「息」「風」。"
+            },
+            {
+              "publisher": "Wiktionary",
+              "title": "𓊛（Gardiner P1）",
+              "url": "https://en.wiktionary.org/wiki/%F0%93%8A%9B",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "帆のない舟の字 P1 は「Determinative for verbs involving navigation and travel by water, as in nꜥj (to travel by boat) or ḫdj (to go downstream)」（Gardiner の文法書 p. 498 を引く）。ḫdj は「川を下る、北へ行く」（Wiktionary「ḫdj」）。"
             }
           ]
         },
@@ -23296,6 +23312,22 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "ナイルの流れは南から北へ、吹く風は北から南へ。墓に納めた舟の模型はふつう二つで、一つは帆を上げて川を上る舟、一つは漕いで川を下る舟（「上りの舟と下りの舟、二つで一組」「死んだ人が、どっちへも行けるように」の元。舟大工・工房・十二艘は架空）。"
+            },
+            {
+              "publisher": "University of St Andrews（Mark-Jan Nederhof）",
+              "title": "Hieroglyphs: meanings of signs（Gardiner の記号の表）",
+              "url": "https://sites.cs.st-andrews.ac.uk/people/mn31/egyptian/unicode/tablemeaning.html",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "「P2（帆を張った舟）Det. xntj, \"sail upstream\"」「P1（舟）Det. boat, ship, travel by water」「P5（帆）Log. or det. TAw, \"breath\". Det. wind, sail」。帆を張った舟の字は「川を上る（南へ行く）」の決め字、帆だけの字は「息」「風」。"
+            },
+            {
+              "publisher": "Wiktionary",
+              "title": "𓊛（Gardiner P1）",
+              "url": "https://en.wiktionary.org/wiki/%F0%93%8A%9B",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "帆のない舟の字 P1 は「Determinative for verbs involving navigation and travel by water, as in nꜥj (to travel by boat) or ḫdj (to go downstream)」（Gardiner の文法書 p. 498 を引く）。ḫdj は「川を下る、北へ行く」（Wiktionary「ḫdj」）。"
             }
           ]
         },

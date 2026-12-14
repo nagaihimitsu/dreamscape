@@ -247,14 +247,21 @@ INCLUDE modules.ink
 -> END
 
 // ───── 【宿・眠る前】最初の夜。手紙の一度目の読み（設計 5章「手紙の三度の読み」の1、6章「宿の最初の夜」）。
+// 2026-12-14：一から書き直した（REDESIGN_20261213.md 2-5「訃報」・3-20 の宿・1-5）。声と写真は付けていない。
 // 初めて宿で休む夜に一度だけ。先にルクソールへ発ったときは、出発の時点の駅の版（eg_cairo_depart.ink の eg_cairo_depart_first_night）
 // が代わりに流れる（どちらかを一度だけ。同じフラグ eg_letter_read_1 を立てる）。
-// 意図：①ハーゼムの知らせ（祖母ナビーラが先週亡くなり、今日、工房で孫あての手紙が見つかった。お茶で半分読めない）
-//       ②一度目の読み「金は／舟の腹／十二」 ③十二艘は先月ハーゼムがアドリーに売った ④ヒロインの写真を見たラシードの十倍の値と、
-//       彼女の「売りません」 ⑤ロビーの上り4をめぐるラシードと支配人の押し問答 ⑥手紙の最後の行はナビーラのなぞなぞの癖で、
-//       答えを知るのはラシード（「スフィンクスの前でなら」：大スフィンクスの対決の種） ⑦帳面の男（サラーハ）がのぞく。
-// 主人公の3択（ラシードの十倍の値）はどれも正解にしない。「売ってもいいのでは」には、彼女が自分で決めると返す（設計 10章）。
-// 時刻の札は付けない（休めば、その晩の場面として書く）。手紙の品物は、ここでは渡さない（ハーゼムが持っている。南行きの寝台で預かる）。
+// - 入り：ハーゼムは「死んだばあちゃんに、叱られた」と駆けこむ。手紙の一行目「どうせ寝ころんで読むんでしょう。起きなさい」で跳ね起きて、
+//   お茶をこぼした。祖母の口の悪さ（名刺の「カイロ一」に赤で二重線を引いて送り返した）から入り、悲しみの言葉は短くする。
+// - 読み1「金は／舟の腹／十二」。十二艘は、祖父の舟大工が彫った、上り舟と下り舟の六組。
+// - 舟の字（3-20 の宿。FE1）：帆を張った舟の字は「川を上る（南へ行く）」、帆のない舟の字は「川を下る（北へ行く）」。帆だけの字は「息」「風」。
+//   ハーゼムが宿のメモ用紙に描く。ファルーカの見習いの子の話を先に聞いていれば、彼女が受ける。
+// - 十二艘は先月ハーゼムがアドリーに売った。ハーゼムの目が彼女の舟へ行くのは、軽い疑いの種として残した（彼女が「今、見たでしょ」と言い、彼は扇風機と言う）。
+// - ラシードの十倍の値と、彼女の「売りません」。主人公の3択はどれも正解にしない（「売ってもいいのでは」には、彼女が自分で決めると返す）。
+//   四十年、ナビーラは一ポンドも引かず、ラシードは一ポンドも足さなかった。ロビーの上り4をめぐる、ラシードと支配人の押し問答。
+// - 手紙の最後の行は、ナビーラのなぞなぞの書き方。答えを知りたければ、スフィンクスの前で（大スフィンクスの対決の種）。
+// - サラーハは、取り立ての重さでなく可笑しさで入れる（柱の陰を見て見ぬふりで、帳面に「不在」と書く）。
+// - 終わりは、彼女が手帳に二つの舟の字を描き、明日アドリーの帳面を見に行く、の好奇心。
+// 時刻の札は付けない。手紙の品物は、ここでは渡さない（ハーゼムが持っている。南行きの寝台で預かる）。
 === eg_cairo_hotel_first_night ===
 # scene
 # at: hotel cairo_hotel
@@ -267,11 +274,9 @@ INCLUDE modules.ink
 # speaker: narrator
 宿のロビーは、天井の扇風機がゆっくり回る音しかしなかった。
 # speaker: narrator
-# photo: eg_album_c014 # photo_caption: 帳場の棚の、もう一艘
-帳場の後ろの棚に、木の舟が一艘飾ってある。白い帆を上げた舟。{heroine_name}が、自分の舟と見比べて、首をかしげた。
+帳場の後ろの棚に、木の舟が一艘、飾ってある。白い帆を上げた舟。{heroine_name}が、膝の上の自分の舟と見比べた。
 # speaker: heroine
-# emotion: surprised
-# voice: eg_cairo_hotel_first_night_019
+# reaction: heroine,surprised,question
 ……あれ。あの舟も、舳先に目がある
 # speaker: narrator
 そのとき、宿の扉が勢いよく開いた。
@@ -279,30 +284,46 @@ INCLUDE modules.ink
 # se: footsteps_run
 いた！　……よかった、まだ起きてた
 # speaker: narrator
-# photo: eg_album_c015 # photo_caption: しみの広がった封筒
 ハーゼムだった。シャツのアイロンは、朝の名残しかない。手に、茶色いしみの広がった封筒を握っている。
 # speaker: eg_hazem
-ばあちゃんが……ナビーラばあちゃんが、死んだんだ。先週。……今日、工房を片づけてたら、これが出てきた。ぼくあての手紙
+聞いて。……ばあちゃんに、叱られた
 # speaker: heroine
-# emotion: worried
-# voice: eg_cairo_hotel_first_night_002
-……お祖母さまが。ごめんなさい、知らなくて
+# emotion: surprised
+おばあさまに？　今？
 # speaker: eg_hazem
-いいんだ。いい年だった。九十一。最後まで、口が悪かった
+先週、死んだばあちゃんに
 # speaker: narrator
-ハーゼムは長椅子に座り、封筒から便せんを一枚出した。半分以上が、薄い茶色ににじんでいる。
+{heroine_name}が、言葉を探すように口を開けた。ハーゼムは、先に手を振った。
 # speaker: eg_hazem
-# photo: eg_album_c016 # photo_caption: お茶をこぼしたのは、ぼく
-読んでる途中で、お茶をこぼした。……ぼくが
+いいんだ。九十一。最後まで口が悪かった。……最後の手紙まで
+# speaker: heroine
+# emotion: serious
+……手紙
+# speaker: eg_hazem
+今日、工房を片づけてたら出てきた。ぼくあての。一行目から、これだよ
+# speaker: narrator
+ハーゼムは、ばあちゃんの声色らしいものを作った。思ったより、低い声だった。
+# speaker: eg_hazem
+「ハーゼムへ。あんたのことだから、この手紙は、お茶を飲みながら、寝ころんで読むんでしょう。起きなさい」
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_hotel_first_night_003
-……読んでる途中で
+……寝ころんで、読んでたんですか
 # speaker: eg_hazem
-緊張すると、手が動くんだ。ばあちゃんの字は、怒ってる時の字だったから
+お茶を飲みながら。……起きた。言われたとおり。そしたら、こぼれた
 # speaker: narrator
-# photo: eg_album_c017 # photo_caption: お茶をこぼした手紙
-便せんの上で、にじまなかった字だけが、ぽつりぽつりと残っていた。
+便せんの半分以上が、薄い茶色ににじんでいた。
+# speaker: heroine
+# reaction: heroine,smile,music
+ふふっ……ごめんなさい。でも、おばあさまの勝ちですね
+# speaker: eg_hazem
+いつもそうだよ。ぼくが名刺を刷るたびに、一枚取って、赤ペンで直して送り返してきた。「カイロ一」に、二重線
+# speaker: heroine
+# emotion: teasing
+だから、今は手書きなんだ
+# speaker: eg_hazem
+……刷ると、直されるから
+# speaker: narrator
+ハーゼムは長椅子に座り、便せんを灯りの下に広げた。にじまなかった字だけが、ぽつりぽつりと残っている。
 # speaker: narrator
 # letter: letter
 金は
@@ -312,62 +333,75 @@ INCLUDE modules.ink
 十二
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_hotel_first_night_004
 金は、舟の腹……十二
 # speaker: eg_hazem
-じいちゃんは、舟大工だった。死ぬ前に、模型の舟を十二艘彫った。上りの舟と下りの舟、二つで一組の、六組
+じいちゃんは、舟大工だった。死ぬ前に、模型の舟を十二艘、彫った。上りの舟と下りの舟、二つで一組の、六組
 # speaker: eg_hazem
-昔の墓には、そういう舟を二つ一組で入れたんだって
-# speaker: eg_hazem
-帆を上げて南へ上る舟と、帆を下ろして北へ下る舟。死んだ人が、どっちへも行けるように
-{ cond("done eg_cairo_date_nile_felucca"):
-    # speaker: heroine
-    # emotion: surprised
-    # voice: eg_cairo_hotel_first_night_005
-    ……ファルーカの見習いの子も、同じこと言ってた。上る舟と、下る舟
-}
-# speaker: eg_hazem
-ばあちゃんは、その十二艘を工房に飾ってた。四十年。一艘も売らなかった
-# speaker: heroine
-# voice: eg_cairo_hotel_first_night_006
-飾ってた……のに
-# speaker: eg_hazem
-先月、ぼくが売った。十二艘とも。……借金があって
+昔の墓には、そういう舟を二つ一組で入れたんだ。……案内人だから、字も知ってる。見てて
 # speaker: narrator
-{heroine_name}の目が、膝の上の自分の舟へ落ちた。それから、ハーゼムの顔へ戻った。
+ハーゼムは帳場のメモ用紙を一枚ちぎって、ボールペンで小さな舟を二つ描いた。一つには帆を立て、一つには帆を描かなかった。
+# speaker: eg_hazem
+帆を張った舟の字は、「川を上る」。南へ行く、って意味になる。帆のない舟の字は、「川を下る」。北へ行く
+# speaker: eg_hazem
+ナイルは南から北へ流れて、風は、たいてい北から吹く。だから、南へ行くときは帆を張って、風に押してもらう。北へ帰るときは帆を下ろして、流れに乗る
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_hotel_first_night_007
+字が、風の向きを知ってるんだ
+{ cond("done eg_cairo_date_nile_felucca"):
+    # speaker: heroine
+    ファルーカの見習いの子も言ってた。帆を上げてるのが、上る舟。……字まで、そうなんだね
+}
+# speaker: eg_hazem
+帆だけを描いた字もある。それは、「息」とか「風」って意味
+# speaker: heroine
+# emotion: smile
+じゃあ、上る舟は、風の息で上るんだ
+# speaker: eg_hazem
+……それ、いい。今度、客に言っていい？
+# speaker: heroine
+# emotion: teasing
+どうぞ。自分で思いついた顔で、言ってくださいね
+# speaker: eg_hazem
+ばあちゃんは、その十二艘を、工房の棚に四十年飾ってた。一艘も売らなかった
+# speaker: eg_hazem
+……で、先月、ぼくが売った。十二艘とも。借金があって
+# speaker: heroine
+# emotion: surprised
 アドリーさんのお店に……？
 # speaker: eg_hazem
 ばあちゃんは、止めなかった。「舟は運ぶためにある。飾るためじゃない」って。いつもの、口の悪い言い方で
+# speaker: narrator
+ハーゼムの目が、{heroine_name}の膝の上の舟へ行った。それから、急に、天井の扇風機へ行った。
+# speaker: heroine
+# emotion: teasing
+……今、見たでしょ
 # speaker: eg_hazem
-金が舟の腹に入ってたなんて、知ってたら……
+扇風機を見てた
+# speaker: heroine
+扇風機、そんなに面白い？
+# speaker: eg_hazem
+カイロ一の扇風機だよ
 # speaker: narrator
-ハーゼムは、彼女の舟を見た。見ないようにしていたものを、とうとう見た、という顔だった。
-# speaker: narrator
-# photo: eg_album_c018 # photo_caption: 胸へ引き寄せた舟
-彼女の両手が、舟を少しだけ胸の方へ引き寄せた。
+彼女は笑って、それでも舟を、膝の上から胸の前へ、少しだけ引き寄せた。
 # speaker: narrator
 宿の扉が、もう一度開いた。今度は、静かに。
 # speaker: narrator
-# photo: eg_album_c019 # photo_caption: 靴だけ埃をかぶった老人
 白い口ひげの老人が入ってきた。仕立てのいい背広。けれど靴だけが、白く埃をかぶっている。
 # speaker: eg_rashid
 # unnamed
 夜分に失礼。この宿に、舟の写真を載せたお嬢さんがいると聞いた。……見つけた
 # speaker: eg_hazem
-# reaction: heroine,surprised,sweat
 ラシードさん……
 # speaker: eg_rashid
 # cutin: name
 ラシードだ。手仕事の模型を集めている。ナビーラの工房の客を、四十年やった
 # speaker: eg_rashid
+四十年、あの人は、わたしに一ポンドも引かなかった。わたしも、一ポンドも足さなかった。……いい取引相手だった
+# speaker: eg_rashid
 その舟の綱を、写真で見た。あの人の亡くなったご主人の結び方だ。間違いない
 # speaker: eg_rashid
 十二艘のうち、わたしはもう四艘、持っている。アドリーの店で買った。……その一艘を、譲っていただきたい。払った値の、十倍で
 # speaker: eg_hazem
-# photo: eg_album_c020 # photo_caption: 「二十倍！」「君には聞いていない」
 二十倍！　……と言いたいが、いまは持ち合わせがない！
 # speaker: eg_rashid
 君には聞いていない
@@ -379,33 +413,26 @@ INCLUDE modules.ink
     # set: eg_cairo_suggested_sale
     # speaker: heroine
     # emotion: serious
-    # voice: eg_cairo_hotel_first_night_008
     ……わたしの舟だよ
     # speaker: heroine
-    # voice: eg_cairo_hotel_first_night_009
     一緒に考えてくれるのは、うれしい。でも、決めるのは、わたしにさせて
     -> refuse
 * [「君の舟だよ」 # option: her_boat]
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_hotel_first_night_010
-    うん。……ありがとう。言ってもらえると、言いやすい
+    うん。……先に言ってもらえると、言いやすい
     -> refuse
 * [黙って、彼女の手の中の舟を見る # option: look_at_boat]
     # speaker: heroine
     # emotion: shy
-    # voice: eg_cairo_hotel_first_night_011
-    ……見ないで。手が、ちょっと震えてるの
+    ……見ないで。手が、ちょっと震えてるの。十倍って、聞いたことない数字だから
     -> refuse
 = refuse
 # speaker: heroine
 # emotion: serious
-# photo: eg_album_c022 # photo_caption: 「売りません」
-# voice: eg_cairo_hotel_first_night_012
 売りません
 # speaker: heroine
-# voice: eg_cairo_hotel_first_night_013
 初めて自分で選んで、自分で値切って買ったんです。……中に何が入っていても、入っていなくても
 # speaker: narrator
 ラシードは、怒らなかった。むしろ、少し満足そうにうなずいた。
@@ -427,7 +454,6 @@ INCLUDE modules.ink
 四割で、ぼくが仲介を
 # speaker: eg_cairo_hotel_manager
 # reaction: heroine,exasperated,sweat
-# photo: eg_album_c023 # photo_caption: ロビーは競りの会場ではございません
 お客さま。当館のロビーは、競りの会場ではございません
 # speaker: narrator
 支配人の声は、ほとんど泣きそうだった。ラシードは、それ以上は言わなかった。棚の舟を、長いこと見ているだけだった。
@@ -438,16 +464,14 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 ……見せなさい
 # speaker: narrator
-# photo: eg_album_c024 # photo_caption: 灯りにかざした最後の行
 ラシードは便せんを灯りにかざし、すぐに下ろした。口ひげの下で、何かが笑った。
 # speaker: eg_rashid
 読めなくていい。これは、あの人のなぞなぞの書き方だ。四十年前、わたしに出して、わたしが、とうとう解けなかったなぞだ
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_hotel_first_night_014
 なぞなぞ……？　答え、知ってるんですか
 # speaker: eg_rashid
-問いは覚えている。答えは、あの人が教えずに逝った
+問いは覚えている。答えは、あの人が教えずに逝った。……四十年、毎週聞いた。毎週、「来週」と言われた
 # speaker: eg_rashid
 知りたければ、ギザへ来なさい。スフィンクスの前でなら、問うてもいい。……あそこでは、なぞで決めるのが筋だ
 # speaker: narrator
@@ -456,46 +480,43 @@ INCLUDE modules.ink
 扉が閉まる前に、入れ替わりに、誰かが外からのぞきこんだ。
 # speaker: narrator
 きちんと分けた髪。わきに、分厚い帳面を抱えた男。
+# speaker: narrator
+ハーゼムは、いつの間にか、ロビーの柱の陰にいた。柱は、彼より少し細かった。
 # speaker: eg_salah
 # unnamed
 夜分に、どうも。……こちらに、ハーゼムさんは、お見えではありませんか
 # speaker: narrator
-# photo: eg_album_c025 # photo_caption: 柱の陰のハーゼム
-ハーゼムは、いつの間にか柱の陰にいた。支配人が、ほんの一瞬だけ柱の方を見て、それから首を振った。
+支配人が、ほんの一瞬だけ柱の方を見て、それから首を振った。
 # speaker: eg_cairo_hotel_manager
 さあ。存じません
+# speaker: narrator
+帳面の男も、柱を見た。柱からはみ出したシャツの肘を、しばらく見ていた。それから、帳面を開いて、何か書いた。
 # speaker: eg_salah
 # unnamed
-そうですか。……また、参ります
+「本日、宿にて、不在」。……宿の方が、そうおっしゃるなら。また、参ります
 # speaker: narrator
-帳面の男は、丁寧に頭を下げて出ていった。足音が遠くなるまで、ハーゼムは柱の陰から出てこなかった。
+帳面の男は、丁寧に頭を下げて出ていった。足音が遠くなるまで、肘は柱の陰から引っこまなかった。
 # speaker: heroine
-# emotion: worried
-# voice: eg_cairo_hotel_first_night_015
-……今の人は？
+# emotion: teasing
+……今の人、肘、見てましたよ
 # speaker: eg_hazem
-友だち。……たぶん、カイロでいちばん熱心な
+友だち。……たぶん、カイロでいちばん礼儀正しい
 # speaker: eg_hazem
-……それより。十二艘の行き先なら、アドリーの帳面に書いてある。あいつは、売った客を全部つけるから
+それより。十二艘の行き先なら、アドリーの帳面に書いてある。あいつは、売った客を全部つけるから
 # speaker: narrator
 ハーゼムが帰った後、ロビーには扇風機の音だけが戻った。
 # speaker: narrator
-# photo: eg_album_c026 # photo_caption: 耳の横で振る舟
 {heroine_name}は長椅子で、膝の上の舟を、そっと耳の横で振った。
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_hotel_first_night_016
 ……音、しないね
+# speaker: narrator
+それから、テーブルに残ったメモ用紙を引き寄せて、ハーゼムの描いた二つの舟の字を、自分の手帳に写した。
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_hotel_first_night_020
-十二艘のうちの、一艘。……ほかの舟たちは、今どこにいるんだろう
+帆を張って、上る舟。帆を下ろして、下る舟。……わたしのは、上る舟
 # speaker: heroine
-# voice: eg_cairo_hotel_first_night_021
-わたし、すごいのを買っちゃったのかな。それとも、ただの、いちばんきれいな舟なのかな
-# speaker: heroine
-# voice: eg_cairo_hotel_first_night_018
-どっちでもいいや。きれいなのは、ほんとだから
+明日、アドリーさんの帳面、見せてもらおう。十二艘が、今どこにいるのか
 -> END
 
 // ───── 【宿・起きた後】サイードのパン（毎朝ひとつずつ、5回）。
