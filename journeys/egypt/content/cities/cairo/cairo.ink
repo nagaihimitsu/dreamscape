@@ -361,13 +361,14 @@ name: サルマ
 character: eg_salma
 call: 女の子
 title: スフィンクスに質問がある女の子
-description: 音と光のショーの隣の席で、手のひらに書いてきた質問を、スフィンクスに向かって叫んだ七歳。
+description: 音と光のショーの隣の席の七歳。コプトの暦の「小さい月」の三日目に生まれた。タウラでは、おじいさんに負けない。誕生日の分からないスフィンクスに、自分と同じ誕生日をあげた。
 :::
 
 ::: person eg_salma_grandfather
 name: サルマのおじいさん
 character: eg_salma_grandfather
-title: ショーの間ずっと寝ていた人
+title: サルマのおじいさん
+description: 畑の人。今もコプトの暦で種をまく日を数える。孫の誕生日が来るたびに、月と賭けをして五日を勝ち取った神さまの話をする。ショーでは寝ると言われるが、寝ていない。
 :::
 
 ::: person eg_raafat

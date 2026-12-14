@@ -13629,7 +13629,7 @@
       {
         "id": "eg_cairo_date_sound_and_light",
         "placeId": "cairo_sound_and_light",
-        "titleJa": "スフィンクスの答え",
+        "titleJa": "五日ぶんの月",
         "activityMinutes": 60,
         "admissionCost": 2240
       },
@@ -24122,9 +24122,73 @@
               "publisher": "Wikipedia",
               "title": "Great Sphinx of Giza",
               "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
+              "claimType": "hypothesis",
+              "claimJa": "頭の上の穴は、新王国の石碑にスフィンクスが冠をかぶった姿で描かれることから、冠をはめた所だったかもしれない（Lehner の見方）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Sphinx of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "スフィンクスの頭の上の穴は、1926年に金属のふたで閉じられた。"
+              "claimJa": "古王国の造り手がスフィンクスを何と呼んだかは分からない。新王国に太陽神ホルエムアケト（地平線のホルス）と結びつけられ、アメンヘテプ2世は造られてから千年近く後に、その神殿を建てた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Sphinx of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "前足のあいだから王の付けひげのかけらが見つかり、石灰岩のかけらは大英博物館にある。顔には赤い顔料が残り、ほかの所にも黄と青の顔料の跡が見つかっている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Khafre",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Khafre",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "カフラー王のピラミッドは、頂上の近くに化粧石が残る。ピラミッドはもともと白い石灰岩の化粧石で覆われていた。"
+            },
+            {
+              "publisher": "LacusCurtius（Bill Thayer）",
+              "title": "Plutarch, Moralia: On Isis and Osiris, Part 1 of 5",
+              "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Isis_and_Osiris*/A.html",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "プルタルコス『イシスとオシリスについて』12章：太陽はレア（ヌト）がクロノスとひそかに交わったのを知り、どの月にもどの年にも子を産めないよう呪った。女神を愛していたヘルメス（トト）は月と盤の遊びをして、光るたびの70分の1を勝ち取り、5日を作って360日に足した。エジプト人はこの5日を神々の誕生日とし、1日目にオシリス、2日目に大ホルス、3日目にテュポン（セト）、4日目にイシス、5日目にネフティスが生まれた。"
+            },
+            {
+              "publisher": "LacusCurtius（Bill Thayer）",
+              "title": "Plutarch, Moralia: On Isis and Osiris, Part 1 of 5",
+              "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Isis_and_Osiris*/A.html",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "同じ章：セトは月満ちず、母のわき腹を打ち破って生まれた。そのため王たちは3日目を不吉として仕事をしなかった。イシスはヘルメスの子とする言い伝えもある。イシスとオシリスは、生まれる前から母の胎内の暗がりで好き合っていた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Nut (goddess)",
+              "url": "https://en.wikipedia.org/wiki/Nut_(goddess)",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "プルタルコスは、エジプトの空の女神ヌトをギリシアのレアに、トトをヘルメスに当てて書いた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Coptic calendar",
+              "url": "https://en.wikipedia.org/wiki/Coptic_calendar",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "コプト暦は古代エジプトの暦を引き継ぎ、30日の月が12と、年の終わりの5日（閏年は6日）の小さい月（ピ・コギ・エナヴォト、「小さい月」）からなる。エジプトじゅうの農民が、今も農作業の季節を数えるのに使っている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Backgammon",
+              "url": "https://en.wikipedia.org/wiki/Backgammon",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "バックギャモンは東地中海の多くの国で国民的な遊びとされ、エジプトではタウラと呼ばれる。"
             }
           ]
         },
