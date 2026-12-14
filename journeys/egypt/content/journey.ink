@@ -139,6 +139,14 @@ image: eg_img_cairo_memphis
 photo_note: 画像は、プタハの大神殿があった都メンフィスに残る王の巨像
 :::
 
+::: term eg_term_apis
+name: アピス
+category: legend
+line: 古代エジプトの聖なる牛（神話の存在）。プタハの生きた姿とされ、いつも一頭だけ。
+image: eg_img_cairo_serapeum_apis_bronze
+photo_note: 画像は、アピスの青銅の小像（メトロポリタン美術館）
+:::
+
 ::: term eg_term_amun
 name: アメン
 category: legend
@@ -230,6 +238,25 @@ category: person
 line: フランスの考古学者。サッカラで、砂から突き出たスフィンクスの頭を見つけた。
 image: eg_img_cairo_egyptian_museum
 photo_note: 画像は、前庭に彼の墓があるタハリールのエジプト考古学博物館
+:::
+
+::: term eg_term_herodotus
+name: ヘロドトス
+category: person
+line: 古代ギリシアの歴史家。前5世紀にエジプトを旅して、『歴史』を書いた。
+image: eg_img_cairo_serapeum_apis_bronze
+photo_note: 画像は、彼が印を書き残した聖なる牛アピスの小像（メトロポリタン美術館）
+:::
+
+::: term eg_term_cambyses
+name: カンビュセス2世
+reading: かんびゅせすにせい
+category: person
+line: ペルシアの王。前525年にエジプトを攻め取り、エジプトの王にもなった。
+image: eg_img_cairo_serapeum_mariette_plate
+photo_note: 画像は、彼が棺を贈った聖なる牛アピスの墓の部屋（1856年の本の挿し絵）
+mentions: カンビュセス2世
+mentions: カンビュセス
 :::
 
 ::: term eg_term_muhammad_ali

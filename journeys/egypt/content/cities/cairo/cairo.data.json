@@ -13681,7 +13681,7 @@
       {
         "id": "eg_cairo_special_c_serapeum",
         "placeId": "cairo_serapeum",
-        "titleJa": "日誌のない回廊",
+        "titleJa": "いちばん古い案内書",
         "activityMinutes": 90,
         "admissionCost": 680
       }
@@ -22180,52 +22180,6 @@
         "claimJa": "二つの家（1545年と1631年）からなり、クレタ出身の女性の持ち物になって「Bayt al-Kritlyya」と呼ばれた。ガイヤー・アンダーソンは1935年から住み、収集品はエジプトのものとなった。"
       }
     ],
-    "eg_cairo_serapeum_coptic": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Serapeum of Saqqara",
-        "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "マリエットは「had gone to Egypt to collect Coptic-language manuscripts」。のちにサッカラの墓地に関心を持った。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Auguste Mariette",
-        "url": "https://en.wikipedia.org/wiki/Auguste_Mariette",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "ルーヴルの収蔵のために質のよいコプト語の写本を探して買う政府の役目を受けた。「Mariette first went to Egypt in 1850.」"
-      }
-    ],
-    "eg_cairo_serapeum_sphinx_head": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Serapeum of Saqqara",
-        "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "1850年、砂丘から突き出たスフィンクスの頭から参道をたどり、翌年11月に初めて地下の墓に入った：「In 1850, Mariette found the head of one sphinx sticking out of the shifting desert dunes, cleared the sand and followed the avenue to the site.」「In November the following year he entered the catacombs for the first time.」"
-      }
-    ],
-    "eg_cairo_serapeum_lost_notes": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Serapeum of Saqqara",
-        "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "「Mariette left most of his notes unpublished.」その多くは「got destroyed when the Nile flooded the Museum of Egyptian Antiquities at Boulaq in 1878」。発掘の日誌の原本は「was borrowed by Eugène Grébaut but never returned」。「Gaston Maspero released one volume of Le Sérapeum de Memphis based on the surviving manuscripts in 1882」。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Auguste Mariette",
-        "url": "https://en.wikipedia.org/wiki/Auguste_Mariette",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "1881年1月18日、カイロで亡くなった（マスペロの本は、その翌年）。"
-      }
-    ],
     "eg_cairo_finale_casing_stones": [
       {
         "publisher": "Wikipedia",
@@ -22550,6 +22504,68 @@
         "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
         "claimJa": "盗掘にあったラムセス2世のミイラを、父セティ1世の墓へ移し、さらに別の場所へ移したことが、棺そのものに書かれている、と説明している。"
+      }
+    ],
+    "eg_cairo_serapeum_apis_marks": [
+      {
+        "publisher": "Perseus Digital Library",
+        "title": "Herodotus, Histories 3.28（ギリシア語原文と A. D. Godley 訳、1920年）",
+        "url": "https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+3.28",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "アピスの印：「he is black, and has on his forehead a three-cornered white spot, and the likeness of an eagle on his back; the hairs of the tail are double, and there is a knot under the tongue」。原文は額の印を τρίγωνον（三角）、舌の下を κάνθαρον（甲虫）と書く。母牛は天からの光で身ごもり、その後は子を産めない。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Apis (deity)",
+        "url": "https://en.wikipedia.org/wiki/Apis_(deity)",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "印に合う子牛が群れから選ばれて神殿に迎えられ、牝牛たち（harem of cows）を与えられ、プタハの姿として拝まれた。母牛は稲妻か月の光で身ごもったと信じられた。死後はオシリス・アピスになった。"
+      },
+      {
+        "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+        "title": "Saqqara",
+        "url": "https://egymonuments.gov.eg/en/archaeological-sites/saqqara",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "アピスはプタハの化身とされ「there was only ever one Apis Bull at a time」。"
+      }
+    ],
+    "eg_cairo_serapeum_cambyses_lid": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Serapeum of Saqqara",
+        "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "大回廊のもとの入口をふさぐ「grey granite」の棺はカンビュセス2世の奉納で、ふただけに字がある：「He made as his monument to his father Apis-Osiris a large granite sarcophagus, dedicated by the king of Upper and Lower Egypt, Ms-tjw-Re, son of Re, Cambyses」。入口がこの棺でふさがれたので、ダレイオスの時代には近くに新しい入口が掘られた（Dodson 2005、Posener 1936）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Cambyses II",
+        "url": "https://en.wikipedia.org/wiki/Cambyses_II",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "前524年に葬られたアピスの墓碑に、カンビュセスがアピスの前にひざまずいて拝む姿がある（記事の冒頭の図の説明）。ブリアンは、王がアピスのために花崗岩の棺を捧げたことが、ヘロドトスの話を否定すると見る（interpretation）。"
+      }
+    ],
+    "eg_cairo_serapeum_mesutire": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Udjahorresnet",
+        "url": "https://en.wikipedia.org/wiki/Udjahorresnet",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "サイスの女神ネイトの神官、医者で、アマシス2世とプサメティコス3世の時代には船団の長だった。ヴァチカン美術館の像の自伝に、カンビュセスの王の称号を自分が作ったとある。ホルス名はスマタウィ（「二つの国を一つにする者」）、上下エジプトの王の名はメスティウラー（「Offspring of Ra」）（Lloyd 1982）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Serapeum of Saqqara",
+        "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "カンビュセスの棺のふたに「the king of Upper and Lower Egypt, Ms-tjw-Re, son of Re, Cambyses」と、二つの名が並ぶ。"
       }
     ]
   },
@@ -23273,7 +23289,7 @@
               "url": "https://en.wikipedia.org/wiki/Tourism_in_Egypt",
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "2011年の革命のあいだに、エジプトを訪れる人は37%以上減り、2010年の1400万人から2011年末の900万人になった。（マルワ、ムスタファ、手帳と、その中の字は架空。）"
+              "claimJa": "2011年の革命のあいだに、エジプトを訪れる人は37%以上減り、2010年の1400万人から2011年末の900万人になった。（マルワ、ユースフ、手帳と、その中の字は架空。）"
             }
           ]
         },
@@ -23386,17 +23402,59 @@
           "reasoning": {
             "kind": "connection",
             "caseClueIds": [
-              "eg_clue_cairo_serapeum_flood",
-              "eg_clue_cairo_serapeum_diary_lent",
-              "eg_clue_cairo_serapeum_apis",
-              "eg_clue_cairo_serapeum_coffins",
-              "eg_clue_cairo_serapeum_mariette_grave"
+              "eg_clue_cairo_serapeum_lid",
+              "eg_clue_cairo_serapeum_darius_stela",
+              "eg_clue_cairo_serapeum_herodotus",
+              "eg_clue_cairo_serapeum_marks",
+              "eg_clue_cairo_serapeum_scratched"
             ],
             "correctClueIds": [
-              "eg_clue_cairo_serapeum_flood",
-              "eg_clue_cairo_serapeum_diary_lent"
+              "eg_clue_cairo_serapeum_lid",
+              "eg_clue_cairo_serapeum_darius_stela"
             ]
-          }
+          },
+          "sources": [
+            {
+              "publisher": "Project Gutenberg",
+              "title": "The History of Herodotus, Volume 1（G. C. Macaulay 訳）",
+              "url": "https://www.gutenberg.org/cache/epub/2707/pg2707.txt",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "2巻35章：エジプトでは女が市場で商いをし、男は家で機を織る。荷物は男が頭に、女が肩にのせる。2巻99章：「Hitherto my own observation and judgment and inquiry are the vouchers for that which I have said; but from this point onwards I am about to tell the history of Egypt according to that which I heard」。3巻30章：王の狂気は「as the Egyptians say」と書き添える。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Herodotus",
+              "url": "https://en.wikipedia.org/wiki/Herodotus",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "前484年ごろ〜前425年ごろのギリシアの歴史家。『歴史』を書いた。前454年より後にエジプトを旅したらしい。キケロに「歴史の父」と呼ばれた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Cambyses II",
+              "url": "https://en.wikipedia.org/wiki/Cambyses_II",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "エジプトの『デモティック年代記』によれば、カンビュセスは神殿が受け取る大きな収入を減らし、権利を失った神官たちが王について根拠のない話を広めた（Dandamayev）。アピス殺しの話は誤りと確かめられたとされる（Brosius）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Serapeum of Saqqara",
+              "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "Depuydt（1995）「Murder in Memphis」は、ヘロドトスの話を支える理由を挙げる（子牛と書かれていること、子牛がひそかに葬られたこと）。"
+            },
+            {
+              "publisher": "Internet Archive",
+              "title": "Auguste Mariette, Choix de monuments et de dessins découverts ou exécutés pendant le déblaiement du Sérapéum de Memphis（1856）",
+              "url": "https://archive.org/details/choixdemonument00marigoog",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "9頁：ラムセス2世の30年に壁でふさがれた部屋が荒らされずに残り、戸口の壁の最後の石を閉めたエジプト人の指の跡が漆喰に、部屋の隅の砂に素足の跡が残っていた。「Il est plus d'un voyageur qui, sans doute, s'effraierait à l'idée de vivre seul dans un désert, pendant quatre années. Mais des découvertes comme celles de la chambre de Ramsès II laissent des émotions devant lesquelles tout s'efface et que l'on désire toujours renouveler.」（ペトラ、その本と付箋と紙挟み、図書館の記録、市場の様子、入口の看板の文は架空。）"
+            }
+          ]
         },
         {
           "id": "eg_cairo_main_khan_el_khalili_battle",
@@ -24419,10 +24477,11 @@
           ]
         },
         {
-          "id": "eg_clue_cairo_serapeum_flood",
-          "factId": "eg_fact_cairo_serapeum_flood",
+          "id": "eg_clue_cairo_serapeum_lid",
+          "factId": "eg_fact_cairo_serapeum_lid",
           "relatedQuestionIds": [
-            "eg_cairo_serapeum_lost_notes"
+            "eg_cairo_serapeum_cambyses_lid",
+            "eg_cairo_serapeum_mesutire"
           ],
           "region": null,
           "sources": [
@@ -24430,49 +24489,89 @@
               "publisher": "Wikipedia",
               "title": "Serapeum of Saqqara",
               "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
-              "checkedAt": "2026-11-30",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "「Mariette left most of his notes unpublished.」その多くは「got destroyed when the Nile flooded the Museum of Egyptian Antiquities at Boulaq in 1878」。"
+              "claimJa": "大回廊のもとの入口をふさぐ灰色の花崗岩の棺は、カンビュセス2世の奉納。ふたに「He made as his monument to his father Apis-Osiris a large granite sarcophagus, dedicated by the king of Upper and Lower Egypt, Ms-tjw-Re, son of Re, Cambyses」（Posener 1936）。"
             }
           ]
         },
         {
-          "id": "eg_clue_cairo_serapeum_diary_lent",
-          "factId": "eg_fact_cairo_serapeum_diary_lent",
-          "relatedQuestionIds": [
-            "eg_cairo_serapeum_lost_notes"
-          ],
-          "region": null,
-          "sources": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Serapeum of Saqqara",
-              "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "発掘の日誌の原本は、グレボーが借りて返さなかった：「the original diary of the excavations was borrowed by Eugène Grébaut but never returned」。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_cairo_serapeum_apis",
-          "factId": "eg_fact_cairo_serapeum_apis",
+          "id": "eg_clue_cairo_serapeum_darius_stela",
+          "factId": "eg_fact_cairo_serapeum_darius_stela",
           "relatedQuestionIds": [],
           "region": null,
           "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Serapeum of Saqqara",
+              "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ダレイオス1世の4年に死んだ最初のアピスの碑（ルーヴル）：「The majesty of his god ascended to heaven in the year 4 … [it was born] in year 5 … [under] the majesty of the king of Upper and Lower Egypt [Ms-tjw-Re]. It was [installed] in the temple of Ptah … The beautiful lifespan of the god was 8 years, 3 months and 5 days」。角括弧は欠けた所を補った読み（Posener 1936）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Cambyses II",
+              "url": "https://en.wikipedia.org/wiki/Cambyses_II",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "カンビュセスの次のアピスは、王が死んで4年後の前518年に死んだ（「The successor of the Apis died in 518 BC, four years after Cambyses had already died.」、Dandamayev）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_serapeum_herodotus",
+          "factId": "eg_fact_cairo_serapeum_herodotus",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Project Gutenberg",
+              "title": "The History of Herodotus, Volume 1（G. C. Macaulay 訳）",
+              "url": "https://www.gutenberg.org/cache/epub/2707/pg2707.txt",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "3巻27〜30章：遠征で兵を失ってメンフィスに戻ったカンビュセスは、アピスの出現を祝う人々に怒り、短剣で子牛の腹を狙って腿を打った。アピスは傷で死に、神官たちが「without the knowledge of Cambyses」葬った。64章：王は馬に飛び乗るとき鞘の先が外れ、アピスを打ったのと同じ所の腿に傷を負った。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Serapeum of Saqqara",
+              "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "Depuydt（1995）は、カンビュセスの棺は刺された子牛の前のアピスのもので、子牛はひそかに葬られたので棺はないはず、としてヘロドトスの話を支える。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_cairo_serapeum_marks",
+          "factId": "eg_fact_cairo_serapeum_marks",
+          "relatedQuestionIds": [
+            "eg_cairo_serapeum_apis_marks"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Perseus Digital Library",
+              "title": "Herodotus, Histories 3.28（ギリシア語原文と A. D. Godley 訳、1920年）",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+3.28",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "アピスの印：「he is black, and has on his forehead a three-cornered white spot, and the likeness of an eagle on his back; the hairs of the tail are double, and there is a knot under the tongue」。原文は額の印を τρίγωνον（三角）、舌の下を κάνθαρον（甲虫）と書く。母牛は天からの光で身ごもり、その後は子を産めない。"
+            },
             {
               "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
               "title": "Saqqara",
               "url": "https://egymonuments.gov.eg/en/archaeological-sites/saqqara",
-              "checkedAt": "2026-11-30",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "セラペウムは、第18王朝からプトレマイオス朝までアピスの牛を葬った地下の回廊。アピスはプタハの化身とされ「there was only ever one Apis Bull at a time」。死ぬと手厚く葬られ、次のアピスが探された。"
+              "claimJa": "アピスはプタハの化身とされ「there was only ever one Apis Bull at a time」。"
             }
           ]
         },
         {
-          "id": "eg_clue_cairo_serapeum_coffins",
-          "factId": "eg_fact_cairo_serapeum_coffins",
+          "id": "eg_clue_cairo_serapeum_scratched",
+          "factId": "eg_fact_cairo_serapeum_scratched",
           "relatedQuestionIds": [],
           "region": null,
           "sources": [
@@ -24480,25 +24579,17 @@
               "publisher": "Wikipedia",
               "title": "Serapeum of Saqqara",
               "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
-              "checkedAt": "2026-11-30",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "大回廊の石の棺は「weigh around 40 tonnes (88,000 lb), excluding their lids which are about half as heavy」。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_cairo_serapeum_mariette_grave",
-          "factId": "eg_fact_cairo_serapeum_mariette_grave",
-          "relatedQuestionIds": [],
-          "region": null,
-          "sources": [
+              "claimJa": "「The looting of the Serapeum started at a time when hieroglyphs could still be read, as the names of the bulls were scratched out on many of the stelae.」墓は二つを除いて荒らされ、牛のミイラは壊され、さげすみの印として棺の上に石が積まれた（Mariette 1856、Brugsch 1855）。"
+            },
             {
-              "publisher": "Wikipedia",
-              "title": "Egyptian Museum",
-              "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "1902年に移転が終わり、マリエットの墓は「in accordance with his wish to be buried among the artifacts he had spent much of his life collecting」博物館の庭へ移された。"
+              "publisher": "Internet Archive",
+              "title": "Auguste Mariette, Choix de monuments et de dessins découverts ou exécutés pendant le déblaiement du Sérapéum de Memphis（1856）",
+              "url": "https://archive.org/details/choixdemonument00marigoog",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "9頁、図版VIの説明：棺のふたの上に壁の形に積まれた石は、墓が荒らされたときのもので、中の遺骸が壊されたあと、さげすみの印として置かれたのだろう（「je crois」）。"
             }
           ]
         },
@@ -25064,6 +25155,40 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "エジプトのファイアンスは、石英の粉を焼き固めた焼き物で、表面がガラス質になって明るく光る。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_serapeum_apis_bronze",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Apis（04.2.486）",
+              "url": "https://www.metmuseum.org/art/collection/search/552470",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "公開API の記録：銅合金、末期王朝〜プトレマイオス朝（664–30 BCE）、高さ10.8cm・幅3cm・長さ12.6cm、Gift of Darius Ogden Mills, 1904。パブリックドメイン（オープンアクセス）。額の三角、角のあいだの円盤とコブラ、背中の線は写真で見える。"
+            },
+            {
+              "publisher": "Perseus Digital Library",
+              "title": "Herodotus, Histories 3.28（ギリシア語原文と A. D. Godley 訳、1920年）",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+3.28",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "アピスの印：「he is black, and has on his forehead a three-cornered white spot, and the likeness of an eagle on his back; the hairs of the tail are double, and there is a knot under the tongue」。原文は額の印を τρίγωνον（三角）、舌の下を κάνθαρον（甲虫）と書く。母牛は天からの光で身ごもり、その後は子を産めない。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_serapeum_mariette_plate",
+          "sources": [
+            {
+              "publisher": "Internet Archive",
+              "title": "Auguste Mariette, Choix de monuments et de dessins découverts ou exécutés pendant le déblaiement du Sérapéum de Memphis（1856）",
+              "url": "https://archive.org/details/choixdemonument00marigoog",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "図版の題「Vue de l'une des chambres intérieures de la tombe d'Apis」。9頁の図版VIの説明：アピスの墓の脇の部屋の一つ。まん中に、アマシスの時代から墓のあちこちにある、磨いた花崗岩の大きな棺。部屋は64。ふたの上に壁の形に積まれた石は、墓が荒らされたとき、遺骸を壊したあとにさげすみの印として置かれたのだろう（Mariette の見立て）。"
             }
           ]
         }
