@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import "./hud-effects.css";
+import "./journey-hud.css";
 import { NOTICE } from "../components/motion";
 import type { ClueNoticeWord } from "./notice-store";
 
-/** How long 「手がかり帳に「…」を記録しました。」 stays once shown (milliseconds; hud-effects.css plays its coming and going in that time). */
+/** How long 「手がかり帳に「…」を記録しました。」 stays once shown (milliseconds; journey-hud.css plays its coming and going in that time). */
 export const CLUE_NOTICE_MS = NOTICE.long;
 
 /**

@@ -29,7 +29,7 @@ export function flightTokens(before: number, now: number): number {
   return share >= 0.5 ? 5 : share >= 0.2 ? 4 : 3;
 }
 
-/** Between the tokens' starts (milliseconds); each flies for FLIGHT_MS (hud-effects.css: the same times). */
+/** Between the tokens' starts (milliseconds); each flies for FLIGHT_MS (journey-hud.css: the same times). */
 export const FLIGHT_STAGGER_MS = MOTION_STAGGER;
 export const FLIGHT_MS = MOTION.scene;
 

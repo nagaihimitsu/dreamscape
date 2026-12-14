@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
 import { countLines, fitScale } from "./fit-text";
-import "./fit-text.css";
 
 /**
  * A heading's words (a name a writer gives: a place, a term, an item, a chapter), set to fit the heading

@@ -1,17 +1,11 @@
-/* The search engine (EnginePlay.tsx): the skin's field of spots fills the middle; the hint and the skin's buttons sit at
-   the bottom in thumb reach. */
-.mg-engine-search { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+/* The search engine (EnginePlay.tsx; the frame: ../engine.css): the skin's field of spots, and the skin's buttons in a row
+   under the hint. */
 .mg-engine-search .mg-search-field {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
 }
-.mg-engine-search .mg-search-controls { flex: none; padding: var(--ds-space-2) var(--ds-space-4) calc(var(--ds-space-4) + var(--ds-safe-bottom)); }
 .mg-engine-search .mg-search-hint:focus { outline: none; }
-.mg-engine-search .mg-search-hint { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); text-align: center; text-shadow: 0 1px 2px color-mix(in srgb, var(--ds-shade) 70%, transparent); text-wrap: balance; }
+.mg-engine-search .mg-search-hint { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-note); text-wrap: balance; }
 .mg-engine-search .mg-search-buttons { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--ds-space-2); }
 .mg-engine-search .mg-search-button {
   justify-content: center;
@@ -24,18 +18,7 @@
 }
 .mg-engine-search .mg-search-button.secondary { border-color: color-mix(in srgb, var(--ds-on-dark) 50%, transparent); background: color-mix(in srgb, var(--ds-shade) 50%, transparent); color: var(--ds-on-dark); }
 .mg-engine-search .mg-search-button[aria-disabled="true"] { background: var(--ds-smoke); box-shadow: var(--ds-smoke-edge); color: var(--ds-on-dark-muted); }
-.mg-engine-search .mg-search-auto {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--ds-press-large);
-  margin: 0;
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-smoke);
-  font-size: var(--ds-text-body);
-}
 @media (max-height: 620px) {
-  .mg-engine-search .mg-search-controls { padding-top: var(--ds-space-2); }
   .mg-engine-search .mg-search-hint { margin-bottom: var(--ds-space-1); font-size: var(--ds-text-small); }
-  .mg-engine-search .mg-search-button, .mg-engine-search .mg-search-auto { min-height: var(--ds-press); }
+  .mg-engine-search .mg-search-button, .mg-engine-search .mg-search-auto.mg-engine-auto { min-height: var(--ds-press); }
 }

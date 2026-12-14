@@ -5,6 +5,7 @@ import {
   stepPickCounted, stepPickEnding, stepPickRoutine, stepPickStanding, stepPickStretchAt,
   type StepPickEnding, type StepPickMood, type StepPickPushResult, type StepPickRecord, type StepPickTuning,
 } from "./engine";
+import "../engine.css";
 import "./engine.css";
 import { t } from "../../../i18n";
 
@@ -198,14 +199,14 @@ export function stepPickPlay<Params, Outcome extends string>(skin: StepPickSkin<
     };
     const Field = skin.Field;
     return (
-      <div className="mg-engine-step-pick">
-        <div className="mg-step-pick-field" aria-hidden="true">
+      <div className="mg-engine mg-engine-step-pick">
+        <div className="mg-engine-field mg-step-pick-field" aria-hidden="true">
           <Field params={params} available={available} still={still} seed={seed} cast={cast} names={names} art={art} sound={sound} vibrate={vibrate}
             tuning={tuning} view={view} frames={frames} />
         </div>
-        <div className="mg-step-pick-controls" data-minigame-controls>
-          {auto === null && <p className="mg-step-pick-hint">{live && !canTake && skin.takeClosedJa ? skin.takeClosedJa : skin.hintJa}</p>}
-          {auto !== null ? <p className="mg-step-pick-auto">{skin.autoJa}</p> : (
+        <div className="mg-engine-controls mg-step-pick-controls" data-minigame-controls>
+          {auto === null && <p className="mg-engine-hint mg-step-pick-hint">{live && !canTake && skin.takeClosedJa ? skin.takeClosedJa : skin.hintJa}</p>}
+          {auto !== null ? <p className="mg-engine-auto mg-step-pick-auto">{skin.autoJa}</p> : (
             <div className="mg-step-pick-buttons">
               {/* The push button first (the focus starts there; Tab goes on to the take and the leave button). */}
               <button type="button" className="primary mg-step-pick-push" data-testid="minigame-action" data-minigame-primary

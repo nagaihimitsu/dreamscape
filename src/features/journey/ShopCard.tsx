@@ -10,7 +10,7 @@ import { currentShop, shopOutfits, shopTalks, type ShopOutfitChoice } from "../.
 import { shopScenesNow } from "../../domain/occasion";
 import { HeroineNote } from "../battle/HeroineNote";
 import { withNames } from "../romance/names";
-import "./shop-card.css";
+import "./photo-free-time.css";
 import { cardPane } from "./PlaceCard";
 import { FitText } from "../../components/FitText";
 import { ignoreRepeat } from "../../components/press-keys";

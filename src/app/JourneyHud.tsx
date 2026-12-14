@@ -36,7 +36,6 @@ import type { ItemShowLeave } from "./useItemShowLeave";
 import { noticeHolds, useNotices, useSaveMark, type NoticeStore } from "./notice-store";
 import { useMeasuredHeight } from "../components/useMeasuredHeight";
 import "./journey-hud.css";
-import "./hud-effects.css";
 import { MOTION, NOTICE } from "../components/motion";
 import { focusQuietly } from "../components/scene-focus";
 
@@ -47,9 +46,9 @@ const mapCities = (): MapCity[] => getCities().map((city) => {
   return { hotelPlaceId: travelSettings.hotelPlaceId, places: travel.places };
 });
 
-/** How long the bounce of 「旅の記録」 as a photo's print lands plays, its flight included (milliseconds; hud-effects.css). */
+/** How long the bounce of 「旅の記録」 as a photo's print lands plays, its flight included (milliseconds; journey-hud.css). */
 const PHOTO_LANDING_MS = MOTION.long;
-/** How long a save's ribbon plays on 「セーブ・ロード」 (milliseconds; hud-effects.css). */
+/** How long a save's ribbon plays on 「セーブ・ロード」 (milliseconds; journey-hud.css). */
 const SAVE_MARK_MS = MOTION.slow;
 
 /**

@@ -1,7 +1,7 @@
 import { t } from "../../i18n";
 import type { LocalWord } from "../../content/local-words";
 import type { LocalWordGroup } from "./local-words";
-import "./local-words.css";
+import "../journey/glossary.css";
 
 /**
  * 「旅のことば」 (≡メニュー's 「ノート」; 2026-11-11 user decision): the words of the country learned on this device, by

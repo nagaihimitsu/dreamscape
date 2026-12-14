@@ -122,7 +122,7 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
-/* A word in its own script (旅のことば; as in its page, local-words.css): the system's fonts fill in the glyphs the game's
+/* A word in its own script (旅のことば; as in its page, glossary.css): the system's fonts fill in the glyphs the game's
    font lacks, with no letter spacing nor Japanese width feature, which break scripts whose letters join. */
 :is(.line-card, .line-tab)[data-kind="word"] :is(.line-card-name, .line-tab-name) {
   font-weight: var(--ds-weight-medium);

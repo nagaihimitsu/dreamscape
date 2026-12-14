@@ -1,8 +1,9 @@
 /* The held items' button sits in the header's row of pressables (journey-hud.css
    gives it the same frame as the other tools); its detail hangs from the header. */
 .held-items { flex: none; }
-/* At least 44×44; the bag grows with its word when the text is enlarged. */
-.held-item-button {
+/* At least 44×44; the bag (and 「服」's hanger) grows with its word when the text is enlarged. */
+.held-item-button,
+.hud-outfits-button {
   min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: 0;
@@ -154,3 +155,46 @@
 }
 .reduce-motion .held-item-button [data-spent] { animation: none; }
 .reduce-motion .held-item-ghost { animation-name: held-item-ghost-fade; animation-duration: var(--motion-scene); }
+
+/* The header's 「服」 (HudOutfits.tsx): the held items' button (above) and panel; journey-hud.css gives the
+   button the frame of the header's other tools. Its choices a column
+   of rows: the heroine's small standing picture, the outfit's name and 「着ています」 on the one she wears (pressed: the
+   darker paper and a dark edge drawn inside, not colour alone). */
+.hud-outfits { flex: none; }
+.hud-outfits-list { margin: var(--ds-space-2) 0 0; padding: 0; list-style: none; display: grid; gap: var(--ds-space-2); }
+.hud-outfit {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ds-space-2);
+  width: 100%;
+  min-height: var(--ds-press-large);
+  margin: 0;
+  padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-1) var(--ds-space-1);
+  border: var(--ds-edge) solid transparent;
+  box-shadow: var(--ds-press-shadow);
+  border-radius: var(--ds-radius-pane);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-body);
+  text-align: left;
+  cursor: pointer;
+}
+.hud-outfit[aria-pressed="true"] { background: var(--ds-surface-chosen); box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-ink), var(--ds-shadow); cursor: default; }
+.hud-outfit:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; cursor: default; }
+.hud-outfit:focus-visible:not([data-quiet-focus]) { outline: var(--ds-edge-thick) solid var(--ds-focus); box-shadow: var(--ds-focus-halo); outline-offset: 0; }
+.hud-outfit-figure {
+  display: block;
+  width: 40px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-surface-chosen);
+}
+.hud-outfit-figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hud-outfit-name { min-width: 0; overflow-wrap: anywhere; }
+.hud-outfit-worn { color: var(--ds-here); font-size: var(--ds-text-small); white-space: nowrap; }
+.hud-outfits-detail .hud-outfits-note { margin: var(--ds-space-2) 0 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }

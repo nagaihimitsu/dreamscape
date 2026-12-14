@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { JourneyNumbersCard } from "./JourneyNumbers";
 import type { JourneyNumbers } from "./journey-numbers";
-import "./journey-memories.css";
+import "./travel-log.css";
 import { t } from "../../i18n";
 
 /** What a finished journey can be looked at again with (each opens over the screen and closes back to it). */

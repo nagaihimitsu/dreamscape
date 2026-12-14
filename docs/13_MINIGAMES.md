@@ -630,7 +630,7 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 - [ ] 最初の皮と一緒に作る。同じエンジンの2つ目の皮は、エンジンが入ってから作る（同じエンジンを2人で同時に作らない）。
 - [ ] `src/minigames/engines/<engineId>/engine.ts`：記録の型、純粋な規則（記録→エンジンの結果、おまかせの記録、調整の値の zod、公平さの決まり。`cue_tap` の `cueTapFairness` のように、端末の押す遅れより広い幅（押す遅れは遅い側にだけ出るので、ちょうどの幅は遅い側を早い側より広く。`cleanEarlyMs`・`cleanLateMs`・`nearEarlyMs`・`nearLateMs`）、開始の二度押しの間（`host/timing.ts` の 450ms）に終わらないこと。`cue_tap` は合図の前（前置き `leadMs` の間）の押しを数えず、次の押しで決める（2026-11-13）、皮の表から規則を作る関数。乱数・時刻・DOM・React を読まない。
 - [ ] `EnginePlay.tsx`：入力（タップ・長押し・1本指でなぞる・キー。2本指・マイク・カメラ・傾きは使わない）と時計（`clock.onFrame`・`clock.after`・入力の時刻は `clock.at(event.timeStamp)`）と下の操作（親指の届く所、44px 以上、主な操作は 64px 程度で `data-minigame-primary`。場の後の操作の欄に `data-minigame-controls` を付ける：結果カードが出ると枠がそれを隠す）。皮の絵を受け取る所を型にする。なぞる場は `touch-action: none` と `overscroll-behavior: contain`、座標は `host/seed.ts` の `fieldPoint`。上の帯・結果・中断・一時停止は描かない（枠が描く）。結果は規則で決めて `end(outcome)`。 押しで結果が決まってから `end` までの間がある（場が結果を見せる）なら、決まった瞬間に `decided()` を呼ぶ（本番の中断を止める）。
-- [ ] `engine.css`：根の class は `mg-engine-<engine-id>`（本番ビルドの検査の目印）。
+- [ ] `engine.css`：根の class は `mg-engine-<engine-id>`（本番ビルドの検査の目印）。枠の形はどのエンジンも同じ `engines/engine.css` を読んで、根に `mg-engine`、場に `mg-engine-field`、下の操作に `mg-engine-controls`、遊び方の文に `mg-engine-hint`、大きなボタンに `mg-engine-action`、おまかせの文に `mg-engine-auto` を足す（自分の `engine.css` には、そのエンジンだけの物を書く）。
 - [ ] 枠に足りない物があれば（新しい入力の種類の補助など）、自分で枠を直さず、まとめ役に頼む（7.3）。
 
 ### 7.3 ぶつかる共通のファイル

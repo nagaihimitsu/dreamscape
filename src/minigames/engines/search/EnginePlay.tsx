@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type Componen
 import type { MiniGamePlayProps, MiniGameRules } from "../../contract";
 import { useFrameDraws } from "../frame-draws";
 import { searchAutoActionAt, searchEnding, searchIdleMs, searchProgress, searchRoundAt, type SearchAction, type SearchEnding, type SearchGame, type SearchProgress, type SearchRecord, type SearchSetup } from "./engine";
+import "../engine.css";
 import "./engine.css";
 
 // The search engine's play (docs/13 2.2): the skin's field of spots (it draws them as buttons and says which one the
@@ -195,16 +196,16 @@ export function searchPlay<Params, Outcome extends string>(skin: SearchSkin<Para
     const Field = skin.Field;
     const hint = typeof skin.hintJa === "function" ? skin.hintJa(view) : skin.hintJa;
     return (
-      <div className="mg-engine-search">
-        <div className="mg-search-field">
+      <div className="mg-engine mg-engine-search">
+        <div className="mg-engine-field mg-search-field">
           <Field params={params} still={still} seed={seed} cast={cast} names={names} art={art} sound={sound} vibrate={vibrate}
             setup={setup} view={view} live={live} search={search} active={active} frames={frames} />
         </div>
-        <div className="mg-search-controls" data-minigame-controls>
+        <div className="mg-engine-controls mg-search-controls" data-minigame-controls>
           {/* The play starts here (the host focuses it, and the result card sits just above it, over the controls): read out,
               it says how to play; Tab goes on to the buttons, Shift+Tab back to the places. */}
-          {auto === null && <p className="mg-search-hint" id={hintId} tabIndex={-1} data-minigame-primary>{hint}</p>}
-          {auto !== null ? <p className="mg-search-auto">{skin.autoJa}</p> : (
+          {auto === null && <p className="mg-engine-hint mg-search-hint" id={hintId} tabIndex={-1} data-minigame-primary>{hint}</p>}
+          {auto !== null ? <p className="mg-engine-auto mg-search-auto">{skin.autoJa}</p> : (
             <div className="mg-search-buttons">
               {skin.buttons.map((button) => (
                 <button key={button.id} type="button" className={`${button.tone} mg-search-button`} data-testid={`minigame-button-${button.id}`}

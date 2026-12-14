@@ -365,11 +365,11 @@ export function ObservationViewer({
         {many && <>
           <button ref={prevButton} type="button" className="observation-turn is-prev" data-testid="observation-photo-prev" hidden={!canTurn(-1)}
             onPointerDown={(event) => event.stopPropagation()} onClick={() => turnPhoto(-1)}>
-            <span aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span>
+            <span className="ds-turn-mark" aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span>
           </button>
           <button ref={nextButton} type="button" className="observation-turn is-next" data-testid="observation-photo-next" hidden={!canTurn(1)}
             onPointerDown={(event) => event.stopPropagation()} onClick={() => turnPhoto(1)}>
-            <span aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span>
+            <span className="ds-turn-mark" aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span>
           </button>
           <span className="observation-dots" aria-hidden="true">
             {Array.from({ length: photos!.count }, (_, index) =>

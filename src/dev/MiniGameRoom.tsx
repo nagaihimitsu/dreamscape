@@ -13,6 +13,7 @@ import type { MiniGameModule } from "../minigames/contract";
 import type { MiniGameUse } from "../minigames/uses";
 import { miniGameUses, miniGameUseUrl } from "./minigame-room";
 import "../features/conversation/conversation.css";
+import "./dev-room.css";
 import "./minigame-room.css";
 
 // Debug's 「ミニゲームの見本」 (docs/13 6.6): every registered game, its outcomes, keys, art slots and uses, and a stage to
@@ -146,11 +147,11 @@ export function MiniGameRoom({ onClose }: { onClose: () => void }) {
   };
 
   if (stage && definition && tag) return (
-    <main className="minigame-room" data-testid="minigame-room-stage" data-game={definition.id} data-timed={definition.timed || undefined}
+    <main className="dev-room minigame-room" data-testid="minigame-room-stage" data-game={definition.id} data-timed={definition.timed || undefined}
       data-countdown={definition.countdown ?? "none"}>
-      <header className="minigame-room-head">
+      <header className="dev-room-head">
         <h1 ref={heading} tabIndex={-1}>{definition.titleJa}</h1>
-        <button type="button" className="minigame-room-close" data-testid="minigame-room-back" onClick={() => setStage(null)}>一覧へ戻る</button>
+        <button type="button" className="dev-room-close" data-testid="minigame-room-back" onClick={() => setStage(null)}>一覧へ戻る</button>
       </header>
       {/* The stage first, in view as the room opens: its start and its play's controls without scrolling. */}
       <MiniGameProvider value={environment}>
@@ -244,12 +245,12 @@ export function MiniGameRoom({ onClose }: { onClose: () => void }) {
   );
 
   return (
-    <main className="minigame-room" data-testid="minigame-room">
-      <header className="minigame-room-head">
+    <main className="dev-room minigame-room" data-testid="minigame-room">
+      <header className="dev-room-head">
         <h1 ref={heading} tabIndex={-1}>ミニゲームの見本</h1>
-        <button type="button" className="minigame-room-close" onClick={onClose}>場面の確認へ戻る</button>
+        <button type="button" className="dev-room-close" onClick={onClose}>場面の確認へ戻る</button>
       </header>
-      <p className="minigame-room-note">
+      <p className="dev-room-note">
         Debug専用の確認の部屋です。登録されているミニゲームを、物語やセーブなしに、札の引数の例で遊べます（自分で・おまかせの各結果で・動きを減らして・押す遅れを足して）。
         結果のカードの「もう一回」ですぐやり直せ、調整の値は次の1回から変えて試せます。
         セーブ・クイズと旅のことばの記録・ゲームの設定・ゲームの進行は何も変えません。書き方は authoring/CONTENT_GUIDE.md の「ミニゲーム」にあります。

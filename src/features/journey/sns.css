@@ -118,18 +118,6 @@
 }
 .sns-turn.is-prev { left: 0; }
 .sns-turn.is-next { right: 0; }
-.sns-turn > span[aria-hidden] {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--ds-light);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-heading);
-  line-height: 1;
-  box-shadow: var(--ds-shadow-small);
-}
 .sns-turn[hidden] { display: none; }
 
 /* The paper: a print, tilted (--sns-tilt); its photo with it, its words level. */

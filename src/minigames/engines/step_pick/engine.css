@@ -1,10 +1,7 @@
-/* The step_pick engine (EnginePlay.tsx): the skin's field fills the middle, the three buttons sit at the bottom in thumb
-   reach: the leave button narrower, lower and quieter on the left, the push button (the main one, pressed again and
+/* The step_pick engine (EnginePlay.tsx; the frame: ../engine.css): three buttons at the bottom in thumb reach: the leave button narrower, lower and quieter on the left, the push button (the main one, pressed again and
    again) in the middle, the take button with the step on show on the right (apart, so a thumb does not hit two). */
-.mg-engine-step-pick { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
-.mg-engine-step-pick .mg-step-pick-field { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
-.mg-engine-step-pick .mg-step-pick-controls { flex: none; padding: var(--ds-space-2) var(--ds-space-4) calc(var(--ds-space-4) + var(--ds-safe-bottom)); }
-.mg-engine-step-pick .mg-step-pick-hint { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); text-align: center; text-shadow: 0 1px 2px color-mix(in srgb, var(--ds-shade) 70%, transparent); text-wrap: balance; }
+.mg-engine-step-pick .mg-step-pick-field { user-select: none; -webkit-user-select: none; }
+.mg-engine-step-pick .mg-step-pick-hint { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-note); text-wrap: balance; }
 .mg-engine-step-pick .mg-step-pick-buttons {
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr) minmax(0, 1.12fr);
@@ -41,23 +38,10 @@
   color: var(--ds-on-dark-muted);
   cursor: default;
 }
-.mg-engine-step-pick .mg-step-pick-auto {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--ds-press-large);
-  margin: 0;
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-smoke);
-  font-size: var(--ds-text-body);
-}
 @media (max-height: 620px) {
-  .mg-engine-step-pick .mg-step-pick-controls { padding-top: var(--ds-space-2); }
-  .mg-engine-step-pick .mg-step-pick-buttons > button, .mg-engine-step-pick .mg-step-pick-auto { min-height: var(--ds-press-large); }
   .mg-engine-step-pick .mg-step-pick-buttons > .mg-step-pick-leave { min-height: var(--ds-press); }
 }
 @media (max-width: 360px) {
-  .mg-engine-step-pick .mg-step-pick-buttons { gap: var(--ds-space-2); }
   .mg-engine-step-pick .mg-step-pick-push { font-size: var(--ds-text-body); letter-spacing: 0; }
   .mg-engine-step-pick .mg-step-pick-take { font-size: var(--ds-text-body); }
   .mg-engine-step-pick .mg-step-pick-buttons > .mg-step-pick-leave { font-size: var(--ds-text-note); }

@@ -1,43 +1,15 @@
-/* Debug's 「音と演出の見本」 (EffectsRoom.tsx): a working page for one hand on a phone (320–390 px), 44 px targets.
-   Pressables are light ground rectangles with a dark edge (pressed: dark), state notes sit on their own ground, and no
-   card has a thick edge on one side. The sample stage reuses the game's own scene, header and notices. */
+/* Debug's 「音と演出の見本」 (EffectsRoom.tsx; the page as dev-room.css). Pressables are light ground rectangles with a dark
+   edge (pressed: dark), state notes sit on their own ground, and no card has a thick edge on one side. The sample stage
+   reuses the game's own scene, header and notices. */
 /* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」). */
 :root {
   --effects-room-off-ground: var(--ds-gray-6);
 }
-.effects-room {
-  max-width: var(--ds-width);
-  margin: 0 auto;
-  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-6);
-  color: var(--ds-ink);
-}
-.effects-room-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-space-2);
-}
-.effects-room h1 { margin: 0; font-size: var(--ds-text-heading); line-height: var(--ds-leading-body); }
+/* The page, its head and its note: dev-room.css. The room's own text only: the sample screen keeps the game's own sizes
+   and margins. */
 .effects-room h2 { margin: var(--ds-space-8) 0 var(--ds-space-2); font-size: var(--ds-text-large); line-height: var(--ds-leading-body); letter-spacing: 0; }
-/* The room's own text only: the sample screen keeps the game's own sizes and margins. */
 .effects-room h3:not(.effects-room-screen *) { margin: var(--ds-space-4) 0 var(--ds-space-2); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); }
 .effects-room p:not(.effects-room-screen *) { margin: var(--ds-space-2) 0; font-size: var(--ds-text-body); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
-.effects-room button.effects-room-close {
-  flex: none;
-  min-height: var(--ds-press-small);
-  padding: var(--ds-space-2) var(--ds-space-3);
-  border: var(--ds-edge) solid var(--ds-dark-2);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  font-size: var(--ds-text-note);
-}
-.effects-room-note {
-  padding: var(--ds-space-2) var(--ds-space-3);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface);
-}
 /* A setting that is off, a missing list: a note on its own ground, not a pressable. */
 .effects-room p.effects-room-off {
   padding: var(--ds-space-2) var(--ds-space-2);
@@ -61,7 +33,7 @@
 
 /* Rows of pressables, and the lists of sounds (two columns from 320 px). */
 .effects-room-chips { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
-.effects-room button.effects-room-chip {
+.effects-room .effects-room-chip {
   min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: var(--ds-space-2) var(--ds-space-3);
@@ -72,9 +44,9 @@
   font-size: var(--ds-text-note);
   line-height: var(--ds-leading-body);
 }
-.effects-room button.effects-room-chip:hover:enabled:not([aria-pressed="true"], [data-playing]) { background: var(--ds-surface-chosen); }
-.effects-room button.effects-room-chip:is([aria-pressed="true"], [data-playing]) { background: var(--ds-dark-2); color: var(--ds-on-dark); }
-.effects-room button.effects-room-chip:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
+.effects-room .effects-room-chip:hover:enabled:not([aria-pressed="true"], [data-playing]) { background: var(--ds-surface-chosen); }
+.effects-room .effects-room-chip:is([aria-pressed="true"], [data-playing]) { background: var(--ds-dark-2); color: var(--ds-on-dark); }
+.effects-room .effects-room-chip:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 .effects-room-sounds {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
@@ -83,7 +55,7 @@
   padding: 0;
   list-style: none;
 }
-.effects-room-sounds button.effects-room-chip {
+.effects-room-sounds .effects-room-chip {
   display: grid;
   align-content: start;
   gap: var(--ds-space-1);
@@ -97,7 +69,7 @@
 .effects-room button:disabled .effects-room-use { color: inherit; }
 .effects-room-voice-group { margin: var(--ds-space-2) 0 var(--ds-space-3); }
 .effects-room-voice-group > p.effects-room-id { margin: 0 0 var(--ds-space-1); }
-.effects-room-voice-group button.effects-room-chip { min-width: var(--ds-press-large); }
+.effects-room-voice-group .effects-room-chip { min-width: var(--ds-press-large); }
 
 /* Settings and fields. */
 .effects-room-toggle { display: flex; align-items: center; gap: var(--ds-space-2); min-height: var(--ds-press-small); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }

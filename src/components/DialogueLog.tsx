@@ -3,7 +3,7 @@ import type { LineDelivery } from "../content/tags";
 import { emphasisSpans } from "../content/emphasis";
 import { Icon } from "./icons";
 import { Modal, ModalTitle } from "./Modal";
-import "./dialogue-log.css";
+import "./dialogue-controls.css";
 
 import { t } from "../i18n";
 export interface DialogueLogEntry {

@@ -209,9 +209,9 @@ function SnsCard({ posts, startPostId, actions }: { posts: readonly SnsPostView[
       </div>
       {many && <>
         <button ref={prevButton} type="button" className="sns-turn is-prev" hidden={at === 0} onClick={() => go(-1)}>
-          <span aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span></button>
+          <span className="ds-turn-mark" aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span></button>
         <button ref={nextButton} type="button" className="sns-turn is-next" hidden={at === last} onClick={() => go(1)}>
-          <span aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span></button>
+          <span className="ds-turn-mark" aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span></button>
       </>}
     </div>
     {many && <div className="sns-dots" aria-hidden="true">

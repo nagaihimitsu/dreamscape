@@ -1,18 +1,12 @@
-/* The cue_tap engine (EnginePlay.tsx): the skin's field fills the middle, the controls sit at the bottom in thumb reach. */
-.mg-engine-cue-tap { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+/* The cue_tap engine (EnginePlay.tsx; the frame: ../engine.css): the meter over the big button. */
 .mg-engine-cue-tap .mg-cue-tap-field {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
   cursor: pointer;
 }
-.mg-engine-cue-tap .mg-cue-tap-controls { flex: none; padding: var(--ds-space-2) var(--ds-space-4) calc(var(--ds-space-4) + var(--ds-safe-bottom)); }
-/* How to play, right above the meter it speaks of (read at a glance mid-play: 15px, 13px where a line would not fit). */
-.mg-engine-cue-tap .mg-cue-tap-hint { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); text-align: center; text-shadow: 0 1px 2px color-mix(in srgb, var(--ds-shade) 70%, transparent); }
+/* How to play, right above the meter it speaks of (the body size; the note size where a line would not fit). */
+.mg-engine-cue-tap .mg-cue-tap-hint { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-body); }
 @media (max-width: 360px) { .mg-engine-cue-tap .mg-cue-tap-hint { font-size: var(--ds-text-note); } }
 /* The meter: its needle crosses it from the thing's start to the end of the play; white where it arrives. The clean zone is
    brighter, narrower and glows (not told by colour alone). */
@@ -37,29 +31,4 @@
   background: var(--ds-on-dark);
   box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-dark);
   transform: translateX(-50%);
-}
-.mg-engine-cue-tap .mg-cue-tap-action {
-  justify-content: center;
-  width: 100%;
-  min-height: var(--ds-press-large);
-  font-size: var(--ds-text-heading);
-  font-weight: var(--ds-weight-bold);
-  letter-spacing: var(--ds-tracking-4);
-  text-align: center;
-  touch-action: manipulation;
-}
-.mg-engine-cue-tap .mg-cue-tap-action[aria-disabled="true"] { background: var(--ds-smoke); box-shadow: var(--ds-smoke-edge); color: var(--ds-on-dark-muted); }
-.mg-engine-cue-tap .mg-cue-tap-auto {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--ds-press-large);
-  margin: 0;
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-smoke);
-  font-size: var(--ds-text-body);
-}
-@media (max-height: 620px) {
-  .mg-engine-cue-tap .mg-cue-tap-controls { padding-top: var(--ds-space-2); }
-  .mg-engine-cue-tap .mg-cue-tap-action, .mg-engine-cue-tap .mg-cue-tap-auto { min-height: var(--ds-press-large); }
 }
