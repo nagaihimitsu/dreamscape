@@ -13636,7 +13636,7 @@
       {
         "id": "eg_cairo_special_b_egyptian_museum",
         "placeId": "cairo_egyptian_museum",
-        "titleJa": "呪いの最終章",
+        "titleJa": "足だけの神さま",
         "activityMinutes": 90,
         "admissionCost": 1100
       },
@@ -22034,34 +22034,6 @@
         "claimJa": "それらの呪いは、泥棒への警告というより、墓を大切に守り儀礼の清らかさを保つよう、カーの神官に向けたものらしい（「These appear to be directed towards the ka priests」）。"
       }
     ],
-    "eg_cairo_egyptian_museum_corelli_letter": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Curse of the pharaohs",
-        "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "カーナーヴォン卿が亡くなる2週間前、マリー・コレッリが『New York World』に手紙を載せ、封じた墓に入る者に「dire punishment」があるとする本を引いた。騒ぎが広がり、王の墓で呪いが見つかったという報道が出たが、事実ではなかった。卿は1923年4月5日に死去。"
-      }
-    ],
-    "eg_cairo_egyptian_museum_tommy_rot": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Howard Carter",
-        "url": "https://en.wikipedia.org/wiki/Howard_Carter",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "カーターは呪いの話を「tommy-rot」として退け、「the sentiment of the Egyptologist ... is not one of fear, but of respect and awe」と述べた。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Curse of the pharaohs",
-        "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ファラオの墓に呪いの文が刻まれていたというのは誤解だとする記述（原文「Despite popular misconceptions, no curse was found inscribed in the Pharaoh's tomb.」）。"
-      }
-    ],
     "eg_cairo_egyptian_museum_medjed_unseen": [
       {
         "publisher": "Mykola Tarasenko（MDPI『Arts』14巻87号、2025年、CC BY 4.0）",
@@ -22338,6 +22310,52 @@
         "checkedAt": "2026-12-07",
         "claimType": "interpretation",
         "claimJa": "はっきり目のある舟の最も古い描写は、ミロス島フィラコピの後期ヘラディック期の粘土の舟。エジプトとの関係は筆者の疑問にとどまる。舟の目は魔よけ（apotropaic）。"
+      }
+    ],
+    "eg_cairo_egyptian_museum_narmer_name": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Narmer Palette",
+        "url": "https://en.wikipedia.org/wiki/Narmer_Palette",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "宮殿の正面の形の枠（セレク）の中に、ナマズ（nꜥr）とノミ（mr）で王の名を書く。ヒエラコンポリスで見つかった。資料番号 JE 32169（CG 14716）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Cartouche",
+        "url": "https://en.wikipedia.org/wiki/Cartouche",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "王の名を囲む楕円の輪（カルトゥーシュ）が広く使われるのはスネフェルの時代からで、前身はセレク。"
+      }
+    ],
+    "eg_cairo_egyptian_museum_khufu_head": [
+      {
+        "publisher": "W. M. Flinders Petrie（Egypt Exploration Fund）",
+        "title": "Abydos Part II（1903年）46節・図版 XIII（Internet Archive）",
+        "url": "https://archive.org/details/abydos24petr",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "頭は掘るときの事故で体から折れて土の中に消え、3週間ふるい続けてやっと見つかった（原文「The head was broken from the body by the accident of digging, and was lost in the earth, where it was only recovered by three weeks of incessant sifting.」）。玉座の前にホルス名があり、誰の像か疑いがない。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Khufu",
+        "url": "https://en.wikipedia.org/wiki/Khufu",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "1903年にペトリーがアビドスのコム・エル＝スルタンで見つけ、ほかの仕事を止めて頭を探させ、3週間後に見つかった。ほぼ完全に残るクフ王の立体の像は、この象牙の小像だけ。"
+      }
+    ],
+    "eg_cairo_egyptian_museum_medjed_star": [
+      {
+        "publisher": "Mykola Tarasenko（MDPI『Arts』14巻87号、2025年、CC BY 4.0）",
+        "title": "Visuality of the Invisible: The Image of Medjed in Sources of the 21st Dynasty",
+        "url": "https://ora.ox.ac.uk/objects/uuid:ed73a01f-1eff-48d3-a4ff-4359409ba304/files/r8c97ks313",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "「メジェド」という名がいちばん早く出てくるのは、中王国の時代のテーベの棺に描かれた星の表で、デカン（夜の時刻を告げる星の組）の名の一つとして（Leitz による）。のちに、そのデカンの名はシェセムに変わった。"
       }
     ]
   },
@@ -23113,22 +23131,6 @@
             "correctClueIds": [
               "eg_clue_cairo_ibn_tulun_ark_hill",
               "eg_clue_cairo_ibn_tulun_flood_well"
-            ]
-          }
-        },
-        {
-          "id": "eg_cairo_special_b_egyptian_museum",
-          "reasoning": {
-            "kind": "contradiction",
-            "caseClueIds": [
-              "eg_clue_cairo_museum_no_curse_text",
-              "eg_clue_cairo_museum_corelli_letter",
-              "eg_clue_cairo_museum_canary",
-              "eg_clue_cairo_museum_saqqara_curse",
-              "eg_clue_cairo_museum_mariette_grave"
-            ],
-            "correctClueIds": [
-              "eg_clue_cairo_museum_no_curse_text"
             ]
           }
         },
@@ -23965,82 +23967,6 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "二つの家（1545年と1631年）からなり、クレタ出身の女性の持ち物になって「Bayt al-Kritlyya」と呼ばれた。ガイヤー・アンダーソンは1935年から住み、収集品はエジプトのものとなった。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_cairo_museum_no_curse_text",
-          "factId": "eg_fact_cairo_museum_no_curse_text",
-          "relatedQuestionIds": [
-            "eg_cairo_egyptian_museum_tommy_rot"
-          ],
-          "region": null,
-          "sources": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Curse of the pharaohs",
-              "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "墓が開かれたのは1922年11月29日、カーターが玄室を開けたのは1923年2月16日、カーナーヴォン卿の死は1923年4月5日。卿が亡くなる2週間前にコレッリの手紙が『New York World』に載り、その後「a curse had been found in the King's tomb」という報道が出た（「though this was untrue」）。墓に彫られた呪いの文は見つかっていない（「no curse was found inscribed in the Pharaoh's tomb」）。年表の紙をエドマンドの原稿とするのは、ゲームの架空。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_cairo_museum_corelli_letter",
-          "factId": "eg_fact_cairo_museum_corelli_letter",
-          "relatedQuestionIds": [
-            "eg_cairo_egyptian_museum_corelli_letter"
-          ],
-          "region": null,
-          "sources": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Curse of the pharaohs",
-              "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "カーナーヴォン卿が亡くなる2週間前、マリー・コレッリが『New York World』に手紙を載せ、封じた墓に入る者に「dire punishment」があるとする本を引いた。騒ぎが広がり、王の墓で呪いが見つかったという報道が出たが、事実ではなかった。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_cairo_museum_canary",
-          "factId": "eg_fact_cairo_museum_canary",
-          "relatedQuestionIds": [],
-          "region": null,
-          "sources": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Curse of the pharaohs",
-              "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-              "checkedAt": "2026-11-29",
-              "claimType": "legend",
-              "claimJa": "カーターの家の鳥かごのカナリアが、王の額の飾りと同じコブラに食べられたという話が地元の噂を呼んだ（ブレステッドの話。1922年12月22日のニューヨーク・タイムズに載った）。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_cairo_museum_saqqara_curse",
-          "factId": "eg_fact_cairo_museum_saqqara_curse",
-          "relatedQuestionIds": [],
-          "region": null,
-          "sources": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Curse of the pharaohs",
-              "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "墓の呪いの文は古王国時代の私人の墓（サッカラのケンティカ・イケヒの墓など）にまれに見られる。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Curse of the pharaohs",
-              "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-              "checkedAt": "2026-11-29",
-              "claimType": "interpretation",
-              "claimJa": "その呪いの文は、墓を守る神官に向けたものと考えられている。"
             }
           ]
         },
