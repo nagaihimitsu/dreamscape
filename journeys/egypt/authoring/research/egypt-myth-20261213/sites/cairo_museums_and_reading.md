@@ -47,6 +47,7 @@
 
 ### 今の台本
 
+- （この節は2026-12-13の台本のこと。2026-12-14に場面を書き直し、館2・9・10・11と中央の広間を旅の展示室に出した。新しい筋は [../../../PLAN.md](../../../PLAN.md) の「今の状態（2026-12-14）」、画像は [../image-imports.md](../image-imports.md)）
 - 場面 `eg_cairo_special_b_egyptian_museum`「呪いの最終章」（`# when: count cairo_stories >= 2`）。舞台は前庭だけ。呪いの本を書く作家エドマンド（架空）と、推理クイズB（矛盾。正解の資料は手がかり `eg_clue_cairo_museum_no_curse_text`）。
 - 案内 `eg_cairo_egyptian_museum_guide`：前庭の池と学者の胸像、マリエットの墓、掃除係のイドリース（架空）。
 - クイズ：`eg_cairo_egyptian_museum_corelli_letter`（コレッリの手紙）、`eg_cairo_egyptian_museum_tommy_rot`（カーターが呪いを一蹴した言葉）、`eg_cairo_egyptian_museum_eight_of_58`（58人のうち12年以内に亡くなったのは8人）。三つとも呪いの話。

@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 # The build with the sample journey that the offline E2E serves (npm run build:sample; never published).
 dist-sample/
