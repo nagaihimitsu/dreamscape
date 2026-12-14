@@ -6,8 +6,9 @@ import { withoutComments } from "./place-files";
 
 // The English version (2026-11-29 user decision; docs/02 「英語版」, docs/16 stage 4d): the English of a source file is a
 // copy of it beside it, its name with `.en` before the extension (`cities/cairo/cairo.ink` → `cairo.en.ink`,
-// `journey.data.json` → `journey.data.en.json`, `manifest.json` → `manifest.en.json`), with its words in English and all
-// else as it is, without what the English version never reads (2026-12-12 user decision; docs/16: the transit ledgers,
+// `journey.data.json` → `journey.data.en.json`, `manifest.json` → `manifest.en.json`): a story's with its words in English
+// and all else as it is, a data file's with only its English texts and the keys and list entries' `id`s that place them
+// (docs/16), without what the English version never reads (2026-12-12 user decision; docs/16: the transit ledgers,
 // SKIPPED_KEYS, the lines of `# voice:` and `# translation:` only). content:build pairs each Japanese text with the
 // English at the same place: a story's lines and text tags knot by knot and its blocks' fields block by block (pairInk;
 // a knot or block whose English differs in more than its words stays Japanese, and content:build names it), a data
@@ -269,7 +270,8 @@ export function pairInk(japanese: string, english: string): InkPairing {
  * Pair a data file's value with its English copy: each Japanese string with the string at the same place (a list's
  * entries by their `id` when they have one, else by their place in a list as long as the Japanese one). An object whose
  * values without words (numbers, IDs, paths…) differ in the English, or a list of another length, is not paired: it
- * stays Japanese (`differing`, its place).
+ * stays Japanese (`differing`, its place). A value the copy leaves out is not compared, and a text it leaves out stays
+ * Japanese: a data file's copy holds only its English texts and the keys and IDs that place them (docs/16).
  */
 export function pairJson(japanese: unknown, english: unknown, skipped: ReadonlySet<string> = SKIPPED_KEYS): { pairs: [string, string][]; differing: string[] } {
   const pairs: [string, string][] = [];
