@@ -1,4 +1,4 @@
-/* 「オフラインで遊ぶ」 (OfflinePlayDialog, 2026-11-17): one size in its list and its confirmations, as 古い保存データの整理
+/* 「オフラインで遊ぶ」 (OfflinePlayDialog): one size in its list and its confirmations, as 古い保存データの整理
    (styles.css dialog.old-data): the title band on top, the text under it (only it scrolls), a confirmation's two
    answers at the foot. Rows are told apart by their heading and a hairline; no edge at the left. */
 dialog.offline-play {

@@ -24,13 +24,13 @@ function withCurrentPlaceFields(catalog: unknown): unknown {
   const places = (catalog as { places: unknown[] }).places.map((place) => place && typeof place === "object"
     ? Object.fromEntries(Object.entries(place).map(([key, value]) => [key === "backgroundAssetId" ? "backgroundId" : key, value]))
     : place);
-  // The research's events still carry the AP cost the game no longer has (AP removed, 2026-11-29 user decision) and their kind
-  // (story or date), which map events no longer have (docs/17 stage 5): a planned landmark's place holds the main candidate.
+  // The research's events still carry the AP cost the game does not have (no AP: 2026-11-29 user decision) and their kind
+  // (story or date), which map events do not have (docs/17 stage 5): a planned landmark's place holds the main candidate.
   const events = (catalog as { events?: unknown }).events;
   return { ...catalog, places, ...(Array.isArray(events) ? { events: events.map((event) => event && typeof event === "object"
     ? Object.fromEntries(Object.entries(event).filter(([key]) => key !== "apCost" && key !== "category")) : event) } : {}) };
 }
-/** The research's city without the first-clear AP field the game no longer has (2026-11-29). */
+/** The research's city without the first-clear AP field the game does not have. */
 function withCurrentCityFields(city: unknown): unknown {
   return city && typeof city === "object" ? Object.fromEntries(Object.entries(city).filter(([key]) => key !== "firstClearReward")) : city;
 }

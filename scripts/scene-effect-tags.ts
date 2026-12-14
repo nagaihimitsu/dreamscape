@@ -3,8 +3,8 @@ import type { CitySource } from "./content-sources";
 import { taggedLines } from "./line-tag-text";
 import { withoutComments } from "./place-files";
 
-// content:build's checks of the scene's atmosphere tags (2026-11-13; src/content/tags.ts), read statically from the Ink
-// source (so a line in a branch no walk takes counts too): a line's `# item_show:` and `# item_out:` (2026-11-15) name an
+// content:build's checks of the scene's atmosphere tags (src/content/tags.ts), read statically from the Ink
+// source (so a line in a branch no walk takes counts too): a line's `# item_show:` and `# item_out:` name an
 // item of the story's own journey (a journey folder must stay removable on its own), `# item_out:`'s line number one of
 // the item's lines, `# weather:` and `# tint:` give one of their values. Light module (no content loading): unit tests
 // use it directly. Japanese first, English after.

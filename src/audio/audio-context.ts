@@ -1,4 +1,4 @@
-// The page's audio (2026-11-12), shared by the lines' voices (src/components/useVoice.ts), the sound effects
+// The page's audio, shared by the lines' voices (src/components/useVoice.ts), the sound effects
 // (sound-effects.ts) and the music (bgm.ts): one AudioContext for the whole page, made and woken on a user's gesture (the only moment a browser
 // lets audio start), caches of decoded sounds, and the page going to the background. Played through the Web Audio API,
 // not an audio element (iOS Safari ignores an audio element's volume). Each part keeps its own gain and settings.

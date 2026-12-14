@@ -283,11 +283,11 @@ export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
       case "rel": option.rel = parseRelationship(tag.value, option.rel); break;
       case "money": option.money = (option.money ?? 0) + signedInteger(tag.value, `# money: ${where}`); break;
       case "set": option.set = [...(option.set ?? []), ident(tag.value, "# set:")]; break;
-      // A clue heard in conversation (2026-11-18): recorded in 手がかり帳 when the choice is chosen.
+      // A clue heard in conversation: recorded in 手がかり帳 when the choice is chosen.
       case "clue": option.clues = [...(option.clues ?? []), ident(tag.value, "# clue:")]; break;
-      // An outfit got with the choice (2026-11-26): bought with its # money:, or given.
+      // An outfit got with the choice: bought with its # money:, or given.
       case "outfit": if (option.outfit) throw new Error(`One # outfit: per choice ${where}`); option.outfit = ident(tag.value, "# outfit:"); break;
-      // An item got with the choice (2026-11-27): held from then on, as a scene's # on_done: item (an item recorded already stays as it is).
+      // An item got with the choice: held from then on, as a scene's # on_done: item (an item recorded already stays as it is).
       case "item": option.items = [...(option.items ?? []), ident(tag.value, "# item:")]; break;
       case "memory": option.memory = [...(option.memory ?? []), ident(tag.value, "# memory:")]; break;
       case "profile": if (option.profile) throw new Error(`One # profile: per choice ${where}`); option.profile = ident(tag.value, "# profile:"); break;
@@ -392,7 +392,7 @@ export type PlaceHead = {
   done: SceneDone;
   then?: SceneThen;
   sources?: "none";
-  /** `# hint:` (2026-11-13; docs/17 stage 4b-1): a map scene's locked card's words in free time while its map condition does not hold. */
+  /** `# hint:` (docs/17 stage 4b-1): a map scene's locked card's words in free time while its map condition does not hold. */
   hint?: string;
   /** `# observe: <observation>` (docs/17 stage 3a): the observation the scene's `-> observe ->` opens. */
   observe?: string;
@@ -452,7 +452,7 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
         `（# confession, or # confession: answer）。`);
     confession = confessionText === "answer" ? "answer" : "confess";
   }
-  // `# hint:` (2026-11-13; a scene's from docs/17 stage 4b-1): the words of the locked card of a scene the map starts.
+  // `# hint:` (docs/17 stage 4b-1): the words of the locked card of a scene the map starts.
   if (hint !== undefined && at.length > 0)
     throw new Error(`# hint: は、地図から行く場面（# at: のない # scene）の頭の札です：${knot.name} は # at: のある場面です` +
       `（# hint: is the head tag of a scene the map starts）。`);

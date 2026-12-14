@@ -137,7 +137,7 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, showToas
     if (!kept.ok) { setNotice(kept.message); return false; }
     const written = replaceWithNewJourney(storage, next, savedGameRef.current);
     if (!written.ok) {
-      // The memory goes back as it was: the finished journey is still the save, and may be kept again (2026-11-30).
+      // The memory goes back as it was: the finished journey is still the save, and may be kept again.
       restoreJourneyMemory(storage, finished, expectedMemory);
       setNotice(written.message);
       return false;

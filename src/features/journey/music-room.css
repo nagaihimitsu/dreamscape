@@ -1,4 +1,4 @@
-/* 旅の音楽室 (2026-11-13; MusicRoom.tsx): two parts, the tracks and her voices (folded by scene), each entry a full-width
+/* 旅の音楽室 (MusicRoom.tsx): two parts, the tracks and her voices (folded by scene), each entry a full-width
    row of at least 44 px with its mark and words; the entry playing shows pressed (the dark edge and the light ground fill
    of a chosen row, never colour alone: its mark and aria-pressed say it too). */
 .music-room-part {
@@ -59,7 +59,7 @@
   font-weight: var(--ds-weight-bold);
 }
 
-/* The title bar's line (ModalTitle's subline, 2026-11-14): the track playing with its 「止める」, or a quiet hint while
+/* The title bar's line (ModalTitle's subline): the track playing with its 「止める」, or a quiet hint while
    none plays, at one height (44 px, the button's), so the list under it never moves as a track starts or stops. */
 .music-room-now {
   display: flex;

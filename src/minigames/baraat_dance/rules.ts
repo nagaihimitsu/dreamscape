@@ -6,7 +6,7 @@ import {
 import { t } from "../../i18n";
 
 // The baraat dance's rules (docs/13 2.4): a rhythm_tap skin. The band's drum counts four (not to tap: taps then are not
-// counted), then plays dance phrases (round 3, 2026-11-14: no longer sixteen even beats): on the beat, the 3-3-2 groove
+// counted), then plays dance phrases (not sixteen even beats): on the beat, the 3-3-2 groove
 // (off the beat), a double-time burst, a break (the band stops: rests not to tap), faster, and the finale with the big
 // 「ドン・ドン」. How the player's taps meet the beats decides how the closing lines sound; mashing is no dancing, and a
 // tap in the break is an extra tap. Nothing is random. Pure. Every number to tune is in BARAAT_NUMBERS (E1; Debug's

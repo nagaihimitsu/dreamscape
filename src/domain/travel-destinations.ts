@@ -56,7 +56,7 @@ export type TravelWaitOption = { minutes: number; until: number | null; availabl
 /**
  * The 待機 menu: 「30分待つ」 and, while it is still day, 「夜（18:00）まで待つ」 (until NIGHT_START; user decision 2026-11-11:
  * no wait to the next opening time). The night wait is left out where it would be the same 30 minutes. At the inn after
- * 20:30, 「30分待つ」 is the wait to 21:00 (travelWaitEnd; 2026-11-13). Each is enabled only if waiting is possible (the
+ * 20:30, 「30分待つ」 is the wait to 21:00 (travelWaitEnd). Each is enabled only if waiting is possible (the
  * party can still get back to the hotel before the day ends).
  */
 export function getTravelWaitOptions(state: GameState): TravelWaitOption[] {

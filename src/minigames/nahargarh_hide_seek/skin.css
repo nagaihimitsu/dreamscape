@@ -48,7 +48,7 @@
 }
 .mg-nahargarh-hide-seek {
   /* A bay (a door and the wall beside it) takes most of the field's height, or a third of its width (three doors show on a
-     phone: 2026-11-14 playtest, about two showed and a door-by-door search ran long); its width keeps the doorway photo's
+     phone: with about two, a door-by-door search runs long); its width keeps the doorway photo's
      shape (618 × 1100, a little cropped at the sides). */
   --bay-h: min(64cqh, 100cqw / 3 / 0.46);
   --bay-w: calc(var(--bay-h) * 0.46);

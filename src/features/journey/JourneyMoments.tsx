@@ -15,7 +15,7 @@ import { served } from "../../components/served";
 import { t } from "../../i18n";
 
 // The journey's moments (2026-11-11 user decision; the rules in journey-moments.ts, GameApp's useJourneyMoments shows them):
-// the title card as an episode begins, the stamp as it ends (2026-11-13), the recap of a resumed game, the packing as the party
+// the title card as an episode begins, the stamp as it ends, the recap of a resumed game, the packing as the party
 // leaves a city, the credit roll at the end of a journey. None of them changes the game or shows a relationship value.
 
 /** How long the title card shows (ms): dark at once, its photo and title come in, it holds and fades to the scene. Reduced motion: still, a little shorter. */
@@ -102,7 +102,7 @@ export function ChapterStamp({ stamp, reduceMotion, onStart, onEnd }: {
 }
 
 /**
- * The departure's dialog's list (「{都市}へ出発」, 2026-11-13; departureLuggage): 「持っていく品物」, the held items that go on to
+ * The departure's dialog's list (「{都市}へ出発」; departureLuggage): 「持っていく品物」, the held items that go on to
  * the next city, and 「この街に置いていく品物」, those that stay, each with its icon and name. A part with no item is left out;
  * nothing shows when nothing is held. Read-only.
  */
@@ -122,16 +122,16 @@ export function DepartureLuggage({ carried, left }: { carried: readonly PackedIt
 
 /**
  * 前回までのあらすじ: when a resumed game opens on free time or the night screen (the page's start with a save, 「ロード」),
- * the whole screen under the header, as 「ホテルで休みました。」 is (2026-11-29 user decision: no longer a card at the top):
+ * the whole screen under the header, as 「ホテルで休みました。」 is (2026-11-29 user decision: not a card at the top):
  * the city at night behind it (NightBackdrop), the city, day and time, the thing finished last (a 話's title, or a date's clear
- * title and record) and its picture in a 3:2 frame (subjectPicture, 2026-11-13): its own album photo (the author's
+ * title and record) and its picture in a 3:2 frame (subjectPicture): its own album photo (the author's
  * illustration with its caption, no credit), else its place's photo (the one free time's card shows, in its larger `recap`
  * copy) captioned with the place's name. Under it, her small face and a bubble with her line looking back on the place
- * finished last, when it has one (resumeRecap, 2026-11-19). It shows no credit (2026-11-15 user decision): the header stays
+ * finished last, when it has one (resumeRecap). It shows no credit (2026-11-15 user decision): the header stays
  * above it, so ≡メニュー's 「画面の出典」 lists the photo with its credit and the note that the copy is reduced and cropped
  * (PhotoCredits.tsx recapPhotos). It stays until a tap anywhere on it (once the double-tap moment of holdTaps has passed)
  * or Enter, Space or Esc (not a key meant for the header or an open dialog), or until the screen changes; no words say to
- * tap (2026-11-27). In document.body, outside the app shell, and no swipe scrolls under it, as the night's card (2026-11-29).
+ * tap. In document.body, outside the app shell, and no swipe scrolls under it, as the night's card.
  */
 export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onClose }: {
   recap: ResumeRecap;
@@ -227,7 +227,7 @@ function PackedList({ items }: { items: readonly PackedItem[] }) {
  */
 export function EndRollDialog({ roll, numbers, reduceMotion, onClose }: {
   roll: EndRoll;
-  /** 旅の数字 (2026-11-13), under the names at the roll's top: its numbers count up as the roll opens. */
+  /** 旅の数字, under the names at the roll's top: its numbers count up as the roll opens. */
   numbers?: JourneyNumbers | null;
   reduceMotion: boolean;
   onClose: () => void;

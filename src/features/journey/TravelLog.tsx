@@ -31,7 +31,7 @@ export type TravelLogSns = {
 };
 
 /**
- * 旅の記録 (2026-11-19 user decisions: 旅の記録 and アルバム made one; 2026-11-27: 「体験」 made 「SNS」): `extras` (旅の音楽室,
+ * 旅の記録 (2026-11-19 user decisions: 旅の記録 and アルバム are one): `extras` (旅の音楽室,
  * the end roll, the kept 旅の思い出), then the switch between its two axes:
  * - 「SNS」 (SnsView.tsx; only for a journey with posts, journeyHasSns): the nights' posts and comments, the people met and
  *   their pages, the heroine's page with 旅の数字 (`numbers`).
@@ -105,7 +105,7 @@ export function TravelLogDialog({ game, missedPhotos = false, photosNew = false,
 
 /**
  * 「写真」: the journey's album photos, the newest first, then any not taken yet (grey), as a close grid of square thumbnails
- * (five to a row, about seven on a wide screen; 2026-11-27), each the picture's reduced copy.
+ * (five to a row, about seven on a wide screen), each the picture's reduced copy.
  * Grey is not the only sign of one not taken: a line above the grid says what the grey ones are, and its button's name says so.
  */
 export function PhotoGrid({ photos, onOpen }: { photos: readonly LogPhoto[]; onOpen: (index: number) => void }) {

@@ -13,7 +13,7 @@ export const FIRST_ALBUM_PHOTO_NOTICE_MS = NOTICE.long;
 
 /**
  * The photo just taken, said for a moment (`id` changes with each new notice; `first`: the journey's first photo;
- * `fromLarge`: its line showed it large (the default since 2026-11-25; not `# photo_show: small`, nor a line 高速送り ran
+ * `fromLarge`: its line showed it large (the default; not `# photo_show: small`, nor a line 高速送り ran
  * past), so the card comes from that picture once the line goes; `flown`: that picture flew into ≡メニュー instead
  * (PhotoShowFlight; every photo but the journey's first), so the card is only said, not shown; `sound`: its line lets
  * the photo's sound ring (not quiet, no `# se:` of its own)).

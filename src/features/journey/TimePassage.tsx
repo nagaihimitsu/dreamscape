@@ -13,7 +13,7 @@ const PASSAGE_REDUCED_MS = MOTION.slow;
 
 /**
  * Decorative only: the game clock and save have already been updated. It ends with its animation (2.8 s; reduced
- * motion 0.9 s), or at once on a tap or Enter, Space or Esc (2026-11-13), as the night cards do (useNightCard: the
+ * motion 0.9 s), or at once on a tap or Enter, Space or Esc, as the night cards do (useNightCard: the
  * taps are held a moment as it comes and as it goes).
  */
 export function TimePassage({ onEnd, reduceMotion }: { onEnd: () => void; reduceMotion: boolean }) {

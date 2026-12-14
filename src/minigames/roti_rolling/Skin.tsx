@@ -94,7 +94,7 @@ function slotWord(game: RotiGame, index: number): string | null {
 
 /**
  * Harbans's word for the moment (shown, never in the story), and what it is keyed on (a new key shows it afresh). A word
- * stays over the moment after it until something new is said (2026-11-14 playtest: they faded within about a second): a
+ * stays over the moment after it until something new is said (faded within about a second, they go unread): a
  * window's word over his hand's visit after it, his 「粉だ」 over the breath after the feint.
  */
 export function rotiHarbansWord(game: RotiGame, seed: number, view: ShapeDragView): { key: string; word: string } | null {
@@ -136,7 +136,7 @@ export function RotiTable({ art, person, still, hot, said }: { art: Art; person:
         {art.tava && <img src={art.tava} alt="" />}
       </span>
       {/* Harbans (the scene's speaker), looking on from the table's far corner; a word now and then, from his corner
-          even where the scene gives no figure (Debug's room: 2026-11-14 playtest, the twist and the climax went unsaid). */}
+          even where the scene gives no figure (Debug's room: else the twist and the climax go unsaid). */}
       {(person || said) && (
         <span className="mg-roti-rolling-harbans" data-figure={person ? true : undefined}>
           {person && <span className="mg-roti-rolling-harbans-figure">{person}</span>}

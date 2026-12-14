@@ -149,7 +149,7 @@ describe("content build acceptance", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow("Unknown background image asset: mi_milano_walk/missing_background_asset");
     await changeWalk((background) => {
       background.imageAssetId = "mi_milano_galleria_photo";
-      background.imagePath = "assets/tourism/galleria-milano.webp";
+      background.imagePath = "assets/tourism/milano/galleria-milano.webp";
     });
     await expect(buildContent(fixture, false)).rejects.toThrow("Background cannot specify both imagePath and imageAssetId: mi_milano_walk");
   }, 120000);

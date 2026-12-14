@@ -1,7 +1,7 @@
 import { audioContext, gestureListener } from "./audio-context";
 import { playElement, silenceUrl } from "./loop-player";
 
-// The voice element (2026-11-13, for Debug's speed of the voices: voice-rate.ts). A voice played faster or slower keeps
+// The voice element (for Debug's speed of the voices: voice-rate.ts). A voice played faster or slower keeps
 // its pitch only on a media element (playbackRate with preservesPitch): an AudioBufferSourceNode's playbackRate changes
 // the pitch with the speed. So a voice at a rate other than 1× (only while Debug mode is on) plays on this one audio
 // element, routed into the page's AudioContext as the music's decks are (loop-player.ts): the element → its gain (「声の

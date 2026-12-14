@@ -32,7 +32,7 @@ export function useSaveLoad({ session, notices, saves, journeyId, isDebug, oldDa
 }) {
   const { game, invalid, save, setNotice } = session;
   const [deleteSnapshot, setDeleteSnapshot] = useState<DeleteSnapshot | null>(null);
-  // What セーブ・ロード says about its own actions (in ゲームの設定 until 2026-11-20): why automatic saving could not be turned
+  // What セーブ・ロード says about its own actions: why automatic saving could not be turned
   // on, under its checkbox, or why the save data cannot be deleted, under 「保存データの消去」. Other words of the game stay on its page.
   const [notice, setSaveLoadNotice] = useState<{ text: string; at: "autosave" | "delete" } | null>(null);
   const [oldDataOpen, setOldDataOpen] = useState(false);
@@ -49,7 +49,7 @@ export function useSaveLoad({ session, notices, saves, journeyId, isDebug, oldDa
   const [switchSlotTo, setSwitchSlotTo] = useState<SaveSlot | null>(null);
   const [confirmLoad, setConfirmLoad] = useState(false);
   const playedSlot: SaveSlot = saves?.slot ?? 1;
-  // セーブ・ロード's way into 「古い保存データの整理」 (in ゲームの設定 until 2026-11-20): only when the list has something, as
+  // セーブ・ロード's way into 「古い保存データの整理」: only when the list has something, as
   // on the title (read as セーブ・ロード opens; the entry stays while it is open, where the cleanup gives the focus back, and
   // the cleanup says so if it has emptied the list since).
   const open = openedAt !== null;
@@ -87,14 +87,14 @@ export function useSaveLoad({ session, notices, saves, journeyId, isDebug, oldDa
   function requestJourneySwitch(id: string) {
     if (!onSwitchJourney) return;
     const step = leaveStep({ way: "switch_journey", from: journeyId, to: id }, session.hasUnsavedProgress());
-    // In play its confirmation opens over セーブ・ロード (ゲームの設定 until 2026-11-20), whose 「戻る」 goes back to it.
+    // In play its confirmation opens over セーブ・ロード, whose 「戻る」 goes back to it.
     if (step === "ask") setSwitchJourneyTo(id);
     else if (step === "leave") onSwitchJourney(id);
   }
   /** Where a refusal to delete says why: under 「保存データの消去」 while セーブ・ロード is open, else the page's notice. */
   const deleteReport = openedAt !== null ? (text: string) => setSaveLoadNotice({ text, at: "delete" }) : undefined;
   /**
-   * 保存データの消去 (「セーブ・ロード」's since 2026-11-20, or the title's): its confirmation opens over 「セーブ・ロード」, whose
+   * 保存データの消去 (「セーブ・ロード」's, or the title's): its confirmation opens over 「セーブ・ロード」, whose
    * 「消去せず戻る」 goes back to it (2026-11-14 user decision); why it cannot be asked is said where it was asked.
    */
   function requestDelete() {

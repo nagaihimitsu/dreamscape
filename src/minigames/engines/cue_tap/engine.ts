@@ -71,7 +71,7 @@ export function cueTapFairness(tuning: CueTapTuning): string[] {
 export type CueTapWindows = Pick<CueTapTuning, "cleanEarlyMs" | "cleanLateMs" | "nearEarlyMs" | "nearLateMs">;
 
 /**
- * A scripted play's timeline (docs/13 2.2, 2026-11-14): from when a tap counts, the moment to tap, and when a play without
+ * A scripted play's timeline (docs/13 2.2): from when a tap counts, the moment to tap, and when a play without
  * a tap ends. A skin whose play is more than one thing coming at one pace (her steps that stop and hurry, a monkey's
  * feints) works these out from its own numbers and gives the engine its tuning (cueTapTuningFor).
  */

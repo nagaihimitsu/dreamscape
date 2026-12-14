@@ -63,9 +63,9 @@
   --fig-w: min(75cqw, 46dvh);
 }
 /* Two people opposite her (# together:, 2026-11-15 user decision; scene-stage.ts stageCast): with her, she on the left
-   and the two on the right, close together (2026-11-25, below), the first named nearer her; without her, the two side
+   and the two on the right, close together (below), the first named nearer her; without her, the two side
    by side as she and one person stand. Three people
-   opposite her (2026-11-20): with her, four in a row (her, the first, the second, the third), each a quarter of the
+   opposite her: with her, four in a row (her, the first, the second, the third), each a quarter of the
    screen and about nine tenths as tall as three in a row (standing a little into each other's place, so the faces
    stay about as high); without her, the three in a row as she and two stand. */
 .vn-cast-layer[data-together] .vn-cast-slot { right: auto; }

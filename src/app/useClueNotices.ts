@@ -8,8 +8,8 @@ import { addedIds } from "./seen-marks";
 
 /**
  * A clue just recorded in 手がかり帳 by the player's action (GameApp's commit listener calls `recorded`): clue_new, a short
- * vibration and the notebook's button gleams (`gleam` counts them; notebook-cue.tsx, 2026-11-13); outside the observation (a
- * clue heard in a scene, 2026-11-18) also a word under the header (ClueRecordedNotice, 3.11), which needs no sound or
+ * vibration and the notebook's button gleams (`gleam` counts them; notebook-cue.tsx); outside the observation (a
+ * clue heard in a scene) also a word under the header (ClueRecordedNotice, 3.11), which needs no sound or
  * vibration: its words wait in the notices' store (`notices`, notice-store.ts), shown one at a time (each waits while
  * another notice shows there) until ClueRecordedNotice drops it. The words waiting belong to the play before a load
  * (`replaced`, GameApp's count: a load says nothing of what it brings).

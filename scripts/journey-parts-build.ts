@@ -56,7 +56,7 @@ export function journeyPackPreloadScript(saveKeys: readonly string[] = journeySa
     `if(!h)return;` +
     // Only for a journey this device has a save of (or whose storage cannot be read): its title waits for the pack
     // (JourneyContentGate). A journey without one shows its title without it, sooner when the pack is not fetched and
-    // read meanwhile (2026-11-29: on a slow phone, the first screen 3.0 s → 1.9 s, the first scene 7.9 s → 4.1 s).
+    // read meanwhile (on a slow phone, the first screen 1.9 s rather than 3.0 s, the first scene 4.1 s rather than 7.9 s).
     `var q=${JSON.stringify(keyParts)},y=false;try{for(i=0;i<q.length&&!y;i++)y=localStorage.getItem(q[i].join(h))!==null}catch(e){y=true}` +
     `if(!y)return;` +
     `var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="./journeys/"+h+"/"+p[h];document.head.appendChild(l)` +
