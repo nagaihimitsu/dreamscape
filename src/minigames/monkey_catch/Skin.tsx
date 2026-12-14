@@ -10,16 +10,16 @@ import {
 import "./skin.css";
 import { t } from "../../i18n";
 
-// The catch's field (a cue_tap skin): the player at the foot of the gate's wall, looking up. The monkey sits on the wall's
-// edge holding the thing out (the tag's `thing`: a small bottle, or sunglasses) and teases (rules.ts monkeyPlan): its arm
-// jerks down, the fist closed (a feint); its other hand drops a peanut shell (small, brown: let it fall); it lets go of the
-// thing and snatches it back in mid-air; then it opens its hand wide and lets go, a second shell beside it. The shells
-// fall straight; the thing clips the carved ledge half way down (a knock, a puff of dust) and comes on a moment later.
-// The player's hands wait at the bottom with a ring where things meet them: it tightens for whatever is about to arrive
+// The catch's field (a cue_tap skin): the player at the foot of the gate's wall, looking up. The monkey sits on the
+// wall's edge holding the thing out (a small bottle) and teases (rules.ts monkeyPlan): its arm jerks down, the fist
+// closed (a feint); its other hand drops a peanut shell (small, brown: let it fall); it lets go of the thing and
+// snatches it back in mid-air; then it opens its hand wide and lets go, a second shell beside it. The shells fall
+// straight; the thing clips the carved ledge half way down (a knock, a puff of dust) and comes on a moment later. The
+// player's hands wait at the bottom with a ring where things meet them: it tightens for whatever is about to arrive
 // (the shells too: the ring says when, the thing's look says what). With the use's art (`art.wall`, `art.monkey`) the
-// drawn wall and monkey give way to those pictures; with `art.monkey_open`, `art.monkey_laugh` and `art.monkey_peer` its
-// pose follows the moment, and `art.ledge`, `art.bottle`, `art.glasses`, `art.shell`, `art.hand_left` and `art.hand_right`
-// take the drawn ones' places.
+// drawn wall and monkey give way to those pictures; with `art.monkey_open`, `art.monkey_laugh` and `art.monkey_peer`
+// its pose follows the moment, and `art.ledge`, `art.bottle`, `art.shell`, `art.hand_left` and `art.hand_right` take
+// the drawn ones' places.
 //
 // The host's flow (docs/13 2.6): the play ends as the field shows the outcome (the thing landing in the hands, bouncing
 // off the fingers, or gone past them), with its juice there and the heroine's face; the monkey reacts after. Hands closed
@@ -107,7 +107,6 @@ const closedOnShell = (index: number, tapMs: number, plan: MonkeyPlan): boolean 
 
 /** The monkey's toss after hands closed at a tease: when the thing leaves its hand, and how long it takes to the hands. */
 type Toss = { drop: number; fallMs: number };
-type Thing = MonkeyCatchParams["thing"];
 
 /**
  * What the field draws of a play: the story's teasing (monkeyPlan) or practice's plain drop (monkeyWarmupPlan). Where the
@@ -123,9 +122,7 @@ interface Course {
   tossOf(tapMs: number): Toss | null;
   gripAt(ms: number): Grip;
   ringAt(ms: number): number;
-  turnAt(ms: number, thing: Thing, tossed: Toss | null): number;
-  /** From when the thing falls free (sunglasses flip edge-on as they tumble). */
-  freeFrom: number;
+  turnAt(ms: number, tossed: Toss | null): number;
   /** How many shells it drops, and where shell `index` is. */
   shells: number;
   shellAt(index: number, ms: number, tapMs: number | null): Point | null;
@@ -198,20 +195,16 @@ function endAtOf(outcome: MonkeyCatchOutcome, tapMs: number | null, still: boole
  * How the thing turns: in the hand it rocks in the feint and the snatch; falling, around a point below its middle (its
  * heavy end), faster as it falls, spinning off the ledge; drawn the same every time.
  */
-function turnAt(ms: number, thing: Thing, plan: MonkeyPlan, tuning: MonkeyTuning, tossed?: Toss | null): number {
-  const spin = spinOf(thing);
-  if (tossed && ms >= tossed.drop) return spin * Math.pow(Math.min((ms - tossed.drop) / tossed.fallMs, 1.6), 1.4);
-  if (ms >= plan.fake.drop && ms < plan.release) return Math.min(1, (ms - plan.fake.drop) / tuning.fallMs) * spin * 0.6;
+function turnAt(ms: number, plan: MonkeyPlan, tuning: MonkeyTuning, tossed?: Toss | null): number {
+  if (tossed && ms >= tossed.drop) return SPIN * Math.pow(Math.min((ms - tossed.drop) / tossed.fallMs, 1.6), 1.4);
+  if (ms >= plan.fake.drop && ms < plan.release) return Math.min(1, (ms - plan.fake.drop) / tuning.fallMs) * SPIN * 0.6;
   if (ms < plan.release) return ms >= plan.feint && ms < plan.feint + tuning.feintMs ? 14 * Math.sin((ms - plan.feint) / 40) : 0;
   const s = (ms - plan.release) / tuning.fallMs;
   const kick = ms > plan.ledge ? 140 * Math.min(1, (ms - plan.ledge) / 300) : 0;
-  return spin * Math.pow(Math.min(s, 1.6), 1.4) + 22 * Math.sin(s * 7.5) + kick;
+  return SPIN * Math.pow(Math.min(s, 1.6), 1.4) + 22 * Math.sin(s * 7.5) + kick;
 }
-/** How far the thing turns over a fall (sunglasses are lighter and turn less). */
-const spinOf = (thing: Thing) => (thing === "glasses" ? 300 : 420);
-/** Sunglasses flip edge-on and back as they tumble (their width narrows) from `from`; a bottle is round and does not. */
-const flipAt = (ms: number, thing: Thing, from: number) =>
-  thing === "glasses" && ms > from ? 0.55 + 0.45 * Math.abs(Math.cos((ms - from) / 140)) : 1;
+/** How far the thing turns over a fall. */
+const SPIN = 420;
 
 /**
  * The ring over the hands: it tightens over the last moments before something arrives (0 to 1): a shell, the thing (also
@@ -247,7 +240,7 @@ const LEDGE_KNOCK = { volume: SE_VOLUME.faint, rate: 1.8 } as const;
 /**
  * The moment the field shows each outcome (group3 6.4's values): the stop on the thing, the burst where it meets the hands
  * (a catch's stars, a bounce's ring), the small shake and the hands' squash on a catch; and the heroine's face (it is her
- * bottle or her sunglasses).
+ * bottle).
  */
 const IMPACTS: Readonly<Record<MonkeyCatchOutcome, { stopMs?: number; burst?: { kind: "star" | "ring" | "dust"; size: number }; shake?: "s"; react: "surprise" | "oops" }>> = {
   caught: { stopMs: 90, burst: { kind: "star", size: 1 }, shake: "s", react: "surprise" },
@@ -357,8 +350,7 @@ function storyCourse(plan: MonkeyPlan, tuning: MonkeyTuning): Course {
     tossOf: (tapMs) => monkeyEarlyFall(plan, tuning, tapMs),
     gripAt: (ms) => gripAt(ms, plan, tuning),
     ringAt: (ms) => ringAt(ms, plan, tuning),
-    turnAt: (ms, thing, tossed) => turnAt(ms, thing, plan, tuning, tossed),
-    freeFrom: plan.release,
+    turnAt: (ms, tossed) => turnAt(ms, plan, tuning, tossed),
     shells: plan.shells.length,
     shellAt: (index, ms, tapMs) => shellAt(index, ms, tapMs, plan, tuning),
     ledge: { at: ledgeOf(plan, tuning), ms: plan.ledge },
@@ -379,8 +371,7 @@ function warmupCourse(w: MonkeyWarmupPlan): Course {
     tossOf: () => null,
     gripAt: (ms) => (ms >= w.release ? "open" : "hold"),
     ringAt: (ms) => (ms <= w.hands + 60 ? clamp01((ms - (w.hands - RING_TIGHTEN_MS)) / RING_TIGHTEN_MS) : 0),
-    turnAt: (ms, thing) => (ms < w.release ? 0 : spinOf(thing) * Math.pow(Math.min((ms - w.release) / w.fallMs, 1.6), 1.4)),
-    freeFrom: w.release,
+    turnAt: (ms) => (ms < w.release ? 0 : SPIN * Math.pow(Math.min((ms - w.release) / w.fallMs, 1.6), 1.4)),
     shells: 0,
     shellAt: () => null,
     ledge: null,
@@ -453,12 +444,11 @@ export function monkeyCatchSkinFor(tuning: MonkeyTuning): CueTapSkin<MonkeyCatch
         }
         const element = thing.current;
         // It tumbles as it falls (drawn the same every time; with less motion it does not turn).
-        const turn = still || inHands ? 0 : course.turnAt(ms, params.thing, tossed);
-        const flip = still || inHands ? 1 : flipAt(ms, params.thing, tossed?.drop ?? course.freeFrom);
+        const turn = still || inHands ? 0 : course.turnAt(ms, tossed);
         if (element) {
           element.style.left = `${at.x}%`;
           element.style.top = `${at.y}%`;
-          element.style.transform = `translate(-50%, -50%) scale(${at.size * flip}, ${at.size}) rotate(${turn}deg)`;
+          element.style.transform = `translate(-50%, -50%) scale(${at.size}) rotate(${turn}deg)`;
           element.style.opacity = at.y > 125 ? "0" : "1";
         }
         for (const [index, shellRef] of shells.entries()) {
@@ -493,12 +483,11 @@ export function monkeyCatchSkinFor(tuning: MonkeyTuning): CueTapSkin<MonkeyCatch
         const ringElement = ring.current;
         if (ringElement) ringElement.style.transform = `translate(-50%, -50%) scale(${1 - 0.18 * course.ringAt(ms)})`;
       });
-    }, [frames, still, params.thing, course]);
+    }, [frames, still, course]);
     // The use's pictures: the monkey's pose for the moment (laughing, peering, the hand open), else its one picture; the
     // falling thing's.
     const monkeyPose = react === "cheer" ? art.monkey_laugh : react === "peer" ? art.monkey_peer : grip === "open" ? art.monkey_open : undefined;
     const monkeyPicture = monkeyPose ?? art.monkey;
-    const thingPicture = params.thing === "glasses" ? art.glasses : art.bottle;
     return (
       <div className="mg-monkey-catch" data-art-wall={art.wall ? true : undefined} data-still={still || undefined}>
         {art.wall && <img className="mg-monkey-catch-backdrop mg-photo" src={art.wall} alt="" />}
@@ -520,10 +509,9 @@ export function monkeyCatchSkinFor(tuning: MonkeyTuning): CueTapSkin<MonkeyCatch
         {shells.slice(0, course.shells).map((shellRef, index) => (
           <span key={index} className="mg-monkey-catch-shell mg-play-object" ref={shellRef}>{art.shell ? <img src={art.shell} alt="" /> : <Shell />}</span>
         ))}
-        <span className="mg-monkey-catch-thing" ref={thing} data-thing={params.thing}>
-          {thingPicture ? <img className="mg-monkey-catch-thing-picture mg-play-object" data-thing={params.thing} src={thingPicture} alt="" />
-            : params.thing === "glasses" ? <span className="mg-monkey-catch-glasses mg-play-object"><span /><span /></span>
-              : <span className="mg-monkey-catch-bottle mg-play-object" />}
+        <span className="mg-monkey-catch-thing" ref={thing}>
+          {art.bottle ? <img className="mg-monkey-catch-thing-picture mg-play-object" src={art.bottle} alt="" />
+            : <span className="mg-monkey-catch-bottle mg-play-object" />}
         </span>
       </div>
     );

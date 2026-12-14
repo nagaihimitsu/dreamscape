@@ -1,14 +1,14 @@
 INCLUDE modules.ink
 -> DONE
 
-// ダハシュールの場所のファイル。メンフィスとダハシュールの日帰りツアー（tours/eg_cairo_tour_dahshur.json）の見学の行程 dahshur で開く
+// ダハシュールの場所のファイル。メンフィスとダハシュールの日帰りツアー（cairo.data.json の tours の eg_cairo_tour_dahshur）の見学の行程 dahshur で開く
 // 観光地 cairo_dahshur の場面 eg_cairo_main_dahshur_battle（地図の出来事も同じID）。場面の中の順は 案内 → クイズ → 観察（-> observe -> は場面の終わり。段階3b）。
 // 相手は運転手兼ガイドのターレク（人物 eg_tarek。クイズの間は相手 enemy）。ツアーの行程の場面は eg_cairo_tour_dahshur.ink。
 // 販売で中を分ける所は cond("tour eg_cairo_tour_dahshur by web")（車と運転手だけ。案内は英語のカード）。
 // 案内は、クイズの3問の答え（角度を変えた理由・王が次にしたこと・ギザの大ピラミッドの王）を言わない。
 // メンフィスでのカード十二番の言い間違いは、クイズの終わりで言いかけてやめるところまで。本人に伝えるかの選択は、
 // 見学の後の場面（eg_cairo_tour_dahshur.ink の eg_cairo_tour_dahshur_to_car）。
-// 案内とクイズの事実の出典は、クイズ（quizzes/eg_cairo_main_dahshur_quiz.json）と観察（tourism/catalog.json の eg_obs_cairo_dahshur_*）。
+// 案内とクイズの事実の出典は、クイズ（クイズの欄と cairo.data.json の sources）と観察（tourism/catalog.json の eg_obs_cairo_dahshur_*）。
 
 ::: observation cairo_dahshur
 name: ダハシュールの屈折ピラミッド

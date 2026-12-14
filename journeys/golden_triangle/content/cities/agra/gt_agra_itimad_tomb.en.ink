@@ -61,7 +61,6 @@ Under a neem tree in the corner of the garden, a white-haired woman sat with a c
 -> gt_agra_itimad_tomb_guide ->
 # background: gt_bg_agra_itimad_tomb
 # speaker: narrator
-# leave: enemy
 In front of the tomb, {heroine_name} turned and looked up again at the colored stone patterns on the white walls.
 # speaker: heroine
 # reaction: heroine,happy,sparkle
