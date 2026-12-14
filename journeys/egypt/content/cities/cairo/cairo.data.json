@@ -13609,7 +13609,7 @@
       {
         "id": "eg_cairo_date_tower",
         "placeId": "cairo_tower",
-        "titleJa": "小銭の塔",
+        "titleJa": "縦の棒一本",
         "activityMinutes": 60,
         "admissionCost": 700
       },
@@ -22878,6 +22878,27 @@
           ]
         },
         {
+          "id": "eg_cairo_word_waqf",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "وقف",
+              "url": "https://en.wiktionary.org/wiki/%D9%88%D9%82%D9%81",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "waqf。イスラームの宗教的な寄進（寄進された財産）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "واقف",
+              "url": "https://en.wiktionary.org/wiki/%D9%88%D8%A7%D9%82%D9%81",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "wāqif。同じ根の「立っている」。"
+            }
+          ]
+        },
+        {
           "id": "eg_cairo_word_ahwa",
           "sources": [
             {
@@ -24361,17 +24382,73 @@
               "publisher": "Wikipedia",
               "title": "Cairo Tower",
               "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "1956〜1961年に建てた高さ187mの塔。格子の外壁はハスの花を思わせる。エジプトで37年、アフリカで1年いちばん高かった。上に回転レストランがある。"
+              "claimJa": "1956〜1961年に建てた高さ187mのコンクリートの塔で、ゲジーラ島にある。設計はナウム・シェビブ。格子の外壁は、古代エジプトのハスを思わせるように作った。てっぺんに丸い展望台がある。"
             },
             {
               "publisher": "Wikipedia",
               "title": "Cairo Tower",
               "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
               "claimType": "legend",
-              "claimJa": "アーデル・シャヒーン少将が出した文書によれば、アメリカの情報機関がナセル個人に渡した金を、ナセルが塔の建設に回したと伝えられる。"
+              "claimJa": "アーデル・シャヒーン少将の出した文書によれば、アメリカの情報機関（カーミット・ルーズベルト）が、アルジェリアなどの独立運動への支援をやめさせようとナセル個人に1〜300万ドルを渡し、ナセルは怒ってその金を塔の建設に回し、ナイルの向こうのアメリカ大使館から見える所に建てたと伝えられる。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Cairo Tower",
+              "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "エジプトの人々は塔を「ワクフ・ルーズベルト（ルーズベルトの寄進）」と呼び、ワシントンのエジプト大使館がそれを「ワーキフ・ルーズベルト（ルーズベルトの勃起）」と取り違え、アメリカ側は「ナセルの……」と呼び返したと伝えられる（出典は1997年の Cairo Times のサミール・ラアファトの記事）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Cairo Tower",
+              "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "1990年代に、ある宗教団体が「エジプトの女性を興奮させかねない」として塔を壊すよう求めたが、国の歴史と人々の人気のため実行されなかったと伝えられる（出典は Rough Guide）。"
+            },
+            {
+              "publisher": "Egyptian Streets",
+              "title": "How the Cairo Tower Gave Birth to Modern Egypt",
+              "url": "https://egyptianstreets.com/2019/11/01/how-the-cairo-tower-gave-birth-to-modern-egypt/",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "ナセルの側近が塔を el-wa'ef rusfel（ルーズベルトの勃起）とあだ名したと、Kingmakers が書く（大使館の取り違えとは別の伝え）。"
+            },
+            {
+              "publisher": "Egyptian Streets",
+              "title": "How the Cairo Tower Gave Birth to Modern Egypt",
+              "url": "https://egyptianstreets.com/2019/11/01/how-the-cairo-tower-gave-birth-to-modern-egypt/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "塔の落成で、設計者ナウム・シェビブが「高さは187メートルで、大ピラミッドより50メートル高い」と演説した。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Kermit Roosevelt Jr.",
+              "url": "https://en.wikipedia.org/wiki/Kermit_Roosevelt_Jr.",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "カーミット・ルーズベルト・ジュニアは、第26代大統領セオドア・ルーズベルトの孫で、アメリカ中央情報局（CIA）の職員としてエジプトに送られ、ナセルと近い関係を築いた。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "وقف",
+              "url": "https://en.wiktionary.org/wiki/%D9%88%D9%82%D9%81",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "waqf。イスラームの宗教的な寄進（寄進された財産）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "واقف",
+              "url": "https://en.wiktionary.org/wiki/%D9%88%D8%A7%D9%82%D9%81",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "wāqif。「立つ」（وقف と同じ根 و ق ف）の能動分詞で、「立っている」。"
             }
           ]
         },
