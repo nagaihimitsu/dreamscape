@@ -1,12 +1,10 @@
 import { useEffect } from "react";
 import "./journey-hud.css";
 import { NOTICE } from "../components/motion";
+import type { ClueNoticeWord } from "./notice-store";
 
 /** How long 「手がかり帳に「…」を記録しました。」 stays once shown (milliseconds; journey-hud.css plays its coming and going in that time). */
 export const CLUE_NOTICE_MS = NOTICE.long;
-
-/** One word that a clue was recorded (clueRecordedNotice), waiting in GameApp's queue. */
-export type ClueNoticeWord = { key: number; text: string };
 
 /**
  * 「手がかり帳に「{titleJa}」を記録しました。」 (3.11): right under the header like 「…を手に入れました」, for a clue
@@ -14,7 +12,8 @@ export type ClueNoticeWord = { key: number; text: string };
  * vibration learns it here). It takes no presses and no focus; its status region stays mounted with the header, so screen
  * readers announce it politely. It is shown for CLUE_NOTICE_MS, long enough to read beside the line being read (the clue
  * stays readable in 手がかり帳), and it never lies over another notice: while `hold` (a 写真の札, a line's cards (旅の図鑑, 旅のことば), an item's
- * card, the session's word, a quiet line) it waits, and shows again in full once the hold ends. `onDone` drops it from the queue.
+ * card, the session's word, a quiet line) it waits, and shows again in full once the hold ends. `onDone` drops it from the queue
+ * (the notices' store, notice-store.ts).
  */
 export function ClueRecordedNotice({ notice, hold, onDone }: { notice: ClueNoticeWord | null; hold: boolean; onDone: (key: number) => void }) {
   const shown = hold ? null : notice;

@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // スフォルツェスコ城の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
-// 観光案内、通常戦と道中交流（バトルの後の「弦を一本、余らせて」）。
+// 観光案内、通常戦と出会いの場面（バトルの後の「弦を一本、余らせて」）。
 
 ::: observation milano_castello_sforzesco
 name: Sforza Castle
@@ -199,7 +199,7 @@ You can make that part look like me, you know.
 Each time her father smiled, the girl made the clay eyebrows look sterner. {heroine_name} quietly walked past the two of them.
 -> END
 
-// 道中交流「弦を一本、余らせて」（knot の名前 mi_milano_castello_pick が交流のID）。
+// 出会いの場面「弦を一本、余らせて」（knot の名前 mi_milano_castello_pick が場面のID）。
 // スフォルツェスコ城の訪問の本筋の後（# priority: +1）：城のバトルの結果を閉じた後。条件はない（城にはデートがないので「また今度」もない）。
 // 青いピック（ドゥオモの「切れた三本目」でもらう）を持っていれば、ティノに渡すか、持っておく（どちらも完了）。
 // 持っていなければ、聴く・尋ねる・通り過ぎる（どれも完了し、フラグ mi_milano_tino_needs_pick を立てる。後でピックをもらったら、フィナーレの前のダルセナで渡せる）。

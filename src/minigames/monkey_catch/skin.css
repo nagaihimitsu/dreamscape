@@ -18,8 +18,6 @@
   --monkey-catch-bottle-ground: #e3f3ea;
   --monkey-catch-bottle-ground-2: #8fc6ad;
   --monkey-catch-bottle-ground-3: #b98a55;
-  --monkey-catch-glasses-edge: #141416;
-  --monkey-catch-glasses-ground: #2c2e33;
   --monkey-catch-ledge-ground: #efb48e;
   --monkey-catch-ledge-ground-2: #c0663f;
   --monkey-catch-ledge-ground-3: #8f4128;
@@ -169,26 +167,6 @@
   background: linear-gradient(to bottom, var(--monkey-catch-bottle-ground-3) 0 60%, var(--monkey-catch-bottle-ground) 60%);
   transform: translateX(-50%);
 }
-/* The sunglasses: two dark lenses with a glint, the bridge between them. */
-.mg-monkey-catch-glasses { position: relative; display: flex; gap: var(--ds-space-2); margin-bottom: var(--ds-space-3); }
-.mg-monkey-catch-glasses > span {
-  width: 23px;
-  height: 17px;
-  border: var(--ds-edge-thick) solid var(--monkey-catch-glasses-edge);
-  border-radius: var(--ds-radius-control) var(--ds-radius-control) var(--ds-radius-control) var(--ds-radius-control);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--ds-light) 60%, transparent) 0 22%, var(--monkey-catch-glasses-ground) 22% 100%);
-}
-.mg-monkey-catch-glasses::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: var(--ds-space-1);
-  width: 10px;
-  height: 3px;
-  border-radius: var(--ds-radius-pill);
-  background: var(--monkey-catch-glasses-edge);
-  transform: translateX(-50%);
-}
 
 /* Round 3: the carved ledge half way down the wall (the thing clips it and comes on later), and the peanut shells the
    monkey drops (small, dull brown: not hers). The ledge has a lit top edge and a shadow under it, over a photo too. */
@@ -208,9 +186,8 @@
   pointer-events: none;
 }
 .mg-monkey-catch-shell { position: absolute; z-index: 5; left: 58%; top: 25%; width: 34px; height: 22px; opacity: 0; pointer-events: none; }
-/* The use's falling thing (art.bottle, art.glasses), its shell (art.shell) and ledge (art.ledge). */
+/* The use's falling thing (art.bottle), its shell (art.shell) and ledge (art.ledge). */
 .mg-monkey-catch-thing-picture { display: block; height: 46px; width: auto; }
-.mg-monkey-catch-thing-picture[data-thing="glasses"] { height: auto; width: 50px; margin-bottom: var(--ds-space-3); }
 .mg-monkey-catch-shell > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .mg-monkey-catch-ledge[data-art] { height: auto; border-radius: 0; background: none; box-shadow: none; }
 .mg-monkey-catch-ledge[data-art] > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 6px color-mix(in srgb, var(--ds-shade) 50%, transparent)); }

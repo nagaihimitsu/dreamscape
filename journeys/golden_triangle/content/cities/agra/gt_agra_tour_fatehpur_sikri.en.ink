@@ -1,7 +1,7 @@
 INCLUDE modules.ink
 -> DONE
 
-// ファテープル・シークリー日帰りツアー（tours/gt_agra_tour_fatehpur_sikri.json）の場面。15場面。
+// ファテープル・シークリー日帰りツアー（agra.data.json の tours の gt_agra_tour_fatehpur_sikri）の場面。15場面。
 // 札：# scene・# at: tour <ツアー> <行程>・# priority:（負の数は移動の前で、小さい順。区間の語り → 車の中の交流。正の数は着いた後）。書き方は authoring/CONTENT_GUIDE.md の「ツアー」。
 // 販売ごとに「誰と行くか」が変わる（2026-11-26のユーザー判断）。販売で中を分ける所は cond("tour gt_agra_tour_fatehpur_sikri by <販売>")、頭の札は # when: に書く。
 //   宿のフロント（hotel_desk）：ガイドつき。ガイドのルクサーナ（アンワルの弟子。シークリーに住む）と着いた所で合流する。車の中はヴィノードと二人。

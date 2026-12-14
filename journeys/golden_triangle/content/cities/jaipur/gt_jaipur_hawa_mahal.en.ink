@@ -293,7 +293,6 @@ Give it to the hotel kitchen. Tomorrow morning it'll come back on your plate.
 # background: gt_bg_jaipur_hawa_mahal
 # ambience: gt_amb_street_traffic
 # speaker: narrator
-# leave: enemy
 On the last day of the trip, the two of you went up the Hawa Mahal in the daytime and checked the road the procession would pass from the windows. Then the sun set.
 # background: gt_bg_jaipur_hawa_mahal_night
 # tint: off

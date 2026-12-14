@@ -364,7 +364,7 @@ describe("random walk through the game functions", () => {
 
   it.each(seeds.map((seed) => ({ seed, label: startOf(seed, 0).label })))("seed $seed (from 「$label」): every step is valid and saved, and the player is never stuck before the end", ({ seed }) => {
     walk(seed, steps);
-  }, 120_000);
+  });
 
   // Runs after the seeds' walks (tests of a file run in order). Deterministic for the content built.
   it.runIf(fixedRun)("the fixed run leaves every start's city and clears every city of every available journey and reads its epilogue", () => {

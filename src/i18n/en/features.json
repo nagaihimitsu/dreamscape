@@ -55,7 +55,6 @@
   "観察済み": "Seen",
   "手がかり帳に{count}件を記録しました。": "{count} clues saved to the clue book.",
   "手がかり帳に「{title}」を記録しました。": "Saved “{title}” to the clue book.",
-  "続きを読む": "Read on",
   "まだ覚えた言葉はありません。": "No words learned yet.",
   "出典": "Sources",
   "この旅の言葉": "Words from this journey",
@@ -84,12 +83,8 @@
   "不正解": "Not quite",
   "正解": "Correct",
   "3択": "3 options",
-  "「{text}」を答える": "Answer “{text}”",
   "クイズ": "Quiz",
   "正しい答え：": "Correct answer: ",
   "第{number}問 / 全{total}問": "Question {number} of {total}",
-  "{name}の耳打ち": "{name}’s whisper",
-  "デートの会話": "Date talk",
-  "デートを終える": "End the date",
-  "この時間を終える": "End this time together"
+  "{name}の耳打ち": "{name}’s whisper"
 }

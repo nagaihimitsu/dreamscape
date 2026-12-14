@@ -243,7 +243,7 @@ The monkeys in a town called Vrindavan are famous. They steal glasses and trade 
 // おまかせは fumbled：雨の場面（アルバムの写真 a39）へ進む（クリケットのおまかせも、写真のある結末へ進むのと同じ考え）。
 === gt_agra_akbar_tomb_monkey_catch_attar ===
 # speaker: narrator
-# minigame: monkey_catch auto fumbled art.wall gt_img_agra_akbar_tomb_gate art.monkey gt_mg_monkey_hold art.monkey_open gt_mg_monkey_open art.monkey_laugh gt_mg_monkey_laugh art.monkey_peer gt_mg_monkey_peer art.ledge gt_mg_monkey_ledge art.bottle gt_mg_monkey_bottle art.glasses gt_mg_monkey_glasses art.shell gt_mg_monkey_shell art.hand_left gt_mg_paw_cup_left art.hand_right gt_mg_paw_cup_right
+# minigame: monkey_catch auto fumbled art.wall gt_img_agra_akbar_tomb_gate art.monkey gt_mg_monkey_hold art.monkey_open gt_mg_monkey_open art.monkey_laugh gt_mg_monkey_laugh art.monkey_peer gt_mg_monkey_peer art.ledge gt_mg_monkey_ledge art.bottle gt_mg_monkey_bottle art.shell gt_mg_monkey_shell art.hand_left gt_mg_paw_cup_left art.hand_right gt_mg_paw_cup_right
 The small bottle fell from the wall... or almost did, then went back into the monkey's hand. It was teasing you. Your hands went out before you could think.
 * [Catch the falling bottle with both hands # option: caught]
     # speaker: narrator

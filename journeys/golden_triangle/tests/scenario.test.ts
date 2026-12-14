@@ -194,7 +194,7 @@ describe("authored Golden Triangle journey", () => {
     expect(state.counts?.dates).toBe(18);
     expect(state.memories).toHaveLength(18);
       expect(getNextCity(state)).toBeUndefined();
-  }, 120_000);
+  });
 });
 
 
@@ -276,4 +276,4 @@ it("finishes the three-city story without any date or optional memory, in altern
   expect(state.doneSceneIds.filter((id) => allDates.includes(id))).toEqual([]);
   expect(state.counts?.dates).toBeUndefined();
   expect(state.memories).toEqual([]);
-}, 120_000);
+});

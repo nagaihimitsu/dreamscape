@@ -14,7 +14,7 @@ import { withNames } from "../romance/names";
 import { placeDisplayName } from "./travel-labels";
 import { t } from "../../i18n";
 
-// What the SNS's screens read (2026-11-26 user decisions; authoring/SNS_PLAN.md 「画面」): pure readers of the save's SNS
+// What the SNS's screens read (2026-11-26 user decisions; authoring/SNS_GUIDE.md 「画面」): pure readers of the save's SNS
 // record (src/domain/sns.ts) and the content, the names set filled in. The timeline (snsTimeline), the people met
 // (snsMetPeople), a person's page (snsPersonPage), the heroine's page (snsHeroinePage) and what came on a night
 // (snsNightArrivals). What is new to the player (the dots) is the screen's own memory of the tab: each post and comment

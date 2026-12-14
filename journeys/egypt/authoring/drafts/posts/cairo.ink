@@ -1,5 +1,5 @@
 // 【下書き】エジプト編・カイロの SNS の投稿（2026-11-29 に書き、2026-12-07 の作り直し「上り舟と下り舟」の今の台本に合わせて書き直した）。
-// 書き方は authoring/SNS_PLAN.md の「札（書き方）」「文の書き方」と、インド編 journeys/golden_triangle/content/cities/delhi/posts.ink。
+// 書き方は authoring/SNS_GUIDE.md の「札（書き方）」「文の書き方」と、インド編 journeys/golden_triangle/content/cities/delhi/posts.ink。
 // ★ ゲームでの置き場所は journeys/egypt/content/cities/cairo/posts.ink（インド編と同じく、都市のフォルダの posts.ink）。
 //   前の下書きに書いてあった content/stories/posts/ は、今は使わない。
 // ★ まだ置けない（置くと content:build が止まる）。置く前にそろえるもの：
@@ -24,7 +24,7 @@
 // - 立ち絵のある47人は全員 SNS に出す（2026-12-13 のユーザーの依頼「登場人物すべてのSNSですよ インド編のように」。ファイルの終わりの「全員の SNS」）。
 //   サイード（パン屋）は、前の下書きでは出さない案だったが、全員に入れた（口数の少ない人なので、文もコメントも短い）。
 //   立ち絵のない3人（アマルの祖母・パピルスの店の店主・デイル・エル＝メディーナの役者たち）は出せない。
-//   アマルの祖母は「電話の向こうの声」なので、SNS_PLAN の「SNSに出さない印」の人にする案（ユーザーが決める）。前の下書きの祖母のコメントは、彼女のコメントに替えた。
+//   アマルの祖母は「電話の向こうの声」なので、SNS_GUIDE の「SNSに出さない印」の人にする案（ユーザーが決める）。前の下書きの祖母のコメントは、彼女のコメントに替えた。
 // - 条件は、今の台本で立つフラグ・場面・クイズ・出来事だけ。届くかは夜にだけ調べるので、time day は書かない。本筋に要る情報は SNS だけに置かない。
 //   2026-12-13 に、なくなった条件（episode・date・battle・epilogue・city）を今の書き方に直した（docs/17_ONE_SCENE.md）：
 //   episode X → done X_battle、date X・battle X → done X、epilogue cairo → done eg_cairo_epilogue、city luxor → seen eg_luxor_arrival（ルクソールに着いた）。
@@ -526,7 +526,7 @@ INCLUDE modules.ink
 
 // ################################################################################################
 // 全員の SNS（2026-12-13。ユーザーの依頼「登場人物すべてのSNSですよ インド編のように」）
-// インド編の方針（authoring/SNS_PLAN.md「インド編：全員の SNS の方針」）で、立ち絵のある人を全員 SNS に出す：
+// インド編の方針（authoring/SNS_GUIDE.md「インド編：全員の SNS の方針」）で、立ち絵のある人を全員 SNS に出す：
 //   - 自己紹介は全員（people-sns.json）。
 //   - 旅の間に届く「出会った人の投稿」（1投稿・新しい写真1枚）：クイズの相手・2つ以上の場面に出る人・都市をまたぐ人。
 //     上の「出会った人の投稿」にもうある人には足していない。
@@ -539,7 +539,7 @@ INCLUDE modules.ink
 // 組A：カイロの本筋の人たち（ハーゼム・ラシード・サイード・サラーハ・ムーサ・アドリー・支配人・サミール）
 // ============================================================
 // 【下書き】エジプト編・組A（カイロの本筋の人たち）の SNS（2026-12-13）。
-// 形は authoring/SNS_PLAN.md の「札（書き方）」「インド編：全員の SNS の方針」「過去の投稿（# past:）」と、
+// 形は authoring/SNS_GUIDE.md の「札（書き方）」「インド編：全員の SNS の方針」「過去の投稿（# past:）」と、
 // インド編 journeys/golden_triangle/content/cities/delhi/posts.ink の終わりの過去の投稿。
 //
 // 人ごとの数（旅の間の投稿／過去の投稿／新しい写真）：
@@ -1032,7 +1032,7 @@ INCLUDE modules.ink
 // ============================================================
 // 【下書き】エジプト編・SNS の組 B（カイロの博物館・駅・モスク・公園の人たち）。2026-12-13。
 // 置き場所は journeys/egypt/content/cities/cairo/posts.ink（今の下書き drafts/posts/cairo.ink の「出会った人の投稿」の後に足す）。
-// 書き方は authoring/SNS_PLAN.md の「札（書き方）」「文の書き方」「インド編：全員の SNS の方針」「過去の投稿（# past:）」。
+// 書き方は authoring/SNS_GUIDE.md の「札（書き方）」「文の書き方」「インド編：全員の SNS の方針」「過去の投稿（# past:）」。
 // 人ごとの数（旅の間の投稿／過去の投稿。かっこの中は新しい写真の枚数）：
 //   ペトラ（eg_petra）            旅の間 1（1枚）／過去 4（4枚）
 //   ムスタファ（eg_mustafa）      旅の間 1（1枚）／過去 4（4枚）
@@ -1537,7 +1537,7 @@ INCLUDE modules.ink
 // 組C：通り・城塞・サッカラ・ダハシュール・コプト地区の人たち（ハナーン・仕立て屋・サルマ・サルマの祖父・城塞の警備の老人・カルカデ売り・Tシャツの男と女の子・ハーテム・アシュラフ・ターレク・デミアナ）
 // ============================================================
 // 【下書き】エジプト編・SNS の投稿（組 C：カイロの通り・城塞・サッカラ・ダハシュール・コプト地区の人たち。2026-12-13）。
-// 書き方は authoring/SNS_PLAN.md の「札（書き方）」「文の書き方」「インド編：全員の SNS の方針」「過去の投稿（# past:）」と、
+// 書き方は authoring/SNS_GUIDE.md の「札（書き方）」「文の書き方」「インド編：全員の SNS の方針」「過去の投稿（# past:）」と、
 // インド編 journeys/golden_triangle/content/cities/delhi/posts.ink。ゲームでの置き場所は journeys/egypt/content/cities/cairo/posts.ink。
 // 組の人と数（写真はどれも新しい絵 eg_sns_*。Krea 2 の英文は C_krea2.txt）：
 //   ハナーン（eg_hanan）                     旅の間 1投稿・1枚／過去 2投稿・3枚
@@ -2015,7 +2015,7 @@ INCLUDE modules.ink
 // 組D：ハーン・ハリーリ・イスラーム地区・パピルスの店・ナイルの舟の人たち（カリーム・隣の卓の客（アフワの常連）・ランタン屋・アマル・シャイマー・アッバース・ヤーシーン）
 // ============================================================
 // 【下書き】エジプト編・D組（カイロのハーン・ハリーリ・イスラーム地区・パピルスの店・ナイルの舟の人たち）の SNS の投稿（2026-12-13）。
-// 書き方は authoring/SNS_PLAN.md の「札」「文の書き方」「過去の投稿（# past:）」と、インド編 journeys/golden_triangle/content/cities/delhi/posts.ink の過去の投稿。
+// 書き方は authoring/SNS_GUIDE.md の「札」「文の書き方」「過去の投稿（# past:）」と、インド編 journeys/golden_triangle/content/cities/delhi/posts.ink の過去の投稿。
 // 置き場所は journeys/egypt/content/cities/cairo/posts.ink（今の下書き journeys/egypt/authoring/drafts/posts/cairo.ink と一緒にまとめる）。
 //
 // 人ごとの数（旅の間の投稿／過去の投稿の数・写真の数）：

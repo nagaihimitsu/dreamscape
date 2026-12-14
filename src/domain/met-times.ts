@@ -3,7 +3,7 @@ import type { GameState } from "./game-state-schema";
 import { stableContentId } from "./stable-id";
 
 // When and where each person was first met (2026-11-26 user decision, for the SNS's person pages and the faces of its days;
-// authoring/SNS_PLAN.md 「先に片付けること」): an optional field of save v23 (the version not raised). The action that first
+// authoring/SNS_GUIDE.md 「先に片付けること」): an optional field of save v23 (the version not raised). The action that first
 // lists a person among the people met (met-people.ts metPeople) records the city, its day, the minute of the game clock and
 // the place the party is at, in the order met. A save written before it has no time for the people it had met; they stay
 // without one (never the time of a later action). Debug plays in its own memory storage, so nothing it records reaches the

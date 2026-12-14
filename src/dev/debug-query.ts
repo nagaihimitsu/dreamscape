@@ -1,61 +1,62 @@
 /**
  * Debug launch URLs (the development server, or a production build with Debug mode on: src/main.tsx):
- * `?debug&city=…&scene=…&target=…` opens a scene directly. Pure and free of game content, so tests (also Playwright on
- * Node) can build and read the URLs; the scene itself is resolved and checked
- * against the content by resolveDebugLaunch in debug-state.ts.
+ * `?debug&scene=<scene ID>&…` opens a scene directly, `?debug&city=…&place=…` free time at a place, and `?debug&city=…` alone
+ * free time at the city's hotel (a prototype city: its map and transport). Pure and free of game content, so tests (also
+ * Playwright on Node) can build and read the URLs; the scene itself is resolved and checked against the content by
+ * resolveDebugLaunch in debug-state.ts.
  * The format is for development and may change without compatibility.
  */
 
-export const debugScenes = ["tourism", "battle", "encounter", "date", "epilogue", "occasion", "tour", "free", "hotel"] as const;
-export type DebugScene = (typeof debugScenes)[number];
-export const debugSceneLabels: Record<DebugScene, string> = {
-  tourism: "観光・場所", battle: "クイズ", encounter: "人物との交流", date: "デート", epilogue: "エピローグ", occasion: "観光地の時点（場面から始める）",
-  tour: "ツアー", free: "街歩き（地図）", hotel: "宿の場面（休む）",
-};
 export type DebugDataMode = "real" | "fixture";
 
-/** What Debug opens: a scene of a city, its progress, relationship and the saved reaction ticket. */
+/**
+ * What Debug opens (2026-12-13, the owner's decision 「場面のidで始める作りに変える」; docs/17: a scene has no kind): a scene by its ID
+ * (the Ink knot), started the way play starts it (debug-state.ts debugSceneRoute), or, with no scene, free time (the map) at a
+ * place of the city; the progress it starts from, the relationship and the saved reaction ticket.
+ */
 export type DebugSettings = {
   cityId?: string;
-  scene: DebugScene;
-  id: string;
+  /** The scene's ID; left out, free time at `place`. */
+  scene?: string;
+  /** Free time's place (no `scene`); left out, the hotel. */
+  place?: string;
   progress: "initial" | "completed";
   affection: number;
   trust: number;
   spark: number;
   roll: "positive" | "negative";
-  /** 「場面から始める」 (scene=occasion; the unified event design 4.8): the scene to stop at, and the scenes played first. */
-  from?: string;
-  prep?: string[];
-  /** A tour (scene=tour; tour stage 2a): the event step to open (its morning played to there); without it, the tour booked. */
-  step?: string;
   /**
-   * A date (scene=date; a scene the map starts, docs/17 stage 4b): items Debug's state holds that the date starts without, for the branch of a player who never got
-   * them (a story that asks `cond("item <id> held")`; Debug's 「ミニゲームの見本」 links a use there).
+   * Scenes of the city at a landmark's moment (`# at: observe`, `place`, `scene <landmark scene>`) played first with their first
+   * choices, each at its own moment, for the items the scene needs (the item design §2.7; any scene).
+   */
+  prep?: string[];
+  /**
+   * Items Debug's state holds that the scene starts without, for the branch of a player who never got them (a story that asks
+   * `cond("item <id> held")`; Debug's 「ミニゲームの見本」 links a use there; any scene).
    */
   without?: string[];
   /**
-   * A date (scene=date): a 話 of the city its story asks about (`cond("done <scene>")`; debug-edits.ts debugStories), not yet
-   * done. The date opens from the city's start with the city's other 話 played one by one until it can start (Lodhi Garden
-   * before Humayun's Tomb); `progress` is not read.
+   * A 話 of the city the scene's story asks about (`cond("done <scene>")`; debug-edits.ts debugStories), not yet done. The scene
+   * opens from the city's start with the city's other 話 played one by one until it can start (Lodhi Garden before Humayun's
+   * Tomb); `progress` is not read (any scene).
    */
   before?: string;
   /**
    * The day of the stay in the city (travel.day, 1 = the arrival day) and the time (minutes since midnight): free time's clock
-   * (scene=free; 2026-11-15 user request), or the clock any other scene starts at (2026-11-16: a date's `cond("time night")`
-   * branch, a hotel's rest at night); either left out keeps the progress's own (debug-edits.ts withDebugClock).
+   * (2026-11-15 user request), or the clock a scene starts at (2026-11-16: a scene's `cond("time night")` branch, a hotel's rest
+   * at night); either left out keeps the progress's own (debug-edits.ts withDebugClock).
    */
   day?: number;
   time?: number;
-  /** Story flags of the city's journey (progression/story.json) the scene's state has as obtained, besides its progress's own (any scene). */
+  /** Story flags of the city's journey (progression/story.json) the scene's state has as obtained, besides its progress's own. */
   flags?: string[];
   /**
    * Clues of the city's journey that a scene gives in conversation (`# clue:`, `# on_done: clue`; 2026-11-18) the scene's state has
-   * found, besides its progress's own (any scene; debug-edits.ts debugClueGroups). A clue an observation finds is found there.
+   * found, besides its progress's own (debug-edits.ts debugClueGroups). A clue an observation finds is found there.
    */
   clues?: string[];
   /**
-   * People of the city's journey (debug-edits.ts debugPersonGroups: a person's ID) the scene's state has met, besides its progress's own (any scene; 2026-11-27 user request): 旅の記録・SNS's
+   * People of the city's journey (debug-edits.ts debugPersonGroups: a person's ID) the scene's state has met, besides its progress's own (2026-11-27 user request): 旅の記録・SNS's
    * 「出会った人」 and the condition `met` read them (GameState.debugMetIds), first met as the scene opens.
    */
   met?: string[];
@@ -66,8 +67,8 @@ export type DebugSettings = {
    */
   stories?: string[];
   /**
-   * 恋の段階 (GameState.romanceStage; 2026-11-16 user request) the scene's state starts at (any scene); left out keeps the
-   * progress's own. Debug only: set as chosen, higher or lower (debug-edits.ts withDebugStage).
+   * 恋の段階 (GameState.romanceStage; 2026-11-16 user request) the scene's state starts at; left out keeps the progress's own.
+   * Debug only: set as chosen, higher or lower (debug-edits.ts withDebugStage).
    */
   stage?: DebugRomanceStage;
 };
@@ -100,20 +101,21 @@ export const debugValueRanges = {
   affection: [-20, 20], trust: [-20, 20], spark: [-20, 20],
 } as const satisfies Record<"affection" | "trust" | "spark", readonly [number, number]>;
 
-/** A launch URL's values; omitted ones take the scene picker's defaults. `map` shows a prototype city's map. */
+/**
+ * A launch URL's values; omitted ones take the scene picker's defaults (the city: the scene's own; the progress: the scene's own,
+ * debug-state.ts debugDefaultProgress). Neither `scene` nor `place`: free time at the hotel, or a prototype city's map.
+ */
 export interface DebugQuery {
   dataMode: DebugDataMode;
   cityId?: string;
-  scene: DebugScene | "map";
-  target?: string;
+  scene?: string;
+  place?: string;
   progress?: DebugSettings["progress"];
   affection?: number;
   trust?: number;
   spark?: number;
   roll?: DebugSettings["roll"];
-  from?: string;
   prep?: string[];
-  step?: string;
   without?: string[];
   before?: string;
   day?: number;
@@ -139,12 +141,11 @@ export type ParsedDebugQuery =
 type NumberKey = keyof typeof debugValueRanges;
 const choices = {
   data: ["real", "fixture"],
-  scene: [...debugScenes, "map"],
   progress: ["completed", "initial"],
   roll: ["positive", "negative"],
 } as const;
 /** URL items in the order a copied URL lists them. */
-export const debugQueryKeys = ["data", "city", "scene", "target", "progress", "affection", "trust", "spark", "stage", "roll", "from", "prep", "step", "without",
+export const debugQueryKeys = ["data", "city", "scene", "place", "progress", "affection", "trust", "spark", "stage", "roll", "prep", "without",
   "before", "day", "time", "stories", "flags", "clues", "met", "shot"] as const;
 type QueryKey = (typeof debugQueryKeys)[number];
 const idPattern = /^[a-z][a-z0-9_]*$/;
@@ -178,7 +179,7 @@ function parseValue(key: QueryKey, value: string): string | number {
       throw new Error(`「day=${value}」は使えません。day には ${debugDayRange[0]}〜${debugDayRange[1]} の整数（滞在の何日目か）を書きます。`);
     return number;
   }
-  if (key === "city" || key === "target" || key === "from" || key === "step" || key === "before") {
+  if (key === "city" || key === "scene" || key === "place" || key === "before") {
     if (!idPattern.test(value)) throw new Error(`「${key}=${value}」はIDの形ではありません（小文字の英字で始まり、小文字の英数字と _ だけ）。`);
     return value;
   }
@@ -207,18 +208,17 @@ export function parseDebugQuery(search: string): ParsedDebugQuery {
       if (value === "") throw new Error(`URLの項目「${key}」に値がありません。`);
       values[key as QueryKey] = parseValue(key as QueryKey, value);
     }
-    if (values.scene === undefined)
-      throw new Error("場面（scene）がありません。scene=battle のように場面を指定するか、?debug だけで場面の確認を開いてください。");
-    const query: DebugQuery = { dataMode: (values.data as DebugDataMode | undefined) ?? "real", scene: values.scene as DebugQuery["scene"] };
+    if (values.scene !== undefined && values.place !== undefined)
+      throw new Error("scene と place は一緒に使えません。scene は場面を、place は街歩き（地図）を始める地点を開きます。");
+    const query: DebugQuery = { dataMode: (values.data as DebugDataMode | undefined) ?? "real" };
     if (values.city !== undefined) query.cityId = values.city as string;
-    if (values.target !== undefined) query.target = values.target as string;
+    if (values.scene !== undefined) query.scene = values.scene as string;
+    if (values.place !== undefined) query.place = values.place as string;
     if (values.progress !== undefined) query.progress = values.progress as DebugSettings["progress"];
     for (const key of Object.keys(debugValueRanges) as NumberKey[])
       if (values[key] !== undefined) query[key] = values[key] as number;
     if (values.roll !== undefined) query.roll = values.roll as DebugSettings["roll"];
-    if (values.from !== undefined) query.from = values.from as string;
     if (values.prep !== undefined) query.prep = (values.prep as string).split(",");
-    if (values.step !== undefined) query.step = values.step as string;
     if (values.without !== undefined) query.without = (values.without as string).split(",");
     if (values.before !== undefined) query.before = values.before as string;
     if (values.day !== undefined) query.day = values.day as number;
@@ -229,13 +229,8 @@ export function parseDebugQuery(search: string): ParsedDebugQuery {
     if (values.met !== undefined) query.met = (values.met as string).split(",");
     if (values.stage !== undefined) query.stage = values.stage as DebugRomanceStage;
     if (values.shot !== undefined) query.shot = true;
-    if ((query.from || query.prep) && query.scene !== "occasion") throw new Error("from と prep は scene=occasion（場面から始める）で使います。");
-    if (query.step && query.scene !== "tour") throw new Error("step は scene=tour（ツアー）で使います。");
-    if ((query.without || query.before) && query.scene !== "date") throw new Error("without と before は scene=date（デート）で使います。");
-    // The map check shows a prototype city's data, without a game state or Debug's marks.
-    const sceneOnly = (["day", "time", "stories", "flags", "clues", "met", "stage", "shot"] as const).filter((key) => values[key] !== undefined);
-    if (sceneOnly.length && query.scene === "map")
-      throw new Error(`${sceneOnly.join(" と ")} は scene=map（地図・交通の確認）では使えません。物語のある場面で使います。`);
+    if ((query.prep || query.without || query.before) && !query.scene)
+      throw new Error("prep・without・before は場面（scene）を開くときに使います。");
     return { kind: "launch", query };
   } catch (error) {
     return { kind: "error", message: error instanceof Error ? error.message : String(error) };
@@ -245,10 +240,9 @@ export function parseDebugQuery(search: string): ParsedDebugQuery {
 /** The search part of a launch URL (`?debug&…`), items in a fixed order; `data` only for the fixture data. */
 export function debugQueryString(query: DebugQuery): string {
   const values: Record<QueryKey, string | number | undefined> = {
-    data: query.dataMode === "fixture" ? "fixture" : undefined, city: query.cityId, scene: query.scene,
-    target: query.target, progress: query.progress, affection: query.affection,
-    trust: query.trust, spark: query.spark, stage: query.stage, roll: query.roll, from: query.from, prep: query.prep?.join(","), step: query.step,
-    without: query.without?.join(","), before: query.before, day: query.day,
+    data: query.dataMode === "fixture" ? "fixture" : undefined, city: query.cityId, scene: query.scene, place: query.place,
+    progress: query.progress, affection: query.affection, trust: query.trust, spark: query.spark, stage: query.stage, roll: query.roll,
+    prep: query.prep?.join(","), without: query.without?.join(","), before: query.before, day: query.day,
     time: query.time === undefined ? undefined : clockText(query.time), stories: query.stories?.join(","), flags: query.flags?.join(","), clues: query.clues?.join(","),
     met: query.met?.join(","), shot: query.shot ? 1 : undefined,
   };
@@ -259,9 +253,9 @@ export function debugQueryString(query: DebugQuery): string {
 
 /** Every item of the settings, so the URL opens the same scene even if a default changes later. */
 export function settingsQuery(dataMode: DebugDataMode, settings: DebugSettings): DebugQuery {
-  return { dataMode, cityId: settings.cityId, scene: settings.scene, target: settings.id || undefined, progress: settings.progress,
-    affection: settings.affection, trust: settings.trust, spark: settings.spark, roll: settings.roll,
-    ...(settings.from ? { from: settings.from } : {}), ...(settings.prep?.length ? { prep: settings.prep } : {}), ...(settings.step ? { step: settings.step } : {}),
+  return { dataMode, cityId: settings.cityId, ...(settings.scene ? { scene: settings.scene } : {}), ...(settings.place ? { place: settings.place } : {}),
+    progress: settings.progress, affection: settings.affection, trust: settings.trust, spark: settings.spark, roll: settings.roll,
+    ...(settings.prep?.length ? { prep: settings.prep } : {}),
     ...(settings.without?.length ? { without: settings.without } : {}), ...(settings.before ? { before: settings.before } : {}),
     ...(settings.day !== undefined ? { day: settings.day } : {}), ...(settings.time !== undefined ? { time: settings.time } : {}),
     ...(settings.stories?.length ? { stories: settings.stories } : {}),
