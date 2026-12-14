@@ -13596,7 +13596,7 @@
       {
         "id": "eg_cairo_date_azhar_park",
         "placeId": "cairo_azhar_park",
-        "titleJa": "がれきに一本",
+        "titleJa": "曲がり角の門番",
         "activityMinutes": 60,
         "admissionCost": 200,
         "endWindows": [
@@ -24109,17 +24109,49 @@
               "publisher": "Wikipedia",
               "title": "Al-Azhar Park",
               "url": "https://en.wikipedia.org/wiki/Al-Azhar_Park",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "何百年もがれきを捨てた丘（ダラーサ）を、アーガー・ハーン文化財団が公園にし、2005年に開園した。工事の途中で、ごみの山の下からアイユーブ朝の城壁が現れた。"
+              "claimJa": "公園の地（ダラーサの丘）は長く町のがれきの捨て場で、20世紀の終わりには深い所で40mに積もっていた。百万立方メートルを超える埋め土を取り除き、アーガー・ハーン文化財団が公園にして2005年に開いた。"
             },
             {
               "publisher": "Wikipedia",
               "title": "Al-Azhar Park",
               "url": "https://en.wikipedia.org/wiki/Al-Azhar_Park",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "公園の費用3千万ドル超はアーガー・ハーン4世の寄付。アーガー・ハーンは、カイロを都にしたファーティマ朝のカリフの子孫にあたるとされる。"
+              "claimJa": "掘る工事の途中で、ごみの山の下から、深さ15m・長さ1.5kmにわたるアイユーブ朝の城壁と塔が現れた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Park",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Park",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "費用3千万ドル超はアーガー・ハーン4世からカイロへの寄付。アーガー・ハーン4世は、カイロのファーティマ朝のカリフたちの子孫にあたる。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Bab al-Barqiyya",
+              "url": "https://en.wikipedia.org/wiki/Bab_al-Barqiyya",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "1176年から13世紀初めのあいだに建ったアイユーブ朝の門。城壁と門は使われなくなり、町のがれきの山の下に消えたが、ほとんど元の形のまま残り、1998年に公園の工事で掘り出された。名はバルキーヤ門とされるが、マクリーズィーが「新しい門（バーブ・アル＝ジャディード）」と書いた門だった、という見方もある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Fortifications of Cairo",
+              "url": "https://en.wikipedia.org/wiki/Fortifications_of_Cairo",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "1998年に掘り出された東の門は、道が中で折れる入口（ベント・エントランス）と、堀に渡す橋を持つ守りの形をしている。歴史地区の東のごみの丘を、アーガー・ハーン文化財団が掘ってアズハル公園にした。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Khan el-Khalili",
+              "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "ジャハルカス・アル＝ハリーリはファーティマ朝のカリフたちの霊廟を壊して隊商宿を建て、王家の骨を町の東のごみの丘に投げ捨てたと伝えられる（reportedly）。"
             }
           ]
         },
