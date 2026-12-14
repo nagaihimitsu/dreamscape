@@ -1,12 +1,20 @@
 INCLUDE modules.ink
 -> DONE
 
-// オールド・カイロのコプト地区（吊り下げ教会）の場所のファイル（2026-11-30 に作り直した。REWRITE_20261130 4章：型 2「彼女のしくじり、謝る」＋ 8「嫌われて残る」）。
-// 観光案内・本筋（相手デミアナ）・地下鉄に初めて乗るときの会話。
-// - 言い伝え（モカッタムの山）は「言い伝えとして」語り、論破しない（設計 0章の4）。続き（カリフの改宗など）は使わない（調査 main P2 の注）。
-//   この場面では、言い伝えの結末を、彼女は聞けない。デミアナは彼女を下で待たせ、主人公にだけ結末を話す。
-// - 聖画を値段で語らない。ゲニザの見つかった年・点数・聖画の古さ・柱の数は台詞に使わない。
-// - 祈る人を笑いにしない。笑いは、金箔を追いかける冒頭だけに置く。
+// オールド・カイロのコプト地区（吊り下げ教会）の場所のファイル。観光案内・本筋（相手デミアナ）・工房の差しこみ・地下鉄に初めて乗るときの会話。
+// 2026-12-14に、観光案内と本筋を一から書き直した（案Bの書く順の19番目。前の「消した一枚」の、祈る人を撮って外で待たされる筋はやめた）。
+// 筋：彼女の息で、デミアナの金箔が一枚飛び、彼女の人さし指に貼りつく。「弁償します」に、デミアナは笑って
+//   「帰るまで、その金を落とさなかったら、帳消し」。場面のあいだじゅう、彼女は人さし指をかばって歩く。終わりに「まだ光ってる」で帳消し。
+// - クイズ1（要塞の門の塔）・クイズ2（ノアの方舟の天井）は残し、問いの前置きを書き直した。
+// - 天井を撮ろうと構えた携帯の画面に、祈るウンム・ミーナが入り、彼女は自分で携帯を下ろす。
+// - デミアナが父の口まねで言い伝え（モカッタムの山）を語り、彼女は「おとぎ——」を言い直す（「言い直した人は、はじめて」）。
+//   続きは、祈りを終えたウンム・ミーナが自分から話す（片目の男は皮なめしのシモン。毎朝、年寄りと病人に水を運んだ）。デミアナが訳す。
+//   言い伝えは言い伝えとして語り、論破しない。カリフのその後は使わない。
+// - ウンム・ミーナの問い「二人は、夫婦？」に、主人公が答える（噛み合い。どの答えでも、彼女は真っ赤になる）。
+// - クイズ3は、ゲニザの問いをやめ、コプト語の字の問い（ギリシャ文字に、古代エジプトの崩し字デモティックから取った字を足した）に替えた。
+//   「コプト」は「エジプト人」という意味の言葉から。生命の印アンクは、取っ手つきの十字に。古代とのつながりの話をここに置く。
+// - ウンム・ミーナは話すが、新しい人物の札は作らない（アラビア語で話し、デミアナが訳す。台詞は地の文の中に書く）。
+// 小話の出典は cairo.data.json（クイズは sources、会話は scenes/catalog.json の eg_cairo_main_coptic_cairo_battle）。
 
 ::: observation cairo_coptic_cairo
 name: オールド・カイロのコプト地区
@@ -38,7 +46,7 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 
 // ───── 観光案内。
 // クイズ1の答え（要塞の門の塔の上）を先に言わない。彼女の「上に答えがある気がする」は、クイズの後の
-// デミアナの「上じゃなくて、足の下」で返す。黒い服の女性（ウンム・ミーナ）は、本筋で祈っている人。
+// デミアナの「上じゃなくて、足の下」で返す。黒い服の女性は、ウンム・ミーナ。
 === eg_cairo_coptic_cairo_guide ===
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator
@@ -46,57 +54,28 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 # speaker: narrator
 くぐると、狭い中庭。その先に、鐘楼を二つ並べた白い正面が見える。
 # speaker: heroine
-# voice: eg_cairo_coptic_cairo_guide_001
 ここが、吊り下げ教会……
 # speaker: narrator
-# photo: eg_album_c326 # photo_caption: 見上げて、左右を見て、もう一度
 {heroine_name}は正面を見上げ、左右を見て、もう一度見上げた。
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_coptic_cairo_guide_002
-どこも吊り下がってないね。ちゃんと地面に建ってるように見えるけど
+……どこも、吊り下がってない。ちゃんと地面に建ってる
 # speaker: narrator
-入口へは、細い階段が一本、上へ続いている。
-# speaker: narrator
-上り口で、黒い服の年配の女性が胸の前で十字を切り、一段ずつ、ゆっくり上っていった。手に、細いろうそくを一本持っている。
-# speaker: narrator
-{heroine_name}は、声を落とした。
+入口へは、細い階段が一本、上へ続いている。上り口で、黒い服の年配の女性が胸の前で十字を切り、細いろうそくを一本持って、一段ずつ上っていった。
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_coptic_cairo_guide_003
-祈りに来る人の場所なんだね。……静かに行こう
+……祈りに来る人の階段なんだね。静かに行こう
 # speaker: narrator
 女性が上りきるのを待ってから、二人も一段目に足をかけた。
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_coptic_cairo_guide_004
 数えながら上ってもいい？　名前の謎、上に答えがある気がする
 ->->
 
 // ───── 本筋。
-// 場面の意図：
-// - 出会い：彼女の感嘆の息で、デミアナの金箔が一枚飛ぶ。彼女は階段を三段駆け下りて追いかけ、人さし指で受け止めてしまう
-//   （指に付いた金は、もう貼れない）。ここだけ笑い。指先の金は、場面の最後まで彼女の指に残る。
-// - クイズ1（要塞の門の塔）で打ち解け、デミアナは父に言われた用事（金の色を中の古い聖画と見比べる）で一緒に中へ入る。
-// - クイズ2（ノアの方舟の天井）で、彼女は見上げて口を開け、夢中で天井を撮りはじめる。その勢いのまま、デミアナが父の口まねで
-//   モカッタムの言い伝えを語っている最中に、ろうそくの前で祈るウンム・ミーナへ携帯を向けてしまう。日本の携帯の消せないシャッターの音。
-//   その直前、彼女は「おとぎ——」と言いかけて言い直し、デミアナに「言い直した人は、はじめて」と言われている（打ち解けた直後に、しくじる）。
-//   ウンム・ミーナは祈りの途中で帰る。言い伝えは「片目の男をお探し」の先で止まる。
-// - しくじり（型2）：彼女は最初に「顔は写ってない」と言い訳をしてしまい、「後ろ姿なら、いいの？」で気づく。写真を、ごみ箱からも消す。
-//   謝り方は具体的に（「きれいだと思ったら、祈ってる人だってことを忘れてました」）。
-// - 取り返せない所（型8）：追いかけて謝ることは止められる（謝られたら、あの人は許すしかなくなる）。明日の朝また来られるかは、
-//   約束できない。言い伝えの続きは、彼女には話してもらえない。
-// - しくじりの後、彼女はすぐ外で待たされる（GEM と同じ「手伝いを申し出る」拍は置かない。「息は横」はこの場面だけ）。
-// - クイズ3（ゲニザ）は、残った主人公に、デミアナがろうそくの前で自分から始める。こぼれたろうの粒を捨てずに拾いながら
-//   「書いた物を、捨てないでいるのも、信じることなのかもね」。説教は重ねない。
-// - 下の段で待つ彼女は、白い帆の舟を膝にのせている（2026-12-07 に絵はがきから替えた）。自分から階段を半分上り、写っていたデミアナの手の写真を
-//   「消したほうがいいですか」と聞く。「手だけなら、いい。顔は、だめ」。
-// - 結末の形：デミアナは主人公にだけシモンの話の結末を話し、「あの子に話すかどうかは、あなたが決めて」と言う。選択で、主人公が
-//   話す・話さない・ごまかす。どれでも、彼女はデミアナの声では聞けなかった（代償は消えない）。
-// - 謎として残すもの：ウンム・ミーナは毎朝、誰のために来るのか（息子さん、とだけ）。
 === eg_cairo_main_coptic_cairo_battle ===
 # scene
-# title: 消した一枚
+# title: 指先の金
 # on_done: count cairo_stories
 # person: eg_demiana
 # observe: cairo_coptic_cairo
@@ -105,59 +84,59 @@ description: 吊り下げ教会の名は、ローマの要塞バビロンの門�
 # speaker: narrator
 二十九段。最後の段で、{heroine_name}は振り返って、肩で一つ息をした。
 # speaker: narrator
-入口の脇の、日の当たる壁ぎわに、低い腰掛けが一つ。若い女性が膝に板をのせ、身をかがめている。
-# speaker: narrator
-# photo: eg_album_c328 # photo_caption: 地の半分だけ金色の聖画
-板に描かれた聖人の後ろで、地の半分だけが、金色に光っていた。
+入口の脇の、日の当たる壁ぎわに、低い腰掛けが一つ。若い女性が膝に板をのせ、身をかがめている。板に描かれた聖人の後ろで、地の半分だけが、金色に光っていた。
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_main_coptic_cairo_battle_014
 わあ……
 # speaker: narrator
 感嘆の息が、まっすぐ板にかかった。
 # speaker: narrator
-# photo: eg_album_c329 # photo_caption: 階段の下へ舞う金
 金の一枚が、ふわりと浮いた。日の光の中を、ひらひらと階段の下へ舞っていく。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
-# voice: eg_cairo_main_coptic_cairo_battle_015
 あっ、待って……！
 # speaker: narrator
 # se: footsteps_run
-{heroine_name}は両手を伸ばして金を追った。一段下り、二段下り、三段目で、指先がやっと追いついた。
-# speaker: narrator
-# photo: eg_album_c330 # photo_caption: 人さし指の腹に、ぺたり
-金は、人さし指の腹に、ぺたりと貼りついた。
+{heroine_name}は両手を伸ばして金を追った。一段下り、二段下り、三段目で、指先がやっと追いついた。金は、人さし指の腹に、ぺたりと貼りついた。
 # speaker: eg_demiana
 # unnamed
 ……動かないで
-# speaker: narrator
-若い女性は、板を膝にのせたまま言った。顔は上げない。
 # speaker: eg_demiana
 # unnamed
-指に付いた金は、もう貼れません。そのまま持っていって
+指に付いた金は、もう貼れないの
 # speaker: heroine
 # reaction: heroine,worried,sweat
-# voice: eg_cairo_main_coptic_cairo_battle_016
-ご、ごめんなさい。弁償します、あの……
+ご、ごめんなさい。弁償します、あの、おいくらで……
+# speaker: narrator
+若い女性は、顔を上げた。金色の指先と、真っ赤になった顔を、順番に見た。それから、吹きだした。
+# speaker: eg_demiana
+# unnamed
+金箔一枚を、弁償。……そんな人、はじめて
 # speaker: eg_demiana
 # introduce: eg_demiana
-いいの。息は、横に向けてください。金は、ため息でも飛ぶので
+デミアナです。下の路地の、聖画の店の娘。父が描いて、金はわたしが貼るの
 # speaker: eg_demiana
-デミアナです。下の路地の、聖画の店の娘。父が描いて、金はわたしが貼る。父が戻るまでに
+じゃあ、こうしましょう。帰るまで、その金を指から落とさなかったら、帳消し
+# speaker: heroine
+……落としたら？
+# speaker: eg_demiana
+父に、あなたを描いてもらう。聖人さまの横に、小さく。金箔を飛ばした人、って
+# speaker: heroine
+# reaction: heroine,surprised,sweat
+それは、困る……！
+# speaker: eg_demiana
+それと、息は、横に向けてね。金は、ため息でも飛ぶから
 # speaker: narrator
-# photo: eg_album_c331 # photo_caption: 金色の指先に、口の端
-デミアナが、ようやく顔を上げた。{heroine_name}の金色の指先を見て、口の端を少しだけ上げる。
+{heroine_name}は、人さし指を立てたまま、顔を横に向けて、こくこくうなずいた。
 # speaker: eg_demiana
 上ってきた人は、みんな最後の段で振り返るの。それから首をかしげる。吊り下がってないじゃない、って
 # speaker: heroine
 # emotion: shy
-# voice: eg_cairo_main_coptic_cairo_battle_005
 ……それ、さっき下で言いました
 
 ::: quiz eg_cairo_coptic_hanging_on
 difficulty: easy
-question: 「いま、29段を上ってきましたね」と若い女性が言います。吊り下げ教会は、実は何の上に建っているのでしょう？
+question: 「二十九段、上ってきたでしょう」と若い女性が言います。吊り下げ教会は、実は何の上に建っているのでしょう？
 answer: 昔の川床に深く打ち込まれた木の杭。
 answer: バビロンと呼ばれるローマの要塞の、門の塔。
 answer: 砂に埋もれた、もっと古い教会の屋根。
@@ -170,39 +149,34 @@ wrong: 教会が乗っているのは杭や古い教会ではなく、ローマ�
 # background: eg_bg_cairo_coptic_cairo
 { quiz_correct:
     # speaker: eg_demiana
-    # reaction: enemy,surprised
     そう。答えは、上じゃなくて、足の下。……当てた人、今週は二人目
 - else:
     # speaker: eg_demiana
     答えは、上じゃなくて、足の下。ローマの時代の、要塞の門の塔
 }
 # speaker: eg_demiana
-まわりの地面のほうが、ずっと高くなってしまったの。だから、今は吊り下がって見えない
+まわりの地面のほうが、ずっと高くなってしまったの。だから今は、吊り下がって見えない
 # speaker: heroine
-# emotion: surprised
-# voice: eg_cairo_main_coptic_cairo_battle_017
-足の下……。わたし、上に答えがあると思って、一生懸命上ってきちゃった
+# emotion: smile
+上に答えがあると思って、一生懸命上ってきちゃった
 # speaker: narrator
 デミアナは金の箱のふたを閉めて、板を胸に抱えて立ち上がった。
 # speaker: eg_demiana
 中を見るなら、一緒に。父に言われてるの。金の色を、中の古い聖画と見比べてこいって
 # speaker: eg_demiana
-それと、入ったら、上を見て
+それと、入ったら、上を見て。……指は、どこにもさわらないで
 # speaker: narrator
-扉をくぐると、外の光が、すっと遠のいた。
+扉をくぐると、外の光が、すっと遠のいた。燭台の火が、あちこちで小さく揺れている。木の仕切りの向こうに、古い聖画が並んでいた。
 # speaker: narrator
-燭台の火が、あちこちで小さく揺れている。木の仕切りの向こうに、古い聖画が並んでいた。
+{heroine_name}は、言われたとおり、上を見た。見上げたまま、口が開いた。
 # speaker: narrator
-{heroine_name}は言われたとおり、上を見た。見上げたまま、口が開いた。
-# speaker: narrator
-# photo: eg_album_c333 # photo_caption: 肋骨のような天井
 木の天井が、ゆるい弧を描いて、両側へ下りていく。板と板の継ぎ目が、肋骨のように並んでいた。
 # speaker: eg_demiana
 ……この天井、何に似せて造ったと思う？
 
 ::: quiz eg_cairo_coptic_ark_ceiling
 difficulty: easy
-question: 「上を見て」と彼女が静かに言います。「この木の天井は、あるものに似せて造られたの」。何に似せて造られたのでしょう？
+question: 「何に似せて造ったと思う？」と彼女が天井を指さします。吊り下げ教会の木の天井は、何に似せて造られたのでしょう？
 answer: ノアの方舟。洪水の物語に出てくる大きな舟。
 answer: 砂漠の夜空。暗く、果てしない。
 answer: テントの内側。砂漠の旅人が使ったような。
@@ -216,23 +190,32 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 { quiz_correct:
     # speaker: eg_demiana
     そう。ノアの方舟。洪水を渡る舟の、おなかの中
-    # speaker: heroine
-    # emotion: happy
-    # voice: eg_cairo_main_coptic_cairo_battle_018
-    やっぱり……。外は町なのに、ここだけ、水の上みたい
 - else:
     # speaker: eg_demiana
     ノアの方舟よ。洪水を渡る舟の、おなかの中に、わたしたちはいるの
-    # speaker: heroine
-    # emotion: happy
-    # voice: eg_cairo_main_coptic_cairo_battle_019
-    舟の中……。外は町なのに、ここだけ、水の上みたい
 }
+# speaker: heroine
+# emotion: happy
+外は町なのに、ここだけ、水の上みたい
 # speaker: narrator
-# photo: eg_album_c334 # photo_caption: 方舟の天井を、もう一枚
-{heroine_name}は携帯を出して、天井を一枚撮った。もう一枚。少し向きを変えて、もう一枚。
+{heroine_name}は、左手で携帯を出した。右の人さし指は、ろうそくのように立てたまま。
 # speaker: narrator
-# photo: eg_album_c335 # photo_caption: 金と金を見比べる
+天井に向けて、構える。画面の下の端に、奥の聖画の前でひざまずく、黒い服の背中が入った。階段を一段ずつ上っていった、あの人だった。
+# speaker: narrator
+ろうそくの火が、女性の横顔と、聖画の金を、同じ色に照らしている。
+# speaker: narrator
+{heroine_name}は、しばらく画面を見ていた。それから、携帯を、そっと下ろした。
+# speaker: heroine
+# emotion: serious
+……天井は、あとで。今撮ったら、あの人も入っちゃう
+# speaker: narrator
+デミアナが、横目でそれを見ていた。何も言わなかった。ただ、口の端が、少しだけ上がった。
+# speaker: eg_demiana
+その指。ろうそくみたい
+# speaker: heroine
+# emotion: teasing
+消えないように、守ってるの
+# speaker: narrator
 デミアナは古い聖画の前に立ち、自分の板を、その横にかざした。金と金を見比べる目は、真剣だった。
 # speaker: eg_demiana
 父はね、筆を洗いながら、この教会の話をするの。いつも同じ節で
@@ -246,18 +229,14 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 市場へお行き。水がめを担いだ、片目の男をお探し
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_main_coptic_cairo_battle_020
 片目の、水がめの人……。なんだか、おとぎ——
 # speaker: narrator
 # pause: 600
-# photo: eg_album_c336 # photo_caption: 言い直した人は、はじめて
 そこで、{heroine_name}は口を閉じた。デミアナの手が、板の上で止まっていた。
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_main_coptic_cairo_battle_010
 ……ううん。今の、なし
 # speaker: heroine
-# voice: eg_cairo_main_coptic_cairo_battle_021
 ほんとうかどうかより、ずっと話し続けられてきたことのほうが、すごいと思う。お父さんも、そのまたお父さんも
 # speaker: narrator
 デミアナは、しばらく{heroine_name}の顔を見ていた。
@@ -266,225 +245,198 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # speaker: eg_demiana
 それでね、総主教さまは、市場で——
 # speaker: narrator
-そのとき、{heroine_name}の目が、別の所で止まった。
+「シモン」
 # speaker: narrator
-奥の聖画の前に、黒い服の年配の女性がひざまずいていた。階段を一段ずつ上っていった、あの人だった。
+低い声がした。いつの間にか、黒い服の女性が、祈りを終えて、すぐ後ろに立っていた。手の中で、ろうそくの燃えさしを転がしている。
 # speaker: narrator
-ろうそくの火が、女性の横顔と、聖画の金を、同じ色に照らしている。
-# speaker: narrator
-{heroine_name}の携帯が、そちらを向いた。
-# speaker: narrator
-# pause: 600
-# shake: window
-カシャ。
-# speaker: narrator
-日本で買った携帯の、消せないシャッターの音が、舟の腹の中に響いた。
-# speaker: narrator
-女性の肩が、びくりと跳ねた。
-# speaker: narrator
-# photo: eg_album_c337 # photo_caption: 燭台に残された一本
-女性は黒い布で顔の横を覆い、祈りの途中のまま立ち上がった。燭台に、火のついたろうそくを一本残して。
-# speaker: narrator
-こちらを見ないまま、扉の外へ出ていった。
+女性は、デミアナに何か言った。早口のアラビア語。デミアナが笑って、肩をすくめた。
 # speaker: eg_demiana
-……消して
+ウンム・ミーナ。毎朝来る人。……続きは自分が話すって。わたしの父の節は、遅すぎるんだって
+# speaker: narrator
+ウンム・ミーナは、{heroine_name}の目を見て、ゆっくり話しはじめた。ひとこと話すたびに、デミアナが日本語の言葉を探して、追いかける。
+# speaker: eg_demiana
+片目の男は、皮なめしの職人で、シモンといった。目が片方ないのは、自分で取ったから
 # speaker: heroine
-# emotion: worried
-# voice: eg_cairo_main_coptic_cairo_battle_022
-あ……顔は、写ってないです。後ろ姿で、ろうそくが、きれいで——
+# reaction: heroine,surprised,question
+自分で？
 # speaker: eg_demiana
-後ろ姿なら、いいの？
+聖書に、こう書いてあるの。右の目があなたをつまずかせるなら、えぐり出して捨てなさい。……シモンは、それを、そのまま守った
+# speaker: eg_demiana
+それから、シモンは毎朝、仕事に行く前に、年寄りと病人の家へ、水を担いで運んだ。だから、水がめの男
 # speaker: narrator
-デミアナの声は、大きくなかった。けれど、天井の舟の腹に、はっきり響いた。
+ウンム・ミーナは、両手で、何かを肩に担ぐ形をしてみせた。それから、指を三本立てた。
+# speaker: eg_demiana
+シモンの言うとおりに、みんなで山に向かって、三度、「主よ、あわれみたまえ」と叫んだ。すると、東のモカッタムの山が、持ち上がった
+# speaker: eg_demiana
+総主教さまが、お礼を言おうと右を見て、左を見たら……シモンは、もういなかった
 # speaker: narrator
-# pause: 600
-{heroine_name}の口が、言い訳の続きの形のまま、止まった。
+ウンム・ミーナは、両手をぱっと開いた。それで、話は終わりだった。
 # speaker: heroine
-# emotion: serious
-# voice: eg_cairo_main_coptic_cairo_battle_023
-……よくないです
+# emotion: smile
+いなくなっちゃうんだ。……一番いい所で
+# speaker: eg_demiana
+だから今も、毎年、降誕祭の前の断食を、三日長くするの。山が動いたのを、忘れないように
 # speaker: narrator
-# photo: eg_album_c338 # photo_caption: ごみ箱からも消す
-彼女はデミアナに画面を向けたまま、写真を消した。それから、ごみ箱を開いて、そこからも消した。
-# speaker: narrator
-何も残っていない画面を、デミアナに見せた。
+ウンム・ミーナが、またデミアナに何か言って、自分の胸を指さし、それから、燭台の新しいろうそくを指さした。
+# speaker: eg_demiana
+わたしも毎朝来る。でも、水は運ばない。ろうそくだけ。……シモンには、かなわないって
 # speaker: heroine
-# voice: eg_cairo_main_coptic_cairo_battle_024
-ごめんなさい。わたし、きれいだと思ったら、あの人が祈ってる人だってことを、忘れてました
+ウンム・ミーナ、さん。……ミーナさん、っていうお名前？
 # speaker: eg_demiana
-ウンム・ミーナ。毎朝、来るの。息子さんのために
-# speaker: narrator
-デミアナは、それ以上は言わなかった。燭台に残ったろうそくを、しばらく見ていた。
+ミーナは、この人の息子の名前。ウンム・ミーナは、ミーナのお母さん、っていう呼び名なの。こっちでは、いちばん上の子の名前で、親を呼ぶことがあるの
+# speaker: eg_demiana
+昔の偉い人で、子猫のお父さん、って呼ばれた人もいるのよ。猫を、いつも連れてたから
 # speaker: heroine
-# voice: eg_cairo_main_coptic_cairo_battle_025
-追いかけて、謝ってきます
-# speaker: eg_demiana
-やめて
-# speaker: eg_demiana
-あの人は、日本語も英語も分からない。あなたが頭を下げたら、あの人は笑って、いいのよ、って言うしかなくなる
-# speaker: eg_demiana
-それは、あの人の朝の仕事じゃない
+# emotion: happy
+子猫のお父さん……。いいなあ、それ
 # speaker: narrator
-{heroine_name}は、扉のほうへ向けかけた足を止めた。こちらを見た。
-* [「デミアナさんの言うとおりかもしれない」 # option: coptic_she_is_right]
-    # speaker: heroine
-    # emotion: serious
-    # voice: eg_cairo_main_coptic_cairo_battle_026
-    うん。……今行っても、あの人を困らせるだけだよね
-    # speaker: heroine
-    # voice: eg_cairo_main_coptic_cairo_battle_027
-    でも、それでも、謝りたいの。いつか、あの人が困らない形で
-* [「謝りたいなら、一緒に考える」 # option: coptic_think_together]
-    # speaker: heroine
-    # emotion: serious
-    # voice: eg_cairo_main_coptic_cairo_battle_028
-    ……ありがとう。でも、今すぐじゃないね。今行ったら、デミアナさんの言うとおりになる
-    # speaker: heroine
-    # voice: eg_cairo_main_coptic_cairo_battle_029
-    いつか、あの人が困らない形で、謝りたい
-* [何も言わずに、彼女の隣に立つ # option: coptic_stand_by]
+ウンム・ミーナは、{heroine_name}と、隣に立つこちらを、かわるがわる見た。それから、デミアナに、短く何か聞いた。
+# speaker: narrator
+デミアナが、笑いをかみ殺しながら訳した。
+# speaker: eg_demiana
+二人は、夫婦？　……って
+# speaker: heroine
+# reaction: heroine,shy,blush
+えっ
+* [「まだです」と答える # option: married_not_yet]
+    # profile: bold
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: teasing
+        まだ、って……勝手に予定を立てないで。……訳さなくていいです、デミアナさん
+    - else:
+        # speaker: heroine
+        # reaction: heroine,shy,blush
+        ま、まだ、って……。……訳さなくていいです、デミアナさん
+    }
     # speaker: narrator
-    {heroine_name}は、しばらく扉を見ていた。それから、デミアナに向き直った。
-    # speaker: heroine
-    # emotion: serious
-    # voice: eg_cairo_main_coptic_cairo_battle_030
-    ……分かりました。今は、追いかけません。でも、いつか、謝りたいです
+    デミアナは、もう訳していた。ウンム・ミーナが、声を上げて笑った。
+* [「旅の連れです」と答える # option: married_companion]
+    # profile: honest
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: smile
+        ……うん。連れ、です。正しい答え
+    - else:
+        # speaker: heroine
+        # emotion: shy
+        ……連れ、です。うん。……今のところは
+    }
+    # speaker: narrator
+    デミアナが訳すと、ウンム・ミーナは、何も言わずに、目を細めた。
+* [彼女が答えるのを待つ # option: married_wait]
+    # profile: attentive
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: teasing
+        ……なんで、わたしに振るの
+    - else:
+        # speaker: heroine
+        # reaction: heroine,shy,blush
+        ……ひ、ひみつです
+    }
+    # speaker: narrator
+    デミアナが訳すと、ウンム・ミーナは、満足そうにうなずいた。
 -
 # speaker: eg_demiana
-明日の朝も、あの人は来る。あなたは、来られる？
+どっちでもいい、って。……顔に、書いてあるから
+# speaker: heroine
+# reaction: heroine,shy,blush
+何が書いてあるの……！
 # speaker: narrator
-# pause: 800
-答えは出なかった。明日の朝、自分がどこにいるか、{heroine_name}には約束できなかった。
+ウンム・ミーナは、黒い布のあいだから、小さな祈りの本を出した。開いた頁に、見慣れない字が並んでいる。ギリシャの字に似ているのに、ところどころ、知らない形が混じっていた。
 # speaker: eg_demiana
-……外で、待っていて。ここは、今は、あの人の場所だから
-# speaker: narrator
-{heroine_name}は、一度だけこちらを見た。それから、うなずいて、一人で扉の外へ出ていった。
-# speaker: narrator
-デミアナは燭台の前へ行き、ウンム・ミーナの残していったろうそくを、傾かないように砂に差し直した。こちらには、出ていけとは言わなかった。
-# speaker: narrator
-# quiet: scene
-しばらく、誰も話さなかった。ろうそくの火が、舟の腹の天井に、小さな影を揺らしていた。
-# speaker: narrator
-先に口を開いたのは、デミアナだった。火から目を上げずに。
+これが、この人の祈りの言葉。コプト語。……昔の、ファラオの時代の言葉の、いちばん新しい姿
+# speaker: heroine
+# emotion: surprised
+ファラオの言葉で、今も祈ってるの？
 # speaker: eg_demiana
-この先の、シナゴーグにね。何百年も、紙を一枚も捨てなかった物置があったの
+毎日話す人は、もういない。でも、教会では、今も唱えるの。……この字、何でできてると思う？
 
-::: quiz eg_cairo_coptic_geniza
+::: quiz eg_cairo_coptic_script
 difficulty: medium
-question: 「この近くのシナゴーグに、誰も紙を一枚も捨てなかった物置があったの」と彼女は顔を上げずに言います。古い書き物が、何世紀もそこにしまわれていたのはなぜでしょう？
-answer: ラビたちが町からお金をもらって、税の書類をすべて保管していた。
-answer: その乾いた部屋は、戦争の間、お金や金を隠すのに使われた。
-answer: 神の名が書かれているかもしれない紙は、捨てられなかった。
+question: 「この字、何でできてると思う？」と若い女性が祈りの本を指さします。古代エジプトの言葉のいちばん新しい姿、コプト語は、どんな字で書かれるでしょう？
+answer: アラビア文字に、点を足して母音を書けるようにしたもの。
+answer: ヒエログリフを、そのまま簡単な線にしたもの。
+answer: ギリシャ文字に、古代エジプトの崩し字から取った字を足したもの。
 correct: 3
-hint: しまわれていたのは、祈りの本だけではなかった。大事にされたのは、紙の値打ちではなかった。
-right: 近くのベン・エズラ・シナゴーグの物置（ゲニザ）は、神の名が書かれているかもしれない古い書き物をしまう場所でした。捨てることができなかったので、祈りの本も、商人の帳簿も、手紙も、子どもの練習帳も、850年分積み重なりました。いまは約40万点がケンブリッジ大学にあり、中にはイタリアより早い複式簿記の帳簿もありました。
-wrong: 町がお金を払ったのでも、隠し場所だったのでもありません。神の名が書かれているかもしれない書き物は、捨てることができなかった。だから祈りの本も、商人の帳簿も、手紙も、子どもの練習帳も、850年分ここに積み重なりました。
+hint: 頁の字は、ギリシャの字に似ているのに、ところどころ、知らない形が混じっている。
+right: コプト語は、ギリシャ文字に、古代エジプトの崩し字（デモティック）から取った6〜7の字を足して書きます。ギリシャ文字にはない音を書くためです。エジプトの言葉を、母音まで書けるアルファベットで書いたのは、これが初めてでした。エジプトの言葉は、紀元前3200年ごろのヒエログリフからコプト語まで、どの言葉よりも長く書き残されてきたと言われます。コプト語は今も、コプト正教会の祈りの言葉です。
+wrong: アラビア文字でも、ヒエログリフを簡単にしたものでもありません。コプト語は、ギリシャ文字に、古代エジプトの崩し字（デモティック）から取った6〜7の字を足して書きます。
 :::
 
 # background: eg_bg_cairo_coptic_cairo
 { quiz_correct:
     # speaker: eg_demiana
-    そう。神さまの名前が書いてあるかもしれない紙は、捨てられなかった。祈りの本も、帳簿も、子どもの書き取りも、全部
+    そう。ギリシャの字に、ファラオの崩し字を、少し足したの。ギリシャの字にない音を書くために
 - else:
     # speaker: eg_demiana
-    神さまの名前が書いてあるかもしれない紙は、捨てられなかったの。だから、祈りの本も、帳簿も、子どもの書き取りも、全部残った
+    ギリシャの字に、ファラオの時代の崩し字を、少し足したの。ギリシャの字にない音を書くために
 }
 # speaker: eg_demiana
-今は、イギリスの大学や、世界の図書館に散らばってる
-# speaker: eg_demiana
-誰かの手紙も、商人の帳簿も、外国の人が読んで、たくさんのことが分かった
+それとね。コプト、って言葉は、もとは「エジプト人」っていう意味なの。ギリシャの言葉の「アイギュプティオス」が、アラビア語で「キブト」になって、それがコプトになった
+# speaker: heroine
+# emotion: surprised
+コプトって、エジプト、って言ってるんだ
 # speaker: narrator
-デミアナは、燭台の下にこぼれたろうの粒を、指で一つずつ拾った。捨てずに、手のひらに集めていく。
+デミアナは、聖画の縁の飾りを、金色の爪の先で指した。輪のついた、小さな十字。
 # speaker: eg_demiana
-書いた物を、捨てないでいるのも、信じることなのかもね
+この十字も、見て。上が輪になってるでしょう。昔の人は、生命の印のアンクを、取っ手つきの十字にして使ったの。服の織物にも、たくさん
+# speaker: eg_demiana
+アレクサンドリアの大きな神殿が壊されたとき、石にこの印が彫ってあったんだって。古い神さまの側の人は「これは、来る命の印だ」って言って、キリスト教の側の人は「これは、わたしたちの十字だ」って言った
+# speaker: heroine
+# emotion: smile
+どっちも、自分の印だと思ったんだ。……喧嘩しないで、半分こすればいいのに
+# speaker: eg_demiana
+父は、聖金曜日に歌う古い歌の節は、ファラオのお葬式の節から来たのかもしれない、って言う。……かもしれない、だけどね
+# speaker: narrator
+ウンム・ミーナは、祈りの本を閉じた。それから、{heroine_name}の右手に目を留めた。立てたままの人さし指の、金。
+# speaker: narrator
+デミアナが事情を話すと、ウンム・ミーナは目を丸くして、それから、しわくちゃに笑った。
+# speaker: eg_demiana
+聖人さまに貼るはずの金が、あなたの指に貼ったのなら、それは、あなたの分だって。……落とさないように、って
+# speaker: heroine
+# emotion: smile
+はい。落としません。……聖人さまの横に描かれちゃうので
+# speaker: narrator
+ウンム・ミーナは、何のことか分からない顔をした。デミアナが訳すと、今度は、天井の舟の腹に響くくらい、笑った。
+# speaker: narrator
+それから、新しいろうそくに火を移して、燭台の砂に差し、二人に小さく手を上げて、扉の外へ出ていった。
 {
 - quiz_score == 3:
     # speaker: eg_demiana
-    三つとも、当たり。父が帰ったら、天井を当てた人がいたって言っておく
+    三つとも、当たり。父に言っておく。天井を当てた人が、字まで当てたって
 - quiz_score == 2:
     # speaker: eg_demiana
-    二つ、当たり。天井を見上げてたときのあの子の顔は、いい顔だった
+    二つ、当たり。天井を見上げてたときの顔は、いい顔だった
 - else:
     # speaker: eg_demiana
-    外れのほうが、多かった。父の話は、問題より長いの。いつも
+    外れのほうが、多かった。……でも、ウンム・ミーナを笑わせた人は、今月はじめて
 }
 # speaker: narrator
-デミアナは、手のひらのろうの粒を燭台の脇に置いた。それから、さっきの低い節で話しだした。
+外の踊り場に出ると、日の光が、まぶしかった。デミアナは腰掛けに戻り、板を膝にのせた。
 # speaker: eg_demiana
-片目の男は、皮をなめす職人で、シモンといいました
-# speaker: eg_demiana
-シモンの言うとおり、みんなで三度、主よあわれみたまえ、と唱えた。すると、東のモカッタムの山が持ち上がった
-# speaker: eg_demiana
-そして、シモンはいなくなった。……父の話は、ここで終わり
+で。……指は？
 # speaker: narrator
-デミアナの声が、もとの高さに戻った。
-# speaker: eg_demiana
-わたしは、こう思うの。山を動かしたのは、市場で誰も気にとめない人だった。そこが好き
-# speaker: eg_demiana
-あの子に話すかどうかは、あなたが決めて。わたしからは、今日は話さない
-# speaker: narrator
-外の踊り場に出ると、{heroine_name}の姿はなかった。後から出てきたデミアナは、黙って腰掛けに戻り、板を膝にのせた。
-# speaker: narrator
-# photo: eg_album_c342 # photo_caption: いちばん下の段で、膝に舟
-二十九段の、いちばん下の段に、彼女は座っていた。膝の上に、白い帆の舟をのせて。帆の綱に指先の金が付かないように、少し浮かせて持っている。
-# speaker: narrator
-こちらに気づくと、{heroine_name}は携帯を出して、画面を見せた。天井の写真の端に、聖画の横へ板をかざす、デミアナの手が写っていた。
+{heroine_name}は、右手を、ゆっくり日に向けた。人さし指の腹で、金が、まだ光っていた。
 # speaker: heroine
-# emotion: serious
-# voice: eg_cairo_main_coptic_cairo_battle_031
-これ……手が、写ってたの。聞いてくる
-# speaker: narrator
-# photo: eg_album_c343 # photo_caption: 階段の半ばで掲げた携帯
-返事を待たずに、彼女は立ち上がって、階段を上りはじめた。半分まで上った所で止まり、踊り場のデミアナに向かって、携帯を掲げた。
-# speaker: heroine
-# voice: eg_cairo_main_coptic_cairo_battle_032
-デミアナさん。これ、手が写ってます。消したほうが、いいですか
-# speaker: narrator
-踊り場の上で、デミアナが画面を見下ろした。長いあいだ見てから、言った。
+# reaction: heroine,smile,exclamation
+まだ、光ってる
 # speaker: eg_demiana
-……手だけなら、いい。顔は、だめ
+……帳消し。惜しい。父に、新しい聖人さまを一人、描いてもらうつもりだったのに
 # speaker: heroine
-# voice: eg_cairo_main_coptic_cairo_battle_033
-はい。顔は、撮りません
+# emotion: teasing
+描いてもらっても、いいけど。……金箔を飛ばした人、じゃない題で
+# speaker: eg_demiana
+じゃあ、指で光を運んだ人
 # speaker: narrator
-{heroine_name}は階段を下りてきた。それから、こちらの顔を見上げた。
+{heroine_name}は、人さし指を見つめた。それから、こちらにも見せた。
 # speaker: heroine
-# emotion: worried
-# voice: eg_cairo_main_coptic_cairo_battle_034
-……中で、何を話してたの？
-* [聞いた話を、そのまま話す # option: coptic_tell_legend]
-    # speaker: narrator
-    {heroine_name}は、黙って最後まで聞いた。シモンがいなくなった所で、小さく息をついた。
-    # speaker: heroine
-    # emotion: serious
-    # voice: eg_cairo_main_coptic_cairo_battle_035
-    市場で、誰も気にとめない人……
-    # speaker: heroine
-    # voice: eg_cairo_main_coptic_cairo_battle_036
-    デミアナさんの声で、聞きたかったな。……自分のせいだけど
-* [「いつか、デミアナさんから聞いて」と言う # option: coptic_keep_legend]
-    # speaker: heroine
-    # emotion: serious
-    # voice: eg_cairo_main_coptic_cairo_battle_037
-    ……うん。そうする。わたしが聞いていいって、思ってもらえたら
-    # speaker: narrator
-    彼女は階段の上を見上げた。デミアナの姿は、壁の陰になって見えなかった。
-* [何も言わずに、首を振る # option: coptic_shake_head]
-    # speaker: heroine
-    # voice: eg_cairo_main_coptic_cairo_battle_038
-    ……そっか。秘密なんだね
-    # speaker: narrator
-    彼女は少し笑おうとして、うまくいかなかった。
--
-# speaker: narrator
-# photo: eg_album_c345 # photo_caption: 拭こうとして、やめた金
-彼女は舟を胸のバッグに戻し、人さし指の金を見た。拭こうとして、やめた。
-# speaker: heroine
-# emotion: serious
-# voice: eg_cairo_main_coptic_cairo_battle_039
-明日の朝、あの人、どのくらい早く来るんだろう
+# emotion: smile
+洗うの、もったいないな。……今日は、このまま、ごはんを食べる
 -> observe ->
 -> END
+
 
 // ───── 【差しこみ・訪問の後】閉じた祖母の工房（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。
 // 教会の帰りに路地を一つ曲がりそこね、ナビーラの工房の前で、注文帳の束を抱えたハーゼムに会う。

@@ -13570,7 +13570,7 @@
       {
         "id": "eg_cairo_main_coptic_cairo_battle",
         "placeId": "cairo_coptic_cairo",
-        "titleJa": "消した一枚",
+        "titleJa": "指先の金",
         "activityMinutes": 90
       },
       {
@@ -21746,32 +21746,6 @@
         "claimJa": "「The church's ceiling was made to look like Noah's Ark.」木の半円の天井。"
       }
     ],
-    "eg_cairo_coptic_geniza": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
-        "title": "Ben 'Ezra Synagogue",
-        "url": "https://egymonuments.gov.eg/en/monuments/ben-ezra-synagogue",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ゲニザは「a repository for old documents mentioning the name of God, which could not be simply discarded」。850年分。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Cairo Geniza",
-        "url": "https://en.wikipedia.org/wiki/Cairo_Geniza",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "法律文書・私信・学校の練習・商人の帳簿。11世紀の複式簿記はイタリアより早い。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Ben Ezra Synagogue",
-        "url": "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "約40万点がシェクターの働きでケンブリッジ大学へ。"
-      }
-    ],
     "eg_cairo_great_sphinx_aish": [
       {
         "publisher": "Wiktionary（英語版）",
@@ -22744,6 +22718,24 @@
         "checkedAt": "2026-12-07",
         "claimType": "documented_fact",
         "claimJa": "第11王朝（2100〜1900 BCE）の葬送の舟の模型。「The wedjat-eyes painted on the hull were meant to guide the vessel safely through the perilous journey to the afterlife.」"
+      }
+    ],
+    "eg_cairo_coptic_script": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Coptic script",
+        "url": "https://en.wikipedia.org/wiki/Coptic_script",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "コプト文字は、エジプトの言葉のいちばん新しい姿であるコプト語を書く字。ギリシャ文字（アンシャル体）に、デモティックから取った字を足したもので、ギリシャ文字由来の24字に、方言によって6か7の字を加える。エジプトの言葉に使われた最初のアルファベット。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Coptic language",
+        "url": "https://en.wikipedia.org/wiki/Coptic_language",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "エジプトの言葉は、紀元前3200年ごろの古エジプト語から中世のコプト語まで、どの言葉よりも長く書き残された歴史を持つかもしれない。コプト語は今、ふだん話す人はいないが、コプト正教会などの典礼の言葉として毎日使われている。"
       }
     ]
   },
@@ -24252,6 +24244,67 @@
               "checkedAt": "2026-11-29",
               "claimType": "legend",
               "claimJa": "アーデル・シャヒーン少将が出した文書によれば、アメリカの情報機関がナセル個人に渡した金を、ナセルが塔の建設に回したと伝えられる。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_main_coptic_cairo_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Simon the Tanner",
+              "url": "https://en.wikipedia.org/wiki/Simon_the_Tanner",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "言い伝え：カリフのムイッズの前で、マタイ福音書の「からし種ほどの信仰があれば山も動く」を突きつけられた総主教アブラハムは、三日祈り、三日目の朝に吊り下げ教会で聖母を見た。「大きな市場へ行き、水がめを肩に担いだ片目の男を見つけなさい」。その男が皮なめしのシモンで、聖書の「右の目があなたをつまずかせるなら、えぐり出して捨てなさい」に従って自分の目を取っていた。シモンの言うとおり三度「主よ、あわれみたまえ」と唱えて山に十字を切ると、モカッタムの山が持ち上がり、総主教が左右を見るとシモンはいなかった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Simon the Tanner",
+              "url": "https://en.wikipedia.org/wiki/Simon_the_Tanner",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "聖画のシモンは、毎朝仕事の前に、病人と年寄りへ水を運んだので、片目で水袋を担ぐ姿に描かれる。この奇跡を記念して、コプト正教会は降誕祭の断食の前に、三日の断食を足す。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Hanging Church",
+              "url": "https://en.wikipedia.org/wiki/Hanging_Church",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "聖母は970年代に、この教会で総主教アブラハムの前に現れたとされる。教会のコプト語の名は「エジプトのバビロンの、神の母聖マリアの教会」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Kunya (Arabic)",
+              "url": "https://en.wikipedia.org/wiki/Kunya_(Arabic)",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "クンヤは、いちばん上の子の名を使って親を呼ぶアラビア語の呼び名（「〜の父」「〜の母」）。たとえ話のようなものもあり、預言者の教友アブー・フライラは「子猫の父」の意味で、猫を飼っていたことで知られる。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Coptic language",
+              "url": "https://en.wikipedia.org/wiki/Coptic_language",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "コプト語には「エジプト人」を表す gyptios という言葉があり、ギリシャ語の Aigyptios から来た。これがアラビア語の qibṭ になり、フランス語の copte を経て、英語の Copt になった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ankh",
+              "url": "https://en.wikipedia.org/wiki/Ankh",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "コプトの人々は、アンクを輪の丸い「取っ手つきの十字」にして、キリスト教の十字の一つとして使い、とくに織物の飾りに多い。391年、アレクサンドリアのセラペウムを壊したとき、石に十字のような印が見つかり、異教の人々は「来る命」の意味だと言い、キリスト教徒は自分たちの印だと言った（コンスタンティノープルのソクラテスの記録）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Coptic music",
+              "url": "https://en.wikipedia.org/wiki/Coptic_music",
+              "checkedAt": "2026-12-14",
+              "claimType": "hypothesis",
+              "claimJa": "聖金曜日に歌う賛歌「ゴルゴタ」は、古代エジプトの神官が王の葬送の儀式で使った旋律から来たのかもしれない。"
             }
           ]
         }
