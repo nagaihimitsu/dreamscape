@@ -1,9 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 
-// The game (GameApp, the shared content and the rules) and the play's screens (an observation, free time, a scene) are files of their own, so the title page's first files stay small (2026-11-29: the title read
-// about 2.4 MB before it showed). A save's game shows once the game, its screens and the journey's part are all in
+// The game (GameApp, the shared content and the rules) and the play's screens (an observation, free time, a scene) are files of their own, so the title page's first files stay small (else the title would read
+// about 2.4 MB before it shows). A save's game shows once the game, its screens and the journey's part are all in
 // (JourneyContentGate); a title without a save needs the game only, and fetches the screens and the part once it is on
-// screen (2026-11-30: on a slow line they shared it with the files the title needs). No screen ever waits on screen for
+// screen (on a slow line they would share it with the files the title needs). No screen ever waits on screen for
 // its file: a journey starts once they are in (GameApp journeyReady).
 type GameFiles = {
   GameApp: typeof import("./GameApp").GameApp;

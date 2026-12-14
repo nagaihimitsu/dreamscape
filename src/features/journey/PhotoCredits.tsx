@@ -16,7 +16,7 @@ import { t } from "../../i18n";
 
 /**
  * A photo the screen shows, listed in 「画面の出典」: in its reduced copy (`backdrop`, `card`, `recap`), or the photo itself
- * (`photo`: a landmark's further observation photo an answer's reveal or the clue book shows; 2026-11-30).
+ * (`photo`: a landmark's further observation photo an answer's reveal or the clue book shows).
  */
 export type ShownPhoto = { key: string; labelJa: string; asset: TourismAsset; kind: "backdrop" | "card" | "recap" | "photo" };
 
@@ -74,8 +74,8 @@ export interface ScreenAnswer {
  * description, credit and links at once (the scene shows no 出典 of its own, nor does a quiz answer's reveal of the same
  * photo); free time's photos and the recap card's (`photos`) are listed under it with their credits. A dialog for viewing:
  * 「× 閉じる」 in its title bar, a tap on the dimmed page around it, or Esc closes it. (A line's `# recall:` shows an album
- * image, the author's own artwork, which has no credit.) In play it is the way into 「出典・権利の一覧」 (`onAllCredits`;
- * from ゲームの設定 until 2026-11-20), at its foot, so it is on ≡メニュー on every screen, saying so when the screen shows no
+ * image, the author's own artwork, which has no credit.) In play it is the way into 「出典・権利の一覧」 (`onAllCredits`),
+ * at its foot, so it is on ≡メニュー on every screen, saying so when the screen shows no
  * credited photo. While a quiz's explanation shows, its sources (`factSources`) come first, under 「解説の出典」, with the
  * answer chosen and the right one (`answer`) over them (2026-11-20 user decisions: the explanation shows no sources of its
  * own, and a right answer no 「選んだ答え ✓ 正解」). Where the screen's clue book can be opened (a visit, a reasoning quiz),

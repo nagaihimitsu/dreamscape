@@ -4,7 +4,7 @@ import { searchRules, type SearchGame, type SearchSetup } from "../engines/searc
 // `hide`, the 7th in the Nahargarh date: 「七つ目の扉」). The play ends at what the player did: opened her door (within two
 // doors, or after more), called her name a third time, or did nothing at all for a while (only before opening a door or
 // calling: a player who stops to think after that is still searching, and the field gives a hint instead). The outcomes
-// are how the player chose to search, not skill: no rating. She plays too (round 3, 2026-11-14: 「もっと楽しく」): she
+// are how the player chose to search, not skill: no rating. She plays too (2026-11-14: 「もっと楽しく」): she
 // peeks out of her door and ducks back now and then (hideSeekPeek: the field's look, on the play's clock; never in the
 // outcome), so a bold player who watches can go straight to her. Nothing is random. Pure.
 
@@ -72,8 +72,8 @@ export function hideSeekSetupFor(tuning: HideSeekTuning) {
     buttons: [{ id: "call", presses: Math.max(1, Math.round(tuning.calls)), ends: "play" }],
     timeLimitMs: null,
     idleMs: Math.max(1, Math.round(tuning.idleMs)),
-    // Waiting is a way to play only for one who has not started searching (2026-11-13 playtest: a player who opened doors
-    // and stopped to think was told 「探してくれないの？」).
+    // Waiting is a way to play only for one who has not started searching (a player who opened doors
+    // and stopped to think must not be told 「探してくれないの？」).
     idleEnds: "before_action",
   });
 }

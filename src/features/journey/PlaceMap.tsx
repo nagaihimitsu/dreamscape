@@ -108,8 +108,8 @@ function LeafletMapCanvas({ L, game, places, selectedId, onMarker, onFocusEnd, m
     }).addTo(map);
     markersRef.current = L.layerGroup().addTo(map);
     // The first view, once the frame has a visible size (a modal's children mount before showModal(), and its size may
-    // come later still): the view it was opened with (the small map's), else the selection's focus (2026-11-14, the UI
-    // audit: the expanded map opened with the selected place off the frame), else every mark.
+    // come later still): the view it was opened with (the small map's), else the selection's focus (so the
+    // expanded map never opens with the selected place off the frame), else every mark.
     const firstView = () => {
       map.invalidateSize();
       const size = map.getSize();
@@ -266,8 +266,8 @@ export function mapPlaces(game: GameState, events: readonly TravelEvent[], desti
  * The expanded map (UI redesign §3.5): the shared title band with 「× 閉じる」 (ModalTitle), every marker, the legend,
  * 「地点を名前で探す」 (U12: choosing a name selects, it never travels) and, in free time, the live region and the slot
  * 「選んだ行き先」 (the selected card). With a `bar` (B案: the way and 「行く」 or 「休む」 of the selection), the bar is
- * pinned at the dialog's foot under the scrolling part, so 「行く」 is in reach after every marker press (2026-11-14, the UI
- * audit); it is then the selection's part that a keyboard marker press focuses (`map-selection`). Opened from the map
+ * pinned at the dialog's foot under the scrolling part, so 「行く」 is in reach after every marker press;
+ * it is then the selection's part that a keyboard marker press focuses (`map-selection`). Opened from the map
  * block's 「大きく」 (PlaceMap) and from B案's 「地図」 (PhotoCardFreeTime).
  */
 export function PlaceMapDialog({ game, events, places, selectedId, onMarker, onFocusEnd, mapRef, initialView = null, onClose, selection }: Props & {

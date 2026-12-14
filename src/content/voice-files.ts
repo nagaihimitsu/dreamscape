@@ -1,4 +1,4 @@
-// The voices of lines (2026-11-12): a recording of one line, one file each at a journey's
+// The voices of lines: a recording of one line, one file each at a journey's
 // `public/assets/voice/<ID>.mp3`, served at `assets/voice/<ID>.mp3` (all journeys' public/ folders are served as one,
 // so an ID names one file in the whole build). The file name without `.mp3` is the ID a line's `# voice:` names
 // (src/content/tags.ts). Nothing registers them: content:build checks the tags against the files

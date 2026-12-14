@@ -6,7 +6,7 @@ import {
 import { t } from "../../i18n";
 
 // The golgappa duel's rules (docs/13 2.4): a rhythm_tap skin. The vendor's hand is written as phrases, each at its own
-// pace (round 3, 2026-11-14: no longer one even speed-up): it gives hers (`h`), then the player's (`y`: the beats), now
+// pace (not one even speed-up): it gives hers (`h`), then the player's (`y`: the beats), now
 // and then winds up over the player's bowl and gives nothing (`f`: a feint, the engine's rest: a bite at it fills the
 // choke gauge by more), holds one over the bowl (a slow tease), drops two at once (a double), and speeds up to her 14th.
 // At her 12th she bluffs (her hand half up, then she thumps her chest: the story's 「十二で、彼女が胸を叩いた」); after
@@ -15,7 +15,7 @@ import { t } from "../../i18n";
 // gauge leaves one in the bowl. After her hand the vendor's climax (a fast run, a second feint, a hold, a last double)
 // has narrower windows and no longer waits: one missed there (or a full gauge) is a choke (the next lands on it):
 // going on past her is a real risk. Its first one (the player's 15th) lands while the thumb goes to 「バス」 after her
-// hand: a slip there is an ordinary one (round 3 fix, 2026-11-14: stopping with her never chokes for a normal reaction).
+// hand: a slip there is an ordinary one (stopping with her never chokes for a normal reaction).
 // The player's 「バス」 against her hand decides the rest. Nothing is random. Pure.
 // Every number to tune is in GOLGAPPA_NUMBERS (E1; Debug's room edits them: play.ts retune).
 // The practice is a play of its own (golgappaWarmup: the host's practice reads `warmup yes`), not the duel's rehearsal.

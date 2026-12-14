@@ -60,7 +60,7 @@ export function SaveLoadDialogs({ saveLoad, session, saves, storage, journeyId, 
         savedLine: autoSaveLine(session.savedAt, saveLoad.openedAt) }}
       notice={saveLoad.notice} onSave={saveLoad.saveIntoSlot} onLoad={saveLoad.loadFromSlot} onDelete={saveLoad.requestDelete}
       more={<>
-        {/* オフライン (2026-11-17): what this device keeps of the journeys, in one line (a status region that stays
+        {/* オフライン: what this device keeps of the journeys, in one line (a status region that stays
             mounted; how far a run is shows beside it and is not announced), and the way into the dialog that does the rest. */}
         {offlineEntries && <>
           <p role="status" className="offline-summary" data-testid="offline-summary">
@@ -73,7 +73,7 @@ export function SaveLoadDialogs({ saveLoad, session, saves, storage, journeyId, 
         {saveLoad.oldData && <div className="settings-data-links">
           <button type="button" className="text-button old-data-entry" onClick={() => saveLoad.setOldDataOpen(true)}>{t("古い保存データの整理")}</button>
         </div>}
-        {/* Another journey (from ゲームの設定 until 2026-11-20): its slots are its own; set apart from the saved data by a thin rule. */}
+        {/* Another journey: its slots are its own; set apart from the saved data by a thin rule. */}
         {!isDebug && onSwitchJourney && <div className="save-load-journey">
           <JourneySelection value={journeyId} onChange={saveLoad.requestJourneySwitch} />
         </div>}

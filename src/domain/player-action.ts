@@ -64,7 +64,7 @@ export type PlayerAction =
   | { kind: "rent"; modeId: string }
   | { kind: "book_tour"; tourId: string; offerId: string }
   | { kind: "cancel_tour" }
-  // The shop's card (ShopCard: 買う) and the header's 「服」 (HudOutfits: 普段の服 or an outfit bought; 2026-11-20).
+  // The shop's card (ShopCard: 買う) and the header's 「服」 (HudOutfits: 普段の服 or an outfit bought).
   | { kind: "buy_outfit"; outfitId: string }
   | { kind: "enter_shop" }
   | { kind: "wear_outfit"; outfitId: string | null }

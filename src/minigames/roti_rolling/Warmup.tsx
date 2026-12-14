@@ -5,7 +5,7 @@ import { ROTI_WARMUP, type RotiOutcome, type RotiParams } from "./rules";
 import { RotiArrow, RotiBoardFace, RotiDough, RotiPinAtRest, RotiPinRolling, RotiTable, softOutline, useRotiEnd, useRotiPress } from "./Skin";
 import { t } from "../../i18n";
 
-// Practice's field (rules.ts ROTI_WARMUP; 2026-11-16): the same table, board, dough and pin as the real roti's, and only
+// Practice's field (rules.ts ROTI_WARMUP): the same table, board, dough and pin as the real roti's, and only
 // the stroke to learn. A smaller ball and an arrow that never burns down: up the board first (a push away), then across
 // the way it was rolled; two strokes (the band counts them) and it ends. No Harbans's hand or words, no tava's glow, no
 // dotted ring, no meter, no warning and no reactions of hers: nothing of the real play's beat, sizes or lines. A stroke

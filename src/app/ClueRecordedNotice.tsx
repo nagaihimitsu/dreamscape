@@ -9,7 +9,7 @@ export const CLUE_NOTICE_MS = NOTICE.long;
 export type ClueNoticeWord = { key: number; text: string };
 
 /**
- * 「手がかり帳に「{titleJa}」を記録しました。」 (3.11, 2026-11-18): right under the header like 「…を手に入れました」, for a clue
+ * 「手がかり帳に「{titleJa}」を記録しました。」 (3.11): right under the header like 「…を手に入れました」, for a clue
  * recorded outside the observation (a date, a walk or a scene has no clue book button that gleams; a player without sound or
  * vibration learns it here). It takes no presses and no focus; its status region stays mounted with the header, so screen
  * readers announce it politely. It is shown for CLUE_NOTICE_MS, long enough to read beside the line being read (the clue

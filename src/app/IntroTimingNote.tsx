@@ -1,6 +1,6 @@
 import { INTRO_MILESTONES, type IntroMilestone, type IntroTiming } from "./intro-timing";
 
-// 最初の3分の計測's words (2026-11-13; Debug mode only): loaded lazily by GameApp's ≡メニュー while Debug mode is on, so
+// 最初の3分の計測's words (Debug mode only): loaded lazily by GameApp's ≡メニュー while Debug mode is on, so
 // none of it is in the files the title page loads (scripts/dist-guard.ts lazyDebugMarkers).
 
 const MILESTONE_JA: Readonly<Record<IntroMilestone, string>> = {

@@ -4,7 +4,7 @@ import { TOUCH } from "./touch";
 /**
  * The guard of a choice point, the same in every conversation: its choices take a press only TOUCH.guardMs after they
  * open (`open`: the line they answer is shown), so the tap that revealed the line, or the second of a double tap on the
- * scene, never chooses unread (2026-11-30: a guide, an epilogue and a quiz's talk took it at once). `key` names the
+ * scene, never chooses unread (a guide, an epilogue and a quiz's talk included). `key` names the
  * choice point: a new one waits again. `armed`: the choices take a press now (their buttons are disabled before, which
  * also holds keyboard and assistive input). `take(choose)` lets one press of the choice point through: another is
  * refused until `choose` fails (returns false), as a press the game could not take leaves the choices as they were.

@@ -148,7 +148,7 @@ export function unusedPublicFiles(sources: ContentSources): ContentWarning[] {
   const registeredAmbienceIds = new Set(objectList(isObject(ambienceCatalog) ? ambienceCatalog.tracks : undefined).map((track) => track.id)
     .filter((id): id is string => typeof id === "string"));
   // A pose's moving standing picture (`avatar`, a folder ending in "/", and `avatarFace`, the face's folder all costumes
-  // share, 2026-11-20): the game reads their files by the folder (avatar.json, rig.json, built/; the face's drawings and
+  // share): the game reads their files by the folder (avatar.json, rig.json, built/; the face's drawings and
   // sprites.json), so every file inside them counts as used (character-assets.ts checks the fields' form).
   const characterCatalog = sources.catalogs["presentation/characters.json"]?.value;
   const avatarFolders = objectList(isObject(characterCatalog) ? characterCatalog.characters : undefined)
@@ -285,7 +285,7 @@ function entryKeys(table: FieldTable, prefix = ""): string[] {
 /**
  * The clues the files `own` accepts provide in the merged tourism catalog: how many are observation-only (no quiz question depends
  * on them, docs/07; not a clue a scene gives, `heard`, nor one of an observation no scene opens (`opened`: the scenes' `# observe:`),
- * such as a reasoning quiz's case evidence; 2026-11-18) and how many a scene gives (conversation clues: `# clue:`, `# on_done: clue`).
+ * such as a reasoning quiz's case evidence) and how many a scene gives (conversation clues: `# clue:`, `# on_done: clue`).
  */
 function clueCounts(sources: ContentSources, own: (file: string) => boolean, heard: ReadonlySet<string>, opened: ReadonlySet<string>):
   { observationOnly: number; conversation: number } {

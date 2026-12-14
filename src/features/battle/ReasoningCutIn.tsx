@@ -59,7 +59,7 @@ export function ReasoningCutIn({
       data-testid="reasoning-cutin"
       data-kind={kind}
       data-reduce-motion={reduced || undefined}
-      // A tap anywhere on it skips it too (2026-11-13), but not the second tap of the double tap that brought it.
+      // A tap anywhere on it skips it too, but not the second tap of the double tap that brought it.
       onClick={(event) => {
         if (event.target instanceof Element && event.target.closest("button")) return;
         if (isSecondTap(performance.now() - shownAt.current)) {

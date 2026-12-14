@@ -3,8 +3,8 @@ import { searchEnding, searchRules, type SearchGame, type SearchRecord, type Sea
 import { t } from "../../i18n";
 
 // The parasol's rules (docs/13 2.4): a search skin of three rounds, the three things the heroine later tells the vegetable
-// seller she saw from the window (2026-11-13 playtest: the game now looks at what the story reports), each a different
-// kind of looking (2026-11-14, round 3: 「難しく、楽しく」). Round 1, compare: her old parasol among the street's umbrellas
+// seller she saw from the window (the game looks at what the story reports), each a different
+// kind of looking (2026-11-14: 「難しく、楽しく」). Round 1, compare: her old parasol among the street's umbrellas
 // (the tag's `at`: one of the near pavement's stalls; two more old parasols, two more vegetable stalls). Round 2, watch:
 // the customer arguing with her over the price, among six others; the argument comes in bursts (arms up and the ₹!), and
 // two others throw their arms up between them, shouting too, with no ₹ (the feints). Round 3, catch (the climax): she
@@ -15,7 +15,7 @@ import { t } from "../../i18n";
 // (`pointed`). The rating (★, the result card only) adds the time. The tag's `rounds` may play fewer. The bursts, feints
 // and the handover are on the field's clock from the round's start (parasolActive: the skin draws them, the tests' bot
 // reads them); the outcome never reads a time. Nothing is random. Pure.
-// The practice (`warmup`, 2026-11-16: shorter and simpler than the real look, never its preview) is a look of its own:
+// The practice (`warmup`; 2026-11-16 user decision: shorter and simpler than the real look, never its preview) is a look of its own:
 // one round, four plain umbrellas of different colours on the far pavement, the blue one to find, gone by
 // PARASOL_WARMUP_MS (she points it out then); none of the real rounds' look-alikes, bursts, feints or children, and none of
 // their places (the real finds are all on the near side, the tag's `at` among them).
@@ -89,7 +89,7 @@ export type ParasolTuning = {
 export const PARASOL_TUNING: ParasolTuning = {
   idleMs: 8000, idleAfterLeftMs: 4000, quickMisses: 1, starMsPerRound: 1700,
   argueFirstMs: 1500, argueEveryMs: 2600, argueForMs: 1000, feintGladMs: 450, feintWaveMs: 1950, feintStretchMs: 2550, feintForMs: 900,
-  // The climax (2026-11-14 playtest: at 6.5 s, waiting for her warning still caught the child): a beat at the stall after
+  // The climax (at 6.5 s, waiting for her warning would still catch the child): a beat at the stall after
   // the handover, then they run off and the round is over at 4.3 s.
   handoverMs: 700, walkFromMs: 1300, walkOffMs: 4300,
 };
@@ -189,7 +189,7 @@ export const parasolGameFor = (tuning: ParasolTuning): SearchGame<ParasolParams,
  * How well the look went (the result card's ★ only; never saved, never Ink), in step with the outcome: found with no
  * wrong look and every round within its time ★3, found ★2, found_slow ★1, pointed out not rated. The score is the time,
  * and the wrong looks when there were any (what took a ★ off a quick find): 「4.6秒・見間違い 2」; a ★2 says what ★3
- * asks (2026-11-14 playtest: 「5.8秒で見つけた」 did not say why it was not ★3): 「5.8秒（★3は5.1秒まで）」.
+ * asks (「5.8秒で見つけた」 alone does not say why it is not ★3): 「5.8秒（★3は5.1秒まで）」.
  */
 export function parasolRating(record: SearchRecord, params: ParasolParams, tuning: ParasolTuning = PARASOL_TUNING): MiniGameRating | null {
   const ending = searchEnding(record, parasolSetupFor(tuning)(params));

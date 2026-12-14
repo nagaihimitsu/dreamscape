@@ -17,7 +17,7 @@
 .travel-tour-itinerary li { padding: 0 0; }
 .travel-tour-end { color: var(--ds-ink-muted); }
 .travel-tour-seller { font-weight: var(--ds-weight-bold); }
-/* What one offer adds (2026-11-26: a guide, a shared car), right under its button. */
+/* What one offer adds (a guide, a shared car), right under its button. */
 .travel-tour-offer-note { margin: var(--ds-space-1) 0 var(--ds-space-2); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .travel-map-frame .leaflet-control-zoom a { display: grid; place-items: center; width: var(--ds-press-small); height: var(--ds-press-small); line-height: 1; }
 .travel-map-marker-wrap { background: transparent; border: 0; }
