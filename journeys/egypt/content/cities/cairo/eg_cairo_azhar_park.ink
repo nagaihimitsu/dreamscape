@@ -1,34 +1,28 @@
 INCLUDE modules.ink
 -> DONE
 
-// アズハル公園の場所のファイル（2026-11-29。2026-11-30 に3回作り直した：REWRITE_20261130.md 4章）。デート「がれきに一本」。
-// 前の稿（案内の紙の読み上げ）も、その次の稿（婚約写真の代役）も使わない。代役の稿はインド編チーニー・カ・ラウザーの「代役の二人」と重なったため外した。
-// インド編のデートと筋を照らした：写真・婚約・代役・恋人のふり・猿・子どもの遊び・食べ物・鳩・噂話は使わない。
-// 第三者：公園の年配の庭師（架空）。欲しいもの：城塞の見えるベンチの真ん前に、今日じゅうに苗木を一本植えること。腰が痛くて、穴が手のひらの深さで止まっている。
-//   彼女は「いちばんの景色がふさがる」と場所に反対し、反対しながら掘る（ぶつかり）。
-//   反転（最後）：庭師は理由を言わない。ベンチで昼のパンを広げ、苗木の影の落ちる所に足を置き直す。日陰の無いベンチの、自分の昼の日陰だった（相手が勝つ）。
-// 体験と彼女の体：彼女が自分から「掘ってもいいですか」と言い、シャベルを持つ。少し掘るとすぐ、がれき（割れた煉瓦・石）に当たる。
-//   掘る穴が、そのまま丘の中身を見せる（何百年も町のがれきを捨てた丘：sub A1。説明は庭師のひと言だけ。城壁の話は入れない）。
-// 1回目の選択で、出来事が変わる（インド編メヘターブの「振らなかった」の形を見本に、選んだやり方がそのまま木の植わり方になる）：
-//   lift    大きな石を二人で持ち上げる → 石は抜けるが、彼女が尻もちをつく（謝らない失敗。笑い）。木はまっすぐ植わる
-//   around  石をよけて掘る → 穴がいびつになり、木が少し傾いて植わる。庭師は「傾いた木は、風を覚える」と言い張る
-//   her     掘る場所を彼女に決めてもらう → 彼女が地面を踏んで音を聞いて選ぶ。結果は噛み合いで変わる（柔らかい土か、もっと硬い所か）
-//   どの道でも、穴の底から、模様の残った器のかけらが一つ出る。
-// 2回目の選択：そのかけらをどうするか：〈持って帰ろう〉〈木の下に埋め戻そう〉〈庭師さんに渡そう〉。庭師は「丘の物は丘に」と言う人。
-//   行き先が分かれる：彼女が断って埋める／庭師に頼んでもらう・埋めて木に名前を付ける／埋めて言いそびれる・庭師が孫に持ち帰る／がれきの山へ戻る。
-// 小話：sub A2（公園のお金を出した人は、カイロを造ったファーティマ朝のカリフの子孫）は、苗木を植える庭師の小言から出す。
-//   「カリフの骨を捨てた東のごみの丘が、この丘かもしれない」は、ハーン・ハリーリを終えたときだけの、彼女の「もしかして」（sub A2【仮定】。言い切らない）。
-// 謝る拍は置かない（2026-11-30 の編全体の決まり）。人前の触れ合いは控えめ（設計 0章の5）：土の付いた手を見せ合うだけ。
-// 昼だけのデート（cairo.data.json の出来事の endWindows で18:00までに終わる。種明かしが日の向き・苗木の影・昼のパンなので。2026-12-07 の点検 G3-07）。
+// アズハル公園のデート（2026-12-14 に一から書き直した。前の稿の「苗木を植える」「器のかけら」はやめた）。昼だけ（cairo.data.json の出来事の endWindows で18:00までに終わる）。
+// 第三者：公園の年配の庭師（架空）。二十八年前、この丘のごみを運び出す工事で働き、ごみの下から城壁が出てくるのを見た。今は生け垣を刈っている。
+// 小話：
+//   丘は何百年も町のがれきを捨てた所で、深い所で四十メートル。百万立方メートルより多くを運び出して公園にし、2005年に開いた。
+//   工事の途中（1998年）で、ごみの下からアイユーブ朝の城壁が、十五メートルの深さ・一・五キロにわたって出てきた。門の一つは中で道が折れている（攻める者に先を見せない）。
+//   その門の名は、バルキーヤ門とされるが、本当は「新しい門」だったかもしれない、と学者が言う（八百年あまり前の「新しい門」）。
+//   公園のお金は、カイロを造ったファーティマ朝のカリフの子孫、アーガー・ハーン4世の寄付。
+//   ハリーリがカリフたちの墓を壊したとき、骨を町の東のごみの丘に捨てた、と伝わる（【伝説】。この丘のどこか、とは誰も確かめていない、と庭師が言い分ける）。
+//   ハーン・ハリーリの本筋（第1問が、市場の下はカリフの墓）を終えていれば、彼女がつなげる。
+// 体験：庭師が門のように直角に刈った生け垣の角を「向こうから見えないか、試してくれ」と頼まれ、彼女が角に隠れて驚かせる（噛み合い1回目は、驚かされた主人公の受け方）。
+//   彼女が「交代」と言い、今度は主人公が角で待つ（噛み合い2回目は、彼女の迎え方）。
+// 反転（最後）：庭師が角を門のように刈ったのは、昼寝のため。監督はいつも、向こうの道から来る（相手が勝つ）。
+// 悪い枝でも、しょんぼりにせず、言い返す・すねる・からかう（REDESIGN 2-3）。人前の触れ合いは、手を貸すくらいにする。
 
 ::: memory eg_cairo_date_azhar_park_memory
-title: がれきに一本
-description: 何百年分のがれきの丘を、庭師の代わりに掘った。穴の底から器のかけらが一つ出て、その穴に苗木を一本植えた。
+title: 曲がり角の門番
+description: ごみの丘だった公園で、庭師が門のように刈った生け垣の角に隠れて、二人で驚かせ合った。八百年前の門と同じ使い方をしていたのは、庭師のほうだった。
 :::
 
 === eg_cairo_date_azhar_park ===
 # scene
-# title: がれきに一本
+# title: 曲がり角の門番
 # when: count cairo_stories >= 1
 # hint: 昼、カイロの観光を一つ終えてから
 # person: eg_cairo_azhar_gardener
@@ -36,316 +30,248 @@ description: 何百年分のがれきの丘を、庭師の代わりに掘った�
 # background: eg_bg_cairo_azhar_park
 # speaker: narrator
 # term: eg_term_minaret
-丘の上の公園は、町の音が一段遠かった。芝生の向こうに、城塞の丸屋根と、ミナレットがいくつも並んで見える。
-# speaker: narrator
-ミナレットの先が、日を受けて白く光っている。
+丘の上の公園は、町の音が一段遠かった。芝生と噴水の向こうに、城塞の丸屋根と、ミナレットの先がいくつも並んでいる。
 # speaker: heroine
-# emotion: happy
-# voice: eg_cairo_date_azhar_park_030
-きれい……。いつも、あの下を歩いてるんだね
+# reaction: heroine,surprised_big,sparkle
+緑だ……。カイロに来てから、こんなに緑を見たの、初めてかも
 # speaker: narrator
-城塞のほうを向いたベンチのすぐ前で、年配の庭師が、地面に座りこんでいた。横に、鉢に入った細い苗木が一本。足もとの穴は、手のひらほどの深さしかない。
-# speaker: narrator
-# photo: eg_album_c435 # photo_caption: シャベルを杖に
-庭師はシャベルを杖にして立ち上がろうとして、腰を押さえて、また座った。
-# speaker: heroine
-# emotion: worried
-# voice: eg_cairo_date_azhar_park_031
-……あの。それ、何を植えるんですか
-# speaker: eg_cairo_azhar_gardener
-木だ。ここに、今日じゅうに、一本。……腰が、言うことを聞かない
+西の端まで歩くと、芝生がふいに切れた。見下ろすと、ずっと下のほうから、石の壁が立ち上がっている。丸い塔をいくつも挟んで、丘のふちに沿って、遠くまで続いている。
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: eg_cairo_date_azhar_park_032
-ここに？　……このベンチの、真ん前に？
-# speaker: narrator
-彼女はベンチと、穴と、その向こうの城塞の丸屋根を順に見た。
-# speaker: heroine
-# emotion: serious
-# voice: eg_cairo_date_azhar_park_033
-大きくなったら、ここから城塞が見えなくなりませんか。いちばんの景色なのに
+壁……？　公園の地面より、ずっと下から立ってる。どうして、こんなに低いところに
 # speaker: eg_cairo_azhar_gardener
-なる。それでいい
-# speaker: heroine
-# voice: eg_cairo_date_azhar_park_034
-え、よくないです。……せめて、もう少し横とか
+低いんじゃない。こっちが高いんだ
+# speaker: narrator
+生け垣の陰で、年配の庭師が、大きな刈り込みばさみを動かしていた。生け垣は、道の曲がり角で、定規を当てたように直角に刈りそろえてある。
 # speaker: eg_cairo_azhar_gardener
-景色は、丘のどこからでも見える。木は、ここだ
-# speaker: narrator
-庭師は一歩も譲らない顔で、浅い穴を指さした。彼女は少しむっとして、それから、苗木と庭師の腰を見比べた。
-# speaker: heroine
-# emotion: serious
-# voice: eg_cairo_date_azhar_park_035
-……掘るのは、手伝います。でも、場所には反対ですからね
+この丘は、町が何百年も、壊した家やがれきを捨ててきた山だ。深いところで、四十メートル
 # speaker: eg_cairo_azhar_gardener
-反対しながら掘れ。この丘は、すぐ固くなるぞ
-# speaker: narrator
-# photo: eg_album_c436 # photo_caption: 場所には反対ですからね
-彼女はシャベルを受け取って、両手で握り直した。最初のひと掘りは、土に軽く入った。
-# speaker: narrator
-# se: impact_thud
-二回目で、がつん、と手に響いた。
-# speaker: heroine
-# reaction: heroine,surprised,exclamation
-# voice: eg_cairo_date_azhar_park_036
-いった……。今の、石？
-# speaker: narrator
-# photo: eg_album_c437 # photo_caption: がつん、と煉瓦
-土の中から、割れた煉瓦の角がのぞいていた。その横に、白っぽい石のかけら。その下にも、また何か。
-# speaker: eg_cairo_azhar_gardener
-すぐこれだ。町が何百年も、壊した物を捨ててきた丘だからな
+二十八年前、わたしは、それをトラックで運び出していた。毎日、毎日。百万立方メートルより多い、と後で聞いた
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_date_azhar_park_037
-じゃあ、わたしが今、掘ってるのも……
+じゃあ、この芝生の下は、ぜんぶ……
 # speaker: eg_cairo_azhar_gardener
-町が捨てた物だ。好きなだけ掘れ
-# speaker: narrator
-彼女は交代でこちらにシャベルを渡し、また受け取り、二人で穴を広げた。手のひらが、すぐに土で白くなる。
-# speaker: narrator
-膝の深さまで来たところで、シャベルの先が、びくともしない物に当たった。土を払うと、大人の頭ほどの石だった。
+ごみだ。上に、新しい土をかぶせてある
 # speaker: eg_cairo_azhar_gardener
-……そいつは手ごわい。どうする
-* [「二人で、持ち上げよう」 # option: first_lift]
-    # profile: bold
-    # memory: eg_cairo_date_azhar_park_memory
-    -> lift
-* [石をよけて、横を掘る # option: first_around]
-    # profile: honest
-    # memory: eg_cairo_date_azhar_park_memory
-    -> around
-* [「どこを掘るか、決めて」と彼女に言う # option: first_her]
-    # profile: attentive
-    # memory: eg_cairo_date_azhar_park_memory
-    -> her_spot
-
-// 1回目の選択で、木の植わり方が変わる。どの道でも、穴の底から模様の残ったかけらが出て、2回目の選択（find）へ。
-= lift
-# speaker: narrator
-穴のふちに並んでしゃがみ、石の下に指をかけた。
-# speaker: heroine
-# emotion: serious
-# voice: eg_cairo_date_azhar_park_038
-いち、にの……さん！
-# speaker: narrator
-石は、思ったより素直に抜けた。抜けた勢いで、彼女は石を抱えたまま、後ろの芝生に尻もちをついた。
-{ romance_result == "negative":
-    # speaker: heroine
-    # reaction: heroine,exasperated,sweat
-    # voice: eg_cairo_date_azhar_park_039
-    ……今、手、先に離したでしょ。わたしだけ持ってたもん
-    # speaker: narrator
-    石を膝にのせたまま、彼女は少しむくれていた。庭師が、腰を押さえながら笑った。
-- else:
-    # speaker: heroine
-    # reaction: heroine,teasing_big,music
-    # voice: eg_cairo_date_azhar_park_040
-    抜けた！　……抜けたけど、わたしも抜けた。お尻から
-    # speaker: narrator
-    彼女は石を抱えたまま、芝生の上で笑い転げた。庭師まで、腰を押さえながら笑っていた。
-}
-# speaker: eg_cairo_azhar_gardener
-その石は、昔、どこかの家の壁だったかもしれんな。……ほら、穴がきれいになった。木は、まっすぐ立つ
--> find
-
-= around
-# speaker: narrator
-石はそのままにして、その横を掘り進めた。穴は、片側だけ深い、いびつな形になった。
-# speaker: narrator
-# photo: eg_album_c440 # photo_caption: 傾いた木は、風を覚える
-鉢から出した苗木を当ててみると、幹が少しだけ、石のないほうへ傾いた。
-{ romance_result == "negative":
-    # speaker: heroine
-    # emotion: worried
-    # voice: eg_cairo_date_azhar_park_041
-    傾いちゃった……。持ち上げてみれば、よかったかな
-- else:
-    # speaker: heroine
-    # emotion: teasing
-    # voice: eg_cairo_date_azhar_park_042
-    ちょっと傾いてる。……でも、石をよけて生えてるみたいで、かわいい
-}
-# speaker: eg_cairo_azhar_gardener
-傾いた木は、風を覚える。……と、わたしは言っている
-# speaker: heroine
-# reaction: heroine,teasing,music
-# voice: eg_cairo_date_azhar_park_043
-それ、今考えましたよね
--> find
-
-= her_spot
-# speaker: heroine
-# reaction: heroine,surprised,question
-# voice: eg_cairo_date_azhar_park_044
-わたしが？　……じゃあ、ちょっと待って
-# speaker: narrator
-# photo: eg_album_c441 # photo_caption: つま先で、とん、とん
-彼女は穴のまわりの地面を、つま先で一歩ずつ踏んでいった。とん、とん、と。三歩目で首をかしげ、五歩目で止まった。
-# speaker: heroine
-# emotion: serious
-# voice: eg_cairo_date_azhar_park_045
-ここ。音が、ちょっとだけ柔らかい
-# speaker: eg_cairo_azhar_gardener
-……音で選ぶやつは、初めて見た
-{ romance_result == "negative":
-    # speaker: narrator
-    掘りはじめて二回目で、がつん。さっきより大きな石だった。
-    # speaker: heroine
-    # reaction: heroine,exasperated,sweat
-    # voice: eg_cairo_date_azhar_park_046
-    柔らかかったのは、上のところだけだった……
-    # speaker: narrator
-    結局、元の穴に戻って、石の横を掘った。当ててみた苗木は、少し傾いた。
-    # speaker: eg_cairo_azhar_gardener
-    傾いた木は、風を覚える。……と、わたしは言っている
-- else:
-    # speaker: narrator
-    # photo: eg_album_c442 # photo_caption: すっと入る
-    シャベルは、すっと入った。石に当たらないまま、膝の深さまで掘れた。
-    # speaker: heroine
-    # reaction: heroine,happy,sparkle
-    # voice: eg_cairo_date_azhar_park_047
-    ほら！　当たった。……当たらなかった、のほうが正しいけど
-    # speaker: eg_cairo_azhar_gardener
-    ……がれきにも、すき間はあるか。今度から、わたしも踏んでみよう
-}
--> find
-
-= find
-# speaker: narrator
-苗木を入れる前に、彼女が穴の底を手でならした。指先に、平たい物が当たった。
-# speaker: narrator
-# photo: eg_album_c443 # photo_caption: 模様の残った器のかけら
-土を払うと、手のひらにのるほどの、器のかけらだった。内側に、線の模様が少しだけ残っている。
-# speaker: heroine
-# emotion: surprised
-# voice: eg_cairo_date_azhar_park_048
-……誰かが、これでごはんを食べてたんだ。たぶん、ずっと前に
-# speaker: eg_cairo_azhar_gardener
-割れたから、捨てた。捨てたから、ここにある。……丘の物は、丘にあるのがいちばんいい、と、わたしは思うがね
-# speaker: narrator
-庭師はそう言って、苗木の根もとに土をかけはじめた。がれきをよけて、少しずつ。
-# speaker: eg_cairo_azhar_gardener
-この公園の金を出したのは、昔この町を造ったカリフたちの子孫だそうだ
-# speaker: eg_cairo_azhar_gardener
-……だから、がれきの上でも丁寧に植えろと、うるさく言われる
-{ cond("done eg_cairo_main_khan_el_khalili_battle"):
-    # speaker: heroine
-    # emotion: worried
-    # voice: eg_cairo_date_azhar_park_049
-    ……アドリーさんの娘さんの宿題に、あったの。カリフたちの骨は、町の東のごみの丘に捨てられた、って
-    # speaker: heroine
-    # voice: eg_cairo_date_azhar_park_050
-    # photo: eg_album_c444 # photo_caption: もしかして、この丘
-    もしかして、この丘だったりして。……そう書いてあるのを見たわけじゃないけど
-    # speaker: eg_cairo_azhar_gardener
-    骨？　わたしが掘るのは、苗木の穴だけだ
-    # speaker: heroine
-    # voice: eg_cairo_date_azhar_park_051
-    でも、もしそうなら……子孫のお金で、そこに木を植えてることになるね
-}
-# speaker: narrator
-彼女は、かけらを手のひらにのせたまま、こちらを見た。
-* [「持って帰ろう。旅の記念に」 # option: second_keep]
-    # profile: playful
-    { romance_result == "negative":
-        // 彼女が断って、自分で埋める（持ち帰りを勧めた主人公と、意見が分かれる）。
-        # speaker: heroine
-        # emotion: serious
-        # voice: eg_cairo_date_azhar_park_052
-        ……ううん。それは、だめだと思う。この丘の物だもん
-        # speaker: narrator
-        彼女はかけらを、苗木の根もとの土の中に、そっと押しこんだ。言い方は柔らかかったが、迷いはなかった。
-        # speaker: eg_cairo_azhar_gardener
-        ……そっちの娘のほうが、わたしと話が合う
-    - else:
-        // 彼女が自分で庭師に頼んで、かけらを丘の別の花壇まで運ぶ。丘の物は丘から出さない（持ち帰らない）。
-        # speaker: heroine
-        # emotion: teasing
-        # voice: eg_cairo_date_azhar_park_053
-        ……庭師さん。これ、わたしに運ばせてもらえませんか。わたし、町のがれきを運んだ人になってみたい
-        # speaker: eg_cairo_azhar_gardener
-        丘の外には出すなよ。……向こうの端の花壇の縁に、一つ足りない所がある
-        # speaker: narrator
-        彼女はかけらを両手で持って、芝生の端から端まで歩いた。花壇の縁の隙間にはめると、ちょうどだった。戻ってくる足取りが、行きより少し大きかった。
-    }
-* [「木の下に、埋め戻そう」 # option: second_bury]
-    # profile: attentive
-    { romance_result == "negative":
-        // 埋めるが、彼女は本当は持っていたかった。言いそびれたまま残る。
-        # speaker: heroine
-        # emotion: worried
-        # voice: eg_cairo_date_azhar_park_054
-        うん。……分かってる。分かってるけど、ちょっとだけ、持っていたかったな
-        # speaker: narrator
-        彼女はかけらを根もとに置いて、上から土をかけた。かけ終わっても、しばらくその場所を見ていた。
-    - else:
-        // 埋めたあと、庭師が木に名前を付けろと言い、彼女が名前を付ける。
-        # speaker: narrator
-        二人で、かけらの上に土をかけた。苗木の根もとを、彼女が手のひらで押さえた。
-        # speaker: eg_cairo_azhar_gardener
-        植えたやつが、名前を付ける。この公園の、わたしの決まりだ
-        # speaker: heroine
-        # reaction: heroine,surprised,question
-        # voice: eg_cairo_date_azhar_park_055
-        え、名前？　……じゃあ、「かけら」
-        # speaker: eg_cairo_azhar_gardener
-        木に「かけら」か。……割れないように、よく育て
-    }
-* [「庭師さんに、渡そう」 # option: second_gardener]
-    # profile: honest
-    { romance_result == "negative":
-        // 庭師はいらないと言い、手押し車のがれきの山へ放る。かけらは、がれきに戻る。
-        # speaker: eg_cairo_azhar_gardener
-        いらん。毎日、山ほど出る
-        # speaker: narrator
-        # photo: eg_album_c447 # photo_caption: 手押し車の山
-        庭師はかけらを、ひょいと手押し車の荷台へ放った。割れた煉瓦の山にまぎれて、すぐにどれだか分からなくなった。
-        # speaker: heroine
-        # reaction: heroine,exasperated,sweat
-        # voice: eg_cairo_date_azhar_park_056
-        あ……。わたしの大発見、山ほどの一つに戻っちゃった
-    - else:
-        // 庭師が受け取って、自分の物入れにしまう。孫に見せるという。
-        # speaker: narrator
-        庭師はかけらを受け取って、目の高さに持ち上げて眺めた。
-        # speaker: eg_cairo_azhar_gardener
-        毎日、山ほど出る。……だが、模様が残ってるのは、珍しい。孫に見せてやろう
-        # speaker: narrator
-        庭師はかけらを、胸の物入れにしまった。それから、そこを軽く叩いた。
-        # speaker: heroine
-        # emotion: smile
-        # voice: eg_cairo_date_azhar_park_057
-        丘の物は丘に、じゃなかったんですか
-        # speaker: eg_cairo_azhar_gardener
-        わたしも、丘の者だ
-    }
--
-# speaker: narrator
-苗木は、腰の高さもなかった。根もとの土だけが、まわりの芝生より黒い。
-# speaker: narrator
-庭師は腰を押さえながらベンチに座ると、膝の上で、紙に包んだパンを開いた。それから、苗木の影の落ちるあたりに、自分の足をそろえて置き直した。
-# speaker: narrator
-指を立てて、日の向きと、苗木の先と、自分の頭を、一本の線で結ぶように確かめている。
-# speaker: heroine
-# reaction: heroine,surprised,question
-# voice: eg_cairo_date_azhar_park_058
-……庭師さん。もしかして、この木
-# speaker: eg_cairo_azhar_gardener
-夏は、暑い
-# speaker: narrator
-# photo: eg_album_c449 # photo_caption: お昼ごはんに負けた
-それだけ言って、庭師はパンをかじった。この丘のベンチには、どこにも日陰がなかった。
-# speaker: heroine
-# reaction: heroine,exasperated,sweat
-# voice: eg_cairo_date_azhar_park_059
-わたしの城塞、庭師さんのお昼ごはんに負けた……
-# speaker: eg_cairo_azhar_gardener
-十年待て。そのころには、わたしは涼しく食べて、あんたたちは、木の横から城塞を見る
-# speaker: narrator
-彼女は土で白くなった両手を、こちらに広げて見せた。こちらの手も、同じ色だった。
+ある朝、シャベルが石に当たった。掘っても、掘っても、石だった。……それが、あれだ。十五メートル下まで、一キロ半。ごみの中で、ずっと壁のままで立っていた
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_date_azhar_park_060
-景色をふさぐ木を、自分で植えちゃった。……十年後、ここに座る人に、ちょっとだけ恨まれるね
+埋まってても、壁のままだったんだ。……がんばり屋さんだね、あの壁
+# speaker: eg_cairo_azhar_gardener
+八百年あまり、門番をしていた壁だ。がんばり屋でなければ、つとまらん
+# speaker: narrator
+庭師は、はさみの先で、壁の途中の、ひときわ太い塔の組を指した。
+# speaker: eg_cairo_azhar_gardener
+あれが門だ。バルキーヤ門、と言われている。……ただ、学者には、本当は「新しい門」と呼ばれていた門だろう、と言う人もいる
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+八百年前の、新しい門……！　いつまで新しいの
+# speaker: eg_cairo_azhar_gardener
+名前は、建てた日のまま残る。……あの門はな、中で、道が折れている
+# speaker: eg_cairo_azhar_gardener
+攻めてくる者は、角を曲がるまで、先が見えない。曲がったところで、待っていた者に、上からやられる
+# speaker: narrator
+庭師は、自分の生け垣の直角の角を、はさみで、こん、と叩いた。
+# speaker: eg_cairo_azhar_gardener
+それで、だ。この角を、あの門と同じに刈った。向こうの道から歩いてきて、角の内側が見えないか、誰かに試してほしかった
+# speaker: heroine
+# reaction: heroine,teasing,exclamation
+試します！　わたしが待つほう。……あなたは、向こうから歩いてきて。ゆっくりでいいから
+# speaker: narrator
+彼女はそれだけ言うと、生け垣の角の内側へ、するりと消えた。
+# speaker: narrator
+言われたとおり、道の向こうまで戻って、ゆっくり歩いてきた。生け垣は肩より高く、角の内側は、本当に何も見えない。
+# speaker: narrator
+角を曲がった。
+# speaker: heroine
+# reaction: heroine,teasing_big,exclamation
+わっ！
+* [「……やられた」と、芝生に倒れてみせる # option: play_dead]
+    # profile: playful
+    # memory: eg_cairo_date_azhar_park_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,surprised,question
+        あ。……そこ、さっき水をまいてたところ
+        # speaker: narrator
+        背中が、じわりと冷たくなった。彼女は口をおさえて、肩を震わせている。
+        # speaker: heroine
+        # emotion: teasing
+        門番の勝ち。……倒れる場所まで、ちゃんと見てから倒れないと
+    - else:
+        # speaker: narrator
+        彼女は一瞬きょとんとして、それから、声を出して笑った。芝生の上に膝をついて、手を差し出す。
+        # speaker: heroine
+        # emotion: teasing_big
+        はい、捕虜。……門番、一人で勝っちゃった。起きて
+    }
+* [「心臓、止まるかと思った」 # option: really_scared]
+    # profile: honest
+    # memory: eg_cairo_date_azhar_park_memory
+    { romance_result == "negative":
+        # speaker: narrator
+        彼女は、こちらの顔を下からのぞきこんだ。
+        # speaker: heroine
+        # emotion: exasperated
+        ほんとに？　顔、ぜんぜん変わってないよ。……驚かせがいがないなあ、もう
+    - else:
+        # speaker: heroine
+        # reaction: heroine,shy,music
+        ほんと？　やった。……あ、喜んじゃいけないのか。でも、ちょっとうれしい
+        # speaker: heroine
+        # emotion: teasing
+        八百年前の門番の気持ち、ちょっと分かった
+    }
+* [「足音で、分かってた」 # option: knew_it]
+    # profile: bold
+    # memory: eg_cairo_date_azhar_park_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,anger
+        ……分かってたなら、驚いてよ。そういうのは、礼儀でしょ
+        # speaker: narrator
+        彼女は生け垣の葉を一枚つまんで、こちらの肩に、ぺたりとのせた。
+    - else:
+        # speaker: heroine
+        # reaction: heroine,teasing,question
+        うそ。……ほんとに？　じゃあ、次は足音、消す
+        # speaker: narrator
+        彼女はその場でつま先立ちになって、芝生の上を二、三歩、音を立てずに歩いてみせた。
+    }
+-
+# speaker: eg_cairo_azhar_gardener
+見えなかったか。……よし
+# speaker: narrator
+庭師は二人の顔ではなく、生け垣の角だけを見て、満足そうにうなずいた。
+// 子孫とごみの丘【伝説】。暗くしない：庭師の「失礼します」で閉じる。
+# speaker: heroine
+# emotion: smile
+ねえ、庭師さん。ごみの山を公園にするなんて、誰が考えたんですか
+# speaker: eg_cairo_azhar_gardener
+お金を出したのは、アーガー・ハーンという人だ。この町を造った、ファーティマ朝のカリフたちの子孫だそうだ
+{ cond("done eg_cairo_main_khan_el_khalili_battle"):
+    # speaker: heroine
+    # reaction: heroine,surprised,exclamation
+    カリフたち……！　ハーン・ハリーリの下が、その人たちのお墓だったんです。アドリーさんの娘さんの宿題に、あった
+    # speaker: eg_cairo_azhar_gardener
+    知っているなら、話が早い。ハリーリは墓を壊したとき、骨を、町の東のごみの丘に捨てた、と伝わっている
+- else:
+    # speaker: eg_cairo_azhar_gardener
+    カリフたちの墓は、昔、町の真ん中にあった。市場を建てるのに壊されて、骨は、町の東のごみの丘に捨てられた、と伝わっている
+}
+# speaker: eg_cairo_azhar_gardener
+町の東のごみの丘。……つまり、ここだ。この丘のどこに、とは、誰も確かめていないがね
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+じゃあ……ご先祖が捨てられた丘を、何百年もたってから、子孫が、庭にしたの？
+# speaker: eg_cairo_azhar_gardener
+そういうことになる。だから、わたしは、花壇を掘るときには、ひと言、挨拶をする
+# speaker: heroine
+# reaction: heroine,teasing,question
+挨拶？　なんて言うんですか
+# speaker: eg_cairo_azhar_gardener
+失礼します、だ。掘るからな
+# speaker: heroine
+# emotion: teasing_big
+……ふふっ。礼儀正しい庭師さん
+# speaker: narrator
+彼女は芝生の端にしゃがんで、土の上に、そっと手のひらをのせた。
+# speaker: heroine
+# emotion: smile
+失礼しました。……さっき、ここで、ちょっと騒ぎました
+# speaker: narrator
+立ち上がると、彼女はくるりとこちらを向いた。
+# speaker: heroine
+# emotion: teasing
+じゃあ、交代。今度は、あなたが角で待つ番。わたしが向こうから歩いてくるから。……足音、消してくるからね
+# speaker: narrator
+彼女は道の向こうへ歩いていった。生け垣の角の内側で待つと、本当に、足音が聞こえない。
+# speaker: narrator
+葉のすきまから、ゆっくり近づいてくる影だけが、ちらちらと見えた。
+* [角で待たずに、こちらから迎えに出る # option: meet_her]
+    # profile: bold
+    { romance_result == "negative":
+        # speaker: narrator
+        角を出たところで、つま先立ちの彼女と、正面から鉢合わせた。
+        # speaker: heroine
+        # reaction: heroine,exasperated,anger
+        ずるい！　出てきたら、門の意味がないでしょ。……八百年分の門番に、怒られるよ
+    - else:
+        # speaker: narrator
+        角を出たところで、つま先立ちの彼女と、正面から鉢合わせた。近すぎて、二人とも一歩も動けなかった。
+        # speaker: heroine
+        # reaction: heroine,shy,blush
+        ……それ、隠れてない。迎えに来ただけでしょ
+        # speaker: heroine
+        # emotion: shy
+        ……まあ、いいけど。驚いたのは、ほんとだから
+    }
+* [門番のふりをして、「通行料」と手を出す # option: toll]
+    # profile: playful
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,teasing,anger
+        払いません。……わたし、この丘のカリフの、知り合いの、知り合いなので
+        # speaker: narrator
+        彼女はつんとあごを上げて、差し出した手の横を、すたすたと通りすぎていった。三歩先で、こらえきれずに吹き出した。
+    - else:
+        # speaker: narrator
+        彼女は足を止めて、ポケットを探るふりをした。それから、足もとに落ちていた小さな赤い花を一つ拾って、こちらの手のひらにのせた。
+        # speaker: heroine
+        # emotion: teasing_big
+        はい、通行料。……この丘で、いちばん新しいもの
+    }
+* [角の向こうから、先に声をかける # option: call_out]
+    # profile: attentive
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,sigh
+        ……もう。それじゃ、隠れた意味がないでしょ。門番、やさしすぎ。クビです
+        # speaker: narrator
+        クビを言いわたしてから、彼女は、少しだけ笑った。
+    - else:
+        # speaker: narrator
+        彼女の足が止まった。角の向こうから、くすっと笑う声がした。
+        # speaker: heroine
+        # reaction: heroine,shy,music
+        ……声で、驚いた。わっ、より、そっちのほうがずるい
+    }
+-
+// 反転：庭師の角は、昼寝のためだった。
+# speaker: narrator
+生け垣のほうを振り返ると、庭師の姿がなかった。
+# speaker: narrator
+角の内側をのぞくと、庭師が芝生の上で、帽子を顔にのせて、あおむけに寝ていた。はさみは、胸の上で組んだ手の中にある。
+# speaker: narrator
+向こうの道を、帽子をかぶった男が、名簿のような板を持って歩いてきた。
+# speaker: narrator
+男が角を曲がる、ちょうどそのとき。庭師はもう立ち上がって、何ごともなかったように、ぱちん、ぱちんと、生け垣を刈っていた。
+# speaker: narrator
+男は庭師にうなずいて、通りすぎていった。
+# speaker: heroine
+# reaction: heroine,surprised,question
+……庭師さん。もしかして、この角って
+# speaker: eg_cairo_azhar_gardener
+監督は、いつも、あっちから来る
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+八百年前の門と、同じ使い方……！　「試してほしい」って、そういうこと？
+# speaker: eg_cairo_azhar_gardener
+二人も試したんだ。間違いない。……この角は、よくできている
+{ cond("stage >= 3"):
+    # speaker: narrator
+    丘を下る道にも、曲がり角がいくつもあった。最初の角の手前で、彼女が足を止めた。
+    # speaker: heroine
+    # emotion: shy
+    ……次の角は、二人で曲がろう
+    # speaker: heroine
+    # emotion: teasing
+    そしたら、どっちも驚かなくてすむでしょ。……驚くのも、ちょっと楽しかったけど
+- else:
+    # speaker: narrator
+    丘を下りながら、彼女は、曲がり角が来るたびに、こちらの顔を横目で見た。
+    # speaker: heroine
+    # emotion: teasing
+    ……隠れないよ。今日は、もうしない。……たぶん
+}
 -> END

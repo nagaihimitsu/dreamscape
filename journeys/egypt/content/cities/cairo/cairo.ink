@@ -225,7 +225,7 @@ description: ムイッズ通りの南、ズワイラ門の下の小さな仕立�
 ::: person eg_cairo_azhar_gardener
 name: 庭師
 character: eg_cairo_azhar_gardener
-description: アズハル公園の年配の庭師。腰が痛い日も、今日じゅうに一本植えると決めたら植える。花壇を掘るたびに出てくるがれきを見て、丘の物は丘に、と言う。
+description: アズハル公園の年配の庭師。二十八年前、この丘のごみを運び出す工事で働き、ごみの下から城壁が出てくるのを見た。生け垣の角を、門のように直角に刈っている。
 :::
 
 ::: person eg_cairo_karkade_seller
