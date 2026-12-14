@@ -1,12 +1,19 @@
 INCLUDE modules.ink
 -> DONE
 
-// サッカラ（ジェセル王の階段ピラミッド）の場所のファイル（2026-11-30 に作り直した。REWRITE_20261130 4章：型 11「役割の交換」＋ 10「計画が成功しすぎて困る」）。
-// 流れ：（初めてタクシーでサッカラへ向かうとき）運転手アシュラフの昼ごはん → 観光案内 → クイズ（大学院生のハーテム）。
-// 案内では、クイズの答え（本物のイムホテプ・入れない礼拝堂・呪いの文の宛て先）を先に言わない。
-// アシュラフにもらったターメイヤ（品物 eg_cairo_taameya）を持っていれば、クイズの後にハーテムへ渡せる（その品物のただ一つの使い道）。
-// クイズを終えると、手がかり eg_clue_cairo_saqqara_curse（本物の呪いの文）と eg_clue_cairo_horemheb（王家の谷へ移った将軍の墓）を記録する。
-// 土地の事実を言う寄り道は scenes/catalog.json に出典を書く（eg_cairo_trip_saqqara_taxi）。
+// サッカラ（ジェセル王の階段ピラミッド）の場所のファイル（2026-12-14 に、本筋の場面を一から書き直した。前の版「にわか案内人」の筋・人物・声・写真には合わせていない）。
+// 流れ：（初めてタクシーでサッカラへ向かうとき）運転手アシュラフの昼ごはん → 観光案内 → 本筋の場面「千年あとの客」。
+// マルワ：日本語のガイドの見習い。明日、初めて日本からの団体（二十人）を案内する。父ユースフの手書きの台本の手帳で、誰もいない中庭に向かって練習している。
+//   手帳は1994年からの青いインクの字に、黒いペンの直しと、鉛筆の書き足しが重なっている。かっこの中に「（ここで、お客さまが笑う）」のような、ト書きが書いてある。
+// ユースフ：マルワの父。もと日本語のガイド。2011年から案内をしていない。電話の声だけで出る。南の墓の青い壁を、自分では一度も見たことがない。
+// 主題は「書き足し」。ピラミッドは平たい墓から二度広げて六段になり、下に前の王たちの器を4万個しまった。王の名「ジェセル」は、千年あとに訪れた人たちの呼び名。
+//   父の手帳にも、娘の字と、最初の客の字が足される。
+// クイズ：1 南の中庭の境の石（セド祭）／2 セルダブの二つの穴／3 青い壁がまねた物（葦のむしろ）／4 「ジェセル」は誰が呼んだ名か（父が電話で出す）。
+// 展示は2つ。ジェセル王の座像の古い絵葉書（トリノ・エジプト博物館の写真アーカイブ）／ピラミッドの地下の青い板の壁（メトロポリタン美術館）。
+// 囲む所（# exhibit_focus:）：座像＝顔 0.41 0.09 0.18 0.11、台の前の面の字 0.26 0.87 0.48 0.11／青い板＝板の並び 0.4 0.45 0.2 0.12。
+// アシュラフにもらったターメイヤ（品物 eg_cairo_taameya）を持っていれば、南の墓から上がった後にマルワへ渡せる（その品物のただ一つの使い道）。
+// 終えると、手がかり eg_clue_cairo_saqqara_vessels（ピラミッドの下の4万の器）を記録する。
+// 事実の元：クイズ・展示・手がかり・場面の出典（cairo.data.json）。調べの資料は authoring/research/egypt-myth-20261213/sites/cairo_giza_saqqara_dahshur.md の SQ1〜SQ8。
 
 // 【寄り道】サッカラへのタクシー（初めてタクシーでサッカラへ向かうとき。動く前）
 // 意図：アシュラフの「息子が運転手を継ぎたい」は台詞で白状させない。息子からの電話の道案内に、文句を言いながら従う姿で見せる。
@@ -106,11 +113,31 @@ INCLUDE modules.ink
 窓の外で、建物が少しずつまばらになっていった。
 -> END
 
+::: exhibit eg_exhibit_cairo_saqqara_djoser_statue
+name: ジェセル王の座像
+place: カイロのエジプト考古学博物館（もとはサッカラのセルダブ）
+description: 階段ピラミッドの北のセルダブ（像の小部屋）で、1924〜25年の発掘で見つかった、石灰岩の王の座像です。高さ142センチ。人と同じ大きさのエジプトの像では、知られているかぎりいちばん古いもので、もとは色が塗られていました。
+description: 目には水晶と黒曜石がはめこまれていましたが、昔の泥棒がえぐり取りました。台の前の面には、王の称号と、ホルスの名「ネチェリケト（神の体）」が彫られています。
+description: 今、セルダブの中に座っているのは、石膏で作った写しです。
+photo_note: トリノ・エジプト博物館の写真アーカイブが公開している、カイロの博物館の古い絵葉書です（Album3_039）
+image: eg_img_cairo_saqqara_djoser_statue
+:::
+
+::: exhibit eg_exhibit_cairo_saqqara_blue_tiles
+name: 地下の部屋の、青い板の壁
+place: ニューヨークのメトロポリタン美術館（もとはサッカラの、ジェセル王の地下の部屋）
+description: 階段ピラミッドの地下の部屋の壁を飾っていた、青いファイアンスの板です。ファイアンスは、砕いた石英を練って焼き、表面をガラス質で光らせた焼き物。縦に長い小さな板が、白い横の帯をはさんで、何段も並んでいます。
+description: 地下の部屋の壁は、王宮の壁に掛けた葦のむしろをまねて組まれていました。周壁の南の端の「南の墓」の地下にも、同じ青い板の壁の部屋が三つあります。
+description: 高さ113センチ、幅73.7センチ。1948年に、美術館が交換で手に入れました。
+photo_note: メトロポリタン美術館が公開している写真です（48.160.1）
+image: eg_img_cairo_saqqara_blue_tiles
+:::
+
 ::: observation cairo_saqqara
 name: サッカラ
-description: 階段ピラミッドの周壁の前で、寝そべって彫られた扉を写す大学院生に会う。映画の悪役の墓を探す団体が、こちらへ来る。
+description: 階段ピラミッドの南の中庭で、誰もいない所へ日本語で案内をしている女の人に会う。手にした手帳は、父親の字でいっぱいだ。
 image_asset: eg_img_cairo_saqqara
-clues: eg_obs_cairo_saqqara_six_steps eg_obs_cairo_saqqara_limestone eg_obs_cairo_saqqara_scaffold eg_clue_cairo_saqqara_curse eg_clue_cairo_horemheb
+clues: eg_obs_cairo_saqqara_six_steps eg_obs_cairo_saqqara_limestone eg_obs_cairo_saqqara_scaffold eg_clue_cairo_saqqara_vessels
 :::
 
 ::: clue eg_obs_cairo_saqqara_six_steps
@@ -134,560 +161,741 @@ title: 下の段の足場
 description: この写真の足場は修復のためのもの。修復は2006年に始まり、14年かけて、2020年3月に見学が再開された。
 :::
 
-::: clue eg_clue_cairo_saqqara_curse
+::: clue eg_clue_cairo_saqqara_vessels
 observation: cairo_saqqara
 kind: document
-title: 本物の呪いの文
-description: サッカラの古い役人の墓には、本物の墓の呪いの文が、まれに残っている。墓を荒らす泥棒より、墓を世話する神官に宛てて、墓を大切に、清らかに保てと求めたものらしい。ツタンカーメンの墓には、呪いの文は彫られていなかった。――サッカラで、碑文を写す大学院生のハーテムに聞いた。
+title: ピラミッドの下の、4万の器
+description: 階段ピラミッドの地下の、東の側の回廊から、石の器・鉢・壺が4万個以上見つかった。多くはジェセル王より前の物で、第1・第2王朝の王たち（デン、セメルケト、ニネチェル、セケムイブ）の名が刻まれていた。ジェセルは荒らされた先祖の墓を直し、その副葬品を守るために、自分の地下の回廊へ移して封じた、と今は考えられている。――サッカラで、マルワの父の手帳に書いてあった。
 :::
 
-::: clue eg_clue_cairo_horemheb
-observation: cairo_saqqara
-kind: document
-title: 使われなかった将軍の墓
-description: 将軍ホルエムヘブは、サッカラに自分の墓を造った。けれど本当に王になると、王家の谷に王の格にふさわしい新しい墓を造り、サッカラの墓には葬られなかった。――サッカラで、ハーテムに聞いた。
-:::
-
-// 【観光案内】クイズの答えは言わない。
+// ───── 観光案内（頭の札のない普通の knot。本筋の場面が最初に呼ぶ）。周壁、細い通路、葦の束の柱の廊下、南の中庭。
+// クイズの答え（境の石・セルダブの穴・青い壁・王の名）は言わない。
 === eg_cairo_saqqara_guide ===
 # background: eg_bg_cairo_saqqara
 # speaker: narrator
-台地の上は、砂と石の色しかなかった。その中に、長い石の壁が続いている。
+台地の上は、砂と石の色しかなかった。その中に、白っぽい石の壁が、どこまでも続いている。
 # speaker: narrator
-# photo: eg_album_c098 # photo_caption: 十四の閉じた扉
-壁には縦の溝が並び、ところどころに、閉じた扉が彫ってある。
+壁は、まっすぐではなかった。出っ張りと引っこみが縦の溝になって、波のように繰り返している。ところどころに、閉じた扉が彫ってあった。
 # speaker: heroine
-# voice: eg_cairo_saqqara_guide_001
-扉、いっぱいあるね。……どこから入るんだろう
+# emotion: surprised
+また扉。……さっきから、全部、閉まってる
 # speaker: narrator
-彫られた扉は十四。本当の入口は、東の面の端に一つだけだ。
+彫られた扉は、十四。本当に通れる入口は、東の面の端に、一つだけだ。
+# speaker: heroine
+# emotion: teasing
+十四回ノックして、十五回目で、やっと開くんだ。……王さま、意地悪
+* [本物の入口を、先に見つける # option: saqqara_guide_find_door]
+    # speaker: narrator
+    壁の端の一か所だけ、影が深く落ちている。指さすと、{heroine_name}が振り向いた。
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    ずるい。わたしが見つけたかったのに
+* [閉じた扉を、ノックしてみる # option: saqqara_guide_knock]
+    # speaker: narrator
+    石の扉を、こつ、と叩く。返事はない。
+    # speaker: heroine
+    # emotion: teasing
+    留守みたい。……それとも、こっちは、王さま専用の扉なのかな
+* [彼女がノックするのを、見ている # option: saqqara_guide_watch]
+    # speaker: narrator
+    {heroine_name}は、閉じた扉の前で立ち止まって、こぶしで、こつ、と叩いた。それから、そっと耳を当てた。
+    # speaker: heroine
+    # reaction: heroine,shy,blush
+    ……なに？　一回、やってみたかったの
+-
+# speaker: narrator
+本当の入口をくぐると、すぐに、人がやっとすれちがえるほどの細い通路になった。
+# speaker: narrator
+見上げると、天井の石が、丸太を並べた形に彫ってある。
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: eg_cairo_saqqara_guide_002
-十四回まちがえて、十五回目で入れるの？　……誰のための扉なんだろう
+天井が、丸太。……でも、石だよね、これ
 # speaker: narrator
-入口の細い通路を抜けると、石の柱が二列に並ぶ廊下になった。
+通路の先は、柱の並ぶ、薄暗い廊下だった。壁から突き出した柱が、二本ずつ組になって、奥へ奥へと続いている。全部で、四十本。
 # speaker: narrator
-# photo: eg_album_c099 # photo_caption: 草と木のふりをした石
-柱は、束ねた葦の形に彫ってある。見上げると、天井の石は丸太の形だった。
-# speaker: heroine
-# voice: eg_cairo_saqqara_guide_003
-石なのに、草と木のふりをしてる
+柱は、葦の束をまとめて縛った形をしていた。縦の筋が、細かく刻んである。
+# speaker: narrator
+{heroine_name}は、柱の一本に、手のひらを当てた。
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_saqqara_guide_004
-石で建てるのに、まだ慣れてなかったのかな。それとも、慣れた形のまま建てたかったのかな
-# speaker: narrator
-# photo: eg_album_c100 # photo_caption: 最初は、階段だった
-廊下の先で、空が開けた。中庭の向こうに、六つの段を重ねたピラミッドが立っている。
+……冷たい。草の束にしか、見えないのに
 # speaker: heroine
-# reaction: heroine,happy,sparkle
-# voice: eg_cairo_saqqara_guide_005
-階段だ……。ピラミッドって、最初は階段だったんだ
+# emotion: serious
+石だけで建てるのは、ここが初めてだったんだよね。だから、見慣れた草や木の形を、そのまま石で作ったのかな
 # speaker: narrator
-# term: eg_term_serdab
-ピラミッドの北の側に回ると、斜めに傾いた石の箱があった。こちらを向いた壁に、小さな穴が二つ。
+壁の高い所の細い切れ目から、光が、糸のように差しこんでいる。
 # speaker: narrator
-{heroine_name}は背伸びをして、片方の穴に目を当てた。
+廊下を抜けると、急に、空が開けた。
+# speaker: narrator
+まぶしい中庭の向こうに、六つの段を重ねたピラミッドが立っていた。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
-# voice: eg_cairo_saqqara_guide_006
-わっ……！　誰か座ってる。目が、合った
-# speaker: narrator
-穴の向こうで、腰かけた王の像が、まっすぐこちらを見返していた。いま置かれているのは、写しだという。
-# speaker: narrator
-王の魂はこの像に宿り、二つの穴から、毎日の儀式を見ていたと考えられている。
+……わあ。暗い所から出ると、こんなに大きく見えるんだ
 # speaker: heroine
-# voice: eg_cairo_saqqara_guide_007
-ずっと、ここから外を見てたんだ。……今日は、わたしたちが見られてるね
+# emotion: happy
+階段だ。ピラミッドって、いちばん最初は、階段だったんだね
 # speaker: narrator
-# photo: eg_album_c102 # photo_caption: 溝の細い影
-来た道を戻るころには、日の傾きが少し変わっていた。周壁の溝に、細い影ができている。
+そのとき、中庭のどこかから、張りのある声が響いてきた。
+# speaker: eg_marwa
+# unnamed
+皆さま！　こちらが、世界でいちばん古い、ピラミッドで、ございます！
 # speaker: heroine
-# voice: eg_cairo_saqqara_guide_008
-あ、今の光、きれい。帰る前に、あの扉の写真を撮っておきたいな
+# reaction: heroine,surprised,question
+……日本語？
 ->->
 
-// 【クイズ】1本の流れ（「::: quiz」の欄でクイズ）。
+// ───── 本筋の場面（地図から行く。地図の出来事と同じID）。
 // 場面の意図：
-// - 出会い：周壁の前の砂の上に、うつぶせに倒れている男。駆け寄ると「来ないで、影が」。壁の低い所の彫りを、寝そべって真横から写していた。
-// - 役割の交換と伝言の笑い（4回目の直し。インド編のレッド・フォートの「団体の質問に彼女が答え、子どもの見せ場、人数で締める」形と
-//   重ならないようにした）：彼女が団体の相手を買って出て、ハーテムが壁の角の陰から答えをささやき、彼女がそれを伝える。
-//   ささやきは警笛やラクダの鈴で途中から消え、クイズはその続きを彼女が埋める所。正解なら学者の言い方が彼女の言い方に崩れて伝わり
-//   （「すごく偉い部下」「舞台のセット」）、不正解ならハーテムが叫んで線を崩す。声の主を見に、団体が光の真ん中へ回りこんでしまう。
-//   目の前に十人いても、ハーテムは彼女の耳にささやき、彼女が言い直す。
-// - 笑いの山：「掃除当番への張り紙」（ハーテム「そこまでは、言ってません」）。人違いの笑い（助手）は置かない。子どもの見せ場も置かない。
-// - 彼女の代償：光を守るはずが、いちばん邪魔をした。謝る拍は置かない（編全体で、謝る代償はGEM・コプト・ルクソール神殿・メムノンの4つ）。
-//   代償は「明日は来ないでください」で受ける。結末は仕事に戻る背中ではなく、「明後日は、雨です」の言い合いで締める。
-// - ハーテムのきっかけは、本人に白状させない。Tシャツの男が「映画のせいで来た。軽いだろ」と言い、彼女が露店の舟の話で
-//   「軽くても、ここまで来たのは本当でしょ？」と返す。ハーテムは答えない（謎として残す）。
-// - スケッチは光に間に合わない（明日もう一度来る）。ホルエムヘブの話は、伝言係への「取り分」として渡す。
+// - 出会い：マルワが、誰もいない中庭に向かって、父の手帳を読み上げている。ジョークのあとのト書き「かっこ。ここで、お客さまが笑う。かっこ閉じ」まで読んでしまい、彼女がそこで笑う。
+// - 彼女が、練習の客を買って出る。手帳の問題が、クイズになる（1・2は父の問題、3はマルワの問題、4は電話の父の問題）。
+// - 手帳の「（ここで、お客さまと一緒に、走る）」で、三人がセド祭の境の石のまわりを走る。
+// - 南の墓：手帳は「修復中。中には、入れません。二〇〇六年」。でも人が下から上がってくる。2021年に開いていた。
+//   「入れません」の行の下に、鉛筆の薄い字「直ったら、青い壁を、必ず見せること」。父は自分で見たことがないまま、それを書いていた。
+// - 地上で、電話の父に写真を見せる。父は長く黙ってから「……青いな」。それから、手帳に書かなかった問題（ジェセルの名）を出す。
+// - 結び：マルワが手帳に自分の字で書き足し、彼女は最初のト書きの下に「笑いました」と書く。主人公の一行は選択。
 === eg_cairo_main_saqqara_battle ===
 # scene
-# title: にわか案内人
+# title: 千年あとの客
 # on_done: count cairo_stories
-# on_done: clue eg_clue_cairo_saqqara_curse
-# on_done: clue eg_clue_cairo_horemheb
-# person: eg_hatem
+# on_done: clue eg_clue_cairo_saqqara_vessels
+# person: eg_marwa
+# person: eg_youssef
 # observe: cairo_saqqara
 -> eg_cairo_saqqara_guide ->
 # background: eg_bg_cairo_saqqara
 # speaker: narrator
-周壁の前の砂の上に、男が一人、うつぶせに倒れていた。
-# speaker: heroine
-# reaction: heroine,surprised_big,exclamation
-# voice: eg_cairo_main_saqqara_battle_020
-えっ……！　だ、大丈夫ですか！
+声の主は、中庭のまん中に、一人で立っていた。
 # speaker: narrator
-# se: footsteps_run
-{heroine_name}が駆け寄ろうとした、そのとき。
-# speaker: eg_hatem
+二十代の半ばくらいの女の人。淡い色のスカーフに、首から下げた名札。片手に、角のすり切れた手帳を開いている。
+# speaker: narrator
+彼女の前には、誰もいなかった。少し離れた所で、ラクダの横にしゃがんだ男が、退屈そうにそれを眺めているだけだ。
+# speaker: eg_marwa
 # unnamed
-来ないで！　……影が
+# term: eg_term_imhotep
+このピラミッドを設計したのは、王さまの大臣、イムホテプ。映画に出てくるミイラとは、別の人で、ございます
 # speaker: narrator
-# photo: eg_album_c103 # photo_caption: 来ないで！　……影が
-男は倒れたまま、片腕だけを上げてこちらを止めた。顔の前に画板。耳に鉛筆が二本。
-# speaker: narrator
-寝そべって、壁のいちばん低い所の彫りを、真横から見上げていたのだった。
-# speaker: eg_hatem
+彼女は手帳に目を落とし、同じ調子のまま、続きを読み上げた。
+# speaker: eg_marwa
 # unnamed
-すみません。生きてます。この扉の縁は、光が斜めのうちしか、深さが見えないので
+かっこ。ここで、お客さまが笑う。かっこ閉じ
+# speaker: narrator
+# pause: 600
+一拍おいて、{heroine_name}が吹き出した。
 # speaker: heroine
-# emotion: exasperated
-# voice: eg_cairo_main_saqqara_battle_021
-よかった……。倒れてるのかと思いました
-# speaker: eg_hatem
-# introduce: eg_hatem
-ハーテムです。大学院で、碑文や壁の彫りを写しています。日が回りきる前に、この扉を写し終えたい
-# speaker: eg_hatem
-写真だと平らになる。鉛筆で写すと、手が深さを覚えるんです
-# speaker: eg_hatem
-この写しは、論文に載ります。書き上げても、読むのは、たぶん三人
+# reaction: heroine,teasing_big,music
+……ふふっ。ごめんなさい。かっこまで、読んじゃうから
+# speaker: narrator
+女の人が、ぱっと振り向いた。手帳を胸に抱えて、こちらと、ラクダの男と、空っぽの中庭を、順番に見る。
+# speaker: eg_marwa
+# unnamed
+……日本の、かた？
+# speaker: heroine
+# emotion: smile
+はい。ちゃんと笑いました。……ジョークじゃなくて、かっこのほうで
+# speaker: eg_marwa
+# unnamed
+それは……台本に、ない
+# speaker: eg_marwa
+# introduce: eg_marwa
+マルワです。ガイドの見習いです。明日、初めて、日本からの団体を案内します。二十人
+# speaker: eg_marwa
+それで、今日は練習。……お客さんがいないので、ピラミッドに向かって
+# speaker: narrator
+マルワは、手帳をこちらへ向けて見せた。
+# speaker: narrator
+ページの上で、何種類もの字が重なっていた。色のあせた青いインクの字。その上から引かれた、黒いペンの線と直し。余白には、鉛筆の小さな書きこみ。
+# speaker: eg_marwa
+父の手帳です。父は、日本語のガイドでした。一九九四年から、ずっと、これで案内してた
+# speaker: eg_marwa
+わたしの日本語も、半分は、この手帳で覚えました。夕ごはんのとき、父が毎晩、読み上げるので
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: eg_cairo_main_saqqara_battle_022
-三人しか読まないのに、こんなに？
-# speaker: eg_hatem
-三人が読めば、四人目が来るかもしれない
+毎晩？　家族みんなで、ピラミッドの案内を聞きながら、夕ごはん？
+# speaker: eg_marwa
+はい。母は、もう全部、言えます。日本語は、分からないのに
+# speaker: heroine
+# reaction: heroine,teasing,music
+……それ、すごく聞いてみたい
+# speaker: narrator
+{heroine_name}は、手帳とマルワの顔を見くらべて、それから、ぱっと手を挙げた。
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_main_saqqara_battle_023
-四人目、わたしじゃだめですか
-# speaker: eg_hatem
-日本語に訳すほうが、論文より時間がかかります
-# speaker: narrator
-そこまで言ったとき、ハーテムの顔が、砂地の向こうを見て曇った。
-# speaker: narrator
-# photo: eg_album_c104 # photo_caption: ミイラのTシャツの団体
-十人ほどの団体が、話しながらこちらへ歩いてくる。先頭の大柄な男のTシャツには、包帯を巻いたミイラの絵が描いてあった。
-# speaker: eg_hatem
-# reaction: enemy,sigh
-来た。……あの人たちは、必ず聞きます。映画の悪役の墓はどこか、って。そして、必ず、ここに立つ
-# speaker: heroine
-# voice: eg_cairo_main_saqqara_battle_024
-ガイドさんは？
-# speaker: narrator
-団体のガイドは、入口の小屋で、切符の枚数を数え直しているらしかった。客だけが、ゆるく砂の上に広がってくる。
-# speaker: heroine
-# emotion: serious
-# voice: eg_cairo_main_saqqara_battle_025
-……わたしが、あっちで相手をします。壁から離れた所で
-# speaker: eg_hatem
-何も知らないでしょう
+マルワさん。練習のお客さん、わたしたちじゃ、だめですか
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_main_saqqara_battle_026
-知らないけど、案内してる顔なら、できます。……答えは、ハーテムさんが下から教えて
-# speaker: narrator
-ハーテムは、しばらく彼女を見上げていた。それから、壁の角の陰まで、腹ばいのまま少しずれた。
-# speaker: eg_hatem
-……小さい声で言います。そのまま、伝えてください。そのまま、ですよ
-# speaker: narrator
-# photo: eg_album_c105 # photo_caption: ペットボトルの旗
-{heroine_name}は鞄から水のペットボトルを出して、頭の上に高く掲げた。旗のつもりらしい。壁の角から三歩だけ離れた所に立つ。
+笑う所では、ちゃんと笑います。意地悪な質問をするお客さんも、できますよ
+# speaker: eg_marwa
+……いいんですか
 # speaker: heroine
-# voice: eg_cairo_main_saqqara_battle_027
-はーい、こちらでーす！
+# emotion: smile
+本物のお客さんより、ちょっと、うるさいかもしれないけど
 # speaker: narrator
-団体が、つられるように、ペットボトルのほうへ集まってきた。先頭のTシャツの男が、ぱっと顔を明るくする。
-# speaker: eg_cairo_saqqara_shirt_man
-ガイドさん？　助かった。イムホテプの墓はどこだい。ほら、映画の、あの悪役の
-# speaker: narrator
-壁の角の陰から、ハーテムのささやきが聞こえてきた。
-# speaker: eg_hatem
-まず、史料の性格から言うと、像の台座に残る称号と、二千年あとの時代の記述とでは、重みがちがって——
-# speaker: narrator
-# se: car_horn
-駐車場のほうで、バスの警笛が長く鳴った。前置きのまま、ささやきは消えた。
-# speaker: narrator
-# photo: eg_album_c106 # photo_caption: 笑顔の下で、目が泳ぐ
-{heroine_name}はペットボトルを掲げたまま、にっこり笑った。笑顔の下で、目が泳いでいる。
+マルワは名札をまっすぐに直して、手帳の最初のページを開いた。それから、深く息を吸った。
+# speaker: eg_marwa
+……皆さま。本日は、サッカラへ、ようこそ、おいでくださいました
 
-::: quiz eg_cairo_saqqara_real_imhotep
-difficulty: medium
-question: ミイラのTシャツを着た客が、あなたに聞きます。「イムホテプはどこに葬られてるんだい？　映画の悪役の！」本物のイムホテプは、どんな人だったのでしょう？
-answer: ジェセル王の大臣で、多くの学者がこのピラミッドを設計したと考える人。
-answer: 最初の医学の本を書き、のちに王にされた医者。
-answer: 墓泥棒たちを呪い、その罰として生き埋めにされた神官。
+// ───── 南の中庭。境の石（セド祭）。
+# speaker: narrator
+マルワが最初に立ち止まったのは、ピラミッドの前に広がる、南の中庭だった。
+# speaker: narrator
+砂の上に、低い石の台が、間をあけて置かれている。どれも、片側がふくらんだ、曲がった形をしていた。
+# speaker: eg_marwa
+ここで、皆さまに、問題で、ございます
+# speaker: eg_marwa
+……かっこ。ここで、お客さまに、問題を出す。かっこ閉じ
+# speaker: heroine
+# emotion: teasing
+今度は、かっこを読まずに言えたら、満点だったのに
+
+::: quiz eg_cairo_saqqara_heb_sed
+difficulty: easy
+question: 階段ピラミッドの南の中庭に、曲がった形の低い石が置かれています。マルワの父の手帳の問題です。「王さまは、この石のまわりで、何をしたでしょう？」
+answer: 石のまわりを走って、まだ国を治める力があることを見せた
+answer: 石の上に立って、集まった人々に、新しい決まりを読み上げた
+answer: 石の影の長さを測って、ナイルの水があふれる日を決めた
 correct: 1
-hint: 神としてまつられたのは、死んでずっと後のこと。生きていたころの彼の仕事は、いまあなたが立っている台地に残っている。
-right: イムホテプはジェセル王の大臣（宰相）で、多くの学者がこの階段ピラミッドの設計者と考えています（像の台座の称号と、「石で建てることを発明した」という後の伝えが根拠）。死後に少しずつ神としてまつられ、医の神アスクレピオスと同じだと見なされましたが、本人が医者だった証拠はありません。映画の悪役の名は、石で建てることを始めた人の名でした。
-wrong: 本物のイムホテプは、ジェセル王の大臣で、この階段ピラミッドを設計したと多くの学者が考える人です。のちに医の神としてまつられましたが、医者だった証拠はなく、呪いをかけた神官でもありません。
+hint: 中庭は、王さまが自分の体を使う、お祭りの場所でした。
+right: 曲がった形の石は、セド祭（ヘブ・セド）の境の印と考えられています。王は境の印のまわりを走り、体の力と、上下エジプトを治める力が衰えていないことを見せました。セド祭は、王の位について三十年ほどで行い、そのあとは三、四年ごとに繰り返す、王を若返らせる祭りです。第1王朝のデン王の札にも、境の印のまわりを走る王が刻まれています。墓の中に中庭と印を造ったのは、死んだあとも、永遠に祭りを続けるためでした。
+wrong: 王は、石のまわりを走りました。曲がった石はセド祭（ヘブ・セド）の境の印と考えられ、王はそのまわりを走って、国を治める力がまだあることを見せました。王の位について三十年ほどで行う、王を若返らせる祭りです。墓の中に造ったのは、死んだあとも祭りを続けるためでした。
 :::
 
 # background: eg_bg_cairo_saqqara
 { quiz_correct:
+    # speaker: eg_marwa
+    正解で、ございます！　……本当のお客さんに、当てられた
     # speaker: heroine
-    # voice: eg_cairo_main_saqqara_battle_028
-    本物のイムホテプは、悪役じゃないんです。王さまの、すごく偉い部下で、たぶん、この階段のピラミッドを建てた人！
-    # speaker: narrator
-    # photo: eg_album_c107 # photo_caption: 悪役じゃなくて、建築家
-    団体から、おお、と声が上がった。壁の角の陰から、小さな声がした。
-    # speaker: eg_hatem
-    ……「たぶん」の場所が、ちがう
-    # speaker: heroine
-    # emotion: teasing
-    # voice: eg_cairo_main_saqqara_battle_029
-    映画は、石で建てることを始めた人の名前を、ミイラに付けちゃったんです
-    # speaker: eg_cairo_saqqara_shirt_man
-    なんてこった。悪役じゃなくて、建築家か
+    # emotion: happy
+    王さまの、体力測定だ
 - else:
-    # speaker: narrator
-    {heroine_name}が言いかけた答えに、壁の角の陰から、こらえきれない声が飛んだ。
-    # speaker: eg_hatem
-    # reaction: enemy,exclamation
-    大臣です！　ジェセル王の大臣！　この階段を設計した人！
-    # speaker: narrator
-    # photo: eg_album_c108 # photo_caption: 叫んだ拍子に、線が
-    叫んだ拍子に、ハーテムの鉛筆が、紙の上で大きく滑った。
-    # speaker: eg_hatem
-    # reaction: enemy,sigh
-    ……線が
+    # speaker: eg_marwa
+    走りました。この石のまわりを。王さまが、自分で
     # speaker: heroine
-    # reaction: heroine,exasperated,sweat
-    # voice: eg_cairo_main_saqqara_battle_030
-    ……だ、そうです！　大臣で、設計した人！
+    # reaction: heroine,surprised,question
+    王さまが、自分で？　……体力測定みたい
 }
-# speaker: eg_cairo_saqqara_girl
-# term: eg_term_imhotep
-じゃあ、イムホテプって、いい人？
-# speaker: narrator
-Tシャツの男の後ろから、娘らしい女の子が顔を出していた。{heroine_name}は、壁の角のほうへ、ちらりと耳を向けた。
-# speaker: eg_hatem
-……人柄までは、記録がありません
-# speaker: heroine
-# term: eg_term_djoser
-# voice: eg_cairo_main_saqqara_battle_031
-ジェセル王のために、すごくがんばった人。……たぶん、いい人！
-# speaker: narrator
-# photo: eg_album_c109 # photo_caption: 砂に額をつける
-壁の角の陰で、ハーテムが砂に額をつけた。
-# speaker: eg_cairo_saqqara_girl
-ねえ、あっちの小さい建物、なんで、開かないドアばっかりなの？
-# speaker: narrator
-# photo: eg_album_c110 # photo_caption: 開かないドアの礼拝堂
-女の子が指さしたのは、ピラミッドの東の中庭だった。小さな礼拝堂が並び、どの壁にも扉が彫ってあるのに、入る口が一つもない。
-# speaker: eg_hatem
-あれは、まず前提として、古王国の王権というものの——
-# speaker: narrator
-# se: old_bell
-ラクダの首の鈴が、すぐそばで鳴った。客を乗せたラクダが、団体の横をのんびり通っていく。ささやきは、鈴の音に吸いこまれた。
-
-::: quiz eg_cairo_saqqara_dummy_chapels
-difficulty: medium
-question: 「どうして、開かないドアばっかりなの？」と女の子が聞きます。この礼拝堂には扉が彫ってあるのに、中には入れません。何のために建てられたのでしょう？
-answer: 訪れた家族が王への贈り物を買う店として。
-answer: 死んだ王の若返りの祭りの舞台として、永遠に。
-answer: ピラミッドが建てられる間の、働き手の家族の家として。
-correct: 2
-hint: 扉は彫ってあるのに、奥に部屋はない。この中庭を使う者は、扉を開ける必要がなかった。
-right: 中庭の礼拝堂の多くは、中身のない見せかけの建物です。王が長く治めたときに行う若返りの祭り（ヘブ・セド）を、死んだ後もあの世で行うための舞台だったと考えられています。南の墓では、いちばん腕のよい青いタイルの装飾が、いちばん暗くて誰も入らない場所にありました。生きている人に見せるためではなかったのです。
-wrong: 店でも、働き手の家でもありません。多くは中身のない見せかけの建物で、死んだ王があの世で若返りの祭り（ヘブ・セド）を行うための舞台だったと考えられています。
-:::
-
-# background: eg_bg_cairo_saqqara
-{ quiz_correct:
-    # speaker: heroine
-    # voice: eg_cairo_main_saqqara_battle_032
-    生きてる人のための建物じゃないんだって。王さまが死んだあとも、ずっと、若返りのお祭りをするための……舞台のセット！
-    # speaker: eg_hatem
-    ……セット。……まあ、セット
-    # speaker: heroine
-    # emotion: serious
-    # voice: eg_cairo_main_saqqara_battle_033
-    それにね、ここの職人さんは、誰も見に来ない所を、いちばん丁寧に作ったの
-    # speaker: narrator
-    # photo: eg_album_c111 # photo_caption: 帽子を取って、扉を見直す
-    団体が、しんとした。Tシャツの男が、帽子を取って、礼拝堂の扉を見直した。
-- else:
-    # speaker: eg_cairo_saqqara_girl
-    # photo: eg_album_c112 # photo_caption: ……ちがうと思う
-    ……ちがうと思う
-    # speaker: narrator
-    壁の角の陰から、今度は、ささやきとは言えない声がした。
-    # speaker: eg_hatem
-    見せかけの建物です！　死んだ王が、あの世でも祭りをするための！
-    # speaker: heroine
-    # reaction: heroine,exasperated,sweat
-    # voice: eg_cairo_main_saqqara_battle_034
-    ……だ、そうです！
-}
-# speaker: eg_cairo_saqqara_shirt_man
-……なあ。さっきから、どこから声がしてるんだ
-# speaker: narrator
-# pause: 600
-団体の目が、いっせいに壁の角へ向いた。
-# speaker: narrator
-誰かが角をのぞきこみ、誰かがそれに続いた。十人が、ぞろぞろと周壁の前へ回りこむ。斜めの光の、ちょうど真ん中に。
-# speaker: eg_hatem
-……影
-# speaker: heroine
-# reaction: heroine,surprised_big,sweat
-# voice: eg_cairo_main_saqqara_battle_035
-あ……。離しておくはずが、連れてきちゃった
-# speaker: narrator
-# photo: eg_album_c113 # photo_caption: 十人に見下ろされる
-腹ばいのハーテムを、十人が見下ろした。ハーテムは画板を抱えたまま、動けなくなった。
-# speaker: eg_cairo_saqqara_shirt_man
-# term: eg_term_tutankhamun
-じゃあ、あんたに聞くよ。本物の呪いってのは、あるのかい。ツタンカーメンみたいな
-# speaker: narrator
-# photo: eg_album_c114 # photo_caption: それでも、耳にささやく
-ハーテムは、男を見なかった。{heroine_name}を手招きして、その耳にささやいた。
-# speaker: narrator
-目の前に十人が立っているのに。
-# speaker: heroine
-# voice: eg_cairo_main_saqqara_battle_036
-……本物の呪いの文は、あっちの古い役人たちのお墓にあるそうです。ツタンカーメンのお墓じゃなくて
-# speaker: eg_cairo_saqqara_shirt_man
-泥棒に向けてかい？　入ったら死ぬぞ、ってやつだ
-
-::: quiz eg_cairo_saqqara_curse_for_priests
-difficulty: hard
-question: 「ツタンカーメンみたいな、本物の呪い？」と女の子が聞きます。本物の呪いの文は、ツタンカーメンの墓ではなく、ここサッカラにあります。専門家は、この古い呪いが主に誰に向けたものだと考えているのでしょう？
-answer: 墓泥棒。すぐにも死ぬぞと警告した。
-answer: 王の敵。決して安らかに眠れないように。
-answer: 墓の神官。墓を清潔で清らかに保てと告げた。
-correct: 3
-hint: 怖がらせたい相手と、守ってほしい相手は、同じとはかぎらない。
-right: 本物の墓の呪いの文はごくまれで、多くは古王国時代の私人の墓にあります。サッカラのケンティカ・イケヒの墓の文もその一つ。泥棒への警告というより、墓を世話する神官（カーの神官）に向けて、墓を大切に守り、清らかに保てと求めたものらしい、と考えられています。ツタンカーメンの墓には、呪いの文は彫られていませんでした。
-wrong: 古い墓の呪いの文は、泥棒や王の敵より、墓を世話する神官に向けて、墓を守り清らかに保てと求めたものらしい、と考えられています。サッカラのケンティカ・イケヒの墓の文がその例です。
-:::
-
-# background: eg_bg_cairo_saqqara
-{ quiz_correct:
-    # speaker: heroine
-    # voice: eg_cairo_main_saqqara_battle_037
-    泥棒じゃなくて、お墓の世話をする神官さんに、なんだって。墓を大事にして、清らかに保ちなさい、って
-- else:
-    # speaker: narrator
-    ハーテムが、ほとんど唇を動かさずに、彼女の耳に言った。
-    # speaker: heroine
-    # voice: eg_cairo_main_saqqara_battle_038
-    ……あ、神官さんに、なんだって。墓を大事にして、清らかに保ちなさい、って
-}
+# speaker: eg_marwa
+三十年、王さまをやったあとで、です。まだ走れるって、みんなに見せる
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_main_saqqara_battle_010
-それって……「ちゃんと掃除しないと、たたります」？
+三十年がんばったのに、ごほうびじゃなくて、テストなんだ
+# speaker: eg_marwa
+そのお祭りには、もう一つ、名前があります。……しっぽの祭り
 # speaker: heroine
-# voice: eg_cairo_main_saqqara_battle_039
-掃除当番への、張り紙みたいなものかな
-# speaker: eg_hatem
-そこまでは、言ってません
-# speaker: narrator
-# pause: 600
-一拍おいて、団体が爆笑した。
-# speaker: eg_cairo_saqqara_girl
-掃除当番！　掃除当番の呪い！
-# speaker: narrator
-女の子が、跳びはねながら繰り返した。笑い声を聞きつけて、隣の団体まで、こちらへ流れてくる。
-# speaker: eg_hatem
-……らしい、です。そう考えられている、です。解釈です
-# speaker: narrator
-# photo: eg_album_c115 # photo_caption: 掃除当番の呪い！
-誰も聞いていなかった。Tシャツの男は周壁の前で、ほうきで掃く真似をしながら、仲間に写真を撮らせている。
-# speaker: narrator
-# photo: eg_album_c116 # photo_caption: わたしより面白くした
-ハーテムは画板を膝に伏せて、空を見上げた。
-# speaker: eg_hatem
-わたしが三年かけて調べた話を、あなたは一行で、わたしより面白くした
-# speaker: narrator
-# se: whistle
-入口のほうで、笛が鳴った。切符を数え終えたガイドが、手を振っている。
-# speaker: narrator
-# photo: eg_album_c117 # photo_caption: 折りたたんだお札
-団体が引き上げていく。Tシャツの男が、すれちがいざまに、{heroine_name}の手に折りたたんだお札を握らせた。
-# speaker: eg_cairo_saqqara_shirt_man
-二人で分けな。……俺がここへ来たのは、あの映画のせいなんだ。軽いだろ？
-# speaker: narrator
-男は笑って手を振り、団体の後ろについていった。
-# speaker: eg_hatem
-……軽い
-{ cond("flag eg_letter_read_1"):
-    { cond("done eg_cairo_finale_battle"):
-        # speaker: heroine
-        # emotion: smile
-        # voice: eg_cairo_main_saqqara_battle_052
-        わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘買っただけ
-        # speaker: heroine
-        # voice: eg_cairo_main_saqqara_battle_053
-        それで、知らないおばあさんの手紙を追いかけて、ルクソールまで行って。……とうとう、舟のおなかまで開けちゃった
-    - else:
-        # speaker: heroine
-        # emotion: smile
-        # voice: eg_cairo_main_saqqara_battle_040
-        わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘買っただけ。それで、知らないおばあさんの手紙の続きを追いかけてる
-        { cond("city luxor"):
-            # speaker: heroine
-            # voice: eg_cairo_main_saqqara_battle_041
-            ……それで、ルクソールまで行っちゃったし
-        }
-    }
-- else:
-    # speaker: heroine
-    # emotion: smile
-    # voice: eg_cairo_main_saqqara_battle_042
-    わたしも、きっかけは軽いよ。夜の露店で、小さな舟を一艘、なんとなく買っちゃったし
-    # speaker: heroine
-    # voice: eg_cairo_main_saqqara_battle_043
-    ……なんとなくって、けっこう大事だと思う
-}
+# reaction: heroine,surprised,question
+しっぽ？
+# speaker: eg_marwa
+昔の王さまは、腰の後ろに、動物のしっぽを付けていたんです。そこから
 # speaker: heroine
-# voice: eg_cairo_main_saqqara_battle_014
-軽くても、ここまで来たのは本当でしょ？
+# reaction: heroine,teasing_big,music
+しっぽを付けて、走るの……。ちょっと、かわいい
 # speaker: narrator
-# photo: eg_album_c118 # photo_caption: 途中で止まった線
-ハーテムは答えなかった。画板の上の、途中で止まった線を見ていた。
-{
-- quiz_score == 3:
-    # speaker: eg_hatem
-    伝言は、三つとも届きました。……途中で、だいぶ形が変わったけど
-- quiz_score == 2:
-    # speaker: eg_hatem
-    三つのうち二つは、届いた。一つは、わたしが叫ぶはめになった
-- else:
-    # speaker: eg_hatem
-    伝言より、わたしの叫び声のほうが多かった
-}
-# speaker: narrator
-# photo: eg_album_c119 # photo_caption: 光、なくなっちゃった
-周壁の彫りの影は、もう浅くなっていた。扉の縁が、平らな石に戻っていく。
-# speaker: eg_hatem
-# reaction: enemy,sigh
-……間に合わなかった。明日、もう一度来ます
+マルワは手帳のページをめくって、そこで、手を止めた。
+# speaker: eg_marwa
+……かっこ。ここで、お客さまと一緒に、走る。かっこ閉じ
 # speaker: heroine
-# emotion: worried
-# voice: eg_cairo_main_saqqara_battle_044
-……光、なくなっちゃった
-# speaker: eg_hatem
-ええ。いちばんいい所で
+# reaction: heroine,surprised_big,exclamation
+走るの？　お客さんも？
+# speaker: eg_marwa
+父は、毎回、走ってたそうです。お客さんと一緒に。……日本のお客さんは、みんな、まじめに走るって
 # speaker: narrator
-{heroine_name}の手の中には、折りたたんだお札が残っていた。
-* [お札を、ハーテムの鉛筆の箱に、そっと入れる # option: tip_to_hatem]
+{heroine_name}は、もう、靴のひもを確かめていた。
+* [「走ろう」 # option: saqqara_run_together]
     # speaker: narrator
-    # photo: eg_album_c120 # photo_caption: 答えた人の、取り分
-    ハーテムが壁を見ているうちに、{heroine_name}はお札を、画板の脇の鉛筆の箱へ滑りこませた。
+    # se: footsteps_run
+    三人で、石のまわりを走った。砂に足を取られて{heroine_name}が笑い、スカーフを押さえながらマルワが笑った。
+    # speaker: heroine
+    # emotion: happy
+    はあ……。王さま、これを、三十年たってから、やったの？
+* [「しっぽの代わりは？」 # option: saqqara_run_tail]
     # speaker: heroine
     # emotion: teasing
-    # voice: eg_cairo_main_saqqara_battle_045
-    答えた人の、取り分
+    しっぽ……。じゃあ、これ
     # speaker: narrator
-    小さな声だった。ハーテムは、気づかなかったふりをした。たぶん、ふりだった。
-* [お札は、彼女に持たせておく # option: tip_keep]
-    # money: +50
+    {heroine_name}は、ハンカチを腰の後ろにはさんだ。それから、マルワと並んで走り出した。
+    # speaker: narrator
+    # se: footsteps_run
+    白いハンカチが、走るたびに、ぱたぱたと揺れた。
+* [走る二人を、写真に撮る # option: saqqara_run_photo]
+    # speaker: narrator
+    # se: footsteps_run
+    マルワと{heroine_name}が、並んで石のまわりを走る。画面の中で、二人とも、途中から笑っていた。
     # speaker: heroine
-    # emotion: shy
-    # voice: eg_cairo_main_saqqara_battle_046
-    ……わたしの、初めてのお給料、かな。半分は、声の分だけど
-    # speaker: narrator
-    # photo: eg_album_c121 # photo_caption: 初めてのお給料
-    彼女は少し困った顔で、お札を財布の奥にしまった。ハーテムは、鉛筆を削る手を止めなかった。
+    # reaction: heroine,shy,blush
+    ……撮ってたの？　走ってる顔、変じゃなかった？
 -
 # speaker: narrator
-# photo: eg_album_c122 # photo_caption: 乾いて端の丸まったパン
-ハーテムがポケットから、半分に折ったパンを出した。乾いて、端が丸まっている。それが昼ごはんらしい。
+ラクダの横の男が、手を叩いて笑っていた。
+# speaker: eg_marwa
+はあ、はあ……。明日も、やります。二十人と
+# speaker: heroine
+# emotion: smile
+絶対、盛り上がるよ。……しっぽは、配ったほうがいいかも
+
+// ───── ピラミッドの裾。建て増しと、4万の器。
+# speaker: narrator
+ピラミッドの裾に沿って、北の側へ回る。歩きながら、マルワが手帳を読んだ。
+# speaker: eg_marwa
+このピラミッドは、最初から、この形では、ございません。はじめは、四角くて平たい台の形のお墓。それを広げて四つの段にして、もう一度広げて、六つの段にしました
+# speaker: heroine
+# emotion: surprised
+二回も、建て増ししたお墓なんだ
+# speaker: eg_marwa
+# term: eg_term_djoser
+そして、ピラミッドの下からは、石の器が、四万個も出てきました。多くは、ジェセル王より前の、昔の王さまたちの器です
+# speaker: heroine
+# reaction: heroine,surprised,question
+自分のじゃない器を、四万個？
+# speaker: eg_marwa
+昔の王さまたちのお墓が、荒らされていたので。ジェセル王がお墓を直して、器を、自分のピラミッドの下に移して、しまっておいた、と考えられています
+# speaker: heroine
+# emotion: smile
+前の人たちの物を、まとめて預かったんだ
+# speaker: narrator
+{heroine_name}は、マルワの手帳を、もう一度のぞきこんだ。青いインクの字の上に、黒い字。その横に、鉛筆の字。
+# speaker: heroine
+# emotion: teasing
+この手帳も、二回くらい、建て増ししてるね
+# speaker: eg_marwa
+……ほんとだ。父の字が、三階建て
+{ cond("flag eg_letter_read_1"):
+    # speaker: heroine
+    # emotion: serious
+    誰かの手書きを、続きから読ませてもらうの、この旅で、二度目かも
+}
+
+// ───── セルダブ。
+# speaker: narrator
+ピラミッドの北の面に、斜めに傾いた石の箱が、寄りかかるように建っていた。こちらを向いた面に、小さな穴が二つ、並んで開いている。
+# speaker: eg_marwa
+# term: eg_term_serdab
+セルダブ、で、ございます。……アラビア語で、「地下室」という意味です
+# speaker: heroine
+# reaction: heroine,surprised,question
+地下室？　……地面の上に、あるのに
+# speaker: eg_marwa
+はい。……父の手帳には、「かっこ。ここで、お客さまが、つっこむ」と書いてあります
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+つっこまされた……
+# speaker: eg_marwa
+穴から、のぞいてみてください
+# speaker: narrator
+{heroine_name}は背伸びをして、片方の穴に、目を当てた。
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+わっ……！　中に、誰か座ってる。……目が、合った
+# speaker: narrator
+暗い石の箱の中で、腰かけた王の像が、まっすぐこちらを見返していた。
+# speaker: eg_marwa
+いま中にいるのは、写しです。本物は、カイロの考古学博物館に
+# speaker: narrator
+マルワは手帳の裏表紙のポケットから、古い絵葉書を一枚、抜き出した。
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_djoser_statue
+ガラスのケースの中に、腰かけた王の像が写っている。頭に布をかぶり、あごに長いひげ。片腕を、胸に当てていた。
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_djoser_statue # exhibit_focus: 0.41 0.09 0.18 0.11
+顔のまん中で、目の所だけが、暗い穴になっている。
+# speaker: heroine
+# reaction: heroine,surprised,question
+……目が、ない？
+# speaker: eg_marwa
+はじめは、水晶と、黒い黒曜石が、はめてあったそうです。昔の泥棒が、えぐって持っていきました
+# speaker: heroine
+# emotion: serious
+目がないのに、さっき、目が合った気がした
+# speaker: eg_marwa
+父も、同じことを書いてます。「かっこ。ここで、お客さまが、目が合ったと言う」
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+……言っちゃった。台本どおりに
+# speaker: eg_marwa
+ここで、問題です。……かっこは、もう読みません
+
+::: quiz eg_cairo_saqqara_serdab_holes
+difficulty: medium
+question: 階段ピラミッドの北の、セルダブ（像の小部屋）。閉じた部屋の中に王の像が座り、北の壁に、小さな穴が二つ開いています。マルワの父の手帳の問題です。「この穴は、何のための穴でしょう？」
+answer: 像に宿った王が、外の儀式を見て、香や供え物の匂いを受け取るため
+answer: 中の像が湿気で傷まないように、風を通すため
+answer: 神官が、穴から中の像に、毎朝あいさつの声をかけるため
+correct: 1
+hint: 部屋の中の王は、像の姿で、まだ暮らしていることになっていました。
+right: 王のカー（生きる力）は像に宿り、北の壁の二つの穴から、外で行われる儀式を見ていたと考えられています。死んだ王が息をし、食べられるようにする「口開け」の儀式や、香をたく儀式です。穴は、供え物の匂いを、中の像へ届ける道でもありました。セルダブはアラビア語で「地下室」。もとはペルシア語で「冷たい水」という意味の言葉です。
+wrong: 穴は、像に宿った王が、外の儀式を見るためのものと考えられています。「口開け」の儀式や、香をたく儀式。穴は、供え物の匂いを、中の像へ届ける道でもありました。
+:::
+
+# background: eg_bg_cairo_saqqara
+{ quiz_correct:
+    # speaker: eg_marwa
+    正解です。……見るためと、匂いをかぐための、穴
+    # speaker: heroine
+    # emotion: smile
+    お供えの匂いが、ちゃんと届くように、なんだ
+- else:
+    # speaker: eg_marwa
+    王さまが、外の儀式を見るための穴です。それと、お供えの匂いが、中に届くように
+}
+# speaker: heroine
+# emotion: teasing
+じゃあ、さっきのぞいてたのは、わたしじゃなくて、王さまのほうだったんだ
+# speaker: eg_marwa
+父の手帳だと、ここで、お客さまは、もう一回、のぞきます
+# speaker: narrator
+{heroine_name}は、言われたとおりに、もう一度、背伸びをした。
+# speaker: heroine
+# reaction: heroine,shy,blush
+……やっぱり、見られてる
+
+// ───── 南の墓。
+# speaker: narrator
+周壁の南の端に、もう一つ、墓があった。石の壁の上の縁に、鎌首をもたげたコブラの頭が、ずらりと並んで彫られている。
+# speaker: eg_marwa
+南の墓、で、ございます。ここは……
+# speaker: narrator
+マルワは手帳を読み上げかけて、口を閉じた。
+# speaker: eg_marwa
+……「修復中。中には、入れません」。二〇〇六年
+# speaker: eg_marwa
+すみません。ここは、飛ばします
+# speaker: narrator
+そのとき、墓の脇の地面から、帽子をかぶった家族連れが、一人ずつ上がってきた。地面に、下へ続く階段の口が開いている。
+# speaker: heroine
+# reaction: heroine,surprised,question
+……今、下から、人が出てきましたよね
+# speaker: narrator
+マルワは、階段の口と手帳とを見くらべた。それから、携帯で何かを調べて、目を丸くした。
+# speaker: eg_marwa
+二〇二一年に……開いてる。修復が、終わって
+# speaker: eg_marwa
+父の手帳は、二〇一一年で終わってるんです。その年から、お客さんが、がくっと減って。父は、そのまま、案内をやめました
+# speaker: eg_marwa
+今は、家で、母に案内してます。毎晩
+# speaker: heroine
+# emotion: smile
+……お母さん、ベテランのお客さんだ
+# speaker: narrator
+マルワは、「入れません」の行を、指でなぞった。その指が、行の下で止まった。
+# speaker: narrator
+黒いペンの字の下に、鉛筆の、薄い字があった。
+# speaker: narrator
+# letter: note
+直ったら、青い壁を、必ず見せること。
+# speaker: eg_marwa
+……知らなかった。こんなの、書いてあったんだ
+# speaker: heroine
+# emotion: smile
+直りましたよ、って、教えてあげなきゃ
+# speaker: eg_marwa
+……行きます。皆さま、こちらへ。足もとに、お気をつけて、ございます
+
+# speaker: narrator
+階段は、地面の下へ、まっすぐに降りていた。段は高く、手すりにつかまらないと、足がすべる。
+# speaker: narrator
+降りても、降りても、まだ続く。地上の光が、背中のほうで、小さな四角になった。
+# speaker: heroine
+# emotion: worried
+……どこまで、降りるの
+# speaker: eg_marwa
+三十メートルくらい、です。……今のは、手帳を見ないで言えました
+# speaker: narrator
+いちばん下に、桃色の花崗岩の大きな塊を組み上げた、石の棺の部屋があった。
+# speaker: narrator
+その先の、低い通路を抜けたとき、電灯の光が壁に当たって、青く跳ね返った。
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_blue_tiles
+壁一面に、小さな青い板が、びっしりと並んでいた。縦に長い板が、白い横の帯をはさんで、何段も、何段も。
+# speaker: heroine
+# reaction: heroine,surprised_big,sparkle
+……青い
+# speaker: narrator
+誰も、しばらく、何も言わなかった。
+# speaker: eg_marwa
+……ニューヨークの美術館にも、同じ青い壁が、運ばれて飾ってあります。ピラミッドの下のほうの青い部屋は、今は入れないので
+# speaker: eg_marwa
+でも、ここのは、まだ、壁にある
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_blue_tiles # exhibit_focus: 0.4 0.45 0.2 0.12
+近くで見ると、一枚一枚、青さがちがう。濃い青、緑がかった青、白っぽくなった青。
+# speaker: eg_marwa
+……問題です。これは、父の手帳じゃなくて、わたしの問題
+
+::: quiz eg_cairo_saqqara_blue_walls
+difficulty: medium
+question: 南の墓の地下の部屋。壁一面に、青いファイアンスの小さな板が並んでいます。マルワが、自分で考えた問題です。「この青い壁は、何をまねて作られたのでしょう？」
+answer: ナイルの水面。死んだ王の魂が、舟で渡っていけるように
+answer: 王宮の壁に掛けた、葦で編んだむしろ
+answer: 夜の空。青い地に、星の代わりの白い帯
+correct: 2
+hint: 地下の部屋は、死んだ王が暮らすための、もう一つの住まいでした。
+right: 青い板の壁は、王宮の壁に掛けた葦のむしろ（ござ）をまねたものです。ピラミッドと南の墓の地下の部屋は、死んだ王が暮らす地下の王宮で、壁は王宮の正面の形にならっています。ファイアンスは、砕いた石英を練って焼き、表面をガラス質で光らせた焼き物です。そして、いちばん腕のいい職人が、いちばん細かい仕事を残したのは、この、いちばん暗くて誰も入らない場所でした。生きている人に見せるためではなく、王があの世で暮らすための壁だったのです。
+wrong: 青い壁は、王宮の壁に掛けた葦のむしろ（ござ）をまねたものです。地下の部屋は、死んだ王が暮らす地下の王宮でした。いちばん腕のいい職人が、いちばん暗くて誰も入らない場所に、いちばん細かい仕事を残しています。
+:::
+
+# background: eg_bg_cairo_saqqara
+{ quiz_correct:
+    # speaker: eg_marwa
+    正解です。……わたしの問題でも、当たった
+    # speaker: heroine
+    # emotion: smile
+    草のござを、焼き物で作ったんだ。……入口の柱と、同じだね
+- else:
+    # speaker: eg_marwa
+    むしろ、です。葦で編んだ、ござ。王宮の壁に掛けてあった物
+    # speaker: heroine
+    # reaction: heroine,surprised,question
+    ござを、焼き物で？　……入口の柱と、同じだ。草を、石で作ってた
+}
+# speaker: heroine
+# emotion: serious
+こんなに暗い所なのに、こんなに、丁寧
+# speaker: eg_marwa
+いちばん上手な職人が、いちばん暗い所に、いちばん細かい仕事をしたんです。生きている人は、誰も見に来ないのに
+# speaker: heroine
+# emotion: serious
+見るのは、王さまだけ
+# speaker: narrator
+青い壁の途中に、扉の形の枠が三つ、並んでいた。その一つの上に、浮き彫りの王がいる。
+# speaker: narrator
+背の高い白い冠をかぶり、あごにひげを付けて、大きく足を開いて、走っていた。
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+走ってる……！　さっきの、お祭りだ
+# speaker: eg_marwa
+三十年がんばった王さまが、ここで、ずっと走ってる
+# speaker: heroine
+# emotion: teasing
+しっぽは、付いてる？
+# speaker: eg_marwa
+……明日までに、確かめておきます
+# speaker: narrator
+マルワは、携帯を取り出した。画面の上で、電波の印が、一本も立っていない。
+# speaker: eg_marwa
+父に、見せたかったのに
+# speaker: heroine
+# emotion: smile
+写真、撮っておこう。上に出たら、見せればいいよ
+# speaker: narrator
+マルワは、青い壁と、走る王を、何枚も撮った。撮るたびに画面を確かめて、また撮った。
+
+// ───── 地上へ。ターメイヤ。
+# speaker: narrator
+三十メートルの階段を上りきるころには、三人とも、息が切れていた。
+# speaker: narrator
+地上の光の中で、マルワのおなかが、小さく鳴った。
+# speaker: eg_marwa
+……朝から、練習してたので。お昼を、忘れました
 { cond("item eg_cairo_taameya held"):
     -> taameya
 }
--> horemheb
+-> call
 
 = taameya
 # speaker: heroine
-# reaction: heroine,exclamation
-# voice: eg_cairo_main_saqqara_battle_015
+# reaction: heroine,surprised,exclamation
 あ。……ねえ、あれ
 # speaker: narrator
-彼女が、こちらの鞄を指さした。タクシーの運転手に持たされた、紙の包みが入っている。
-* [包みを、ハーテムに差し出す # option: give_taameya]
-    # give: eg_cairo_taameya eg_hatem
+{heroine_name}が、こちらの鞄を指さした。タクシーの運転手に持たされた、紙の包みが入っている。
+* [包みを、マルワに渡す # option: give_taameya]
+    # give: eg_cairo_taameya eg_marwa
     # speaker: narrator
-    ハーテムが包みを開けると、揚げた豆の匂いがした。彼の手が止まる。
-    # speaker: eg_hatem
-    # reaction: enemy,surprised
+    包みを開けると、揚げた豆の匂いがした。マルワが、目を丸くする。
+    # speaker: eg_marwa
     # local_word: eg_cairo_word_taameya
-    ……ターメイヤ。いいんですか
+    ターメイヤ……。いいんですか
     # speaker: heroine
     # emotion: happy
-    # voice: eg_cairo_main_saqqara_battle_047
-    タクシーの運転手さんの、おすそわけの、おすそわけです。……光のおわびも、少し
+    タクシーの運転手さんの、おすそわけの、おすそわけです
+    # speaker: eg_marwa
+    ガイドが、お客さんに、お昼をもらってしまいました。……これは、手帳に書いてない
+* [包みのことは、言わずにおく # option: keep_taameya]
     # speaker: narrator
-    # photo: eg_album_c123 # photo_caption: おすそわけの、おすそわけ
-    ハーテムは乾いたパンをポケットに戻し、画板を膝にのせたまま、ひと口で半分を食べた。
-    # speaker: eg_hatem
-    おわびとしては、足りません。……昼ごはんとしては、足ります
-* [包みのことは言わずにおく # option: keep_taameya]
-    # speaker: narrator
-    彼女も、包みには触れなかった。ハーテムは乾いたパンをかじり、また壁を見た。
-- -> horemheb
+    マルワは鞄から水を出して、ひと口だけ飲んだ。
+- -> call
 
-= horemheb
-# speaker: eg_hatem
-……帰る前に、一つだけ。さっきの客には、言わなかった話です
+// ───── 電話の父。
+= call
+# speaker: narrator
+# se: phone_ring
+マルワは日陰の石に腰かけて、電話をかけた。スピーカーにすると、向こうで、テレビの音がしている。
+# speaker: eg_youssef
+# unnamed
+アロー？　マルワか。どうした。明日は、明日だろう
+# speaker: eg_marwa
+お父さん。今、サッカラ。日本の人が二人、練習のお客さんになってくれてる
+# speaker: eg_youssef
+# unnamed
+日本の？　……ちょっと待て。テレビを消す
+# speaker: narrator
+テレビの音が消えて、代わりに、ゆっくりした日本語が聞こえてきた。
+# speaker: eg_youssef
+# cutin: name
+皆さま。ユースフで、ございます。娘が、たいへん、お世話になって、ございます
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+……ほんとに、手帳と同じ話し方
+# speaker: eg_marwa
+お父さん。南の墓、開いてたよ。二〇二一年から
+# speaker: eg_youssef
+……開いてた？
+# speaker: eg_marwa
+入ってきた。……今、写真、送る
+# speaker: narrator
+マルワが写真を送ると、電話の向こうが、静かになった。
+# speaker: narrator
+# pause: 800
+長いあいだ、何も聞こえなかった。
+# speaker: eg_youssef
+……青いな
+# speaker: eg_youssef
+十七年、口で言ってきた。「地下の部屋は、青い板で、いっぱいで、ございます」。……自分の目で見たことは、一度もなかった
+# speaker: eg_youssef
+本の写真より、ちょっと、青い
+# speaker: heroine
+# emotion: smile
+本物のほうが、青かったです
+# speaker: eg_youssef
+走ってる王さまも、いたか
+# speaker: eg_marwa
+いた。白い冠で
+# speaker: eg_youssef
+……よし。じゃあ、お客さんに、問題を出してもいいか。お父さんから
+# speaker: eg_marwa
+え？
+# speaker: eg_youssef
+手帳には、ずっと書かなかった問題だ
+# speaker: eg_youssef
+皆さま。あの王さまの名前は、ジェセル王。……と、わたしは、十七年、言ってきました。でも、本当は、ちょっと、ちがいます
+
+::: quiz eg_cairo_saqqara_netjerikhet
+difficulty: hard
+question: 階段ピラミッドの王は、ふつう「ジェセル王」と呼ばれます。けれど、この墓の中では、王は「ネチェリケト」と書かれています。電話の向こうの、マルワの父の問題です。「では、『ジェセル』は、誰が呼んだ名前でしょう？」
+answer: 王が死んだあと、息子が、あの世で使う名として贈った
+answer: 千年以上あとの時代に、ここを訪れた人たち
+answer: ギリシャ人の歴史家が、ギリシャ語に直して付けた
+correct: 2
+hint: このピラミッドは、昔のエジプトの人にとっても、もう古い物でした。
+right: この墓の中で、王は、ホルスの名「ネチェリケト」（神の体）で呼ばれています。「ジェセル」は、千年以上あとの新王国の時代に、ここを訪れた人たちが呼んだ名だとされます。カイロの博物館にある座像の台にも、ネチェリケトの名が彫られています。ネチェリケトの「神」の字は、棒に付けた旗の形。「体」の字は、動物のおなかを下から見た形で、しっぽが付いています。
+wrong: 「ジェセル」は、千年以上あとの新王国の時代に、ここを訪れた人たちが呼んだ名だとされます。この墓の中で、王は、ホルスの名「ネチェリケト」（神の体）で呼ばれています。
+:::
+
+# background: eg_bg_cairo_saqqara
+{ quiz_correct:
+    # speaker: eg_youssef
+    正解で、ございます。……日本のお客さんは、やっぱり、まじめだ
+- else:
+    # speaker: eg_youssef
+    残念で、ございます。……でも、わたしも、最初は知らなかった
+}
+# speaker: eg_youssef
+千年あとに、ここへ来た人たちが、そう呼んだんです。……観光客ですな。マルワの明日のお客さんの、ずっと先輩だ
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: eg_cairo_main_saqqara_battle_048
-わたしだけの案内？
-# speaker: eg_hatem
-伝言係の、取り分です
-# speaker: eg_hatem
-このサッカラには、王になった将軍の墓もあるんです。将軍のうちに、ここに立派な墓を造った
-# speaker: eg_hatem
-ところが本当に王になったので、王家の谷に、王にふさわしい墓を造り直した。ここの墓は、使われなかった
-{ cond("done eg_luxor_main_valley_of_kings_battle"):
-    # speaker: heroine
-    # reaction: heroine,surprised
-    # voice: eg_cairo_main_saqqara_battle_017
-    王家の谷……。行ったのに、気づかなかった。あの谷のどこかに、その人の墓もあるんだ
-- else:
-    # speaker: heroine
-    # voice: eg_cairo_main_saqqara_battle_018
-    王家の谷って、ルクソールの？　夜行列車で行ける、あの谷
-}
-# speaker: eg_hatem
-# term: eg_term_horemheb
-ホルエムヘブ。名前を、覚えておいてください。ここに、空いた墓を残していった人です
+じゃあ、ジェセルって、お客さんが付けた呼び名？
+# speaker: eg_youssef
+そういうことで、ございます
+# speaker: eg_marwa
+……お父さん。知ってて、手帳に書かなかったの？
+# speaker: eg_youssef
+お客さんは、ジェセルで覚えてくる。ネチェリケトと言うと、みんな、ぽかんとする。……だから、書かなかった
 # speaker: narrator
-# photo: eg_album_c124 # photo_caption: 明後日は、雨です
-ハーテムは画板を抱えて、壁の前に寝そべり直した。それから、首だけをこちらへ向けた。
-# speaker: eg_hatem
-明日は、もう一度来ます。……あなたは、来ないでください
+マルワは、絵葉書を、もう一度取り出した。
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_djoser_statue # exhibit_focus: 0.26 0.87 0.48 0.11
+像の台の前の面に、小さな字が並んでいる。
+# speaker: eg_marwa
+この台にも、彫ってあるんです。王さまの称号と、ネチェリケトの名前
+# speaker: eg_marwa
+「神」の字は、棒に付けた旗の形。「体」の字は、動物のおなかを、下から見た形です。……しっぽ付きの
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+名前にも、しっぽ
+# speaker: eg_youssef
+マルワ。明日のお客さんが、ぽかんとしても、いい。……書き足しなさい。お前の字で
+# speaker: eg_youssef
+鉛筆じゃなくて、ペンでな。お父さんみたいに、下に小さく書いて、何年も気づかれないのは、だめだ
+# speaker: eg_marwa
+……うん
+# speaker: eg_youssef
+それから、走るのは、絶対に、やめるな
+# speaker: narrator
+電話が切れたあとも、マルワは、しばらく画面を見ていた。
+{
+- quiz_score >= 4:
+    # speaker: eg_marwa
+    明日のお客さんが、皆さまくらい当てたら、困ります。……わたしの出番が、なくなる
+- quiz_score >= 2:
+    # speaker: eg_marwa
+    半分くらい当たるのが、いちばん案内しやすいです。……本当です
+- else:
+    # speaker: eg_marwa
+    外れるたびに説明が長くなって、いい練習になりました。……本当です
+}
+
+// ───── 書き足し。
+# speaker: narrator
+マルワは鞄からペンを出して、手帳を開いた。「修復中。中には、入れません」の行に、まっすぐ線を引く。その下に、ゆっくりと書いた。
+# speaker: narrator
+# letter: note
+入れます。青い壁は、必ず見せること。王さまの名前は、ネチェリケト。ジェセルは、千年あとのお客さんが呼んだ名前。
+# speaker: narrator
+それからページを戻して、最初のジョークの所を開いた。「（ここで、お客さまが笑う）」。
+# speaker: eg_marwa
+お客さま。ここに、一行、書いてもらえますか。最初のお客さんの字で
+# speaker: heroine
+# reaction: heroine,surprised,question
+わたしが？
+# speaker: narrator
+{heroine_name}はペンを受け取って、少し考えてから、かっこの下に書いた。
+# speaker: narrator
+# letter: note
+笑いました。ジョークじゃなくて、このかっこで。
+# speaker: eg_marwa
+……これ、明日、読み上げます
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: eg_cairo_main_saqqara_battle_049
-……来ないで、って言われちゃった
-# speaker: heroine
-# emotion: teasing
-# voice: eg_cairo_main_saqqara_battle_050
-じゃあ、明後日なら？
-# speaker: eg_hatem
-明後日は、雨です
-# speaker: heroine
-# reaction: heroine,surprised,question
-# voice: eg_cairo_main_saqqara_battle_051
-サッカラに？
-# speaker: eg_hatem
-……降るかもしれない
+読まないで！　……かっこも、読まないでね
+# speaker: narrator
+マルワが、手帳とペンを、こちらへ差し出した。
+# speaker: eg_marwa
+お連れの方も。一行
+* [彼女の字の下に、自分の名前を並べて書く # option: saqqara_sign_names]
+    # rel: affection +1
+    # speaker: heroine
+    # reaction: heroine,shy,blush
+    ……並んじゃった。千年あとに誰かが読んだら、二人で来たって、ばれるね
+* [「ここで、走った」とだけ書く # option: saqqara_write_ran]
+    # rel: spark +1
+    # speaker: heroine
+    # emotion: happy
+    走ったね。……明日の二十人も、ちゃんと走らせてあげてね
+    # speaker: eg_marwa
+    走らせます。しっぽも、配ります
+* [何も書かずに、ペンを返す # option: saqqara_return_pen]
+    # rel: trust +1
+    # speaker: heroine
+    # emotion: smile
+    そうだね。ここから先は、マルワさんの字の番だもんね
+    # speaker: eg_marwa
+    ……はい。父の字の上に、わたしの字
+-
+# speaker: narrator
+マルワは手帳を閉じて、胸の前に抱えた。名札を、もう一度まっすぐに直す。
+# speaker: eg_marwa
+皆さま。本日は、サッカラへ、ようこそ、おいでくださいました。……明日、もう一回、言います
+# speaker: narrator
+マルワはお辞儀をして、駐車場のほうへ歩いていった。途中で一度振り返って、手帳を高く掲げた。
+{ cond("stage >= 3"):
+    # speaker: heroine
+    # emotion: teasing
+    ねえ。わたしたちも、千年あとには、誰かに、ちがう名前で呼ばれてるかもね
+    # speaker: heroine
+    # emotion: shy
+    ……そのときは、二人まとめて、呼ばれたいな
+- else:
+    # speaker: heroine
+    # emotion: smile
+    明日のお客さん、いいなあ。……最初のお客さんより、上手に笑うかな
+}
 -> observe ->
 -> END
 

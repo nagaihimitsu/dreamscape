@@ -151,7 +151,7 @@ photo_note: 画像は、アメンの大神殿のあるカルナック神殿
 name: ジェセル王
 reading: じぇせるおう
 category: person
-line: 古王国の王。サッカラに、六つの段を重ねた階段ピラミッドを造らせた。
+line: 古王国の王。サッカラに階段ピラミッドを造らせた。当時の碑文の名はネチェリケト。
 image: eg_img_cairo_saqqara
 photo_note: 画像は、彼の階段ピラミッド
 mentions: ジェセル王
