@@ -1,11 +1,15 @@
-/* 「ノート」 (NoteDialog.tsx): its pages side by side under the title, tabs (.ds-tab), the one shown the smoked glass. */
-.note-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--ds-space-2); margin: 0 0 var(--ds-space-2); }
-.note-tabs button { position: relative; }
+/* 「ノート」 (NoteDialog.tsx): its pages side by side under the title, tabs (.ds-tab), the one shown the smoked glass. A tab's
+   name stays on one line, never broken inside its word (2026-12-13, with 旅の展示室): the tabs share a row in equal widths
+   while their names fit, and the row wraps where they do not. Four pages (a journey with all of them, in a scene that offers
+   手がかり帳) stand two by two. */
+.note-tabs { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-2); }
+.note-tabs button { position: relative; flex: 1 1 0; min-width: max-content; white-space: nowrap; }
+.note-tabs:has(> :nth-child(4)) button { flex-basis: calc(50% - var(--ds-space-2)); }
 /* A page's dot (fx.css) at its button's top right, in the muted ink on the light ground (a page shown has none). */
 .note-tabs .fx-dot { top: var(--ds-space-2); left: auto; right: var(--ds-space-2); background: var(--ds-ink-muted); box-shadow: 0 0 0 var(--ds-edge) var(--ds-surface); }
-/* 旅のことば's page (2026-11-20): the frame of 旅の図鑑's (the shared dialog's), so the note keeps its size between the two. */
+/* 旅のことば's page: the frame of 旅の図鑑's (the shared dialog's), so the note keeps its size between the two. */
 .words-note .modal-title-bar { margin-bottom: var(--ds-space-1); }
 .words-note > .fine-print { margin: 0 0 var(--ds-space-2); }
-/* 手がかり帳's page (2026-11-29): the clue book is a dialog of rows (.is-framed, notebook.css); the tabs keep its rows'
+/* 手がかり帳's page: the clue book is a dialog of rows (.is-framed, notebook.css); the tabs keep its rows'
    sides and stay above the clue that scrolls. */
 .clue-notebook > .note-tabs { flex: none; margin: 0; padding: 0 var(--ds-space-4) var(--ds-space-2); }

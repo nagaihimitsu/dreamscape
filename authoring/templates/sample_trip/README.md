@@ -34,14 +34,14 @@
 | `journey.data.json#tourism/catalog.json` | 画像台帳（写真の出典と権利。旅行編全体のもの） | `assets: Too small: expected array to have >=1 items` |
 | `cities/mihon/mihon.data.json#tourism/catalog.json` | 観光地の英語の名前と、観察ポイント（hotspot）の位置・出典（`nameEn`・`region`・`sources` など。名前や説明は場所のファイルの欄 `::: observation`・`::: clue`） | `landmarks[0].nameEn: Invalid input: expected string, received undefined` |
 | `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：案内（頭の札のない knot）・観光地の場面（同じIDの地図の出来事 `smp_mihon_main_clock_tower_battle` から行く。案内を `-> smp_mihon_clock_tower_guide ->` で呼び、`-> observe ->` で観察を出してからクイズ3問。2026-12-09、段階3b）・都市フィナーレの場面（同じIDの地図の出来事 `smp_mihon_finale_battle` から行く。クイズ5問。会場が時計塔なので、ここに書く）・デートの場面（地図から行く場面。頭の `# on_done: count dates` で終えたデートとして数え、`# profile:` の噛み合いの選択がある。2026-12-09、段階4a）・告白の場面（頭の `# confession`）と彼女の返事の場面（`# confession: answer`）・時計塔の時点に置く場面（任意の部分）。クイズの欄の出典は `mihon.data.json` の `sources`。観光地の場面とフィナーレの場面の頭に、題 `# title:` と都市の話の数 `# on_done: count mihon_stories` を、フィナーレには地図に出る条件 `# when:` も書く（2026-12-09、段階3c-1で `::: episode` の欄はなくした）。観察と手がかりの登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
-| `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（観光地の場面の、名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower_battle …: smp_mihon_clock_keeper` |
+| `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（観光地の場面の、名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・展示・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower_battle …: smp_mihon_clock_keeper` |
 | `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグの場面（`# scene` と頭の `# on_done: clear`。終えると都市クリア）と、それを開くフィナーレの次の朝の場面（宿の `+2`、`# then: smp_mihon_epilogue`。見本の街のフィナーレの場面は頭に `then:` を書かないので、エピローグを始める必須の道）。到着の会話は、都市に着いた時点の場面 `# at: arrive <都市>` として、どの場所のファイルに書いてもよい | `No way to clear city mihon: no scene clears it` |
 | `cities/mihon/photos/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景。サイトでは `assets/tourism/sample_trip/mihon_clock_tower.png`） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png（authoring/templates/sample_trip/photos/tourism/sample_trip/mihon_clock_tower.png、その都市だけの写真なら…` |
 | `cities/mihon/photos/album/smp_album_clock_tower.webp` | 時計塔のアルバムの絵（デートの最後の行の写真の札 `# photo:` と、エピローグの `# recall:`。ファイル名がID） | `アルバムの絵がありません：…smp_album_clock_tower` |
 
 観察・手がかり・人物・品物などの項目は、台本の登録の欄（`::: <種類> <ID>` から `:::` まで）に書いています（[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-2）。場面のある項目は、その場面の knot のすぐ上に、場面のない項目（人物・品物・言葉など）は `cities/mihon/mihon.ink` に置いています。欄に書けない項目（英語の名前・出典・位置・推理クイズの資料の組みなど）は、データファイルの `catalogs` に、カタログの種類の名前で入っていて、同じIDの欄と合わせて1つの項目になります。都市の項目は都市のデータファイル `cities/mihon/mihon.data.json` に、どの都市にも属さないもの（画像台帳・背景・名前付きの条件・絵など）は旅行編のデータファイル `journey.data.json` にあります（4c-1）。この文書でカタログの名前（`tourism/catalog.json`・`progression/journey.json` など）を書いた所は、そのカタログの項目のことで、欄に書いたものも含みます。都市（`city`）・地点と経路（`travel`）・宿の設定（`travelSettings`）・交通判断台帳（`transit`）・クイズの問題の出典（`sources`）は、都市のデータファイル `cities/mihon/mihon.data.json` の欄です。
 
-画像は、旅行編全体のもの（リリの立ち絵）を `photos/` に、見本の街のもの（観光写真・アルバムの絵）を `cities/mihon/photos/` に置いています。サイトでのアドレスは、`assets/` の後に `photos/` の中と同じ道筋が続きます（`cities/mihon/photos/album/smp_album_market.webp` → `assets/album/smp_album_market.webp`。[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-4）。音・声・動画は `public/assets/` に置きます（見本にはありません）。
+画像は、旅行編全体のもの（リリの立ち絵）を `photos/` に、見本の街のもの（観光写真・アルバムの絵）を `cities/mihon/photos/` に置いています。サイトでのアドレスは、`assets/` の後に `photos/` の中と同じ道筋が続きます（`cities/mihon/photos/album/smp_album_market.webp` → `assets/album/smp_album_market.webp`。[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-4）。音・声・動画は `public/assets/` に置きます。見本には、朝市の案内の彼女の台詞1行の声（`public/assets/voice/smp_mihon_market_guide_001.mp3`。下の「推理クイズB」）だけがあります。
 
 各Inkの冒頭の `//` コメントに、その種類の脚本の規則を書いています。場所のファイル（都市のフォルダ `cities/mihon/` の台本）は、1つの場所の場面を knot ごとに1本にまとめる形です（knot の名前が場面のIDで、knot の頭の札で、時点・順番・地図に出る条件・題・後の行き先・終えたときの効果を決める）。場面の始まり方は3つで、地図の出来事から行く（出来事と同じIDの場面）、時点（`# at:`）に置く、ほかの場面の `# then: <場面>` で続く、のどれかです。観光地を訪ねると観光地の場面が始まり、案内（頭の札のない knot）はその場面から `-> <knot> ->` で呼び、観察は `-> observe ->` で開きます。案内・観察・クイズの順は、その書く順です（2026-12-09、[場面を1つにする](../../../docs/17_ONE_SCENE.md)の段階3b）。見本の Ink は、登録の欄だけを書いた `cities/mihon/mihon.ink` のほかは、どれも場所のファイルです。
 
@@ -57,7 +57,9 @@
 
 朝市の観光地の場面で、パン屋のサラの「誰も時間を守らない」という断言に、資料を1枚示します（クイズ3問の、第1問の後）。朝市の地点には、写真札を選んだときの彼女のひと言（`heroineLinesJa`）も書いています。
 
-- ファイル：`cities/mihon/smp_mihon_market.ink`、`cities/mihon/photos/tourism/sample_trip/mihon_market.png`、`cities/mihon/photos/album/smp_album_market.webp`
+案内の彼女の台詞「わ、三時パンのいい匂い。……」には、台詞の声の札 `# voice: smp_mihon_market_guide_001` を付けています。声のファイル `public/assets/voice/smp_mihon_market_guide_001.mp3` は録音ではなく、見本のために作った約0.3秒の小さな音（440Hzの音、48kHz・モノラル・32kbpsのMP3、約1.5KB。`ffmpeg -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=0.3" -af "volume=0.1,afade=t=in:d=0.03,afade=t=out:st=0.25:d=0.05" -ac 1 -c:a libmp3lame -b:a 32k -map_metadata -1 -fflags +bitexact -flags:a +bitexact -id3v2_version 0 -write_id3v1 0` で作った）です。「オフラインで遊ぶ」のE2E（`tests/e2e/offline.spec.ts`）が、通信のないときにこの声のファイルにサービスワーカーが応えることを確かめます（インド編を使わないため。2026-12-12）。
+
+- ファイル：`cities/mihon/smp_mihon_market.ink`、`cities/mihon/photos/tourism/sample_trip/mihon_market.png`、`cities/mihon/photos/album/smp_album_market.webp`、`public/assets/voice/smp_mihon_market_guide_001.mp3`
 - 項目のID：`smp_mihon_special_b_market`、`mihon_market`、`smp_bg_mihon_market`、`smp_img_mihon_market`、`smp_obs_mihon_market_rain`、`smp_obs_mihon_market_timer`、`smp_obs_mihon_market_rows`、`smp_mihon_market_b_q1`、`smp_mihon_market_b_q2`、`smp_mihon_market_b_q3`
 
 ### 推理クイズC（証拠連結）
@@ -123,6 +125,13 @@
 
 - ファイル：`cities/mihon/photos/tourism/sample_trip/mihon_sanji_pan.png`
 - 項目のID：`smp_term_mihon_sanji_pan`、`smp_img_mihon_sanji_pan`（場所のファイルからは、その ID を書いた行（札）を消す）
+
+### 旅の展示室
+
+展示されている物を、写真を大きく見せて深く解説する例です（2026-12-13）。時計塔の観光案内で扉の上の石の行が出ると、架空の「時計塔の扉石」の絵が、すりガラスの額に入って会話の窓の上に大きく出ます。同じ札の行が2行続くあいだ出たままで、1行目は時計の印を、2行目は彫られた文字を囲んで示します（札 # exhibit_focus:）。額をタップすると、大きくして細部を見られ、名前・場所・解説を読めます。出会った展示は、ノートの「旅の展示室」に並びます。展示は `cities/mihon/mihon.ink` の欄 `::: exhibit`（解説の出典 `sources` は `mihon.data.json` の `gallery/exhibits.json` の同じIDの項目）、絵は `tourism/catalog.json` の `assets` に出典つきで登録した自作の絵、出す行は場所のファイルの札 # exhibit: です。
+
+- ファイル：`cities/mihon/photos/tourism/sample_trip/mihon_door_stone.png`、`cities/mihon/mihon.data.json#gallery/exhibits.json`
+- 項目のID：`smp_exhibit_mihon_door_stone`、`smp_img_mihon_door_stone`（場所のファイルからは、その ID を書いた行（札とその説明のコメント）を消す）
 
 ### 観察の写真を何枚も
 

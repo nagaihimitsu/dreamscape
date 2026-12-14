@@ -16,7 +16,7 @@ import { isObject, objectList, type JsonObject } from "../src/content/json-objec
 
 type Namespace =
   | "city" | "landmark" | "asset" | "clue"
-  | "background" | "memory" | "story" | "question" | "encounter" | "item" | "localWord" | "place" | "term" | "outfit";
+  | "background" | "memory" | "story" | "question" | "encounter" | "item" | "localWord" | "place" | "term" | "exhibit" | "outfit";
 /** A reference: what it points to, through which field, and the referenced ID(s). */
 type Reference = { namespace: Namespace | readonly Namespace[]; field: string; ids: unknown };
 type Definition = { layer: string; file: string; cityId?: string };
@@ -55,6 +55,8 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: JsonOb
   "learning/local-words.json": { words: (entry) => fields(entry, "city", ["cityId"]) },
   // A 旅の図鑑 term's picture is a tourism photo of its own journey.
   "glossary/terms.json": { terms: (entry) => fields(entry, "asset", ["imageId"]) },
+  // A 旅の展示室 exhibit's picture is a tourism photo of its own journey.
+  "gallery/exhibits.json": { exhibits: (entry) => fields(entry, "asset", ["imageId"]) },
   // A shop sells its own journey's outfits in one of its cities; an outfit's 旅の図鑑 term is its own journey's.
   "shop/catalog.json": {
     shops: (entry) => [...fields(entry, "city", ["cityId"]), ...fields(entry, "outfit", ["outfitIds"]), ...fields(entry, "asset", ["photoAssetId"])],
@@ -83,13 +85,14 @@ const DEFINITIONS: [MergedKind, string, Namespace][] = [
   ["encounters/catalog.json", "items", "item"],
   ["learning/local-words.json", "words", "localWord"],
   ["glossary/terms.json", "terms", "term"],
+  ["gallery/exhibits.json", "exhibits", "exhibit"],
   ["shop/catalog.json", "outfits", "outfit"],
 ];
 
-/** `# background: id`, `# local_word: id` and `# term: id` tags of an Ink source, and a `# minigame:`'s `bg` and `art.<slot>`. */
+/** `# background: id`, `# local_word: id`, `# term: id` and `# exhibit: id` tags of an Ink source, and a `# minigame:`'s `bg` and `art.<slot>`. */
 function inkTagReferences(source: string): Reference[] {
-  const namespaces: Record<string, Namespace> = { background: "background", local_word: "localWord", term: "term" };
-  return [...[...source.matchAll(/#\s*(background|local_word|term)\s*:\s*([A-Za-z0-9_]+)/gu)]
+  const namespaces: Record<string, Namespace> = { background: "background", local_word: "localWord", term: "term", exhibit: "exhibit" };
+  return [...[...source.matchAll(/#\s*(background|local_word|term|exhibit)\s*:\s*([A-Za-z0-9_]+)/gu)]
     .map(([, tag, id]) => ref(namespaces[tag], `#${tag}`, id)),
   // A # minigame:'s bg <id> (docs/13) is a background like # background:.
   ...[...source.matchAll(/#\s*minigame\s*:[^#\n]*?\sbg\s+([A-Za-z0-9_]+)/gu)].map(([, id]) => ref("background", "#minigame bg", id)),

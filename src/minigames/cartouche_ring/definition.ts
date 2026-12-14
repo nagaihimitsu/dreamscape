@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineMiniGame } from "../contract";
 
 /**
- * `cartouche_ring` (a skin of `shape_drag`): the papyrus stall in Cairo (2026-11-30). Shaimaa has written the heroine's name on
+ * `cartouche_ring` (a skin of `shape_drag`): the papyrus stall in Cairo. Shaimaa has written the heroine's name on
  * the dry sheet and hands the player her thin brush: 「輪は、自分で描くといい」. The ring is a loop of ink that starts small,
  * round and short of the name; each one-finger stroke pulls the part of the loop under the finger along the finger's way
  * (the engine's pin), so the player stretches it along the name and above and below it, and the ink lasts five strokes

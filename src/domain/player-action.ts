@@ -2,6 +2,7 @@ import { advanceCompletedJourneyCity, getPlayerDeparture, isJourneyComplete } fr
 import { deliverSns } from "./sns";
 import { recordAlbumPhoto } from "./album";
 import { recordGlossaryTerms } from "./glossary";
+import { recordExhibits } from "./exhibits";
 import { metPersonIds, recordMetTimes } from "./met-people";
 import { advanceOccasion, closeRomanceEnding, completeArrivalLogo, enterShop, openOccasion, shopScenesNow } from "./occasion";
 import { screenFor } from "./screen";
@@ -44,8 +45,8 @@ export function applyPlayerAction(previous: GameState, change: (state: GameState
   const before = metPersonIds(previous);
   const toured = recordMetTimes(continueTour(changed, nextRoll), before);
   // The line the action leaves on screen takes its # photo: into the album (once per image; album.ts) and its # term:
-  // terms into 旅の図鑑 (once per term; glossary.ts).
-  const done = recordMetTimes(recordGlossaryTerms(recordAlbumPhoto(advanceOccasion(advanceCompletedJourneyCity(toured, toured.revision), nextRoll))), before);
+  // terms into 旅の図鑑 (once per term; glossary.ts) and its # exhibit: into 旅の展示室 (once per exhibit; exhibits.ts).
+  const done = recordMetTimes(recordExhibits(recordGlossaryTerms(recordAlbumPhoto(advanceOccasion(advanceCompletedJourneyCity(toured, toured.revision), nextRoll)))), before);
   // The SNS (src/domain/sns.ts): what arrives is checked at night, as the night screen shows (getDayEnd: free time at 21:00 or
   // later with nothing open; a rest and leaving a city check in their own steps), and once more as the journey ends.
   return getDayEnd(done) || (isJourneyComplete(done) && !isJourneyComplete(previous)) ? deliverSns(done) : done;
@@ -63,7 +64,7 @@ export type PlayerAction =
   | { kind: "rent"; modeId: string }
   | { kind: "book_tour"; tourId: string; offerId: string }
   | { kind: "cancel_tour" }
-  // The shop's card (ShopCard: 買う) and the header's 「服」 (HudOutfits: 普段の服 or an outfit bought; 2026-11-20).
+  // The shop's card (ShopCard: 買う) and the header's 「服」 (HudOutfits: 普段の服 or an outfit bought).
   | { kind: "buy_outfit"; outfitId: string }
   | { kind: "enter_shop" }
   | { kind: "wear_outfit"; outfitId: string | null }

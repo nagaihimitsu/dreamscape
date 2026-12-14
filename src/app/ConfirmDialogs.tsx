@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ConfirmActionButton } from "../components/ConfirmActionButton";
 import { Modal, ModalAnswers, ModalTitle } from "../components/Modal";
 import { getJourney } from "../content/journeys";
+import { journeyExhibits } from "../content";
 import { getTransportMode } from "../content/transport";
 import type { GameState } from "../domain/game";
 import type { Difficulty } from "../domain/difficulty";
@@ -83,7 +84,7 @@ export function DepartureDialog({ game, cityJa, onStay, onDepart }: {
   onStay: () => void;
   onDepart: () => void;
 }) {
-  // A round trip (行き来できる都市, 2026-11-29): the party may come back at any time, and every item goes along.
+  // A round trip (行き来できる都市): the party may come back at any time, and every item goes along.
   const roundTrip = !!getRoundTripCity(game);
   return <Modal labelledBy="departure-title" onClose={onStay}>
     <ModalTitle id="departure-title">{t("{city}へ出発", { city: cityJa })}</ModalTitle>
@@ -111,9 +112,13 @@ export function AgainDialog({ game, journeyId, memory, difficulty, onDifficulty,
   onCancel: () => void;
   onBegin: (memory: string | null, difficulty: Difficulty) => void;
 }) {
+  const names = { player: game.playerName, heroine: game.heroineName, journey: getJourney(journeyId)?.nameJa ?? t("この旅行編") };
   return <Modal labelledBy="again-title" onClose={onCancel}>
     <ModalTitle id="again-title">{t("もう一度この旅を")}</ModalTitle>
-    <p>{t("{player}と{heroine}の名前で、{journey}を最初から始めます。進行・旅行予算・品物・手がかり・ふたりの関係は、最初からになります。旅の記録の写真・旅の図鑑・旅のことばは、そのまま引き継ぎます。", { player: game.playerName, heroine: game.heroineName, journey: getJourney(journeyId)?.nameJa ?? t("この旅行編") })}</p>
+    {/* 旅の展示室 (2026-12-13) is named for a journey that has exhibits: it is kept as 旅の図鑑 is (carry-over.ts). */}
+    <p>{journeyExhibits(journeyId).length
+      ? t("{player}と{heroine}の名前で、{journey}を最初から始めます。進行・旅行予算・品物・手がかり・ふたりの関係は、最初からになります。旅の記録の写真・旅の図鑑・旅の展示室・旅のことばは、そのまま引き継ぎます。", names)
+      : t("{player}と{heroine}の名前で、{journey}を最初から始めます。進行・旅行予算・品物・手がかり・ふたりの関係は、最初からになります。旅の記録の写真・旅の図鑑・旅のことばは、そのまま引き継ぎます。", names)}</p>
     <p>{t("今の旅は「旅の思い出」として残り、新しい旅の「旅の記録」から見返せます。既読の記録も、そのまま残ります。")}
       {memory.status === "loaded" && t("前に残した旅の思い出は、今の旅に置き換わります。")}
       {memory.status === "invalid" && memory.raw !== null && t("前に残した旅の思い出は今の版では読み込めないため、今の旅に置き換わります。")}</p>

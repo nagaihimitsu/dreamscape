@@ -20,7 +20,7 @@ OUT = ROOT / "src" / "photos"
 
 # name in the movie: (original file in photos/, crop box as shares of the original (left, top, right, bottom), width)
 PHOTOS = {
-    # the game's photos (journeys/milano/content/public/assets/tourism/), CC0, CC BY and public domain
+    # the game's photos (journeys/milano/content/cities/milano/photos/tourism/milano/, served at assets/tourism/milano/), CC0, CC BY and public domain
     "galleria":    ("galleria.webp", (0.06, 0.0, 0.94, 0.885), 1000),        # 4:3, the shop names at both edges left out
     "la_scala":    ("la_scala.webp", (0.02, 0.0, 0.98, 1.0), 1000),          # 3:2
     "last_supper": ("last_supper.webp", (0.0, 0.0, 1.0, 1.0), 2000),         # whole, as it is the far wall of the hall

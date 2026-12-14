@@ -99,7 +99,7 @@ const round = (value: number) => Math.round(value * 10) / 10;
  * than RIDE_MAX_SCALE), centred;
  * the dots of the line from the place left to the place reached, in that order (the line draws itself in it); each name
  * above its dot when the dot is in the upper half, else below it, starting at the dot on the left third, ending at it on
- * the right third, centred between. Each name is whole (2026-11-13): in lines as wide as its side of the card leaves it
+ * the right third, centred between. Each name is whole: in lines as wide as its side of the card leaves it
  * (half the row each when both names share a row, so they never meet; wrapPlaceName), the drawing a little taller when
  * its lines need the room. Null when both positions are the same (no line).
  */

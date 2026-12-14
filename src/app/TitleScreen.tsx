@@ -38,7 +38,7 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
     player: string; heroine: string; onPlayer: (name: string) => void; onHeroine: (name: string) => void;
     playerRef?: Ref<HTMLInputElement>;
     difficulty: Difficulty; onDifficulty: (difficulty: Difficulty) => void; journeyId: string;
-    /** 「操作の案内を見る」 (2026-11-30): the guide over the first free time (usePlayGuide). */
+    /** 「操作の案内を見る」: the guide over the first free time (usePlayGuide). */
     guide: boolean; onGuide: (on: boolean) => void;
     onBegin: (event: FormEvent) => void;
   };

@@ -28,7 +28,7 @@ function outfitPicture(costume: string): string | null {
  * with her small standing picture in it, its description and price. 「買う」 asks once more in a dialog (the budget after
  * it), then pays once (outfits.ts buyOutfit); an outfit bought offers 「着てみる」 (or says she wears it). Bought outfits
  * stay the party's for the rest of the journey: the header's 「服」 changes between them and 普段の服.
- * A talking shop (2026-11-26: scenes at `# at: shop <shop>`, outfits.ts shopTalks) has no 「買う」: its 「店に入る」 opens its
+ * A talking shop (scenes at `# at: shop <shop>`, outfits.ts shopTalks) has no 「買う」: its 「店に入る」 opens its
  * scenes, where the price is agreed and the outfit is got, and each outfit not owned shows what the shop first asks (言い値).
  * In the row a swipe up on the shop's photo card goes in, as the other destinations go (2026-11-28 user decision), and its
  * 「店に入る」 is for screen readers and keys only (`quietGo`).

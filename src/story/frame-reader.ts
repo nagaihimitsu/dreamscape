@@ -2,6 +2,7 @@ import type { Story } from "inkjs";
 import { DEFAULT_BACKGROUND_ID } from "../content/default-background";
 import type { DialogueReaction, ReactionTarget } from "../content/dialogue-reactions";
 import { BGM_DEFAULT } from "../content/music";
+import type { LineExhibit } from "../content/exhibits";
 import type { MiniGameTag } from "../minigames/tag";
 import {
   parseStoryTags, photoShowsLarge, WEATHER_STOP, type CutInKind, type ItemOutTag, type LetterKind, type LineDelivery, type PhoneSide, type QuietSpan,
@@ -10,7 +11,7 @@ import {
 
 // How a story's next line becomes the frame on screen (runtime.ts), in a light module (no content loading).
 
-/** "person": a person of progression/story.json people says the line (`# speaker: <person ID>`; 2026-11-11). */
+/** "person": a person of progression/story.json people says the line (`# speaker: <person ID>`). */
 export type Speaker = "narrator" | "heroine" | "player" | "enemy" | "person";
 /** A message a phone's screen shows above the line on screen (an earlier line of the same run of `# phone:` lines). */
 export interface PhoneMessage {
@@ -30,7 +31,7 @@ export type LetterEarlier = string | { text: string; translationJa: string };
 /** A line's `# letter:`: its paper, below the earlier lines written on the same sheet (oldest first). */
 export interface LetterLine {
   kind: LetterKind;
-  /** The line's `# translation:` (2026-11-15): its text is English, shown with this Japanese under it. */
+  /** The line's `# translation:`: its text is English, shown with this Japanese under it. */
   translationJa?: string;
   earlier?: LetterEarlier[];
 }
@@ -38,7 +39,7 @@ export interface LetterLine {
 export const STACK_MAX = 40;
 export interface StoryFrame {
   text: string;
-  /** In English play, the line's Japanese (`# ja:`, 2026-11-30): 「日本語訳あり」 shows it when the line is tapped. */
+  /** In English play, the line's Japanese (`# ja:`): 「日本語訳あり」 shows it when the line is tapped. */
   japanese?: string;
   speaker: Speaker;
   /** With speaker "person": who says the line (the person's ID). */
@@ -59,12 +60,17 @@ export interface StoryFrame {
    * the line is shown, and GameApp shows its card (src/domain/glossary.ts).
    */
   termIds?: string[];
+  /**
+   * The line's `# exhibit:` with its `# exhibit_focus:` (旅の展示室, 2026-12-13; only the line it is written on): the exhibit
+   * shown large above the window (ExhibitShowLayer), put in the save's 旅の展示室 as the line is shown (src/domain/exhibits.ts).
+   */
+  exhibit?: LineExhibit;
   /** The line's `# mention: off` (only the line it is written on): no tab of a known term or word its text names. */
   mentionOff?: true;
   /** The line's `# recall:` (only the line it is written on): the album image shown faintly behind it. */
   recall?: string;
   /**
-   * The line before (in the same scene) recalled the same picture (2026-11-16): it stays up from there, and its sound
+   * The line before (in the same scene) recalled the same picture: it stays up from there, and its sound
    * (line-staging.ts lineCues) does not ring again. Written on several lines in a row, a picture rings once.
    */
   recallKept?: true;
@@ -81,13 +87,13 @@ export interface StoryFrame {
   /** The line's `# introduce:` (only the line it is written on; docs/17 stage 2c): the person introduced over the scene for a moment. */
   introduce?: string;
   /**
-   * The line's `# remembered` (only the line it is written on; 2026-11-16): words its speaker said before, heard again in
+   * The line's `# remembered` (only the line it is written on): words its speaker said before, heard again in
    * someone's head. Its plate shows 「回想」 beside the name (speaker-plate.ts), its speaker does not come on stage
    * (src/components/scene-stage.ts) and the window takes a memory's tone (line-stage.css).
    */
   remembered?: true;
   /**
-   * `# unnamed` (2026-11-27), with the `# speaker:` it is written beside, to the next `# speaker:`: the person speaking has
+   * `# unnamed`, with the `# speaker:` it is written beside, to the next `# speaker:`: the person speaking has
    * not given their name yet, so the plate shows their call (`callJa`; speaker-plate.ts).
    */
   unnamed?: true;
@@ -97,7 +103,7 @@ export interface StoryFrame {
    */
   leave?: string[];
   /**
-   * The line's `# together:` (only the line it is written on; 2026-11-15, three 2026-11-20): the two or three who stand
+   * The line's `# together:` (only the line it is written on): the two or three who stand
    * opposite the heroine from it (enemy or a person's ID, as written); src/components/scene-stage.ts keeps as many places
    * opposite her from there.
    */
@@ -246,12 +252,14 @@ function readTags(
   else if (parsed.ambience) frame.ambience = parsed.ambience;
   if (parsed.localWordIds) frame.localWordIds = [...new Set([...(frame.localWordIds ?? []), ...parsed.localWordIds])];
   if (parsed.termIds) frame.termIds = [...new Set([...(frame.termIds ?? []), ...parsed.termIds])];
+  // A line's own `# exhibit:` comes after its choice's (the last read wins, as for the item cards).
+  if (parsed.exhibit) frame.exhibit = parsed.exhibit;
   if (parsed.mentionOff) frame.mentionOff = true;
 }
 
 /** What the scene tags put on a frame. */
 export type FrameStaging = Pick<StoryFrame, "recall" | "recallKept" | "remembered" | "phone" | "letter" | "quiet" | "stand" | "itemShow" | "itemOut" | "leave"
-  | "together">;
+  | "together" | "exhibit">;
 
 /**
  * The parts of a frame that last from their line to the scene's end (`# bgm:`, `# weather:`, `# tint:`, `# ambience:`):
@@ -279,10 +287,10 @@ export function stickyOf(from: FrameSticky | null | undefined): FrameSticky {
  *   lines: a line without `# phone:` ends it), a letter's line after the lines of the frame before it when that was
  *   written on the same kind of paper; the oldest go first beyond STACK_MAX;
  * - a `# recall:` of the same picture as the frame before it is kept (`recallKept`: the picture stays up, its sound
- *   does not ring again; 2026-11-16);
+ *   does not ring again);
  * - when no new line was read (the story stopped at a choice or its end first), the line on screen is the previous
  *   one: it keeps that line's recall, whether it is remembered (`# remembered`), phone, letter, quiet, item cards
- *   (`# item_show:`, `# item_out:`), who left at it (`# leave:`) and who stood together from it (`# together:`).
+ *   (`# item_show:`, `# item_out:`), exhibit (`# exhibit:`), who left at it (`# leave:`) and who stood together from it (`# together:`).
  */
 export function stageFrame(tagged: FrameStaging, previous: (FrameStaging & Pick<StoryFrame, "speaker" | "speakerPersonId" | "text">) | undefined,
   lineRead: boolean): FrameStaging {
@@ -292,7 +300,7 @@ export function stageFrame(tagged: FrameStaging, previous: (FrameStaging & Pick<
   if (!lineRead && previous)
     return shown({ recall: previous.recall, recallKept: previous.recallKept, remembered: previous.remembered, phone: previous.phone,
       letter: previous.letter, quiet: previous.quiet, itemShow: previous.itemShow, itemOut: previous.itemOut, leave: previous.leave,
-      together: previous.together });
+      together: previous.together, exhibit: previous.exhibit });
   const before = previous?.text ? previous : undefined;
   const phoneEarlier = tagged.phone && before?.phone
     ? [...(before.phone.earlier ?? []), { side: before.phone.side, speaker: before.speaker,
@@ -312,6 +320,7 @@ export function stageFrame(tagged: FrameStaging, previous: (FrameStaging & Pick<
     itemOut: tagged.itemOut,
     leave: tagged.leave,
     together: tagged.together,
+    exhibit: tagged.exhibit,
   });
 }
 
@@ -364,13 +373,20 @@ export function readStoryFrame(
     if (previous?.japanese) frame.japanese = previous.japanese;
   }
   const staging = stageFrame(frame, previous, lineRead);
-  for (const key of ["recall", "recallKept", "remembered", "phone", "letter", "quiet", "stand", "itemShow", "itemOut", "leave", "together"] as const)
+  for (const key of ["recall", "recallKept", "remembered", "phone", "letter", "quiet", "stand", "itemShow", "itemOut", "leave", "together", "exhibit"] as const)
     delete frame[key];
   Object.assign(frame, staging);
   // A line's large photo takes the place of its item card (2026-11-25 user request: the card covered the print, and a card
   // kept on the next line outlived it, so the photo was never seen): the line shows the photo alone, and a card the next
   // line keeps comes then (an item taken out goes back into the bag as the photo's line comes).
   if (lineRead && photoShowsLarge(frame.photo)) {
+    delete frame.itemShow;
+    delete frame.itemOut;
+  }
+  // A line's exhibit (旅の展示室, 2026-12-13) shows above the window where a large photo would: the line shows the exhibit,
+  // its photo goes to the small card (still into the album) and its item cards wait, as for a large photo.
+  if (lineRead && frame.exhibit) {
+    if (photoShowsLarge(frame.photo)) frame.photo = { ...frame.photo, show: "small" };
     delete frame.itemShow;
     delete frame.itemOut;
   }

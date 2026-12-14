@@ -2,6 +2,7 @@ import { REACTION_MARKS, type DialogueReaction, type ReactionTarget } from "./di
 import { VOICE_ID } from "./voice-files";
 import { SOUND_ID } from "./sounds";
 import { TERM_ID } from "./glossary";
+import { EXHIBIT_ID, readExhibitFocus, type ExhibitFocus, type LineExhibit } from "./exhibits";
 import { parseMiniGameTag, type MiniGameTag } from "../minigames/tag";
 
 export interface TagContext {
@@ -13,6 +14,8 @@ export interface TagContext {
   localWordIds?: readonly string[];
   /** The term IDs of glossary/terms.json (旅の図鑑), for `# term:`; absent: a tool that only reads the lines (not checked). */
   termIds?: readonly string[];
+  /** The exhibit IDs of gallery/exhibits.json (旅の展示室), for `# exhibit:`; absent: a tool that only reads the lines (not checked). */
+  exhibitIds?: readonly string[];
   /** The people of progression/story.json, for `# speaker: <person ID>`; absent: a tool that only reads the lines (not checked). */
   personIds?: readonly string[];
   /** The people of progression/story.json with a call (`callJa`), for `# unnamed`; absent: a tool that only reads the lines (not checked). */
@@ -36,7 +39,7 @@ export interface TagContext {
   miniGamePhotos?: Readonly<Record<string, string>>;
 }
 
-/** The speakers every line may name; any other `# speaker:` names a person of progression/story.json people (2026-11-11). */
+/** The speakers every line may name; any other `# speaker:` names a person of progression/story.json people. */
 export const RESERVED_SPEAKERS = ["narrator", "heroine", "player", "enemy"] as const;
 
 export interface StoryTags {
@@ -48,7 +51,7 @@ export interface StoryTags {
   reactions?: Partial<Record<ReactionTarget, DialogueReaction>>;
   optionId?: string;
   translationJa?: string;
-  /** `# ja:` (2026-11-30): the Japanese of a line the English version says in English (scripts/english.ts adds it). */
+  /** `# ja:`: the Japanese of a line the English version says in English (scripts/english.ts adds it). */
   japanese?: string;
   /** `# local_word: <id>`: the words of the country the line teaches (learned when it is shown in normal play). */
   localWordIds?: string[];
@@ -59,13 +62,18 @@ export interface StoryTags {
   mentionOff?: true;
   /** `# term: <id>`: the 旅の図鑑 terms the line names first (their card shows the first time in a game; src/domain/glossary.ts). */
   termIds?: string[];
+  /**
+   * `# exhibit: <id>` with its `# exhibit_focus: x y 幅 高さ` (旅の展示室, 2026-12-13): the exhibit shown large above the window
+   * while the line is on screen, put in 旅の展示室 the first time in a game (src/domain/exhibits.ts).
+   */
+  exhibit?: LineExhibit;
   /** `# call: quiz` / `# call: reasoning`: the one choice of modules.ink's battle calls (stage 5). */
   call?: StoryCall;
   /** `# pause:`, `# shake:`, `# size:`, `# em:` and `# em_shake:`: how the line is shown (presentation only). */
   delivery?: LineDelivery;
-  /** `# photo:` with its `# photo_caption:`: the photo the line puts in the album (2026-11-11). */
+  /** `# photo:` with its `# photo_caption:`: the photo the line puts in the album. */
   photo?: StoryPhoto;
-  /** `# recall: <imageId>`: an album image shown faintly behind the line (scene tags, 2026-11-11; not put in the album). */
+  /** `# recall: <imageId>`: an album image shown faintly behind the line (scene tags; not put in the album). */
   recall?: string;
   /** `# phone: received` / `# phone: sent`: the line as a message on a phone's screen. */
   phone?: PhoneSide;
@@ -88,13 +96,13 @@ export interface StoryTags {
    */
   remembered?: true;
   /**
-   * `# unnamed` (2026-11-27; no value): the line's speaker, a person, has not given their name yet: the plate shows their
+   * `# unnamed` (no value): the line's speaker, a person, has not given their name yet: the plate shows their
    * call (`callJa` of progression/story.json people) instead. Written with its `# speaker: <person ID>`.
    */
   unnamed?: true;
   /** `# leave: <who>` (one tag per figure): who goes off the scene's stage at this line (src/components/scene-stage.ts). */
   leave?: string[];
-  /** `# together: <who> <who> [<who>]` (2026-11-15, three 2026-11-20): the two or three who stand opposite the heroine from this line (src/components/scene-stage.ts). */
+  /** `# together: <who> <who> [<who>]`: the two or three who stand opposite the heroine from this line (src/components/scene-stage.ts). */
   together?: string[];
   /** `# voice: <ID>`: the recording of the line, a journey's public/assets/voice/<ID>.mp3 (the line it is written on only). */
   voiceId?: string;
@@ -185,10 +193,10 @@ export type CutInKind = (typeof CUTIN_KINDS)[number];
 export const REMEMBERED_TAG = "remembered";
 
 /**
- * `# unnamed` (2026-11-27), written alone like `# remembered`: the line's speaker has not given their name yet, so their
+ * `# unnamed`, written alone like `# remembered`: the line's speaker has not given their name yet, so their
  * plate (and the conversation log) shows what the lines call them (`callJa`: 老人, 宿の娘) instead of their name. One
- * person keeps one ID before and after their name comes out (2026-11-27: a person was once declared twice, under the call
- * and under the name). It goes with the line's own `# speaker: <person ID>`, to the next `# speaker:`; the person needs a
+ * person keeps one ID before and after their name comes out (never declared twice, under the call and under the
+ * name). It goes with the line's own `# speaker: <person ID>`, to the next `# speaker:`; the person needs a
  * `callJa`. Not with `# cutin: name` (that line shows the name).
  */
 export const UNNAMED_TAG = "unnamed";
@@ -201,7 +209,7 @@ export const UNNAMED_TAG = "unnamed";
 export const LEAVE_WHO = ["heroine", "enemy"] as const;
 
 /**
- * `# together: <who> <who> [<who>]` (2026-11-15 user decision; three 2026-11-20): from its line, two or three people
+ * `# together: <who> <who> [<who>]` (2026-11-15 user decision): from its line, two or three people
  * stand opposite the heroine instead of one (src/components/scene-stage.ts). Each is the scene's `enemy` or a person of
  * progression/story.json people, all different, separated by a space. Whether each has a figure there is content:build's
  * walk's check (scene-walk.ts).
@@ -247,7 +255,7 @@ function readSceneTag(key: SceneTagKey, value: string, result: StoryTags): void 
  * The photo a line takes into the album when it is read (src/domain/album.ts): `# photo: <imageId>`, an album image
  * (the author's illustration at a journey's photos/album/<imageId>.<ext>, album-images.ts; never credited),
  * with an optional `# photo_caption: <text>` among the same line's tags. The picture shows large over the scene while
- * the line is on screen (LineStage's PhotoShowLayer; the default since 2026-11-25, `# photo_show: large` says the same);
+ * the line is on screen (LineStage's PhotoShowLayer; the default, `# photo_show: large` says the same);
  * `# photo_show: small` keeps it to the small card under the header, the writer's choice for a line that should not
  * stop the reading.
  */
@@ -266,8 +274,8 @@ export const photoShowsLarge = (photo: StoryPhoto | undefined): photo is StoryPh
  * How one line is shown, from its tags (presentation only; never the story or the game state):
  * `# pause: 600` waits that many milliseconds before its text starts (a tap shows it at once),
  * `# shake: window` shakes the dialogue window once, `# shake` (or `# shake: small`, `# shake: large`) the scene itself
- * once (its picture and its people; 2026-11-13), `# size: large` shows its text larger, `# em: <語>` shows the first <語>
- * of its text emphasised and `# em_shake: <語>` makes the first <語> tremble (2026-11-13; content:build checks that the
+ * once (its picture and its people), `# size: large` shows its text larger, `# em: <語>` shows the first <語>
+ * of its text emphasised and `# em_shake: <語>` makes the first <語> tremble (content:build checks that the
  * line's text has the word: scripts/line-emphasis.ts).
  */
 export interface LineDelivery {
@@ -358,22 +366,23 @@ export function parseStoryTags(
   const result: StoryTags = {};
   let caption: string | undefined;
   let show: PhotoShow | undefined;
+  let exhibitFocus: ExhibitFocus | undefined;
   for (const tag of tags) {
     const bare = tag.trim();
     if (bare === "later" || bare === "withhold") continue;
-    // `# remembered` alone (2026-11-16): checked with the line's speaker after the loop.
+    // `# remembered` alone: checked with the line's speaker after the loop.
     if (bare === REMEMBERED_TAG) {
       if (result.remembered) throw new Error("1つの行に # remembered が2つあります。1つにしてください（Duplicate remembered tag）。");
       result.remembered = true;
       continue;
     }
-    // `# unnamed` alone (2026-11-27): checked with the line's speaker after the loop.
+    // `# unnamed` alone: checked with the line's speaker after the loop.
     if (bare === UNNAMED_TAG) {
       if (result.unnamed) throw new Error("1つの行に # unnamed が2つあります。1つにしてください（Duplicate unnamed tag）。");
       result.unnamed = true;
       continue;
     }
-    // `# shake` alone: the scene's shake (2026-11-13).
+    // `# shake` alone: the scene's shake.
     if (bare === "shake") {
       result.delivery = readDelivery("shake", "", result.delivery ?? {});
       continue;
@@ -482,6 +491,16 @@ export function parseStoryTags(
         throw new Error(`Unknown term: ${value} (not in glossary/terms.json)`);
       if (result.termIds?.includes(value)) throw new Error(`Duplicate term tag: ${value}`);
       result.termIds = [...(result.termIds ?? []), value];
+    } else if (key === "exhibit") {
+      // Its journey is checked by content:build (scripts/gallery-exhibits.ts), which knows each exhibit's journey.
+      if (!EXHIBIT_ID.test(value)) throw new Error(`Invalid exhibit tag: ${value} (write # exhibit: <exhibit ID>, an exhibit of a ::: exhibit block)`);
+      if (context.exhibitIds && !context.exhibitIds.includes(value))
+        throw new Error(`Unknown exhibit: ${value} (not in gallery/exhibits.json: write its ::: exhibit block)`);
+      if (result.exhibit) throw new Error(`1つの行に # exhibit: が2つあります：${value}。1つにしてください（Duplicate exhibit tag）。`);
+      result.exhibit = { id: value };
+    } else if (key === "exhibit_focus") {
+      if (exhibitFocus) throw new Error("1つの行に # exhibit_focus: が2つあります。1つにしてください（Duplicate exhibit_focus tag）。");
+      exhibitFocus = readExhibitFocus(value);
     } else if (key === "pause" || key === "shake" || key === "size") {
       result.delivery = readDelivery(key, value, result.delivery ?? {});
     } else if (key === "photo") {
@@ -498,7 +517,7 @@ export function parseStoryTags(
       if (show !== undefined) throw new Error("Duplicate photo_show tag");
       show = value as PhotoShow;
     } else if (key === "photo_with") {
-      // The people the line's photo shows (the SNS's person pages; 2026-11-26): read with the photo by content:build
+      // The people the line's photo shows (the SNS's person pages): read with the photo by content:build
       // (scripts/sns-posts.ts photoWithOf), which keeps it to the source line of its # photo:. Nothing on screen.
       for (const personId of value.split(/\s+/u))
         if (!/^[a-z][a-z0-9_]*$/u.test(personId) || (context.personIds && !context.personIds.includes(personId)))
@@ -581,6 +600,12 @@ export function parseStoryTags(
   if (show !== undefined) {
     if (!result.photo) throw new Error("Photo show without a photo: write # photo_show: on the line of its # photo:");
     result.photo = { ...result.photo, show };
+  }
+  if (exhibitFocus) {
+    if (!result.exhibit)
+      throw new Error("# exhibit_focus: は、同じ行の # exhibit: の写真に囲みを示します。同じ行に # exhibit: <展示のID> を書いてください" +
+        "（# exhibit_focus: without # exhibit: on its line）。");
+    result.exhibit = { ...result.exhibit, focus: exhibitFocus };
   }
   if (result.phone && result.letter)
     throw new Error(`A line is a phone message or a letter, not both: # phone: ${result.phone} and # letter: ${result.letter}`);

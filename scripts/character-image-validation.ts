@@ -6,7 +6,7 @@ import sharp, { type Sharp, type Metadata, type ChannelStats } from "sharp";
 
 /**
  * The images whose pixels were found to have both transparent and visible ones, one empty file per image's contents
- * (the bytes' SHA-256 with `cacheFormat`): decoding the 60 costume images was most of a content build (2026-11-30, about
+ * (the bytes' SHA-256 with `cacheFormat`): decoding the 60 costume images would be most of a content build (about
  * 7 s on 4 cores even all at once). The header (format, size, alpha) is read every time. In node_modules/.cache like the
  * other caches of the build, so a fresh checkout starts empty.
  */

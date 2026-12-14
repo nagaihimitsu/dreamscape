@@ -3,7 +3,7 @@ import type { ReactionMark } from "../content/dialogue-reactions";
 import type { StoryFrame } from "../story/frame-reader";
 import type { PreloadPriority, PreloadRequest } from "./preload-queue";
 
-// What a story line puts on screen that has to be loaded (2026-11-13, the background loading: preload-ahead.ts): its
+// What a story line puts on screen that has to be loaded (the background loading: preload-ahead.ts): its
 // voice, its scene's picture, the figures on stage with their expressions, the album picture it takes or recalls, the
 // photo of its 旅の図鑑 card, its mini-game's pictures and its sound effect. Pure: the catalog lookups are given (preload-ahead.ts gives the content's),
 // so a line read ahead (src/story/runtime.ts peekStory) names the same files its screen will load.
@@ -33,6 +33,8 @@ export type MediaCatalog = {
   albumImage(imageId: string): string | undefined;
   /** The photo of a 旅の図鑑 term's card (`# term:`). */
   termPhoto(termId: string): string | undefined;
+  /** The photo of a 旅の展示室 exhibit (`# exhibit:`). */
+  exhibitPhoto(exhibitId: string): string | undefined;
   /** A mini-game picture (`# minigame:`'s `art.<slot>`). */
   miniGameArt(imageId: string): string | undefined;
   /** The mark over a figure's head of a reaction (`# reaction:`'s mark: ComicEffect). */
@@ -57,7 +59,8 @@ function enemyEmotion(frame: Pick<StoryFrame, "speaker" | "emotion" | "reactions
  * The files a line puts on screen, at `priority`, in the order they matter: its voice (small, it starts with the line),
  * its reactions' marks (tiny, they pop up with it), the scene's picture, the heroine as she looks on it, the person or
  * enemy who says it or reacts, the album picture it takes or recalls, its 旅の図鑑 cards' photos (asked for whether or not
- * the save has met the term: the card shows only the first time), its mini-game's pictures, its sound effect. A
+ * the save has met the term: the card shows only the first time), its 旅の展示室 exhibit's photo, its mini-game's pictures,
+ * its sound effect. A
  * figure is named on every line it may show on (she stands through most scenes); a file named twice is loaded once
  * (preload-queue.ts).
  */
@@ -72,6 +75,7 @@ export function frameMedia(frame: StoryFrame, look: SceneLook, catalog: MediaCat
   if (frame.photo) images.push(catalog.albumImage(frame.photo.imageId));
   if (frame.recall) images.push(catalog.albumImage(frame.recall));
   for (const termId of frame.termIds ?? []) images.push(catalog.termPhoto(termId));
+  if (frame.exhibit) images.push(catalog.exhibitPhoto(frame.exhibit.id));
   if (frame.minigame) {
     if (frame.minigame.bg) images.push(catalog.background(frame.minigame.bg));
     for (const imageId of Object.values(frame.minigame.art ?? {})) images.push(catalog.miniGameArt(imageId));
@@ -87,7 +91,7 @@ export function frameMedia(frame: StoryFrame, look: SceneLook, catalog: MediaCat
 export type StoryAhead = { lines: readonly StoryFrame[]; choices: readonly (readonly StoryFrame[])[] };
 
 /**
- * The files of the line on screen and of the lines read ahead (2026-11-13): the line on screen and the next one first
+ * The files of the line on screen and of the lines read ahead: the line on screen and the next one first
  * ("next": the screen loads the one, the reader's next tap shows the other), the lines after it "soon"; after a choice
  * nobody has made yet, the first line of each "soon" and the next ones "idle".
  */

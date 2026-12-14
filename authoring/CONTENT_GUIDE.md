@@ -20,7 +20,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 | `<旅行編>/cities/<都市ID>/<都市ID>.data.json` の `city` | 都市名・予定の観光地 |
 | クイズの場面のクイズの欄（`::: quiz <問題ID>`）と、データファイルの `sources` | 通常3問・都市フィナーレ5問の問題・3つの答え・正解の番号・ヒント・正誤の解説・難易度（下の「クイズの欄」）。出典は問題IDごとにデータファイルの `sources` |
 | 案内の knot のすぐ上の `::: observation`・`::: clue` の欄と、データファイルの `tourism/catalog.json` | 観察（観光地）・観察の手がかりの名前と説明（欄）。画像の出典と権利（`assets`）、英語の名前、発見の範囲・史実とクイズの参照・出典（データファイル） |
-| `<旅行編>/photos/`・`<旅行編>/cities/<都市>/photos/` | 画像（観光写真・アルバムと SNS の絵・ミニゲームの絵・立ち絵・品物のアイコンなど）。その都市だけで使う画像は都市の `photos/`、そのほかは旅行編の `photos/`。`photos/<x>` は配信時に `assets/<x>` になる（`photos/tourism/india/delhi.webp` → データには `assets/tourism/india/delhi.webp` と書く。[台本の形](../docs/16_SCENARIO_FORMAT.md)の4c-4）。外部サイトの画像へ直接リンクしない |
+| `<旅行編>/photos/`・`<旅行編>/cities/<都市>/photos/` | 画像（観光写真・アルバムと SNS の絵・ミニゲームの絵・立ち絵・品物のアイコンなど）。その都市だけで使う画像は都市の `photos/`、そのほかは旅行編の `photos/`。観光写真は、旅行編ごとのフォルダ `photos/tourism/<フォルダ>/` に置く（エジプト編は `egypt`、ミラノ編は `milano`、インド編は今は `india`。フォルダは `manifest.json` の `authoring.imageDirectory`）。`photos/<x>` は配信時に `assets/<x>` になる（`photos/tourism/india/delhi.webp` → データには `assets/tourism/india/delhi.webp` と書く。[台本の形](../docs/16_SCENARIO_FORMAT.md)の4c-4）。外部サイトの画像へ直接リンクしない |
 | `<旅行編>/public/assets/` | 音・声・動画（画像は置かない） |
 | 同じデータファイルの `travel`・`travelSettings` | 地点・経路・地図の出来事（`events`）、宿・予算・借りる乗り物（下の「都市内の移動（乗り物）」） |
 | `<旅行編>/scenes/catalog.json` | 場面（時点の会話・ツアーの語り・デートなど）の出典。場面のIDごと |
@@ -28,6 +28,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 | 都市の台本の `::: item` の欄（条件つきの行 `linesJa` はデータファイルの `encounters/catalog.json`） | 品物（`encounters/catalog.json` は品物だけ。会話の場面は場所のファイルの knot に書く） |
 | 都市の台本の `::: word` の欄（出典 `sources` はデータファイルの `learning/local-words.json`） | その国の言葉（下の「その国の言葉」） |
 | `journey.ink` の `::: term` の欄 | 旅の図鑑の言葉（任意。下の「旅の図鑑の言葉」） |
+| 台本の `::: exhibit` の欄 | 旅の展示室の展示（任意。下の「旅の展示室の展示」） |
 | `<旅行編>/presentation/` | 人物の絵（`characters.json`）、BGM・環境音・効果音（`music.json`・`ambience.json`・`sounds.json`。共通の分は `<共通>/presentation/`）、自作の絵の一覧（`own-artwork.json`） |
 | 同じデータファイルの `tours` | 日帰りツアー（任意。下の「ツアー」） |
 | 店の台本の `::: shop`・`::: outfit` の欄 | 街歩きのお店と、そこで売るヒロインの服（任意。下の「お店と服」） |
@@ -77,6 +78,7 @@ clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
 | `outfit` | `shop/catalog.json` の `outfits` | `costume`・`name`・`description`・`price`・`bought_line`・`terms` | — | — |
 | `word` | `learning/local-words.json` の `words` | `city`・`mentions`・`word`・`reading`・`meaning`・`note` | city（都市のフォルダから） | `sources` |
 | `term` | `glossary/terms.json` の `terms` | `name`・`reading`・`alias`・`category`・`line`・`photo_note`・`image`・`mentions` | — | — |
+| `exhibit` | `gallery/exhibits.json` の `exhibits` | `name`・`place`・`description`・`photo_note`・`image` | — | `sources` |
 
 前の欄 `battle`・`episode`・`date`・`destination` はありません（書くと `content:build` が知らない欄として止めます。経緯は[場面を1つにする](../docs/17_ONE_SCENE.md#登録の欄)）。
 
@@ -595,6 +597,57 @@ image: gt_img_term_golgappa
 - **縮小版の大きさ**：Commons の縮小版が、元画像より大きく（拡大されて）配られることがあります。元の寸法に戻して使い、`modificationJa` には元の寸法を書きます。元の寸法が分からない縮小版は、「幅1280pxの縮小版」とだけ書きます。
 - **写真がないとき**：代わりの写真（同じ物の別の場所・関係する物。言葉の欄の `photo_note` に書く）か、自作の図で入れます。自作の図は CC0 の SVG で描き、制作資料に置きます（例：首を揺らすしぐさ・シャグン・頭を覆う布・頭に手を置く祝福・バクシーシ・屋上に突き出た鉄筋）。代わりの写真が、場面と違う土地の人を見下ろすように描いた古い挿絵しかないときも、図にします（バクシーシ）。
 
+### 旅の展示室の展示（任意、2026-12-13）
+
+美術館・博物館・遺跡で実際に展示されている物を、写真を大きく見せて深く解説できます。2026-12-13のユーザー判断です（「例えば美術館や博物館や遺跡のなかのオーディオガイドのような実際に展示されているものを深く解説するような形で出すのが良いと思います」「実際の画像やイラストを参考資料や写真アルバムとして出して、現地にいかなくても知れるガイドのようなものにしたいです」）。実物の写真や模写はアルバムに入れず、この展示に入れます（「実物の写真や模写を入れる項目を新設しましょう」）。名前は「旅の展示室」です。
+
+台詞・地の文の行に札を書くと、その行で展示の写真がすりガラスの額に入って会話の窓の上に大きく出て、額の下に名前と場所と写真の注記が出ます。札で、写真の見せたい所を囲んで示せます。額をタップすると大きく開き、写真を大きくして細部を見られ、解説を読めます。囲んだ行から開いたときは、全体を見せてから囲んだ所へ寄ります（2026-12-13のユーザー判断「寄る」。「全体」で戻れます）。閉じると同じ行に戻ります。額のほかを押せば台詞が進みます。出会った展示は、≡メニューの「ノート」の「旅の展示室」で見返せます。展示の欄がなければ何も変わりません（展示のない旅行編には「旅の展示室」も出ません）。例は見本の編の `cities/mihon/mihon.ink` の `::: exhibit` の欄と、時計塔の観光案内の扉の石の2行（`cities/mihon/smp_mihon_clock_tower.ink`）です。
+
+展示を1つ足す手順：
+
+1. 写真（実物の写真・模写・イラストなど）を、ほかの観光写真と同じく、その旅行編の `photos/tourism/…` に置き、`journey.data.json` の `tourism/catalog.json` の `assets` に出典つきで登録します（上の「旅の図鑑の言葉」の手順1と同じ欄）。`altJa` は額と展示室の写真の代わりの文になります。出典は「出典・権利の一覧」に出ます（展示の中には出しません）。展示室の一覧は中央を正方形に切り抜いて小さく出し、額と大きく開いた画面は写真をその形のまま出します。
+2. その旅行編の台本（都市の台本か `journey.ink`）に、`::: exhibit <展示のID>` の欄で展示を足します（上の「登録の欄」）。
+3. 展示を見せる台詞・地の文の行のすぐ上に `# exhibit: <展示のID>` を書きます（行の後ろに続けてもかまいません）。見せたい所を囲むときは、同じ行に `# exhibit_focus: x y 幅 高さ` も書きます。
+4. `npm run content:build` を実行し、エラーと注意（`--verbose`）を確かめます。
+
+```
+::: exhibit smp_exhibit_mihon_door_stone
+name: 時計塔の扉石
+place: 見本の時計塔の扉の上
+description: 見本の時計塔の扉の上にはめこまれた、横長の石の板です。…
+description: 左の時計の印は、針が三時を指しています。…
+description: 右の「TRISÓL（トリソル）」は、見本の街の古い言葉で「三時に会おう」という意味です。…
+photo_note: 見本用に図形だけで描いた絵です
+image: smp_img_mihon_door_stone
+:::
+```
+
+- 欄のID（`::: exhibit` の後）：全旅行編で重ならないID（英小文字・数字・`_`。旅行編の接頭辞から）。セーブに入るので、公開したあとは変えません。
+- `name`：額の下と展示室の見出しに出る名前。
+- `place`：その物が展示されている所（美術館・遺跡・部屋など）。額の下に名前と並んで出て、大きく開いた画面の見出しの上にも出ます。
+- `description`：解説。段落ごとに1行で、`description:` をくり返します（1行以上）。大きく開いた画面に出ます。
+- `photo_note`：写真の注記（任意）。写真がその物そのものでないとき（模写・模型・同じ種類の別の物など）に、何の写真かを書きます。額の下（名前と場所の下）と大きく開いた画面の写真の下に、（　）で囲んで小さく出ます（額の下にも出すのは2026-12-13のユーザー判断「出す」）。
+- `image`：手順1で登録した `assets` の `id`。同じ旅行編の写真だけを使えます。
+- 解説の出典（任意）：データファイルの `catalogs` の `gallery/exhibits.json` の `exhibits` に、同じIDの項目を置いて `sources` に書けます（観察の手がかりの `sources` と同じ形：`publisher`・`title`・`url`・`checkedAt`・`claimType`・`claimJa`。上の「登録の欄」）。書かなくても止まりません。形の違う `sources` だけが止まります。例は見本の編の `cities/mihon/mihon.data.json`。
+
+```ink
+# speaker: narrator
+# exhibit: smp_exhibit_mihon_door_stone # exhibit_focus: 0.14 0.24 0.23 0.34
+扉の上に、横長の石の板がはめこんである。左に彫られた時計の印も、針は三時を指していた。
+# speaker: narrator
+# exhibit: smp_exhibit_mihon_door_stone # exhibit_focus: 0.39 0.26 0.49 0.25
+扉の上の石に「Trisól（トリソル）」と彫ってある。…
+```
+
+- 額は、札を書いた行のあいだ出ています。続く行に同じ展示の札を書けば、額は出たまま（出し直さず）で、囲む所だけがその行の `# exhibit_focus:` に変わります。札のない行に進むと消えます。
+- `# exhibit_focus:` は、写真の幅と高さを1とした割合で、左上の x・y と幅・高さを書きます（クイズの `reveal`・観察の手がかりの `region` と同じ書き方）。同じ行の `# exhibit:` の写真に囲みを出し、額をタップして大きく開いたときも、同じ所を囲みます。
+- 旅の展示室には、そのセーブでその行が初めて画面に出たときに1回だけ入ります（読み直し・再読込・セーブ再開・同じ展示の別の行では二度入りません）。高速送りがその行を通り過ぎるときは額を出さず、展示室にだけ入ります。
+- 大きく見せる写真（`# photo:`）と同じ行に書くと、その行は額を出し、写真は小さな札で出ます（アルバムには入ります）。品物の札（`# item_show:`・`# item_out:`）は、大きく見せる写真の行と同じく、次の行まで待ちます。
+- 英語版は、ほかの欄と同じく、英語の台本（`.en.ink`）の同じ欄の文を英語にします（上の「英語版の訳」）。
+- 次のときは `content:build` が止めます：その旅行編の展示の欄にない展示やほかの旅行編の展示の札、ID のない札、`assets` にない写真やほかの旅行編の写真、同じIDの展示が2つ、1つの行に同じ札（`# exhibit:` か `# exhibit_focus:`）を2つ、4つの数でない・写真の外に出る `# exhibit_focus:`、同じ行に `# exhibit:` のない `# exhibit_focus:`。
+- 次のときは注意（止めない）：どの行にも札がない展示（出会えないまま展示室の空のカードになる）。
+- Debugモードがオンの間は、展示室にまだ出会っていない展示も「未入手」の印を付けて出します（写真と解説の確かめ用）。
+
 ### クイズの欄
 
 クイズは、場面（`# scene`）の knot の中の、問題を出す所に「クイズの欄」で書きます（2026-12-04 の台本の形の 4b-2。前は都市のデータファイルの `quizzes`。場面の中のクイズは2026-12-08から。下の「場面の中のクイズと推理クイズ」）。欄は `::: quiz <問題ID>` の行で始め、`:::` だけの行で終えます。中は1行に1つ「名前: 中身」です。欄を置いた所でゲームがクイズの画面を出し、答えると欄の次の行から続きます（`quiz_correct` と `quiz_score` が入ります。前の名前の `battle_score` にも同じ数が入ります）。
@@ -794,7 +847,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 観光・発見・クイズを持つメイン観光地と、デートで過ごす場所は別に書けます。デートのためにクイズの相手・クイズ・観光の話を作る必要はありません。メイン観光地と同じ地点をデートで再訪することもできます。デートの場所は、地図の出来事の地点（`travel` の `places`。名前・座標・出典）です。
 
 1. その場所の事実を確かめ、デートの場面の出典として、その都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` の `scenes/catalog.json` の `scenes` に、場面のIDの項目の `sources` を書きます（行き先の欄 `::: destination` を書くと `content:build` が止めます。[経緯](../docs/17_ONE_SCENE.md#作る順)）。出典ごとに `publisher`・`title`・`url`・`checkedAt`・`claimType`・`claimJa` を記録し、実際に資料の該当箇所を確認してください。事実・解釈・仮説・伝説は既存の観光資料と同じ区分を使います。本当の土地の事実を言わないデートは、場面の頭に `# sources: none` を書きます。
-2. 権利を確認した写真を `journeys/<旅行編ID>/content/cities/<都市>/photos/tourism/`（どの都市とも決めない写真は旅行編の `photos/tourism/`）に置き、`journeys/<旅行編ID>/content/journey.data.json` の `tourism/catalog.json` の `assets` に実寸・作者・出典URL・ライセンス・加工内容を登録します。同じ旅行編の `romance/presentation.json` の背景から `imageAssetId` で参照し、必要なら `imagePosition` の x / y を0〜100で指定します。写真家の権利だけでなく被写体の権利も確認してください。近隣の風景を使う場合は実際の場所を代替テキスト・クレジットに明記します。確認できる画像がない場合は `fallback: "neutral"` を使います。出典は会話中の操作メニューから確認できます。出典のある写真ではなく Dreamscape のために作った絵（品物のアイコン、タイトルの絵など）は `tourism/catalog.json` に登録せず、その旅行編の `presentation/own-artwork.json` に配信時のパスを1行ずつ書きます（共通の `public/` に置く絵は `content/presentation/own-artwork.json`）。配信するどの画像も、どちらか一方に登録されていないと `npm run content:build` が「出典のない画像」で止まります（アルバムの絵 `photos/album/` だけは登録しません。上の「写真の札」。[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
+2. 権利を確認した写真を `journeys/<旅行編ID>/content/cities/<都市>/photos/tourism/<フォルダ>/`（どの都市とも決めない写真は旅行編の `photos/tourism/<フォルダ>/`。フォルダは旅行編ごとに1つで、`manifest.json` の `authoring.imageDirectory` に書く。エジプト編は `egypt`、ミラノ編は `milano`、インド編は今は `india`。[新しい都市の手順5](NEW_CITY_GUIDE.md#手順5-観光写真を選び権利を確かめる)）に置き、`journeys/<旅行編ID>/content/journey.data.json` の `tourism/catalog.json` の `assets` に実寸・作者・出典URL・ライセンス・加工内容を登録します。同じ旅行編の `romance/presentation.json` の背景から `imageAssetId` で参照し、必要なら `imagePosition` の x / y を0〜100で指定します。写真家の権利だけでなく被写体の権利も確認してください。近隣の風景を使う場合は実際の場所を代替テキスト・クレジットに明記します。確認できる画像がない場合は `fallback: "neutral"` を使います。出典は会話中の操作メニューから確認できます。出典のある写真ではなく Dreamscape のために作った絵（品物のアイコン、タイトルの絵など）は `tourism/catalog.json` に登録せず、その旅行編の `presentation/own-artwork.json` に配信時のパスを1行ずつ書きます（共通の `public/` に置く絵は `content/presentation/own-artwork.json`）。配信するどの画像も、どちらか一方に登録されていないと `npm run content:build` が「出典のない画像」で止まります（アルバムの絵 `photos/album/` だけは登録しません。上の「写真の札」。[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
 3. デートの場面（上の「[デートを追加する](#デートを追加する)」）を、デートの地点の場所のファイルに書き、地図に出る条件を頭の `# when:`、背景を頭の `# background:` に書きます。観光地の場面の後に開くデートでは、`# when:` にその場面だけを書けます（例：`# when: done mi_milano_galleria_01`）。交際の後には出さないデートには `# when: not couple` を書きます（書かなければ、交際の後も遊べます）。
 4. Inkには、その場所で見られるものや出典を確認した小話を、ヒロインの関心や会話に自然につなげて書きます。選択にかかわらず観光を楽しめるようにします。選択（ふつう2回。選択肢はふつう3つ。数は自由）の選択肢には `# option:` と、噛み合いの `# profile:` を付けます。思い出を残すときは `# memory:` を書き、その思い出を `::: memory <思い出ID>` の欄（`title`・`description`。`# memory:` を書いた knot のすぐ上）で登録します。必要な表情は `# emotion:`、無言の反応は `# reaction:` で指定します。既存の恋愛進行に新イベントを必須条件として追加するかは、別途慎重に検討してください。
 5. `npm run content:build` でIDの重複、都市・場面・背景の参照、出典形式、全分岐と効果を確認し、スマートフォンの画面と脚本をレビューします。

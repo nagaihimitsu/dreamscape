@@ -92,7 +92,7 @@ function ConversationTools({ talk }: { talk: Conversation }) {
 }
 
 /** The scene tags of a line that the scene shows around its window. */
-export type SceneStaging = Pick<StoryFrame, "weather" | "tint" | "recall" | "photo" | "itemShow" | "speaker" | "quiet" | "stand" | "phone" | "letter">;
+export type SceneStaging = Pick<StoryFrame, "weather" | "tint" | "recall" | "photo" | "exhibit" | "itemShow" | "speaker" | "quiet" | "stand" | "phone" | "letter">;
 
 /** What a screen sets on its scene's root beside its own: its state for its stylesheet (`data-*`) and a tap's first look. */
 export type SceneRoot = { [attribute: `data-${string}`]: string | boolean | undefined; onClickCapture?: MouseEventHandler<HTMLDivElement> };
@@ -152,7 +152,7 @@ export function ConversationScene({ talk, dress, className, testId, root, hasCho
           {picture}
           <SceneTint color={sceneTimeTint(minute, air?.tint === "off")} />
         </div>
-        <SceneOverlays weather={air?.weather} recall={staging?.recall} photo={staging?.photo} nameCut={talk.nameCut} itemShow={itemsHeld ? undefined : staging?.itemShow}
+        <SceneOverlays weather={air?.weather} recall={staging?.recall} photo={staging?.photo} exhibit={staging?.exhibit} nameCut={talk.nameCut} itemShow={itemsHeld ? undefined : staging?.itemShow}
           aboveHeads={keepsAboveHeads(staging?.speaker)} quiet={!!staging?.quiet} itemOut={itemsHeld ? undefined : itemOut} />
         {heading}
         {pictureAlt !== undefined && <span className="sr-only">{pictureAlt}</span>}

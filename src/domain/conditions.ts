@@ -18,8 +18,8 @@ export function completedDateCount(state: Readonly<GameState>): number {
 
 /**
  * No rejection waits now (the leaf dateSinceRejection): the last confession's answer was not a rejection, or a date was
- * counted since it (`# on_done: count dates`: an ordinary date or a recovery). Before 2026-11-15 the game made every
- * confession wait so; now a writer writes it on the confessions that wait (India: Agra's and Jaipur's), and on a recovery
+ * counted since it (`# on_done: count dates`: an ordinary date or a recovery). The game does not make every
+ * confession wait so: a writer writes it on the confessions that wait (India: Agra's and Jaipur's), and on a recovery
  * that opens during the wait (Milan's).
  */
 export function dateSinceRejection(state: Readonly<GameState>): boolean {
@@ -81,12 +81,12 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   met: (state, id) => scenes.some((scene) => scene.people.includes(id) && state.seenSceneIds.includes(scene.id)) ||
     !!state.debugMetIds?.includes(id),
   condition: (state, name) => Object.hasOwn(storyState.conditions, name) && meets(state, storyState.conditions[name]),
-  // A clue in 手がかり帳: found in an observation or heard in a scene (# clue:, # on_done: clue; 2026-11-18).
+  // A clue in 手がかり帳: found in an observation or heard in a scene (# clue:, # on_done: clue).
   clue: (state, id) => state.discoveredClueIds.includes(id),
-  // Booked or running through that offer (2026-11-26): the record keeps the offer until the tour ends.
+  // Booked or running through that offer: the record keeps the offer until the tour ends.
   tourOffer: (state, { tour, offer }) => state.tour?.tourId === tour && state.tour.offerId === offer,
   outfit: (state, id) => (state.outfits ?? []).includes(id),
-  // The SNS (2026-11-26; src/domain/sns.ts): a comment arrived (it stays), a post the player likes now.
+  // The SNS (src/domain/sns.ts): a comment arrived (it stays), a post the player likes now.
   snsComment: (state, id) => !!state.sns?.comments.some((comment) => comment.id === id),
   snsLiked: (state, id) => !!state.sns?.liked.includes(id),
   // A count the scenes add to (# on_done: count; docs/17 stage 2b): 0 before any did.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { journeyTerms } from "../content";
+import { journeyExhibits, journeyTerms } from "../content";
 import { getJourneyForCity } from "../content/journeys";
 import type { GameState } from "../domain/game";
 import { journeyHasLocalWords } from "../features/learning/local-words";
@@ -8,7 +8,7 @@ import { unseenIds } from "./seen-marks";
 import type { useSeenMarks } from "./useSeenMarks";
 
 /**
- * 「ノート」 (NoteDialog.tsx; 2026-11-20; GameApp): the page it shows, none while it is closed, its pages for the journey on
+ * 「ノート」 (NoteDialog.tsx; GameApp): the page it shows, none while it is closed, its pages for the journey on
  * screen and which of them have something new (`seen`, useSeenMarks), and the ways to open each.
  * 手がかり帳 is its last page while the scene on screen offers it (`clues`, clueBookOffered; 2026-11-29 user decision): the
  * note then opens on it, its dot is the clues' (`seen.cluesNew`), and the clues are seen as it shows.
@@ -24,7 +24,7 @@ export function useNote({ game, journeyId, learnedWords, seen, clues }: {
   const [noteTab, setNoteTab] = useState<NoteTab | null>(null);
   // The page the note showed last in this tab (its memory only): the menu's 「ノート」 opens on it unless a page has a dot.
   const lastNoteTab = useRef<NoteTab | null>(null);
-  const { wordMarks, wordsKey, metGlossary } = seen;
+  const { wordMarks, wordsKey, metGlossary, metExhibitIds } = seen;
   useEffect(() => {
     if (noteTab === "words") seen.see("words", wordMarks);
   // The words as a key: the list itself is made again at each render.
@@ -50,12 +50,24 @@ export function useNote({ game, journeyId, learnedWords, seen, clues }: {
     lastNoteTab.current = "glossary";
     setNoteTab("glossary");
   }
-  // 旅のことば (2026-11-20): for a journey with words of the country, or once this device has learned one in it.
+  // 旅の展示室 (2026-12-13 user decision: a new page of the note), as 旅の図鑑: for a journey that has exhibits; its dot while an
+  // exhibit met in play has not been seen there; opening it shows 「NEW」 on those and counts them as seen.
+  const hasExhibits = journeyExhibits(glossaryJourneyId).length > 0;
+  const [exhibitNewIds, setExhibitNewIds] = useState<string[]>([]);
+  function openExhibits() {
+    if (!hasExhibits) return;
+    setExhibitNewIds(unseenIds(seen.marks?.exhibits, metExhibitIds));
+    seen.see("exhibits", metExhibitIds);
+    lastNoteTab.current = "exhibits";
+    setNoteTab("exhibits");
+  }
+  // 旅のことば: for a journey with words of the country, or once this device has learned one in it.
   const hasWords = journeyHasLocalWords(glossaryJourneyId) || learnedWords.length > 0;
   // The note's pages, in their order (none: no 「ノート」 in the header).
-  const pages = ([hasWords && "words", hasTerms && "glossary", clues && "clues"] as (NoteTab | false)[])
+  const pages = ([hasWords && "words", hasTerms && "glossary", hasExhibits && "exhibits", clues && "clues"] as (NoteTab | false)[])
     .filter((page): page is NoteTab => !!page);
-  const newPages = pages.filter((page) => page === "words" ? seen.wordsNew : page === "clues" ? seen.cluesNew : seen.glossaryNew);
+  const newPages = pages.filter((page) => page === "words" ? seen.wordsNew : page === "clues" ? seen.cluesNew
+    : page === "exhibits" ? seen.exhibitsNew : seen.glossaryNew);
   function openWords() {
     lastNoteTab.current = "words";
     setNoteTab("words");
@@ -68,6 +80,7 @@ export function useNote({ game, journeyId, learnedWords, seen, clues }: {
   function openPage(page: NoteTab) {
     if (page === "words") openWords();
     else if (page === "clues") openClues();
+    else if (page === "exhibits") openExhibits();
     else openGlossary();
   }
   /**
@@ -88,5 +101,6 @@ export function useNote({ game, journeyId, learnedWords, seen, clues }: {
   return {
     tab: noteTab, pages, newPages, openPage, openClues, open, close, closeClues,
     glossary: hasTerms ? { journeyId: glossaryJourneyId, met: metGlossary, newIds: glossaryNewIds } : undefined,
+    exhibits: hasExhibits ? { journeyId: glossaryJourneyId, met: metExhibitIds, newIds: exhibitNewIds } : undefined,
   };
 }

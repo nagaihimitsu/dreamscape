@@ -39,7 +39,7 @@ export function confessionResult(state: GameState): "accepted" | "deferred" | "r
 }
 
 /**
- * Her answer to a deferred confession (`# confession: answer`; 2026-11-13): she says yes when the relationship meets
+ * Her answer to a deferred confession (`# confession: answer`): she says yes when the relationship meets
  * the confession's success condition, else a gentle, final "not as lovers, for now" (`rejected`). Never random, never
  * another deferral.
  */

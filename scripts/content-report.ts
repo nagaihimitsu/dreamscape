@@ -27,7 +27,7 @@ export type ContentWarningKind = "sns-reading" | "sns-night" | "unknown-file" | 
   | "later-never-again" | "same-priority" | "repeat-without-until" | "data-language"
   | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "money-shortfall"
   | "scene-tag" | "clear-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
-  | "ambience" | "voice-changed" | "glossary" | "opening-movie"
+  | "ambience" | "voice-changed" | "glossary" | "exhibit" | "opening-movie"
   | "english" | "scene-placement";
 export type ContentWarning = { kind: ContentWarningKind; message: string };
 /** How content:build counts each kind of warning. */
@@ -62,6 +62,7 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "music": "music note(s) (a track that no play value or # bgm: plays)",
   "ambience": "ambience note(s) (a journey's ambience track that no play.places value or # ambience: plays)",
   "glossary": "glossary note(s) (旅の図鑑: a term's line over 40 characters, a term no # term: names, a term tagged again where every path has passed its tag, or on a choice)",
+  "exhibit": "exhibit note(s) (旅の展示室: an exhibit no # exhibit: names)",
   "voice-changed": "recorded line(s) whose text is no longer what their voice says, or not in recorded.json (record again; npm run voice:changes)",
   "english": "English version note(s) (English files without a source, English no longer in its source, emphasis left out)",
   "opening-movie": "opening movie note(s) (a movie without credits, or a credit whose licence is not CC BY, CC0 or public domain; scripts/opening-movie.ts)",
@@ -147,7 +148,7 @@ export function unusedPublicFiles(sources: ContentSources): ContentWarning[] {
   const registeredAmbienceIds = new Set(objectList(isObject(ambienceCatalog) ? ambienceCatalog.tracks : undefined).map((track) => track.id)
     .filter((id): id is string => typeof id === "string"));
   // A pose's moving standing picture (`avatar`, a folder ending in "/", and `avatarFace`, the face's folder all costumes
-  // share, 2026-11-20): the game reads their files by the folder (avatar.json, rig.json, built/; the face's drawings and
+  // share): the game reads their files by the folder (avatar.json, rig.json, built/; the face's drawings and
   // sprites.json), so every file inside them counts as used (character-assets.ts checks the fields' form).
   const characterCatalog = sources.catalogs["presentation/characters.json"]?.value;
   const avatarFolders = objectList(isObject(characterCatalog) ? characterCatalog.characters : undefined)
@@ -170,6 +171,7 @@ type Definition = { id: string; file: string; where: string; rule: "id" | "place
 const ENTRY_IDS: [MergedKind, string, Definition["rule"]][] = [
   ["encounters/catalog.json", "items", "id"],
   ["glossary/terms.json", "terms", "id"],
+  ["gallery/exhibits.json", "exhibits", "id"],
   ["presentation/characters.json", "characters", "id"],
   ["presentation/music.json", "tracks", "id"],
   ["presentation/ambience.json", "tracks", "id"],
@@ -283,7 +285,7 @@ function entryKeys(table: FieldTable, prefix = ""): string[] {
 /**
  * The clues the files `own` accepts provide in the merged tourism catalog: how many are observation-only (no quiz question depends
  * on them, docs/07; not a clue a scene gives, `heard`, nor one of an observation no scene opens (`opened`: the scenes' `# observe:`),
- * such as a reasoning quiz's case evidence; 2026-11-18) and how many a scene gives (conversation clues: `# clue:`, `# on_done: clue`).
+ * such as a reasoning quiz's case evidence) and how many a scene gives (conversation clues: `# clue:`, `# on_done: clue`).
  */
 function clueCounts(sources: ContentSources, own: (file: string) => boolean, heard: ReadonlySet<string>, opened: ReadonlySet<string>):
   { observationOnly: number; conversation: number } {

@@ -8,6 +8,7 @@ import { characterCatalogSchema } from "../src/content/character-assets";
 import { encounterCatalogSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { glossaryCatalogSchema } from "../src/content/glossary";
+import { exhibitCatalogSchema } from "../src/content/exhibits";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { ownArtworkCatalogSchema } from "../src/content/own-artwork-schema";
 import {
@@ -50,6 +51,8 @@ const runtimeSchemas = {
   "encounters/catalog.json": encounterCatalogSchema,
   // Read by content:build only (scripts/glossary-terms.ts writes what the game reads: generated/glossary.json).
   "glossary/terms.json": glossaryCatalogSchema,
+  // Read by content:build only (scripts/gallery-exhibits.ts writes what the game reads: generated/exhibits.json).
+  "gallery/exhibits.json": exhibitCatalogSchema,
   "journeys/catalog.json": journeyCatalogSchema,
   "learning/local-words.json": localWordsCatalogSchema,
   // Read by content:build only (scripts/ambience-files.ts writes what the game reads: generated/ambience.json); each layer's play by layer.

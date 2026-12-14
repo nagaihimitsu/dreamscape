@@ -13,7 +13,7 @@ import { useEffect } from "react";
 export type VibrationKind = "item" | "clue" | "shake" | "tap" | "hit" | "success" | "fail";
 
 /**
- * The three strengths of a vibration (milliseconds; 2026-11-29: few patterns, as the design's numbers): light (a press,
+ * The three strengths of a vibration (milliseconds; few patterns, as the design's numbers): light (a press,
  * something received), medium (a contact), strong (a shake, a finish that went wrong). Never a long buzz.
  */
 export const BUZZ = { light: 10, medium: 25, strong: 40 } as const;

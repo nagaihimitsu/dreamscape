@@ -9,7 +9,7 @@ import { displayPath, parseCatalog, type ContentSources } from "./content-source
 import type { ContentWarning } from "./content-report";
 import { audioTagsOf, journeyPlaceIds, playIssuesText, registerListedAudio, type ListedAudio, type RegisteredSound } from "./sound-files";
 
-// content:build's ambience (環境音, 2026-11-13; src/content/ambience.ts): each layer's presentation/ambience.json against
+// content:build's ambience (環境音; src/content/ambience.ts): each layer's presentation/ambience.json against
 // the MP3 files of its public/assets/ambience/ (the same checks as the sound effects and the music: sound-files.ts
 // registerListedAudio), the journeys' `play.places`, the `# ambience:` tags of the stories, and what the game reads
 // (src/content/generated/ambience.json). Pure checks of the loaded sources (no file is read). Light module (no content

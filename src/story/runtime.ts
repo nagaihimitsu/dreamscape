@@ -16,6 +16,7 @@ import { encounters } from "../content/encounters";
 import { REACTION_MARKS } from "../content/dialogue-reactions";
 import { ALBUM_IMAGE_ID } from "../content/album-images";
 import { TERM_ID } from "../content/glossary";
+import { EXHIBIT_ID, exhibitFocusSchema } from "../content/exhibits";
 import { VOICE_ID } from "../content/voice-files";
 import { SOUND_ID } from "../content/sounds";
 import { MINI_GAME_ID, MINI_GAME_OUTCOME_ID } from "../minigames/contract";
@@ -47,7 +48,7 @@ export const storyFrameSchema = z
       shake: z.literal(true).optional(),
       sceneShake: z.enum(SCENE_SHAKE_SIZES).optional(),
       large: z.literal(true).optional(),
-      // `# em:` and `# em_shake:` (2026-11-13): the words of the line shown emphasised and trembling.
+      // `# em:` and `# em_shake:`: the words of the line shown emphasised and trembling.
       em: z.string().min(1).optional(),
       emShake: z.string().min(1).optional(),
     }).strict().optional(),
@@ -57,17 +58,19 @@ export const storyFrameSchema = z
       show: z.enum(PHOTO_SHOWS).optional(),
     }).strict().optional(),
     localWordIds: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/u)).min(1).optional(),
-    // `# term:` (旅の図鑑, 2026-11-13): the terms the line names first.
+    // `# term:` (旅の図鑑): the terms the line names first.
     termIds: z.array(z.string().regex(TERM_ID)).min(1).optional(),
-    // `# mention: off` (2026-11-28): no tab of a known term or word the line's text names.
+    // `# exhibit:` with its `# exhibit_focus:` (旅の展示室): the exhibit the line shows above the window.
+    exhibit: z.object({ id: z.string().regex(EXHIBIT_ID), focus: exhibitFocusSchema.optional() }).strict().optional(),
+    // `# mention: off`: no tab of a known term or word the line's text names.
     mentionOff: z.literal(true).optional(),
     // The scene tags (frame-reader.ts stageFrame): presentation only.
     recall: albumImageIdSchema.optional(),
-    // The line before recalled the same picture (2026-11-16): it stays up, no new sound.
+    // The line before recalled the same picture: it stays up, no new sound.
     recallKept: z.literal(true).optional(),
-    // `# remembered` (2026-11-16): the line is its speaker's earlier words, heard again.
+    // `# remembered`: the line is its speaker's earlier words, heard again.
     remembered: z.literal(true).optional(),
-    // `# unnamed` (2026-11-27): the speaking person has not given their name yet (the plate shows their call).
+    // `# unnamed`: the speaking person has not given their name yet (the plate shows their call).
     unnamed: z.literal(true).optional(),
     phone: z.object({
       side: z.enum(PHONE_SIDES),
@@ -75,7 +78,7 @@ export const storyFrameSchema = z
     }).strict().optional(),
     letter: z.object({
       kind: z.enum(LETTER_KINDS),
-      // A line's `# translation:` (2026-11-15): the Japanese under its English; an earlier line with one keeps it.
+      // A line's `# translation:`: the Japanese under its English; an earlier line with one keeps it.
       translationJa: z.string().min(1).optional(),
       earlier: z.array(z.union([z.string().min(1), z.object({ text: z.string().min(1), translationJa: z.string().min(1) }).strict()]))
         .min(1).max(STACK_MAX).optional(),
@@ -85,18 +88,18 @@ export const storyFrameSchema = z
     cutin: z.enum(CUTIN_KINDS).optional(),
     // `# introduce:` (docs/17 stage 2c): the person the line introduces.
     introduce: imageIdSchema.optional(),
-    // `# leave:` (2026-11-13): who goes off the scene's stage at the line, as written (heroine, enemy or a person's ID).
+    // `# leave:`: who goes off the scene's stage at the line, as written (heroine, enemy or a person's ID).
     leave: z.array(imageIdSchema).min(1).optional(),
-    // `# together:` (2026-11-15, three 2026-11-20): the two or three who stand opposite the heroine from the line, as written (enemy or a person's ID).
+    // `# together:`: the two or three who stand opposite the heroine from the line, as written (enemy or a person's ID).
     together: z.array(imageIdSchema).min(2).max(TOGETHER_MAX).optional(),
     voiceId: z.string().regex(VOICE_ID).optional(),
     seId: z.string().regex(SOUND_ID).optional(),
     // `# bgm:` (a track's ID or `stop`), kept to the scene's end (frame-reader.ts); a frame saved without it has the scene's usual track.
     bgm: z.string().regex(SOUND_ID).optional(),
-    // The scene's atmosphere (2026-11-13; presentation only): a line's item card, and the weather, the tint switched off
+    // The scene's atmosphere (presentation only): a line's item card, and the weather, the tint switched off
     // and the ambience kept to the scene's end like `# bgm:` (frame-reader.ts).
     itemShow: z.string().regex(ITEM_ID).optional(),
-    // `# item_out:` (2026-11-15; presentation only): the item taken out on the line, and the shown line it reads.
+    // `# item_out:` (presentation only): the item taken out on the line, and the shown line it reads.
     itemOut: z.object({ itemId: z.string().regex(ITEM_ID), line: z.number().int().min(1).optional() }).strict().optional(),
     weather: z.enum(WEATHER_KINDS).optional(),
     tint: z.literal("off").optional(),
@@ -151,7 +154,7 @@ const noConditions: StoryConditionReader = (text) => { throw new Error(`この�
 
 /**
  * A story file's compiled JSON as Ink reads it (its own reader, which keeps a whole-number float such as 1.0 a float),
- * read once per file: every step of a scene builds its story from it again (2026-11-29: reading the text was most of a
+ * read once per file: every step of a scene builds its story from it again (reading the text would be most of a
  * tap's work on a slow phone). Ink builds its runtime from the object without changing it.
  */
 const readStories = new Map<string, { text: string; read: Record<string, unknown> }>();
@@ -271,7 +274,7 @@ function readAhead(story: Story, previous: StoryFrame, count: number, lines: Sto
 }
 
 /**
- * The lines a saved story is about to show (2026-11-13, the background loading of their pictures and voices:
+ * The lines a saved story is about to show (for the background loading of their pictures and voices:
  * src/media/preload-ahead.ts), read on throwaway copies of it, so the story, its save and the game are not changed (each
  * step of the game reads a fresh copy of the saved state in the same way). From the line on screen (`previous`, with its
  * saved state `saved`): the next `reach.lines` lines up to a choice or the end; where they stop at choices (or the line on
@@ -409,6 +412,7 @@ export function validateStorySnapshot(
     !tagContext.emotionIds.includes(frame.emotion) ||
     (frame.photo && !tagContext.photoIds.includes(frame.photo.imageId)) ||
     (frame.recall && !tagContext.photoIds.includes(frame.recall)) ||
+    (frame.exhibit && !tagContext.exhibitIds.includes(frame.exhibit.id)) ||
     // A person's line names a declared person (and only a person's line names one).
     (frame.speaker === "person") !== (frame.speakerPersonId !== undefined) ||
     (frame.speakerPersonId !== undefined && !tagContext.personIds.includes(frame.speakerPersonId)) ||

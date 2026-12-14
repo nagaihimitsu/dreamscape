@@ -37,6 +37,8 @@ const layers = { mode: "layers" } as const;
 export const CATALOG_RULES = [
   // The items (registered in Ink's `::: item` blocks; the encounters are the scene table's inserted scenes, docs/17 stage 1-2).
   { kind: "encounters/catalog.json", fields: { schemaVersion: same, items: concat } },
+  // 旅の展示室's exhibits (optional; src/content/exhibits.ts).
+  { kind: "gallery/exhibits.json", fields: { schemaVersion: same, exhibits: concat } },
   // 旅の図鑑's terms (optional; src/content/glossary.ts).
   { kind: "glossary/terms.json", fields: { schemaVersion: same, terms: concat } },
   // The words of the countries visited (optional; src/content/local-words.ts).
@@ -51,13 +53,13 @@ export const CATALOG_RULES = [
     },
   },
   // The ambience (環境音) of each layer's public/assets/ambience/, where it comes from, and a journey's places' own tracks
-  // (`play`, by layer; 2026-11-13; scripts/ambience-files.ts).
+  // (`play`, by layer; scripts/ambience-files.ts).
   { kind: "presentation/ambience.json", fields: { schemaVersion: same, sources: concat, tracks: concat, play: layers } },
   // The background music of each layer's public/assets/bgm/, where it comes from, and which track plays where (`play`:
-  // the core layer's every usual track, a journey's its own over them; 2026-11-12; scripts/music-files.ts).
+  // the core layer's every usual track, a journey's its own over them; scripts/music-files.ts).
   { kind: "presentation/music.json", fields: { schemaVersion: same, sources: concat, tracks: concat, play: layers } },
   { kind: "presentation/own-artwork.json", fields: { schemaVersion: same, artworks: concat } },
-  // The sound effects of each layer's public/assets/se/ and where they come from (2026-11-12; scripts/sound-files.ts).
+  // The sound effects of each layer's public/assets/se/ and where they come from (scripts/sound-files.ts).
   { kind: "presentation/sounds.json", fields: { schemaVersion: same, sources: concat, sounds: concat } },
   // The story state an author declares (flags, people, named conditions; the unified event design, stage 3a).
   { kind: "progression/story.json", fields: { schemaVersion: same, flags: concat, people: concat, conditions: record, heroineSns: record } },
@@ -73,7 +75,7 @@ export const CATALOG_RULES = [
   { kind: "romance/response_profiles.json", file: "core" },
   // The scene JSON: what a place file's tags cannot say, by scene ID (sources; stage 3a, 3.7).
   { kind: "scenes/catalog.json", fields: { schemaVersion: same, scenes: concat } },
-  // Free time's shops and the heroine's outfits they sell (optional; 2026-11-20; src/content/shop.ts).
+  // Free time's shops and the heroine's outfits they sell (optional; src/content/shop.ts).
   { kind: "shop/catalog.json", fields: { schemaVersion: same, shops: concat, outfits: concat } },
   { kind: "tourism/catalog.json", fields: { schemaVersion: same, assets: concat, landmarks: concat, clues: concat } },
 ] as const satisfies readonly CatalogRule[];
@@ -98,6 +100,7 @@ export const GENERATED_FILE_RULES = {
   // The texts of the scenes' cond("…"): each story's, and the condition of each text (two journeys may write the same text).
   "scene-conditions.json": { mode: "nested", fields: { conditions: { mode: "record", equalDuplicates: true }, stories: record } },
   "glossary.json": concat,
+  "exhibits.json": concat,
   "tours.json": concat,
   "minigame-art.json": concat,
   "minigame-uses.json": concat,

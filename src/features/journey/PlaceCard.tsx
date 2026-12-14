@@ -99,7 +99,7 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
 
 /**
  * The direction over the small map's top-left corner, or wherever over it it covers no mark, label or credit
- * (pillPlace; 2026-11-29: 「現在地から西」 covered 「最後の晩餐」 at 320 px). Placed each time the map's view settles
+ * (pillPlace; at 320 px 「現在地から西」 can cover 「最後の晩餐」). Placed each time the map's view settles
  * (PlaceInsetMap's onView).
  */
 const DirectionPill = forwardRef<{ place: () => void }, { here: TravelPlace; place: TravelPlace; isCurrent: boolean }>(
@@ -229,12 +229,12 @@ function WayPicker({ cityId, placeId, eventId, routes, isCurrent, selected, api,
 type CardOption = { key: string; testId: string; label: string; cost: string | null; available: boolean };
 
 /**
- * 「待機」's waits and 「ホテル」's ways home (2026-11-14, the UI audit): pressing one only chooses it (the swipe up
+ * 「待機」's waits and 「ホテル」's ways home: pressing one only chooses it (the swipe up
  * waits or rests), so they are chips, not buttons that look like actions; the chosen one is the smoked glass, with no
  * mark (2026-11-28 user decision: a place's ways have none). Pressing the chosen one again calls `onAgain` (the row
  * nudges the photo card's swipe cue: what waits or rests is the swipe). One choice is a line of plain text (nothing to
- * choose; 2026-11-27: not bold, so it does not read as a button), greyed when it cannot be taken; a tap on it nudges the
- * cue too (it did nothing before).
+ * choose; not bold, so it does not read as a button), greyed when it cannot be taken; a tap on it nudges the
+ * cue too.
  */
 function CardOptions({ label, options, chosenKey, onPick, onAgain }: {
   label: string;
@@ -259,7 +259,7 @@ function CardOptions({ label, options, chosenKey, onPick, onAgain }: {
 }
 
 /**
- * The expanded map's bar for a place (2026-11-14, the UI audit: pinned at the dialog's foot, so it never sits below the
+ * The expanded map's bar for a place (pinned at the dialog's foot, so it never sits below the
  * fold after a marker press): the name, the chosen way with its time and fare (else why it cannot go now), and 「行く」 (「ここで始める」 at the current place). It takes what the card above chose (`plan`, as the photo
  * card's swipe does) through the shared selection's pressRoute, only while the place is the selection.
  */
@@ -427,7 +427,7 @@ export function WaitCard({ game, options, wait, onPick, onAgain, onWait, heading
 
 /** The tour's card: what a tour is, then today's tours line (a booked tour with its cancel, 「ツアーを見る」 and its sheet). */
 /**
- * A locked scene's card under the row (2026-11-13, `# hint:`): 「まだ行けません」 and the writer's hint, nothing else (no
+ * A locked scene's card under the row (`# hint:`): 「まだ行けません」 and the writer's hint, nothing else (no
  * place, no title, no reason): it cannot be chosen to go, and nothing on it is pressable.
  */
 export function LockedCard({ hintJa, heading = true }: { hintJa: string; heading?: boolean }) {

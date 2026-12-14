@@ -7,7 +7,7 @@ import { t } from "../../i18n";
 
 /**
  * A short decorative title; completing it only records the presentation boundary. It ends by itself (1.8 s; reduced
- * motion 0.2 s), or with a tap anywhere on it (2026-11-13: the scene's start held the taps a moment before).
+ * motion 0.2 s), or with a tap anywhere on it (the scene's start holds the taps a moment before).
  */
 export function CityArrivalLogo({ nameJa, reduceMotion, onEnd }: {
   nameJa: string; reduceMotion: boolean; onEnd: () => void;

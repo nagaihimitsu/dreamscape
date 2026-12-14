@@ -4,7 +4,7 @@ import { landmarks, tourismAssets, type TourismClue } from "../../content";
 import { served } from "../../components/served";
 import { clueImageAssetId } from "../../content/tourism-schemas";
 
-/** The photo the clue is on: its own imageAssetId (one of its landmark's observation photos; 2026-11-30), else its landmark's. */
+/** The photo the clue is on: its own imageAssetId (one of its landmark's observation photos), else its landmark's. */
 function clueAsset(clue: TourismClue) {
   const landmark = landmarks.find((item) => item.id === clue.landmarkId);
   return landmark && tourismAssets.find((item) => item.id === clueImageAssetId(clue, landmark));
@@ -12,7 +12,7 @@ function clueAsset(clue: TourismClue) {
 
 /**
  * A view of the same source image; the outlined region never modifies the asset. No credit beside it (2026-11-15 user
- * decision; before, a line at the end of 「根拠と解釈を確認する」): the photo is one of its landmark's, whose credit is in
+ * decision): the photo is one of its landmark's, whose credit is in
  * 出典・権利の一覧 and, behind the clue book, in the scene's own (≡メニュー's 「画面の出典」 over a guide or a battle, with
  * the clue book's other photos, the observation's 「画像の出典と利用条件」).
  */

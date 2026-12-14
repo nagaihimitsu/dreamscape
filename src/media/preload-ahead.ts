@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, storyState, tagContext, tourismAssets } from "../content";
+import { exhibits, getAlbumImage, getCityContent, glossaryTerms, landmarks, presentation, storyState, tagContext, tourismAssets } from "../content";
 import { getCityBackdropPath } from "../content/city-backdrop";
 import { reactionMarkImage } from "../content/code-images";
 import { derivedImagePath } from "../content/derived-images";
@@ -22,7 +22,7 @@ import { preloadMedia, type PreloadSource } from "./preload";
 import type { PreloadPriority, PreloadRequest } from "./preload-queue";
 import { aheadMedia, type MediaCatalog, type SceneLook } from "./scene-media";
 
-// What the game is about to show, for the background loading (2026-11-13; src/media/preload.ts loads it): the lines ahead
+// What the game is about to show, for the background loading (src/media/preload.ts loads it): the lines ahead
 // of the story scene on screen, read on a copy of its saved state (src/story/runtime.ts peekStory); during free time its
 // photo cards, and the first lines of the scene the chosen card would open (computed with the game's own rules on a
 // copy of the state, never saved); on the title, the first lines of the new journey's arrival. Journey-agnostic: every
@@ -40,6 +40,10 @@ export const contentMediaCatalog: MediaCatalog = {
   albumImage: (imageId) => getAlbumImage(imageId)?.path,
   termPhoto(termId) {
     const imageId = glossaryTerms.find((term) => term.id === termId)?.imageId;
+    return tourismAssets.find((asset) => asset.id === imageId)?.path;
+  },
+  exhibitPhoto(exhibitId) {
+    const imageId = exhibits.find((exhibit) => exhibit.id === exhibitId)?.imageId;
     return tourismAssets.find((asset) => asset.id === imageId)?.path;
   },
   miniGameArt: (imageId) => miniGameArtPath(tagContext, imageId),
@@ -111,7 +115,7 @@ export function freeTimeRequests(cityId: string, priority: PreloadPriority): Pre
 }
 
 /**
- * A landmark's further observation photos (2026-11-30, observationImageAssetIds; its own photo is the scene's): "soon" while
+ * A landmark's further observation photos (observationImageAssetIds; its own photo is the scene's): "soon" while
  * a scene's observation (`-> observe ->`; docs/17 stage 3a) is open, and "idle" while a scene that opens it (`# observe:`)
  * reads on.
  */

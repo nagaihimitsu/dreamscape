@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineMiniGame } from "../contract";
 
 /**
- * `galabeya_haggle` (a skin of `step_pick` with moods): the white galabeya's haggle in Luxor's cloth stall (2026-11-30). The
+ * `galabeya_haggle` (a skin of `step_pick` with moods): the white galabeya's haggle in Luxor's cloth stall. The
  * story's choice (「Seven hundred?」) has already fixed what is paid, so the play decides how the haggle goes, never the
  * price: the seller's counters come down EGP 850, 750, 700 with one landed 「七百」 each, and the player takes 700 at the
  * last. Unlike raju_haggle (read from the boy's own tells, over and over), this one is read from the heroine: she watches the

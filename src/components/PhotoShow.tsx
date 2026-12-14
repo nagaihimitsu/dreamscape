@@ -9,7 +9,7 @@ import { printPlace } from "./photo-place";
 import "./photo-show.css";
 import { served } from "./served";
 
-// A line's `# photo:` shown on the scene (2026-11-12; the default since 2026-11-25, `# photo_show: small` keeps it to the
+// A line's `# photo:` shown on the scene (the default; `# photo_show: small` keeps it to the
 // small card): the picture on its pane of glass, smaller than the scene (2026-11-28 user decision: the photo goes with
 // the line, as a part of the words, not a turn of its own before them), right above the dialogue window, while its line
 // is on screen; the line writes itself on and reads on as any other, and a tap anywhere reads on. A photo just put in
@@ -69,9 +69,10 @@ const PRINT_FITS = [undefined, "caption", "bare"] as const;
  * none where a line's card hangs there), the picture smaller only by what still does not fit (`--photo-fit`; on a short
  * screen its margin's words go first, PRINT_FITS), and the room under the print (`--photo-bottom`, from the layer's foot
  * to the talk's top). In px, measured as the talk grows or moves (a line's cards under it, its choices above it), as the
- * picture loads and as the screen changes. A scene without a window keeps the print at its foot.
+ * picture loads and as the screen changes. A scene without a window keeps the print at its foot. A line's exhibit
+ * (ExhibitShow.tsx, 2026-12-13) keeps its frame above the window the same way (its `printRef` the frame, PRINT_FITS its words).
  */
-function useAboveWindow(layerRef: RefObject<HTMLDivElement | null>, printRef: RefObject<HTMLElement | null>) {
+export function useAboveWindow(layerRef: RefObject<HTMLDivElement | null>, printRef: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const layer = layerRef.current;
     const scene = layer?.parentElement;
@@ -204,7 +205,7 @@ export type PrintFlight = { key: number; imageId: string; caption?: string; box:
 
 /**
  * The print of a photo just taken that has just gone with its line (GameApp), in the header's own layer over the screen: from where it was, it
- * shrinks and flies to where the album is, 「旅の記録」 (`toRecords`: the header shows it; 2026-11-29, also over a talk),
+ * shrinks and flies to where the album is, 「旅の記録」 (`toRecords`: the header shows it, also over a talk),
  * or else it fades where it was. Fading only under reduced motion (photo-show.css).
  */
 export function PhotoShowFlight({ flight, toRecords }: { flight: PrintFlight; toRecords: boolean }) {

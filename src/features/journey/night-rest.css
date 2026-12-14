@@ -54,7 +54,7 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
-/* Dusk deepens to night and the moon, stars and line come out; then the card stays until a tap (2026-11-15). */
+/* Dusk deepens to night and the moon, stars and line come out; then the card stays until a tap. */
 @keyframes night-rest-overlay {
   from { background-color: var(--ds-night-dusk); }
   to { background-color: var(--ds-night); }
@@ -132,8 +132,8 @@
   width: 100%;
   margin-top: var(--ds-space-4);
 }
-/* The night actions: panes of glass on the night (2026-11-25: the light ground buttons lit the city's night like a form), the
-   white hairline of a pressable on the dark (no longer gold, 2026-11-27), white words. */
+/* The night actions: panes of glass on the night (light ground buttons would light the city's night like a form), the
+   white hairline of a pressable on the dark, white words. */
 .night-screen-actions .secondary {
   margin-top: var(--ds-space-2);
   border: var(--ds-edge) solid var(--ds-action-edge);
@@ -159,7 +159,7 @@
 }
 .night-screen-rest:hover:enabled { background: var(--night-rest-night-screen-rest-ground); }
 /* After 「ホテルで休む」 has slept (NightLeaving): the line changes in place, the buttons go from sight (their room stays; no words
-   say to tap: 2026-11-27 user decision), and the screen stays until a tap (2026-11-15). */
+   say to tap: 2026-11-27 user decision), and the screen stays until a tap. */
 .night-screen.is-leaving {
   cursor: pointer;
   touch-action: none;
@@ -197,7 +197,7 @@
 }
 @keyframes night-fade-out { from { opacity: 1; } to { opacity: 0; } }
 
-/* The night's recap (NightRecap, 2026-11-11): today's route on a small map, its stops in words, and the heroine's line, under
+/* The night's recap (NightRecap): today's route on a small map, its stops in words, and the heroine's line, under
    the night screen's buttons or the card's line. The moon gives them room. */
 .night-screen-content.has-recap .night-rest-sky,
 .night-rest.has-recap .night-rest-sky { width: min(120px, 34vw); }
@@ -266,7 +266,7 @@
 }
 .today-route-mark.is-last { box-shadow: 0 0 0 var(--ds-edge) var(--ds-light), 0 0 0 var(--ds-edge-heavy) var(--ds-here), var(--ds-shadow-small); }
 .night-recap .heroine-note { margin: 0; text-align: left; }
-/* The SNS's card (SnsNightCard.tsx, 2026-11-27): a pane of the night's glass under the buttons and well apart from them (a
+/* The SNS's card (SnsNightCard.tsx): a pane of the night's glass under the buttons and well apart from them (a
    card of another shape: faces at its left), its words white, the first comment two lines at most. */
 .night-sns {
   display: flex;

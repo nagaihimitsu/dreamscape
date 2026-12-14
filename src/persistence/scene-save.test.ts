@@ -11,9 +11,9 @@ class MemoryStorage implements StorageLike {
   getItem(key: string) { return this.values.get(key) ?? null; }
   setItem(key: string, value: string) { this.values.set(key, value); }
 }
-// An encounter Debug opens in its landmark's observation (the Galleria's wish; Nora and Tino come after their quiz scenes).
+// A scene Debug opens in its landmark's observation (the Galleria's wish; Nora and Tino come after their quiz scenes).
 const initial: DebugSettings = {
-  scene: "encounter", id: "mi_milano_galleria_fortune", progress: "completed",
+  scene: "mi_milano_galleria_fortune", progress: "completed",
   affection: 0, trust: 0, spark: 0, roll: "positive",
 };
 
@@ -45,11 +45,11 @@ describe("encounter save protection", () => {
 describe("Debug's 場面の確認 of a scene the cleared city has played (openDebugScene)", () => {
   it("opens it from the city's start with its stories played, and shows those settings", () => {
     // The castle's pick talk comes after its landmark's quiz scene, which Debug's cleared city plays (docs/17 stage 2c-2).
-    const chosen: DebugSettings = { ...initial, id: "mi_milano_castello_pick" };
+    const chosen: DebugSettings = { ...initial, scene: "mi_milano_castello_pick" };
     expect(() => createDebugState(chosen)).toThrow();
     const opened = openDebugScene(chosen);
     expect(opened.state.activeScene?.sceneId).toBe("mi_milano_castello_pick");
-    expect(opened.settings).toMatchObject({ id: "mi_milano_castello_pick", progress: "initial" });
+    expect(opened.settings).toMatchObject({ scene: "mi_milano_castello_pick", progress: "initial" });
     const storage = new MemoryStorage();
     expect(saveGame(storage, opened.state).ok).toBe(true);
   });

@@ -7,7 +7,7 @@ import {
 import { admitsSe, SE_LATE_MS, SE_MAX_PLAYING, seLevel, type SeLevel } from "./se-rules";
 import { served } from "../components/served";
 
-// The sound effects (2026-11-12): the sounds the game plays by itself (playSe: a tap, a dialog, a quiz's answer, a ride)
+// The sound effects: the sounds the game plays by itself (playSe: a tap, a dialog, a quiz's answer, a ride)
 // and a line's `# se:` (useLineSounds). Fire and forget, several at once (se-rules.ts), on the page's AudioContext
 // (audio-context.ts) through their own gain, ≡メニュー's 「効果音の大きさ」, apart from the voices. Only the sounds content:build
 // registered play (generated/sound-volumes.json): any other ID, a system sound missing from the list included, is skipped
@@ -113,7 +113,7 @@ export function playSound(id: string, level?: SeLevel): void {
 }
 
 /**
- * Loads the registered sound `id` ahead of its line (2026-11-13, the background loading: src/media/preload.ts): into the
+ * Loads the registered sound `id` ahead of its line (the background loading: src/media/preload.ts): into the
  * decoded sounds once the page's audio has been made, before that only its file (the browser's cache). Nothing for a
  * sound that is not registered or while 「効果音を出す」 is off. Settles when it has loaded or failed.
  */
@@ -149,7 +149,7 @@ export function setSceneFastForward(on: boolean): void {
 }
 
 /**
- * Whether 高速送り runs now, as a component follows it (2026-11-25: a photo shown large waits for the line 高速送り stops
+ * Whether 高速送り runs now, as a component follows it (a photo shown large waits for the line 高速送り stops
  * at, so the lines it runs past do not flash their pictures).
  */
 export function useSceneFastForward(): boolean {

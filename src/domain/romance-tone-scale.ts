@@ -4,7 +4,7 @@ import { deriveRelationshipTone, type RelationshipTone, type ToneScale } from ".
 
 const stage = (number: number) => progression.stages.find((item) => item.stage === number)!;
 /**
- * The tone's scale from romance/progression.json's stages (2026-11-29): warm from stage 3's affection and trust, romantic
+ * The tone's scale from romance/progression.json's stages: warm from stage 3's affection and trust, romantic
  * tension from stage 4's affection, trust and spark. The stage and the tone then grow over the journey together.
  */
 export const toneScale: ToneScale = {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { GameState } from "../domain/game";
 import { heldItemIds } from "../domain/item-changes";
 import { metTerms } from "../domain/glossary";
+import { metExhibits } from "../domain/exhibits";
 import { snsArrivedIds } from "../features/journey/sns";
 import { markSeen, seenAll, unseenIds, type MarkKind, type SeenMarks } from "./seen-marks";
 
@@ -23,21 +24,25 @@ export function useSeenMarks({ game, learnedWords }: {
   const albumIds = game?.album.map((photo) => photo.imageId) ?? [];
   const snsIds = game ? snsArrivedIds(game) : [];
   useEffect(() => {
-    if (game && !seenMarks) setSeenMarks(seenAll({ items: heldItemIds(game.inventory), clues: game.discoveredClueIds, words: wordMarks, glossary: metTerms(game), album: albumIds, sns: snsIds }));
+    if (game && !seenMarks) setSeenMarks(seenAll({ items: heldItemIds(game.inventory), clues: game.discoveredClueIds, words: wordMarks, glossary: metTerms(game),
+      exhibits: metExhibits(game), album: albumIds, sns: snsIds }));
   });
   const see = useCallback((kind: MarkKind, ids: readonly string[]) => setSeenMarks((marks) => marks && markSeen(marks, kind, ids)), []);
   const forget = useCallback(() => setSeenMarks(null), []);
   // 旅の図鑑's terms met in play: its dot while one has not been seen there.
   const metGlossary = game ? metTerms(game) : [];
+  // 旅の展示室's exhibits met in play: its dot while one has not been seen there (2026-12-13).
+  const metExhibitIds = game ? metExhibits(game) : [];
   return {
-    marks: seenMarks, see, forget, wordsKey, wordMarks, albumIds, snsIds, metGlossary,
-    // 旅の記録's 「写真」: its dot while a photo taken in play has not been shown there (2026-11-25); 旅の記録 then opens on it.
+    marks: seenMarks, see, forget, wordsKey, wordMarks, albumIds, snsIds, metGlossary, metExhibitIds,
+    // 旅の記録's 「写真」: its dot while a photo taken in play has not been shown there; 旅の記録 then opens on it.
     albumNew: unseenIds(seenMarks?.album, albumIds).length > 0,
-    // 旅の記録's 「SNS」: its dot while a post or comment that arrived in play has not been shown there (2026-11-27); a new
+    // 旅の記録's 「SNS」: its dot while a post or comment that arrived in play has not been shown there; a new
     // comment's own red dot there; 旅の記録 then opens on it.
     snsNewIds: unseenIds(seenMarks?.sns, snsIds),
     cluesNew: !!game && unseenIds(seenMarks?.clues, game.discoveredClueIds).length > 0,
     wordsNew: unseenIds(seenMarks?.words, wordMarks).length > 0,
     glossaryNew: unseenIds(seenMarks?.glossary, metGlossary).length > 0,
+    exhibitsNew: unseenIds(seenMarks?.exhibits, metExhibitIds).length > 0,
   };
 }

@@ -5,7 +5,7 @@ import { MINI_GAME_RESULT_GUARD_MS, MINI_GAME_SCORE_COUNT_MS, MINI_GAME_STAR_STE
 import { t } from "../../i18n";
 
 // The result card (docs/13 2.6; group3 6.3-5): at the bottom, in the place of the play's controls, which the host hides
-// as it comes (2026-11-14, the phone UI audit: they still looked pressable under it), so its buttons are where the
+// as it comes (they would still look pressable under it), so its buttons are where the
 // thumb was; with `resultAnchor: "top"` its words go high, under the band (the field's key picture is low), and its
 // buttons stay at the bottom. ★ one by one (a rated play only), the outcome's label, the score counted up from 0, the
 // heroine's face and line, and its buttons. Every press in its first moment is dropped (a finger still tapping the play

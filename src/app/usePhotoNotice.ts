@@ -30,8 +30,8 @@ export function usePhotoNotice({ game, lineFrame, covered, conversation, replace
   const [photoNotice, setPhotoNotice] = useState<AlbumPhotoNoticeState | null>(null);
   /**
    * A line's # photo: just put a photo in the album: its card, and its sound unless the line is quiet or rings its own
-   * # se: (and not during 高速送り: playCue). A photo shown large (2026-11-25: the default) rings album_photo as its print
-   * appears (PhotoShow.tsx; no shutter sound, 2026-11-27), the small card at once. A load or a new game is no action, so it never shows what they bring.
+   * # se: (and not during 高速送り: playCue). A photo shown large (the default) rings album_photo as its print
+   * appears (PhotoShow.tsx; no shutter sound), the small card at once. A load or a new game is no action, so it never shows what they bring.
    */
   function taken(previous: GameState, next: GameState) {
     const photo = photoTaken(previous, next);
@@ -44,7 +44,7 @@ export function usePhotoNotice({ game, lineFrame, covered, conversation, replace
   }
   // A large photo (PhotoShowLayer) waits under the title card or a ride's art, and comes (taken then) once it has gone.
   const photoHeld = covered;
-  // A photo shown on the scene (PhotoShowLayer; the default since 2026-11-25) has its card only once its line has gone:
+  // A photo shown on the scene (PhotoShowLayer; the default) has its card only once its line has gone:
   // the journey's first comes from the picture (with where the album is), any other flies as a print into ≡メニュー
   // (PhotoShowFlight) and its card is only said. The card goes after its few seconds, or with the story scene it was
   // shown over.

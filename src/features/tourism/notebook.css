@@ -62,7 +62,7 @@ dialog.modal.clue-notebook {
 .clue-picker { flex: 1; min-width: 0; }
 /* The clue to show: the field (.ds-field) across the row. */
 .clue-picker select { width: 100%; }
-/* 「‹」「›」 (2026-11-29: one form of turning a page, as the album's and SNS's; its name is for screen readers): the square
+/* 「‹」「›」 (one form of turning a page, as the album's and SNS's; its name is for screen readers): the square
    tool (.ds-icon-button). */
 .clue-notebook .notebook-clue { padding: 0; }
 .clue-notebook .notebook-clue .case-provenance,
