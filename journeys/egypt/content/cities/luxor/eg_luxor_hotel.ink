@@ -276,17 +276,17 @@ INCLUDE modules.ink
 -> END
 
 // エピローグ。ルクソールのフィナーレの場面（eg_luxor_temple.ink の eg_luxor_finale_battle）の頭の # then: がこの場面を開き、終えると都市クリア（# on_done: clear）。
-// 題「窯、と聞こえましたが」。フィナーレの後の竜骨の場面（eg_luxor_finale_keel）の続き。夜の宿の屋上。
-// - 竜骨の写しを手帳に挟む。字は「フルン」（窯）。何を焼く窯かは、まだ分からない（読み3はカイロの宿）。
-// - ハーゼムが「金は窯にある！」と騒ぐ。そこへ、サラーハが礼儀正しく現れる。カイロから追ってきていた。「切符は、わたしは寝台で来ました」。
-//   帳面に書く。彼女の舟には手を出さない（借りたのはハーゼム。決まりは守る）。明日の夜の北行きに、同じく寝台で乗る。
-// - ラシードは神殿から宿まで歩いて帰ると言い張り、足を痛めた（北行きの寝台の前振り）。
+// 2026-12-14 に一から書き直した（声・写真の札は付けていない）。フィナーレの後の竜骨の場面（eg_luxor_finale_keel）の続き。夜の宿の屋上。
+// - 竜骨の写しを手帳に挟む。字は「フルン」（窯）。何を焼く窯かは、まだ分からない（読み3はカイロの宿）。彼女は、分からないのを楽しんでいる。
+// - ハーゼムが「金は窯にある！」と騒ぐ。今月の末の約束（借金）に間に合う、と一言だけ。
+// - ラシードは神殿から宿まで歩いて帰ると言い張り、足をくじいた（北行きの寝台の前振り）。中庭から「くじいたのではない。足が、値切りに抗議しておるだけだ」と言い返す。
+// - 借金取りを減らすため（2026-12-13 のユーザー判断）、サラーハはこの場面に出さない。北行きの駅で初めて追いつく。
 // - 下り舟を持っていれば、二艘を並べる。終わりは関係の段階で一言変える。旅は続く（カイロのエピローグで旅が終わる）。
 === eg_luxor_epilogue ===
 # scene
 # on_done: clear
 # person: eg_hazem
-# person: eg_salah
+# person: eg_rashid
 # bgm: touching_moments_four
 # background: eg_bg_luxor_hotel
 # speaker: narrator
@@ -296,130 +296,90 @@ INCLUDE modules.ink
 {heroine_name}は手帳を開いた。重ねたまま挟んでおいた、鉛筆でこすった二枚の紙。
 # speaker: heroine
 # emotion: serious
-# voice: eg_luxor_epilogue_010
 フルン。……窯
 # speaker: heroine
-# voice: eg_luxor_epilogue_011
-何を焼く窯なんだろう。お皿？　れんが？　それとも……
-# speaker: narrator
-# photo: eg_album_l167 # photo_caption: まだ言葉にしたくない顔
-言いかけて、彼女は口を閉じた。考えていることを、まだ言葉にしたくない顔だった。
+# emotion: teasing
+何を焼く窯なんだろう。お皿？　れんが？　……パン、だったりして。太陽のパンみたいに
+# speaker: heroine
+# emotion: smile
+分からないのって、ちょっと楽しいね。なぞなぞの答えを、まだ誰も知らない時間
 { cond("item eg_luxor_down_boat held"):
     # speaker: narrator
     # item_show: eg_luxor_down_boat
     テーブルの上に、白い帆の舟と、帆を下ろした舟が、並んでいる。舳先の目が、同じ向きを見ていた。
     # speaker: heroine
     # emotion: smile
-    # photo: eg_album_l168 # photo_caption: 同じ向きを見る舳先の目
-    # voice: eg_luxor_epilogue_012
     並べると、ほんとに一組だね。……行く舟と、帰る舟
 - else:
     # speaker: narrator
-    # photo: eg_album_l168b # photo_caption: 川のほうを見る舳先の目
     テーブルの上に、白い帆の舟が一艘。舳先の目が、川のほうを見ていた。
+    # speaker: heroine
+    # emotion: smile
+    片割れは、今夜も船長さんの屋根の上。……すねてないといいけど
 }
 # speaker: eg_hazem
 # se: footsteps_run
 窯だよ！
 # speaker: narrator
-# photo: eg_album_l169 # photo_caption: 窯だよ！
 階段を駆け上がってきたハーゼムが、屋上じゅうに聞こえる声で言った。
 # speaker: eg_hazem
-金は、窯にあるんだ。ばあちゃんは、どこかの窯に金を隠した。……で、どこの窯？
+金は、窯にあるんだ。ばあちゃんは、どこかの窯に金を隠した。それが見つかれば、今月の末の約束にも間に合う。……で、どこの窯？
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: eg_luxor_epilogue_013
-それを、今、考えてたんです
+それを、今、楽しく考えてたところなんです
 # speaker: eg_hazem
 ラシードさんにも聞こうと思ったのに、あの人、神殿から宿まで歩いて帰るって言い張って、足をくじいた
 # speaker: eg_hazem
-今、下で、足を水につけて怒ってる
+今、下の中庭で、足をたらいにつけてる
 # speaker: heroine
 # emotion: worried
-# voice: eg_luxor_epilogue_014
 ……大丈夫なのかな
+# speaker: eg_rashid
+くじいたのではない！
+# speaker: narrator
+中庭のほうから、よく通る声が上がってきた。
+# speaker: eg_rashid
+足が、タクシー代の値切りに抗議しておるだけだ。……一晩たてば、話はつく
 # speaker: eg_hazem
-本人いわく、タクシー代を払うよりは大丈夫だって
-# speaker: eg_salah
-# unnamed
-こんばんは。ハーゼム様
-# speaker: narrator
-ハーゼムが、動かなくなった。
-# speaker: narrator
-# photo: eg_album_l170 # photo_caption: ボタンを一番上まで留めた男
-屋上の入口に、背広の男が立っていた。この暑さに、上着のボタンを一番上まで留めている。胸に、分厚い帳面を抱えていた。
-# speaker: narrator
-カイロで、ハーゼムを探して丁寧に頭を下げていった、あの帳面の男だった。
-# speaker: eg_salah
-# cutin: name
-サラーハです。カイロからまいりました
-# speaker: eg_hazem
-……どうやって。あとの夜行には、いなかった
-# speaker: eg_salah
-切符は、わたしは寝台で来ました。眠らずに追いかける方とは、着く顔が違います
-# speaker: narrator
-# photo: eg_album_l171 # photo_caption: 窯、と聞こえましたが
-サラーハは帳面を開き、細い鉛筆で何か書きつけた。
-# speaker: eg_salah
-窯、と聞こえましたが
-# speaker: eg_hazem
-聞こえてない！
-# speaker: eg_salah
-では、聞こえなかったことにいたします。帳面には、書いておきますが
-# speaker: narrator
-# photo: eg_album_l172 # photo_caption: 舟の上に、手をかぶせる
-サラーハの目が、テーブルの上へ行った。{heroine_name}が、舟の上に手をかぶせた。
+……聞こえてた
 # speaker: heroine
-# emotion: serious
-# voice: eg_luxor_epilogue_015
-これは、わたしの舟です
-# speaker: eg_salah
-承知しております。お金を借りたのは、ハーゼム様です。お嬢様の舟には、手を出しません。……決まりですから
-# speaker: eg_salah
-借りたものは返す。それだけのことです。ハーゼム様が北へ戻る夜に、わたしも乗ります。寝台で
-# speaker: narrator
-# photo: eg_album_l173 # photo_caption: 足音まで、規則正しく
-サラーハは小さく頭を下げて、階段を下りていった。足音まで、規則正しかった。
+# reaction: heroine,teasing_big,music
+足と、交渉中なんだ
+# speaker: eg_rashid
+それから、ハーゼム。窯の話は、宿じゅうに聞こえている。金の話を大声でする者に、金は寄ってこない
 # speaker: eg_hazem
-……ぼくは、もう寝る。窯の夢を見る
+……ぼくは、もう寝る。窯の夢を見る。小さい声で
 # speaker: narrator
-ハーゼムもいなくなると、屋上には、川の風の音だけが残った。
-# speaker: heroine
-……本当に、帳面に書くだけだった
+ハーゼムが階段を下りていくと、屋上には、川の風の音だけが残った。
 # speaker: heroine
 # emotion: smile
-# voice: eg_luxor_epilogue_017
-怖い人のはずなのに、ちょっとだけ、感心しちゃった
+四十年なぞなぞを出し続けたおばあさんと、四十年外し続けたおじいさん。……ちょっと、うらやましい
+# speaker: heroine
+# emotion: teasing
+答えを言い合える相手が、ずっといるって
 {
 - romance_stage >= 3:
     # speaker: heroine
     # emotion: shy
-    # voice: eg_luxor_epilogue_025
     ねえ。カイロに戻ったら、川に出たいな。今度は、わたしから誘うから
     # speaker: heroine
     # emotion: teasing
-    # voice: eg_luxor_epilogue_019
     どこの川かは、着くまで内緒。……ナイルしかないけど
 - romance_stage == 2:
     { cond("item eg_luxor_down_boat held"):
         # speaker: heroine
-        # voice: eg_luxor_epilogue_020
         船長さんの二艘、片方はわたしの舟の隣に来ちゃったね。……片割れって、いいね。離れても、片割れのままでいられるの
     - else:
         # speaker: heroine
-        # voice: eg_luxor_epilogue_021
         船長さんの二艘、離れずに並んでたでしょ。……片割れって、いいね。ずっと、片割れのままでいられるの
     }
     # speaker: heroine
     # emotion: shy
-    # voice: eg_luxor_epilogue_022
     ……舟の話だよ？
 - else:
     # speaker: heroine
-    # voice: eg_luxor_epilogue_023
-    カイロに戻ったら、窯のこと、ちゃんと考える。……時間、ちょっとちょうだいね
+    カイロに戻ったら、窯のこと、ちゃんと考える。……一緒に考えてくれるよね。なぞなぞは、二人のほうが楽しいから
 }
 # speaker: narrator
-# photo: eg_album_l175 # photo_caption: 手帳の中で、二枚の紙が鳴る
 手帳を閉じると、二枚の紙が、中で小さく鳴った。
 -> END

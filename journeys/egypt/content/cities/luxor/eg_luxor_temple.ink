@@ -2,7 +2,7 @@ INCLUDE modules.ink
 -> DONE
 
 // ルクソール神殿の場所のファイル：フィナーレの前の会話・ルクソールのフィナーレ・フィナーレの後の竜骨の場面。
-// 2026-12-14に、フィナーレの前の会話とフィナーレを一から書き直した（案Bの書く順の18番目）。竜骨の場面は本筋の書き直しで見る。
+// 2026-12-14に、フィナーレの前の会話とフィナーレを一から書き直した（案Bの書く順の18番目）。竜骨の場面も、同じ日に本筋の書き直しで一から書き直した。
 // ルクソール神殿は本筋の観光地ではない（地図の出来事はフィナーレだけ）ので、神殿の前の岸の会話を
 // フィナーレの場面の前（# at: scene eg_luxor_finale_battle、-1）に置いた。出典は scenes/catalog.json の eg_luxor_temple_walk と eg_luxor_finale_battle。
 //
@@ -356,10 +356,13 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
 さて。舟の話をしよう。……川の上で
 -> END
 
-// ───── 【フィナーレの後】竜骨の写し（SCENE_PLAN 7章 eg_luxor_finale_keel。設計 5章「手紙の三度の読み」の3の材料）。
+// ───── 【フィナーレの後】竜骨の写し（手紙の三度の読みの3の材料）。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
+// 南行きの夜行でラシードが置いていったナビーラのなぞなぞ（答えは太陽）に、彼女が答える。答えはラシードの答えと同じで、ラシードは約束どおり腹を立てる。
+// ハーゼムは「先に答えたのはラシードさんじゃない」と、ばあちゃんの勝ちに数える。
 // 船長は、値段の話から始めたラシードには売らず、神殿の話から始めた二人に舟を見せる（ラシード「……正しい順番だ」）。
 // 腹は開けない（船長の帰り道。ハーゼムの「開けさせて」は断られる）。彼女が竜骨の彫りに気づき、自分の舟の竜骨にもあると確かめる。
 // ラシードの手帳の紙と鉛筆でこすって写す。重ねると「フルン」（窯）。何を焼く窯かは、ここでは誰も分からない（読み3はカイロ）。
+// ラシードは、それをナビーラの「次のなぞなぞ」と受け取る。
 // ミニゲーム keel_match の結果の選択肢に関係値は付けない（docs/13 4.4）。おまかせは matched。
 // 下りの舟（下り4）は、船長が「一艘なら帰れる。片割れは片割れのところへ」と差し出す。買う（EGP 300）・譲られる・二艘そろえて残す。
 // どれも正解にしない（持っていれば、告白の場面の一行が変わる）。竜骨の写しは、どの道でも on_done で手に入る。
@@ -376,6 +379,39 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
 # speaker: narrator
 ファルーカは、神殿の前の岸につながれたまま、ゆっくり揺れていた。
 # speaker: narrator
+ラシードは船べりに腰かけて、口ひげをなでている。{heroine_name}が、その前に立った。
+# speaker: heroine
+# emotion: teasing
+ラシードさん。夜行のホームで、なぞなぞ、もらいましたよね。……答え、言っていいですか
+# speaker: eg_rashid
+……言いなさい。腹を立てる用意は、できている
+# speaker: heroine
+# emotion: teasing_big
+太陽に決まってるじゃないですか
+# speaker: narrator
+ラシードは、しばらく黙って彼女を見ていた。それから、口ひげの下で、長く息を吐いた。
+# speaker: eg_rashid
+……同じだ。わたしの答えと
+# speaker: eg_rashid
+腹が立つ
+# speaker: eg_hazem
+じゃあ、ばあちゃんの勝ちだ。ラシードさん、四十一敗目
+# speaker: eg_rashid
+なぜ、わたしの負けになる。答えは合っていた
+# speaker: eg_hazem
+先に答えたの、ラシードさんじゃないもん
+# speaker: eg_rashid
+……あれの孫は、だんだん、あれに似てくる
+# speaker: eg_captain_mahmoud
+夜の舟の話か
+{ cond("time night"):
+    # speaker: eg_captain_mahmoud
+    その太陽なら、さっき、向こうの岸に沈んだ。今ごろ、一つ目の門の前だ
+- else:
+    # speaker: eg_captain_mahmoud
+    その太陽なら、もうすぐ、向こうの岸に沈む。それから、一つ目の門だ
+}
+# speaker: narrator
 船長は日よけの屋根の縁から、帆を下ろした舟を一艘ほどいて、甲板の上に置いた。
 # speaker: eg_hazem
 じゃあ、腹を——
@@ -386,43 +422,33 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
 # speaker: eg_captain_mahmoud
 売らない。……あんたは、値段の話から始めた
 # speaker: narrator
-# photo: eg_album_l155 # photo_caption: 神殿の話から始めた人に
 船長は、帆を下ろした舟を、{heroine_name}の前へ押しやった。
 # speaker: eg_captain_mahmoud
 この人たちは、神殿の話から始めた。見るのは、この人たちだ
 # speaker: narrator
 ラシードは、何か言い返しかけて、口ひげをなでた。
 # speaker: eg_rashid
-……正しい順番だ
+……正しい順番だ。今日は、二度も負けた
 # speaker: narrator
 {heroine_name}は、帆を下ろした舟を両手で持ち上げて、そっと裏返した。
 # speaker: heroine
 # emotion: surprised
-# voice: eg_luxor_finale_keel_001
 ……あ。竜骨に、何か彫ってある
 # speaker: narrator
-# photo: eg_album_l156 # photo_caption: 竜骨に、何か彫ってある
 舟の底の、背骨のようにまっすぐな木に、細い線がいくつも刻まれていた。字の、半分のように見える。
 # speaker: heroine
 # emotion: serious
-# voice: eg_luxor_finale_keel_002
 もしかして
 # speaker: narrator
-# photo: eg_album_l157 # photo_caption: 裏返した二艘
 彼女は胸のバッグから白い帆の舟を出して、同じように裏返した。そちらの竜骨にも、細い線。形は、違う。
 # speaker: heroine
-# voice: eg_luxor_finale_keel_003
 二つそろえて、って……これのことかも
 # speaker: eg_rashid
 紙と鉛筆なら、ある。値段の書き留めに、いつも持っている
 # speaker: narrator
-ラシードの手帳から破った紙を竜骨に当てて、鉛筆の横腹でこする。
-# speaker: narrator
-# photo: eg_album_l158 # photo_caption: 一艘に一枚
-白い紙に、彫りの線が灰色に浮かび上がった。一艘に一枚、二枚。
+ラシードの手帳から破った紙を竜骨に当てて、鉛筆の横腹でこする。白い紙に、彫りの線が灰色に浮かび上がった。一艘に一枚、二枚。
 # speaker: heroine
 # emotion: smile
-# voice: eg_luxor_finale_keel_004
 重ねてみよう。舳先の向きを、そろえて
 # speaker: narrator
 # minigame: keel_match auto matched
@@ -430,18 +456,15 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
 * [拓本：すぐに重ねられた # option: matched]
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
-    # voice: eg_luxor_finale_keel_005
     ……ぴったり。一つになった
 * [拓本：何度か試して重ねた # option: matched_slow]
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: eg_luxor_finale_keel_006
-    くるくる回して、やっと。……でも、一つになった
+    くるくる回して、やっと。……川風が、いじわるするから
 * [拓本：彼女が重ねた # option: her_match]
     # speaker: heroine
     # emotion: teasing
-    # voice: eg_luxor_finale_keel_007
-    貸して。……ほら、こっち向き。一つになった
+    貸して。……ほら、舳先と舳先を、同じ向きに。一つになった
 -
 # speaker: narrator
 二つの半分が重なって、一つの字になっていた。
@@ -449,30 +472,33 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
 # local_word: eg_luxor_word_furn
 ……フルン
 # speaker: heroine
-# voice: eg_luxor_finale_keel_008
 フルン？
 # speaker: eg_captain_mahmoud
-# photo: eg_album_l160 # photo_caption: フルン
 窯だ。パンを焼く窯も、焼き物を焼く窯も、フルンという
 # speaker: eg_hazem
-窯！　……金は、窯？　どこの？
-# speaker: eg_rashid
-……ナビーラめ。四十年なぞなぞを出し続けて、まだ出すか
+窯！　……金は、窯？　どこの窯？
 # speaker: narrator
-# photo: eg_album_l161 # photo_caption: 怒っていない「ナビーラめ」
-ラシードの声は、怒っているようには聞こえなかった。
+ラシードが、重なった二枚の紙を、長いこと見下ろしていた。
+# speaker: eg_rashid
+……ナビーラめ。一つ解かせてやったと思ったら、もう次を出す
+# speaker: eg_rashid
+四十一年目の、なぞなぞだ
+# speaker: heroine
+# emotion: smile
+今度のは、みんなで解く番ですね。ラシードさんが答えても、勝ちは勝ちです
+# speaker: eg_rashid
+……その言い方も、あれに似ている
 # speaker: heroine
 # emotion: serious
-# voice: eg_luxor_finale_keel_009
 上りの舟と下りの舟で、一つの字。……二つそろえないと、読めないようになってたんだ
 # speaker: eg_captain_mahmoud
 ……一艘、持っていきな
 # speaker: heroine
 # emotion: surprised
-# voice: eg_luxor_finale_keel_010
-えっ。でも、船長さんの帰り道でしょう
+えっ。でも、船長さんの帰り道でしょう。それに、一艘だと、すねたときに困るって
 # speaker: eg_captain_mahmoud
-# photo: eg_album_l162 # photo_caption: 片割れは、片割れのところへ
+すねる相手がいなくなるな。……まあいい。わたしは、すねずに帰る
+# speaker: eg_captain_mahmoud
 二艘とも行ってしまったら、わたしが帰れない。一艘なら、帰れる。……片割れは、片割れのところへ行くのがいい
 * [「三百ポンドで、譲ってください」 # option: buy_boat]
     # money: -300
@@ -480,18 +506,18 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
     # speaker: eg_captain_mahmoud
     ただでいいと言ってるのに。……なら、三百。縁起の分は、おまけだ
     # speaker: eg_rashid
-    # photo: eg_album_l163 # photo_caption: 三百、正しい値段
-    三百。……正しい値段だ
+    三百。……正しい値段だ。今日はじめて、わたしの思ったとおりになった
 * [「ありがとうございます」と受け取る # option: take_gift]
     # item: eg_luxor_down_boat
     # speaker: eg_captain_mahmoud
     分かる客への、話の駄賃だ。大事にしな
+    # speaker: eg_rashid
+    ただ、か。……ただより正しい値段は、あまりない
 * [「二艘、並べておいてください」と返す # option: leave_pair]
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
-    # voice: eg_luxor_finale_keel_011
-    ……うん。字は、もう写させてもらったから。舟は、二艘で並んでるのがいちばん似合ってる
+    ……ううん。字は、もう写させてもらったから。それに、二艘いないと、船長さんがすねたとき、連れて帰ってもらえないでしょう
     # speaker: eg_captain_mahmoud
     欲のない客だ。……写しは、持っていきな
 -
@@ -501,11 +527,9 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
     帆を下ろした舟が、こちらの手のひらにのった。思っていたより、軽い。
     # speaker: heroine
     # emotion: shy
-    # voice: eg_luxor_finale_keel_012
-    あなたの舟だね。わたしのは上りで、あなたのは下り
+    あなたの舟だね。わたしのは上りで、あなたのは下り。……昼の舟と、夜の舟みたい
 - else:
     # speaker: narrator
-    # photo: eg_album_l165 # photo_caption: 二艘が、また並んだ
     船長は、ほどいた舟を、日よけの屋根の縁の、もとの場所に結び直した。二艘が、また並んだ。
 }
 # speaker: narrator
