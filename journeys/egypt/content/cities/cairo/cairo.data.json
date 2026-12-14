@@ -13622,7 +13622,7 @@
       {
         "id": "eg_cairo_date_nmec",
         "placeId": "cairo_nmec",
-        "titleJa": "静かな部屋の笑い声",
+        "titleJa": "ラムセスの恋人",
         "activityMinutes": 90,
         "admissionCost": 1100
       },
@@ -22407,6 +22407,76 @@
         "claimType": "legend",
         "claimJa": "エジプトの伝えでは、アヌビスの親をセトとネフティスとすることもあり、親の伝えは一つに決まっていない。"
       }
+    ],
+    "eg_cairo_nmec_pepper": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Black pepper",
+        "url": "https://en.wikipedia.org/wiki/Black_pepper",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ラムセス2世の鼻の穴に、黒コショウの粒が詰められていた。亡くなって間もないミイラ作りの儀式の一つ。古代エジプトでのコショウの使い方や、インドのマラバール海岸からナイルへどう届いたかは、ほとんど分かっていない。"
+      },
+      {
+        "publisher": "河江肖剰（YouTube）",
+        "title": "ルクソールの案内（wRmRFRdnKzg、55:00〜56:13）",
+        "url": "https://www.youtube.com/watch?v=wRmRFRdnKzg",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "特徴のあるワシ鼻の形を崩さないよう、エジプトでは採れないコショウを鼻に詰めていた、と説明している。"
+      }
+    ],
+    "eg_cairo_nmec_osiris_piece": [
+      {
+        "publisher": "プルタルコス『イシスとオシリスについて』18〜19章（LacusCurtius、F. C. Babbitt 訳）",
+        "title": "Isis and Osiris",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Isis_and_Osiris*/A.html",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "イシスが見つけられなかったオシリスの体の部分は男根だけで、川に投げ込まれ、魚に食べられた。イシスは代わりを作り、聖なるものとした。オシリスは死んだ後にイシスと交わり、ハルポクラテス（子どものホルス）が生まれた。（ギリシャの書き手による、後の時代の話。）"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Osiris myth",
+        "url": "https://en.wikipedia.org/wiki/Osiris_myth",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "プルタルコスは、魚に食べられた話を、エジプト人が魚を食べない決まりの理由とする。エジプトの資料では、オシリスの男根は無事に見つかる。イシスとネフティスは、探して嘆くときトビやハヤブサにたとえられる。女神たちはアヌビスらの助けで体を元に戻し、オシリスは最初のミイラになった。"
+      },
+      {
+        "publisher": "E. A. Wallis Budge（Project Gutenberg）",
+        "title": "Legends of the Gods",
+        "url": "https://www.gutenberg.org/ebooks/9411",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "後の時代の形では、イシスは羽で遺体をあおいで風を起こし、オシリスの精を取り出して、子のホルスを生んだ。"
+      }
+    ],
+    "eg_cairo_nmec_coffin_docket": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Royal Cache",
+        "url": "https://en.wikipedia.org/wiki/Royal_Cache",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ヘリホルのころ、荒らされたラムセス1世・セティ1世・ラムセス2世の墓は「埋葬の更新」が必要とされ、王たちのミイラは守るためにこの墓（TT320、デイル・エル＝バハリ）へ移された。棺には、いつ移し、どこへ葬り直したかの書き付けが加えられた。何度も移されたミイラもある。ミイラは亜麻布で巻き直された。1881年に見つかった。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Ramesses II",
+        "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ラムセス2世はもと KV7 に葬られたが、谷の盗掘のため、神官たちが遺体を移して巻き直し、王妃アフメス・インハピの墓へ、さらにピネジェム2世の墓へ移した。そのことは棺に記録されている。1881年に TT320 で、使い回しのふつうの木の棺の中から見つかった。棺は、もとホルエムヘブのために作られ、ウヘム・メスウト（再生の時代）の葬り直しに使われたと考えられている。"
+      },
+      {
+        "publisher": "河江肖剰（YouTube）",
+        "title": "ルクソールの案内（wRmRFRdnKzg、53:35〜55:00）",
+        "url": "https://www.youtube.com/watch?v=wRmRFRdnKzg",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "盗掘にあったラムセス2世のミイラを、父セティ1世の墓へ移し、さらに別の場所へ移したことが、棺そのものに書かれている、と説明している。"
+      }
     ]
   },
   "catalogs": {
@@ -23291,43 +23361,51 @@
           "sources": [
             {
               "publisher": "Wikipedia",
-              "title": "Egyptian Museum",
-              "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
-              "checkedAt": "2026-11-29",
+              "title": "Ramesses II",
+              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "2021-04-03、王18体・女王4体の22体のミイラが、エジプト考古学博物館からフスタートの国立エジプト文明博物館へ移された。"
+              "claimJa": "ミイラの身長は約1.7 m。亡くなった年は90〜91歳がいちばんありそう。治世の最後の記録は67年。マスペロは髪がヘンナで薄い赤に染まったと書いた。1976年9月、パリのル・ブルジェ空港で王にふさわしい軍の儀礼で迎えられた。ミイラに旅券が出たという話は誤りで、必要な書類をフランス語で passeport と呼んだのが元かもしれない。髪の根もとの顕微鏡の調べで、もとは赤毛と分かった。赤毛はセトに結びつけられ、父セティ1世の名は「セトの者」の意。1977年5月に戻った。2021年4月、ほかの王17人・女王4人とともに国立エジプト文明博物館へ。子は88〜103人。"
             },
             {
               "publisher": "Wikipedia",
-              "title": "Ramesses II",
-              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
-              "checkedAt": "2026-11-29",
+              "title": "Bintanath",
+              "url": "https://en.wikipedia.org/wiki/Bintanath",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "1976年、ラムセス2世のミイラは修復のためパリへ運ばれた。ミイラに旅券が出されたという話は誤りで、必要な書類をフランス語で passeport と呼んだことから生まれたのかもしれない。"
+              "claimJa": "ビントアナトはラムセス2世の娘で、のちに父の大王妃になった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Royal Cache",
+              "url": "https://en.wikipedia.org/wiki/Royal_Cache",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "1881年に見つかった王たちのミイラは、カイロの博物館へ運ばれ、何度か移された後、2021年の「ファラオの黄金のパレード」で国立エジプト文明博物館へ移された。"
             },
             {
               "publisher": "Wikipedia",
               "title": "Pharaohs' Golden Parade",
               "url": "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade",
-              "checkedAt": "2026-11-29",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "2021年の「ファラオの黄金のパレード」で、ミイラは窒素を入れた容器に入れられ、統治の順に約5kmを運ばれた。"
+              "claimJa": "2021年4月3日の夕方6時半に始まり、ミイラは治めた順に車で運ばれた。文明博物館の前の湖に、葬送の舟が浮かべられた。入口で大統領が迎え、21発の礼砲が鳴った。"
             },
             {
               "publisher": "Wikipedia",
-              "title": "Ramesses II",
-              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
-              "checkedAt": "2026-11-29",
+              "title": "Osiris myth",
+              "url": "https://en.wikipedia.org/wiki/Osiris_myth",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "2021年4月、ラムセス2世のミイラは、ほかの王17人・女王4人のミイラとともに、エジプト考古学博物館から国立エジプト文明博物館へ移された（ファラオの黄金のパレード）。1976年9月、パリのル・ブルジェ空港で王にふさわしい軍の儀礼で迎えられ、1977年5月にエジプトへ戻った。髪の根もとの顕微鏡の調べで、髪はもとは赤かった。"
+              "claimJa": "セトはオシリスを殺し、イシスはネフティスとともに体を探す。二柱はトビにたとえられる。オシリスは最初のミイラになり、その体を戻す神々の働きが、ミイラ作りの神話の元になった。"
             },
             {
-              "publisher": "Wikipedia",
-              "title": "Pharaohs' Golden Parade",
-              "url": "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "車列は統治の順に並び、国立エジプト文明博物館の入口で大統領が迎え、21発の礼砲が鳴った。"
+              "publisher": "プルタルコス『イシスとオシリスについて』18章（LacusCurtius、F. C. Babbitt 訳）",
+              "title": "Isis and Osiris",
+              "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Isis_and_Osiris*/A.html",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "テュポン（セト）は、オシリスの体を十四に切り分けてまき散らした。"
             }
           ]
         },
@@ -24767,6 +24845,64 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "宝物庫の戸口のアヌビスを写した、1920年代のハリー・バートンの写真。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_nmec_coffin",
+          "sources": [
+            {
+              "publisher": "Georges Daressy（Internet Archive、1909年）",
+              "title": "Catalogue général des antiquités égyptiennes du Musée du Caire, Cercueils des cachettes royales",
+              "url": "https://archive.org/details/DaressyCercueils1909",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "32頁、61020。ラムセス2世の棺は、この王のために作られた物ではなく、古い棺を使い直した物。もとの飾りはていねいに削られ、一面の黄色い塗りに替えられたが、その大部分ははげ落ちた。頭巾、額のコブラ、編んだひげ。胸の上で交差した手に、木彫りのからざおと杖。図版 XX〜XXIII。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ramesses II",
+              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "棺は、もとホルエムヘブのために作られ、ウヘム・メスウト（再生の時代）の葬り直しに使われたと考えられている。ミイラは今、国立エジプト文明博物館にある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Royal Cache",
+              "url": "https://en.wikipedia.org/wiki/Royal_Cache",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "1881年、デイル・エル＝バハリの TT320 で、王や王妃たちのミイラと棺が見つかった。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_nmec_docket",
+          "sources": [
+            {
+              "publisher": "Georges Daressy（Internet Archive、1909年）",
+              "title": "Catalogue général des antiquités égyptiennes du Musée du Caire, Cercueils des cachettes royales",
+              "url": "https://archive.org/details/DaressyCercueils1909",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "32〜33頁、61020。ふたに黒いインクで、ラムセスの大きな名前の輪二つと、記録（procès-verbaux）三つ。二つは胸の上、三つ目は頭の後ろ。最初の記録はヘリホルのころの物で、洗われて全部は読めない。二つ目はその上に重ねて書かれ、はっきりしている（図版 XXII）。三つ目は頭の後ろに、とても崩した字で（図版 XXIII）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Royal Cache",
+              "url": "https://en.wikipedia.org/wiki/Royal_Cache",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ヘリホルのころ、荒らされたラムセス1世・セティ1世・ラムセス2世の墓は「埋葬の更新」が必要とされ、ミイラは亜麻布で巻き直され、棺には、いつ移し、どこへ葬り直したかの書き付けが加えられた。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "ルクソールの案内（wRmRFRdnKzg、53:35〜55:00）",
+              "url": "https://www.youtube.com/watch?v=wRmRFRdnKzg",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "盗掘にあったラムセス2世のミイラを、父セティ1世の墓へ移し、さらに別の場所へ移したことが、棺そのものに書かれている、と説明している。"
             }
           ]
         }
