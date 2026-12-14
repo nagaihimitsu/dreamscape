@@ -1,8 +1,6 @@
 import { storyFrom } from "./ink-story";
 import type { SceneDone, SceneEntry, SceneOption } from "../src/content/scene-schemas";
 import { relationshipAxisLabels, type RelationshipAxis } from "../src/domain/relationship-change";
-import { bindItemReader } from "../src/story/items";
-import { bindMemoryReader } from "../src/story/memory";
 import { condWalk } from "./scene-conditions";
 
 // balance:report (the numeric balance pass, 2026-11-13): every source and sink of money and the
@@ -91,7 +89,7 @@ const OPTION_TAG = /^\s*option\s*:\s*([a-z][a-z0-9_]*)\s*$/u;
  * both ways. Identical option sequences count once; at most `maxPaths` ends a walk (`truncated`).
  */
 export function walkOptionPaths(input: { compiled: string; start?: string; conds: readonly string[]; romance: boolean;
-  itemIds: readonly string[]; memoryIds: readonly string[]; maxPaths?: number }): { paths: string[][]; truncated: boolean } {
+  maxPaths?: number }): { paths: string[][]; truncated: boolean } {
   const maxPaths = input.maxPaths ?? 2000;
   const found = new Map<string, string[]>();
   let truncated = false;
@@ -99,8 +97,6 @@ export function walkOptionPaths(input: { compiled: string; start?: string; conds
     const story = storyFrom(input.compiled);
     story.onError = (message) => { throw new Error(message); };
     story.BindExternalFunction("cond", (text: unknown) => typeof text === "string" && assignment[text] === true, true);
-    bindItemReader(story, {}, input.itemIds);
-    bindMemoryReader(story, [], input.memoryIds);
     if (result && story.variablesState.GlobalVariableExistsWithName("romance_result")) story.variablesState.$("romance_result", result);
     if (input.start) story.ChoosePathString(input.start);
     let ends = 0;

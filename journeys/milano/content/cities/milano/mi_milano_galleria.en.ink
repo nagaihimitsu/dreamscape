@@ -449,7 +449,7 @@ description: You chose time together without rushing an answer.
 :::
 
 // デート（本筋）。
-// 「待って」の後に、夜だけ出る（JSON の when の time night。2026-11-13）。「今日は返事をしない」と言った日には返事をせず、次の日以降の昼に、
+// 「待って」の後に、夜だけ出る（# when: time night。2026-11-13）。「今日は返事をしない」と言った日には返事をせず、次の日以降の昼に、
 // ダルセナで彼女から返事をする（mi_milano_darsena.ink の mi_milano_answer_01）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。
 === mi_milano_reassurance_01 ===

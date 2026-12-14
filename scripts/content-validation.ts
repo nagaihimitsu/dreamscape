@@ -30,8 +30,6 @@ import {
 import { parseSceneConditions, readSceneConditions } from "./scene-conditions";
 import type { Condition } from "../src/content/condition-schemas";
 import { validateBackgroundAssets, validateBackgroundPlaces, validateCharacters } from "./presentation-validation";
-import { validateMemoryReferences } from "../src/story/memory";
-import { validateItemReferences } from "../src/story/items";
 import { RELATIONSHIP_TONES } from "../src/domain/romance-tone";
 import { NIGHT_START } from "../src/domain/travel";
 import {
@@ -524,11 +522,10 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     withContext(file, () => checkTranslationTags(authored));
     // The place file's source with its heads blanked (compiled with the game's modules.ink, which declares cond).
     const source = placeFiles.get(id)!.source;
-    withContext(file, () => validateMemoryReferences(source, Object.keys(presentation.memories)));
     storyConditionTexts[id] = withContext(file, () => readSceneConditions(source));
-    const itemReferences = withContext(file, () => validateItemReferences(source, encounterCatalog.items.map((item) => item.id)));
-    if (itemReferences.length)
-      throw new Error(`A place file reads an item with cond("item <ID> held") (its condition), not with the item reader: ${id} (${itemReferences.join(", ")})`);
+    // A place file reads an item with its condition; the game binds no has_item_status (a clearer stop than Ink's unknown function).
+    if (/\bhas_item_status\s*\(/.test(source.replace(/\/\/.*$/gm, "")))
+      throw new Error(`A place file reads an item with cond("item <ID> held") (its condition), not with the item reader: ${id}`);
     stories[id] = compileInk(source, file, { [MODULES_FILE]: MODULES_INK });
     storySources[id] = source;
   }
@@ -647,8 +644,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       throw new Error(`推理クイズの主張は、手伝いの knot ${scene.id}_claim（=== ${scene.id}_claim === … ->->）に書きます。場面の流れが -> reasoning -> の前に呼び、` +
         `手がかり帳がそれだけを読みます：${label} にありません（a scene's reasoning needs its claim knot）。`);
     for (const helper of [`${scene.id}_claim`, `${scene.id}_press`]) if (Object.hasOwn(named, helper))
-      withContext(label, () => checkHelperKnot(stories[storyId], helper, storyConditionTexts[storyId] ?? [],
-        { memoryIds: Object.keys(presentation.memories), itemIds: encounterCatalog.items.map((item) => item.id) }));
+      withContext(label, () => checkHelperKnot(stories[storyId], helper, storyConditionTexts[storyId] ?? []));
     if (scene.reasoning.kind === "connection" && Object.hasOwn(named, `${scene.id}_press`))
       throw new Error(`追及（${scene.id}_press）は、矛盾追及（contradiction）の推理クイズだけに書けます：${label} は証拠連結（connection）です。`);
     if (scene.quiz && scene.reasoning.roundIndex > scene.quiz.length)
@@ -762,7 +758,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     const label = `${storyLabel(storyId)}${scene.story.knot ? ` (${scene.story.knot})` : ""}`;
     const base = { compiled: stories[storyId], start: scene.story.knot, label, context: sceneContext(), conds: scene.conds,
       options: scene.options, ...(scene.when ? { when: scene.when } : {}), headThen: !!scene.then, done: scene.done,
-      itemIds: encounterCatalog.items.map((item) => item.id), memoryIds: Object.keys(presentation.memories), onWarning: sceneWarn,
+      onWarning: sceneWarn,
       scene: { id: scene.id, kind: scene.kind, storyId }, onMiniGame,
       // Who stands on its stage (a line's # leave: naming someone not there is warned; 2026-11-13).
       stage: { enemyFigure: scenePerson(storyStateCatalog.people, scene.people)?.characterId, people: storyStateCatalog.people } };

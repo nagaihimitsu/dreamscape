@@ -11,8 +11,6 @@ import type { MiniGameUse } from "../src/minigames/uses";
 import type { SceneKind, StoryStateCatalog } from "../src/content/scene-schemas";
 import { sceneStageOf, stageAfter, stageExit, standsOnStage, stageLine, type Stage, type StageScene } from "../src/components/scene-stage";
 import type { Speaker } from "../src/story/frame-reader";
-import { bindItemReader } from "../src/story/items";
-import { bindMemoryReader } from "../src/story/memory";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
 import { condWalk } from "./scene-conditions";
 
@@ -64,8 +62,6 @@ export type SceneWalkInput = {
   headThen?: boolean;
   /** What the scene keeps back to pay when done (an inserted scene's `# on_done: money -X`). */
   done?: SceneDone;
-  itemIds: readonly string[];
-  memoryIds: readonly string[];
   /** Romance choice points: the knot whose choice points are counted (a date's own knot) and how many each path must meet (A14). */
   romanceChoices?: { knot: string; count: number };
   /**
@@ -249,8 +245,6 @@ export function walkScene(walked: SceneWalkInput): number {
     const make = (overrides: Record<string, boolean>, trueTexts: string[]) => {
       const story = storyFrom(input.compiled);
       story.onError = (message) => { throw new Error(message); };
-      bindMemoryReader(story, [], input.memoryIds);
-      bindItemReader(story, {}, input.itemIds);
       story.BindExternalFunction("cond", (text: unknown) => {
         if (typeof text !== "string" || !Object.hasOwn(assignment, text)) throw new Error(`Unknown cond text: ${String(text)}`);
         const value = Object.hasOwn(overrides, text) ? overrides[text] : assignment[text];

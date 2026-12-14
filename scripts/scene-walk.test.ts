@@ -23,7 +23,7 @@ const walk = (source: string, extra: Partial<Parameters<typeof walkScene>[0]> = 
   const { compiled, scenes } = scenesOf(source);
   const scene = scenes[0];
   return walkScene({ compiled, start: scene.story.knot, label: scene.id, context, variables: {}, conds: scene.conds, options: scene.options,
-    ...(scene.when ? { when: scene.when } : {}), headThen: !!scene.then, done: scene.done, itemIds: ["smp_x_card"], memoryIds: [], ...extra });
+    ...(scene.when ? { when: scene.when } : {}), headThen: !!scene.then, done: scene.done, ...extra });
 };
 // A scene at a place's moment: it may take a then: (a scene at # at: observe may not; docs/17 stage 3a).
 const talk = (head: string, body: string) => `${top}\n=== smp_x_talk ===\n# scene\n# at: place x\n# priority: +1\n${head}${body}`;

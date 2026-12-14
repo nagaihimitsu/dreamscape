@@ -94,7 +94,7 @@ const NOT_YET_REACH: PeekReach = { lines: 2, choices: 0, choiceLines: 0 };
 export function sceneRequests(state: GameState, reach: PeekReach = ON_SCREEN_REACH): PreloadRequest[] {
   const scene = sceneStoryOnScreen(state);
   if (!scene) return [];
-  const ahead = peekStory(scene.storyId, scene.storyState, scene.frame, state.memories, state.inventory, sceneConditionReader(state), reach);
+  const ahead = peekStory(scene.storyId, scene.storyState, scene.frame, sceneConditionReader(state), reach);
   return aheadMedia(scene.frame, ahead, scene.look, contentMediaCatalog);
 }
 
