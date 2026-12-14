@@ -1,6 +1,7 @@
-/* Fonts: SIL Open Font License 1.1, files unchanged from the @fontsource packages (see fonts/OFL-*.txt).
+/* Fonts: SIL Open Font License 1.1, from the @fontsource packages (see fonts/OFL-*.txt); Noto Serif JP keeps only the
+   characters the movie shows (tools/make_fonts.py), Noto Sans JP is the package's file unchanged.
    Only the stamps are drawn with these two files (js/stamp.js); all other type is drawn from outlines (js/glyphs.js). */
-@font-face { font-family: "Noto Serif JP"; font-weight: 700; font-display: block; src: url(../fonts/noto-serif-jp-japanese-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Noto Serif JP"; font-weight: 700; font-display: block; src: url(../fonts/noto-serif-jp-700-subset.woff2) format("woff2"); }
 @font-face { font-family: "Noto Sans JP"; font-weight: 700; font-display: block; src: url(../fonts/noto-sans-jp-latin-700-normal.woff2) format("woff2"); }
 
 :root {
