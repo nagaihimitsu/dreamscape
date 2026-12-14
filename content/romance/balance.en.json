@@ -1,24 +1,19 @@
 {
-  "schemaVersion": 1,
   "defaultPlayerName": "Nao",
   "defaultHeroineName": "Rie",
-  "maxNameLength": 24,
   "difficulty": {
     "economy": {
       "relaxed": {
         "labelJa": "Relaxed",
-        "descriptionJa": "You have a bigger travel budget.",
-        "budgetPercent": 120
+        "descriptionJa": "You have a bigger travel budget."
       },
       "standard": {
         "labelJa": "Normal",
-        "descriptionJa": "You travel on a standard budget.",
-        "budgetPercent": 100
+        "descriptionJa": "You travel on a standard budget."
       },
       "tight": {
         "labelJa": "Tight",
-        "descriptionJa": "You have a smaller travel budget. Choose cheap transport and you can still finish the main story.",
-        "budgetPercent": 80
+        "descriptionJa": "You have a smaller travel budget. Choose cheap transport and you can still finish the main story."
       }
     }
   }
