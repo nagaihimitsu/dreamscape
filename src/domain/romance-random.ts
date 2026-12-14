@@ -1,3 +1,6 @@
+import type { z } from "zod";
+import type { responseProfileSchema } from "../content/schemas";
+
 /** The game stores integer tickets rather than drawing while applying a choice. */
 export const ROMANCE_ROLL_SCALE = 10_000;
 
@@ -14,22 +17,8 @@ export type RomanceRollTicket = {
   spark: number;
 };
 
-type DeltaRanges = {
-  affection: readonly [number, number];
-  trust: readonly [number, number];
-  spark: readonly [number, number];
-};
-
-export type ResponseProfile = {
-  id: string;
-  baseChance: number;
-  minChance: number;
-  maxChance: number;
-  relationshipWeights: RelationshipValues;
-  chancePerRelationshipPoint: number;
-  positive: DeltaRanges;
-  negative: DeltaRanges;
-};
+/** A choice's response profile (romance/response_profiles.json), as its schema reads it. */
+export type ResponseProfile = z.infer<typeof responseProfileSchema>;
 
 export type RomanceResolution = {
   result: "positive" | "negative";

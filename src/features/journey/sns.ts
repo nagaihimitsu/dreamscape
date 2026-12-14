@@ -1,4 +1,4 @@
-import { cityContents, getAlbumImage, getSnsImage, snsData, storyState } from "../../content";
+import { cityContents, cityNameJa, getAlbumImage, getSnsImage, snsData, storyState } from "../../content";
 import { pictureThumbPath } from "../../content/derived-images";
 import { getJourneyForCity } from "../../content/journeys";
 import { PLAYER_ICON } from "../../content/code-images";
@@ -51,7 +51,6 @@ export type SnsPostView = {
  */
 export type SnsDay = { cityId: string; cityNameJa: string; day: number; met: SnsFace[]; heroine: SnsPostView[]; posts: SnsPostView[] };
 
-const cityName = (cityId: string) => cityContents[cityId]?.city.nameJa ?? cityId;
 const journeyOf = (game: Pick<GameState, "currentCityId">) => getJourneyForCity(game.currentCityId)?.id ?? "";
 
 /** The face of the heroine or a person on the SNS (the heroine's outfit: progression/story.json `heroineSns`). */
@@ -129,7 +128,7 @@ export function snsPostView(game: Readonly<GameState>, postId: string): SnsPostV
 
 /** A post's own page's heading: its night (「デリー · 2日目」), or for a past post its writer and when (「モヌ · 去年の冬」). */
 export function snsPostPageTitle(view: Pick<SnsPostView, "arrived" | "pastJa" | "author">): string {
-  if (view.arrived) return t("{city} · {day}日目", { city: cityName(view.arrived.cityId), day: view.arrived.day });
+  if (view.arrived) return t("{city} · {day}日目", { city: cityNameJa(view.arrived.cityId), day: view.arrived.day });
   return view.pastJa ? `${view.author.nameJa} · ${view.pastJa}` : view.author.nameJa;
 }
 
@@ -149,7 +148,7 @@ export function snsTimeline(game: Readonly<GameState>): SnsDay[] {
     if (!view) continue;
     let day = days.find((item) => sameNight(item, record));
     if (!day) {
-      day = { cityId: record.cityId, cityNameJa: cityName(record.cityId), day: record.day, met: metOn(game, record), heroine: [], posts: [] };
+      day = { cityId: record.cityId, cityNameJa: cityNameJa(record.cityId), day: record.day, met: metOn(game, record), heroine: [], posts: [] };
       days.push(day);
     }
     if (view.author.id === SNS_HEROINE) day.heroine.push(view);
@@ -170,7 +169,7 @@ export function snsMetPeople(game: Readonly<GameState>): { cityId: string; cityN
     .sort((a, b) => cities.indexOf(a.cityId) - cities.indexOf(b.cityId));
   for (const entry of met) {
     let group = groups.find((item) => item.cityId === entry.cityId);
-    if (!group) groups.push(group = { cityId: entry.cityId, cityNameJa: cityName(entry.cityId), people: [] });
+    if (!group) groups.push(group = { cityId: entry.cityId, cityNameJa: cityNameJa(entry.cityId), people: [] });
     const intro = storyState.people.find((person) => person.id === entry.id)?.sns?.introJa?.[0];
     group.people.push({ ...snsFace(game, entry.id), ...(intro ? { introFirstJa: withNames(intro, game) } : {}) });
   }
@@ -207,7 +206,7 @@ export function snsPersonPage(game: Readonly<GameState>, personId: string): SnsP
     introJa: (person.sns?.introJa ?? []).map((line) => withNames(line, game)),
     note: {
       ...(person.titleJa ? { titleJa: withNames(person.titleJa, game) } : {}),
-      ...(time ? { met: { cityNameJa: cityName(time.cityId), day: time.day,
+      ...(time ? { met: { cityNameJa: cityNameJa(time.cityId), day: time.day,
         ...(placeName(game, time.cityId, time.placeId) ? { placeNameJa: placeName(game, time.cityId, time.placeId) } : {}) } } : {}),
     },
     photos: [...views.filter((view) => view.author.id === personId).reverse(),

@@ -1,3 +1,4 @@
+import { CONTENT_ID_PATTERN } from "./content-id";
 import { REACTION_MARKS, type DialogueReaction, type ReactionTarget } from "./dialogue-reactions";
 import { VOICE_ID } from "./voice-files";
 import { SOUND_ID } from "./sounds";
@@ -140,7 +141,7 @@ export const WEATHER_STOP = "stop";
 export const TINT_SWITCHES = ["off", "on"] as const;
 export type TintSwitch = (typeof TINT_SWITCHES)[number];
 /** An item's ID as `# item_show:` names it (content:build checks that the item exists in the story's journey). */
-export const ITEM_ID = /^[a-z][a-z0-9_]*$/u;
+export const ITEM_ID = CONTENT_ID_PATTERN;
 
 /**
  * `# item_out: <item ID>` / `# item_out: <item ID> <n>` (2026-11-15 user decision, 「品物を取り出す」): the item is taken
@@ -222,7 +223,7 @@ export function readTogether(value: string, personIds: readonly string[] | undef
       `（Invalid together tag: ${value}; name two or three people）。`);
   for (const name of names) {
     if (name === "enemy") continue;
-    if ((RESERVED_SPEAKERS as readonly string[]).includes(name) || !/^[a-z][a-z0-9_]*$/u.test(name) || (personIds && !personIds.includes(name)))
+    if ((RESERVED_SPEAKERS as readonly string[]).includes(name) || !CONTENT_ID_PATTERN.test(name) || (personIds && !personIds.includes(name)))
       throw new Error(`# together: の ${name} は、向かいに立てる人ではありません。enemy か、progression/story.json の people の人物ID を書いてください` +
         `（ヒロイン・地の文・主人公は向かいに立ちません。Unknown person in together: ${name}）。`);
   }
@@ -403,7 +404,7 @@ export function parseStoryTags(
     if (separator < 1 || !value) throw new Error(`Invalid story tag: ${tag}`);
     if (key === "speaker") {
       const reserved = (RESERVED_SPEAKERS as readonly string[]).includes(value);
-      if (!reserved && (!/^[a-z][a-z0-9_]*$/u.test(value) || (context.personIds && !context.personIds.includes(value))))
+      if (!reserved && (!CONTENT_ID_PATTERN.test(value) || (context.personIds && !context.personIds.includes(value))))
         throw new Error(`Unknown speaker: ${value} (narrator, heroine, player, enemy, or a person of progression/story.json people)`);
       if (result.speaker) throw new Error("Duplicate speaker tag");
       if (reserved) result.speaker = value as (typeof RESERVED_SPEAKERS)[number];
@@ -413,13 +414,13 @@ export function parseStoryTags(
       }
     } else if (key === "leave") {
       const named = (LEAVE_WHO as readonly string[]).includes(value);
-      if (!named && ((RESERVED_SPEAKERS as readonly string[]).includes(value) || !/^[a-z][a-z0-9_]*$/u.test(value) ||
+      if (!named && ((RESERVED_SPEAKERS as readonly string[]).includes(value) || !CONTENT_ID_PATTERN.test(value) ||
         (context.personIds && !context.personIds.includes(value))))
         throw new Error(`Unknown leave: ${value} (heroine, enemy, or a person of progression/story.json people; the narrator and the player never stand on the stage)`);
       if (result.leave?.includes(value)) throw new Error(`Duplicate leave tag: ${value}`);
       result.leave = [...(result.leave ?? []), value];
     } else if (key === "introduce") {
-      if (RESERVED_SPEAKERS.includes(value as never) || !/^[a-z][a-z0-9_]*$/u.test(value) || (context.personIds && !context.personIds.includes(value)))
+      if (RESERVED_SPEAKERS.includes(value as never) || !CONTENT_ID_PATTERN.test(value) || (context.personIds && !context.personIds.includes(value)))
         throw new Error(`# introduce: ${value}：紹介できるのは人物の欄（::: person）で登録した人です（introduce a person of progression/story.json people）。`);
       if (result.introduce) throw new Error(`1つの行に # introduce: が2つあります：${value}。1つにしてください（Duplicate introduce tag）。`);
       result.introduce = value;
@@ -461,7 +462,7 @@ export function parseStoryTags(
       if (result.reactions[target]) throw new Error(`Duplicate reaction target: ${target}`);
       result.reactions[target] = { ...(expression ? { expression } : {}), ...(mark ? { mark } : {}) };
     } else if (key === "option") {
-      if (!/^[a-z][a-z0-9_]*$/u.test(value) || result.optionId) throw new Error(`Invalid or duplicate option tag: ${value}`);
+      if (!CONTENT_ID_PATTERN.test(value) || result.optionId) throw new Error(`Invalid or duplicate option tag: ${value}`);
       result.optionId = value;
     } else if (EFFECT_TAG_KEYS.includes(key)) {
       continue;
@@ -475,7 +476,7 @@ export function parseStoryTags(
       if (result.japanese || !value) throw new Error("Empty or duplicate ja tag");
       result.japanese = value;
     } else if (key === "local_word") {
-      if (!/^[a-z][a-z0-9_]*$/u.test(value)) throw new Error(`Invalid local_word tag: ${value} (write # local_word: <word ID>)`);
+      if (!CONTENT_ID_PATTERN.test(value)) throw new Error(`Invalid local_word tag: ${value} (write # local_word: <word ID>)`);
       if (context.localWordIds && !context.localWordIds.includes(value))
         throw new Error(`Unknown local word: ${value} (not in learning/local-words.json)`);
       if (result.localWordIds?.includes(value)) throw new Error(`Duplicate local_word tag: ${value}`);
@@ -520,7 +521,7 @@ export function parseStoryTags(
       // The people the line's photo shows (the SNS's person pages; 2026-11-26): read with the photo by content:build
       // (scripts/sns-posts.ts photoWithOf), which keeps it to the source line of its # photo:. Nothing on screen.
       for (const personId of value.split(/\s+/u))
-        if (!/^[a-z][a-z0-9_]*$/u.test(personId) || (context.personIds && !context.personIds.includes(personId)))
+        if (!CONTENT_ID_PATTERN.test(personId) || (context.personIds && !context.personIds.includes(personId)))
           throw new Error(`Unknown person in photo_with: ${personId} (a person of progression/story.json people)`);
     } else if (key === "recall") {
       if (!context.photoIds?.includes(value))

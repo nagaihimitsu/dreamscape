@@ -1,4 +1,4 @@
-import { getCities, getCityContent, scenes, storyState, tourismClues } from "../content";
+import { cityNameJa, getCityContent, scenes, storyState, tourismClues } from "../content";
 import { sceneGivenClues } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { sceneWithoutMoment } from "../domain/scene-effects";
@@ -53,9 +53,8 @@ export function debugFlagGroups(cityId: string): DebugFlagGroup[] {
     const home = cities ? journeyCities.find((id) => cities.has(id)) : null;
     if (home !== undefined) groups.get(home)!.push({ id: flag.id, ...(flag.noteJa ? { noteJa: flag.noteJa } : {}) });
   }
-  const cityName = (id: string) => getCities().find((city) => city.id === id)?.nameJa ?? id;
   return [...groups].filter(([, flags]) => flags.length)
-    .map(([id, flags]) => ({ cityId: id, nameJa: id === null ? "どの場面も使っていないフラグ" : cityName(id), flags }));
+    .map(([id, flags]) => ({ cityId: id, nameJa: id === null ? "どの場面も使っていないフラグ" : cityNameJa(id), flags }));
 }
 
 /** The IDs of the flags Debug offers for a city (debugFlagGroups). */
@@ -103,8 +102,7 @@ export function debugClueGroups(cityId: string): DebugClueGroup[] {
     const home = cities && journeyCities.find((id) => cities.has(id));
     if (home) groups.get(home)!.push({ id: clue.id, titleJa: clue.titleJa });
   }
-  const cityName = (id: string) => getCities().find((city) => city.id === id)?.nameJa ?? id;
-  return [...groups].filter(([, clues]) => clues.length).map(([id, clues]) => ({ cityId: id, nameJa: cityName(id), clues }));
+  return [...groups].filter(([, clues]) => clues.length).map(([id, clues]) => ({ cityId: id, nameJa: cityNameJa(id), clues }));
 }
 
 /** The IDs of the clues Debug offers for a city (debugClueGroups). */
@@ -146,8 +144,7 @@ export type DebugPersonGroup = { cityId: string; nameJa: string; people: DebugPe
 export function debugPersonGroups(cityId: string): DebugPersonGroup[] {
   const cityIds = journeyCityIds({ currentCityId: cityId });
   const entries = meetableEntries(cityIds);
-  const cityName = (id: string) => getCities().find((city) => city.id === id)?.nameJa ?? id;
-  return cityIds.map((id) => ({ cityId: id, nameJa: cityName(id),
+  return cityIds.map((id) => ({ cityId: id, nameJa: cityNameJa(id),
     people: entries.filter((entry) => entry.cityId === id).map((entry) => ({ id: entry.id, nameJa: entry.nameJa })) }))
     .filter((group) => group.people.length);
 }

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { SOUND_ID, soundEntrySchema, soundSourceSchema } from "./sounds";
-import { BGM_DEFAULT, BGM_STOP, musicDataSchema } from "./music";
+import { BGM_DEFAULT, BGM_STOP, musicDataSchema, trackRef } from "./music";
 import { servedFileId } from "./served-file";
 
 // The ambience (環境音, 2026-11-13 user decision): a quiet looping sound of the place under the background music, one MP3 a
@@ -27,8 +27,6 @@ export const ambiencePath = (trackId: string): string => `${AMBIENCE_FOLDER}/${t
 export function ambienceIdOf(assetPath: string): string | undefined {
   return servedFileId(assetPath, AMBIENCE_FOLDER, [AMBIENCE_EXTENSION], SOUND_ID);
 }
-
-const trackRef = z.string().regex(SOUND_ID, "Expected a track ID of a-z, 0-9 and _");
 
 /**
  * Where a list's tracks play: `places`, a place of the journey's cities (a `places[].id` of its cities' travel) with

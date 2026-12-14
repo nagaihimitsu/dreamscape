@@ -19,10 +19,9 @@ const pointOf = (event: TapEvent) => (event.detail > 0 ? { x: event.clientX, y: 
  * only scene with a heading or a margin beside it, cannot hide its window).
  * Mouse and touch taps arrive as clicks; a drag that scrolls the window does
  * not. Keyboards keep using the line and the buttons. `active`: the scene shows
- * its dialogue (a battle between its talks and a guide's observation do not read
- * on; an encounter's quiz has no line, and its answers are choices). Where an
- * answer's result stands in the line's place (`resultShown`: an encounter's quiz
- * answered), a reading tap calls `onResult` (what its 「続きを読む」 does) instead.
+ * its talk (a quiz's question has no line, and its answers are choices). Where an
+ * answer's result stands in the line's place (`resultShown`: a quiz's answer and
+ * its explanation), a reading tap calls `onResult` (what its 「次へ」 does) instead.
  *
  * A press on any control of the page (a reply, a choice, a tool, the restore
  * control; the header's buttons, a modal's 「閉じる」) is seen in the capture phase

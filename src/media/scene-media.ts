@@ -15,8 +15,8 @@ export type SceneLook = SceneDressing & {
   /** The figure who stands for `# speaker: enemy` (the scene's `# person:` with a figure, a battle's opponent). */
   enemyFigure?: string;
   /**
-   * The photo the scene shows throughout in place of its lines' backgrounds (a guide, an encounter or a battle at a
-   * landmark: its photo's served path).
+   * The photo the scene shows throughout in place of its lines' backgrounds (a scene at a landmark: its photo's served
+   * path).
    */
   photo?: string;
 };

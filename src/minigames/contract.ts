@@ -3,15 +3,16 @@ import type { z } from "zod";
 import type { TagContext } from "../content/tags";
 import type { SeVolume } from "../audio/se-rules";
 import type { VibrationKind } from "../audio/vibration";
+import { CONTENT_ID_PATTERN } from "../content/content-id";
 
 // The contract of a mini-game (docs/13 2.3–2.5): what a game's folder (src/minigames/<gameId>/) gives the shared host
-// and the build. A light module (types and one identity function): the definitions that use it are part of the title
-// page's load; a game's play, rules, CSS and art come later through `load()`.
+// and the build. A light module (types, the ID rules and one identity function): the definitions that use it are part of
+// the title page's load; a game's play, rules, CSS and art come later through `load()`.
 
 /** A game's ID, its folder's name and the first word of `# minigame:`; saved with the frame, so never changed once published. */
-export const MINI_GAME_ID = /^[a-z][a-z0-9_]*$/u;
+export const MINI_GAME_ID = CONTENT_ID_PATTERN;
 /** An outcome's ID: the `# option:` of its choice (or `<prefix>_<outcome>`). */
-export const MINI_GAME_OUTCOME_ID = /^[a-z][a-z0-9_]*$/u;
+export const MINI_GAME_OUTCOME_ID = CONTENT_ID_PATTERN;
 
 /** One way a game can end: the choice it takes, and the words the result shows, is read out with and Debug's button names. */
 export interface MiniGameOutcomeDefinition<Outcome extends string = string> {

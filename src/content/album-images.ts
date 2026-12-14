@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { servedFileId } from "./served-file";
+import { SERVED_FILE_ID, servedFileId } from "./served-file";
 
 // The album's illustrations (2026-11-11 user decision): artwork the author makes for Dreamscape, one file each at a
 // journey's `photos/album/<ID>.<webp|png|jpg|jpeg>` (or its city's `cities/<city>/photos/album/`), served at `assets/album/<file>`. The file name without its
@@ -8,7 +8,7 @@ import { servedFileId } from "./served-file";
 // src/content/generated/album-images.json (for the tools and the tests) and into each journey's part, which src/content/index.ts reads.
 
 /** An album image's ID: its file name without the extension. */
-export const ALBUM_IMAGE_ID = /^[a-z0-9_]+$/u;
+export const ALBUM_IMAGE_ID = SERVED_FILE_ID;
 /** The folder below a journey's `public/` that holds its album images (served at the same path). */
 export const ALBUM_IMAGE_FOLDER = "assets/album";
 export const ALBUM_IMAGE_EXTENSIONS = ["webp", "png", "jpg", "jpeg"] as const;

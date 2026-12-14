@@ -97,6 +97,10 @@ export function getCityContent(cityId: string): CityContent {
   if (!content) throw new Error(`Unknown city: ${cityId}`);
   return content;
 }
+/** A city's Japanese name, or its ID when the city is not loaded. */
+export function cityNameJa(cityId: string): string {
+  return cityContents[cityId]?.city.nameJa ?? cityId;
+}
 /**
  * The background a city's scenes start with: the city's own story background
  * (travel settings) when set, else the background of the place (or the hotel).

@@ -1,10 +1,11 @@
 import { t } from "../../i18n";
 import { PRESENT, MOTION } from "../../components/motion";
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { playSe } from "../../audio/sound-effects";
 import { isSecondTap } from "../../components/double-tap";
 import { showIgnoredTap } from "../../components/ignored-tap";
 import { useMotionReduced } from "../../components/reduced-motion";
+import { useCutInEnd } from "./useCutInEnd";
 import "./reasoning-cutin.css";
 
 /** A presentation-only transition: completing it must not change game state. */
@@ -17,16 +18,9 @@ export function ReasoningCutIn({
   reduceMotion: boolean;
   onComplete: () => void;
 }) {
-  const callback = useRef(onComplete);
-  callback.current = onComplete;
-  const completed = useRef(false);
+  const finish = useCutInEnd(onComplete);
   const skip = useRef<HTMLButtonElement>(null);
   const shownAt = useRef(performance.now());
-  const finish = useCallback(() => {
-    if (completed.current) return;
-    completed.current = true;
-    callback.current();
-  }, []);
 
   // Its sound as it comes (SceneScreen shows it only as the flow first reaches the stop in its mounted screen).
   useEffect(() => playSe("quiz_reasoning"), []);
@@ -41,12 +35,8 @@ export function ReasoningCutIn({
     skip.current?.focus({ preventScroll: true });
     const duration = reducedAtStart.current ? MOTION.slow : PRESENT.medium;
     const timer = window.setTimeout(finish, duration);
-    const onVisibility = () => { if (document.hidden) finish(); };
-    document.addEventListener("visibilitychange", onVisibility);
-    if (document.hidden) finish();
     return () => {
       window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVisibility);
       if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected)
         previouslyFocused.focus({ preventScroll: true });
     };

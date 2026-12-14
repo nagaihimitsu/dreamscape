@@ -1,4 +1,4 @@
-import { cityContents, getTour, landmarks, scenes } from "../../content";
+import { cityContents, cityNameJa, getTour, landmarks, scenes } from "../../content";
 import type { SceneNames } from "./music-room";
 
 /**
@@ -6,7 +6,7 @@ import type { SceneNames } from "./music-room";
  * loaded content; each falls back to its ID.
  */
 export const SCENE_NAMES: SceneNames = {
-  city: (cityId) => cityContents[cityId]?.city.nameJa ?? cityId,
+  city: cityNameJa,
   landmark: (landmarkId) => landmarks.find((landmark) => landmark.id === landmarkId)?.nameJa ?? landmarkId,
   place: (cityId, placeId) => cityContents[cityId]?.travel.places.find((place) => place.id === placeId)?.nameJa ?? placeId,
   tour: (tourId) => getTour(tourId)?.titleJa ?? tourId,

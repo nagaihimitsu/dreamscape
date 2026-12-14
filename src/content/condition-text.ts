@@ -1,4 +1,5 @@
 import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } from "./condition-schemas";
+import { CONTENT_ID_PATTERN } from "./content-id";
 
 /**
  * The text form of a condition, as Ink's head tags (`# when: item smp_x held`) and a scene's
@@ -94,7 +95,7 @@ function leafOf(words: string[]): Condition {
     case "comment": return { snsComment: one("comment <post>.<comment>") };
     case "liked": return { snsLiked: one("liked <post>") };
     case "count": {
-      if (!/^[a-z][a-z0-9_]*$/u.test(rest[0] ?? "")) return fail("count <name> >= N (or <= N)");
+      if (!CONTENT_ID_PATTERN.test(rest[0] ?? "")) return fail("count <name> >= N (or <= N)");
       return { count: { name: rest[0], ...compared("count <name> >= N (or <= N)", 1, (value) => (/^(?:0|[1-9][0-9]*)$/u.test(value) ? Number(value) : undefined)) } };
     }
     case "weekday": {

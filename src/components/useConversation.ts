@@ -17,8 +17,8 @@ import { useSceneTap } from "./useSceneTap";
 import { useStageGlide } from "./useStageGlide";
 
 /**
- * What a conversation (a date, a guide, an arrival, an epilogue or a tour leg, an encounter, a quiz's talk) reads of its
- * scene. Each screen says only what differs: its keys, its line, who may stand, when it reads on.
+ * What a scene's conversation (its talk, a quiz's questions and their explanations) reads of the scene. The screen says
+ * only what differs: its keys, its line, who may stand, when it reads on.
  */
 export interface ConversationOptions {
   /** The scene: a new one starts a new log (useDialogueLog) and opens on its establishing shot (useEstablishingShot). */
@@ -52,9 +52,9 @@ export interface ConversationOptions {
   auto: { can: boolean; enabled: boolean; readSkip?: ReadSkip; lineId: string | null };
   /**
    * The scene's taps (useSceneTap): `active` while it shows its talk (the default), `choicesShown` while choices take
-   * the press; `result`: an answer's result standing in the line's place, where a tap calls `go` (else reads on).
+   * the press; `result`: an answer's result standing in the line's place, where a tap reads on as its 「次へ」 does.
    */
-  tap: { active?: boolean; choicesShown: boolean; result?: { shown: boolean; go?: () => void } };
+  tap: { active?: boolean; choicesShown: boolean; result?: { shown: boolean } };
   /** The name band over the speaker (name-band.ts): `shown` while a line names someone (the default). */
   band?: { shown?: boolean };
 }
@@ -81,11 +81,6 @@ export function useConversation({ scene, shot, revision, line, stage: staged, re
     reading.go();
   };
   const result = tap.result;
-  /** An answer's result: a tap on the scene or its 「→」 goes on. */
-  const continueResult = () => {
-    if (!result?.shown || dialogueWindow.hidden || dialogueObstructed()) return;
-    (result.go ?? reading.go)();
-  };
   const auto = useAutoAdvance({
     ready,
     canAdvance: automatic.can && !dialogueWindow.hidden,
@@ -96,7 +91,7 @@ export function useConversation({ scene, shot, revision, line, stage: staged, re
     lineId: automatic.lineId,
   });
   const sceneTap = useSceneTap({ active: tap.active ?? true, lineShown: ready, choicesShown: tap.choicesShown, resultShown: result?.shown,
-    windowHidden: dialogueWindow.hidden, onResult: result ? (result.go ? continueResult : advance) : undefined });
+    windowHidden: dialogueWindow.hidden, onResult: result ? advance : undefined });
   const establishing = useEstablishingShot(shot === false ? "" : shot ?? scene, revision) && shot !== false;
   const band = nameBandAt((banded.shown ?? true) ? speakerSpot(stage, focus) : undefined);
   const choice = useLeavingChoice(reduceMotion);
@@ -117,7 +112,6 @@ export function useConversation({ scene, shot, revision, line, stage: staged, re
     stageLayer,
     nameCut,
     advance,
-    continueResult,
     auto,
     sceneTap,
     establishing,

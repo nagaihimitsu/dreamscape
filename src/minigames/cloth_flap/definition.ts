@@ -4,7 +4,7 @@ import { t } from "../../i18n";
 
 /**
  * `cloth_flap` (a skin of `cue_tap`): Agrasen ki Baoli, the pigeon's part. Hidden in a niche by the stairs, the player
- * spreads the cloth with one tap as Jasmeet, coming down, stands on the gold step in front of the niche (`perfect`: she
+ * spreads the cloth with one tap as Jasmeet, coming down, stands on the target step in front of the niche (`perfect`: she
  * stands on it through the whole window); spread before (`early`: she sees it coming) or as she steps off it and later
  * (`late`: behind her back); no tap (`frozen`). A tap before she starts down does not count. Every outcome ends in her
  * real scream in the story.
@@ -12,13 +12,13 @@ import { t } from "../../i18n";
  * Round 3 (rules.ts clothPlan): she knows a pigeon waits somewhere, so she comes down warily — three steady steps (the
  * count), a stop on the third (？) while a boy runs down past her and the niche (a decoy: smaller, a red cap, quicker,
  * lighter steps, no mark lights for him), a step to the fourth where she freezes instead of stepping on (…, hands at her
- * chest: the beat the count expects does not come), a foot reached toward the gold step and drawn back (a feint), a step
- * back up (its mark goes out), bobbing in time, a held bob, then a leap two steps down onto the gold step, off the beat.
+ * chest: the beat the count expects does not come), a foot reached toward the target step and drawn back (a feint), a step
+ * back up (its mark goes out), bobbing in time, a held bob, then a leap two steps down onto the target step, off the beat.
  * A flap at any of them is early. The heroine whispers 「まだ……」 as Jasmeet freezes.
  *
  * Practice (2026-11-16: shorter and simpler than the real flap, never its rehearsal): one play with the `warmup` key, a
  * short plain walk of its own (rules.ts CLOTH_WARMUP_PLAN, about 2.6 s): already two steps down, she comes down three
- * steady steps onto the gold step and one on past it, with wider windows; no stop, no boy, no freeze, no feint, no bobs,
+ * steady steps onto the target step and one on past it, with wider windows; no stop, no boy, no freeze, no feint, no bobs,
  * no leap, and no whisper. It teaches the one tap only.
  *
  * The host's flow (docs/13 2.6): practice once (no finish word, no result card; it ends as she reacts, like the real
@@ -29,8 +29,8 @@ import { t } from "../../i18n";
  * follow at once), never what she says next.
  *
  * Accessibility: 「広げる」 is 64px at the bottom (thumb reach), Space and Enter spread the cloth; in place of a meter, a
- * numbered mark for each step lights up to the one she stands on (on the stairs and under the field; the gold one is larger
- * and glows, not colour alone), with a footstep sound on each (the gold one a little higher; the boy's lighter); every
+ * numbered mark for each step lights up to the one she stands on (on the stairs and under the field; the target one is larger
+ * and glows, not colour alone), with a footstep sound on each (the target one a little higher; the boy's lighter); every
  * tell is drawn (her pose and its mark), never sound alone; with less motion she does not bob on her steps (her held
  * crouch still shows), the cloth spreads at once without fluttering and the pigeon shows in two places instead of flying
  * across (her steps and the marks still move); the outcome is read out by the host.

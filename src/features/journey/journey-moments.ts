@@ -1,4 +1,4 @@
-import { cityContents, encounters, getAlbumImage } from "../../content";
+import { cityContents, cityNameJa, encounters, getAlbumImage } from "../../content";
 import { derivedImagePath } from "../../content/derived-images";
 import { getJourneyForCity } from "../../content/journeys";
 import { getPlacePhoto } from "../../content/place-photo";
@@ -32,8 +32,6 @@ export function journeyAlbumContent(currentCityId: string): AlbumContent {
     imagePathOf: (imageId) => getAlbumImage(imageId)?.path ?? null,
   };
 }
-
-const cityNameJa = (cityId: string) => cityContents[cityId]?.city.nameJa ?? cityId;
 
 // ── 話の始まりの題名の札 ─────────────────────────────────────────────────────────────
 

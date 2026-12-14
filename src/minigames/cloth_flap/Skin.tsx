@@ -11,8 +11,8 @@ import { t } from "../../i18n";
 
 // The flap's field (a cue_tap skin): the view from inside a niche of the stepwell, through its arch. The stairs cross the
 // view from the upper left down to the lower right; Jasmeet comes down them warily (rules.ts clothPlan: three steady
-// steps, a stop while a boy runs past, a freeze in front of the gold step with a foot reached toward it, a step back up,
-// bobbing in time, a held bob, a leap onto the gold step). The player's hands hold the folded cloth at the bottom of the
+// steps, a stop while a boy runs past, a freeze in front of the target step with a foot reached toward it, a step back up,
+// bobbing in time, a held bob, a leap onto the target step). The player's hands hold the folded cloth at the bottom of the
 // niche. Everything sits on a stage of a fixed shape (3:4, as large as the field holds; dark stone around it), so a
 // stairs picture's steps stay under her feet on every screen. With the use's art (`art.stairs`, `art.walker`) the drawn
 // stairs and figure give way to those pictures; a far-wall picture (`art.wall`, e.g. a photo) takes the drawn wall's place
@@ -20,27 +20,27 @@ import { t } from "../../i18n";
 // The cloth, the player's fists, the pigeon and the boy have their pictures too (`art.cloth_spread`, `art.cloth_folded`,
 // `art.fist`, `art.pigeon_up` with `art.pigeon_down` for its wingbeat, `art.boy`).
 //
-// Her walk is the judgement drawn: she stands on the gold step exactly through the perfect window. So a perfect flap
+// Her walk is the judgement drawn: she stands on the target step exactly through the perfect window. So a perfect flap
 // always finds her on it, an early one before (up the stairs, frozen, reaching, bobbing, or in the leap's air), a late one
 // stepping off it (she finishes that step, then turns). In place of the meter, the gauge marks the step she is on: one
-// mark lights and one footstep rings as her foot lands on each (one goes out as she steps back), the gold one lit exactly
+// mark lights and one footstep rings as her foot lands on each (one goes out as she steps back), the target one lit exactly
 // while a flap is perfect. Each change is told before it: her look along the niches (？), her hands to her chest (…), her
 // arms swung back as she bobs; the boy is smaller, in a red cap, quicker, his steps lighter, no mark lights for him.
 //
 // Practice (its `warmup` key) draws practice's short plain walk (rules.ts CLOTH_WARMUP_PLAN) on the same stairs: she starts
-// two steps down (two marks lit) and comes down three steady steps onto the gold step and one on; no boy, no tells, no
+// two steps down (two marks lit) and comes down three steady steps onto the target step and one on; no boy, no tells, no
 // whisper. The gauge, which the engine gives no params, reads practice from the host's kit (practice always plays it).
 
 type Foot = { x: number; y: number };
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t));
 
-// In percent of the stage: where a foot is on step k (0 at the top; the gold one in front of the niche, the middle of the
+// In percent of the stage: where a foot is on step k (0 at the top; the target one in front of the niche, the middle of the
 // stage). A stairs picture (art.stairs) puts its steps on these points (the art request says so).
 const STEP_X = 7.2;
 const STEP_Y = 4.5;
 const NICHE: Foot = { x: 50, y: 66 };
-const footOn = (k: number): Foot => ({ x: NICHE.x + STEP_X * (k - CLOTH_STEPS.gold), y: NICHE.y + STEP_Y * (k - CLOTH_STEPS.gold) });
+const footOn = (k: number): Foot => ({ x: NICHE.x + STEP_X * (k - CLOTH_STEPS.target), y: NICHE.y + STEP_Y * (k - CLOTH_STEPS.target) });
 /** The last step she stands on (when nothing happens), and the last step drawn. */
 const LAST_STEP = CLOTH_STEPS.last;
 const LAST_DRAWN = LAST_STEP + 2;
@@ -111,8 +111,8 @@ function along(moves: readonly ClothMove[], ms: number): { foot: Foot; lift: num
  */
 function clothWalk(plan: ClothPlan, bobMs: number) {
   const { moment: nicheMs, end: endMs } = plan.script;
-  const onGoldFrom = nicheMs - plan.tuning.cleanEarlyMs;
-  const offGoldAt = nicheMs + plan.tuning.cleanLateMs;
+  const onTargetFrom = nicheMs - plan.tuning.cleanEarlyMs;
+  const offTargetAt = nicheMs + plan.tuning.cleanLateMs;
   const walkerAt = (ms: number) => along(plan.moves, ms);
   /** The step she is on at `ms` (the one she left, while her foot is in the air). */
   const stepAt = (ms: number) => walkerAt(ms).step;
@@ -132,7 +132,7 @@ function clothWalk(plan: ClothPlan, bobMs: number) {
     for (const bob of [first, second]) if (Math.abs(ms - bob) < half) return Math.cos((Math.PI / 2) * ((ms - bob) / half));
     return 0;
   };
-  /** Her foot reaching toward the gold step (0 to 1) in the feint. */
+  /** Her foot reaching toward the target step (0 to 1) in the feint. */
   const reachAt = (ms: number): number => {
     if (!plan.feint) return 0;
     const { lift, back } = plan.feint;
@@ -143,7 +143,7 @@ function clothWalk(plan: ClothPlan, bobMs: number) {
   const standsAt = (ms: number): number => walkerAt(ms).moving?.land ?? ms;
   /**
    * When she stops walking: as the cloth spreads in front of her or as she sees it coming (she freezes there); a late flap
-   * catches her stepping off the gold step, and she finishes that step before she turns (the story's 「もうくぼみの前の段
+   * catches her stepping off the target step, and she finishes that step before she turns (the story's 「もうくぼみの前の段
    * を離れていた」); without a flap, never (she walks on down to her last step).
    */
   const stopsAt = (outcome: ClothFlapOutcome | null, tapMs: number | null): number =>
@@ -154,7 +154,7 @@ function clothWalk(plan: ClothPlan, bobMs: number) {
     const { foot, lift } = along(plan.boy, ms);
     return { foot, lift };
   };
-  return { plan, nicheMs, endMs, onGoldFrom, offGoldAt, walkerAt, stepAt, poseAt, crouchAt, reachAt, standsAt, stopsAt, boyAt };
+  return { plan, nicheMs, endMs, onTargetFrom, offTargetAt, walkerAt, stepAt, poseAt, crouchAt, reachAt, standsAt, stopsAt, boyAt };
 }
 type ClothWalk = ReturnType<typeof clothWalk>;
 /** Practice's walk (the same with any tuning: Debug's room edits the story's). */
@@ -168,11 +168,11 @@ const pigeonAlong = (t: number, still: boolean) => (still ? (t < 0.5 ? 0.15 : 0.
 /** The sounds of a play (definition `sounds`): one footstep a landing (its footfall 10 ms in), the cloth, the pigeon. */
 const SOUNDS = { step: "footstep", cloth: "cloth_flap", pigeon: "pigeon_flutter" } as const;
 /**
- * A footstep as her foot lands on step k: the player counts, and the gold step rings a little higher and louder; the
+ * A footstep as her foot lands on step k: the player counts, and the target step rings a little higher and louder; the
  * steps on down past the niche fade as she walks away. None once she stops. The boy's steps are lighter and higher.
  */
 const footstepLevel = (k: number): { volume: SeVolume; rate?: number } =>
-  k === CLOTH_STEPS.gold ? { volume: SE_VOLUME.full, rate: 1.15 } : k < CLOTH_STEPS.gold ? { volume: SE_VOLUME.normal } : { volume: SE_VOLUME.soft };
+  k === CLOTH_STEPS.target ? { volume: SE_VOLUME.full, rate: 1.15 } : k < CLOTH_STEPS.target ? { volume: SE_VOLUME.normal } : { volume: SE_VOLUME.soft };
 const BOY_STEP = { volume: SE_VOLUME.faint, rate: 1.4 } as const;
 
 /** Her reaction pose once the play is decided (over the walk's tells). */
@@ -205,7 +205,7 @@ const IMPACTS: Readonly<Record<ClothFlapOutcome, { stopMs?: number; burst?: { ki
 
 /**
  * The heroine's one word while the play goes on (unvoiced; she watches beside the niche, in on the prank): a whisper as
- * Jasmeet freezes in front of the gold step. Her face shows in the corner with it.
+ * Jasmeet freezes in front of the target step. Her face shows in the corner with it.
  */
 const WAIT_LINE_JA = t("まだ……");
 
@@ -288,13 +288,13 @@ function Fist({ side, art }: { side: "left" | "right"; art?: string }) {
   );
 }
 
-/** Her steps' marks on the stairs: one on each step down to the gold one in front of the niche, lit up to the step she is on. */
+/** Her steps' marks on the stairs: one on each step down to the target one in front of the niche, lit up to the step she is on. */
 function StepMarks({ on }: { on: number }) {
-  return <>{Array.from({ length: CLOTH_STEPS.gold }, (_, index) => {
+  return <>{Array.from({ length: CLOTH_STEPS.target }, (_, index) => {
     const k = index + 1;
     const { x, y } = footOn(k);
     return <span key={k} className="mg-cloth-flap-mark-step" style={{ left: `${x}%`, top: `${y}%` }}
-      data-gold={k === CLOTH_STEPS.gold || undefined} data-lit={on >= k || undefined} />;
+      data-target={k === CLOTH_STEPS.target || undefined} data-lit={on >= k || undefined} />;
   })}</>;
 }
 
@@ -368,7 +368,7 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
           reaching = nextReach;
           setReach(nextReach);
         }
-        // The heroine's whisper as Jasmeet freezes in front of the gold step (once, and not after the play is decided).
+        // The heroine's whisper as Jasmeet freezes in front of the target step (once, and not after the play is decided).
         if (!whispered && tapMs === null && ms >= freezeTell) {
           whispered = true;
           live.current.kit.react("tease", WAIT_LINE_JA);
@@ -474,7 +474,7 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
     );
   }
 
-  /** The gauge in place of the meter: a mark for each step down to the gold one, lit up to the step she is on (her count). */
+  /** The gauge in place of the meter: a mark for each step down to the target one, lit up to the step she is on (her count). */
   function ClothFlapGauge({ frames }: CueTapGaugeProps<ClothFlapParams, ClothFlapOutcome>) {
     // The engine gives the gauge no params: practice always plays practice's walk (the definition's practice key).
     const walk = walkOf(useMiniGameKit().practice);
@@ -490,8 +490,8 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
           lit = now.step;
           setOn(now.step);
         }
-        // The gold mark glows while she stands on the gold step (the perfect window), then dims as she steps off it.
-        const off = at > walk.offGoldAt;
+        // The target mark glows while she stands on the target step (the perfect window), then dims as she steps off it.
+        const off = at > walk.offTargetAt;
         if (off !== gone) {
           gone = off;
           setPast(off);
@@ -500,10 +500,10 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
     }, [frames, walk]);
     return (
       <div className="mg-cloth-flap-gauge" aria-hidden="true">
-        {Array.from({ length: CLOTH_STEPS.gold }, (_, index) => {
+        {Array.from({ length: CLOTH_STEPS.target }, (_, index) => {
           const k = index + 1;
-          const gold = k === CLOTH_STEPS.gold;
-          return <span key={k} data-gold={gold || undefined} data-lit={on >= k || undefined} data-past={(gold && past) || undefined}>{gold ? "" : k}</span>;
+          const target = k === CLOTH_STEPS.target;
+          return <span key={k} data-target={target || undefined} data-lit={on >= k || undefined} data-past={(target && past) || undefined}>{target ? "" : k}</span>;
         })}
       </div>
     );
