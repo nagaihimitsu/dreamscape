@@ -180,7 +180,7 @@ export function writeContentOutputs(
   const journeys = journeyCatalogOf(sources).journeys;
   const owned = journeyFiles(journeys, providers, derivedFiles.keys());
   writeFileSync(path.join(root, JOURNEY_FILES_FILE), `${JSON.stringify(owned, null, 2)}\n`);
-  writeFileSync(path.join(root, WITHHELD_FILES_FILE), `${JSON.stringify(withheldOf(journeys, owned), null, 2)}\n`);
+  writeFileSync(path.join(root, WITHHELD_FILES_FILE), `${JSON.stringify(withheldFiles(journeys, owned), null, 2)}\n`);
 }
 
 /**
@@ -201,23 +201,14 @@ export function journeyFiles(
   ].sort()])) };
 }
 
-/** Of the journeys' files (journeyFiles), those of the journeys whose files do not ship (journeyFilesShip). */
-function withheldOf(journeys: readonly Pick<Journey, "id" | "status">[], owned: JourneyFiles): WithheldFiles {
+/**
+ * The served files a production build leaves out (withheld-files.ts): of the journeys' files (journeyFiles), those of
+ * every journey whose files do not ship (journeyFilesShip: one players cannot open yet). Each such journey is a key, in
+ * catalog order, even with no file; the paths are sorted.
+ */
+export function withheldFiles(journeys: readonly Pick<Journey, "id" | "status">[], owned: JourneyFiles): WithheldFiles {
   return { schemaVersion: 1, journeys: Object.fromEntries(journeys.filter((journey) => !journeyFilesShip(journey))
     .map((journey) => [journey.id, owned.journeys[journey.id]])) };
-}
-
-/**
- * The served files a production build leaves out (withheld-files.ts): the files (journeyFiles) of every journey whose
- * files do not ship (journeyFilesShip: one players cannot open yet). Each such journey is a key, in catalog order, even
- * with no file; the paths are sorted.
- */
-export function withheldFiles(
-  journeys: readonly Pick<Journey, "id" | "status">[],
-  publicFiles: ReadonlyMap<string, string | null>,
-  derivedPaths: Iterable<string>,
-): WithheldFiles {
-  return withheldOf(journeys, journeyFiles(journeys, publicFiles, derivedPaths));
 }
 
 /** A journey's part of the game's content (src/content/index.ts reads it, through journey-part-files.ts). */

@@ -111,12 +111,6 @@
   50% { opacity: 1; transform: scale(1.15) rotate(8deg); filter: brightness(1.4); }
   100% { opacity: 1; transform: none; filter: none; }
 }
-.vn-character .comic-effect[data-effect="sleep"] img { animation: comic-effect-float var(--motion-slow) var(--ease-out) both; }
-@keyframes comic-effect-float {
-  0% { opacity: 0; transform: translate(-4px, 8px) scale(.8); }
-  50% { opacity: 1; transform: translate(2px, -3px) scale(1.02); }
-  100% { opacity: 1; transform: none; }
-}
 .vn-character .comic-effect[data-effect="sigh"] img { animation: comic-effect-drift var(--motion-slow) var(--ease-out) both; }
 @keyframes comic-effect-drift {
   0% { opacity: 0; transform: translate(-8px, 2px) scale(.85); }

@@ -2025,7 +2025,7 @@
           ]
         },
         {
-          "noteJa": "Dreamscape のために作者が作った、ミニゲーム「猿の落とし物」の部品の絵（猿の4つの姿、門の壁の出っ張り、香水の小瓶、サングラス、落花生の殻、受け止める主人公の両手。1枚の絵から切り抜いた。自作の絵）",
+          "noteJa": "Dreamscape のために作者が作った、ミニゲーム「猿の落とし物」の部品の絵（猿の4つの姿、門の壁の出っ張り、香水の小瓶、落花生の殻、受け止める主人公の両手。1枚の絵から切り抜いた。自作の絵）",
           "paths": [
             "assets/minigames/gt_mg_monkey_hold.webp",
             "assets/minigames/gt_mg_monkey_open.webp",
@@ -2033,7 +2033,6 @@
             "assets/minigames/gt_mg_monkey_peer.webp",
             "assets/minigames/gt_mg_monkey_ledge.webp",
             "assets/minigames/gt_mg_monkey_bottle.webp",
-            "assets/minigames/gt_mg_monkey_glasses.webp",
             "assets/minigames/gt_mg_monkey_shell.webp",
             "assets/minigames/gt_mg_paw_cup_left.webp",
             "assets/minigames/gt_mg_paw_cup_right.webp"

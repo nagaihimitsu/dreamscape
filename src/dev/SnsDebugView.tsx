@@ -4,7 +4,7 @@ import { snsDebugCities, type SnsDebugPart } from "./sns-debug";
 const partsText = (parts: readonly SnsDebugPart[]) => parts.map((part) => `${part.label}：${part.value ? "真" : "偽"}`).join("／");
 
 /**
- * Debug's SNS check (authoring/SNS_PLAN.md 「Debugでの確認」; development and Debug sessions only, beside 「この時点の候補」):
+ * Debug's SNS check (authoring/SNS_GUIDE.md 「Debugでの確認」; development and Debug sessions only, beside 「この時点の候補」):
  * each post of the journey with what came and when, and what has not come with why and its condition's parts now
  * (sns-debug.ts). Closed until opened; nothing for a journey without posts. Never shown to players.
  */

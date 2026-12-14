@@ -121,7 +121,7 @@
 
 | コマンド・確認 | 結果 |
 | --- | --- |
-| `npm run journey:scenario -- --journey golden_triangle --directory authoring/drafts/golden-triangle/scenario` | 成功。48脚本、案内12本、戦闘249ケース、デート31,104経路、エピローグ24ケース。到着3本は全体コンテンツビルドと到着E2Eで別途確認。 |
+| `npm run journey:scenario -- --journey golden_triangle --directory authoring/drafts/golden-triangle/scenario`（このコマンドは2026-11-29に消した。今の確認は `npm run content:build` と `npm run test:walk`） | 成功。48脚本、案内12本、戦闘249ケース、デート31,104経路、エピローグ24ケース。到着3本は全体コンテンツビルドと到着E2Eで別途確認。 |
 | `npm run journey:readiness -- --journey golden_triangle` | 成功。各都市11候補がready。 |
 | `npm run verify` | 成功。コンテンツ検証・生成、128ファイル／1,143テスト、型検査、本番ビルドを完了。単体テスト所要791.51秒。 |
 | Playwright 6ファイル | 最終的に対象13件すべて成功。初回12件成功（3.9分）、旧ミラノ試験を修正して当該1件を再実行・成功（19.3秒）。インド三都市通しは3.7分。 |

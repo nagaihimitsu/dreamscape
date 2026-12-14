@@ -96,7 +96,6 @@ That man looks more nervous than the building.
 -> gt_agra_taj_mahal_guide ->
 # background: gt_bg_agra_taj_mahal
 # speaker: narrator
-# leave: enemy
 # term: gt_term_diana_bench
 You two joined the line for photos at the white marble bench. About twenty people were ahead of you.
 # speaker: narrator
@@ -634,7 +633,7 @@ A sign of apology. Even if you're not newlyweds, you can eat sweets.
 ...That I'll accept. I won't give in on that.
 -> END
 
-// 推理クイズC（証拠連結）の主張。battles/catalog.json の gt_agra_finale_battle の reasoning（roundIndex 1）が、1問目（1つ目のクイズの欄）の後にここを読む。
+// 推理クイズC（証拠連結）の主張。場面 gt_agra_finale_battle の -> reasoning ->（1問目（1つ目のクイズの欄）の後）が、ここを読む。資料と正解は、データファイルの scenes/catalog.json の、この場面の reasoning。
 // 証拠は tourism/catalog.json のタージ・マハルの手がかり4つ。正しい組は、タヴェルニエの記録（「黒い」と書いていない）と、メヘターブ・バーグの調査（池のある庭）。
 === gt_agra_finale_battle_claim ===
 # background: gt_bg_agra_mehtab_bagh_sunset

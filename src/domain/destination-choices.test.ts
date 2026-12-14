@@ -46,7 +46,7 @@ describe("destination choices", () => {
     checkState(start);
     checkState(waitForTravel(start, 600, start.revision));
     checkState(cityMidway(cityId));
-  }, 60_000);
+  });
 
   it("is null for a place that is not a candidate", () => {
     const start = newJourney("milano");
@@ -64,7 +64,7 @@ describe("destination choices", () => {
     const navigli = getDestinationChoices(state, "milano_navigli")!;
     expect(navigli.events.some((event) => !event.available)).toBe(true);
     expect(navigli.events.some((event) => event.available && event.routes.length >= 2)).toBe(true);
-  }, 60_000);
+  });
 
   it("a new Milan journey has the Duomo as one way, the Last Supper with two modes and Castello unavailable (in the longer list)", () => {
     const start = newJourney("milano");

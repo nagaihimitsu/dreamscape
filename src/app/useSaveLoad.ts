@@ -8,15 +8,18 @@ import type { SaveSlots } from "./app-storage";
 import type { DeleteSnapshot } from "./save-deletion";
 import { leaveStep } from "./unsaved-progress";
 import type { useGameSession } from "./useGameSession";
+import type { NoticeStore } from "./notice-store";
 
 import { t } from "../i18n";
 /**
  * 「セーブ・ロード」 (SaveSlots.tsx; GameApp) and the ways out of the game it holds: saving into a slot, loading one (another
  * slot or journey once the player has confirmed losing unsaved play), 保存データの消去 and 「古い保存データの整理」, and what
  * it says about its own actions. `loadSavedGame`: GameApp's own load of the played slot, which puts the loaded game in place.
+ * A save that succeeded drops the ribbon onto the header's 「セーブ・ロード」 through the notices' store (`notices`).
  */
-export function useSaveLoad({ session, saves, journeyId, isDebug, oldDataStorage, onSwitchJourney, displaySettings, offlineEntries, loadSavedGame }: {
+export function useSaveLoad({ session, notices, saves, journeyId, isDebug, oldDataStorage, onSwitchJourney, displaySettings, offlineEntries, loadSavedGame }: {
   session: ReturnType<typeof useGameSession>;
+  notices: NoticeStore;
   saves: SaveSlots | undefined;
   journeyId: string;
   isDebug: boolean;
@@ -40,10 +43,9 @@ export function useSaveLoad({ session, saves, journeyId, isDebug, oldDataStorage
     try { return readOldData(oldDataStorage, oldDataContext(journeyId)).items.length > 0; } catch { return false; }
   }, [game, invalid, isDebug, oldDataStorage, journeyId]);
   const [switchJourneyTo, setSwitchJourneyTo] = useState<string | null>(null);
-  // Its dialog (the time it opened, for the line of the last automatic save), the count of saves that drops the ribbon onto
-  // ≡メニュー, and the slot whose switch waits for the player to confirm losing unsaved play.
+  // Its dialog (the time it opened, for the line of the last automatic save), and the slot whose switch waits for the
+  // player to confirm losing unsaved play.
   const [openedAt, setOpenedAt] = useState<number | null>(null);
-  const [saveMark, setSaveMark] = useState(0);
   const [switchSlotTo, setSwitchSlotTo] = useState<SaveSlot | null>(null);
   const [confirmLoad, setConfirmLoad] = useState(false);
   const playedSlot: SaveSlot = saves?.slot ?? 1;
@@ -69,7 +71,7 @@ export function useSaveLoad({ session, saves, journeyId, isDebug, oldDataStorage
       : session.saveTo(journeyStorage(saves.base, journeyId, slot), t("セーブ{slot}", { slot }));
     if (!saved) return;
     playSe("save");
-    setSaveMark((count) => count + 1);
+    notices.markSaved();
   }
   function loadFromSlot(slot: SaveSlot) {
     setOpenedAt(null);
@@ -113,7 +115,7 @@ export function useSaveLoad({ session, saves, journeyId, isDebug, oldDataStorage
     if (displaySettings.update({ autoSave: enabled })) setNotice("");
   }
   return {
-    openedAt, open, openSaveLoad, close: () => setOpenedAt(null), notice, saveMark, playedSlot, oldData, titleOldData,
+    openedAt, open, openSaveLoad, close: () => setOpenedAt(null), notice, playedSlot, oldData, titleOldData,
     oldDataOpen, setOldDataOpen, deleteSnapshot, setDeleteSnapshot, deleteReport, requestDelete, saveIntoSlot, loadFromSlot,
     requestSlotSwitch, switchSlotTo, setSwitchSlotTo, requestJourneySwitch, switchJourneyTo, setSwitchJourneyTo,
     confirmLoad, setConfirmLoad, setAutoSave,
