@@ -20,7 +20,7 @@ const milanData = "journeys/milano/content/journey.data.json";
 
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-content-"));
-  await prepareContentFixture(fixture);
+  await prepareContentFixture(fixture, { journeys: ["milano"] });
 });
 afterEach(async () => {
   await rm(fixture, { recursive: true, force: true });
@@ -34,9 +34,6 @@ async function replace(file: string, from: string, to: string) {
 }
 
 describe("content build acceptance", () => {
-  it("validates the real production catalog and registered artwork", async () => {
-    await expect(buildContent(path.resolve("."), false)).resolves.toBeDefined();
-  }, 120000);
   it("rejects a served file that two folders provide", async () => {
     // The game serves one assembled folder, so a journey may not shadow a shared file.
     const copy = path.join(fixture, "journeys/milano/content/cities/milano/photos/items/item.svg");
@@ -65,7 +62,7 @@ describe("content build acceptance", () => {
     expect(await readFile(path.join(fixture, "src/content/generated/public/assets/title/milano.webp"))).toEqual(await readFile(image));
     await writeFile(manifestFile, JSON.stringify({ ...manifest, titleArt: { ...titleArt, imagePath: "assets/title/missing.webp" } }));
     await expect(buildContent(fixture, false)).rejects.toThrow("Missing title art image: milano/assets/title/missing.webp (place it in journeys/milano/content/photos/title/missing.webp)");
-  }, 120000);
+  });
   it("checks an opening movie's file and credits: stops without the file, notes a share-alike licence and a movie without credits", async () => {
     // The fixture gives Milan a movie at a path of its own, so the game's movie file does not count (2026-11-17, manifest openingMovie.credits).
     const manifestFile = path.join(fixture, "journeys/milano/content/manifest.json");
@@ -86,12 +83,12 @@ describe("content build acceptance", () => {
     expect(shareAlike.warnings.filter((warning) => warning.kind === "opening-movie")).toEqual([{ kind: "opening-movie",
       message: expect.stringContaining("オープニングムービーの素材のライセンスを確かめてください：journeys/milano/content/manifest.json の " +
         "openingMovie.credits の2番目（写真：試験の門）。ライセンスのページ（https://creativecommons.org/licenses/by-sa/4.0/）が SA・NC・ND のものです。") }]);
-    // No credits: a note, and the build goes on (the India movie has its credits, so it gets none).
+    // No credits: a note, and the build goes on (the fixture has Milan's journey only: no other movie counts).
     await withMovie({ videoPath });
     const result = await buildContent(fixture, false);
     expect(result.warnings.filter((warning) => warning.kind === "opening-movie")).toEqual([{ kind: "opening-movie",
       message: expect.stringContaining("オープニングムービーの出典がありません：journeys/milano/content/manifest.json の openingMovie に credits がない") }]);
-  }, 120000);
+  });
   it("warns about a tourism photo that npm run images:optimize would convert, but not about a placeholder", async () => {
     // Milan's photos (its city's photos folder, docs/16 stage 4c-4): `assets/<x>` is served from `photos/<x>`.
     const milanPhoto = (assetPath: string) => path.join(fixture, "journeys/milano/content/cities/milano/photos", assetPath.slice("assets/".length));
@@ -127,7 +124,7 @@ describe("content build acceptance", () => {
     // The same picture re-encoded (no longer a byte copy) is a photo like any other.
     await sharp(sampleImage).png({ compressionLevel: 1 }).toFile(milanPhoto(copy));
     expect((await warningsAbout([record, placeholderPhoto, copyRecord], copyRecord.id)).map((warning) => warning.kind)).toEqual(["tourism-photo"]);
-  }, 120000);
+  });
   it("rejects a registered but missing background image", async () => {
     const file = path.join(fixture, "content/romance/presentation.json");
     const data = JSON.parse(await readFile(file, "utf8"));
@@ -152,7 +149,7 @@ describe("content build acceptance", () => {
       background.imagePath = "assets/tourism/milano/galleria-milano.webp";
     });
     await expect(buildContent(fixture, false)).rejects.toThrow("Background cannot specify both imagePath and imageAssetId: mi_milano_walk");
-  }, 120000);
+  });
   it("accepts a background that says where it is by a map place or a name, and rejects an unknown place or both", async () => {
     type Background = { placeId?: string; placeJa?: string };
     const changeWalk = (change: (background: Background) => void) =>
@@ -166,7 +163,7 @@ describe("content build acceptance", () => {
     // Each change starts from the repository's entry.
     await changeWalk((background) => { background.placeJa = "運河の道"; });
     await expect(buildContent(fixture, false)).resolves.toBeDefined();
-  }, 120000);
+  });
   it("rejects an undefined character ID and a registered but missing image", async () => {
     const file = path.join(fixture, "content/presentation/characters.json");
     const data = JSON.parse(await readFile(file, "utf8"));

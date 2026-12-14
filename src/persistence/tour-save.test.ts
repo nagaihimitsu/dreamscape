@@ -52,7 +52,7 @@ function visitStops(initial: GameState): GameState[] {
   return stops;
 }
 
-describe("a tour through save and load (save v18)", () => {
+describe("a tour through save and load", () => {
   it("reloads the booking, the hotel's morning scene before the tour, and every stop of the visit as they were", () => {
     cleanup = installTourTestCity();
     const booked = book(newJourney(testTour.journeyId));
