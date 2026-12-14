@@ -13674,7 +13674,7 @@
       {
         "id": "eg_cairo_main_dahshur_battle",
         "placeId": "cairo_dahshur",
-        "titleJa": "途中で角度を変えた王",
+        "titleJa": "退屈な王さま",
         "activityMinutes": 90,
         "admissionCost": 400
       },
@@ -21489,7 +21489,7 @@
           "id": "dahshur",
           "kind": "event",
           "eventId": "eg_cairo_main_dahshur_battle",
-          "labelJa": "屈折ピラミッドと赤いピラミッド"
+          "labelJa": "屈折ピラミッド"
         },
         {
           "id": "back",
@@ -21527,7 +21527,7 @@
           "id": "hotel_desk",
           "channel": "desk",
           "sellerJa": "宿の支配人",
-          "summaryJa": "支配人の紹介。運転手兼ガイドのターレクが、行く先々で案内します。車は二人だけです。",
+          "summaryJa": "支配人の紹介。運転手のターレクが、行く先々で話をします。車は二人だけです。",
           "placeIds": [
             "cairo_hotel"
           ],
@@ -21571,7 +21571,7 @@
           "id": "web",
           "channel": "web",
           "sellerJa": "ツアー予約サイト",
-          "summaryJa": "車と運転手だけ。案内はつかず、英語の説明カードが渡されます。",
+          "summaryJa": "車と運転手だけ。案内はつきません。",
           "price": 3600,
           "sources": [
             {
@@ -21764,60 +21764,6 @@
         "checkedAt": "2026-11-29",
         "claimType": "documented_fact",
         "claimJa": "約40万点がシェクターの働きでケンブリッジ大学へ。"
-      }
-    ],
-    "eg_cairo_dahshur_bent_angle": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
-        "title": "The Bent Pyramid",
-        "url": "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ピラミッドは55度で積み始めたが、石の積みすぎによる不安定のため43度に変えなければならなかった（「began at an angle of 55 degrees but had to be adjusted to 43 degrees due to an overload of blocks resulting in instability」）。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Bent Pyramid",
-        "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "下は54度、上（47mより上）は43度。最初の角度が急なため工事中に不安定の兆しが出て、崩れるのを避けるために緩い角度にしたと考えられている（「It has been suggested that ...」）。"
-      }
-    ],
-    "eg_cairo_dahshur_red_pyramid": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
-        "title": "The Bent Pyramid",
-        "url": "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "角度を直しても、王の設計者たちは少し離れた所に新しいピラミッドを造った（「Despite their adjustments, the king's designers made a new pyramid at a short distance」）。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Red Pyramid",
-        "url": "https://en.wikipedia.org/wiki/Red_Pyramid",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "赤いピラミッドはスネフェルの三つ目のピラミッドで、屈折ピラミッドの約1km北。屈折ピラミッドの上の部分と同じ43度で積まれ、なめらかな面のピラミッドとして初めて成功した。"
-      }
-    ],
-    "eg_cairo_dahshur_son_khufu": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Bent Pyramid",
-        "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "スネフェルは長い治世に三つのピラミッドを造り、どれも前の建物から学んで形を変えた。完全な形を求める試しで、それを成し遂げたのは息子のケオプス（クフ）だった（「which only his son Cheops was determined to achieve」）。"
-      },
-      {
-        "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
-        "title": "The Great Pyramid",
-        "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ギザの大ピラミッドはクフ王のピラミッド。"
       }
     ],
     "eg_cairo_great_sphinx_nose": [
@@ -22567,6 +22513,84 @@
         "claimType": "documented_fact",
         "claimJa": "カンビュセスの棺のふたに「the king of Upper and Lower Egypt, Ms-tjw-Re, son of Re, Cambyses」と、二つの名が並ぶ。"
       }
+    ],
+    "eg_cairo_dahshur_west_door": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Bent Pyramid",
+        "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "屈折ピラミッドには、別々の部屋につながる入口が二つある。一つは北の面の低い所（観光客のために木の階段が架けてある）、もう一つは西の面の高い所。西の入口は地上33.32mにあり、上の部屋へ下る。北の入口は下の部屋へ下る。下の部屋の天井の穴から、粗い通路で西からの通路へつながる。"
+      },
+      {
+        "publisher": "河江肖剰（YouTube）",
+        "title": "古代エジプト3000年の興亡（l0F4pqd6aO4、25:09〜25:41）",
+        "url": "https://www.youtube.com/watch?v=l0F4pqd6aO4",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "ピラミッドの入口はふつう北で、王の魂が北の沈まない星へ帰るため。この時代には太陽の信仰が強くなり、日の沈む西にも入口を造った。北は星、西は夕日、という見方。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Bent Pyramid",
+        "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "階段のピラミッドから坂のピラミッドへの変化は、王の墓が星へ上る階段ではなく、太陽の信仰の象徴と見られるようになったため、と読むこともできるが、建て方の変化が信仰の変化と重なるかは仮説（「Whether the building decisions coincide with changes in religious concepts is hypothetical」）。"
+      }
+    ],
+    "eg_cairo_dahshur_cedar": [
+      {
+        "publisher": "Internet Archive",
+        "title": "James Henry Breasted『Ancient Records of Egypt』1巻（1906年）§146",
+        "url": "https://archive.org/details/ancientrecordsof01brea",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "パレルモ石のスネフェル王の年の記録の英訳に「Bringing of 40 ships filled (with) cedar wood」「Building of a 100-cubit dewatowe-ship of cedar wood」「Making the doors of the king's palace of cedar wood」とある（dewatowe は「二つの国の讃え」の意の船の名）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Bent Pyramid",
+        "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "上の部屋には、当時の杉の梁が並んでいる。多くの人は、構造の問題への手当てと解釈するが、エドワーズは、葬りのための木組みの一部で、構造の役目はなかったと論じる。西の通路の落とし石の一つは、今も古代の杉の木で支えられている。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Sneferu",
+        "url": "https://en.wikipedia.org/wiki/Sneferu",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "スネフェル王の時代には、杉（おそらくレバノンから）を大量に運び入れた記録がある。シナイ半島のトルコ石の鉱山での活動の跡もある。"
+      }
+    ],
+    "eg_cairo_dahshur_my_own": [
+      {
+        "publisher": "Mark-Jan Nederhof（セント・アンドルーズ大学）",
+        "title": "Papyrus Westcar（ヒエログリフの書き起こし・字訳・英訳）",
+        "url": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Westcar.pdf",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "ウェストカー・パピルスの三つ目の話。退屈したスネフェル王に、巻物を読む神官のかしらジャジャエムアンクが湖の舟遊びを勧め、王は金をかぶせた黒檀の櫂20本、子を産んでいない髪を編んだ美しい女20人、網20枚を求め、女たちの服を脱がせて網を着せる。拍子をとる漕ぎ手の女が編んだ髪をもつれさせ、新しいトルコ石の魚の飾りが水に落ちて漕ぐのをやめ、その側も漕ぐのをやめる。王が代わりをやると言うと、女は「I prefer my own thing to its substitute」と答える。神官は湖の水の半分をもう半分の上に重ね、土器のかけらの上の飾りを拾って返す。まん中で12キュビトの水は、重ねたあと24キュビトになった。"
+      },
+      {
+        "publisher": "Project Gutenberg",
+        "title": "W. M. Flinders Petrie（編）『Egyptian Tales, Translated from the Papyri: First series』（1895年）",
+        "url": "https://www.gutenberg.org/ebooks/7386",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "同じ話の古い英訳。新しい石の飾りが水に落ち、漕ぎ手は「But I want my own piece back in its setting」と答える。王は神官を「Zazamankh, my brother」と呼ぶ。この話は、クフ王の息子バウフラー（バウエフラー）が父に語る。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Westcar Papyrus",
+        "url": "https://en.wikipedia.org/wiki/Westcar_Papyrus",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ウェストカー・パピルスは、クフ王の宮廷で、息子たちが王を楽しませるために昔の王や魔術師の不思議な話を語る物語。今はベルリンのエジプト博物館にある（P. 3033）。三つ目の話はバウエフラー（Baufra）が語り、スネフェル王の退屈を、神官ジャジャエムアンクの舟遊びが晴らす。"
+      }
     ]
   },
   "catalogs": {
@@ -23103,6 +23127,22 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "ナイルの流れは南から北へ向かう（「The current of the river flowed from south to north」）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Westcar Papyrus",
+              "url": "https://en.wikipedia.org/wiki/Westcar_Papyrus",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ウェストカー・パピルスは、クフ王の宮廷で、息子たちが一人ずつ、昔の王の時代の魔術師の不思議な話を、王を楽しませるために語る物語。巻物はヒクソスの時代（前18〜前16世紀ごろ）に書かれた。1823〜24年ごろにイギリスのヘンリー・ウェストカーが手に入れ、今はベルリンのエジプト博物館にある。三つ目の話は、クフ王の父スネフェル王の時代の話。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sneferu",
+              "url": "https://en.wikipedia.org/wiki/Sneferu",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "スネフェル王はクフ王の父で、ダハシュールに屈折ピラミッドと赤いピラミッドを造った。"
             }
           ]
         },
@@ -23142,34 +23182,58 @@
               "claimJa": "プタハの大神殿の名 Hut-ka-Ptah が、マネトによってギリシア語 Aigyptos と書かれ、英語の Egypt の語源になったと考えられている（「is believed to be」）。"
             },
             {
-              "publisher": "Wikipedia",
-              "title": "Great Sphinx of Giza",
-              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
-              "checkedAt": "2026-11-29",
+              "publisher": "Bluffton University（Mark Sullivan の写真の頁）",
+              "title": "Memphis",
+              "url": "https://homepages.bluffton.edu/~SULLIVANM/egypt/memphis/memphis.html",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "若いトトメス4世が大スフィンクスの前足を掘り出し、そのあいだに夢の碑文（花崗岩の石板）を納めた祠を建てた。"
+              "claimJa": "メンフィスの野外博物館の建物の中に、横たわるラムセス2世の石灰岩の巨像がある。上の通路から見下ろせ、右の肩と胸に王の名前の輪が彫られている。"
             },
             {
               "publisher": "Wikipedia",
-              "title": "Dream Stele",
-              "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-              "checkedAt": "2026-11-29",
+              "title": "Sphinx of Memphis",
+              "url": "https://en.wikipedia.org/wiki/Sphinx_of_Memphis",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "夢の碑文は、王子トトメスが昼寝の夢の中で、砂を払えば王にすると神に約束された、と語る。"
+              "claimJa": "メンフィスのアラバスターのスフィンクスは長さ8m・高さ4m・重さ約90トン。1912年、砂の山から突き出た彫り物が見つかり、季節の終わりだったため、翌1913年に掘ると、スフィンクスの尻尾だった。誰をかたどったかを示す銘文はなく、ハトシェプスト、アメンヘテプ2世、トトメス4世などと推測されている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Shabaka Stone",
+              "url": "https://en.wikipedia.org/wiki/Shabaka_Stone",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "シャバカ石は、虫に食われた古いパピルスを写したと自ら書くが、多くの研究者は、古く見せるために後の時代に書かれた文と考える。プタハは心臓（考え）と舌（言葉）で世界を作る神として書かれる。プタハは職人の守り神。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Nefer",
+              "url": "https://en.wikipedia.org/wiki/Nefer",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ヒエログリフのネフェル（F35）は「よい・美しい」を表す。昔はリュート（弦楽器）の形と説明されたが、今の研究者はその見方を取らず、心臓と気管の形とする。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Memphis, Egypt",
+              "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "新王国の初めから、町は mn-nfr（メン・ネフェル、「永く、美しい」の意）と呼ばれた。Memphis はそのギリシア語の形。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Nefer Amulet（26.7.1095）",
+              "url": "https://www.metmuseum.org/art/collection/search/571948",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ネフェルの形のお守り。ファイアンス、高さ2.2cm。新王国・第18王朝、アメンヘテプ3世の治世（前1386〜前1347年ごろ）。"
             }
           ]
         },
         {
           "id": "eg_cairo_tour_dahshur_to_leg",
           "sources": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Memphis, Egypt",
-              "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "メンフィスはビザンツ・コプトの時代に寂れ、石切り場になった。その石は、フスタートなど近くの新しい町を建てるのに使われた（「a quarry from which its stones were used to build new settlements nearby, including Fustat」）。神殿や墓の石は、フスタートとのちのカイロの土台になった。"
-            },
             {
               "publisher": "Wikivoyage",
               "title": "Dahshur",
@@ -23181,36 +23245,36 @@
           ]
         },
         {
-          "id": "eg_cairo_tour_dahshur_to_car",
+          "id": "eg_cairo_tour_dahshur_back_car",
           "sources": [
             {
-              "publisher": "Wikipedia",
-              "title": "Red Pyramid",
-              "url": "https://en.wikipedia.org/wiki/Red_Pyramid",
-              "checkedAt": "2026-11-29",
+              "publisher": "Wikivoyage",
+              "title": "Dahshur",
+              "url": "https://en.wikivoyage.org/wiki/Dahshur",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "赤いピラミッドは屈折ピラミッドの約1km北にある。土地の人は「el-heram el-watwaat（コウモリのピラミッド）」とも呼ぶ。"
+              "claimJa": "旅行案内（誰でも書けるウィキ）では、ダハシュールは1996年まで立ち入りの制限された軍の地域だった。"
+            },
+            {
+              "publisher": "Mark-Jan Nederhof（セント・アンドルーズ大学）",
+              "title": "Papyrus Westcar（ヒエログリフの書き起こし・字訳・英訳）",
+              "url": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Westcar.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "ウェストカー・パピルスの四つ目の話では、クフ王の息子ハルジェデフが、クフ王の時代に生きる魔術師ジェディの話をする。"
             }
           ]
         },
         {
-          "id": "eg_cairo_tour_dahshur_back_leg",
+          "id": "eg_cairo_tour_dahshur_back_hotel",
           "sources": [
             {
-              "publisher": "Wikipedia",
-              "title": "Memphis, Egypt",
-              "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
-              "checkedAt": "2026-11-29",
-              "claimType": "interpretation",
-              "claimJa": "プタハの大神殿の名 Hut-ka-Ptah が、英語の Egypt の語源になったと考えられている（「is believed to be」）。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Memphis, Egypt",
-              "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "新王国の初めから、町は mn-nfr（メン・ネフェル、「永く、美しい」の意）と呼ばれた。Memphis はそのギリシア語の形で、町の名はペピ1世のピラミッドの名と一致する。"
+              "publisher": "Mark-Jan Nederhof（セント・アンドルーズ大学）",
+              "title": "Papyrus Westcar（ヒエログリフの書き起こし・字訳・英訳）",
+              "url": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Westcar.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "ウェストカー・パピルスの四つ目の話の魔術師ジェディは、110歳の庶民で、今日に至るまでパン500個と牛の肩肉を食べ、ビール100杯を飲む、と語られる。"
             }
           ]
         },
@@ -23290,6 +23354,75 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "2011年の革命のあいだに、エジプトを訪れる人は37%以上減り、2010年の1400万人から2011年末の900万人になった。（マルワ、ユースフ、手帳と、その中の字は架空。）"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_main_dahshur_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Bent Pyramid",
+              "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "屈折ピラミッドは、下が約54度、上が43度。2019年7月、1965年以来はじめて観光客に開かれ、北の入口からの長さ79mの細い通路で、4600年前の二つの部屋まで行ける。北の入口からの通路は高さ1.05m。下の部屋は持ち送りの天井。上の部屋の石の一つにスネフェル王のヒエログリフが書かれ、これでスネフェル王のピラミッドと分かった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "大ピラミッドの大回廊は、壁の石を段ごとに内へせり出させた持ち送りの造り。"
+            },
+            {
+              "publisher": "Internet Archive",
+              "title": "James Henry Breasted『Ancient Records of Egypt』1巻（1906年）§146",
+              "url": "https://archive.org/details/ancientrecordsof01brea",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "パレルモ石のスネフェル王の年の記録の英訳に、杉を満たした船40艘、杉で造った長さ100キュビトの船、王宮の扉を杉で作ったことが記される。"
+            },
+            {
+              "publisher": "Mark-Jan Nederhof（セント・アンドルーズ大学）",
+              "title": "Papyrus Westcar（ヒエログリフの書き起こし・字訳・英訳）",
+              "url": "https://mjn.host.cs.st-andrews.ac.uk/egyptian/texts/corpus/pdf/Westcar.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "ウェストカー・パピルスの三つ目の話。退屈したスネフェル王が、宮殿の部屋を歩き回っても楽しみを見つけられず、神官ジャジャエムアンクを呼ぶ。神官は、宮殿の湖で、美しい女たちに漕がせる舟遊びを勧め、岸の野原や鳥の巣を眺めれば心が晴れると言う。王は神官を「Djadjaemankh, my brother」と呼ぶ。舟遊びのあと、王は宮殿のみんなと楽しい一日を過ごした。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sneferu",
+              "url": "https://en.wikipedia.org/wiki/Sneferu",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "スネフェルの名は snfr-wj、「彼はわたしを完全にした」の意。字は、たたんだ布の s、ネフェル（F35）、うずらのひなの w。スネフェルは三つのピラミッドを造った。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Cartouche",
+              "url": "https://en.wikipedia.org/wiki/Cartouche",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "王の名前を囲む輪（カルトゥーシュ）は、第3王朝の終わりの王に初めて見られ、第4王朝のはじめのスネフェル王のころから広く使われるようになった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Red Pyramid",
+              "url": "https://en.wikipedia.org/wiki/Red_Pyramid",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "赤いピラミッドは、屈折ピラミッドの約1km北。屈折ピラミッドの上の部分と同じ43度の緩い角度で積まれ、面がまっすぐなピラミッドとして初めて成功した。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Bent Pyramid",
+              "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "スネフェルは長い治世に三つのピラミッドを造り、どれも前の建物から学んで形を変えた。完全な形を求める試しだった。"
             }
           ]
         },
@@ -24446,12 +24579,12 @@
               "claimJa": "下は約54度、上（47mより上）は43度。角度を変えた理由は、不安定になったためとする説のほか、王の死が近く急いだとする説、メイドゥムのピラミッドの崩落への備えとする説などがある。"
             },
             {
-              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-              "title": "Dahshur",
-              "url": "https://egymonuments.gov.eg/en/archaeological-sites/dahshur",
-              "checkedAt": "2026-11-29",
+              "publisher": "Wikipedia",
+              "title": "Bent Pyramid",
+              "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "スネフェル王は、サッカラのジェセル王のピラミッドと競うため、ダハシュールの岩の台地にピラミッドを造ろうとした（「to compete with the pyramid of King Djoser in Saqqara」）。"
+              "claimJa": "角度を変えた上の部分から、石は水平の層に積まれた（前のピラミッドの斜めの層から変えた）。"
             }
           ]
         },
@@ -24472,7 +24605,36 @@
               "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
               "checkedAt": "2026-11-29",
               "claimType": "interpretation",
-              "claimJa": "もとの磨いた石灰岩の化粧石が大部分残るのは、エジプトの約118のピラミッドの中で珍しい。古典的なピラミッドでいちばん急なので、石を盗むのが危なすぎたためとされる（「made stone robbery too dangerous」）。"
+              "claimJa": "もとの磨いた石灰岩の化粧石が大部分残るのは、エジプトの約118のピラミッドの中で珍しい。古典的なピラミッドでいちばん急なので、石を盗むのが危なすぎたためとされる（「made stone robbery too dangerous」）。ほかに、化粧石どうしのすき間が広く、熱で伸び縮みしても壊れにくかったため、という構造技術者ピーター・ジェームズの説もある。"
+            }
+          ]
+        },
+        {
+          "id": "eg_obs_cairo_dahshur_visitors",
+          "factId": "eg_fact_cairo_dahshur_visitors",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.33,
+            "y": 0.63,
+            "width": 0.23,
+            "height": 0.06
+          },
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Bent Pyramid",
+              "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "屈折ピラミッドの高さは104.71m（折れ目の下が47.04m、上が57.67m）。"
+            },
+            {
+              "publisher": "Wikivoyage",
+              "title": "Dahshur",
+              "url": "https://en.wikivoyage.org/wiki/Dahshur",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "旅行案内（誰でも書けるウィキ）では、ダハシュールは1996年まで立ち入りの制限された軍の地域で、観光の道から外れている。ギザやサッカラより訪れる人がずっと少なく、静か。"
             }
           ]
         },
@@ -25189,6 +25351,64 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "図版の題「Vue de l'une des chambres intérieures de la tombe d'Apis」。9頁の図版VIの説明：アピスの墓の脇の部屋の一つ。まん中に、アマシスの時代から墓のあちこちにある、磨いた花崗岩の大きな棺。部屋は64。ふたの上に壁の形に積まれた石は、墓が荒らされたとき、遺骸を壊したあとにさげすみの印として置かれたのだろう（Mariette の見立て）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_dahshur_brick_pyramid_1857",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Francis Frith「[Pyramid at Dahshûr]」（1973.608.2.1）",
+              "url": "https://www.metmuseum.org/art/collection/search/260973",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "フランシス・フリスが1857年ごろに撮った、ダハシュールのピラミッドの写真。ガラスの原板からの鶏卵紙の焼き付け、15.4×20.8cm。オープンアクセス（CC0）。美術館の記録は、どのピラミッドかを書いていない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Bent Pyramid",
+              "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "屈折ピラミッドは、もとの磨いた石灰岩の化粧石が大部分残る、エジプトのピラミッドでは珍しい例。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_dahshur_nefer_amulet",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Nefer Amulet（26.7.1095）",
+              "url": "https://www.metmuseum.org/art/collection/search/571948",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ネフェルの形のお守り。ファイアンス、高さ2.2×幅0.6×厚さ0.3cm。新王国・第18王朝、アメンヘテプ3世の治世（前1386〜前1347年ごろ）。テーベの王家の谷の西の谷、アメンヘテプ3世の墓（WV22）の、1915年のカーナーヴォン卿とカーターの発掘。オープンアクセス（CC0）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Nefer",
+              "url": "https://en.wikipedia.org/wiki/Nefer",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ヒエログリフのネフェルは「よい・美しい」。昔はリュートの形と説明されたが、今は心臓と気管の形とされる。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Memphis, Egypt",
+              "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "町の名 mn-nfr（メン・ネフェル）は「永く、美しい」の意。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Sneferu",
+              "url": "https://en.wikipedia.org/wiki/Sneferu",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "スネフェルの名（snfr-wj）にもネフェルの字が入る。"
             }
           ]
         }

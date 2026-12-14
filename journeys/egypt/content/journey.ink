@@ -174,6 +174,27 @@ image: eg_img_cairo_saqqara
 photo_note: 画像は、サッカラの階段ピラミッド
 :::
 
+::: term eg_term_sneferu
+name: スネフェル王
+reading: すねふぇるおう
+category: person
+line: 古王国の王。クフ王の父で、大きなピラミッドを三つ造った。
+image: eg_img_cairo_dahshur
+photo_note: 画像は、彼のダハシュールの屈折ピラミッド
+mentions: スネフェル王
+mentions: スネフェル
+:::
+
+::: term eg_term_westcar_papyrus
+name: ウェストカー・パピルス
+reading: うぇすとかーぱぴるす
+category: thing
+line: 古代エジプトの物語の巻物。クフ王に、息子たちが不思議な話を語る。
+image: eg_img_cairo_dahshur
+photo_note: 画像は、三つ目の話の王スネフェルの、屈折ピラミッド
+mentions: ウェストカー・パピルス
+:::
+
 ::: term eg_term_thutmose_iv
 name: トトメス4世
 reading: とともすよんせい
@@ -327,14 +348,6 @@ note: カイロの1回目の出発で寝台を選び、乗務員サミールに�
 note: カイロの出発で、どの運賃も払えず、宿の支配人が宿の名前で押さえておいた夜行の座席に払わずに乗った
 :::
 
-::: flag eg_cairo_tarek_told_player
-note: ダハシュールで、ターレクがメンフィスで言い間違えたことを、主人公がそっと本人に伝えた
-:::
-
-::: flag eg_cairo_tarek_told_her
-note: ダハシュールで、ターレクがメンフィスで言い間違えたことを、彼女が自分で、そっと本人に伝えた
-:::
-
 ::: flag eg_cairo_tower_lights_her
 note: カイロタワーのデートの灯りの勝負で、三つとも彼女が先に見つけた（同じデートの中で、彼女の怒り方を変える）
 :::
@@ -380,5 +393,5 @@ note: ナイルのファルーカの告白のデートで「少しだけ、待�
 :::
 
 ::: flag eg_cairo_tarek_upper_egypt
-note: ダハシュールのツアーの行きの車で、ターレクに「南が上（上エジプト）」を教わった（メンフィスの場面の終わりで立つ。北行きのホームの推理クイズBの、彼女の一言が読む）
+note: ダハシュールのツアーの行きの車で、ターレクに「南が上（上エジプト）」を教わった（行きの車の場面 eg_cairo_tour_dahshur_out_leg の終わりで立つ。北行きのホームの推理クイズBの、彼女の一言が読む）
 :::

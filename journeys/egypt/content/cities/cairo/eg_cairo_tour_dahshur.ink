@@ -1,27 +1,32 @@
 INCLUDE modules.ink
 -> DONE
 
-// メンフィスとダハシュールの日帰りツアー（cairo.data.json の tours の eg_cairo_tour_dahshur）の行程の場面。7場面。
+// メンフィスとダハシュールの日帰りツアー（cairo.data.json の tours の eg_cairo_tour_dahshur）の行程の場面。6場面。
 // 札の書き方は authoring/CONTENT_GUIDE.md の「ツアー」。手本はインド編の gt_agra_tour_fatehpur_sikri.ink。
 // 見学の行程は dahshur の一つだけ（地図の出来事 eg_cairo_main_dahshur_battle。案内とクイズは eg_cairo_dahshur.ink）。
-// メンフィスは見学の行程にせず、行きの区間（out）の後と、次の区間（to_dahshur）の語りで語る（2026-11-29、メインの会話の決定）。
-// 運転手兼ガイドのターレク（31）。カードを持たない古株の社長の会社で、初めて一人で客を案内する。番号を振った説明のカードを三十七枚持ち、カードを読む声と素の声がはっきり違う。
-// 販売で中を分ける所は cond("tour eg_cairo_tour_dahshur by <販売>")：
-//   宿の支配人（hotel_desk）：ターレクが行く先々で案内する。
-//   予約サイト（web）：車と運転手だけ。案内は英語のカード。それでもターレクは、少しずつ話してしまう。
-// 流れ：
-//   out の前（-1）eg_cairo_tour_dahshur_morning（宿の前。ターレクとカードの束）
-//   → out の語り eg_cairo_tour_dahshur_out_leg（南へ。カードの声と素の声。上エジプトと下エジプト）
-//   → out の後（+1）eg_cairo_tour_dahshur_memphis（メンフィスの野外博物館。横たわる巨像・アラバスターのスフィンクス・カード十二番の言い間違い）
-//   → to_dahshur の語り eg_cairo_tour_dahshur_to_leg（石切り場になった都。軍の土地だったダハシュール。ターレクがカードを見返す）
-//   → dahshur（見学の行程：案内 → クイズ → 観察。eg_cairo_dahshur.ink）
-//   → dahshur の後（+1）eg_cairo_tour_dahshur_to_car（車へ戻る道。赤いピラミッド。言い間違いを、本人にだけ伝えるか）
-//   → back の語り eg_cairo_tour_dahshur_back_leg（ターレクが自分の口で言い直す。どの道でも直す）
-//   → back の車の中 eg_cairo_tour_dahshur_back_car（How was my tour?。評価の星は、分からないまま）
-// 伝えたかは、フラグ eg_cairo_tarek_told_player（主人公が伝えた）・eg_cairo_tarek_told_her（彼女が伝えた）で読む。
-// 文の中に時刻と金額は書かない。土地の事実を言う場面は scenes/catalog.json に出典を書く（out_leg・memphis・to_leg・to_car・back_leg）。ほかは # sources: none。
+// メンフィスは見学の行程にせず、行きの区間（out）の後の場面で歩く（2026-11-29、メインの会話の決定）。
+// 2026-12-14 に一から書き直した（前の「カード三十七枚と、十二番の言い間違い」の筋はやめた）。
+// 筋：
+// - 運転手のターレク（30）は、ダッシュボードの数取器で、客のあくびを数える。あくび一回で、話を一つ。あくびゼロの日は、まだない。
+//   数取器は父のもの。父は1996年まで、軍の土地だったダハシュールの検問の番をしていた（全部は帰りの車で話す）。
+// - 行き（out_leg）：彼女がわざとあくびをして、主人公にもうつる（二回）。話は、ウェストカー・パピルスの枠
+//   （クフ王を楽しませるために、息子たちが不思議な話を語る）。三つ目の話は、お父さんの家（ダハシュール）で。
+//   南へ行くのに、川を「上る」（上エジプト）。終えると eg_cairo_tarek_upper_egypt を立てる。
+// - メンフィス：横たわるラムセス2世の像（肩と胸に名前の輪）と、名前の書いていないアラバスターのスフィンクス。
+//   プタハは、心で考え、舌で言って世界を作った（シャバカ石。「虫に食われた古い巻物を写した」と自分で書く）。
+//   メン・ネフェルの「ネフェル（よい）」の字は、心臓と気管の形（メトロポリタン美術館のお守りの写真）。
+// - ダハシュールへ（to_leg）：1996年まで軍の土地。数取器は父の物。ターレクは、ここが開いた年に生まれた。
+// - 帰り（back_car）：ターレクの話を、と彼女が頼む。父は検問で退屈して、自分のあくびを数えていた。
+//   彼女は本当のあくびをして、主人公の肩で眠る。ターレクは押さない。最後の選択（関係の値が1つずつ違う）。
+// - 宿（back_hotel）：数取器は「2」。彼女の判定で、今日はゼロ。四つ目の話（パンを五百個食べる百十歳の魔術師）は、次の客に。
+// 販売で中を分ける所は cond("tour eg_cairo_tour_dahshur by web")（車と運転手だけ。ターレクの話は「運転手のひとり言」）。
+// 事実の元：ウェストカー・パピルス（ペトリ『Egyptian Tales』1895年の英訳、Project Gutenberg。Nederhof の英訳。Wikipedia）、
+//   Wikipedia「Memphis, Egypt」「Sphinx of Memphis」「Shabaka Stone」「Nefer」、Wikivoyage「Dahshur」、
+//   ブラフトン大学の写真の頁（巨像の名前の輪）、メトロポリタン美術館（ネフェルのお守り 26.7.1095）。
+// 架空【仮定】：ターレクとその父、数取器、父のあくびの数、ターレクの車、支配人の見送り。
+// 文の中に時刻と金額は書かない。土地の事実を言う場面は scenes/catalog.json に出典を書く（out_leg・memphis・to_leg・back_car・back_hotel）。ほかは # sources: none。
 
-// 【ツアー】out の前（-1）：宿の前で待つターレク
+// 【ツアー】out の前（-2）：宿の前の白い車と、数取器
 === eg_cairo_tour_dahshur_morning ===
 # scene
 # at: tour eg_cairo_tour_dahshur out
@@ -30,420 +35,516 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator
-# photo: eg_album_c156 # photo_caption: 白い車の横の、背の高い男
-宿の前に、白い車が一台止まっていた。その横に、背の高い男がまっすぐ立っている。
+宿の前に、白い古い車が止まっていた。運転席の窓から、男の人がダッシュボードを布で拭いている。
 # speaker: narrator
-手には、輪ゴムでまとめた分厚いカードの束。
+こちらに気づくと、彼は急いで降りてきて、胸に手を当てた。
 # speaker: eg_tarek
-# cutin: name
-おはようございます。本日、運転と案内を務めます、ターレクです。どうぞよろしくお願いいたします
-# speaker: narrator
-読み上げるような声だった。言い終えると、彼は小さく息を吐いた。
+# introduce: eg_tarek
+おはようございます。運転手の、ターレクです。今日は、南へ、ご一緒します
 { cond("tour eg_cairo_tour_dahshur by web"):
     # speaker: eg_tarek
-    ご予約は、車と運転手だけ、でしたね。説明は、こちらのカードをどうぞ。英語ですが
-    # speaker: narrator
-    渡されたカードには、隅に番号が振ってあった。一から三十七まで。
-    # speaker: heroine
-    # reaction: heroine,surprised
-    # voice: eg_cairo_tour_dahshur_morning_003
-    三十七枚……。これ、全部、手で書いたんですか？
-    # speaker: eg_tarek
-    昨日の夜、書き直しました。……ご予約は車だけなので、わたしの口の分は、料金に入っていません。どうぞ、読んでください
-    # speaker: narrator
-    # photo: eg_album_c157 # photo_caption: 同じ番号の束が、もう一つ
-    そう言う彼の手には、同じ番号の束が、もう一つ残っていた。
+    ご予約は、車と運転手だけ、ですね。案内は、ついていません。……ですから、わたしは、運転だけ
 - else:
     # speaker: narrator
-    # photo: eg_album_c158 # photo_caption: おあいこ
-    宿の入口で、支配人が手を振っていた。ターレクは、深く頭を下げて応える。
+    宿の入口で、支配人が小さく手を振っていた。ターレクは、深く頭を下げて応える。
     # speaker: eg_tarek
-    会社の車です。……正直に申し上げます。一人でお客さまを案内するのは、今日が初めてです
-    # speaker: heroine
-    # reaction: heroine,smile
-    # voice: eg_cairo_tour_dahshur_morning_002
-    わたしたちも、ダハシュールは初めてです。おあいこですね
-    # speaker: eg_tarek
-    ……おあいこ。カードに書いておきます
+    支配人から、案内も、と頼まれています。行く先々で、お話しします
 }
 # speaker: narrator
-# photo: eg_album_c159 # photo_caption: ルームミラーを三度
-車に乗ると、ターレクはルームミラーの角度を三度直した。
+後ろの席に乗りこむと、ダッシュボードの真ん中に、銀色の小さな器械が置いてあった。数字の窓が四つ。0000。
+# speaker: heroine
+# reaction: heroine,surprised,question
+それ……交通量の調査の人が、手に持ってるやつですか？　カチカチ数える
+# speaker: eg_tarek
+数取器です。……あくびを、数えます
+# speaker: heroine
+# reaction: heroine,surprised_big,interrobang
+あくび？
+# speaker: eg_tarek
+お客さまの、あくびです。一回出たら、カチ。……そして、話を一つ、します
+{ cond("tour eg_cairo_tour_dahshur by web"):
+    # speaker: heroine
+    # emotion: teasing
+    でも、ターレクさんは、運転だけなんですよね
+    # speaker: eg_tarek
+    はい。ですから、それは案内ではありません。運転手の、ひとり言です
+    # speaker: heroine
+    # reaction: heroine,happy,music
+    ひとり言、なんだ
+}
+# speaker: heroine
+# emotion: teasing
+今までの、いちばんいい記録は？
+# speaker: eg_tarek
+三回です。……ゼロの日は、まだ、ありません
+# speaker: narrator
+ターレクは、まじめな顔で数取器の向きを直した。数字の窓が、こちらを向く。
+# speaker: heroine
+# emotion: smile
+あくび一回で、話が一つ……。自動販売機みたい
+# speaker: eg_tarek
+……自動販売機。初めて言われました
 -> END
 
-// 【ツアー】out の語り（宿からメンフィスへ）
+// 【ツアー】out の語り（-1）：宿からメンフィスへ。わざとのあくびと、退屈した王さまの話の枠。南は「上」
+// 終えると eg_cairo_tarek_upper_egypt を立てる。行きの車でターレクが「南が上」を教えたことを、北行きの推理クイズBの彼女の一言が読む。
 === eg_cairo_tour_dahshur_out_leg ===
 # scene
 # priority: -1
 # at: tour eg_cairo_tour_dahshur out
+# on_done: set eg_cairo_tarek_upper_egypt
+# person: eg_tarek
 # background: default_scene
 # ambience: eg_amb_taxi_traffic
 # speaker: narrator
-車は川を渡り、南へ向かった。
+車は川を渡り、南へ向かった。窓の外を、ロバの荷車と、新しいビルが、交互に流れていく。
 # speaker: narrator
-# photo: eg_album_c160 # photo_caption: 赤信号ごとに一枚
-赤信号のたびに、ターレクは膝の上のカードを一枚めくった。
-# speaker: eg_tarek
-カード三番。メンフィスは、カイロの南、およそ二十キロ。ナイルの西の岸にありました
-# speaker: narrator
-読むときの声は、少し高くて、平らだった。信号が青になると、ふつうの声に戻る。
-# speaker: eg_tarek
-……と、書きました。昨日の夜
+三つ目の信号で、{heroine_name}が、こちらに目くばせをした。それから、口に手を当てて、大きく息を吸った。
 # speaker: heroine
-# reaction: heroine,smile
-# voice: eg_cairo_tour_dahshur_out_leg_001
-読む声と、話す声、ぜんぜん違いますね
-# speaker: eg_tarek
-社長にも言われます。カードを読むと、テレビのニュースみたいだ、と
+# emotion: teasing
+ふわぁ……
 # speaker: narrator
-次の赤信号で、また一枚。
+カチ。
+# speaker: narrator
+数取器の窓が、0001になった。ターレクは前を見たまま、ルームミラーの中で、まばたきを一つした。
+# speaker: narrator
+そのとき、つられて、こちらまで本当にあくびが出た。
+# speaker: narrator
+カチ。0002。
+# speaker: heroine
+# reaction: heroine,surprised_big,sweat
+あっ、今のは、ちがうんです。わたしのが、うつっただけで
 # speaker: eg_tarek
-カード四番。メンフィスは、上エジプトと下エジプトの、境目の町でした
+あくびは、あくびです。……二回。まだ、川も見えないうちに
+# speaker: heroine
+# reaction: heroine,shy,sweat
+……ごめんなさい。試してみたくて
+# speaker: eg_tarek
+では、話を一つ
+{ cond("tour eg_cairo_tour_dahshur by web"):
+    # speaker: eg_tarek
+    ……運転手の、ひとり言です
+}
+# speaker: narrator
+ターレクの声が、少し低くなった。運転するときの声と、話すときの声は、ちがうらしい。
+# speaker: eg_tarek
+むかし、クフ王という王さまがいました。ギザの、いちばん大きなピラミッドの王です
+# speaker: eg_tarek
+王さまの前に、息子たちが一人ずつ進み出て、昔の王さまの時代の、不思議な話をしました。父の王さまを、楽しませるために
+# speaker: eg_tarek
+……三千年以上前に、その話を書いた巻物が、残っています
+# speaker: eg_tarek
+# term: eg_term_westcar_papyrus
+ウェストカー・パピルス。今は、ベルリンの博物館にあります
+# speaker: heroine
+# reaction: heroine,surprised,question
+ウェストカー……。西の、車？
+# speaker: eg_tarek
+エジプトから持ち帰った、イギリスの人の名前です。……でも、今日は、西の岸を、この車で走ります
+# speaker: heroine
+# reaction: heroine,happy,music
+ふふ。じゃあ、今日は、西の車のパピルスだ
+# speaker: eg_tarek
+いちばん好きなのは、三つ目の話です。クフ王のお父さん、スネフェル王の話
+# speaker: eg_tarek
+スネフェル王は、ダハシュールにピラミッドを建てました。……ですから、三つ目は、お父さんの家に着いてから話します。それが、筋です
+# speaker: heroine
+# emotion: teasing
+えー。続きが気になって、あくび、出なくなっちゃう
+# speaker: eg_tarek
+それが、ねらいです
+# speaker: narrator
+車は、ナイルの西の岸に沿って、南へ走った。椰子の林と、緑の畑が続く。
+# speaker: eg_tarek
+ナイルは、南から北へ流れます。ですから、南へ行くことを、ここでは「上る」と言います
+# speaker: eg_tarek
+南が、上エジプト。北の海の方が、下エジプト。わたしたちは、今、川を上っています
 {
 - cond("done eg_luxor_special_b_train"):
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_tour_dahshur_out_leg_005
-    上と下……。あ、知ってます。南が上、なんですよね。川上だから。ルクソールの駅で、問題に出されました
+    それ、ルクソールの駅でも聞きました。地図だと下なのに、上エジプト
     # speaker: eg_tarek
-    ……そうです。ナイルは、南から北へ流れます
-- cond("flag eg_letter_read_1"):
-    # speaker: heroine
-    # reaction: heroine,surprised,question
-    # voice: eg_cairo_tour_dahshur_out_leg_004
-    上と下？　……あ、待って。上る舟は、南へ行くんだった。じゃあ、南が上？
-    # speaker: eg_tarek
-    そうです。川上だから。ナイルは、南から北へ流れます
+    では、二回聞いたので、もう忘れません
 - else:
     # speaker: heroine
     # reaction: heroine,surprised,question
-    # voice: eg_cairo_tour_dahshur_out_leg_002
-    上と下？　地図だと、どっちが上なんですか
+    地図だと、南は下なのに？
     # speaker: eg_tarek
-    南が上です。川上だから。ナイルは、南から北へ流れます
+    川の地図では、上です。水の来る方が、上
 }
-# speaker: eg_tarek
-……今のは、カードに書いていません
-# speaker: heroine
-# emotion: happy
-# voice: eg_cairo_tour_dahshur_out_leg_003
-今のは、話す声でした
 # speaker: narrator
-窓の外で、建物の背が少しずつ低くなっていった。
+{heroine_name}は、胸のバッグから、白い帆の舟を出した。手のひらの上で、帆を窓の方へ向ける。
+# speaker: heroine
+# emotion: smile
+この舟、上りの舟なんです。帆を上げて、南へ行く方
+# speaker: eg_tarek
+北の風で、南へ上る。帆を下ろして、流れで北へ下る。……ナイルの舟は、ずっとそうです
+# speaker: heroine
+じゃあ、今日のこの車も、上りの舟だね
+# speaker: narrator
+ターレクは答えなかった。でも、ルームミラーの中で、口のはしが少し上がった。
 -> END
 
-// 【ツアー】out の後（+1）：メンフィスの野外博物館
-// 終えると eg_cairo_tarek_upper_egypt を立てる。行きの車でターレクが「南が上」を教えたことを、北行きの推理クイズBの彼女の一言が読む（2026-12-08 の二度目の点検 R2-02）。
+// 【ツアー】out の後（+1）：メンフィスの野外博物館。寝ている王、名前のないスフィンクス、心と舌の神
 === eg_cairo_tour_dahshur_memphis ===
 # scene
 # at: tour eg_cairo_tour_dahshur out
 # priority: +1
-# on_done: set eg_cairo_tarek_upper_egypt
 # person: eg_tarek
 # background: eg_bg_cairo_memphis
 # speaker: narrator
-ミト・ラヒーナの村のはずれで、車が止まった。昔の都の跡に残っているのは、庭のような小さな博物館だった。
+椰子の林の中の村で、車が止まった。ミト・ラヒーナ。昔、ここに都があった。今は、庭のような小さな博物館がある。
 { cond("tour eg_cairo_tour_dahshur by web"):
     # speaker: eg_tarek
-    カード七番から十二番が、メンフィスです。……どうぞ
-    # speaker: narrator
-    # photo: eg_album_c161 # photo_caption: 料金に入っていない分
-    そう言って、ターレクは一歩下がった。下がったのに、目が中の方から離れない。
+    運転手は、車で待つ決まりです。どうぞ、ごゆっくり
     # speaker: heroine
     # emotion: teasing
-    # voice: eg_cairo_tour_dahshur_memphis_001
-    ターレクさん。……話したいこと、ありそうな顔ですけど
+    一緒に来てください。ひとり言、聞きたいので
     # speaker: eg_tarek
-    料金に入っていない分を、……少しだけなら
+    ……では、車の鍵を、持っていきます
 }
 # speaker: narrator
-# photo: eg_album_c162 # photo_caption: 寝ている王
-屋根の下に、石の王が一人、仰向けに横たわっていた。足の先から頭まで、歩いて何歩もかかる。
+入口の脇の、細長い建物に入る。階段を上がると、手すりのついた通路が、ぐるりと回っていた。
+# speaker: narrator
+下を見ると、石の王が一人、仰向けに寝ていた。
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+わ……。上から、見下ろすんだ
 # speaker: eg_tarek
 # term: eg_term_ramesses_ii
-ラムセス2世です。もとは二体で一組の像でした。こちらは、見つかった所の近くで、ずっと横になっている
+ラムセス2世です。長さは、十メートルくらい。二百年ほど前に、この近くの神殿の跡で見つかりました
+# speaker: eg_tarek
+足の先と台が、折れてなくなっています。立てないので、寝ています
 { cond("done eg_cairo_main_gem_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
-    # voice: eg_cairo_tour_dahshur_memphis_002
-    二体で一組……？　じゃあ、もう一体って
+    ラムセスさん……。大エジプト博物館の、入ってすぐの所に立ってた王さまと、同じ人？
     # speaker: eg_tarek
-    大エジプト博物館の、大広間に立っています
+    はい。あれも、ここで見つかった一体です。もとは二体で、神殿の入口に並んでいた
     # speaker: heroine
-    # emotion: happy
-    # voice: eg_cairo_tour_dahshur_memphis_003
-    会ってきました。入ってすぐの所で、ずっと見上げてた。……あの王の、相棒なんだ
+    # emotion: smile
+    片方は、みんなに見上げられて、片方は、上から見下ろされてる
 - else:
     # speaker: eg_tarek
-    もう一体は、いま、大エジプト博物館の大広間に立っています。片方は立って、片方は寝ている
+    もとは、二体で一組でした。もう一体は、立てられて、今は大エジプト博物館の入ってすぐの所にいます
     # speaker: heroine
-    # voice: eg_cairo_tour_dahshur_memphis_004
-    じゃあ、博物館に行ったら、相棒に会えるんだ
+    # emotion: smile
+    片方は見上げられて、片方は、上から見下ろされてるんだ
 }
+# speaker: narrator
+王の顔は、目を閉じてはいないのに、眠っているように見えた。腕の線、胸の厚み、膝の丸み。石なのに、やわらかい。
+# speaker: heroine
+あ……。肩に、名前の輪がある
 # speaker: eg_tarek
-見つかったのは、二百年ほど前です。この寝ている方は、イギリスの博物館に贈ろう、という話もあったそうです
-# speaker: eg_tarek
-でも、断られた。重すぎて、船で運べないから
+胸にも、あります
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_tour_dahshur_memphis_005
-大きすぎて、もらい手がいなかった王さま……
+肩と、胸。……念入りですね
 # speaker: eg_tarek
-おかげで、ここにいられます。……これは、カードにありません。社長に聞いた話です
+この王は、名前を書くのが、好きでした。……とても
 # speaker: narrator
-# photo: eg_album_c163 # photo_caption: アラバスターのスフィンクス
-庭の奥に、白っぽい石のスフィンクスがいた。顔はおだやかで、前足をそろえている。
+建物を出て、庭の奥へ歩く。木の影の向こうに、白っぽい石のスフィンクスが、前足をそろえて座っていた。
+# speaker: heroine
+# reaction: heroine,smile,sparkle
+きれい……。さっきの王さまより、肌が明るい
 # speaker: eg_tarek
 # term: eg_term_alabaster
-カード十一番。アラバスターのスフィンクスです
+アラバスター。ろうそくのような色の石です。長さは八メートル
+# speaker: eg_tarek
+百年と少し前、砂の山から、何かが突き出ているのを、掘りに来た人が見つけました。次の年に掘ったら、スフィンクスの尻尾でした
+# speaker: heroine
+# reaction: heroine,happy,music
+尻尾から、見つかったんだ
+# speaker: heroine
+それで、これは、誰なんですか？
+# speaker: eg_tarek
+分かりません
+# speaker: heroine
+# reaction: heroine,surprised,question
+えっ
+# speaker: eg_tarek
+名前が、どこにも書いてないんです。ですから、顔で当てるしかない
 # speaker: eg_tarek
 # term: eg_term_thutmose_iv
-アメンヘテプ2世か、トトメス4世の時代に彫られたものだろう、と言われています
-{ cond("done eg_cairo_main_great_sphinx_battle"):
-    # speaker: heroine
-    # reaction: heroine,surprised_big,exclamation
-    # voice: eg_cairo_tour_dahshur_memphis_006
-    トトメス4世って……夢の碑文の王子？
-    # speaker: eg_tarek
-    # term: eg_term_dream_stele
-    はい。ギザの大きなスフィンクスの足もとに、夢の石を建てた王です
-- else:
-    # speaker: heroine
-    # voice: eg_cairo_tour_dahshur_memphis_007
-    トトメス4世？
-    # speaker: eg_tarek
-    # term: eg_term_dream_stele
-    ギザの大きなスフィンクスの足もとに、夢の石を建てた王です。夢を見て、王になったと書かせた
-    # speaker: heroine
-    # reaction: heroine,surprised,exclamation
-    # voice: eg_cairo_tour_dahshur_memphis_010
-    夢で、王さまに……？　夢って、そんなに頼りになるの
-}
-# speaker: heroine
-# voice: eg_cairo_tour_dahshur_memphis_009
-夢を見た王子が、王になってから、ここで彫らせたのかもしれないんだ
-# speaker: eg_tarek
-かもしれない、です。カードにも、「と言われています」と書きました
+ハトシェプスト女王だ、という本。アメンヘテプ2世だ、という本。トトメス4世だ、という本。……みんな、顔を見て、自分の好きな王さまにしています
 # speaker: narrator
-ターレクは次のカードをめくり、少し背筋を伸ばした。読む声になる。
+{heroine_name}は、スフィンクスの顔の正面に回って、しばらく見ていた。
+# speaker: heroine
+# emotion: teasing
+さっきの王さまは、肩にも胸にも名前を書いたのに、この子は一つも書かなかった
+# speaker: heroine
+でも、書かなかった方が、ずっと噂してもらえるんだね
+# speaker: eg_tarek
+……それは、どの本にも書いていません
+# speaker: narrator
+ターレクは、スフィンクスの向こうの、何もない草地を指さした。
 # speaker: eg_tarek
 # term: eg_term_ptah
-カード十二番。メンフィスという名前は、この町の大神殿、プタハの神殿の名前から生まれました
-{ cond("tour eg_cairo_tour_dahshur by web"):
-    # speaker: narrator
-    手元のカードの十二番を見ると、最初の一語は Memphis ではなく、Egypt だった。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c164 # photo_caption: Memphis ではなく、Egypt
-    カードの文字が、こちらからも見えた。最初の一語は Memphis ではなく、Egypt だった。
-}
-# speaker: narrator
-{heroine_name}も見ていた。目が合うと、彼女は小さく首を振った。今は、言わないで、と。
+このあたりに、プタハという神さまの、大きな神殿がありました。職人の神さまです。石を彫る人、金属を打つ人、家を建てる人
 # speaker: eg_tarek
-……では、次へ。日が高くなる前に、ダハシュールへ参りましょう
+その神殿の名前が、ギリシアの言葉で「アイギュプトス」と書かれて、エジプトという国の名前になった、と考えられています
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+国の名前が、ここの神殿から……
+# speaker: eg_tarek
+プタハは、世界を作った神さまでもあります。作り方が、少し変わっています
+# speaker: eg_tarek
+まず、心臓で考えた。それから、舌で、言葉にした。……言ったものが、そのとおりに、できた
+# speaker: heroine
+考えて、言っただけで？
+# speaker: eg_tarek
+そう書いた石が、残っています。その石には、「虫に食われた古い巻物を見つけて、写しました」とも書いてある
+# speaker: eg_tarek
+でも、今の学者の多くは、古く見えるように、あとの時代に書いた文だろう、と言います
+# speaker: heroine
+# reaction: heroine,happy,music
+ふふっ。虫食いの巻物で、箔をつけたんだ
+# speaker: eg_tarek
+語り手は、みんな、少しは、やります
+# speaker: narrator
+ターレクは、携帯電話を出して、写真を一枚、こちらに向けた。指の先ほどの、青い小さなお守りだった。
+# speaker: eg_tarek
+メンフィスという名前は、昔の「メン・ネフェル」から来ています。「いつまでも、美しい」。……その「ネフェル」、よい、美しい、という字が、これです
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_dahshur_nefer_amulet
+細い棒の上に横木が一本。下に、ふくらんだ実のような形。
+# speaker: heroine
+# reaction: heroine,surprised,question
+楽器？　ギターみたい
+# speaker: eg_tarek
+昔の学者も、そう思いました。でも、今は、心臓と、気管だと考えられています
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_dahshur_nefer_amulet # exhibit_focus: 0.27 0.53 0.46 0.40
+下のふくらみが、心臓。上にのびる管が、のど。
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+心臓と、のど……。さっきのプタハさんと、同じ道具だ。考える所と、声の出る所
+# speaker: eg_tarek
+……それは、わたしも、気がつきませんでした
+# speaker: eg_tarek
+考えて、声に出す。それが、「よい」の字。……わたしの、勝手な読み方ですが
+# speaker: heroine
+# emotion: smile
+いい読み方だと思います。語り手の字だ
+# speaker: narrator
+車へ戻る道で、ターレクは数取器を見た。0002のまま、動いていない。
+# speaker: eg_tarek
+……メンフィスで、あくびが出なかった客は、初めてです
 -> END
 
-// 【ツアー】to_dahshur の語り（メンフィスからダハシュールへ）
+// 【ツアー】to_dahshur の語り（-1）：メンフィスからダハシュールへ。軍の土地だった砂の台地と、数取器の持ち主
 === eg_cairo_tour_dahshur_to_leg ===
 # scene
 # priority: -1
 # at: tour eg_cairo_tour_dahshur to_dahshur
+# person: eg_tarek
 # background: default_scene
 # speaker: narrator
-車がミト・ラヒーナの村を離れていく。振り返っても、昔の都らしいものは、何も見えなかった。
+村を抜けると、道の片側から、ふっと緑が消えた。西に、砂の台地が、低く長く続いている。
+# speaker: eg_tarek
+ダハシュールは、長いあいだ、軍の土地でした。旅行者が入れるようになったのは、一九九六年です
+# speaker: eg_tarek
+ですから、ギザやサッカラより、ずっと人が少ない
+# speaker: narrator
+{heroine_name}が、ダッシュボードの数取器を、前の席のすき間からのぞきこんだ。
 # speaker: heroine
-# emotion: neutral
-# voice: eg_cairo_tour_dahshur_to_leg_001
-都だったのに、残ってるもの、少なかったですね。神殿とか、王さまの宮殿とか
+これ、ずいぶん古そうですね。角が、すり減ってる
 # speaker: eg_tarek
-石が、引っ越したんです。都が寂れると、神殿も墓も、石切り場になった
+父のです
 # speaker: eg_tarek
-その石で、近くにフスタートの町が建った。のちには、カイロの町も
+父は、若いころ、ここの入口で、兵隊をしていました。この数取器で、通る車を数えていた
 # speaker: heroine
-# reaction: heroine,surprised,exclamation
-# voice: eg_cairo_tour_dahshur_to_leg_002
-じゃあ、カイロの街を歩いてたら、メンフィスを踏んでたかもしれないんだ
+# reaction: heroine,surprised,question
+一日に、何台くらい？
 # speaker: eg_tarek
-かもしれない、です
-# speaker: narrator
-# photo: eg_album_c166 # photo_caption: 緑が消えて、砂の台地
-やがて、道の片側から緑が消えた。西に、砂の台地が続いている。
-# speaker: eg_tarek
-カード二十番。ダハシュールは、長いあいだ軍の土地で、旅行者は入れませんでした。開いたのは、一九九六年です
-# speaker: eg_tarek
-ですから、ギザより、ずっと静かです
-# speaker: narrator
-それきり、ターレクは黙った。信号のない道なのに、彼は何度か、膝の上の束をめくり返していた。
-# speaker: narrator
-# photo: eg_album_c167 # photo_caption: 十二番のあたりで止まる指
-同じ所で、指が止まる。十二番のあたりだった。
-# speaker: narrator
-{heroine_name}が、こちらにだけ聞こえる声で言った。
+多い日で、七台
 # speaker: heroine
-# emotion: worried
-# voice: eg_cairo_tour_dahshur_to_leg_003
-……気づいたのかな、ターレクさん
--> END
-
-// 【ツアー】dahshur の後（+1）：見学を終えて車へ戻る道。言い間違いを、本人にだけ伝えるか
-=== eg_cairo_tour_dahshur_to_car ===
-# scene
-# at: tour eg_cairo_tour_dahshur dahshur
-# priority: +1
-# person: eg_tarek
-# background: eg_bg_cairo_dahshur
-# speaker: narrator
-# photo: eg_album_c168 # photo_caption: 振り返る赤いピラミッド
-車へ戻る道で、{heroine_name}は何度も北を振り返った。赤いピラミッドが、砂の向こうで低く光っている。
-# speaker: heroine
-# voice: eg_cairo_tour_dahshur_to_car_001
-あっちも、近くで見たかったな
+# reaction: heroine,surprised_big,sweat
+七台……
 # speaker: eg_tarek
-あのピラミッドを、土地の人は、コウモリのピラミッド、とも呼びます
+わたしは、ここが開いた年に、生まれました
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_tour_dahshur_to_car_002
-コウモリ……。中に住んでるのかな
+じゃあ、ターレクさんと、ダハシュールの観光は、同い年なんだ
 # speaker: eg_tarek
-……それは、カードにありません
-# speaker: narrator
-# photo: eg_album_c169 # photo_caption: 一人で束を見下ろす
-車の横まで来ると、ターレクは少し離れて、一人でカードの束を見下ろしていた。輪ゴムを外して、また掛けて。
+……そういう数え方は、したことがありませんでした
 # speaker: heroine
-# voice: eg_cairo_tour_dahshur_to_car_003
-……さっきの、メンフィスの名前のこと
+# emotion: teasing
+それで、お父さんが車を数えてたのが、どうして、あくびになったんですか？
+# speaker: eg_tarek
+その話は……
+# speaker: narrator
+ルームミラーの中で、ターレクは数取器を見た。0002。
+# speaker: eg_tarek
+次に、あくびが出たときに
 # speaker: heroine
-# emotion: worried
-# voice: eg_cairo_tour_dahshur_to_car_004
-言った方がいいのかな。でも、人前で言われたら、わたしならつらい
-* [「ターレクさんに、そっと伝えてくる」 # option: player_tells]
-    # set: eg_cairo_tarek_told_player
-    # speaker: narrator
-    ターレクのそばへ行き、カードの番号と、最初の一語のことだけを伝えた。
-    # speaker: eg_tarek
-    ……やっぱり。車の中で、気づいていました。言い出せなくて
-    # speaker: eg_tarek
-    ありがとうございます。お二人だけのときで、よかった
-    # speaker: heroine
-    # emotion: smile
-    # voice: eg_cairo_tour_dahshur_to_car_005
-    ありがとう。わたしも、どう言おうか考えてたところ
-* [「言うなら、君から言ってあげて」 # option: her_tells]
-    # set: eg_cairo_tarek_told_her
-    # speaker: narrator
-    彼女は一度うなずいて、ターレクのそばへ歩いていった。
-    # speaker: heroine
-    # voice: eg_cairo_tour_dahshur_to_car_006
-    ターレクさん。カードの十二番、最初の一語……Egypt、でしたよね
-    # speaker: eg_tarek
-    ……はい。車の中で、気づいていました。言い出せなくて
-    # speaker: heroine
-    # voice: eg_cairo_tour_dahshur_to_car_007
-    わたしも、よく読み間違えます。声に出すと、目が先に行っちゃうから
-    # speaker: eg_tarek
-    ……ありがとうございます
-    # speaker: narrator
-    # photo: eg_album_c171 # photo_caption: 少し得意で、少し照れて
-    戻ってきた彼女は、少しだけ得意そうで、少しだけ照れていた。
-* [「言わないでおこう。たぶん、もう気づいてる」 # option: let_him]
-    # speaker: heroine
-    # voice: eg_cairo_tour_dahshur_to_car_008
-    ……うん。そうかもしれない。さっき、「それでも」って言いかけてたし
-    # speaker: heroine
-    # voice: eg_cairo_tour_dahshur_to_car_009
-    自分で気づいたなら、自分で言いたいよね
-- -> END
-
-// 【ツアー】back の語り（ダハシュールから宿へ）。ターレクは、どの道でも自分の口で言い直す
-=== eg_cairo_tour_dahshur_back_leg ===
-# scene
-# priority: -2
-# at: tour eg_cairo_tour_dahshur back
-# background: default_scene
-# ambience: eg_amb_taxi_traffic
+# reaction: heroine,exasperated,sweat
+ずるい。……あくび、出そうとすると、出ないのに
 # speaker: narrator
-帰りの道で、ターレクは信号のたびに、ルームミラーの中のこちらを見た。三つ目の信号で、口を開いた。
-# speaker: eg_tarek
-お二人に、訂正があります。カード十二番です
-# speaker: eg_tarek
-メンフィスで、わたしは、メンフィスの名はプタハの神殿から、と言いました。間違いです
-# speaker: eg_tarek
-神殿の名から生まれたのは、エジプトという、国の名前のほうです。そう考えられています
-# speaker: eg_tarek
-メンフィスの名は、ペピ1世という王の、ピラミッドの名から。メン・ネフェル。……永く、美しい、という意味です
-{
-- cond("flag eg_cairo_tarek_told_her"):
-    # speaker: heroine
-    # emotion: smile
-    # voice: eg_cairo_tour_dahshur_back_leg_001
-    言い直さなくても、よかったのに
-    # speaker: eg_tarek
-    言われたから、ではありません。カードを書いたのも、わたしなので
-- cond("flag eg_cairo_tarek_told_player"):
-    # speaker: eg_tarek
-    教えていただいたので。……でも、今度は、カードを見ないで言いたかった
-    # speaker: heroine
-    # emotion: smile
-    # voice: eg_cairo_tour_dahshur_back_leg_002
-    今の、ちゃんと話す声でした
-- else:
-    # speaker: heroine
-    # reaction: heroine,surprised
-    # voice: eg_cairo_tour_dahshur_back_leg_003
-    ……自分で、気づいてたんですね
-    # speaker: eg_tarek
-    気づいたのは、ダハシュールへ向かう車の中です。言えたのは、今です。遅いガイドです
-    # speaker: heroine
-    # voice: eg_cairo_tour_dahshur_back_leg_004
-    遅くないです。わたしたち、まだ車の中にいるもん
-}
-# speaker: narrator
-# photo: eg_album_c172 # photo_caption: ダッシュボードに伏せた一枚
-ターレクは前を向いたまま、少しだけ笑った。それから、膝の上の束から一枚を抜いて、ダッシュボードに伏せた。
+彼女は口を開けてみて、すぐに閉じた。窓の向こうで、台地の上に、角の折れたような三角が見えてきた。
 -> END
 
-// 【ツアー】back の車の中の交流（語りの後、着く前）
+// 【ツアー】back の車の中（-1）：ダハシュールから宿へ。ターレクの話（父のあくび）と、本当のあくび
+// 最後の選択は、関係の値を1つずつ別の軸に（正解は1つにしない）。
 === eg_cairo_tour_dahshur_back_car ===
 # scene
-# title: 星はいくつ
+# title: あくびの数
 # at: tour eg_cairo_tour_dahshur back
 # priority: -1
 # person: eg_tarek
-# sources: none
 # background: default_scene
 # speaker: narrator
-# photo: eg_album_c173 # photo_caption: How was my tour?
-宿が近づくと、ターレクはカードの束を、助手席に置いた。
+帰りの車の窓に、西日が斜めに差しこんでいた。砂の台地が、後ろへ遠ざかっていく。
+# speaker: narrator
+しばらく、誰も話さなかった。ターレクの指が、ハンドルの上で、落ちつかずに動いている。
+# speaker: heroine
+ターレクさん。……もう一つ、話をお願いしてもいいですか
 # speaker: eg_tarek
-最後に一つだけ、英語で聞いてもいいですか。社長に、必ず聞けと言われています
+あくびが、まだ……
+# speaker: heroine
+# emotion: smile
+あくびの、前払いです
 # speaker: eg_tarek
-How was my tour?
-* [自分の間違いを、自分で直した。そこを覚えていると思う。 # option: fixed_it]
+では、四つ目の話を。今度は、クフ王の時代の、本物の魔術師が……
+# speaker: heroine
+ううん。王さまの話じゃなくて
+# speaker: heroine
+# emotion: teasing
+ターレクさんの話がいいです。代わりの話より、ターレクさんのがいい
+# speaker: narrator
+ルームミラーの中で、ターレクが、少し目を見開いた。それから、短く笑った。
+# speaker: eg_tarek
+……漕ぎ手と、同じことを言いますね
+# speaker: eg_tarek
+父の話です。父は十九で、ダハシュールの入口の番になりました。車が、一日に七台。残りの時間は、ずっと、砂とピラミッドを見ていた
+# speaker: eg_tarek
+あんまり退屈なので、父は、自分のあくびを、この数取器で数えはじめました
+# speaker: heroine
+# reaction: heroine,surprised_big,interrobang
+自分のを？
+# speaker: eg_tarek
+いちばん多い日で、百十二回
+# speaker: heroine
+# reaction: heroine,happy,music
+ひゃく……っ
+# speaker: eg_tarek
+ダハシュールが開いた年に、父は兵隊を辞めて、運転手になりました。ここへ旅行者を乗せてくる、運転手に
+# speaker: eg_tarek
+父の決まりは、一つだけです。「お客さんに、あくびをさせるな。あくびは、わたしが一生分した」
+# speaker: heroine
+# emotion: smile
+それで、話を一つ
+# speaker: eg_tarek
+はい。わたしが一人で車に乗った日に、この数取器をもらいました。0000にして
+# speaker: narrator
+{heroine_name}は、くすくす笑った。笑いながら、目じりをこすった。
+# speaker: heroine
+いいお父さん……。百十二回のあくびが、ちゃんと、仕事になったんだ
+# speaker: narrator
+そう言った口の形が、そのまま、ゆっくり大きくなった。
+# speaker: heroine
+# emotion: shy
+ふ……ぁ
+# speaker: narrator
+本当のあくびだった。ターレクの手が、数取器の方へ動いて、止まった。
+# speaker: heroine
+# reaction: heroine,shy,sweat
+……今の、数えていいですよ。……ちゃんと、楽しかったので……
+# speaker: narrator
+言い終わらないうちに、彼女の頭が、こちらの肩に、こつん、とのった。
+# speaker: narrator
+すぐに、静かな寝息が聞こえてきた。
+# speaker: eg_tarek
+……父が、言っていました
+# speaker: eg_tarek
+退屈した客は、あくびをして、窓の外を見る。安心した客は、あくびをして、眠る
+# speaker: narrator
+ターレクは数取器に触れないまま、ラジオの音を、いちばん小さくした。
+* [肩を動かさずに、じっとしている # option: stay_still]
+    # rel: affection +1
+    # speaker: narrator
+    車が揺れるたびに、肩の上の重さが、少しだけずれて、また戻った。窓の外の光が、だんだん橙色になっていく。
     # speaker: eg_tarek
-    ……間違えたところを、覚えられるんですか
-    # speaker: heroine
-    # emotion: smile
-    # voice: eg_cairo_tour_dahshur_back_car_001
-    間違えたところと、直したところ。二つで一組です
-* [正直に言うと？　カードは少なめで、あなたの話をもっと。 # option: fewer_cards]
+    ……いい乗せ方です。わたしより、うまい
+* [窓の日よけを下ろして、彼女の顔に西日が当たらないようにする # option: shade]
+    # rel: trust +1
+    # speaker: narrator
+    日よけを下ろすと、彼女の顔から、まぶしい筋が消えた。眉のあいだが、ふっとゆるむ。
     # speaker: eg_tarek
-    カードにないことを話すと、また間違えるかもしれません
-    # speaker: heroine
-    # reaction: heroine,smile,music
-    # voice: eg_cairo_tour_dahshur_back_car_002
-    間違えたら、また直せばいいと思う。今日みたいに
-* [星を五つ、つけます。 # option: five_stars]
+    ……父も、よく、そうしていました。眠った客の、窓に
+* [「少しだけ、ゆっくり走ってもらえますか」と小声で頼む # option: slow_down]
+    # rel: spark +1
     # speaker: eg_tarek
-    ……まだ、つけないでください。宿に着くまでが、ツアーです
-    # speaker: heroine
-    # emotion: teasing
-    # voice: eg_cairo_tour_dahshur_back_car_003
-    ふふ。じゃあ、降りてから考えます
+    ……分かりました。今日は、道が、少し混んでいることにします
+    # speaker: narrator
+    車の速度が、目に見えて落ちた。後ろの車に、一台、追い越された。
 -
 # speaker: narrator
-# photo: eg_album_c174 # photo_caption: 星を聞かずに
-宿の前で車を降りると、ターレクは深く頭を下げた。評価の星がいくつになるのか、彼は聞かないまま帰っていった。
+ナイルの近くまで来ると、また緑が戻ってきた。肩の上で、彼女は、まだ眠っていた。
+-> END
+
+// 【ツアー】back の後（+1）：宿の前。数取器の数と、彼女の判定。四つ目の話は、次の客に
+=== eg_cairo_tour_dahshur_back_hotel ===
+# scene
+# at: tour eg_cairo_tour_dahshur back
+# priority: +1
+# person: eg_tarek
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+車が止まる、小さな揺れで、{heroine_name}が目を開けた。
 # speaker: heroine
-# voice: eg_cairo_tour_dahshur_back_car_004
-次のツアーまでに、カード、何枚に減らすかな
+# reaction: heroine,surprised,question
+……あれ。ここ、宿……？
+# speaker: narrator
+彼女は、自分の頭がどこにのっていたかに気づいて、ぱっと体を起こした。
+# speaker: heroine
+# reaction: heroine,shy_deep,blush
+ご、ごめんね。肩、重かったよね。……ずっと？
+# speaker: narrator
+返事を待たずに、彼女は前の席へ身をのり出して、話をそらした。
+# speaker: heroine
+# emotion: shy
+ターレクさん、結果は？
+# speaker: narrator
+ターレクは、数取器をこちらに向けた。0002。
+# speaker: eg_tarek
+二回。……今までで、いちばん少ない
+# speaker: heroine
+# emotion: teasing
+でも、一回目は、わたしのわざとです。わざとのあくびは、あくびじゃないです
+# speaker: heroine
+二回目は、それがうつっただけ。うつったあくびも、あくびじゃないです
+# speaker: eg_tarek
+……車の中の、最後のは
+# speaker: heroine
+# reaction: heroine,shy,sweat
+あれは……寝る前の、あいさつ
+# speaker: heroine
+# emotion: happy
+だから、今日は、ゼロ
+# speaker: narrator
+ターレクは、しばらく数取器を見ていた。それから、親指で、横のつまみを回した。数字が、0000に戻った。
+# speaker: eg_tarek
+……ゼロ。父に、言ってもいいですか
+# speaker: heroine
+# emotion: smile
+はい。お客さんの判定です、って
+# speaker: narrator
+降りるとき、ターレクは、窓から身をのり出した。
+# speaker: eg_tarek
+四つ目の話は、パンを五百個食べる、百十歳の魔術師の話です
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+えっ、五百個……！　それ、今——
+# speaker: eg_tarek
+次のお客さまの分に、取っておきます。……あくびが出たら、話します
+# speaker: narrator
+白い車は、角を曲がって見えなくなった。{heroine_name}は、まだ車の消えた方を見ていた。
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+五百個……。気になって、今夜、眠れないかも
+# speaker: heroine
+# emotion: teasing
+……さっき、あんなに寝たのにね
 -> END
