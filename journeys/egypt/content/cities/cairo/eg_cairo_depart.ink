@@ -388,40 +388,22 @@ title: 映画『カイロ駅』
 description: 1958年、ユーセフ・シャヒーン監督のエジプト映画。カイロの駅で新聞を売る青年の話で、アラビア語の題は『バーブ・アル＝ハディード（鉄の門）』。
 :::
 
-// 【出発・初めて（2）ホーム】時点の推理クイズB「駅を見捨てた王」（拡張の設計 2.1）。題：王の足もとの新聞売り。
-// 4回目の書き直し（2026-11-30）：インド編の元放送係ドゥベイ（gt_delhi_lodhi_garden.ink。元鉄道員が二人のために昔の仕事を一度だけする）と
-//   重ならないよう、ムスタファを、子どものころからラムセス駅前の広場で新聞を売ってきた人にした【仮定】。今も現役で、夜行が新しい駅へ移ったので、
-//   売り場ごとこのホームへ移ってきた（だから「王も夜行も駅を見捨てた」が彼の商売の恨みになる）。映画『カイロ駅』の主人公も駅の新聞売り
-//   （Wikipedia「Cairo Station」）で、第3問と響く。映画の筋はまねず、「駅で新聞を売る青年の話」という事実だけに触れる。
-// - 誤解：手帳とペンの彼女を、十一年手紙を出し続けた新聞社の記者だと思い込む。解けない理由は可笑しく一つ：否定するほど本物らしくなる
-//   （「記者さんは、みなさん最初にそうおっしゃる」）。最後に本当のことを言いかけると、彼の夕刊の売り声と笛にかき消される。
-// - 見せ場（「今の、すごく駅でした」）：彼の今の商売のまま。動きだした列車の窓へ、夕刊を一部、投げこむ。彼女が受け止める。
-//   この場面は乗る前のホームで終え、投げこむ所は寝台の場面の発車の後（eg_cairo_depart_first の cond）に置く（2026-12-07。発車を一度にするため）。
-//   ムスタファの締めの言葉は、彼の売り場の話にする（「なくなっていない、場所が変わっただけ」は本筋の結末の言い方なので使わない）。
-//   結末は帳面に書き足す形にしない。読めないアラビア語の夕刊を抱えて南へ発つ。王の記事は載っていない（誤解は解けないまま）。
-// - 前の稿の「お元気そうでしたか」（GEM の後の一言）を戻した。
-// - 品物 eg_cairo_ticket_stub は、ID を変えずに中身を「ムスタファの夕刊」にした（encounters/catalog.json。ID は前の筋の名残）。
-// 時点のクイズの場面（docs/17 段階2c-1 で # scene: battle から場面にした。相手は # person: eg_mustafa、推理の資料は scenes/catalog.json）：
-// # at: depart cairo・# priority: -2。地図の出来事には書かない。
-// 行き来の都市なので、カイロのフィナーレより前の出発で流れる（2026-11-30 のメインの会話の決定。探索テストで確かめた：U2.md）。
-// # repeat: を書かないので一度きり。# when: not seen eg_cairo_depart_first は、宿の場面と同じく前の版の保存のため（新しい旅では必ず真）。
-// 頭の # on_done: item は、場面を終えたときに1回当たる。会話の選択肢の札（look_at_her の trust）も1回。
-// 観光地 cairo_ramses_station は地図の出来事を持たない記録（案内・観察・クイズなし）。ケース資料4枚はその観光地の手がかり。
-// - 推理の一段：正しい資料（eg_clue_cairo_ramses_moved_to_protect）は「引っ越しの記録」で、何が像を傷めていたか（第2問の答え）は書いていない。
-//   2006年に仮の置き場へ移り、そこで修復を受け、2018年に博物館の大広間へ——の年を比べて、「客寄せの看板を、十二年も仮の置き場に置くか」で主張が崩れる。
-// - 「知っていたのです」「置いていかれた」の反転はしない。気持ちが変わるのは、運ぶ数週間前に王の写しが同じ道を先に運ばれた
-//   （Wikipedia「Statue of Ramesses II」）のを、彼が自分の思い出と重ねた所。
-// - 彼女は「ずっと」に「いつから、ですか」と聞く側に立つ（記者の口調を借りて）。言い負かさない。
-// 事実（区分は【事実】：出典は、クイズの欄の問題の cairo.data.json の sources と tourism/catalog.json の手がかり）：
+// 【出発・初めて（2）ホーム】時点の推理クイズB「駅を見捨てた王」（拡張の設計 2.1）。
+// 2026-12-14 に一から書き直した（前の稿の「記者だと思いこまれる」「手紙を出して十一年、返事は一度もなかった」はやめた。REDESIGN_20261213.md 2-5 の駅の新聞売り）。
+// 芯：ムスタファ（架空。69歳。子どものころからラムセス駅前の王の足もとで新聞を売ってきた）は、売り声の見出しを、毎晩、自分で付ける。
+//   今夜の見出しは「王、駅を見捨てる！」。新聞のどこにも、その記事はない（「新聞の見出しは記者が書く。売り声の見出しは、新聞売りが書く」）。
+//   彼女がその見出しの裏を取る（推理クイズB）。崩れたあと、二人で新しい見出しを考え、最後にムスタファが、ホームじゅうに新しい見出しを叫ぶ（ほほえましい落ち）。
+// 王の写しが、運ぶ数週間前に同じ道を先に運ばれた（Wikipedia「Statue of Ramesses II」）のを、彼は「すり替えだ」と思い、売り声にして三日売った（【仮定】の思い出）。
+// 推理の資料と正解、3つのクイズの ID と答え、品物 eg_cairo_ticket_stub（窓に飛びこむ夕刊。投げこむ所は eg_cairo_depart_first の発車の後）は変えていない。
+// 事実（区分は【事実】：出典は、クイズの欄の問題の cairo.data.json の sources と、観光地 cairo_ramses_station の手がかり）：
 // 像は1820年にミト・ラヒーナで6つに割れて見つかり、1955年にナセルがカイロの中央駅前のバーブ・アル＝ハディード広場へ移し、広場はラムセス広場に。
 // 2006年、汚染と車・地下鉄の揺れから守るためギザの台地の仮の置き場へ（8月25日、立てたまま一塊で、10時間。数週間前に写しが同じ道を運ばれた）。
-// 仮の置き場で修復を受け、2018年に400m先の大エジプト博物館の入口の大広間へ（Wikipedia「Statue of Ramesses II」、2026-11-30 に開いた）。
-// 映画『カイロ駅』（1958、シャヒーン監督）のアラビア語の題は「バーブ・アル＝ハディード（鉄の門）」。駅で新聞を売る青年の話（Wikipedia「Cairo Station」）。
+// 仮の置き場で修復を受け、2018年に400m先の大エジプト博物館の入口の大広間へ。映画『カイロ駅』（1958、シャヒーン監督）のアラビア語の題は「バーブ・アル＝ハディード（鉄の門）」で、駅で新聞を売る青年の話。
 // 寝台はもうラムセス駅から出ず、ラムセス駅に寝台の切符の窓口がある（Seat61）。
 // 言い切らないこと：駅の名がラムセス広場から来た、映画の題が広場から取られた（どちらも出典にない。「同じ名前」までにする）、
 // 寝台がラムセス駅から出なくなった年、新しい駅ができた年、像の発見者の名、夜行の時刻、仮の置き場で像が見られたかどうか、新聞の名。
-// ムスタファは架空（69歳。1955年は「生まれる二年前」）。新聞売り・手紙・記者の誤解・写しを見た思い出は【仮定】。
-// ミニゲーム「一緒に言う」（say_together）は置かない（インド編の駅の放送の言葉のまま決まっているため）。
+// 時点のクイズの場面：# at: depart cairo・# priority: -2。地図の出来事には書かない。# repeat: を書かないので一度きり。
+// 会話の選択肢の札（hl_her の trust）は1回。
 === eg_cairo_special_b_ramses_station ===
 # scene
 # title: 駅を見捨てた王
@@ -438,113 +420,79 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
     # speaker: narrator
     ハーゼムとラシードは、少し先の柱のそばで、何か言い合っていた。寝台の値段がどうとか、聞こえてくる。
 }
-# speaker: narrator
-柱のそばに、新聞の束を小脇に抱えた老人が立っていた。
-# speaker: narrator
-# photo: eg_album_c491 # photo_caption: 旗のように開いた一部
-束は紐でくくってあり、いちばん上の一部だけが、旗のように半分開いている。
 # speaker: eg_mustafa
 # unnamed
-夕刊、夕刊……
+夕刊！　夕刊！　王、駅を見捨てる！　夕刊！
 # speaker: narrator
-売り声は、途中で止まった。老人の目が、こちらに来たまま動かない。
-# speaker: narrator
-正確には、手帳とペンを持った{heroine_name}と、携帯を構えたこちらを、交互に見ていた。
-# speaker: eg_mustafa
-# unnamed
-おお……。新聞社の方ですな。ようやく
+新聞の束を小脇に抱えた老人が、窓から窓へ歩きながら、よく通る声を張りあげていた。
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: eg_cairo_special_b_egyptian_museum_008
-え？
+王さま？　……王さまが、駅を？
+# speaker: narrator
+彼女は財布を出して、一部買った。開いてみる。アラビア語の見出しが、右から左へ並んでいる。もちろん、一字も読めない。
+# speaker: heroine
+あの……王さまの記事、どこですか。写真だけでも
 # speaker: eg_mustafa
 # unnamed
-手紙を出して、十一年です。毎年、春に一通。わたくしが売っている、この新聞に
+載っておりません
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+……え？
 # speaker: eg_mustafa
 # unnamed
-お返事は一度もなかったが、こうして来てくださった
-* [「記者じゃありません」と言う # option: not_reporters]
+新聞の見出しは、記者が書く。売り声の見出しは、新聞売りが書く。五十年、わたくしは、毎晩、自分で付けております
+# speaker: eg_mustafa
+# unnamed
+今夜の見出しは、それです。王、駅を見捨てる
+* [「その見出し、本当ですか」 # option: ask_true]
     # speaker: eg_mustafa
     # unnamed
-    ええ、ええ。記者さんは、みなさん最初にそうおっしゃる。取材だと言うと、人が構えますからな
-    # speaker: eg_mustafa
-    # unnamed
-    わたくしは、構いません。さあ
-* [携帯を、そっと下ろす # option: lower_phone]
-    # speaker: eg_mustafa
-    # unnamed
-    いえ、どうぞ、撮ってください。……少々お待ちを
+    本当でなければ、五十年も叫びません。……いや、五十年は叫んでおりませんが
+* [黙って、もう一部買う # option: buy_one]
     # speaker: narrator
-    # photo: eg_album_c493 # photo_caption: 撮られる前の身だしなみ
-    老人は新聞の束を足もとに置き、髪を手でなでつけ、いちばん上の一部の折り目を、指でまっすぐにした。
+    小銭を差し出すと、老人は一部を、手首だけでぱたんと二つに折って渡した。
+    # speaker: eg_mustafa
+    # unnamed
+    見出しを信じたお客は、二部買う。……ありがたいことです
 * [隣の顔を見る # option: look_first]
     # speaker: narrator
-    # photo: eg_album_c494 # photo_caption: 困った顔で、目だけ笑う
-    {heroine_name}も、こちらを見ていた。困った顔で、それから、少しだけ目が笑った。
+    彼女も、こちらを見ていた。新聞を胸に抱えて、目がもう、続きを聞きたがっていた。
 -
-# speaker: heroine
-# reaction: heroine,exasperated,sweat
-# voice: eg_cairo_special_b_ramses_station_001
-あの、わたしたち、本当に、本当に記者じゃ……
-# speaker: eg_mustafa
-# unnamed
-二度おっしゃった。いよいよ、本物だ
-# speaker: narrator
-# photo: eg_album_c495 # photo_caption: ペンの先をなめるまね
-{heroine_name}は口を閉じ、手帳を見下ろし、ペンの先を、ちょっとなめるまねをした。
-# speaker: heroine
-# emotion: serious
-# voice: eg_cairo_special_b_ramses_station_002
-……では、少しだけ、お話を聞かせてください
 # speaker: eg_mustafa
 # introduce: eg_mustafa
-喜んで。ムスタファと申します。子どものころから、ラムセス駅の前の広場で、新聞を売っておりました。王の、足もとで
+ムスタファと申します。子どものころから、ラムセス駅の前の広場で、新聞を売っておりました。王の、足もとで
 # speaker: heroine
-# voice: eg_cairo_special_b_ramses_station_003
-王さまの、足もとで……。と、書いておきます
+# emotion: surprised
+王さまの、足もとで？
 # speaker: eg_mustafa
-ええ。南へ行く寝台は、昔は毎晩、あの駅から出ていた。発つ前の窓に、夕刊を投げこむのが、わたくしの商売で
+ええ。広場には、石の大きな王が立っていた。南へ行く寝台は、毎晩、あの駅から出た。発つ前の窓に夕刊を投げこむのが、わたくしの商売で
 # speaker: eg_mustafa
-夜行がこちらの新しい……建物へ移ったので、わたくしも、束を抱えてついてきた
+ところが、王が先に、広場からいなくなった。それから夜行も、この新しい……建物から出るようになった
 # speaker: eg_mustafa
-まあ、今だけの話だと、わたくしは思っておりますがね
-# speaker: eg_mustafa
-王がいて、夜行が出て、わたくしが夕刊を売る。ずっと、そうだった。ずっと、そうであるはずだった
+わたくしは、束を抱えて、夜行のほうについてきた。王には、ついていけませんでしたからな
 { cond("done eg_cairo_main_gem_battle"):
-    # speaker: narrator
-    {heroine_name}が、はっと顔を上げた。大エジプト博物館の入口で、首が痛くなるほど見上げた石の王。
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
-    # voice: eg_cairo_special_b_ramses_station_004
-    それって、博物館の入口の……。わたし、会いました。大広間で——
-    # speaker: narrator
-    # photo: eg_album_c496 # photo_caption: 「……し、取材で」
-    言いかけて、{heroine_name}は手帳で口もとを隠した。
-    # speaker: heroine
-    # reaction: heroine,exasperated,sweat
-    # voice: eg_cairo_special_b_ramses_station_005
-    ……し、取材で
+    その王さまなら、わたし、会いました。大エジプト博物館の、入口の大広間で
     # speaker: eg_mustafa
-    お会いになりましたか。……お元気そうでしたか
+    ……向こうで、ちゃんと立っていましたか
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_special_b_ramses_station_006
-    はい。首が痛くなるくらい、大きかったです
+    はい。首が痛くなるくらい、まっすぐに
+    # speaker: eg_mustafa
+    そうですか。……まっすぐに、ね
 }
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_special_b_ramses_station_007
-あの……その「ずっと」って、いつから、ですか
+でも、見出しにするなら……いつ来て、いつ行ったのか、ですよね。王さまは、いつから広場にいたんですか
 # speaker: narrator
-ムスタファは少し驚いたように彼女を見て、それから、新聞の束を抱え直した。
+ムスタファは、おや、という顔で彼女を見た。それから、新聞の束を抱え直した。
 # speaker: eg_mustafa
-いい質問だ。記者さんは、そうでなくては。新聞売りも、「いつ」と聞かれると、うれしくなるものでして
-# speaker: eg_mustafa
-日付は、毎日、いちばん上に刷ってありますから
+いいところを突く。新聞売りも、「いつ」と聞かれると、うれしくなるものでして。日付は、毎日、いちばん上に刷ってありますから
 
 ::: quiz eg_cairo_ramses_station_square_name
 difficulty: easy
-question: 「いつから、ですか」と彼女が聞きます。1955年、ラムセス2世の巨大な像が、カイロの中央駅の前の広場に据えられました。そのあと、広場はどうなったでしょう？
+question: 「見出しの前に、いつのことか、ですよね」と、彼女が手帳を開きます。1955年、ラムセス2世の巨大な像が、カイロの中央駅の前の広場に据えられました。そのあと、広場はどうなったでしょう？
 answer: 像を運ばせた首相、ナセルにちなんで名づけられた。
 answer: 「ラムセス広場」と名を変えた。それまでは、バーブ・アル＝ハディード広場と呼ばれていた。
 answer: 人が王の周りをぐるりと歩けるよう、車が入れなくなった。
@@ -565,17 +513,13 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 # speaker: eg_mustafa
 1955年。……わたくしが生まれる、二年前か
 # speaker: narrator
-# photo: eg_album_c497 # photo_caption: 数えた指を、ゆっくり握る
 ムスタファは指を折って数え、その指を、ゆっくり握った。
 # speaker: eg_mustafa
-ずっと、ではなかったのですな。王は、わたくしより、ほんの少し先に来ただけだ
-# speaker: eg_mustafa
-それでも、五十年あまり、あの広場の王だった。そこで、記者さんに書いていただきたいのは、ここからです
+わたくしより、ほんの少し先に来ただけの王だ。……それでも、五十年あまり、あの広場の王だった。だから、見出しは、ここからです
 -> eg_cairo_special_b_ramses_station_claim ->
 # speaker: heroine
-# emotion: worried
-# voice: eg_cairo_special_b_ramses_station_008
-客寄せ、ですか……。記者は、裏を取らないと
+# emotion: teasing
+客寄せ、ですか……。見出しにするなら、裏を取らないと。わたし、取ります
 - (stop)
 -> reasoning ->
 { reasoning_action == "press":
@@ -585,25 +529,22 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 { evidence_result == "failure":
     # background: eg_bg_cairo_station
     # speaker: eg_mustafa
-    その紙で、王が客寄せに連れて行かれたのではない、と言えますか
+    その紙で、王が客寄せに連れて行かれたのではない、と言えますか。わたくしの見出しは、まだ生きておりますぞ
     # speaker: heroine
     # emotion: worried
-    # voice: eg_cairo_special_b_ramses_station_009
     これじゃ、裏にならない。……王さまが、いつ、どこへ動いたかの紙
     -> stop
 }
 # background: eg_bg_cairo_station
 # speaker: narrator
-# photo: eg_album_c498 # photo_caption: 2006年と2018年の間で止まる指
 ムスタファは紙を、朝刊の日付を確かめるときの癖らしく、指で一行ずつなぞった。
 # speaker: narrator
 2006年。2018年。指が、その間で止まった。
 # speaker: eg_mustafa
 十二年……
 # speaker: eg_mustafa
-看板を、十二年も仮の置き場に？　客を呼びたいなら、着いた次の日には、入口に立てるものです。わたくしなら、そうする。一面に
+看板を、十二年も仮の置き場に？　客を呼びたいなら、着いた次の日には入口に立てるものです。わたくしなら、そうする。一面に
 # speaker: heroine
-# voice: eg_cairo_special_b_ramses_station_010
 置き場で、手当てを受けてたみたいです。直してから、運んだって
 # speaker: eg_mustafa
 手当て。……では、王は、どこか悪かったのか。あの広場で
@@ -631,34 +572,28 @@ wrong: 像を傷めていたのは、噴水の水でも放送の声でもなく�
 # speaker: eg_mustafa
 三千年も残ってきた王が、駅の前の五十年で、傷みはじめていた。わたくしの売る紙が黄ばむより、ずっと遅く、ずっと確かに
 # speaker: narrator
-ムスタファは、ふいに顔を上げた。
+ムスタファは、ふいに顔を上げた。それから、少しばつが悪そうに、口ひげをなでた。
 # speaker: eg_mustafa
 ……あの年。王が運ばれる何週間か前の晩、王とそっくりの大きな像が、王の通るはずの道を、ゆっくり運ばれていったのです
 # speaker: eg_mustafa
-わたくしは、てっきり、王がすり替えられるのだと思った
-# speaker: eg_mustafa
-翌朝の一面を、売る前に全部めくって探しましたよ。どこにも載っていなかった
+わたくしは、てっきり、王がすり替えられるのだと思った。それで、売り声にした。「王、すり替えられる！」
 # speaker: heroine
-# reaction: heroine,surprised,question
-# voice: eg_cairo_special_b_ramses_station_011
-それ……写しを先に走らせて、道を確かめたんじゃ
+# reaction: heroine,surprised_big,exclamation
+叫んだんですか！？
+# speaker: eg_mustafa
+三日、よく売れました
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+ふふっ……！　でも、それ……写しを先に走らせて、道を確かめたんじゃ
 # speaker: eg_mustafa
 写し。……偽物を先に走らせて、本物の通る道を確かめた
 # speaker: eg_mustafa
-看板に、そこまでする人は、おりませんな
+看板に、そこまでする人は、おりませんな。……今夜の見出しは、取り消しだ
 # speaker: eg_mustafa
-# photo: eg_album_c499 # photo_caption: 見出しは『王、避難す』
-記者さん。記事にするなら、見出しは『王、避難す』で。『見捨てる』は、取り消しだ
-# speaker: heroine
-# reaction: heroine,exasperated,sweat
-# voice: eg_cairo_special_b_ramses_station_012
-……ひ、避難す
-# speaker: eg_mustafa
-それから、もう一つ。鉄の門、と言いましたな。……記者さんなら、あの名前を、ほかでもご存じでしょう
+それから、もう一つ。鉄の門、と言いましたな。あの名前は、ほかにも残っておりますよ。……お分かりかな
 # speaker: heroine
 # reaction: heroine,surprised,sweat
-# voice: eg_cairo_special_b_ramses_station_013
-えっ。え、ええ。もちろん……
+え、ええと……
 
 ::: quiz eg_cairo_ramses_station_iron_gate
 difficulty: medium
@@ -675,100 +610,73 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # background: eg_bg_cairo_station
 { quiz_correct:
     # speaker: eg_mustafa
-    さすが、記者さんだ。広場の、昔の名前。映画ができたころには、広場はもうラムセス広場でしたがね
+    そう。広場の、昔の名前。映画ができたころには、広場はもうラムセス広場でしたがね
 - else:
     # speaker: eg_mustafa
-    ……記者さんにしては、映画をご覧にならない。広場の、昔の名前ですよ。映画ができたころには、もうラムセス広場でしたがね
-    # speaker: heroine
-    # reaction: heroine,exasperated,sweat
-    # voice: eg_cairo_special_b_ramses_station_014
-    え、映画担当じゃ、ないので……
+    広場の、昔の名前ですよ。映画ができたころには、もうラムセス広場でしたがね
 }
 # speaker: eg_mustafa
 わたくしが一つのときの映画です。駅で新聞を売る若者の話でね。若いころ、休みの日に何度も見ました
 # speaker: eg_mustafa
-ほかの客は筋を見る。わたくしは、新聞の束の持ち方ばかり見ていた。……あれは、持ち方が違う
+ほかの客は筋を見る。わたくしは、売り声ばかり聞いていた。……あれは、声の張り方が違う。腹から出ていない
+# speaker: heroine
+# reaction: heroine,teasing,music
+そこなんだ……
 {
 - quiz_score == 3:
     # speaker: eg_mustafa
-    三つとも。記者さんというのは、大したものだ。わたくしの手紙より、よく調べておられる
+    三つとも。……あなたに見出しを書いてもらえば、わたくしは、もう五十年売れる
 - quiz_score == 2:
     # speaker: eg_mustafa
-    二つ。記者さんにしては……いえ、十分です。新聞は、毎日出るものですから
+    二つ。十分です。新聞は、毎日出るものですから。間違いは、明日の一面で直せばいい
 - else:
     # speaker: eg_mustafa
-    記者さんも、駅のことは、あまりご存じない。……まあ、それでこそ、取材においでになる甲斐がある
+    駅のことは、あまりご存じない。……それでも、裏を取りに来た。それが、いちばん大事なところです
 }
-# speaker: heroine
-# emotion: smile
-# voice: eg_cairo_special_b_ramses_station_015
-王さまは、守ってもらえたんですね。……それなら、よかった
 # speaker: eg_mustafa
-ええ。王は博物館へ、夜行はこちらへ。昔の名前は、映画の題の中に
-# speaker: eg_mustafa
-わたくしも、束を抱えて、ここまで引っ越してきた
-# speaker: eg_mustafa
-……売る場所が変わっても、売り声は変えません。これは、わたくしの言葉として書いてください
-# speaker: eg_mustafa
-それから、記者さんのお名前を。記事の下に載る、お名前を
-# speaker: heroine
-# reaction: heroine,surprised_big,exclamation
-# voice: eg_cairo_special_b_ramses_station_016
-な、名前……！　えっと、その……と、匿名で
-# speaker: eg_mustafa
-なるほど。記者さんは、名乗らないものだ。……ますます本物らしい
+さて。取り消した見出しの、かわりがいる。今夜の夕刊が、まだこんなに残っておりますのでな
 # speaker: narrator
-# photo: eg_album_c500 # photo_caption: 手帳で顔の半分、赤い耳
-{heroine_name}は、手帳で顔の半分を隠した。耳が赤い。
-# speaker: heroine
-# reaction: heroine,shy,sweat
-# voice: eg_cairo_special_b_ramses_station_017
-……どんどん、本物にされていく
-* [「新しい駅は、どうですか」 # option: ask_new_station]
+ムスタファは束を叩いて、二人の顔を見比べた。彼女は、もう手帳を開いて、ペンを構えている。
+* [「王、避難す」 # option: hl_refuge]
     # speaker: eg_mustafa
-    床が光りすぎる。新聞を置くと、すべる。……それから、ベンチが座りやすい
+    避難す。……硬いが、いい。一面の字だ
     # speaker: heroine
-    # reaction: heroine,teasing,music
-    # voice: eg_cairo_special_b_ramses_station_018
-    最後のは、褒めてますよね。……書いていいですか
+    # emotion: teasing
+    じゃあ、わたしは小さい見出し。「夜行も、追いかけて引っ越し」
+* [「王、引っ越す」 # option: hl_moved]
     # speaker: eg_mustafa
-    それは、書かないでいただきたい。……ここを駅と呼ぶのは、もう少し先にします
-* [「夕刊は、毎晩ですか」 # option: ask_every_night]
-    # speaker: eg_mustafa
-    雨の日のほかは、毎晩。……カイロに雨は、ほとんど降りませんが
+    引っ越す。……やわらかい。夕刊向きだ
     # speaker: heroine
-    # emotion: smile
-    # voice: eg_cairo_special_b_ramses_station_019
-    じゃあ、ほとんど毎晩だ。……と、書いておきます
-* [彼女のほうを見る # option: look_at_her]
+    # emotion: teasing
+    「新聞売りも、追いかけて引っ越し」って、続けたら？
+* [見出しは、彼女に決めてもらう # option: hl_her]
     # rel: trust +1
     # speaker: heroine
-    # voice: eg_cairo_special_b_ramses_station_020
-    あの……取材とは別に、一部、買ってもいいですか
-    # speaker: eg_mustafa
-    記者さんが、ご自分の新聞を？
+    # reaction: heroine,surprised,question
+    わたし？　……じゃあ
+    # speaker: narrator
+    彼女は手帳に何か書いて、消して、また書いた。
     # speaker: heroine
-    # reaction: heroine,exasperated,sweat
-    # voice: eg_cairo_special_b_ramses_station_021
-    ……べ、勉強に
+    # emotion: smile
+    「王、手当てを受けに行く」。……どうですか。長いですか
+    # speaker: eg_mustafa
+    長い。売り声には、長すぎる。……だが、いちばん本当だ
 -
 # speaker: narrator
 ホームの向こうで、南行きの列車が扉を開けて待っていた。発車には、まだ少し間がある。
-# speaker: heroine
-# emotion: worried
-# voice: eg_cairo_special_b_ramses_station_022
-ムスタファさん、わたしたち、本当は——
+# speaker: narrator
+ムスタファは、すうっと胸いっぱいに息を吸った。
 # speaker: eg_mustafa
-夕刊、夕刊！　南へお発ちのみなさま、夕刊！
+夕刊！　夕刊！　王、避難す！　駅は、見捨てられておりません！　夕刊！
 # speaker: narrator
-# photo: eg_album_c501 # photo_caption: 構内の放送より大きな売り声
-売り声が、構内の放送より大きかった。{heroine_name}の言いかけた言葉は、どこにも届かなかった。
-# speaker: narrator
-ムスタファは束を抱え直して、窓から窓へ歩いていった。
+売り声が、構内の放送より大きかった。ホームじゅうの人が、いっせいにこちらを振り向いた。
 # speaker: heroine
-# reaction: heroine,shy,sweat
-# voice: eg_cairo_special_b_ramses_station_023
-……言いそびれた。記者のまま、乗ることになりそう
+# reaction: heroine,teasing_big,music
+……結局、自分の見出しにしちゃった
+# speaker: eg_mustafa
+見出しは、売り声が決める。わたくしの五十年の、いちばんの決まりです
+# speaker: narrator
+ムスタファは束を抱え直して、窓から窓へ歩いていった。さっきより、少し速い足取りで。
 -> END
 
 === eg_cairo_special_b_ramses_station_claim ===
@@ -787,7 +695,6 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 切符は売るのに、列車は出さない。おかげで、わたくしの夕刊も、ここまで引っ越しだ
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_special_b_ramses_station_press_001
 夜行のことと、王さまのことは……同じ理由、なんでしょうか
 ->->
 
@@ -910,7 +817,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # voice: eg_cairo_depart_first_034
     ……今の、すごく駅でした
     # speaker: narrator
-    窓の外で、ムスタファが何か叫んだ。たぶん「お代は、記事で」だった。
+    窓の外で、ムスタファが何か叫んだ。「王、避難す」と、たぶん「よい旅を」だった。
     # speaker: narrator
     ホームの二人も、新聞の束を抱えた背中も、すぐに灯りの向こうで小さくなった。
     # speaker: narrator
@@ -918,8 +825,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     {heroine_name}は、膝の上で夕刊を開いた。アラビア語の見出しが、右から左へ並んでいる。一字も読めない。写真は、どこかの大臣の握手だった。
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: eg_cairo_depart_first_035
-    王さまの記事、載ってない。……当たり前か。わたしたち、新聞社じゃないもんね
+    王さまの記事、載ってない。……そうだった。見出しは、ムスタファさんの声のほうにしかないんだ
 - else:
     # speaker: narrator
     ホームの二人は、すぐに灯りの向こうで小さくなった。
