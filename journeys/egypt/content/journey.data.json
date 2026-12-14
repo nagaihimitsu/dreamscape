@@ -2216,6 +2216,71 @@
           "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_hatshepsut_amun_ahmose",
+          "path": "assets/tourism/egypt/luxor_hatshepsut_amun_ahmose.webp",
+          "width": 710,
+          "height": 840,
+          "altJa": "線で描いた浮き彫りの図。上に、男の神と女の人が向かい合って座り、神が輪の付いた十字の印を、女の人の顔の前に差し出す。その下で、二人の女神が、端に獣の頭の付いた寝台に腰かけ、上の二人を支える。右に、縦の字の列が並ぶ。",
+          "sourceUrl": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-2",
+          "creditJa": "図：Édouard Naville『The Temple of Deir el Bahari』Part II（Egypt Exploration Fund、1896年）図版XLVII「Amon with Queen Aahmes」／Internet Archive／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の PDF に入っていた1622×1268pxの頁の画像から、図の一部を710×840pxに切り抜き、WebP形式（品質80）に変換。縮小・描き足し・AI生成・色の変更なし。",
+          "licenseName": "Public domain（1896年刊。著者エドゥアール・ナヴィルは1926年没）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_hatshepsut_khnum",
+          "path": "assets/tourism/egypt/luxor_hatshepsut_khnum.webp",
+          "width": 605,
+          "height": 865,
+          "altJa": "線で描いた浮き彫りの図。左に、椅子に座った神。頭の所は欠けている。神の前の台の上に、小さな裸の男の子の姿が二つ立ち、神の手がその上にかざされる。右で、カエルの頭の女神がひざをつき、輪の付いた十字の印を差し出す。上に、縦の字の列が並ぶ。",
+          "sourceUrl": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-2",
+          "creditJa": "図：Édouard Naville『The Temple of Deir el Bahari』Part II（Egypt Exploration Fund、1896年）図版XLVIII「Khnum moulding the bodies of Hatshepsu and her double」／Internet Archive／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の PDF に入っていた1243×1277pxの頁の画像から、図の一部を605×865pxに切り抜き、WebP形式（品質80）に変換。縮小・描き足し・AI生成・色の変更なし。",
+          "licenseName": "Public domain（1896年刊。著者エドゥアール・ナヴィルは1926年没）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_hatshepsut_punt_people",
+          "path": "assets/tourism/egypt/luxor_hatshepsut_punt_people.webp",
+          "width": 450,
+          "height": 430,
+          "altJa": "線で描いた浮き彫りの図。上の段の左に、あごひげの男の人、大きな体の女の人、器を頭の上に掲げた人。その右に、積み上げた品と、盛り上がった山。下の段に、棒と盾を持った人の列。いちばん下の帯に、大きな魚が泳ぐ。",
+          "sourceUrl": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-3",
+          "creditJa": "図：Édouard Naville『The Temple of Deir el Bahari』Part III（Egypt Exploration Fund、1898年）図版LXIX（Middle Colonnade, Southern Wall）／Internet Archive／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の PDF に入っていた1019×1262pxの頁の画像から、図の一部を450×430pxに切り抜き、WebP形式（品質80）に変換。縮小・描き足し・AI生成・色の変更なし。",
+          "licenseName": "Public domain（1898年刊。著者エドゥアール・ナヴィルは1926年没）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_hatshepsut_punt_huts",
+          "path": "assets/tourism/egypt/luxor_hatshepsut_punt_huts.webp",
+          "width": 705,
+          "height": 900,
+          "altJa": "色のついた図。割れた壁のかけらが三つ。左上のかけらに、柱の上の家と、斜めに掛けたはしご、下にヤシのような植物。右のかけらに、歩く四つ足の動物。下の大きなかけらに、木の枝と、座った犬のような動物。地は赤茶色。",
+          "sourceUrl": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-3",
+          "creditJa": "図：Howard Carter（1896年）／Édouard Naville『The Temple of Deir el Bahari』Part III（Egypt Exploration Fund、1898年）図版LXXI「Huts and inhabitants of Punt」／Internet Archive／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の PDF に入っていた1031×1272pxの頁の画像から、上の見出しと下の題・署名を外して、図のかけらの部分を705×900pxに切り抜き、WebP形式（品質80）に変換。縮小・描き足し・AI生成・色の変更なし。",
+          "licenseName": "Public domain（1898年刊。図を描いたハワード・カーターは1939年没、著者エドゥアール・ナヴィルは1926年没）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_luxor_hatshepsut_seated_statue",
+          "path": "assets/tourism/egypt/luxor_hatshepsut_seated_statue.webp",
+          "width": 728,
+          "height": 1800,
+          "altJa": "灰色の背景に、薄い茶色の石の座像。しま模様の頭巾をかぶった人が、両手を膝に置いて四角い椅子に座る。あごにひげはなく、胸が少しふくらむ。体に細いひびが走り、膝の上は欠けている。椅子の両脇に、縦の字の列。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/544450",
+          "creditJa": "写真：The Metropolitan Museum of Art「Seated Statue of Hatshepsut」（29.3.2）／CC0",
+          "modificationJa": "メトロポリタン美術館配信の3000×4000pxの画像から、像のまわりを1440×3560pxに切り抜き、縦横比を保って728×1800pxに縮小し、WebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "checkedAt": "2026-12-14"
         }
       ]
     }

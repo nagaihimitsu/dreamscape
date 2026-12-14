@@ -3530,7 +3530,7 @@
       {
         "id": "eg_luxor_special_c_hatshepsut",
         "placeId": "luxor_hatshepsut",
-        "titleJa": "四十二問目",
+        "titleJa": "カモにパン",
         "activityMinutes": 90,
         "admissionCost": 880
       },
@@ -5093,60 +5093,6 @@
         "claimJa": "役人は払うべき穀物を払ったが、数日後、職人たちはまた仕事をやめ、セティ1世の神殿に立てこもった。村へ戻れと命じられても拒み、働く条件をファラオに直に訴えたいと言った（「We are here because of the hunger and thirst」）。最後の座り込みは翌年の1月。"
       }
     ],
-    "eg_luxor_hatshepsut_senenmut": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-        "title": "Hatshepsut Temple",
-        "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ファラオになった女王ハトシェプストの葬祭殿で、カルナック神殿のちょうど川向こうにある。設計はアメンの家令センエンムト。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Hatshepsut",
-        "url": "https://en.wikipedia.org/wiki/Hatshepsut",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "センエンムトは「Hatshepsut's highest official and closest supporter」と書かれる。"
-      }
-    ],
-    "eg_luxor_hatshepsut_punt": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-        "title": "Hatshepsut Temple",
-        "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "中段の柱廊の左側に、今のエリトリア近くと考えられるプントへの遠征が描かれ、住民・住まい・景色、持ち帰った宝と珍しい動物が記録されている。"
-      },
-      {
-        "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-        "title": "Hatshepsut Temple",
-        "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "プントの場所は、今のエリトリアの近くと「考えられている」。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Hatshepsut",
-        "url": "https://en.wikipedia.org/wiki/Hatshepsut",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "「She was certainly pharaoh by Year 9, the date of the Punt expedition, c. 1471 BC」。遠征の一行は「bearing 31 live myrrh trees」で戻った。"
-      }
-    ],
-    "eg_luxor_hatshepsut_broken_statues": [
-      {
-        "publisher": "Antiquity",
-        "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
-        "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
-        "checkedAt": "2026-11-30",
-        "claimType": "interpretation",
-        "claimJa": "トロント大学のジュン・イー・ウォンは、1922〜28年の発掘の未刊の記録を見直した。トトメス3世の治世に壊された像は「across their weak points (the neck, waist and knees)」で割られ、エジプト学で「deactivation」と呼ばれる扱いで、歴代の多くの王の像にも行われた。描かれた人への敵意を必ずしも意味しない。多くの像は顔がほぼ無傷。後の建材・道具としての再利用が壊れを増やした。女王が迫害を受けたことは否定せず、少なくとも一部の破壊は女王の遺したものを傷つけるためだったとする。（ニュースの要約で読んだ。論文 https://doi.org/10.15184/aqy.2025.64 は開いていない）"
-      }
-    ],
     "eg_luxor_train_upper_egypt": [
       {
         "publisher": "Wikipedia",
@@ -5436,6 +5382,102 @@
         "claimType": "documented_fact",
         "claimJa": "ハトシェプストの即位名はマアト・カー・ラー（Maatkare）。"
       }
+    ],
+    "eg_luxor_hatshepsut_donkey_label": [
+      {
+        "publisher": "J. H. Breasted（Internet Archive）",
+        "title": "Ancient Records of Egypt, Vol. II（1906）",
+        "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "§§253–258「The Punt Reliefs」。首長ペレフ（Perehu）が進み出て、そのうしろに「異様に肉付きのよい」妻エティ（Eti）、子ども（息子二人と娘一人）、三人のプントの人が追う「彼の妻を運ぶロバ」（The ass which bears his wife）が続く。息子たちの前には「His son」、娘の前には「His daughter」と書かれる。下の水の線は、海か、エジプトの人が着いた港の近くを示す。注に、この石は壁から盗まれ、古い出版物（Mariette、Dümichen）でしか読めないとある。"
+      },
+      {
+        "publisher": "Egypt Museum（egypt-museum.com）",
+        "title": "Relief of Trading Scenes of Punt",
+        "url": "https://egypt-museum.com/relief-of-trading-scenes-of-punt/",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "プントの首長とその妻を描いた彩色の石灰岩の浮き彫り（デイル・エル＝バハリ出土、ハトシェプストの治世）は、今カイロのエジプト博物館にある（JE 14276）。"
+      }
+    ],
+    "eg_luxor_hatshepsut_divine_fragrance": [
+      {
+        "publisher": "J. H. Breasted（Internet Archive）",
+        "title": "Ancient Records of Egypt, Vol. II（1906）",
+        "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "§§194–197「Birth of Queen Hatshepsut」。トトがアメンを王妃イアフメスのもとへ案内する。§196「He made his form like the majesty of this husband, the King Okheperkere (Thutmose I)… She waked at the fragrance of the god… all his odors were from Punt.」。二人は天の上に座り、寝台に座った二柱の女神が支える（§195）。交わりの所だけ、訳はラテン語（coivit cum ea）で書かれている。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Mortuary temple of Hatshepsut",
+        "url": "https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "中段の柱廊は、南（左）がプントへの遠征、北（右）が女王の神聖な誕生の場面。"
+      }
+    ],
+    "eg_luxor_hatshepsut_khnum_ka": [
+      {
+        "publisher": "J. H. Breasted（Internet Archive）",
+        "title": "Ancient Records of Egypt, Vol. II（1906）",
+        "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "§§202–203。クヌムはろくろの前に座り、二人の男の子の姿を作る。一人目はハトシェプスト、二人目はそのカー。カエルの頭の女神ヘケトが右でひざをつき、命の印を二人に差し出す。クヌムの言葉は「I have given to thee (fem.) all life…」「all lands」「all countries, all people」とくり返す。注に「All the pronouns used by Khnum in addressing the child are feminine!」、絵は女の子の入る余地のない古い型の下絵によったのだろう、とある。"
+      },
+      {
+        "publisher": "Édouard Naville（Internet Archive）",
+        "title": "The Temple of Deir el Bahari, Part II（Egypt Exploration Fund、1896）",
+        "url": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-2",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "図版XLVIIIの題は「Khnum moulding the bodies of Hatshepsu and her double」。"
+      }
+    ],
+    "eg_luxor_hatshepsut_bread_t": [
+      {
+        "publisher": "Wiktionary",
+        "title": "𓏏（X1）",
+        "url": "https://en.wiktionary.org/wiki/%F0%93%8F%8F",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "ふつう半球の形のパンを表す字とされ、パンを表す言葉 t から、判じ物の決まりで t の音の字になった。ただ、いつも黒か青で塗られるので、パンという読みには疑問が出され、水から現れた始まりの丘を表すと見る学者もいる（Nunn 2020、Tiradritti 2008 の紹介）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Gardiner's sign list",
+        "url": "https://en.wikipedia.org/wiki/Gardiner%27s_sign_list",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "X1 は「bread bun - feminine t」。"
+      },
+      {
+        "publisher": "Wiktionary",
+        "title": "𓅭（G39）",
+        "url": "https://en.wiktionary.org/wiki/%F0%93%85%AD",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "G39 はオナガガモの形の字で、zꜣ の音を表す。"
+      },
+      {
+        "publisher": "Wiktionary",
+        "title": "zꜣt",
+        "url": "https://en.wiktionary.org/wiki/z%EA%9C%A3t",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "「娘」zꜣt は、「息子」zꜣ に女の語尾 -t を付けた形。"
+      },
+      {
+        "publisher": "Wiktionary",
+        "title": "zꜣ",
+        "url": "https://en.wiktionary.org/wiki/z%EA%9C%A3",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "zꜣ は「息子」。"
+      }
     ]
   },
   "catalogs": {
@@ -5632,17 +5674,123 @@
           "reasoning": {
             "kind": "connection",
             "caseClueIds": [
-              "eg_clue_luxor_hatshepsut_break_points",
-              "eg_clue_luxor_hatshepsut_ritual",
-              "eg_clue_luxor_hatshepsut_reuse",
-              "eg_clue_luxor_hatshepsut_found_1920s",
-              "eg_clue_luxor_hatshepsut_father_amun"
+              "eg_clue_luxor_hatshepsut_wheel_boys",
+              "eg_clue_luxor_hatshepsut_khnum_words",
+              "eg_clue_luxor_hatshepsut_champollion",
+              "eg_clue_luxor_hatshepsut_osiride",
+              "eg_clue_luxor_hatshepsut_amun_ahmose"
             ],
             "correctClueIds": [
-              "eg_clue_luxor_hatshepsut_break_points",
-              "eg_clue_luxor_hatshepsut_ritual"
+              "eg_clue_luxor_hatshepsut_khnum_words",
+              "eg_clue_luxor_hatshepsut_champollion"
             ]
-          }
+          },
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Mortuary temple of Hatshepsut",
+              "url": "https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "古代の名は Ḏsr-ḏsrw（Holy of Holies）。すぐ南の、六百年前のメンチュヘテプ2世の神殿に強く影響を受けた。下のテラスには二本のペルセア（Mimusops schimperi）の木があった（今は根もとが柵で囲まれる）。上のテラスの26本の柱の前に、高さ5.2mのオシリスの姿の女王の像。まん中に花崗岩の門。建てた係は「Unclear, possibly Senenmut」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Deir el-Bahari",
+              "url": "https://en.wikipedia.org/wiki/Deir_el-Bahari",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "アラビア語の名は「北の（直訳は海側の）僧院」。コプト語では「アパ・フォイバモンの僧院」。"
+            },
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "§272：プントから31本の生きた没薬の木を運んだ。§202 の注：クヌムが子に呼びかける代名詞はすべて女の形。§254 の説明：首長ペレフと「異様に肉付きのよい」妻エティ。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Land of Punt",
+              "url": "https://en.wikipedia.org/wiki/Land_of_Punt",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "プントの女首長の体つきは、脂肪臀や象皮病だったのではという仮説が出されてきた。"
+            },
+            {
+              "publisher": "Crossref",
+              "title": "Danelius & Steinitz, \"The Fishes and Other Aquatic Animals on the Punt-Reliefs at Deir el-Bahri\", JEA 53（1967）15–24",
+              "url": "https://doi.org/10.1177/030751336705300104",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "プントの浮き彫りの魚と水の生き物を一つずつ調べた論文がある（題名だけ確かめた。中身は読んでいない）。"
+            },
+            {
+              "publisher": "Édouard Naville（Internet Archive）",
+              "title": "The Temple of Deir el Bahari, Part III（Egypt Exploration Fund、1898）",
+              "url": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-3",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "前書きで、図版はハワード・カーターとパーシー・ブラウンの二人の画家の手による、と書く。図版LXXI「Huts and inhabitants of Punt」は、発掘で見つかったかけらの彩色の図で、「Scale half size of original」とあり、カーターの署名と1896年の年が入る。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Howard Carter",
+              "url": "https://en.wikipedia.org/wiki/Howard_Carter",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "カーターは1894〜99年、ナヴィルとデイル・エル＝バハリで浮き彫りを記録した。ツタンカーメンの墓を見つけたのは1922年。"
+            },
+            {
+              "publisher": "Project Gutenberg",
+              "title": "Champollion le Jeune, Lettres écrites d'Égypte et de Nubie en 1828 et 1829（新版、1868）",
+              "url": "https://www.gutenberg.org/ebooks/10764",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "1829年6月18日、テーベからの手紙。リビア山地のふもと（オシマンディアスの墓の北）の廃墟で、白い石灰岩の中に立つ桃色の花崗岩の門の字を読んだ。王の姿で、王のしるしをすべて着けた「ひげの王」について、名詞も動詞も女の形で書かれ、まるで女王の話のようだと驚いた。"
+            },
+            {
+              "publisher": "Dreamscape ゲーム編集",
+              "title": "シャンポリオンが読んだ門（ゲームでの扱い）",
+              "url": "https://www.gutenberg.org/ebooks/10764",
+              "checkedAt": "2026-12-14",
+              "claimType": "hypothesis",
+              "claimJa": "シャンポリオンの手紙の「桃色の花崗岩の門」を、上のテラスのまん中の花崗岩の門とした（同じ門だと書いた資料は読んでいない。場面ではヒロインが「たぶん」と言う）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Hatshepsut",
+              "url": "https://en.wikipedia.org/wiki/Hatshepsut",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "シャンポリオンの手紙の引用（Champollion le Jeune 1868）。女王の公式の像は、王の付けひげを着ける。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Seated Statue of Hatshepsut（29.3.2）",
+              "url": "https://www.metmuseum.org/art/collection/search/544450",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "座像。硬い石灰岩、彩色。高さ197cm。メトロポリタン美術館の1926〜28年の発掘（センエンムトの石切り場、デイル・エル＝バハリ）で見つかった。CC0。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Seated Statue of Hatshepsut（29.3.2）",
+              "url": "https://www.metmuseum.org/art/collection/search/544450",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "座像の椅子の脇の字の列を、公開の写真で読んだ（美術館の説明文は開けていない）。左の列は、旗とパン（女神）・善き、かごとパン（女主人）と二つの国、名前の輪（太陽・マアト・カー＝マアトカーラー）。右の列は、カモ・太陽・パン（ラーの娘）と、名前の輪（クネメト・アメン・ハトシェプスト）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Senenmut",
+              "url": "https://en.wikipedia.org/wiki/Senenmut",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "センエンムトが女王の恋人だったと考えるエジプト学者がいる。理由として、神殿の大きな扉の陰に名前と姿を彫ることを許されたこと、神殿の職人の休み所に使われた作りかけの墓に、王の装いの人物と男が交わる落書きがあることが挙げられる。"
+            }
+          ]
         },
         {
           "id": "eg_luxor_special_b_deir_el_medina",
@@ -6144,86 +6292,104 @@
           ]
         },
         {
-          "id": "eg_clue_luxor_hatshepsut_break_points",
-          "factId": "eg_fact_luxor_hatshepsut_break_points",
+          "id": "eg_clue_luxor_hatshepsut_wheel_boys",
+          "factId": "eg_fact_luxor_hatshepsut_wheel_boys",
           "relatedQuestionIds": [
-            "eg_luxor_hatshepsut_broken_statues"
+            "eg_luxor_hatshepsut_khnum_ka"
           ],
           "region": null,
           "sources": [
             {
-              "publisher": "Antiquity",
-              "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
-              "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
-              "checkedAt": "2026-11-30",
-              "claimType": "interpretation",
-              "claimJa": "トトメス3世の治世に壊された像は「across their weak points (the neck, waist and knees)」で割られている。1922〜28年のデイル・エル＝バハリの発掘の未刊の記録を見直した研究（ニュースの要約で読んだ。論文は開いていない）。"
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "§202。クヌムはろくろの前に座り、二人の男の子（「male (!) children」）の姿を作る。一人目はハトシェプスト、二人目はそのカー。"
             }
           ]
         },
         {
-          "id": "eg_clue_luxor_hatshepsut_ritual",
-          "factId": "eg_fact_luxor_hatshepsut_ritual",
+          "id": "eg_clue_luxor_hatshepsut_khnum_words",
+          "factId": "eg_fact_luxor_hatshepsut_khnum_words",
           "relatedQuestionIds": [
-            "eg_luxor_hatshepsut_broken_statues"
+            "eg_luxor_hatshepsut_khnum_ka"
           ],
           "region": null,
           "sources": [
             {
-              "publisher": "Antiquity",
-              "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
-              "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
-              "checkedAt": "2026-11-30",
-              "claimType": "interpretation",
-              "claimJa": "この壊し方はエジプト学で「deactivation」と呼ばれ、ファラオの歴史を通じて多くの王の像にも行われた。描かれた人への敵意を必ずしも意味しない（ニュースの要約で読んだ。論文は開いていない）。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_luxor_hatshepsut_reuse",
-          "factId": "eg_fact_luxor_hatshepsut_reuse",
-          "relatedQuestionIds": [],
-          "region": null,
-          "sources": [
-            {
-              "publisher": "Antiquity",
-              "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
-              "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
-              "checkedAt": "2026-11-30",
-              "claimType": "interpretation",
-              "claimJa": "像の多くは後の時代に建材や道具として再利用され、それが壊れを増やした（ニュースの要約で読んだ）。"
-            }
-          ]
-        },
-        {
-          "id": "eg_clue_luxor_hatshepsut_found_1920s",
-          "factId": "eg_fact_luxor_hatshepsut_found_1920s",
-          "relatedQuestionIds": [],
-          "region": null,
-          "sources": [
-            {
-              "publisher": "Antiquity",
-              "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
-              "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
-              "checkedAt": "2026-11-30",
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "1920年代のデイル・エル＝バハリの発掘で、ハトシェプストの壊れた像が多く見つかった（ニュースの要約で読んだ）。"
+              "claimJa": "§§202–203。クヌムの言葉「I have given to thee (fem.) all life…」のくり返し。注に「All the pronouns used by Khnum in addressing the child are feminine!」。"
             }
           ]
         },
         {
-          "id": "eg_clue_luxor_hatshepsut_father_amun",
-          "factId": "eg_fact_luxor_hatshepsut_father_amun",
+          "id": "eg_clue_luxor_hatshepsut_champollion",
+          "factId": "eg_fact_luxor_hatshepsut_champollion",
           "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
-              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-              "title": "Hatshepsut Temple",
-              "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
-              "checkedAt": "2026-11-29",
+              "publisher": "Project Gutenberg",
+              "title": "Champollion le Jeune, Lettres écrites d'Égypte et de Nubie en 1828 et 1829（新版、1868）",
+              "url": "https://www.gutenberg.org/ebooks/10764",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "プントへの遠征の向かい側で、女王は、父トトメス1世に跡継ぎに選ばれたうえに本当の父はアメン自身だと述べて、自分が正しい王だと語る。"
+              "claimJa": "1829年6月18日、テーベからの手紙。この神殿の跡（オシマンディアスの墓の北の廃墟）の桃色の花崗岩の門の字を読み、王のしるしを着けた「ひげの王」について名詞も動詞も女の形で書かれ、女王の話のようだと驚いた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Hatshepsut",
+              "url": "https://en.wikipedia.org/wiki/Hatshepsut",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "シャンポリオンの手紙の引用（Champollion le Jeune 1868）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_luxor_hatshepsut_osiride",
+          "factId": "eg_fact_luxor_hatshepsut_osiride",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Mortuary temple of Hatshepsut",
+              "url": "https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "上のテラスの26本の柱の前に、高さ5.2mのオシリスの姿の女王の像。腕を組み、杖と殻竿を持つ。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Hatshepsut",
+              "url": "https://en.wikipedia.org/wiki/Hatshepsut",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "女王の公式の像は、王の力の印の付けひげを着ける。"
+            }
+          ]
+        },
+        {
+          "id": "eg_clue_luxor_hatshepsut_amun_ahmose",
+          "factId": "eg_fact_luxor_hatshepsut_amun_ahmose",
+          "relatedQuestionIds": [
+            "eg_luxor_hatshepsut_divine_fragrance"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "§196。アメンは、王妃の夫トトメス1世の姿になって、眠っている王妃のもとへ来た。"
             }
           ]
         },
@@ -6541,6 +6707,111 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "アメンの舟の舳先と艫には羊の頭が付いた。羊はアメンの聖なる動物。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_hatshepsut_punt_people",
+          "sources": [
+            {
+              "publisher": "Édouard Naville（Internet Archive）",
+              "title": "The Temple of Deir el Bahari, Part III（Egypt Exploration Fund、1898）",
+              "url": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-3",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "図版LXIX（Middle Colonnade, Southern Wall）。プントの首長ペレフと妻エティの一行、兵士の列、下の水の帯と魚。"
+            },
+            {
+              "publisher": "Egypt Museum（egypt-museum.com）",
+              "title": "Relief of Trading Scenes of Punt",
+              "url": "https://egypt-museum.com/relief-of-trading-scenes-of-punt/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "プントの首長と妻の浮き彫りは、今カイロのエジプト博物館にある（JE 14276）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_hatshepsut_punt_huts",
+          "sources": [
+            {
+              "publisher": "Édouard Naville（Internet Archive）",
+              "title": "The Temple of Deir el Bahari, Part III（Egypt Exploration Fund、1898）",
+              "url": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-3",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "図版LXXI「Huts and inhabitants of Punt」（Middle Colonnade, Southern Wall）。「Scale half size of original」。カーターの署名と1896年の年。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Howard Carter",
+              "url": "https://en.wikipedia.org/wiki/Howard_Carter",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "カーターは1894〜99年、ナヴィルとデイル・エル＝バハリで浮き彫りを記録した。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_hatshepsut_amun_ahmose",
+          "sources": [
+            {
+              "publisher": "Édouard Naville（Internet Archive）",
+              "title": "The Temple of Deir el Bahari, Part II（Egypt Exploration Fund、1896）",
+              "url": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-2",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "図版XLVII「Amon with Queen Aahmes」（Northern Half of the Middle Platform）。"
+            },
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "§§195–196。アメンは夫トトメス1世の姿で来た。王妃は神の香りで目を覚まし、その香りはどれもプントのもの。二人は天の上に座り、寝台に座った二柱の女神が支える。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_hatshepsut_khnum",
+          "sources": [
+            {
+              "publisher": "Édouard Naville（Internet Archive）",
+              "title": "The Temple of Deir el Bahari, Part II（Egypt Exploration Fund、1896）",
+              "url": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-2",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "図版XLVIII「Khnum moulding the bodies of Hatshepsu and her double」。"
+            },
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "§202。クヌムは二人の男の子の姿を作り、一人目はハトシェプスト、二人目はそのカー。カエルの頭の女神ヘケトが命の印を差し出す。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_hatshepsut_seated_statue",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Seated Statue of Hatshepsut（29.3.2）",
+              "url": "https://www.metmuseum.org/art/collection/search/544450",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "座像。硬い石灰岩、彩色。高さ197cm。紀元前1473〜1458年ごろ。メトロポリタン美術館の1926〜28年の発掘（センエンムトの石切り場）。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Seated Statue of Hatshepsut（29.3.2）",
+              "url": "https://www.metmuseum.org/art/collection/search/544450",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "字の列は、公開の写真で読んだ（左の列に「善き女神」「二つの国の女主人」と名前の輪、右の列にカモ・太陽・パンの「ラーの娘」）。"
             }
           ]
         }

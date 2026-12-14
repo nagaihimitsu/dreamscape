@@ -70,3 +70,20 @@
 - 候補にして使わなかった物：Maxime Du Camp の写真「カルナックのオベリスク」（Met 287126・291417。1849〜51年）は、女王のオベリスクの場面に絵を出さないことにしたので入れなかった。Charles K. Wilkinson と Nina de Garis Davies の、アメンの舟の行列の模写（Met 557797・557815・557839）は、舟の浮き彫りの場面に羊の頭の実物を出すことにしたので入れなかった。
 - 女王の部屋の、削られた名前の輪の写真は、使えるライセンスの物を見つけられなかった。台詞と問いは Peter Brand の論文（2010年。図1・図2）の記述に合わせ、画像は出していない。
 - 囲む所（`# exhibit_focus:`）：柱の頭＝まん中の開いた花 `0.22 0.12 0.66 0.43`、左の開いた花 `0.06 0.33 0.33 0.21`／窓＝格子の窓 `0.62 0.18 0.17 0.13`、名前の輪の列 `0.02 0.37 0.3 0.12`、つぼみの柱の頭 `0.02 0 0.33 0.25`。拡大して目で確かめた。金のアメンと羊の頭は、全体を見せるので囲む所はない。
+
+## ハトシェプスト女王葬祭殿：`eg_luxor_hatshepsut.ink`（2026-12-14）
+
+| 画像（assets の id） | 展示の欄 | 元 | ライセンスの確かめ方 | 切り抜き |
+| --- | --- | --- | --- | --- |
+| `eg_img_luxor_hatshepsut_punt_people` 450×430 | `eg_exhibit_luxor_hatshepsut_punt_people` プントの首長の一家 | Édouard Naville『The Temple of Deir el Bahari』Part III（Egypt Exploration Fund、1898年）図版 LXIX（Middle Colonnade, Southern Wall）。Internet Archive `the-temple-of-deir-el-bahari-pt.-3` の PDF から `pdfimages` で取り出した頁の画像 p-055（1019×1262） | 1898年刊、ナヴィルは1926年に亡くなった。IA の記録に権利の欄はない | エティの一団と魚の帯の所（200,560,650,990） |
+| `eg_img_luxor_hatshepsut_punt_huts` 705×900 | `eg_exhibit_luxor_hatshepsut_punt_huts` プントの家と生き物 | 同じ本の図版 LXXI「Huts and inhabitants of Punt」。発掘で見つかったかけらを、ハワード・カーターが色つきで描いた図（下に署名「Howard Carter 1896」、「Scale half size of original」）。p-058（1031×1272） | 同上。カーターは1939年に亡くなった | 上の見出しと、下の題・署名を外す（140,150,845,1050） |
+| `eg_img_luxor_hatshepsut_amun_ahmose` 710×840 | `eg_exhibit_luxor_hatshepsut_amun_ahmose` アメンと王妃イアフメス | 同じ著者の Part II（1896年）図版 XLVII「Amon with Queen Aahmes」。IA `the-temple-of-deir-el-bahari-pt.-2` の p-058（1622×1268） | 1896年刊、ナヴィルは1926年に亡くなった | 図の一部（830,200,1540,1040） |
+| `eg_img_luxor_hatshepsut_khnum` 605×865 | `eg_exhibit_luxor_hatshepsut_khnum` ろくろの上の、女王とカー | Part II 図版 XLVIII「Khnum moulding the bodies of Hatshepsu and her double」。p-060（1243×1277）。クヌムの頭は石が欠けている | 同上 | 図の一部（50,200,655,1065） |
+| `eg_img_luxor_hatshepsut_seated_statue` 728×1800 | `eg_exhibit_luxor_hatshepsut_seated_statue` 女王の座像 | Met 29.3.2「Seated Statue of Hatshepsut」（`https://www.metmuseum.org/art/collection/search/544450`。高さ197cm、MMA の1926〜28年の発掘、センエンムトの石切り場）の配信の画像 DP-24215-002.jpg（3000×4000） | Met の API の `isPublicDomain: true`（オープンアクセスの CC0） | 像のまわり（1440×3560） |
+
+- 本の年は、IA の記録（1894）ではなく、テーベの調査団の文献表（`templeofhatshepsut.uw.edu.pl` の publications_1899）とハイデルベルク大学の電子化本の名（`naville1896bd2`）に合わせた（Part II は EEF の14冊目で1896年、Part III は16冊目で1898年）。頁の画像そのものに年は刷られていない。
+- 本文は Part III の前書きで、図版はカーターとパーシー・ブラウンの二人の画家の手による、と読んだ。
+- 首長と妻エティの石は、今はカイロのエジプト博物館にある（JE 14276。egypt-museum.com）。ブレステッド（1906年）の注には、この辺りの石が壁から盗まれ、古い出版物でしか読めない、とある。葬祭殿の壁に、いま写しがはめてあるかは確かめていない（場面では言わない）。
+- 座像の字の列は、Met の写真を拡大して読んだ（左の列＝旗とパン・善き、かごとパン・二つの国、名前の輪マアトカーラー／右の列＝カモ・太陽・パン、名前の輪クネメト・アメン・ハトシェプスト）。Met の作品の頁は、Vercel の確認で開けなかった。
+- 候補にして使わなかった物：Met 544849（花崗岩の座像 29.3.3）と 548307（女王の頭）。IA の `deirelbaharipart0000edou_o9x8` は第11王朝の神殿の本で、関係がなかった。
+- 囲む所（`# exhibit_focus:`）：プントの人々＝エティの一団 `0.02 0.12 0.31 0.25`、魚の帯 `0 0.74 1 0.12`／プントの家＝柱の上の家 `0.04 0.01 0.52 0.5`／アメンと王妃＝向かい合う二人 `0.03 0.23 0.58 0.29`、寝台の女神たち `0 0.52 0.66 0.36`／クヌム＝二人の子 `0.39 0.46 0.15 0.24`、ヘケト `0.64 0.57 0.25 0.32`、上の字の列 `0.25 0.01 0.72 0.45`／座像＝左の列 `0.31 0.49 0.1 0.12`、右の列のカモと太陽とパン `0.71 0.49 0.11 0.05`。拡大して目で確かめた。
