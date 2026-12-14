@@ -75,7 +75,7 @@ name: ムーサ
 character: eg_musa
 call: 足の速い若い男
 title: サラーハの甥
-description: 叔父の手伝いで、ハーゼムの居所を探して歩く。足が速い。叔父の帳面の字は、まだ読めない。
+description: 叔父の手伝いで、ハーゼムの居所を探して歩く。足が速い。
 :::
 
 ::: person eg_adly
