@@ -2073,6 +2073,45 @@
           "creditJa": "写真：Marc Ryckaert／Wikimedia Commons／CC BY 3.0",
           "modificationJa": "Wikimedia Commons配信の1920×856px縮小版を使用。元画像は5125×2286px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。架空の宿の背景として、宿のある河岸のイメージに用いています。さらに縦横比を保って1600×713pxに縮小し、WebP形式（品質80）に変換。",
           "checkedAt": "2026-11-30"
+        },
+        {
+          "id": "eg_img_cairo_gem_guardians",
+          "path": "assets/tourism/egypt/cairo_gem_guardians.webp",
+          "width": 1600,
+          "height": 1203,
+          "altJa": "古い白黒の写真。墓の中の壁の、四角く開けた通り口の両脇に、等身大の黒い王の像が二体、向かい合って立つ。どちらも頭巾をかぶり、杖を持つ。通り口の奥に、金の厨子の扉と模様が見える。床にわらが敷いてある。",
+          "sourceUrl": "https://archive.org/details/tomboftutankhame00cart_1",
+          "licenseName": "Public domain（1923年刊。著作権の保護期間が切れている）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "creditJa": "図版：Howard Carter・A. C. Mace『The Tomb of Tut-ankh-Amen』第1巻（1923年）図版 XLV「The Shrine within the Sepulchre」（写真：Harry Burton）／Internet Archive／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の頁の画像（2494×3771px、図版は横倒し）を右へ90度回し、写真の部分だけを2813×2115pxで切り抜き（余白と下の図版の題は外した）、1600×1203pxに縮小し、WebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_cairo_gem_throne_back",
+          "path": "assets/tourism/egypt/cairo_gem_throne_back.webp",
+          "width": 1600,
+          "height": 1684,
+          "altJa": "古い白黒の写真。椅子の背もたれの板。左に、椅子に腰かけて背に腕をかけた王。右に、王の肩に手を伸ばす王妃。二人の間の上に、光の筋を下へ伸ばす丸い太陽。両側に柱の飾りと、縦の字の列。",
+          "sourceUrl": "https://archive.org/details/tomboftutankhame00cart_1",
+          "licenseName": "Public domain（1923年刊。著作権の保護期間が切れている）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "creditJa": "図版：Howard Carter・A. C. Mace『The Tomb of Tut-ankh-Amen』第1巻（1923年）図版 II「Back Panel of the Throne, depicting the King and the Queen」（写真：Harry Burton）／Internet Archive／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の頁の画像（2622×3789px）から、写真の部分だけを2220×2337pxで切り抜き（余白と下の図版の題は外した。左上と右上に頁の地が少し残る）、1600×1684pxに縮小し、WebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_cairo_gem_anubis_treasury",
+          "path": "assets/tourism/egypt/cairo_gem_anubis_treasury.webp",
+          "width": 799,
+          "height": 600,
+          "altJa": "古い白黒の写真。墓の奥の部屋の入口。手前に、布を掛けられて伏せた黒い山犬の神の像が、こちらを向いて耳を立てる。後ろに、上にコブラの飾りが並ぶ背の高い金の厨子。左に、箱の上に積まれた舟の模型と、車輪。",
+          "sourceUrl": "https://collections.smvk.se/carlotta-mhm/web/object/3982567",
+          "licenseName": "Public Domain Mark 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "creditJa": "写真：Harry Burton（1920年代）／スウェーデン国立世界文化博物館・地中海・近東古代博物館（Medelhavsmuseet）SMVK 3982567（HB13）／Europeana／パブリックドメイン",
+          "modificationJa": "所蔵の配信の画像（799×600px）を、そのままWebP形式（品質80）に変換。切り抜き・拡大・描き足し・AI生成・色の変更なし。",
+          "checkedAt": "2026-12-14"
         }
       ]
     }

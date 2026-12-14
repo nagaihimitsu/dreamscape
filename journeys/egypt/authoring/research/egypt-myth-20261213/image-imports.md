@@ -21,3 +21,16 @@
 - 囲む所（`# exhibit_focus:`）：ナルメルの名の枠 `0.40 0.07 0.115 0.085`、サンダルを持つ従者 `0.14 0.31 0.21 0.28`、カフラー王の頭の後ろのハヤブサ `0.14 0.04 0.15 0.2`、クフ王の小像の名の枠（正面の像の玉座の前、向かって左）`0.635 0.69 0.06 0.155`、メジェド `0.11 0.19 0.29 0.73`。拡大して目で確かめた。
 - ペトリーの本文（46節）：「The head was broken from the body by the accident of digging, and was lost in the earth, where it was only recovered by three weeks of incessant sifting.」「the ka-name of Khufu upon the front of the throne」。
 - 使わなかった物：心臓の秤（イウヤの死者の書の Naville 1908 の図版、Met の模写）は、この場面の筋に入れなかったので取り込んでいない。
+
+## 大エジプト博物館：`eg_cairo_gem.ink`（2026-12-14）
+
+| 画像（assets の id） | 展示の欄 | 元 | ライセンスの確かめ方 | 切り抜き |
+| --- | --- | --- | --- | --- |
+| `eg_img_cairo_gem_guardians` 1600×1203 | `eg_exhibit_cairo_gem_guardians` 向かい合う番人の像 | Carter・Mace『The Tomb of Tut-ankh-Amen』第1巻（1923年）図版 XLV「The Shrine within the Sepulchre」（写真 Harry Burton）。Internet Archive `tomboftutankhame00cart_1` の頁 n305（2494×3771、横倒し） | Internet Archive の記録の「No Copyright - United States」。1923年刊 | 右へ90度回し、写真だけ（2813×2115）。余白と題は外す |
+| `eg_img_cairo_gem_throne_back` 1600×1684 | `eg_exhibit_cairo_gem_throne` 黄金の玉座の背もたれ | 同じ本の図版 II「Back Panel of the Throne」。頁 n89（2622×3789） | 同上 | 写真だけ（2220×2337）。左上と右上に頁の地が少し残る |
+| `eg_img_cairo_gem_anubis_treasury` 799×600 | `eg_exhibit_cairo_gem_anubis` 宝物庫のアヌビス | スウェーデン国立世界文化博物館（Medelhavsmuseet）SMVK 3982567（Burton の HB13、1920年代）。`https://collections.smvk.se/carlotta-mhm/web/object/3982567` の配信の画像 | Europeana の API の記録の権利（edmRights）が Public Domain Mark 1.0 | なし（そのまま WebP） |
+
+- 番人の像だけを写した図版 XLI は、Internet Archive の頁で見つからなかった（n270〜n294 を見た）。図版 XLV は、壁を開けた後の通り口の両脇に二体が向かい合って立つ写真。
+- 囲む所（`# exhibit_focus:`）：左の像 `0.06 0.18 0.19 0.67`、右の像 `0.72 0.23 0.15 0.62`、通り口 `0.28 0.18 0.34 0.62`／香油を持つ王妃の手 `0.38 0.42 0.12 0.11`、アテンの太陽 `0.40 0.07 0.2 0.33`、名前の輪 `0.64 0.23 0.15 0.17`、二人 `0.17 0.19 0.56 0.64`／アヌビス `0.50 0.42 0.27 0.58`、舟の模型 `0.05 0.3 0.24 0.3`。玉座の図版の白黒の写真では、片方ずつのサンダルを見分けられなかったので、囲む所にしていない。
+- カーターの本文：第1巻147〜148頁（番人の像）、前書きと168頁の注（パピルスと間違えた下着の包み）、168〜170頁（玉座）。第3巻（Internet Archive `in.gov.ignca.17096`、1933年）33頁と41頁（宝物庫のアヌビスと舟の模型）。
+

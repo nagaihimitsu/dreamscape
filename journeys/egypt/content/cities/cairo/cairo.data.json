@@ -13536,7 +13536,7 @@
       {
         "id": "eg_cairo_main_gem_battle",
         "placeId": "cairo_gem",
-        "titleJa": "明かりを持つ人",
+        "titleJa": "向かい合う番人",
         "activityMinutes": 150,
         "admissionCost": 3660
       },
@@ -21820,52 +21820,6 @@
         "claimJa": "ギザの大ピラミッドはクフ王のピラミッド。"
       }
     ],
-    "eg_cairo_gem_ramesses_moves": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Statue of Ramesses II",
-        "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "1820年にミト・ラヒーナで6つに割れて発見。1955年にナセルがカイロの広場へ。2006年に汚染と振動を避けてギザの仮置き場へ。2018年に GEM の玄関の広間へ。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Grand Egyptian Museum",
-        "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "大広間の像は11m・83t。2025-11-01 に全面開館した。"
-      }
-    ],
-    "eg_cairo_gem_meteorite_dagger": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Tutankhamun's meteoric iron dagger",
-        "url": "https://en.wikipedia.org/wiki/Tutankhamun%27s_meteoric_iron_dagger",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "2016年の分析で鉄・ニッケル11%・コバルト0.6%。隕鉄と考えられる。「The dagger is currently displayed at the Grand Egyptian Museum」。"
-      }
-    ],
-    "eg_cairo_gem_boat_rebuilt": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Khufu ship",
-        "url": "https://en.wikipedia.org/wiki/Khufu_ship",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "1954年にカマール・エル・マッラーフが発見。1,224の部品から再建。主に修復長 Ahmed Youssef Moustafa が、壁画や模型で古代の造船を学んで組み直した。レバノン杉。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Grand Egyptian Museum",
-        "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "クフ王の船の館は2021年8月に旧ギザの太陽の船博物館から移った。"
-      }
-    ],
     "eg_cairo_great_sphinx_nose": [
       {
         "publisher": "Wikipedia",
@@ -22356,6 +22310,102 @@
         "checkedAt": "2026-12-13",
         "claimType": "documented_fact",
         "claimJa": "「メジェド」という名がいちばん早く出てくるのは、中王国の時代のテーベの棺に描かれた星の表で、デカン（夜の時刻を告げる星の組）の名の一つとして（Leitz による）。のちに、そのデカンの名はシェセムに変わった。"
+      }
+    ],
+    "eg_cairo_gem_black_guardians": [
+      {
+        "publisher": "Howard Carter・A. C. Mace（Internet Archive、1923年）",
+        "title": "The Tomb of Tut.ankh.Amen, Vol. I",
+        "url": "https://archive.org/details/tomboftutankhame00cart_1",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "147〜148頁。控えの間の北の壁に、黒い王の等身大の像が二体、番兵のように向かい合って立ち、金の腰布と金のサンダル、棍棒と杖、額にコブラ。二体のあいだに、封をされたもう一つの戸口があった。"
+      },
+      {
+        "publisher": "National Gallery of Art（展覧会の図録）",
+        "title": "The Quest for Immortality: Treasures of Ancient Egypt",
+        "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "黒はナイルの肥えた泥の色で、エジプトの国を「黒い土地（ケメト）」と呼んだ。黒く塗った像は、よみがえりや若返り、永遠の命を表すと読まれる。"
+      }
+    ],
+    "eg_cairo_gem_linen_rolls": [
+      {
+        "publisher": "Howard Carter・A. C. Mace（Internet Archive、1923年）",
+        "title": "The Tomb of Tut.ankh.Amen, Vol. I",
+        "url": "https://archive.org/details/tomboftutankhame00cart_1",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "前書き。箱の一つ（No. 101）は巻いたパピルスが入っていると思われたが、強い電灯の下で見ると亜麻布の巻きだった（This was naturally disappointing）。"
+      },
+      {
+        "publisher": "Howard Carter・A. C. Mace（Internet Archive、1923年）",
+        "title": "The Tomb of Tut.ankh.Amen, Vol. I",
+        "url": "https://archive.org/details/tomboftutankhame00cart_1",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "168頁。下着の箱には、腰布などがたたんで小さな包みに巻かれて入っていた。注に「墓に初めて入ったとき、パピルスの巻物と間違えた」。"
+      }
+    ],
+    "eg_cairo_gem_throne_names": [
+      {
+        "publisher": "Howard Carter・A. C. Mace（Internet Archive、1923年）",
+        "title": "The Tomb of Tut.ankh.Amen, Vol. I",
+        "url": "https://archive.org/details/tomboftutankhame00cart_1",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "168〜170頁。黄金の玉座の背もたれに、片手に香油の小さな壺を持ち、もう片方の手で王の肩に塗る王妃と、腕を背もたれにかけてくつろぐ王。名前の輪は奇妙に混ざっていて、アテンの部分を消してアメンの形に替えた輪と、アテンのまま残る輪がある。この部分には亜麻布で包んだ跡が残っていた。"
+      },
+      {
+        "publisher": "Griffith Institute（オックスフォード大学）",
+        "title": "Tutankhamun: Anatomy of an Excavation — Object record 91",
+        "url": "https://tutankhamun.griffith.ox.ac.uk/object-records/91",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "カーターの番号91の玉座（カイロ JE 62028、GEM 4573）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Tutankhamun",
+        "url": "https://en.wikipedia.org/wiki/Tutankhamun",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "王の生まれたときの名はトゥトアンクアテンで、後にトゥトアンクアメンと改めた。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Ankhesenamun",
+        "url": "https://en.wikipedia.org/wiki/Ankhesenamun",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "王妃も、アンケセンパアテンからアンケセナーメンへ名を改めた。"
+      }
+    ],
+    "eg_cairo_gem_anubis_garland": [
+      {
+        "publisher": "Howard Carter（Internet Archive、1933年）",
+        "title": "The Tomb of Tut.ankh.Amen, Vol. III",
+        "url": "https://archive.org/details/in.gov.ignca.17096",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "41頁。宝物庫のアヌビスは西を向いて伏せ、体に亜麻布の衣が掛けられ、その下にアクエンアテンの治世7年と記された下着があった。首には長い引き綱のような亜麻布のスカーフが結ばれ、青いハスとヤグルマギクの二重の花輪で飾られていた。目は金と方解石と黒曜石、爪は銀。"
+      },
+      {
+        "publisher": "プルタルコス『イシスとオシリスについて』14章（LacusCurtius、F. C. Babbitt 訳）",
+        "title": "Isis and Osiris",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Isis_and_Osiris*/A.html",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "オシリスが、妻イシスと思ってネフティスと交わり、生まれた子をイシスが犬に助けられて見つけ、育てて番人にした。それがアヌビスだという。（ギリシャの書き手による、後の時代の話。）"
+      },
+      {
+        "publisher": "E. A. Wallis Budge（Project Gutenberg）",
+        "title": "Legends of the Gods",
+        "url": "https://www.gutenberg.org/ebooks/9411",
+        "checkedAt": "2026-12-14",
+        "claimType": "legend",
+        "claimJa": "エジプトの伝えでは、アヌビスの親をセトとネフティスとすることもあり、親の伝えは一つに決まっていない。"
       }
     ]
   },
@@ -24654,6 +24704,69 @@
               "checkedAt": "2026-12-13",
               "claimType": "documented_fact",
               "claimJa": "2012年、森美術館（東京）と福岡市美術館の大英博物館の古代エジプト展で、グリーンフィールド・パピルスのメジェドが話題になり、日本でミームになった。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_gem_guardians",
+          "sources": [
+            {
+              "publisher": "Howard Carter・A. C. Mace（Internet Archive、1923年）",
+              "title": "The Tomb of Tut.ankh.Amen, Vol. I",
+              "url": "https://archive.org/details/tomboftutankhame00cart_1",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "147〜148頁と図版 XLV。控えの間の北の壁で、封をされた戸口の両脇に、黒い王の等身大の像が二体、番兵のように向かい合って立っていた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Grand Egyptian Museum",
+              "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ツタンカーメンの墓の品は、大エジプト博物館の専用の展示室にまとめて置かれている。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_gem_throne",
+          "sources": [
+            {
+              "publisher": "Howard Carter・A. C. Mace（Internet Archive、1923年）",
+              "title": "The Tomb of Tut.ankh.Amen, Vol. I",
+              "url": "https://archive.org/details/tomboftutankhame00cart_1",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "168〜170頁と図版 II。黄金の玉座の背もたれの、香油を塗る王妃とくつろぐ王。上にアテンの光の手。混ざった名前の輪と、亜麻布で包んだ跡。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "大エジプト博物館の案内（en3DtTDqZnA、1:15:25〜1:18:07）",
+              "url": "https://www.youtube.com/watch?v=en3DtTDqZnA",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "背もたれの二人は、サンダルを片方ずつ履いていると説明している。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_gem_anubis",
+          "sources": [
+            {
+              "publisher": "Howard Carter（Internet Archive、1933年）",
+              "title": "The Tomb of Tut.ankh.Amen, Vol. III",
+              "url": "https://archive.org/details/in.gov.ignca.17096",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "33頁と41頁。アヌビスは宝物庫の戸口で、布を掛けられて西を向いて伏せていた。宝物庫の黒い箱の上の舟の模型は、舳先がみな西を向いていた。"
+            },
+            {
+              "publisher": "スウェーデン国立世界文化博物館（SMVK 3982567、パブリックドメイン）",
+              "title": "Anubis i skattkammaren（HB13、写真 Harry Burton）",
+              "url": "https://collections.smvk.se/carlotta-mhm/web/object/3982567",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "宝物庫の戸口のアヌビスを写した、1920年代のハリー・バートンの写真。"
             }
           ]
         }
