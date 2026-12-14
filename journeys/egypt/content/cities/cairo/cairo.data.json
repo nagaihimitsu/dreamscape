@@ -13582,7 +13582,7 @@
       {
         "id": "eg_cairo_finale_battle",
         "placeId": "cairo_giza_pyramids",
-        "titleJa": "窯が焼き上がるまで",
+        "titleJa": "積む前に、書いた",
         "activityMinutes": 120,
         "admissionCost": 1400
       },
@@ -21622,6 +21622,22 @@
         "claimJa": "2013年にワディ・アル・ジャルフで見つかった、文字のある最古のパピルス。トゥーラからギザへ石灰岩を船で運んだ記録。大ピラミッドの元の名「Akhet-Khufu」。"
       },
       {
+        "publisher": "Wikipedia",
+        "title": "Diary of Merer",
+        "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "メレルの下で、およそ40人の舟乗りが働いた。十日ほどに二、三度の往復で、トゥーラからギザへ石を運んだ。トゥーラ南を発ってシェ・クフに泊まり、アケト・クフへ着く、四日ほどの往復の記録が引かれる。ヘリオポリスへ、食べ物を取りに舟を出した日の記録もある（Tallet 2017 を引く）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Diary of Merer",
+        "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "日誌は、石をどこに何のために使うかを書いていない。タレは、大ピラミッドの外側を覆う石だったと考えている。"
+      },
+      {
         "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
         "title": "The Great Pyramid",
         "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid",
@@ -21646,24 +21662,14 @@
         "checkedAt": "2026-11-29",
         "claimType": "interpretation",
         "claimJa": "ハワースの「No way would they have been buried so honorably if they were slaves」。ベルリンのエジプト博物館の元館長ヴィルドゥングは「奴隷説はタブロイドとハリウッドのもの」と述べた。"
-      }
-    ],
-    "eg_cairo_finale_battle_place": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Battle of the Pyramids",
-        "url": "https://en.wikipedia.org/wiki/Battle_of_the_Pyramids",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "1798年7月21日、エンババ村の近くで戦われ、ナポレオンが遠くの大ピラミッドから名付けた。"
       },
       {
         "publisher": "Wikipedia",
-        "title": "Battle of the Pyramids",
-        "url": "https://en.wikipedia.org/wiki/Battle_of_the_Pyramids",
-        "checkedAt": "2026-11-29",
+        "title": "Heit el-Ghurab",
+        "url": "https://en.wikipedia.org/wiki/Heit_el-Ghurab",
+        "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
-        "claimJa": "「From the top of those pyramids, forty centuries are contemplating you.」を、記事は General Bonaparte の Order of the Day（日々の命令）として引く（Roberts 2015 を引用。原典は開いていない）。"
+        "claimJa": "ハワースが1990年から、町の跡の上の斜面の、働き手の墓地を発掘した。石を引いた働き手の下の墓地と、腕のいい職人の上の墓地の二つが見つかった（Hawass 2004 を引く）。"
       }
     ],
     "eg_cairo_citadel_clock_exchange": [
@@ -22138,6 +22144,14 @@
         "checkedAt": "2026-11-29",
         "claimType": "documented_fact",
         "claimJa": "三つのうち、頂上に化粧石が残るのはカフラー王のピラミッドだけ。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "今も、いちばん下の段の化粧石が、どの面にも少し残る。いちばんよく残るのは北の面の入口の下で、1837年にヴァイスが掘り出した。"
       }
     ],
     "eg_cairo_finale_gold_tunnel": [
@@ -22156,6 +22170,14 @@
         "checkedAt": "2026-11-29",
         "claimType": "documented_fact",
         "claimJa": "断面図の説明に「Robbers' Tunnel (tourist entrance)」。今の観光客の入口は、盗掘者のトンネルの方。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "多くの学者は、マアムーンが掘ったという話を作り話とみる。トンネルはピラミッドが閉じられて間もなく掘られ、盗掘者に使われた後でふさがれ、マアムーンの一行はその詰め物を取りのけた、と考える（Cooperson 2010 を引く）。"
       }
     ],
     "eg_cairo_bakery_sand_teeth": [
@@ -22688,6 +22710,48 @@
         "checkedAt": "2026-12-13",
         "claimType": "documented_fact",
         "claimJa": "動物や人は文の始まりを向く。文はどの向きにも読め、途中で向きが変わることもある（Text could be read in any direction, sometimes changing part way through）。"
+      }
+    ],
+    "eg_cairo_finale_gang_names": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "王の間の天井の上に、五つの低い部屋が重なる（いちばん上だけ、とがった屋根）。いちばん下は1763年にデイヴィソンが入った。上の四つには通じる道がなく、1837年にヴァイスが、最初の部屋の天井の割れ目から、火薬と掘り棒で上へ道を開けた。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "上の四つの部屋の壁には、赤いオークルの字が多くある。働き手の組の名で、「Khufu-excites-love」「The-white-crown-of Khnumkhufu-is-powerful」「The Horus Medjedu-is-pure」など（メジェドゥはクフのホルス名、クヌム・クフはクフの生まれの名）。石は積む前に字を書かれたので、ほかの石に一部隠れた字や、横倒し・逆さまの字がある（Reisner 1931、Perring 1839 を引く）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "1837年に部屋で見つかったクフの名から、ケオプスとクフが同じ王と分かり、大ピラミッドが第4王朝のものと認められた（Lepsius 1849 を引く）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Great Pyramid of Giza",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "2024年の3Dの調べで、ネルソンの間の西の壁に「the year of the 6th census」という日付が見つかった（Ciavatti ほか 2025 を引く）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Howard Vyse",
+        "url": "https://en.wikipedia.org/wiki/Howard_Vyse",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ハワード・ヴァイス（1784–1853）は、イギリスの軍人で、エジプト学者。"
       }
     ]
   },
@@ -23638,6 +23702,43 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "アエーシ・シャムシ（عيش شمسي）は、エジプトの小麦の厚いパン。上エジプトではアエーシ・バラディに代わる土地の主食。名は「太陽のパン」の意味で、生地を日なたで膨らませる習わしから来たと考えられている。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_finale_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Heit el-Ghurab",
+              "url": "https://en.wikipedia.org/wiki/Heit_el-Ghurab",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ピラミッドを造った人々の町の跡（ヘイト・エル＝グラーブ）は、大スフィンクスの南およそ400 m にある（Lehner 2015 を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Heit el-Ghurab",
+              "url": "https://en.wikipedia.org/wiki/Heit_el-Ghurab",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "長屋の東に、家庭の台所ほどのパン焼き場が何十も並んだ、大きなパン焼き場の列がある。まわりに粉をひく石臼が多く出た（Sadarangani 2015 を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "もとの入口は北の面にある。上に二重の山形の大石が並び、重さを入口からそらしている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "今の観光客は「盗掘者のトンネル」から入る。トンネルは、化粧石の6・7段目の高さ（地面から約7 m）に開いている。"
             }
           ]
         },
