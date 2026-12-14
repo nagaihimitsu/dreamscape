@@ -2333,6 +2333,32 @@
           "creditJa": "写真：The Metropolitan Museum of Art「Wall tiles from the funerary apartments of king Djoser」（48.160.1）／CC0",
           "modificationJa": "メトロポリタン美術館配信の2493×3722pxの画像（DT258569.jpg）を、縦横比を保って1206×1800pxに縮小し、WebP形式（品質80）に変換。切り抜き・描き足し・AI生成・色の変更なし。",
           "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_cairo_serapeum_apis_bronze",
+          "path": "assets/tourism/egypt/cairo_serapeum_apis_bronze.webp",
+          "width": 1600,
+          "height": 1280,
+          "altJa": "緑青をふいた青銅の小さな牛の像を、斜め前から写した写真。角のあいだに丸い円盤と、鎌首をもたげたコブラ。額に三角の形が刻まれ、背中に四角い掛け布のような線がある。木の台にのっている。",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/552470",
+          "creditJa": "写真：The Metropolitan Museum of Art「Apis」（04.2.486）／CC0",
+          "modificationJa": "メトロポリタン美術館配信の2000×1600pxの画像（04.2.486_EGDP014918.jpg）を、縦横比を保って1600×1280pxに縮小し、WebP形式（品質80）に変換。切り抜き・描き足し・AI生成・色の変更なし。",
+          "licenseName": "CC0 1.0（メトロポリタン美術館のオープンアクセス）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "checkedAt": "2026-12-14"
+        },
+        {
+          "id": "eg_img_cairo_serapeum_mariette_plate",
+          "path": "assets/tourism/egypt/cairo_serapeum_mariette_plate.webp",
+          "width": 784,
+          "height": 928,
+          "altJa": "古い銅版画。石を積んだ壁にアーチの開いた地下の部屋。まん中に、縦の溝の入った大きな四角い石の棺。そのふたの上に石が壁のように積まれ、上に小さな人の姿。右の奥の通路に、杖を持った人が立つ。床に石のかけらが散らばる。",
+          "sourceUrl": "https://archive.org/details/choixdemonument00marigoog",
+          "creditJa": "図版：Auguste Mariette『Choix de monuments et de dessins découverts ou exécutés pendant le déblaiement du Sérapéum de Memphis』（Gide et J. Baudry、1856年）図版「Vue de l'une des chambres intérieures de la tombe d'Apis」（下絵 Barbot）／Internet Archive（Google のスキャン）／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の PDF の33頁から、図版の画像（784×928px）だけを取り出し（頁の余白と下の図版の題は入っていない）、WebP形式（品質80）に変換。拡大・描き足し・AI生成・色の変更なし。",
+          "licenseName": "Public domain（1856年刊。著作権の保護期間が切れている）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "checkedAt": "2026-12-14"
         }
       ]
     }

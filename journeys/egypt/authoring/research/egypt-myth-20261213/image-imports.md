@@ -110,3 +110,15 @@
 - 台座の前の面の字のうち、どれがホルス名かは写真で見分けられなかった。囲む所は前の面の全体にし、台詞でも個々の字を指していない。
 - 南の墓の、走る王の浮き彫りと、コブラの頭の帯の写真は、使えるライセンスの物を見つけられなかった。台詞は観光・考古省の南の墓の頁の記述に合わせ、画像は出していない。
 - 囲む所（`# exhibit_focus:`）：座像＝顔 `0.41 0.09 0.18 0.11`、台の前の面の字 `0.26 0.87 0.48 0.11`／青い板＝板の並び `0.4 0.45 0.2 0.12`。拡大して目で確かめた。
+
+## セラペウム：`eg_cairo_serapeum.ink`（2026-12-14）
+
+| 画像（assets の id） | 展示の欄 | 元 | ライセンスの確かめ方 | 切り抜き |
+| --- | --- | --- | --- | --- |
+| `eg_img_cairo_serapeum_apis_bronze` 1600×1280 | `eg_exhibit_cairo_serapeum_apis_bronze` アピスの青銅の小像 | Met 04.2.486「Apis」（`https://www.metmuseum.org/art/collection/search/552470`。銅合金、H10.8×L12.6cm、664–30 BCE、Gift of Darius Ogden Mills, 1904）の配信の画像 04.2.486_EGDP014918.jpg（2000×1600） | Met の API（`collectionapi.metmuseum.org/public/collection/v1/objects/552470`）の `isPublicDomain: true`（オープンアクセスの CC0） | なし（縮小だけ） |
+| `eg_img_cairo_serapeum_mariette_plate` 784×928 | `eg_exhibit_cairo_serapeum_mariette_plate` アピスの墓の部屋（1856年の挿し絵）。観察 `cairo_serapeum` の画像と、用語 `eg_term_cambyses` の画像にも使う | Internet Archive `choixdemonument00marigoog`（Mariette『Choix de monuments et de dessins découverts ou exécutés pendant le déblaiement du Sérapéum de Memphis』、Gide et J. Baudry、1856年。Google のスキャン）の PDF の33頁。図版の題「Vue de l'une des chambres intérieures de la tombe d'Apis」、署名「Barbot del.」 | 1856年刊。Internet Archive の項目の権利の欄が NOT_IN_COPYRIGHT | なし（PDF から図版の画像だけを `pdfimages` で取り出した。頁の余白と図版の題は元から入っていない） |
+
+- メトロポリタン美術館の作品の頁はブラウザの確認で読めなかったので、展示の説明は公開 API の記録（年代・大きさ・寄贈）と、写真で見える所（額の三角、角のあいだの円盤とコブラ、背中の線）だけで書いた。
+- 挿し絵の説明は、同じ本の9頁の図版 VI の説明（脇の部屋、アマシスの時代からの花崗岩の棺、部屋は64、ふたの上の石はさげすみの印だろうという見立て）を、PDF の頁の画像で読んで書いた。棺の重さ（マリエットは6万5千キロ以上と書く）は、後の測り方と違うので出していない。
+- カンビュセスがアピスの前にひざまずく墓碑（ルーヴル）の写真は、ウィキメディア・コモンズの問い合わせが回数の制限で断られたので、使っていない。
+- 囲む所（`# exhibit_focus:`）：小像＝額の三角 `0.32 0.28 0.1 0.12`。拡大して目で確かめた。
