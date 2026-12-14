@@ -435,7 +435,7 @@ image: gt_img_term_lac_bangles
 :::
 
 ::: term gt_term_charbagh
-name: チャハール・バーグ
+name: チャールバーグ
 category: design
 line: 水路で四つに区切る、楽園を表す庭。フマユーン廟はインド最初の庭園墓とされる。
 image: gt_img_term_charbagh
@@ -460,7 +460,7 @@ image: gt_img_term_jharokha
 ::: term gt_term_kundan
 name: クンダン
 category: design
-line: 金箔をはさんで宝石をはめ込む技法。ジャイプルは昔からその中心地。
+line: 金箔をはさんで宝石をはめ込む技法。ジャイプールは昔からその中心地。
 photo_note: 写真は、ジャイプールで作られた19世紀の金の腕飾り
 image: gt_img_term_kundan
 :::
@@ -920,7 +920,7 @@ image: gt_img_term_samrat_yantra
 ::: term gt_term_tutu
 name: ミイラ「トゥトゥ」
 category: thing
-line: 神官の家の娘とされるミイラ。カイロの博物館から贈られ、ジャイプルへ来た。
+line: 神官の家の娘とされるミイラ。カイロの博物館から贈られ、ジャイプールへ来た。
 image: gt_img_term_tutu
 :::
 
@@ -1291,7 +1291,7 @@ note: ゴルガッパの最後の一つで、どちらかがお腹を壊した�
 :::
 
 ::: flag gt_delhi_harbans_fear_told
-note: バングラー・サーヒブで、ハルバンスがカナダへ行かない本当の理由を話した
+note: バングラ・サーヒブで、ハルバンスがカナダへ行かない本当の理由を話した
 :::
 
 ::: flag gt_delhi_heroine_sick

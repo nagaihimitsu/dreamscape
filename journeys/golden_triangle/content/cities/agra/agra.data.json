@@ -25,7 +25,7 @@
         "cityId": "agra",
         "nameJa": "タージ・マハル",
         "nameEn": "Taj Mahal",
-        "descriptionJa": "タージ・マハルは、アーグラのヤムナー川右岸に建つ白大理石の墓廟。ムガル皇帝シャー・ジャハーンが妃ムムターズ・マハルをしのんで建て、17年をかけて1648年に完成した。ラージャスターン州マクラーナ産の大理石で覆われたムガル建築の最高峰で、1983年に世界遺産に登録された。",
+        "descriptionJa": "タージ・マハルは、アーグラのヤムナー川右岸に建つ白大理石の墓廟。ムガル皇帝シャー・ジャハーンが妃ムムターズ・マハルをしのんで建て、17年をかけて1648年に完成した。ラージャスターン州マクラナ産の大理石で覆われたムガル建築の最高峰で、1983年に世界遺産に登録された。",
         "latitude": 27.17501,
         "longitude": 78.04209,
         "backgroundId": "gt_bg_agra_taj_mahal",
@@ -137,7 +137,7 @@
             "url": "https://asiagracircle.in/tajmahal.html",
             "checkedAt": "2026-11-11",
             "claimType": "documented_fact",
-            "claimJa": "墓廟はヤムナー川の右岸にあり、外装の白大理石はラージャスターンのマクラーナから運ばれた。ASIアーグラ管区は世界遺産としてTaj Mahal (1983) を挙げる。"
+            "claimJa": "墓廟はヤムナー川の右岸にあり、外装の白大理石はラージャスターンのマクラナから運ばれた。ASIアーグラ管区は世界遺産としてTaj Mahal (1983) を挙げる。"
           }
         ],
         "closedWeekdays": [
@@ -248,7 +248,7 @@
             "url": "https://agra.nic.in/tourist-place/agra-fort/",
             "checkedAt": "2026-11-11",
             "claimType": "documented_fact",
-            "claimJa": "全長2.5kmの城壁の内側に、ジャハーンギール宮殿、ハース・マハル、ディーワーネ・アーム、ディーワーネ・ハースなどがある。"
+            "claimJa": "全長2.5kmの城壁の内側に、ジャハーンギール宮殿、ハース・マハル、ディーワーニ・アーム、ディーワーニ・ハースなどがある。"
           }
         ],
         "landmarkIds": [
@@ -530,7 +530,7 @@
             "url": "https://agra.nic.in/tourist-place/fatehpur-sikri/",
             "checkedAt": "2026-11-11",
             "claimType": "documented_fact",
-            "claimJa": "建造物には世界有数の高さの門である54mのブランド・ダルワーザ、ジャーマー・マスジド、パンチ・マハル、ディーワーネ・ハースなどがある（建設年はクイズの1569年と資料で異なるため、本文は「16世紀後半」とした）。"
+            "claimJa": "建造物には世界有数の高さの門である54mのブランド・ダルワーザ、ジャーマー・マスジド、パンチ・マハル、ディーワーニ・ハースなどがある（建設年はクイズの1569年と資料で異なるため、本文は「16世紀後半」とした）。"
           }
         ],
         "landmarkIds": [
@@ -1101,7 +1101,7 @@
             "url": "https://tajmahal.gov.in/pdf/Metro-rail-service-in-Agra.pdf",
             "checkedAt": "2026-11-07",
             "claimType": "documented_fact",
-            "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
+            "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージ・ガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
           },
           {
             "publisher": "Wikipedia",
@@ -1715,7 +1715,7 @@
             "url": "https://tajmahal.gov.in/pdf/Metro-rail-service-in-Agra.pdf",
             "checkedAt": "2026-11-07",
             "claimType": "documented_fact",
-            "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
+            "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージ・ガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
           },
           {
             "publisher": "Wikipedia",
@@ -2232,7 +2232,7 @@
             "url": "https://tajmahal.gov.in/pdf/Metro-rail-service-in-Agra.pdf",
             "checkedAt": "2026-11-07",
             "claimType": "documented_fact",
-            "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
+            "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージ・ガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
           },
           {
             "publisher": "Wikipedia",
@@ -6238,7 +6238,7 @@
             "url": "https://tajmahal.gov.in/pdf/Metro-rail-service-in-Agra.pdf",
             "checkedAt": "2026-11-07",
             "claimType": "documented_fact",
-            "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
+            "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージ・ガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
           },
           {
             "publisher": "Wikipedia",
@@ -7006,7 +7006,7 @@
         "url": "https://tajmahal.gov.in/pdf/Metro-rail-service-in-Agra.pdf",
         "checkedAt": "2026-11-07",
         "claimType": "documented_fact",
-        "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
+        "claimJa": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージ・ガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。"
       },
       "s7_wikipedia_agra_metro": {
         "publisher": "Wikipedia",
@@ -7349,7 +7349,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -7616,7 +7616,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -8807,7 +8807,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -8836,7 +8836,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -8865,7 +8865,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -8894,7 +8894,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -8923,7 +8923,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -8952,7 +8952,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -8981,7 +8981,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -9010,7 +9010,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-07",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -9043,7 +9043,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-09",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -9804,7 +9804,7 @@
         "mode": "metro",
         "status": "not_applicable",
         "checkedAt": "2026-11-09",
-        "reasonJa": "チーニー・カ・ラウザの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
+        "reasonJa": "チーニー・カ・ラウザーの近くに営業中の地下鉄の駅がない（ヤムナー川の北岸で、最寄りの営業中の駅まで3km以上）。",
         "sourceRefs": [
           "s6_upmrc_agra_metro",
           "s7_wikipedia_agra_metro",
@@ -10678,7 +10678,7 @@
               "url": "https://www.nonprod.lonelyplanet.com/points-of-interest/jama-masjid/1294054",
               "checkedAt": "2026-11-10",
               "claimType": "legend",
-              "claimJa": "サリーム・チシュティの墓には、子どもを望む女性が、格子（ジャーリー）に糸を結びに来る。"
+              "claimJa": "サリーム・チシュティーの墓には、子どもを望む女性が、格子（ジャーリー）に糸を結びに来る。"
             },
             {
               "publisher": "youngintach.org（発行者の記載なし）",
@@ -10839,7 +10839,7 @@
               "url": "https://en.wikipedia.org/wiki/Zardozi",
               "checkedAt": "2026-11-26",
               "claimType": "documented_fact",
-              "claimJa": "ザルドージーの名は、ペルシャ語の zar（金）と dozi（縫うこと）から。今の職人は、金や銀の色をかけた銅の針金と絹糸を組み合わせて使う。アーグラは、ザルドージーの小さな中心地の一つに挙げられている。"
+              "claimJa": "ザルドージーの名は、ペルシア語の zar（金）と dozi（縫うこと）から。今の職人は、金や銀の色をかけた銅の針金と絹糸を組み合わせて使う。アーグラは、ザルドージーの小さな中心地の一つに挙げられている。"
             },
             {
               "publisher": "Google Arts & Culture（Dastkari Haat Samiti）",
