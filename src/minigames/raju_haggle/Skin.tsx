@@ -63,8 +63,8 @@ const lookOf = (view: StepPickView<RajuHaggleOutcome>): RajuLook | null => (view
 
 /**
  * His words now: his end, a nudge, what his last stare did, else his look's. What a stare did stays while its moment lasts,
- * and `holding` (a stare within RAJU_SAY_MS) keeps it over his routine's next look a while, so it can be read (2026-11-14
- * playtest: 「もう無理だってば！」 stayed 0.1–0.7 s).
+ * and `holding` (a stare within RAJU_SAY_MS) keeps it over his routine's next look a while, so it can be read (else
+ * 「もう無理だってば！」 would stay 0.1–0.7 s).
  */
 export function rajuCallJa(view: StepPickView<RajuHaggleOutcome>, available: readonly string[], waiting: boolean, seed: number, pride: number, full: number,
   holding = false): string {
@@ -260,7 +260,7 @@ function RajuHaggleField({ available, still, seed, cast, art, sound, vibrate, vi
         </div>
       )}
       {/* His look in words, for a screen reader only: the band shows the price and the stares left, never his mood (his face,
-          his pose and his words carry it: 2026-11-14 playtest). */}
+          his pose and his words carry it). */}
       <p className="sr-only" aria-live="polite" data-testid="raju-look">{lookJa(view, tuning)}</p>
       <div className="mg-raju-haggle-paper mg-play-object" ref={paper} data-none={nothingPayable || undefined}>
         <p className="mg-raju-haggle-paper-title">{t("地図の値段")}</p>
@@ -300,8 +300,8 @@ export function lookJa(view: StepPickView<RajuHaggleOutcome>, tuning: StepPickTu
 }
 
 /**
- * The top band: the price on show and the landed stares it still takes to come down (2026-11-14 playtest: his mood in the
- * band turned reading him into reading a label; it is his face, pose and words now). A stare that bounces leaves it as it
+ * The top band: the price on show and the landed stares it still takes to come down (his mood in the
+ * band would turn reading him into reading a label; his face, pose and words carry it). A stare that bounces leaves it as it
  * was; at ₹30 it says he will go no lower.
  */
 function status(view: StepPickView<RajuHaggleOutcome>, available: readonly RajuHaggleOutcome[], tuning: StepPickTuning): string {

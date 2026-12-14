@@ -5,7 +5,7 @@ import { openIdList, writeIdList } from "../../persistence/id-list";
 import { getJourneyForCity } from "../../content/journeys";
 
 /**
- * The words of the country (2026-11-11 user decision; 英語ノートの「その国の言葉」 until 2026-11-20, then ≡メニュー's
+ * The words of the country (2026-11-11 user decision; ≡メニュー's
  * 「旅のことば」). A line's `# local_word: <id>` teaches
  * a word of learning/local-words.json when the line is shown in normal play; this device remembers it per journey
  * (LOCAL_WORDS_KEY: `{ "schemaVersion": 1, "ids": [...] }`, in the order learned), never the save. Learning a word again

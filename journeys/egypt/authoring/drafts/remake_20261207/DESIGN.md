@@ -205,7 +205,7 @@ PLAN.md の「作り直し（2026-12-07）」で選んだ案の、旅全体の�
 | 10 | `fanous_glow`（ある） | — | ハーン・ハリーリの路地 | ランタンの影の模様を探す |
 
 - 予備：舟の縫い目をほどいて腹を開ける（`hull_open`、step_pick。ギザのフィナーレの後）。パンの印と舳先の印を見比べる（`bread_mark`、search。宿の朝）。
-- 今あるほかの4本（`minaret_climb`・`galabeya_haggle`・`ahwa_intro`・`cartouche_ring`）は、場面が新しい筋に残れば使う。残らなければ、コードは残して使わない（旅行編から外すだけ）。
+- 今あるほかの3本（`minaret_climb`・`galabeya_haggle`・`cartouche_ring`）は、場面が新しい筋に残れば使う。残らなければ、使わないミニゲームとしてコードも消す（`ahwa_intro` は新しい筋に置かないので消した。[SCENE_PLAN.md](SCENE_PLAN.md)）。
 - 置かない所：告白のデート、推理クイズの knot（今の決まりのとおり）。
 
 ## 13. 品物

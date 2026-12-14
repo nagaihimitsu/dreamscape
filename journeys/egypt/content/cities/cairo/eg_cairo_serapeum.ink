@@ -6,7 +6,7 @@ INCLUDE modules.ink
 // 設計：journeys/egypt/authoring/drafts/EXPANSION_DESIGN.md 2.2（主題「書いたのに、残らなかった記録」）。
 // 2026-11-30 に作り直した（REWRITE_20261130.md 4章。反転の型 13「物の来歴が分かって、意味がひっくり返る」）。
 // 事実の元：Wikipedia「Serapeum of Saqqara」「Auguste Mariette」「Aida」、観光・考古省 egymonuments.gov.eg「Saqqara」（2026-11-30 に開いた）。
-// クイズの出典は quizzes/eg_cairo_special_c_serapeum_quiz.json、ケース資料の出典は tourism/catalog.json の各資料。
+// クイズの出典は cairo.data.json の sources（クイズの欄の問題IDごと）、ケース資料の出典は tourism/catalog.json の各資料。
 // - 「古代人には作れない謎の箱」の話は持ち込まない。相手の主張は「記録の有無」だけ。
 // - 回廊の長さ・棺の数・マリエットの人物評（「国外に流さず守った」）は言わない。
 // - 推理の一段：資料の2枚は、どちらも「書いた」とは書いていない。洪水で「失われた」メモと、人が「借りていった」日誌。

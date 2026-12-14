@@ -101,7 +101,6 @@ description: タヴェルニエによれば、タージの庭では、ヨーロ�
 -> gt_agra_taj_mahal_guide ->
 # background: gt_bg_agra_taj_mahal
 # speaker: narrator
-# leave: enemy
 # term: gt_term_diana_bench
 二人は、白い大理石のベンチの前の、記念写真の列に並んでみた。前には、二十人ほど。
 # speaker: narrator
@@ -729,7 +728,7 @@ wrong: タージ・ガンジは狩猟場でも古い農村でもなく、南門�
 ……それは、受け取ります。そこは、譲らないです
 -> END
 
-// 推理クイズC（証拠連結）の主張。battles/catalog.json の gt_agra_finale_battle の reasoning（roundIndex 1）が、1問目（1つ目のクイズの欄）の後にここを読む。
+// 推理クイズC（証拠連結）の主張。場面 gt_agra_finale_battle の -> reasoning ->（1問目（1つ目のクイズの欄）の後）が、ここを読む。資料と正解は、データファイルの scenes/catalog.json の、この場面の reasoning。
 // 証拠は tourism/catalog.json のタージ・マハルの手がかり4つ。正しい組は、タヴェルニエの記録（「黒い」と書いていない）と、メヘターブ・バーグの調査（池のある庭）。
 === gt_agra_finale_battle_claim ===
 # background: gt_bg_agra_mehtab_bagh_sunset

@@ -10,7 +10,7 @@ import "./fit-text.css";
  * its width from its words. Refits when the heading's width or size (the 文字の大きさ setting) changes, and when a web
  * font arrives. Where nothing can be measured (a hidden heading, the tests' DOM), the words stay at the heading's size.
  */
-export function FitText({ text, className, minScale = 0.8, maxLines = 2 }: { text: string; className?: string; minScale?: number; maxLines?: number }) {
+export function FitText({ text, minScale = 0.8, maxLines = 2 }: { text: string; minScale?: number; maxLines?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const words = ref.current;
@@ -65,5 +65,5 @@ export function FitText({ text, className, minScale = 0.8, maxLines = 2 }: { tex
       document.fonts?.removeEventListener?.("loadingdone", refit);
     };
   }, [text, minScale, maxLines]);
-  return <span ref={ref} className={className ? `fit-text ${className}` : "fit-text"}>{text}</span>;
+  return <span ref={ref} className="fit-text">{text}</span>;
 }

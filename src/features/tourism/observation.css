@@ -190,8 +190,8 @@
   pointer-events: none;
 }
 /* Over the photo (§2.4): the place as a display-only chip (.ds-chip.is-dark), 手がかり帳 as a dark pressable. */
-/* The place's name gives way (it wraps) before 手がかり帳, which keeps its word on one line (2026-11-14, the phone UI
-   audit: 「手がか／り帳」 under a long name). */
+/* The place's name gives way (it wraps) before 手がかり帳, which keeps its word on one line (never
+   「手がか／り帳」 under a long name). */
 .observation-location { min-width: 0; overflow-wrap: anywhere; }
 .observation-overlay .notebook-button {
   flex: none;
@@ -207,7 +207,7 @@
 }
 .observation-options { align-items: center; gap: var(--ds-space-1); }
 .observation-marker-toggle { white-space: nowrap; }
-/* 「進む」 on its own row under the toolbar, its wide part (2026-11-14, the phone UI audit: it was the row's smallest
+/* 「進む」 on its own row under the toolbar, its wide part (not the row's smallest
    button). */
 .observation-next { display: flex; align-items: stretch; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-2); }
 .observation-next .observation-proceed {
@@ -231,7 +231,7 @@
   .observation-next { flex: 1 0 100%; grid-column: 1 / -1; gap: var(--ds-space-2); margin: var(--ds-space-1) 0 var(--ds-space-2); }
 }
 
-/* More than one photo to look at (2026-11-30, a landmark's observationImageAssetIds): ‹ › at the photo's sides, as the SNS's
+/* More than one photo to look at (a landmark's observationImageAssetIds): ‹ › at the photo's sides, as the SNS's
    cards turn (sns.css .sns-turn; none at either end), and a dot per photo at its foot on a smoke pill (the place's pill's
    ground). A finger's swipe across the whole photo turns it too; the photo turned to comes in from the side it was pulled
    from, as 旅の記録's photos (travel-log.css; none with less motion). */

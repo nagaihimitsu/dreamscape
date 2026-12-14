@@ -8,7 +8,7 @@ const percent = (fraction: number) => `${fraction * 100}%`;
 /**
  * The reveal under an answer's explanation (a quiz question's revealRegion, user decision 2026-11-11): the
  * battle's landmark photo (the one behind the battle; the same file, already loaded), or another of the landmark's
- * observation photos the question names (revealImageAssetId, 2026-11-30; fetched beforehand, preload-ahead.ts), in a small frame at its own
+ * observation photos the question names (revealImageAssetId; fetched beforehand, preload-ahead.ts), in a small frame at its own
  * proportions, slowly zooming toward the region while an outline around it fades in (battle.css; under reduced
  * motion the photo stays whole and the outline shows at once) and the question's one-line caption when it has one.
  * No credit under it (2026-11-15 user decision): it is the photo ≡メニュー's 「画像の出典」 opens over the battle (GameApp's

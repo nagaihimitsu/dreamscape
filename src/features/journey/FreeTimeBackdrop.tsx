@@ -8,7 +8,7 @@ import { motionReduced } from "../../components/reduced-motion";
  * screen and cropped to fill it; or a plain grey gradient when the city has none. Decorative only: every
  * text over it sits on its own card (§2.4); a photo's credit is in ≡メニュー's 「画面の出典」, own artwork has none.
  *
- * A city with a moving backdrop (`backdropVideoPath`, 2026-11-25) plays it muted in a loop over the artwork, which is
+ * A city with a moving backdrop (`backdropVideoPath`) plays it muted in a loop over the artwork, which is
  * its first frame: the artwork shows while it loads, when the browser refuses to play it (iOS Low Power Mode) or the
  * file cannot load, and instead of it under reduced motion (the game's 「演出を短縮する」 or the system's) or
  * データセーバー.

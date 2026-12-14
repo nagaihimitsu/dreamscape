@@ -37,7 +37,7 @@ export function visitedPlaceIdsIn(game: Readonly<GameState>, cityId: string): st
 
 /**
  * The places of a city of the journey where something happened, the only ones the saved records keep for every city and
- * day (旅の数字's 「出来事のあった場所」, 2026-11-13; a place only passed through is kept for today only): an observation a
+ * day (旅の数字's 「出来事のあった場所」; a place only passed through is kept for today only): an observation a
  * seen scene opens, or a seen scene drawn there (docs/17 stage 3c-2: the scenes' records); a map event finished there (a scene
  * seen). In the city's place order; none for a city whose content this build
  * lacks.

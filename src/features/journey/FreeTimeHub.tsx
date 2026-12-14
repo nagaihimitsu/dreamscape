@@ -12,10 +12,10 @@ export type FreeTimeHubProps = {
   onCancelTour: () => boolean;
   onTravelWait: (minutes: number) => boolean;
   onTravelSleep: (mode: TravelRoute["mode"], viaPlaceId: string | null) => boolean;
-  /** The shop's 「買う」 and 「着てみる」 (ShopCard; 2026-11-20): the outfit bought or worn, true when it happened. */
+  /** The shop's 「買う」 and 「着てみる」 (ShopCard): the outfit bought or worn, true when it happened. */
   onBuyOutfit: (outfitId: string) => boolean;
   onWearOutfit: (outfitId: string) => boolean;
-  /** A talking shop's 「店に入る」 (ShopCard; 2026-11-26): its scenes open, true when they did. */
+  /** A talking shop's 「店に入る」 (ShopCard): its scenes open, true when they did. */
   onEnterShop: () => boolean;
   nextCityName?: string;
   onDepart: () => void;
@@ -26,8 +26,8 @@ export type FreeTimeHubProps = {
 };
 
 /**
- * Free time (docs/02 「街歩きの画面」): B案「写真札で旅先を選ぶ」 (a new city starts its cards afresh). The previous
- * map-and-list screen (MapListFreeTime) was removed on 2026-11-29 (「躊躇なく最適化して」); git history keeps it.
+ * Free time (docs/02 「街歩きの画面」): B案「写真札で旅先を選ぶ」 (a new city starts its cards afresh). It is the
+ * only free-time screen (2026-11-29 user decision 「躊躇なく最適化して」).
  */
 export function FreeTimeHub(props: FreeTimeHubProps) {
   return <PhotoCardFreeTime key={props.game.currentCityId} {...props} />;

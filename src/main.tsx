@@ -25,7 +25,7 @@ const showDebug = debugAllowed && query.has("debug");
 const showCharacterPreview = debugAllowed && query.has("character-preview");
 // Later visits read the game's files from the browser (production builds only; src/app/service-worker.ts). On the
 // game's own page, a device that keeps a journey for 「オフラインで遊ぶ」 also looks for a newer build of it.
-// No picture is ever dragged out of the game (2026-11-29: one rule for every picture, instead of each one's
+// No picture is ever dragged out of the game (one rule for every picture, instead of each one's
 // draggable={false}): a drag on a photo moves its card or turns the page; styles.css's img rule does the same in Safari.
 // The page's language is the one played (src/i18n): screen readers and the fonts' line breaking follow it.
 document.documentElement.lang = language;

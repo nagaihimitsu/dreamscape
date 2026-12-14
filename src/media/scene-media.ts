@@ -3,7 +3,7 @@ import type { ReactionMark } from "../content/dialogue-reactions";
 import type { StoryFrame } from "../story/frame-reader";
 import type { PreloadPriority, PreloadRequest } from "./preload-queue";
 
-// What a story line puts on screen that has to be loaded (2026-11-13, the background loading: preload-ahead.ts): its
+// What a story line puts on screen that has to be loaded (the background loading: preload-ahead.ts): its
 // voice, its scene's picture, the figures on stage with their expressions, the album picture it takes or recalls, the
 // photo of its 旅の図鑑 card, its mini-game's pictures and its sound effect. Pure: the catalog lookups are given (preload-ahead.ts gives the content's),
 // so a line read ahead (src/story/runtime.ts peekStory) names the same files its screen will load.
@@ -91,7 +91,7 @@ export function frameMedia(frame: StoryFrame, look: SceneLook, catalog: MediaCat
 export type StoryAhead = { lines: readonly StoryFrame[]; choices: readonly (readonly StoryFrame[])[] };
 
 /**
- * The files of the line on screen and of the lines read ahead (2026-11-13): the line on screen and the next one first
+ * The files of the line on screen and of the lines read ahead: the line on screen and the next one first
  * ("next": the screen loads the one, the reader's next tap shows the other), the lines after it "soon"; after a choice
  * nobody has made yet, the first line of each "soon" and the next ones "idle".
  */

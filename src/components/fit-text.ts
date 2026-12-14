@@ -1,5 +1,5 @@
 // The way a heading's words sit (2026-11-25 user decision, docs/02_TECH_ARCHITECTURE.md「見出しの字の収め方」): a name
-// that a writer gives (a place, a term, an item, a chapter) wraps as any Japanese text (2026-11-27: not only between
+// that a writer gives (a place, a term, an item, a chapter) wraps as any Japanese text (not only between
 // its phrases), and takes the largest size that keeps it to the fewest lines: first one line down to a smaller
 // size, then two lines at the full size, as a game's auto-size (Unity's TextMeshPro Auto Size and the like). Pure parts;
 // FitText.tsx measures and renders.
@@ -23,7 +23,7 @@ export function fitScale(basePx: number, linesAt: (scale: number) => number, { m
     measured.set(index, counted);
     return counted;
   };
-  // Whole on one line at the heading's own size: that is the answer (2026-11-29: measured first, so a name that fits,
+  // Whole on one line at the heading's own size: that is the answer (measured first, so a name that fits,
   // most of them, is laid out once rather than at the smallest size and along a search back to its own).
   if (lines(0) <= 1) return 1;
   const last = scales.length - 1;

@@ -5,7 +5,7 @@ import { musicPath, type MusicData, type MusicPlay } from "../content/music";
 import { createLoopPlayer } from "./loop-player";
 import type { MusicDuck, SceneMusic } from "./scene-music";
 
-// The background music (2026-11-12): the track the screen asks for (src/audio/scene-music.ts) streamed from
+// The background music: the track the screen asks for (src/audio/scene-music.ts) streamed from
 // `assets/bgm/<ID>.mp3` by a looping player (loop-player.ts: two audio elements on the page's AudioContext, a 1.5 s
 // crossfade, the quiz's muffle, the lowerings and ≡メニュー's 「BGMの大きさ」). Nothing plays while the page is hidden, the
 // page's audio is suspended or 「BGMを流す」 is off, and nothing is fetched while it is off. Presentation only: a track

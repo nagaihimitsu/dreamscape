@@ -20,7 +20,7 @@ const landmarkId = "milano_last_supper";
 const clueIds = ["mi_milano_last_supper_perspective", "mi_milano_last_supper_apostle_groups", "mi_milano_last_supper_technique_card"] as const;
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-tourism-content-"));
-  await prepareContentFixture(fixture);
+  await prepareContentFixture(fixture, { journeys: ["milano"] });
 });
 afterEach(async () => {
   await rm(fixture, { recursive: true, force: true });

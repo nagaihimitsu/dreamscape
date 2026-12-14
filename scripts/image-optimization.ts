@@ -187,7 +187,7 @@ export function tourismPhotoWarnings(sources: ContentSources, photos: readonly T
 // the copies are about 80 % smaller, with no difference visible at phone size. A copy keeps the served path, so
 // nothing that names it changes. `npm run images:optimize` makes the copies from the originals (optimize-images.ts);
 // content:build warns about a portrait still served lossless. The sample journey's portraits are left alone.
-// The drawings of a pose's moving standing picture (its base, layers and face drawings; 2026-11-29) are served the
+// The drawings of a pose's moving standing picture (its base, layers and face drawings) are served the
 // same way, their originals at the same paths below authoring/ (live-portrait-assets.ts names them).
 
 /** sharp's WebP settings of a served portrait: lossy colour, lossless alpha (alphaQuality 100), sharp RGB→YUV conversion. */

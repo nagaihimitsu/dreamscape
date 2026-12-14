@@ -3,7 +3,7 @@ import { defineMiniGame } from "../contract";
 
 /**
  * `boat_haggle` (a skin of `step_pick` with moods): the carved boat at Adly's stall in Khan el-Khalili, on the evening of the
- * arrival in Cairo (the Egypt remake, 2026-12-07). The heroine has noticed the one boat whose sail is tied with real rope,
+ * arrival in Cairo. The heroine has noticed the one boat whose sail is tied with real rope,
  * and haggles for the first time in her life; the player reads the stall owner's face and gives her the cue for her line
  * (「この縄、本物ですよね」). When his eyes go to the rope knot (he knows it is real), the line lands and the tag comes down
  * EGP 600, 500, 400, 300; while he boasts of the boat or calls to the street, it bounces. At 500 he turns his back

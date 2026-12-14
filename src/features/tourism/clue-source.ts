@@ -3,7 +3,7 @@ import { sceneGivenClueIds, tourismClues, type TourismClue } from "../../content
 import type { GameState } from "../../domain/game-state-schema";
 import { screenFor } from "../../domain/screen";
 
-// Where 手がかり帳 says a clue came from (2026-11-18), and the word the game says when a clue is recorded. A clue some scene
+// Where 手がかり帳 says a clue came from, and the word the game says when a clue is recorded. A clue some scene
 // gives (`# clue:`, `# on_done: clue`) was heard in conversation: the book says so instead of the observation's words and
 // shows no landmark photo with it (the photo stands for what an observation looked at). The saved records do not keep how a
 // clue was recorded, so a clue a scene gives reads as heard even when an observation found it.

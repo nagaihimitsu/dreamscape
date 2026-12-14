@@ -4,7 +4,7 @@
  * open; the page asks it to take over ("activate"; it calls skipWaiting and says "activating"), and Chromium then ends
  * the older worker as soon as that one is idle.
  *
- * Why the page sees it through (2026-11-17, a reload that hung after a deploy): when one of the page's own requests
+ * Why the page sees it through (else a reload can hang after a deploy): when one of the page's own requests
  * (a picture, a font as the title appears) reaches the older worker in the instant Chromium ends it, Chromium starts
  * that worker again and does not end it a second time. The takeover then stays pending: about 30 s on a phone (until
  * the older worker is idle again), and while DevTools is attached to the worker (Playwright's tests, a developer's

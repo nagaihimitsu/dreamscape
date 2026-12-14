@@ -14,7 +14,7 @@ interface Preferences {
   autoAdvance: boolean;
   /**
    * 「未読の台詞も高速送りする」 (read-skip): off, fast-forward stops at a line not read before. On by default (user
-   * decision 2026-11-11: on a first play every line is unread, so stopping made 高速送り move one line only).
+   * decision 2026-11-11: on a first play every line is unread, so stopping would make 高速送り move one line only).
    */
   skipUnread: boolean;
   /** 「台詞の声を出す」 (useVoice.ts): on, a line's `# voice:` plays its recording. On by default. */
@@ -91,7 +91,7 @@ export function readPresentationSettings(raw: string | null): Preferences | null
       (item.vibration !== undefined && typeof item.vibration !== "boolean") ||
       (item.miniGameAuto !== undefined && typeof item.miniGameAuto !== "boolean") ||
       (item.japaneseOnTap !== undefined && typeof item.japaneseOnTap !== "boolean") ||
-      // 「英語オフ」 was a setting here for a day (2026-11-19); the quizzes are now Japanese-only (docs/16 stage 4b). A stored one is ignored.
+      // The quizzes are Japanese-only (docs/16 stage 4b): a stored 「英語オフ」 is ignored.
       (item.englishOff !== undefined && typeof item.englishOff !== "boolean") ||
       (item.dialogueSpeed !== undefined && ![0, 25, 45].includes(item.dialogueSpeed as number)) ||
       Object.keys(item).some((name) => !["schemaVersion", "confirmChoices", "reduceMotion", "autoSave", "dialogueSpeed", "autoAdvance", "skipUnread", "readAloud",

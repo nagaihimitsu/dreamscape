@@ -20,8 +20,8 @@ const MusicRoom = lazy(() => import("../features/journey/MusicRoom").then((modul
 const MiniGameCollection = lazy(() => import("../features/journey/MiniGameCollection").then((module) => ({ default: module.MiniGameCollection })));
 
 /**
- * 旅の記録 (2026-11-19: 旅の記録 and アルバム made one; TravelLog.tsx) and what opens over it (GameApp): 旅の音楽室 and
- * ミニゲーム集 beside it, the journey kept as 旅の思い出 (2026-11-19; JourneyMemories.tsx) and their own dialogs.
+ * 旅の記録 (TravelLog.tsx) and what opens over it (GameApp): 旅の音楽室 and
+ * ミニゲーム集 beside it, the journey kept as 旅の思い出 (JourneyMemories.tsx) and their own dialogs.
  */
 export function useRecords(storage: StorageLike) {
   const [open, setOpen] = useState(false);
@@ -47,7 +47,7 @@ export function useRecords(storage: StorageLike) {
   // 旅の音楽室 (MusicRoom.tsx): open, and the track it plays (the screen's own music again once it stops or closes).
   const [musicRoom, setMusicRoom] = useState(false);
   const [roomTrack, setRoomTrack] = useState<string | null>(null);
-  // ミニゲーム集 (MiniGameCollection.tsx; 2026-11-20): beside 旅の音楽室 once the journey is over.
+  // ミニゲーム集 (MiniGameCollection.tsx): beside 旅の音楽室 once the journey is over.
   const [miniGamesOpen, setMiniGamesOpen] = useState(false);
   return {
     open, setOpen, keptMemory, keptOpen, setKeptOpen, keptEndRoll, setKeptEndRoll, keptLogOpen, setKeptLogOpen, keptGame, closeKept,
@@ -56,9 +56,9 @@ export function useRecords(storage: StorageLike) {
 }
 
 /**
- * The dialogs of useRecords. 旅の音楽室, ミニゲーム集 beside 旅の記録 and the credit roll (rewards once the journey is over;
- * 2026-11-20, the room 2026-11-25) and the journey kept as 旅の思い出 (2026-11-19) open over it and close back to it;
- * 旅の数字 (2026-11-13) at its foot counts up as it opens.
+ * The dialogs of useRecords. 旅の音楽室, ミニゲーム集 beside 旅の記録 and the credit roll (rewards once the journey is over)
+ * and the journey kept as 旅の思い出 open over it and close back to it;
+ * 旅の数字 at its foot counts up as it opens.
  */
 export function RecordsDialogs({ records, game, learnedWords, reduceMotion, seen, onLike, onEndRoll, isRead, bgmOn, voiceOn, collectionPlay }: {
   records: ReturnType<typeof useRecords>;

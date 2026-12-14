@@ -7,7 +7,7 @@ export type NameBandColours = { fill: string; edge: string };
 /**
  * The speaker's name band over the talk's window (2026-11-25 user decision, after an iPhone screenshot where the one
  * speaking stood on the right and the name on the left): it stands over the speaker on the stage, so whose words
- * they are is seen at once; its colours are one grey for every speaker (2026-11-29). `x`: where across the stage the
+ * they are is seen at once; its colours are one grey for every speaker. `x`: where across the stage the
  * speaker stands (0 its left, 1 its right; dialogue-controls.css keeps the band inside the window), none when no one on
  * stage speaks (the band at the window's left).
  */

@@ -25,7 +25,7 @@ const paths = {
   sliders: `M4 6h3M11 6h9M4 12h9M17 12h3M4 18h1M9 18h11${circle(9, 6, 2)}${circle(15, 12, 2)}${circle(7, 18, 2)}`,
   swords: "M3.5 3.5L15 15M13 17l4-4M15 15l4 4M20.5 3.5L9 15M11 17l-4-4M9 15l-4 4",
   bag: "M5 8.5h14l-1 11.5H6zM9 8.5V7a3 3 0 0 1 6 0v1.5",
-  // The header's 「ノート」 (旅のことば・旅の図鑑; 2026-11-28): a spiral notepad with its lines. 「旅の記録」 (SNS・写真): a phone.
+  // The header's 「ノート」 (旅のことば・旅の図鑑): a spiral notepad with its lines. 「旅の記録」 (SNS・写真): a phone.
   note: "M6.5 4.5h11a1.5 1.5 0 0 1 1.5 1.5v13.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V6a1.5 1.5 0 0 1 1.5-1.5zM9 3v3M12 3v3M15 3v3M8.5 10.5h7M8.5 14h7M8.5 17.5h4.5",
   phone: "M8.5 2.5h7a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM11 5.5h2M10.5 18.5h3",
   hourglass: "M6.5 3.5h11M6.5 20.5h11M8 3.5c0 4.4 8 4.6 8 8.5s-8 4.1-8 8.5M16 3.5c0 4.4-8 4.6-8 8.5s8 4.1 8 8.5",
@@ -34,7 +34,7 @@ const paths = {
   star: "M12 3.6L14.29 9.44L20.56 9.82L15.71 13.81L17.29 19.88L12 16.5L6.71 19.88L8.29 13.81L3.44 9.82L9.71 9.44Z",
   map: "M3 6.3l6-2.3 6 2.3 6-2.3v13.7L15 20l-6-2.3L3 20zM9 4v13.7M15 6.3V20",
   log: "M5 6h14M5 10h14M5 14h14M5 18h9",
-  // The header's main menu (≡メニュー, 2026-11-14): three even lines.
+  // The header's main menu (≡メニュー): three even lines.
   menu: "M4 6.5h16M4 12h16M4 17.5h16",
   fast: "M3.5 6.5l7 5.5-7 5.5zM12.5 6.5l7 5.5-7 5.5z",
   eye: `${eye}${circle(12, 12, 3)}`,
@@ -50,12 +50,12 @@ const paths = {
   heart: "M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z",
   ticket: "M3.5 7.5h17v3a1.5 1.5 0 0 0 0 3v3h-17v-3a1.5 1.5 0 0 0 0-3zM14.5 7.5v9",
   speaker: "M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11",
-  // A padlock (a date's locked card, 2026-11-13) and two notes (旅の音楽室).
+  // A padlock (a date's locked card) and two notes (旅の音楽室).
   lock: "M6.5 10.5h11v9h-11zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.2v2.3",
   music: `M9 17.5V5.5l10-2v12${circle(6.8, 17.5, 2.2)}${circle(16.8, 15.5, 2.2)}`,
   // 旅の図鑑: a magnifying glass.
   lens: `${circle(10.5, 10.5, 6)}M15 15l5.5 5.5`,
-  // The header's 「服」 (2026-11-20): a clothes hanger. Free time's shop: an awning over a counter.
+  // The header's 「服」: a clothes hanger. Free time's shop: an awning over a counter.
   hanger: "M12 7.5a2 2 0 1 1 2-2c0 1.2-2 1.6-2 3.3M12 8.8L3.2 15.4c-.8.6-.4 1.6.6 1.6h16.4c1 0 1.4-1 .6-1.6z",
   shop: "M4 9.5l1.5-5h13l1.5 5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12.2v7.3h13v-7.3M10 19.5v-4.5h4v4.5",
 } as const;
@@ -63,10 +63,10 @@ const paths = {
 export type IconName = keyof typeof paths;
 
 /** A decorative line icon in the current text colour; pair it with a visible word. */
-export function Icon({ name, className }: { name: IconName; className?: string }) {
+export function Icon({ name }: { name: IconName }) {
   return (
     <svg
-      className={className ? `icon ${className}` : "icon"}
+      className="icon"
       viewBox="0 0 24 24"
       width="24"
       height="24"

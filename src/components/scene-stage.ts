@@ -11,7 +11,7 @@ export type StageLine = {
   speaker?: Speaker;
   /**
    * Nobody says it on stage: it is read off a phone's screen or a sheet (`# phone:`, `# letter:`), or heard again in
-   * someone's head (`# remembered`, 2026-11-16: its speaker is not there).
+   * someone's head (`# remembered`: its speaker is not there).
    */
   read?: boolean;
   /** A person who says the line in their own name (`# speaker: <person ID>`): their figure, when they have one (speakingPerson). */
@@ -25,7 +25,7 @@ export type StageLine = {
   enemyCue?: boolean;
   /** Who goes off stage at the line (`# leave:`; stageExit). */
   leave?: StageExit[];
-  /** The two or three who stand opposite her from the line (`# together:`, 2026-11-15, three 2026-11-20; stagePerson), as written. */
+  /** The two or three who stand opposite her from the line (`# together:`; stagePerson), as written. */
   together?: StagePerson[];
 };
 
@@ -51,7 +51,7 @@ export type StageFigure = { figure: string; standIn?: true };
 
 /**
  * Who is on stage: the heroine, and opposite her one person at a time; in a stretch of `# together:` (2026-11-15 user
- * decision) up to as many as the tag named (two, or three: 2026-11-20), `opposite` the first, `beside` the second and
+ * decision) up to as many as the tag named (two, or three), `opposite` the first, `beside` the second and
  * `far` the third (each only while that many stand). `together.places`: how many may stand there; `together.recent`:
  * those standing, the one who came on, spoke or showed themselves least recently first (the one someone else replaces
  * when every place is taken) and the most recently last.
@@ -61,7 +61,7 @@ export type Stage = {
   together?: { places: TogetherPlaces; recent: string[] };
 };
 
-/** How many may stand opposite her in a stretch of `# together:`: as many as the tag named (2026-11-20: up to three). */
+/** How many may stand opposite her in a stretch of `# together:`: as many as the tag named (up to three). */
 export type TogetherPlaces = 2 | 3;
 
 /** The places opposite her, nearest her first (Stage). */
@@ -72,7 +72,7 @@ export type OppositePlace = (typeof OPPOSITE_PLACES)[number];
 export type StageFocus = { heroine?: PortraitFocus } & { [place in OppositePlace]?: PortraitFocus };
 
 /**
- * A scene's stage (2026-11-13): the heroine from her first line or cue; opposite her, `enemyFigure` for `# speaker: enemy`
+ * A scene's stage: the heroine from her first line or cue; opposite her, `enemyFigure` for `# speaker: enemy`
  * (the scene's `# person:` with a figure), in a scene without one the generic stranger at the enemy's cued lines.
  */
 export function sceneStageOf(enemyFigure?: string): StageScene {
@@ -158,7 +158,7 @@ const names = (who: StagePerson, figure: StageFigure, scene: StageScene): boolea
 
 /**
  * Who stands on the stage after a line of a stretch of `# together:` (2026-11-15 user decision): as many places opposite
- * her as the tag names (two, or three: 2026-11-20) instead of one, from the line of the tag until no one stands there
+ * her as the tag names (two, or three) instead of one, from the line of the tag until no one stands there
  * (each taken off by `# leave:`) or the scene ends.
  * - At the tag's line those it names stand there, in the order written (the first nearer her), whoever stood before.
  * - Each stays, listening or as they are, while another speaks: no one goes but by `# leave:`.
@@ -243,7 +243,7 @@ export const figureIsEnemy = (figure: StageFigure | undefined, scene: StageScene
 
 /**
  * How a screen lays out who stands (stage-cast.css, battle.css): `two` for her and one person side by side (as without
- * `# together:`); `together` while two or three stand opposite her (2026-11-15, 2026-11-20), all in a row (her first,
+ * `# together:`); `together` while two or three stand opposite her, all in a row (her first,
  * then `opposite`, `beside`, `far`): `three` her and two, `four` her and three; without her, `pair` two side by side,
  * `trio` three.
  */
