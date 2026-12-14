@@ -16,11 +16,9 @@
     "productionStatus": "prototype"
   },
   "travel": {
-    "cityId": "samarkand",
     "places": [
       {
         "id": "samarkand_registan",
-        "cityId": "samarkand",
         "nameJa": "レギスタン広場",
         "nameEn": "Registan Square",
         "latitude": 39.65469,
@@ -70,7 +68,6 @@
       },
       {
         "id": "samarkand_shah_i_zinda",
-        "cityId": "samarkand",
         "nameJa": "シャーヒ・ズィンダ廟群",
         "nameEn": "Shah-i-Zinda",
         "latitude": 39.66248,
@@ -120,7 +117,6 @@
       },
       {
         "id": "samarkand_gur_e_amir",
-        "cityId": "samarkand",
         "nameJa": "グーリ・アミール廟",
         "nameEn": "Gur-e-Amir Mausoleum",
         "latitude": 39.64861,
@@ -170,7 +166,6 @@
       },
       {
         "id": "samarkand_bibi_khanym",
-        "cityId": "samarkand",
         "nameJa": "ビビハニム・モスク",
         "nameEn": "Bibi-Khanym Mosque",
         "latitude": 39.66069,
@@ -220,7 +215,6 @@
       },
       {
         "id": "samarkand_siyob_bazaar",
-        "cityId": "samarkand",
         "nameJa": "シヨブ・バザール",
         "nameEn": "Siyob Bazaar",
         "latitude": 39.66279,
@@ -273,7 +267,6 @@
       },
       {
         "id": "samarkand_ulugh_beg_observatory",
-        "cityId": "samarkand",
         "nameJa": "ウルグベク天文台",
         "nameEn": "Ulugh Beg Observatory",
         "latitude": 39.67506,
@@ -315,7 +308,6 @@
       },
       {
         "id": "samarkand_afrasiab_museum",
-        "cityId": "samarkand",
         "nameJa": "アフラシャブ博物館",
         "nameEn": "Afrasiyab Museum",
         "latitude": 39.66934,
@@ -357,7 +349,6 @@
       },
       {
         "id": "samarkand_hazrat_khizr",
-        "cityId": "samarkand",
         "nameJa": "ハズラティ・ヒズル・モスク前",
         "nameEn": "Hazrat Khizr Mosque Exterior",
         "latitude": 39.66343,
@@ -399,7 +390,6 @@
       },
       {
         "id": "samarkand_rukhabad",
-        "cityId": "samarkand",
         "nameJa": "ルハバード廟前",
         "nameEn": "Rukhabad Mausoleum Exterior",
         "latitude": 39.65085,
@@ -441,7 +431,6 @@
       },
       {
         "id": "samarkand_university_boulevard",
-        "cityId": "samarkand",
         "nameJa": "大学大通り",
         "nameEn": "University Boulevard",
         "latitude": 39.64694,
@@ -483,7 +472,6 @@
       },
       {
         "id": "samarkand_hotel_hub",
-        "cityId": "samarkand",
         "nameJa": "サマルカンドの架空宿（ルハバード付近）",
         "nameEn": "Fictional Samarkand lodging near Rukhabad",
         "latitude": 39.65065,
@@ -8300,7 +8288,6 @@
     "events": [
       {
         "id": "uz_samarkand_main_registan",
-        "cityId": "samarkand",
         "placeId": "samarkand_registan",
         "titleJa": "レギスタン広場を巡る",
         "contentStatus": "pending_content",
@@ -8309,7 +8296,6 @@
       },
       {
         "id": "uz_samarkand_main_shah_i_zinda",
-        "cityId": "samarkand",
         "placeId": "samarkand_shah_i_zinda",
         "titleJa": "シャーヒ・ズィンダ廟群を巡る",
         "contentStatus": "pending_content",
@@ -8318,7 +8304,6 @@
       },
       {
         "id": "uz_samarkand_main_gur_e_amir",
-        "cityId": "samarkand",
         "placeId": "samarkand_gur_e_amir",
         "titleJa": "グーリ・アミール廟を巡る",
         "contentStatus": "pending_content",
@@ -8327,7 +8312,6 @@
       },
       {
         "id": "uz_samarkand_main_bibi_khanym",
-        "cityId": "samarkand",
         "placeId": "samarkand_bibi_khanym",
         "titleJa": "ビビハニム・モスクを巡る",
         "contentStatus": "pending_content",
@@ -8336,7 +8320,6 @@
       },
       {
         "id": "uz_samarkand_date_siyob_bazaar",
-        "cityId": "samarkand",
         "placeId": "samarkand_siyob_bazaar",
         "titleJa": "シヨブ・バザールでひと休み",
         "contentStatus": "pending_content",
@@ -8345,7 +8328,6 @@
       },
       {
         "id": "uz_samarkand_date_ulugh_beg_observatory",
-        "cityId": "samarkand",
         "placeId": "samarkand_ulugh_beg_observatory",
         "titleJa": "ウルグベク天文台でひと休み",
         "contentStatus": "pending_content",
@@ -8354,7 +8336,6 @@
       },
       {
         "id": "uz_samarkand_date_afrasiab_museum",
-        "cityId": "samarkand",
         "placeId": "samarkand_afrasiab_museum",
         "titleJa": "アフラシャブ博物館でひと休み",
         "contentStatus": "pending_content",
@@ -8363,7 +8344,6 @@
       },
       {
         "id": "uz_samarkand_date_hazrat_khizr",
-        "cityId": "samarkand",
         "placeId": "samarkand_hazrat_khizr",
         "titleJa": "ハズラティ・ヒズル・モスク前でひと休み",
         "contentStatus": "pending_content",
@@ -8372,7 +8352,6 @@
       },
       {
         "id": "uz_samarkand_date_rukhabad",
-        "cityId": "samarkand",
         "placeId": "samarkand_rukhabad",
         "titleJa": "ルハバード廟前でひと休み",
         "contentStatus": "pending_content",
@@ -8381,7 +8360,6 @@
       },
       {
         "id": "uz_samarkand_date_university_boulevard",
-        "cityId": "samarkand",
         "placeId": "samarkand_university_boulevard",
         "titleJa": "大学大通りでひと休み",
         "contentStatus": "pending_content",
@@ -8399,7 +8377,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "samarkand",
     "sourceRefs": {
       "network": {
         "publisher": "WikiRoutes（利用者編集交通台帳）",

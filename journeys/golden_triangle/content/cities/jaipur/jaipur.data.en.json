@@ -17,11 +17,9 @@
     "backdropVideoPath": "assets/backdrops/jaipur-free-time.mp4"
   },
   "travel": {
-    "cityId": "jaipur",
     "places": [
       {
         "id": "jaipur_amber_fort",
-        "cityId": "jaipur",
         "nameJa": "Amber Fort",
         "nameEn": "Amber Fort and Palace",
         "descriptionJa": "Amber Fort is a fortress palace on a steep hill above the town, about 11 km from central Jaipur. The kings of Amber once lived here, and it is built of pale yellow and pink sandstone. Inside, it is divided into four sections, each with its own courtyard, and it has the Diwan-i-Am (the hall of public audience) and more. It is a World Heritage Site.",
@@ -129,7 +127,6 @@
       },
       {
         "id": "jaipur_hawa_mahal",
-        "cityId": "jaipur",
         "nameJa": "Hawa Mahal",
         "nameEn": "Hawa Mahal",
         "descriptionJa": "The Hawa Mahal is the \"Palace of Winds\" in the center of Jaipur. Maharaja Sawai Pratap Singh built it in 1799, and Lal Chand Usta designed it. It is a five-story building of local pink sandstone, and its showy pink front is lined with lattice windows.",
@@ -229,7 +226,6 @@
       },
       {
         "id": "jaipur_city_palace",
-        "cityId": "jaipur",
         "nameJa": "City Palace",
         "nameEn": "City Palace Jaipur",
         "descriptionJa": "The City Palace is the royal palace of the Kachwaha family, who ruled Amber and Jaipur. It was built in the mid-18th century and expanded until the mid-20th century. It is one of the few places where a Hindu king's court from the Mughal era survives as one historic site. A museum opened in 1959 shows items the royal family collected over centuries.",
@@ -345,7 +341,6 @@
       },
       {
         "id": "jaipur_jantar_mantar",
-        "cityId": "jaipur",
         "nameJa": "Jantar Mantar",
         "nameEn": "Jantar Mantar Jaipur",
         "descriptionJa": "Jantar Mantar is a stone observatory in Jaipur. Maharaja Sawai Jai Singh II had it built from 1728 to 1734, and huge instruments for measuring time and the movement of stars and planets stand outdoors. The Samrat Yantra, said to be the tallest sundial in the world, stands out most. It is a World Heritage Site.",
@@ -445,7 +440,6 @@
       },
       {
         "id": "jaipur_jal_mahal",
-        "cityId": "jaipur",
         "nameJa": "Jal Mahal",
         "nameEn": "Jal Mahal",
         "descriptionJa": "Jal Mahal is a red sandstone palace floating in the middle of Man Sagar Lake in Jaipur. Its base is said to have been laid at the end of the 17th century, and kings repaired and expanded it in the 18th century. It is known for the view of the palace floating on the water, seen from the promenade along the lakeside road.",
@@ -526,7 +520,6 @@
       },
       {
         "id": "jaipur_nahargarh_fort",
-        "cityId": "jaipur",
         "nameJa": "Nahargarh Fort",
         "nameEn": "Nahargarh Fort",
         "descriptionJa": "Nahargarh Fort is a fort on a ridge of the Aravalli Hills above the town of Jaipur. Maharaja Sawai Jai Singh II finished it in 1734. It was used as the royal family's summer palace, and, together with Amber Fort and Jaigarh Fort, as a fort that guarded the town. From its walls you can see all of Jaipur's streets.",
@@ -607,7 +600,6 @@
       },
       {
         "id": "jaipur_albert_hall",
-        "cityId": "jaipur",
         "nameJa": "Albert Hall Museum",
         "nameEn": "Albert Hall Museum",
         "descriptionJa": "The Albert Hall Museum is a museum in Ram Niwas Garden in Jaipur, also called the Government Central Museum. It was designed by Samuel Swinton Jacob, and the building, which blends Indian and Islamic architecture with a Rajput feel, opened to the public in 1887. Inside are arts and crafts from India and abroad.",
@@ -688,7 +680,6 @@
       },
       {
         "id": "jaipur_jaigarh_fort",
-        "cityId": "jaipur",
         "nameJa": "Jaigarh Fort",
         "nameEn": "Jaigarh Fort",
         "descriptionJa": "Jaigarh Fort is a fort on Cheel ka Teela, the \"Hill of Eagles,\" about 400 m above Amber Fort. Maharaja Sawai Jai Singh II had it built in 1726, and it carries his name. It was a fort that guarded Amber Fort and the palaces below, and from its sandstone walls, which run over 3 km, you can look over the hills around.",
@@ -793,7 +784,6 @@
       },
       {
         "id": "jaipur_johari_bazaar",
-        "cityId": "jaipur",
         "nameJa": "Johari Bazaar",
         "nameEn": "Johari Bazaar",
         "descriptionJa": "Johari Bazaar is one of the oldest markets in Jaipur, near the Hawa Mahal. It was born with the building of the town in the 18th century, and it is lined with so many shops of gems, gold and silver that it is called a paradise for jewelry lovers. Besides kundan and meenakari jewelry, you can find lehariya and bandhej dyed cloth, and saris.",
@@ -882,7 +872,6 @@
       },
       {
         "id": "jaipur_panna_meena_kund",
-        "cityId": "jaipur",
         "nameJa": "Panna Meena ka Kund",
         "nameEn": "Panna Meena ka Kund",
         "descriptionJa": "Panna Meena ka Kund is a stepwell near the road between Jaipur and Amber. It was built to store rainy-season water. It is introduced as 16th-century, but almost no firm records remain. Crossing stairs fill three walls like a geometric pattern, and the remaining side has balconies on many levels.",
@@ -987,7 +976,6 @@
       },
       {
         "id": "jaipur_hotel_hub",
-        "cityId": "jaipur",
         "nameJa": "Hotel in Jaipur (fictional, inside the walls of the old city)",
         "nameEn": "fictional lodging / Badi Chaupar metro",
         "latitude": 26.92296,
@@ -6584,7 +6572,6 @@
     "events": [
       {
         "id": "gt_jaipur_main_amber_fort_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_amber_fort",
         "titleJa": "Tour Amber Fort",
         "activityMinutes": 165,
@@ -6592,7 +6579,6 @@
       },
       {
         "id": "gt_jaipur_main_hawa_mahal_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_hawa_mahal",
         "titleJa": "Tour the Hawa Mahal",
         "activityMinutes": 60,
@@ -6600,7 +6586,6 @@
       },
       {
         "id": "gt_jaipur_main_city_palace_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_city_palace",
         "titleJa": "Tour the City Palace",
         "activityMinutes": 120,
@@ -6608,7 +6593,6 @@
       },
       {
         "id": "gt_jaipur_main_jantar_mantar_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_jantar_mantar",
         "titleJa": "Tour Jantar Mantar",
         "activityMinutes": 85,
@@ -6616,7 +6600,6 @@
       },
       {
         "id": "gt_jaipur_date_jal_mahal",
-        "cityId": "jaipur",
         "placeId": "jaipur_jal_mahal",
         "titleJa": "Spend time at Jal Mahal",
         "activityMinutes": 30,
@@ -6624,7 +6607,6 @@
       },
       {
         "id": "gt_jaipur_date_nahargarh_fort",
-        "cityId": "jaipur",
         "placeId": "jaipur_nahargarh_fort",
         "titleJa": "Spend time at Nahargarh Fort",
         "activityMinutes": 90,
@@ -6632,7 +6614,6 @@
       },
       {
         "id": "gt_jaipur_date_albert_hall",
-        "cityId": "jaipur",
         "placeId": "jaipur_albert_hall",
         "titleJa": "Spend time at Albert Hall Museum",
         "activityMinutes": 90,
@@ -6640,7 +6621,6 @@
       },
       {
         "id": "gt_jaipur_date_jaigarh_fort",
-        "cityId": "jaipur",
         "placeId": "jaipur_jaigarh_fort",
         "titleJa": "Spend time at Jaigarh Fort",
         "activityMinutes": 90,
@@ -6648,7 +6628,6 @@
       },
       {
         "id": "gt_jaipur_date_johari_bazaar",
-        "cityId": "jaipur",
         "placeId": "jaipur_johari_bazaar",
         "titleJa": "Spend time at Johari Bazaar",
         "activityMinutes": 70,
@@ -6656,7 +6635,6 @@
       },
       {
         "id": "gt_jaipur_date_panna_meena_kund",
-        "cityId": "jaipur",
         "placeId": "jaipur_panna_meena_kund",
         "titleJa": "Spend time at Panna Meena ka Kund",
         "activityMinutes": 45,
@@ -6664,7 +6642,6 @@
       },
       {
         "id": "gt_jaipur_finale_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_hawa_mahal",
         "titleJa": "Out the Window",
         "activityMinutes": 45,
@@ -6672,7 +6649,6 @@
       },
       {
         "id": "gt_jaipur_date_confession",
-        "cityId": "jaipur",
         "placeId": "jaipur_hotel_hub",
         "titleJa": "What I Want to Say on the Roof",
         "activityMinutes": 15,
@@ -6680,7 +6656,6 @@
       },
       {
         "id": "gt_jaipur_date_her_confession",
-        "cityId": "jaipur",
         "placeId": "jaipur_hotel_hub",
         "titleJa": "Let Me Say It First",
         "activityMinutes": 15,
@@ -6688,7 +6663,6 @@
       },
       {
         "id": "gt_jaipur_date_reassurance",
-        "cityId": "jaipur",
         "placeId": "jaipur_hotel_hub",
         "titleJa": "Until the Chai Gets Cold",
         "activityMinutes": 15,
@@ -6696,7 +6670,6 @@
       },
       {
         "id": "gt_jaipur_date_answer",
-        "cityId": "jaipur",
         "placeId": "jaipur_hotel_hub",
         "titleJa": "An Answer That Doesn't Blame the Night",
         "activityMinutes": 30,

@@ -16,11 +16,9 @@
     "productionStatus": "prototype"
   },
   "travel": {
-    "cityId": "bukhara",
     "places": [
       {
         "id": "bukhara_ark",
-        "cityId": "bukhara",
         "nameJa": "アルク城",
         "nameEn": "Ark Citadel",
         "latitude": 39.77777778,
@@ -70,7 +68,6 @@
       },
       {
         "id": "bukhara_poi_kalyan",
-        "cityId": "bukhara",
         "nameJa": "ポイ・カリヤン",
         "nameEn": "Poi Kalyan",
         "latitude": 39.77583333,
@@ -120,7 +117,6 @@
       },
       {
         "id": "bukhara_samanid_mausoleum",
-        "cityId": "bukhara",
         "nameJa": "サーマーン朝廟",
         "nameEn": "Samanid Mausoleum",
         "latitude": 39.77694444,
@@ -170,7 +166,6 @@
       },
       {
         "id": "bukhara_lyabi_hauz",
-        "cityId": "bukhara",
         "nameJa": "リャビ・ハウズ",
         "nameEn": "Lyabi Hauz",
         "latitude": 39.77305556,
@@ -212,7 +207,6 @@
       },
       {
         "id": "bukhara_chor_minor",
-        "cityId": "bukhara",
         "nameJa": "チョル・ミノル外観",
         "nameEn": "Chor Minor exterior",
         "latitude": 39.77482706,
@@ -254,7 +248,6 @@
       },
       {
         "id": "bukhara_bolo_hauz",
-        "cityId": "bukhara",
         "nameJa": "ボロ・ハウズ外観",
         "nameEn": "Bolo Hauz exterior",
         "latitude": 39.77777778,
@@ -296,7 +289,6 @@
       },
       {
         "id": "bukhara_toki_zargaron",
-        "cityId": "bukhara",
         "nameJa": "トキ・ザルガロン",
         "nameEn": "Toki Zargaron",
         "latitude": 39.776391,
@@ -338,7 +330,6 @@
       },
       {
         "id": "bukhara_abdulaziz_khan",
-        "cityId": "bukhara",
         "nameJa": "アブドゥルアジズ・ハン・マドラサ",
         "nameEn": "Abdulaziz Khan Madrasa",
         "latitude": 39.77583333,
@@ -388,7 +379,6 @@
       },
       {
         "id": "bukhara_ulugh_beg",
-        "cityId": "bukhara",
         "nameJa": "ウルグ・ベク・マドラサ",
         "nameEn": "Ulugh Beg Madrasa",
         "latitude": 39.77667906,
@@ -438,7 +428,6 @@
       },
       {
         "id": "bukhara_magoki_attori",
-        "cityId": "bukhara",
         "nameJa": "マゴキ・アッタリ",
         "nameEn": "Magoki Attori",
         "latitude": 39.7732,
@@ -488,7 +477,6 @@
       },
       {
         "id": "bukhara_hotel_hub",
-        "cityId": "bukhara",
         "nameJa": "ブハラの滞在先",
         "nameEn": "Bukhara lodging hub",
         "latitude": 39.7727,
@@ -6501,7 +6489,6 @@
     "events": [
       {
         "id": "uz_bukhara_main_ark",
-        "cityId": "bukhara",
         "placeId": "bukhara_ark",
         "titleJa": "アルク城",
         "contentStatus": "pending_content",
@@ -6522,7 +6509,6 @@
       },
       {
         "id": "uz_bukhara_main_poi_kalyan",
-        "cityId": "bukhara",
         "placeId": "bukhara_poi_kalyan",
         "titleJa": "ポイ・カリヤン",
         "contentStatus": "pending_content",
@@ -6543,7 +6529,6 @@
       },
       {
         "id": "uz_bukhara_main_samanid_mausoleum",
-        "cityId": "bukhara",
         "placeId": "bukhara_samanid_mausoleum",
         "titleJa": "サーマーン朝廟",
         "contentStatus": "pending_content",
@@ -6564,7 +6549,6 @@
       },
       {
         "id": "uz_bukhara_main_lyabi_hauz",
-        "cityId": "bukhara",
         "placeId": "bukhara_lyabi_hauz",
         "titleJa": "リャビ・ハウズ",
         "contentStatus": "pending_content",
@@ -6585,7 +6569,6 @@
       },
       {
         "id": "uz_bukhara_date_chor_minor",
-        "cityId": "bukhara",
         "placeId": "bukhara_chor_minor",
         "titleJa": "チョル・ミノル外観",
         "contentStatus": "pending_content",
@@ -6606,7 +6589,6 @@
       },
       {
         "id": "uz_bukhara_date_bolo_hauz",
-        "cityId": "bukhara",
         "placeId": "bukhara_bolo_hauz",
         "titleJa": "ボロ・ハウズ外観",
         "contentStatus": "pending_content",
@@ -6627,7 +6609,6 @@
       },
       {
         "id": "uz_bukhara_date_toki_zargaron",
-        "cityId": "bukhara",
         "placeId": "bukhara_toki_zargaron",
         "titleJa": "トキ・ザルガロン",
         "contentStatus": "pending_content",
@@ -6648,7 +6629,6 @@
       },
       {
         "id": "uz_bukhara_date_abdulaziz_khan",
-        "cityId": "bukhara",
         "placeId": "bukhara_abdulaziz_khan",
         "titleJa": "アブドゥルアジズ・ハン・マドラサ",
         "contentStatus": "pending_content",
@@ -6669,7 +6649,6 @@
       },
       {
         "id": "uz_bukhara_date_ulugh_beg",
-        "cityId": "bukhara",
         "placeId": "bukhara_ulugh_beg",
         "titleJa": "ウルグ・ベク・マドラサ",
         "contentStatus": "pending_content",
@@ -6690,7 +6669,6 @@
       },
       {
         "id": "uz_bukhara_date_magoki_attori",
-        "cityId": "bukhara",
         "placeId": "bukhara_magoki_attori",
         "titleJa": "マゴキ・アッタリ",
         "contentStatus": "pending_content",
@@ -6720,7 +6698,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "bukhara",
     "sourceRefs": {
       "old_town": {
         "publisher": "Wikivoyage",

@@ -18,11 +18,9 @@
     "backdropVideoPath": "assets/backdrops/agra-free-time.mp4"
   },
   "travel": {
-    "cityId": "agra",
     "places": [
       {
         "id": "agra_taj_mahal",
-        "cityId": "agra",
         "nameJa": "Taj Mahal",
         "nameEn": "Taj Mahal",
         "descriptionJa": "The Taj Mahal is a white marble tomb on the right bank of the Yamuna in Agra. The Mughal emperor Shah Jahan built it in memory of his wife Mumtaz Mahal. It took 17 years and was finished in 1648. Covered in marble from Makrana in Rajasthan, it is the finest example of Mughal architecture, and it became a World Heritage Site in 1983.",
@@ -149,7 +147,6 @@
       },
       {
         "id": "agra_agra_fort",
-        "cityId": "agra",
         "nameJa": "Agra Fort",
         "nameEn": "Agra Fort",
         "descriptionJa": "Agra Fort is a walled city where the Mughal emperors lived. From 1565, Akbar rebuilt it in red sandstone, and later Shah Jahan added touches of white marble. Inside its 2.5 km of walls stand the Jahangiri Mahal, the Khas Mahal, the audience halls and more. It is a World Heritage Site.",
@@ -257,7 +254,6 @@
       },
       {
         "id": "agra_itimad_tomb",
-        "cityId": "agra",
         "nameJa": "Itimad-ud-Daulah's Tomb",
         "nameEn": "Itimad-ud-Daulah’s Tomb",
         "descriptionJa": "Itimad-ud-Daulah's Tomb is a riverside tomb about 4 km from Agra Fort, across the Yamuna. Inlays of jewel-like colored stones decorate its white marble walls, and fine carved lattice windows (jalis) are set into them. It is also known by the nickname \"Baby Taj.\"",
@@ -349,7 +345,6 @@
       },
       {
         "id": "agra_mehtab_bagh",
-        "cityId": "agra",
         "nameJa": "Mehtab Bagh",
         "nameEn": "Mehtab Bagh",
         "descriptionJa": "Mehtab Bagh is a garden on the left bank of the Yamuna, directly across from the Taj Mahal. Its name means \"Moonlight Garden.\" The emperor Babur first made it, and Shah Jahan is said to have arranged its layout later. A four-part garden with fruit trees and paths has been restored, and it is a famous place to look at the Taj across the river and take photos.",
@@ -446,7 +441,6 @@
       },
       {
         "id": "agra_fatehpur_sikri",
-        "cityId": "agra",
         "nameJa": "Fatehpur Sikri",
         "nameEn": "Fatehpur Sikri",
         "descriptionJa": "Fatehpur Sikri is the ruin of a capital built by the Mughal emperor Akbar in the late 16th century, about 40 km west of Agra. Palaces and mosques survive almost whole as a red sandstone town. The Buland Darwaza, a gate 54 m high and among the tallest in the world, rises above it. The Jama Masjid, the Panch Mahal and more stand here. It is a World Heritage Site.",
@@ -539,7 +533,6 @@
       },
       {
         "id": "agra_akbar_tomb",
-        "cityId": "agra",
         "nameJa": "Akbar's Tomb",
         "nameEn": "Akbar’s Tomb, Sikandra",
         "descriptionJa": "Akbar's Tomb is the tomb of the Mughal emperor Akbar, in Sikandra on the edge of Agra. Akbar himself began building it, and his son Jahangir finished it in 1613. In a huge four-part garden of about 119 acres stand a five-story tomb of sandstone and marble and a richly decorated great gate.",
@@ -620,7 +613,6 @@
       },
       {
         "id": "agra_ram_bagh",
-        "cityId": "agra",
         "nameJa": "Ram Bagh",
         "nameEn": "Ram Bagh",
         "descriptionJa": "Ram Bagh is a garden on the left bank of the Yamuna in Agra, made by the emperor Babur around 1528. It is said to be the oldest surviving Mughal garden in India, and it keeps its terraced paths, water channels and a pavilion with a view of the river. It is called the model for the four-part garden tradition that later passed to the Taj Mahal's garden.",
@@ -701,7 +693,6 @@
       },
       {
         "id": "agra_chini_rauza",
-        "cityId": "agra",
         "nameJa": "Chini ka Rauza",
         "nameEn": "Chini ka Rauza",
         "descriptionJa": "Chini ka Rauza is a tomb on the left bank of the Yamuna in Agra. It holds Afzal Khan, a scholar and poet who served as Shah Jahan's prime minister, and it was built around 1635. It is said to be the only building in Agra decorated all over with Persian-style glazed tiles (kashi, or chini).",
@@ -782,7 +773,6 @@
       },
       {
         "id": "agra_mariam_tomb",
-        "cityId": "agra",
         "nameJa": "Tomb of Mariam-uz-Zamani",
         "nameEn": "Tomb of Mariam-uz-Zamani",
         "descriptionJa": "The Tomb of Mariam-uz-Zamani is in Sikandra on the edge of Agra, about 1 km from Akbar's Tomb. It holds the wife of the emperor Akbar and mother of Jahangir, and it was made by rebuilding a baradari (pavilion-style building) from the Lodi period. A quiet walled garden surrounds the carved sandstone building.",
@@ -863,7 +853,6 @@
       },
       {
         "id": "agra_guru_ka_taal",
-        "cityId": "agra",
         "nameJa": "Guru ka Taal",
         "nameEn": "Guru ka Taal Gurdwara",
         "descriptionJa": "Guru ka Taal is a Sikh place of worship in Sikandra on the edge of Agra, beside the main road to Delhi. It stands by a 17th-century reservoir, and its carved sandstone tower still remains. It is said that the ninth Sikh Guru, Tegh Bahadur, came here in 1665 and gave himself up to Aurangzeb.",
@@ -944,7 +933,6 @@
       },
       {
         "id": "agra_hotel_hub",
-        "cityId": "agra",
         "nameJa": "Hotel in Agra (fictional, near the Taj Mahal South Gate)",
         "nameEn": "fictional lodging / Taj Mahal South Gate (Taj Ganj)",
         "latitude": 27.1687,
@@ -6869,7 +6857,6 @@
     "events": [
       {
         "id": "gt_agra_main_taj_mahal_battle",
-        "cityId": "agra",
         "placeId": "agra_taj_mahal",
         "titleJa": "Tour the Taj Mahal",
         "activityMinutes": 150,
@@ -6877,7 +6864,6 @@
       },
       {
         "id": "gt_agra_main_agra_fort_battle",
-        "cityId": "agra",
         "placeId": "agra_agra_fort",
         "titleJa": "Tour Agra Fort",
         "activityMinutes": 120,
@@ -6885,7 +6871,6 @@
       },
       {
         "id": "gt_agra_main_itimad_tomb_battle",
-        "cityId": "agra",
         "placeId": "agra_itimad_tomb",
         "titleJa": "Tour Itimad-ud-Daulah's Tomb",
         "activityMinutes": 70,
@@ -6893,7 +6878,6 @@
       },
       {
         "id": "gt_agra_date_mehtab_bagh",
-        "cityId": "agra",
         "placeId": "agra_mehtab_bagh",
         "titleJa": "Spend time at Mehtab Bagh",
         "activityMinutes": 60,
@@ -6901,7 +6885,6 @@
       },
       {
         "id": "gt_agra_main_fatehpur_sikri_battle",
-        "cityId": "agra",
         "placeId": "agra_fatehpur_sikri",
         "titleJa": "Tour Fatehpur Sikri",
         "activityMinutes": 180,
@@ -6909,7 +6892,6 @@
       },
       {
         "id": "gt_agra_date_akbar_tomb",
-        "cityId": "agra",
         "placeId": "agra_akbar_tomb",
         "titleJa": "Spend time at Akbar's Tomb",
         "activityMinutes": 80,
@@ -6917,7 +6899,6 @@
       },
       {
         "id": "gt_agra_date_ram_bagh",
-        "cityId": "agra",
         "placeId": "agra_ram_bagh",
         "titleJa": "Spend time at Ram Bagh",
         "activityMinutes": 60,
@@ -6925,7 +6906,6 @@
       },
       {
         "id": "gt_agra_date_chini_rauza",
-        "cityId": "agra",
         "placeId": "agra_chini_rauza",
         "titleJa": "Spend time at Chini ka Rauza",
         "activityMinutes": 45,
@@ -6933,7 +6913,6 @@
       },
       {
         "id": "gt_agra_date_mariam_tomb",
-        "cityId": "agra",
         "placeId": "agra_mariam_tomb",
         "titleJa": "Spend time at the Tomb of Mariam-uz-Zamani",
         "activityMinutes": 50,
@@ -6941,7 +6920,6 @@
       },
       {
         "id": "gt_agra_date_guru_ka_taal",
-        "cityId": "agra",
         "placeId": "agra_guru_ka_taal",
         "titleJa": "Spend time at Guru ka Taal",
         "activityMinutes": 55,
@@ -6949,7 +6927,6 @@
       },
       {
         "id": "gt_agra_finale_battle",
-        "cityId": "agra",
         "placeId": "agra_taj_mahal",
         "titleJa": "The Best Story",
         "activityMinutes": 30,
@@ -6957,7 +6934,6 @@
       },
       {
         "id": "gt_agra_date_confession",
-        "cityId": "agra",
         "placeId": "agra_hotel_hub",
         "titleJa": "What I Want to Say on the Roof",
         "activityMinutes": 15,
@@ -6965,7 +6941,6 @@
       },
       {
         "id": "gt_agra_date_reassurance",
-        "cityId": "agra",
         "placeId": "agra_hotel_hub",
         "titleJa": "Until the Chai Gets Cold",
         "activityMinutes": 15,
@@ -6992,7 +6967,6 @@
     {
       "schemaVersion": 1,
       "id": "gt_agra_tour_fatehpur_sikri",
-      "cityId": "agra",
       "titleJa": "Day tour to Fatehpur Sikri",
       "summaryJa": "A car with a driver takes you to Fatehpur Sikri. Entry tickets are included, and you return to your hotel after noon. Whether you get a guide, share a car with other guests, or have a car for just the two of you depends on how you buy the tour.",
       "steps": [

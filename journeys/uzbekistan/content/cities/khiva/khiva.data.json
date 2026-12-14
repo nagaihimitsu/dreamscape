@@ -15,11 +15,9 @@
     "productionStatus": "prototype"
   },
   "travel": {
-    "cityId": "khiva",
     "places": [
       {
         "id": "khiva_kunya_ark",
-        "cityId": "khiva",
         "nameJa": "クフナ・アルク",
         "nameEn": "Kunya Ark",
         "latitude": 41.37889,
@@ -69,7 +67,6 @@
       },
       {
         "id": "khiva_juma_mosque",
-        "cityId": "khiva",
         "nameJa": "ジュマ・モスク",
         "nameEn": "Juma Mosque",
         "latitude": 41.3775,
@@ -119,7 +116,6 @@
       },
       {
         "id": "khiva_tash_hauli",
-        "cityId": "khiva",
         "nameJa": "タシュ・ハウリ宮殿",
         "nameEn": "Tash Hauli Palace",
         "latitude": 41.37838,
@@ -169,7 +165,6 @@
       },
       {
         "id": "khiva_islam_khoja",
-        "cityId": "khiva",
         "nameJa": "イスラム・ホジャ複合体",
         "nameEn": "Islam Khoja Complex",
         "latitude": 41.3766,
@@ -219,7 +214,6 @@
       },
       {
         "id": "khiva_kalta_minor",
-        "cityId": "khiva",
         "nameJa": "カルタ・ミノル外観",
         "nameEn": "Kalta Minor exterior",
         "latitude": 41.3783,
@@ -261,7 +255,6 @@
       },
       {
         "id": "khiva_pahlavan_mahmud",
-        "cityId": "khiva",
         "nameJa": "パフラヴァン・マフムド廟前",
         "nameEn": "Pahlavan Mahmud Mausoleum exterior",
         "latitude": 41.37688,
@@ -303,7 +296,6 @@
       },
       {
         "id": "khiva_muhammad_amin_khan",
-        "cityId": "khiva",
         "nameJa": "ムハンマド・アミン・ハン・マドラサ外観",
         "nameEn": "Muhammad Amin Khan Madrasa exterior",
         "latitude": 41.37801,
@@ -345,7 +337,6 @@
       },
       {
         "id": "khiva_ota_darvoza",
-        "cityId": "khiva",
         "nameJa": "オタ門",
         "nameEn": "Ota Darvoza (West Gate)",
         "latitude": 41.37823,
@@ -387,7 +378,6 @@
       },
       {
         "id": "khiva_palvan_darvoza",
-        "cityId": "khiva",
         "nameJa": "パルヴァン門",
         "nameEn": "Palvan Darvoza (East Gate)",
         "latitude": 41.37718,
@@ -429,7 +419,6 @@
       },
       {
         "id": "khiva_bogcha_darvoza",
-        "cityId": "khiva",
         "nameJa": "バグチャ門・北側城壁",
         "nameEn": "Bogcha Darvoza (North Gate)",
         "latitude": 41.38162,
@@ -471,7 +460,6 @@
       },
       {
         "id": "khiva_hotel_hub",
-        "cityId": "khiva",
         "nameJa": "ヒヴァの架空宿（西門外）",
         "nameEn": "Fictional Khiva hotel outside the West Gate",
         "latitude": 41.3782,
@@ -3640,7 +3628,6 @@
     "events": [
       {
         "id": "uz_khiva_main_kunya_ark",
-        "cityId": "khiva",
         "placeId": "khiva_kunya_ark",
         "titleJa": "クフナ・アルクを巡る",
         "activityMinutes": 60,
@@ -3649,7 +3636,6 @@
       },
       {
         "id": "uz_khiva_main_juma_mosque",
-        "cityId": "khiva",
         "placeId": "khiva_juma_mosque",
         "titleJa": "ジュマ・モスクを巡る",
         "activityMinutes": 60,
@@ -3658,7 +3644,6 @@
       },
       {
         "id": "uz_khiva_main_tash_hauli",
-        "cityId": "khiva",
         "placeId": "khiva_tash_hauli",
         "titleJa": "タシュ・ハウリ宮殿を巡る",
         "activityMinutes": 75,
@@ -3667,7 +3652,6 @@
       },
       {
         "id": "uz_khiva_main_islam_khoja",
-        "cityId": "khiva",
         "placeId": "khiva_islam_khoja",
         "titleJa": "イスラム・ホジャ複合体を巡る",
         "activityMinutes": 45,
@@ -3676,7 +3660,6 @@
       },
       {
         "id": "uz_khiva_date_kalta_minor",
-        "cityId": "khiva",
         "placeId": "khiva_kalta_minor",
         "titleJa": "カルタ・ミノル外観を訪ねる",
         "activityMinutes": 45,
@@ -3685,7 +3668,6 @@
       },
       {
         "id": "uz_khiva_date_pahlavan_mahmud",
-        "cityId": "khiva",
         "placeId": "khiva_pahlavan_mahmud",
         "titleJa": "パフラヴァン・マフムド廟前を訪ねる",
         "activityMinutes": 40,
@@ -3694,7 +3676,6 @@
       },
       {
         "id": "uz_khiva_date_muhammad_amin_khan",
-        "cityId": "khiva",
         "placeId": "khiva_muhammad_amin_khan",
         "titleJa": "ムハンマド・アミン・ハン・マドラサ外観を訪ねる",
         "activityMinutes": 30,
@@ -3703,7 +3684,6 @@
       },
       {
         "id": "uz_khiva_date_ota_darvoza",
-        "cityId": "khiva",
         "placeId": "khiva_ota_darvoza",
         "titleJa": "オタ門を訪ねる",
         "activityMinutes": 30,
@@ -3712,7 +3692,6 @@
       },
       {
         "id": "uz_khiva_date_palvan_darvoza",
-        "cityId": "khiva",
         "placeId": "khiva_palvan_darvoza",
         "titleJa": "パルヴァン門を訪ねる",
         "activityMinutes": 30,
@@ -3721,7 +3700,6 @@
       },
       {
         "id": "uz_khiva_date_bogcha_darvoza",
-        "cityId": "khiva",
         "placeId": "khiva_bogcha_darvoza",
         "titleJa": "バグチャ門・北側城壁を訪ねる",
         "activityMinutes": 30,
@@ -3739,7 +3717,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "khiva",
     "sourceRefs": {
       "gate_access": {
         "publisher": "Advantour",

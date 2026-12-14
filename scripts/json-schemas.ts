@@ -46,7 +46,9 @@ export const MANIFEST_KEY_ORDER: readonly string[] = Object.keys(journeyManifest
  */
 type Target = { file: string; titleJa: string; schema: z.ZodType | DataSchema; patterns: string[]; exclude?: string[];
   /** A catalog merged from layers: its merge table (a layer's file may leave out the keys it lists). */
-  fragment?: FieldTable };
+  fragment?: FieldTable;
+  /** Keys the content reads from the file's place, never required (`cityId`: the city's folder; content-sources.ts withCityId). */
+  fromFolder?: readonly string[] };
 /** A data file's schema: its sections, each another schema file (by its `file`), a list of one for a list section. */
 type DataSchema = { sections: Record<string, { file: string; list?: boolean; byId?: boolean }>; required: string[] };
 const layers = ["content", "journeys/*/content", "authoring/templates/*"];
@@ -87,11 +89,11 @@ export const SCHEMA_TARGETS: readonly Target[] = [
       tours: { file: "tour", list: true }, ...catalogSections },
     required: ["schemaVersion", "city", "travel", "travelSettings"] } },
   { file: "city", titleJa: "都市（データファイルの city）", schema: content.citySchema, patterns: [] },
-  { file: "travel", titleJa: "都市の地点・経路・出来事（データファイルの travel）", schema: travelCatalogSchema, patterns: [] },
+  { file: "travel", titleJa: "都市の地点・経路・出来事（データファイルの travel）", schema: travelCatalogSchema, patterns: [], fromFolder: ["cityId"] },
   { file: "travel-settings", titleJa: "都市の旅行設定（データファイルの travelSettings）", schema: travelSettingsSchema, patterns: [] },
-  { file: "transit-ledger", titleJa: "交通判断台帳（データファイルの transit）", schema: transitLedgerSchema, patterns: [] },
+  { file: "transit-ledger", titleJa: "交通判断台帳（データファイルの transit）", schema: transitLedgerSchema, patterns: [], fromFolder: ["cityId"] },
   { file: "quiz-source", titleJa: "クイズの問題の出典（データファイルの sources の、問題IDごとの一覧の1つ）", schema: content.quizSourceSchema, patterns: [] },
-  { file: "tour", titleJa: "ツアー（データファイルの tours）", schema: tourSchema, patterns: [] },
+  { file: "tour", titleJa: "ツアー（データファイルの tours）", schema: tourSchema, patterns: [], fromFolder: ["cityId"] },
   // The catalogs: a core layer's file at its kind's path, a journey's part in its data files' `catalogs`.
   ...Object.entries(CATALOG_SCHEMAS).map(([kind, { titleJa, schema }]) => ({
     file: catalogFile(kind), titleJa: `${titleJa}（${kind}）`, schema,
@@ -128,10 +130,19 @@ function dataJsonSchema(schema: DataSchema): Record<string, unknown> {
     required: schema.required };
 }
 
+/** A schema whose objects, at every depth, require none of `keys`. */
+function notRequired(schema: unknown, keys: readonly string[]): unknown {
+  if (Array.isArray(schema)) return schema.map((item) => notRequired(item, keys));
+  if (!schema || typeof schema !== "object") return schema;
+  return Object.fromEntries(Object.entries(schema).map(([key, value]) => [key,
+    key === "required" && Array.isArray(value) ? value.filter((name) => !keys.includes(name)) : notRequired(value, keys)]));
+}
+
 /** The JSON Schema of a target: zod's input form; conditions and other custom parts accept any value. */
 function jsonSchemaOf(target: Target): Record<string, unknown> {
+  const zodSchema = () => z.toJSONSchema(target.schema as z.ZodType, { io: "input", unrepresentable: "any" }) as Record<string, unknown>;
   const generated = "sections" in target.schema ? dataJsonSchema(target.schema)
-    : z.toJSONSchema(target.schema, { io: "input", unrepresentable: "any" }) as Record<string, unknown>;
+    : target.fromFolder ? notRequired(zodSchema(), target.fromFolder) as Record<string, unknown> : zodSchema();
   // A catalog of a layer may leave out the keys the merge table lists (the merged catalog has them all; content:build checks it).
   const { $schema, required, ...body } = target.fragment ? withoutMergedRequired(generated, target.fragment) : generated;
   return { $schema, title: `Dreamscape: ${target.titleJa}`,

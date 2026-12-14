@@ -16,11 +16,9 @@
     "backdropAssetId": "smp_img_mihon_clock_tower"
   },
   "travel": {
-    "cityId": "mihon",
     "places": [
       {
         "id": "mihon_hotel",
-        "cityId": "mihon",
         "nameJa": "見本の宿",
         "nameEn": "Mihon Inn",
         "latitude": 0,
@@ -39,7 +37,6 @@
       },
       {
         "id": "mihon_clock_tower",
-        "cityId": "mihon",
         "nameJa": "見本の時計塔",
         "nameEn": "Mihon Clock Tower",
         "latitude": 0.001,
@@ -71,7 +68,6 @@
       },
       {
         "id": "mihon_market",
-        "cityId": "mihon",
         "nameJa": "見本の朝市",
         "nameEn": "Mihon Morning Market",
         "latitude": 0.0015,
@@ -97,7 +93,6 @@
       },
       {
         "id": "mihon_library",
-        "cityId": "mihon",
         "nameJa": "見本の図書室",
         "nameEn": "Mihon Library",
         "latitude": -0.001,
@@ -628,56 +623,48 @@
     "events": [
       {
         "id": "smp_mihon_main_clock_tower_battle",
-        "cityId": "mihon",
         "placeId": "mihon_clock_tower",
         "titleJa": "止まった針の理由",
         "activityMinutes": 60
       },
       {
         "id": "smp_mihon_special_b_market",
-        "cityId": "mihon",
         "placeId": "mihon_market",
         "titleJa": "誰も時間を守らない？",
         "activityMinutes": 40
       },
       {
         "id": "smp_mihon_special_c_library",
-        "cityId": "mihon",
         "placeId": "mihon_library",
         "titleJa": "記録にない約束",
         "activityMinutes": 40
       },
       {
         "id": "smp_mihon_date_tower_square",
-        "cityId": "mihon",
         "placeId": "mihon_clock_tower",
         "titleJa": "三時までの席",
         "activityMinutes": 45
       },
       {
         "id": "smp_mihon_date_confession",
-        "cityId": "mihon",
         "placeId": "mihon_clock_tower",
         "titleJa": "止まった針の下で",
         "activityMinutes": 30
       },
       {
         "id": "smp_mihon_date_answer",
-        "cityId": "mihon",
         "placeId": "mihon_clock_tower",
         "titleJa": "三時の返事",
         "activityMinutes": 30
       },
       {
         "id": "smp_mihon_finale_battle",
-        "cityId": "mihon",
         "placeId": "mihon_clock_tower",
         "titleJa": "時計を動かす日",
         "activityMinutes": 45
       },
       {
         "id": "smp_mihon_square_walk",
-        "cityId": "mihon",
         "placeId": "mihon_clock_tower",
         "titleJa": "広場のひと回り",
         "activityMinutes": 30
@@ -717,7 +704,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "mihon",
     "sourceRefs": {
       "smp_bicycle_model": {
         "publisher": "Dreamscape 見本の旅（架空）",

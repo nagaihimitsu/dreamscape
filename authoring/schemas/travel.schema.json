@@ -205,7 +205,6 @@
         },
         "required": [
           "id",
-          "cityId",
           "nameJa",
           "nameEn",
           "latitude",
@@ -397,7 +396,6 @@
         },
         "required": [
           "id",
-          "cityId",
           "placeId",
           "titleJa",
           "activityMinutes"
@@ -416,7 +414,6 @@
   },
   "additionalProperties": false,
   "required": [
-    "cityId",
     "places",
     "routes",
     "events"

@@ -16,11 +16,9 @@
     "productionStatus": "prototype"
   },
   "travel": {
-    "cityId": "tashkent",
     "places": [
       {
         "id": "tashkent_khast_imam",
-        "cityId": "tashkent",
         "nameJa": "ハスト・イマーム複合体",
         "nameEn": "Khast Imam Complex",
         "latitude": 41.33731,
@@ -62,7 +60,6 @@
       },
       {
         "id": "tashkent_chorsu_bazaar",
-        "cityId": "tashkent",
         "nameJa": "チョルスー・バザール",
         "nameEn": "Chorsu Bazaar",
         "latitude": 41.32617,
@@ -104,7 +101,6 @@
       },
       {
         "id": "tashkent_kukeldash",
-        "cityId": "tashkent",
         "nameJa": "クカルダシュ・マドラサ",
         "nameEn": "Kukeldash Madrasah",
         "latitude": 41.32333,
@@ -146,7 +142,6 @@
       },
       {
         "id": "tashkent_amir_temur_square",
-        "cityId": "tashkent",
         "nameJa": "アミール・ティムール広場",
         "nameEn": "Amir Temur Square",
         "latitude": 41.31139,
@@ -188,7 +183,6 @@
       },
       {
         "id": "tashkent_anhor_canal",
-        "cityId": "tashkent",
         "nameJa": "ミノール周辺のアンホール運河",
         "nameEn": "Anhor Canal near Minor",
         "latitude": 41.3352,
@@ -230,7 +224,6 @@
       },
       {
         "id": "tashkent_japanese_garden",
-        "cityId": "tashkent",
         "nameJa": "日本庭園",
         "nameEn": "Japanese Garden",
         "latitude": 41.33843,
@@ -280,7 +273,6 @@
       },
       {
         "id": "tashkent_navoi_theatre",
-        "cityId": "tashkent",
         "nameJa": "ナヴォイ劇場（外観）",
         "nameEn": "Navoi Theatre exterior",
         "latitude": 41.30922,
@@ -322,7 +314,6 @@
       },
       {
         "id": "tashkent_independence_square",
-        "cityId": "tashkent",
         "nameJa": "独立広場の庭園",
         "nameEn": "Independence Square gardens",
         "latitude": 41.3164,
@@ -364,7 +355,6 @@
       },
       {
         "id": "tashkent_abulkasym",
-        "cityId": "tashkent",
         "nameJa": "アブルカシム・マドラサ",
         "nameEn": "Abulkasym Madrasah",
         "latitude": 41.30672,
@@ -406,7 +396,6 @@
       },
       {
         "id": "tashkent_navoi_park",
-        "cityId": "tashkent",
         "nameJa": "アリシェル・ナヴォイ公園",
         "nameEn": "Alisher Navoi National Park",
         "latitude": 41.30148,
@@ -448,7 +437,6 @@
       },
       {
         "id": "tashkent_hotel_hub",
-        "cityId": "tashkent",
         "nameJa": "タシュケントの滞在先",
         "nameEn": "Tashkent fictional hotel hub",
         "latitude": 41.312,
@@ -12463,7 +12451,6 @@
     "events": [
       {
         "id": "uz_tashkent_main_khast_imam",
-        "cityId": "tashkent",
         "placeId": "tashkent_khast_imam",
         "titleJa": "ハスト・イマーム複合体",
         "contentStatus": "pending_content",
@@ -12472,7 +12459,6 @@
       },
       {
         "id": "uz_tashkent_main_chorsu_bazaar",
-        "cityId": "tashkent",
         "placeId": "tashkent_chorsu_bazaar",
         "titleJa": "チョルスー・バザール",
         "contentStatus": "pending_content",
@@ -12481,7 +12467,6 @@
       },
       {
         "id": "uz_tashkent_main_kukeldash",
-        "cityId": "tashkent",
         "placeId": "tashkent_kukeldash",
         "titleJa": "クカルダシュ・マドラサ",
         "contentStatus": "pending_content",
@@ -12490,7 +12475,6 @@
       },
       {
         "id": "uz_tashkent_main_amir_temur_square",
-        "cityId": "tashkent",
         "placeId": "tashkent_amir_temur_square",
         "titleJa": "アミール・ティムール広場",
         "contentStatus": "pending_content",
@@ -12499,7 +12483,6 @@
       },
       {
         "id": "uz_tashkent_date_anhor_canal",
-        "cityId": "tashkent",
         "placeId": "tashkent_anhor_canal",
         "titleJa": "ミノール周辺のアンホール運河",
         "contentStatus": "pending_content",
@@ -12508,7 +12491,6 @@
       },
       {
         "id": "uz_tashkent_date_japanese_garden",
-        "cityId": "tashkent",
         "placeId": "tashkent_japanese_garden",
         "titleJa": "日本庭園",
         "contentStatus": "pending_content",
@@ -12517,7 +12499,6 @@
       },
       {
         "id": "uz_tashkent_date_navoi_theatre",
-        "cityId": "tashkent",
         "placeId": "tashkent_navoi_theatre",
         "titleJa": "ナヴォイ劇場（外観）",
         "contentStatus": "pending_content",
@@ -12526,7 +12507,6 @@
       },
       {
         "id": "uz_tashkent_date_independence_square",
-        "cityId": "tashkent",
         "placeId": "tashkent_independence_square",
         "titleJa": "独立広場の庭園",
         "contentStatus": "pending_content",
@@ -12535,7 +12515,6 @@
       },
       {
         "id": "uz_tashkent_date_abulkasym",
-        "cityId": "tashkent",
         "placeId": "tashkent_abulkasym",
         "titleJa": "アブルカシム・マドラサ",
         "contentStatus": "pending_content",
@@ -12544,7 +12523,6 @@
       },
       {
         "id": "uz_tashkent_date_navoi_park",
-        "cityId": "tashkent",
         "placeId": "tashkent_navoi_park",
         "titleJa": "アリシェル・ナヴォイ公園",
         "contentStatus": "pending_content",
@@ -12562,7 +12540,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "tashkent",
     "sourceRefs": {
       "fare": {
         "publisher": "ATTO",

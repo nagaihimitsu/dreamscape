@@ -16,11 +16,9 @@
     "backdropAssetId": "lk_img_galle_ramparts"
   },
   "travel": {
-    "cityId": "galle",
     "places": [
       {
         "id": "galle_hotel",
-        "cityId": "galle",
         "nameJa": "ゴールの宿",
         "nameEn": "Galle Hotel",
         "latitude": 6.0257467,
@@ -47,7 +45,6 @@
       },
       {
         "id": "galle_ramparts",
-        "cityId": "galle",
         "nameJa": "ゴール砦の城壁",
         "nameEn": "Galle Fort Ramparts",
         "descriptionJa": "ポルトガル人が1588年に築き、オランダ人が17世紀に大きく固めた砦の城壁。14の稜堡が旧市街を囲み、1988年に世界遺産になった。",
@@ -100,7 +97,6 @@
       },
       {
         "id": "galle_dutch_church",
-        "cityId": "galle",
         "nameJa": "オランダ改革派教会",
         "nameEn": "Dutch Reformed Church (Groote Kerk), Galle",
         "descriptionJa": "砦の中のいちばん高い所に、1755年に建てられたオランダの教会。床には古い墓地から移した墓石が並ぶ。今も礼拝に使われている。",
@@ -167,7 +163,6 @@
       },
       {
         "id": "galle_maritime_museum",
-        "cityId": "galle",
         "nameJa": "国立海洋考古学博物館",
         "nameEn": "National Maritime Archaeology Museum, Galle",
         "descriptionJa": "旧門の上に建つ、17世紀のオランダの倉庫を使った博物館。ゴールの沖の沈没船から見つかった品を見せる。2010年に今の形で開いた。",
@@ -246,7 +241,6 @@
       },
       {
         "id": "galle_sinharaja",
-        "cityId": "galle",
         "nameJa": "シンハラージャ森林保護区",
         "nameEn": "Sinharaja Forest Reserve",
         "descriptionJa": "スリランカに残る最後の手つかずの熱帯雨林。1988年に世界遺産になった。木の6割以上が固有種で、入るときは免許のあるガイドがつく。",
@@ -306,7 +300,6 @@
       },
       {
         "id": "galle_lighthouse",
-        "cityId": "galle",
         "nameJa": "ゴール灯台",
         "nameEn": "Galle Lighthouse",
         "descriptionJa": "砦の南東の端の城壁に立つ白い灯台。スリランカで最も古い灯台の場所で、今の塔は、1936年に前の灯台が焼けた後に建てられた。港湾局が動かしている。",
@@ -351,7 +344,6 @@
       },
       {
         "id": "galle_flag_rock",
-        "cityId": "galle",
         "nameJa": "フラッグ・ロック",
         "nameEn": "Flag Rock Bastion",
         "descriptionJa": "砦の南の城壁の稜堡。昔は、湾の岩場に近づく船に危険を知らせる合図の場所だった。",
@@ -396,7 +388,6 @@
       },
       {
         "id": "galle_pedlar_street",
-        "cityId": "galle",
         "nameJa": "ペドラー通り",
         "nameEn": "Pedlar Street",
         "descriptionJa": "砦の中の古い通り。オランダ時代の名は「ムーア人の行商人の通り」で、ここで物を売ったムスリムの商人に由来する。",
@@ -441,7 +432,6 @@
       },
       {
         "id": "galle_old_dutch_hospital",
-        "cityId": "galle",
         "nameJa": "旧オランダ病院",
         "nameEn": "Old Dutch Hospital, Galle",
         "descriptionJa": "オランダ時代に建てられた病院の建物。長い柱廊のベランダがあり、2014年から店と食堂が入っている。",
@@ -492,7 +482,6 @@
       },
       {
         "id": "galle_peace_pagoda",
-        "cityId": "galle",
         "nameJa": "ルマッサラの平和塔",
         "nameEn": "Japanese Peace Pagoda, Rumassala",
         "descriptionJa": "ウナワトゥナの湾の西、ルマッサラの丘に日本の僧たちが建てた白い仏塔。夕日と海の眺めで知られる。",
@@ -551,7 +540,6 @@
       },
       {
         "id": "galle_unawatuna",
-        "cityId": "galle",
         "nameJa": "ウナワトゥナの浜",
         "nameEn": "Unawatuna Beach",
         "descriptionJa": "ゴールの中心から南東へ約5kmの、湾になった砂浜。泳ぎやサンゴで知られる観光地。",
@@ -5496,7 +5484,6 @@
     "events": [
       {
         "id": "lk_galle_main_ramparts",
-        "cityId": "galle",
         "placeId": "galle_ramparts",
         "titleJa": "ゴール砦の城壁を巡る",
         "activityMinutes": 90,
@@ -5505,7 +5492,6 @@
       },
       {
         "id": "lk_galle_main_dutch_church",
-        "cityId": "galle",
         "placeId": "galle_dutch_church",
         "titleJa": "オランダ改革派教会を訪ねる",
         "activityMinutes": 40,
@@ -5514,7 +5500,6 @@
       },
       {
         "id": "lk_galle_main_maritime_museum",
-        "cityId": "galle",
         "placeId": "galle_maritime_museum",
         "titleJa": "国立海洋考古学博物館を訪ねる",
         "activityMinutes": 60,
@@ -5523,7 +5508,6 @@
       },
       {
         "id": "lk_galle_main_sinharaja",
-        "cityId": "galle",
         "placeId": "galle_sinharaja",
         "titleJa": "シンハラージャ森林保護区を巡る",
         "activityMinutes": 270,
@@ -5532,7 +5516,6 @@
       },
       {
         "id": "lk_galle_date_lighthouse",
-        "cityId": "galle",
         "placeId": "galle_lighthouse",
         "titleJa": "灯台の下の城壁で海を見る",
         "activityMinutes": 30,
@@ -5541,7 +5524,6 @@
       },
       {
         "id": "lk_galle_date_flag_rock",
-        "cityId": "galle",
         "placeId": "galle_flag_rock",
         "titleJa": "フラッグ・ロックで夕日を待つ",
         "activityMinutes": 45,
@@ -5550,7 +5532,6 @@
       },
       {
         "id": "lk_galle_date_pedlar_street",
-        "cityId": "galle",
         "placeId": "galle_pedlar_street",
         "titleJa": "ペドラー通りをぶらぶら歩く",
         "activityMinutes": 60,
@@ -5559,7 +5540,6 @@
       },
       {
         "id": "lk_galle_date_old_dutch_hospital",
-        "cityId": "galle",
         "placeId": "galle_old_dutch_hospital",
         "titleJa": "旧オランダ病院のベランダでひと休みする",
         "activityMinutes": 60,
@@ -5568,7 +5548,6 @@
       },
       {
         "id": "lk_galle_date_peace_pagoda",
-        "cityId": "galle",
         "placeId": "galle_peace_pagoda",
         "titleJa": "平和塔から海を見下ろす",
         "activityMinutes": 45,
@@ -5577,7 +5556,6 @@
       },
       {
         "id": "lk_galle_date_unawatuna",
-        "cityId": "galle",
         "placeId": "galle_unawatuna",
         "titleJa": "ウナワトゥナの浜を歩く",
         "activityMinutes": 90,
@@ -5596,7 +5574,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "galle",
     "sourceRefs": {
       "walk_1": {
         "publisher": "Wikivoyage（英語版）",
@@ -8073,7 +8050,6 @@
     {
       "schemaVersion": 1,
       "id": "lk_galle_tour_sinharaja",
-      "cityId": "galle",
       "titleJa": "シンハラージャ森林保護区 日帰りツアー",
       "summaryJa": "宿から車でデニヤヤ側の入口へ行き、英語のガイドと森を歩いて、宿に戻る。入場料・ガイド・昼食・飲み水を含む。",
       "steps": [

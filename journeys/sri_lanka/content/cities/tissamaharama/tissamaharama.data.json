@@ -16,11 +16,9 @@
     "backdropAssetId": "lk_img_tissamaharama_dagoba"
   },
   "travel": {
-    "cityId": "tissamaharama",
     "places": [
       {
         "id": "tissamaharama_hotel",
-        "cityId": "tissamaharama",
         "nameJa": "ティッサマハーラーマの宿",
         "nameEn": "Tissamaharama Hotel",
         "latitude": 6.2770724,
@@ -47,7 +45,6 @@
       },
       {
         "id": "tissamaharama_yala",
-        "cityId": "tissamaharama",
         "nameJa": "ヤーラ国立公園",
         "nameEn": "Yala National Park",
         "descriptionJa": "スリランカ南東の海沿いの国立公園。1900年に保護区、1938年に国立公園になった。ゾウやヒョウなど44種の哺乳類がすみ、ジープで回る。",
@@ -123,7 +120,6 @@
       },
       {
         "id": "tissamaharama_dagoba",
-        "cityId": "tissamaharama",
         "nameJa": "ティッサマハーラーマ大塔",
         "nameEn": "Tissamaharama Dagoba (Tissamaharama Raja Maha Vihara)",
         "descriptionJa": "ティッサマハーラーマ寺院の大きな仏塔。高さ156フィート（約48m）、周り550フィートで、南部でいちばん大きい。年代記では紀元前2世紀にカワン・ティッサ王が建てた。",
@@ -174,7 +170,6 @@
       },
       {
         "id": "tissamaharama_kataragama",
-        "cityId": "tissamaharama",
         "nameJa": "カタラガマ神殿",
         "nameEn": "Kataragama Temple (Ruhunu Maha Kataragama Devalaya)",
         "descriptionJa": "カタラガマの神（ヒンドゥー教ではムルガン）をまつる神殿の集まり。仏教徒・ヒンドゥー教徒・ムスリム・ヴェッダの人々がともに敬う、数少ない聖地。",
@@ -233,7 +228,6 @@
       },
       {
         "id": "tissamaharama_kirinda",
-        "cityId": "tissamaharama",
         "nameJa": "キリンダ寺院",
         "nameEn": "Kirinda Raja Maha Viharaya",
         "descriptionJa": "海辺の岩の上に建つ寺。王女ヴィハーラマハーデーヴィーが舟で流れ着いた所という言い伝えがある。今の建物は新しいが、1世紀ごろの岩の碑文が残る。",
@@ -292,7 +286,6 @@
       },
       {
         "id": "tissamaharama_tissa_wewa",
-        "cityId": "tissamaharama",
         "nameJa": "ティッサ湖",
         "nameEn": "Tissa Wewa",
         "descriptionJa": "町の北にある大きなため池。紀元前3世紀に作られたと考えられ、1871年に直された。土手の上をカタラガマへの道が通る。",
@@ -337,7 +330,6 @@
       },
       {
         "id": "tissamaharama_yatala",
-        "cityId": "tissamaharama",
         "nameJa": "ヤタラ仏塔",
         "nameEn": "Yatala Vehera",
         "descriptionJa": "デバラウェワにある紀元前3世紀の古い仏塔。花崗岩の台の上に建ち、ゾウの頭を刻んだ壁と堀に囲まれる。",
@@ -388,7 +380,6 @@
       },
       {
         "id": "tissamaharama_kiri_vehera",
-        "cityId": "tissamaharama",
         "nameJa": "キリ・ヴェヘラ",
         "nameEn": "Kiri Vehera",
         "descriptionJa": "カタラガマの聖地の北にある白い仏塔。高さ95フィート（約29m）で、スリランカの仏教の16の聖地の一つに数えられる。",
@@ -439,7 +430,6 @@
       },
       {
         "id": "tissamaharama_menik_ganga",
-        "cityId": "tissamaharama",
         "nameJa": "メニック川",
         "nameEn": "Menik Ganga",
         "descriptionJa": "カタラガマの聖地のそばを流れる川。名前はシンハラ語で「宝石の川」の意味。長さ約114kmで、スリランカで13番目に長い。",
@@ -484,7 +474,6 @@
       },
       {
         "id": "tissamaharama_weerawila_wewa",
-        "cityId": "tissamaharama",
         "nameJa": "ウィーラウィラ湖",
         "nameEn": "Weerawila Wewa",
         "descriptionJa": "ティッサマハーラーマの西、ウィーラウィラの村にある大きな貯水池。ティッサのまわりの主な5つの湖の一つ。",
@@ -537,7 +526,6 @@
       },
       {
         "id": "tissamaharama_kirinda_beach",
-        "cityId": "tissamaharama",
         "nameJa": "キリンダの浜",
         "nameEn": "Kirinda Beach",
         "descriptionJa": "キリンダの村の海辺の浜。寺院の岩のそばにあり、王女ヴィハーラマハーデーヴィーが流れ着いたという言い伝えの地。",
@@ -5564,7 +5552,6 @@
     "events": [
       {
         "id": "lk_tissamaharama_main_yala",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_yala",
         "titleJa": "ヤーラ国立公園を巡る",
         "activityMinutes": 480,
@@ -5573,7 +5560,6 @@
       },
       {
         "id": "lk_tissamaharama_main_dagoba",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_dagoba",
         "titleJa": "ティッサマハーラーマ大塔を訪ねる",
         "activityMinutes": 45,
@@ -5582,7 +5568,6 @@
       },
       {
         "id": "lk_tissamaharama_main_kataragama",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_kataragama",
         "titleJa": "カタラガマ神殿を訪ねる",
         "activityMinutes": 60,
@@ -5591,7 +5576,6 @@
       },
       {
         "id": "lk_tissamaharama_main_kirinda",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_kirinda",
         "titleJa": "キリンダ寺院の岩に登る",
         "activityMinutes": 45,
@@ -5600,7 +5584,6 @@
       },
       {
         "id": "lk_tissamaharama_date_tissa_wewa",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_tissa_wewa",
         "titleJa": "ティッサ湖の土手で夕日を見る",
         "activityMinutes": 45,
@@ -5609,7 +5592,6 @@
       },
       {
         "id": "lk_tissamaharama_date_yatala",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_yatala",
         "titleJa": "ヤタラ仏塔のゾウの壁を見て歩く",
         "activityMinutes": 45,
@@ -5618,7 +5600,6 @@
       },
       {
         "id": "lk_tissamaharama_date_kiri_vehera",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_kiri_vehera",
         "titleJa": "キリ・ヴェヘラまで並木道を歩く",
         "activityMinutes": 45,
@@ -5627,7 +5608,6 @@
       },
       {
         "id": "lk_tissamaharama_date_menik_ganga",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_menik_ganga",
         "titleJa": "メニック川のほとりで足を水につける",
         "activityMinutes": 45,
@@ -5636,7 +5616,6 @@
       },
       {
         "id": "lk_tissamaharama_date_weerawila_wewa",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_weerawila_wewa",
         "titleJa": "ウィーラウィラ湖のほとりで遠くの山を眺める",
         "activityMinutes": 45,
@@ -5645,7 +5624,6 @@
       },
       {
         "id": "lk_tissamaharama_date_kirinda_beach",
-        "cityId": "tissamaharama",
         "placeId": "tissamaharama_kirinda_beach",
         "titleJa": "キリンダの浜を歩く",
         "activityMinutes": 45,
@@ -5664,7 +5642,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "tissamaharama",
     "sourceRefs": {
       "walk_1": {
         "publisher": "Wikivoyage（英語版）",
@@ -8078,7 +8055,6 @@
     {
       "schemaVersion": 1,
       "id": "lk_tissamaharama_tour_yala",
-      "cityId": "tissamaharama",
       "titleJa": "ヤーラ国立公園 1日ジープ・サファリ",
       "summaryJa": "運転手兼ガイドつきの貸し切りジープで、宿から公園へ行き、夕方まで園内を回って宿に戻る。2人分の入園許可とジープ1日分を含む。",
       "steps": [

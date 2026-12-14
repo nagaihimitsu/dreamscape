@@ -19,11 +19,9 @@
     "backdropVideoPath": "assets/backdrops/delhi-free-time.mp4"
   },
   "travel": {
-    "cityId": "delhi",
     "places": [
       {
         "id": "delhi_red_fort",
-        "cityId": "delhi",
         "nameJa": "Red Fort",
         "nameEn": "Red Fort",
         "descriptionJa": "The Red Fort is a Mughal palace fortress in Old Delhi. Shah Jahan decided to move his capital from Agra to Delhi in 1639 and had it built. It became the center of his new city, Shahjahanabad. It is named for its towering red sandstone walls, and inside are audience halls and marble palaces. It is a World Heritage Site.",
@@ -155,7 +153,6 @@
       },
       {
         "id": "delhi_qutb_minar",
-        "cityId": "delhi",
         "nameJa": "Qutb Minar",
         "nameEn": "Qutb Minar",
         "descriptionJa": "Qutb Minar is a stone tower in Delhi, 72.5 m high. It is said to be the tallest tower in India. Qutb ud-Din Aibak laid its base in 1199, and his successor Iltutmish added the upper floors. Inscriptions are carved into its red and pale yellow sandstone walls, and around it remain the oldest surviving mosque built by the Delhi sultans and other ruins.",
@@ -271,7 +268,6 @@
       },
       {
         "id": "delhi_humayun_tomb",
-        "cityId": "delhi",
         "nameJa": "Humayun's Tomb",
         "nameEn": "Humayun’s Tomb",
         "descriptionJa": "Humayun's Tomb is the tomb of the Mughal emperor Humayun in Delhi. His wife Bega Begum had it built in the 16th century, and it is said to be the first garden tomb on the Indian subcontinent. A tomb of red sandstone and white marble stands in a garden divided into four parts (a charbagh). It was a forerunner of the architecture that led to the Taj Mahal. It is a World Heritage Site.",
@@ -379,7 +375,6 @@
       },
       {
         "id": "delhi_india_gate",
-        "cityId": "delhi",
         "nameJa": "India Gate",
         "nameEn": "India Gate",
         "descriptionJa": "India Gate is a 42 m war memorial standing in the center of New Delhi. It honors about 70,000 Indian soldiers who fought for the British army in the First World War and lost their lives. It was designed by Edwin Lutyens, and its foundation stone was laid in 1921. Wide lawns spread around it, and people love them as a picnic place.",
@@ -468,7 +463,6 @@
       },
       {
         "id": "delhi_jama_masjid",
-        "cityId": "delhi",
         "nameJa": "Jama Masjid",
         "nameEn": "Jama Masjid",
         "descriptionJa": "Jama Masjid is one of the largest mosques in India, in Old Delhi. The Mughal emperor Shah Jahan built it in the mid-17th century, and it was his last great building. It has two 40 m minarets striped in red sandstone and white marble, and three great gates. Its courtyard can hold 25,000 people at prayer.",
@@ -584,7 +578,6 @@
       },
       {
         "id": "delhi_chandni_chowk",
-        "cityId": "delhi",
         "nameJa": "Chandni Chowk",
         "nameEn": "Chandni Chowk",
         "descriptionJa": "Chandni Chowk is one of India's best-known historic shopping streets, in Old Delhi, and it has been busy since the 17th century. Spices, clothes, jewelry, street food and more are packed into narrow lanes, and the market is full of life. It keeps a trace of the Mughal era, and you can feel India's traditional culture and everyday life there.",
@@ -657,7 +650,6 @@
       },
       {
         "id": "delhi_lodhi_garden",
-        "cityId": "delhi",
         "nameJa": "Lodhi Garden",
         "nameEn": "Lodhi Gardens",
         "descriptionJa": "Lodhi Garden is an urban park of about 90 acres in New Delhi. Tombs and mosques of the 15th-century Sayyid and Lodi dynasties are scattered in the greenery, including the octagonal tombs of Muhammad Shah and Sikandar Lodi and the Bara Gumbad with its big dome. Delhi people love it for morning walks and exercise.",
@@ -746,7 +738,6 @@
       },
       {
         "id": "delhi_agrasen_baoli",
-        "cityId": "delhi",
         "nameJa": "Agrasen ki Baoli",
         "nameEn": "Agrasen ki Baoli",
         "descriptionJa": "Agrasen ki Baoli is a stepwell that survives among the office buildings of Hailey Road in New Delhi. It is made of stone, about 60 m long and 15 m wide, and is thought to date from around the 14th century, with arched niches stacked in many levels. It is said that King Agrasen, the ancestor of the Agrawal community, built it, but its exact origin is not known.",
@@ -843,7 +834,6 @@
       },
       {
         "id": "delhi_lotus_temple",
-        "cityId": "delhi",
         "nameJa": "Lotus Temple",
         "nameEn": "Lotus Temple",
         "descriptionJa": "The Lotus Temple is a beautiful house of worship in New Delhi, shaped like a lotus flower. It was finished in 1986 and is known for 27 petal-shaped parts made of white marble. Anyone can enter, whatever their religion or background, and you can meditate and pray in the quiet.",
@@ -911,7 +901,6 @@
       },
       {
         "id": "delhi_bangla_sahib",
-        "cityId": "delhi",
         "nameJa": "Gurudwara Bangla Sahib",
         "nameEn": "Gurdwara Bangla Sahib",
         "descriptionJa": "Gurudwara Bangla Sahib is a Sikh place of worship in Delhi. It stands on the site of the house of Raja Jai Singh, where the eighth Guru, Har Krishan, stayed in 1664. Its golden domes shine above a white marble building. Inside the grounds are a holy pool (sarovar) and a langar (a free shared kitchen) that shows equality and service.",
@@ -992,7 +981,6 @@
       },
       {
         "id": "delhi_hotel_hub",
-        "cityId": "delhi",
         "nameJa": "Hotel in Delhi (fictional, near Rajiv Chowk)",
         "nameEn": "fictional lodging / Rajiv Chowk anchor",
         "latitude": 28.63278,
@@ -8763,7 +8751,6 @@
     "events": [
       {
         "id": "gt_delhi_main_red_fort_battle",
-        "cityId": "delhi",
         "placeId": "delhi_red_fort",
         "titleJa": "Tour the Red Fort",
         "activityMinutes": 120,
@@ -8771,7 +8758,6 @@
       },
       {
         "id": "gt_delhi_main_qutb_minar_battle",
-        "cityId": "delhi",
         "placeId": "delhi_qutb_minar",
         "titleJa": "Tour Qutb Minar",
         "activityMinutes": 105,
@@ -8779,7 +8765,6 @@
       },
       {
         "id": "gt_delhi_main_humayun_tomb_battle",
-        "cityId": "delhi",
         "placeId": "delhi_humayun_tomb",
         "titleJa": "Tour Humayun's Tomb",
         "activityMinutes": 120,
@@ -8787,7 +8772,6 @@
       },
       {
         "id": "gt_delhi_date_india_gate",
-        "cityId": "delhi",
         "placeId": "delhi_india_gate",
         "titleJa": "Spend time at India Gate",
         "activityMinutes": 45,
@@ -8795,7 +8779,6 @@
       },
       {
         "id": "gt_delhi_main_jama_masjid_battle",
-        "cityId": "delhi",
         "placeId": "delhi_jama_masjid",
         "titleJa": "Tour Jama Masjid",
         "activityMinutes": 60,
@@ -8803,7 +8786,6 @@
       },
       {
         "id": "gt_delhi_date_chandni_chowk",
-        "cityId": "delhi",
         "placeId": "delhi_chandni_chowk",
         "titleJa": "Spend time in Chandni Chowk",
         "activityMinutes": 80,
@@ -8811,7 +8793,6 @@
       },
       {
         "id": "gt_delhi_date_lodhi_garden",
-        "cityId": "delhi",
         "placeId": "delhi_lodhi_garden",
         "titleJa": "Spend time in Lodhi Garden",
         "activityMinutes": 70,
@@ -8819,7 +8800,6 @@
       },
       {
         "id": "gt_delhi_date_agrasen_baoli",
-        "cityId": "delhi",
         "placeId": "delhi_agrasen_baoli",
         "titleJa": "Spend time at Agrasen ki Baoli",
         "activityMinutes": 40,
@@ -8827,7 +8807,6 @@
       },
       {
         "id": "gt_delhi_date_lotus_temple",
-        "cityId": "delhi",
         "placeId": "delhi_lotus_temple",
         "titleJa": "Spend time at the Lotus Temple",
         "activityMinutes": 70,
@@ -8835,7 +8814,6 @@
       },
       {
         "id": "gt_delhi_date_bangla_sahib",
-        "cityId": "delhi",
         "placeId": "delhi_bangla_sahib",
         "titleJa": "Spend time at Gurudwara Bangla Sahib",
         "activityMinutes": 60,
@@ -8843,7 +8821,6 @@
       },
       {
         "id": "gt_delhi_finale_battle",
-        "cityId": "delhi",
         "placeId": "delhi_red_fort",
         "titleJa": "The Street Where the Moon Fell",
         "activityMinutes": 45,
