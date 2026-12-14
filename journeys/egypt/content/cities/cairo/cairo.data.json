@@ -13589,7 +13589,7 @@
       {
         "id": "eg_cairo_date_nile_felucca",
         "placeId": "cairo_nile_felucca",
-        "titleJa": "行きは風、帰りは川",
+        "titleJa": "渡し賃は、南の風",
         "activityMinutes": 60,
         "admissionCost": 500
       },
@@ -23978,7 +23978,7 @@
               "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
-              "claimJa": "ナイルの流れは南から北へ、いつもの風は北から南へ吹く。墓に納めた舟の模型はふつう二つ一組で、一つは帆を上げて上流へ行く舟、もう一つは漕いで下流へ下る舟。"
+              "claimJa": "ナイルの流れは南から北へ、いつもの風は北から南へ吹く。だから帆を張れば上流（南）へ上り、帆を畳めば流れで下流（北）へ下れる。"
             },
             {
               "publisher": "Wikipedia",
@@ -23987,6 +23987,62 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "ファルーカは地中海などで使われる帆の木の舟。エジプトなどでは大きな三角の帆を二枚張ることもある。客は10人ほど、乗組員は2〜3人。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Nemty",
+              "url": "https://en.wikipedia.org/wiki/Nemty",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "ネムティは渡し守の神で、舟に止まるハヤブサの姿で描かれる。『ホルスとセトの争い』では、セトがイシスの魔法を恐れて神々の集まりを島で開き、ネムティにイシスに似た者を渡すなと命じた。イシスは老婆に化け、粥を断られたあと、金の指輪で渡してもらい、魔法で集まりをかき乱した。ネムティは罰に足の指を切られた。ハヤブサとして舟に止まれなくなるので、見かけより重い罰だった。"
+            },
+            {
+              "publisher": "Gosudarstvo, religiia, tserkov' v Rossii i za rubezhom 38(2)",
+              "title": "Andrei Murashko, Nemti and Gold: Religious Violence and the Semantics of Punishment in an Ancient Egyptian Tale (2020)",
+              "url": "https://iris.unive.it/retrieve/fefad6ac-1f46-4eaa-ac1f-8f8bffef4dcf/11%20GRC%20%23%202%202020%20Murashko.pdf",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "罰を受けたネムティは金を呪い、金は彼の町で忌まれるものになった。"
+            },
+            {
+              "publisher": "Gosudarstvo, religiia, tserkov' v Rossii i za rubezhom 38(2)",
+              "title": "Andrei Murashko, Nemti and Gold: Religious Violence and the Semantics of Punishment in an Ancient Egyptian Tale (2020)",
+              "url": "https://iris.unive.it/retrieve/fefad6ac-1f46-4eaa-ac1f-8f8bffef4dcf/11%20GRC%20%23%202%202020%20Murashko.pdf",
+              "checkedAt": "2026-12-13",
+              "claimType": "interpretation",
+              "claimJa": "ベルレフの読みでは、足の指を失ったネムティは舟に止まれず、指輪もはめられない。神々は、罪のもとになった指輪を、彼にとって役に立たないものにした。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Horus",
+              "url": "https://en.wikipedia.org/wiki/Horus",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "『ホルスとセトの争い』で、神々は80年あまりの争いに疲れていた。ホルスとセトは石の舟で競争し、セトの本物の石の舟は沈み、石に見えるよう色を塗った木のホルスの舟は沈まなかった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "The Contendings of Horus and Seth",
+              "url": "https://en.wikipedia.org/wiki/The_Contendings_of_Horus_and_Seth",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "『ホルスとセトの争い』は、オシリスの跡をホルスとセトのどちらが継ぐかを九柱の神々が裁く話で、第20王朝ラムセス5世のころのチェスター・ビーティ・パピルス1号に書かれている。"
+            },
+            {
+              "publisher": "LacusCurtius（Bill Thayer）",
+              "title": "Plutarch, Moralia: On Isis and Osiris, Part 1 of 5",
+              "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Isis_and_Osiris*/A.html",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "プルタルコスの話（13〜18章）：テュポン（セト）はオシリスの体の寸法をこっそり測って飾りのある箱を作らせ、宴でぴったり入る者にやると言った。オシリスが横たわると仲間がふたを閉め、釘と溶かした鉛で封じて川に流した。のちに体は切り分けられ、イシスは見つけた所ごとに弔った。性器だけは川に投げられて魚が食べたので見つからず、エジプト人はその魚を食べるのを避けた。イシスは代わりを作って祀り、それを祝う祭りが今もある、とプルタルコスは書く。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Osiris myth",
+              "url": "https://en.wikipedia.org/wiki/Osiris_myth",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "プルタルコスのまとまった話は、知られているエジプトの資料と多くの点で違う。エジプトの資料では、オシリスの性器は無事に見つかっている。"
             }
           ]
         },
