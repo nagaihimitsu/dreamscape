@@ -195,7 +195,7 @@ export function PlayGuide({ kind, game, noteLabel, reduceMotion, onClose }: {
         tools={tools.filter((tool) => !tool.whenShown || (tool.selector !== undefined && shape.shown.has(tool.selector)))} />}
       {(pages.length > 1 || !last) && <div className="play-guide-foot">
         {pages.length > 1 && <p className="play-guide-step">{t("{page} / {count}", { page: pageIndex + 1, count: pages.length })}</p>}
-        {!last && <button type="button" className="primary arrow-only play-guide-next" data-testid="play-guide-next" aria-label={t("次へ")} onClick={next}>
+        {!last && <button type="button" className="primary is-compact arrow-only play-guide-next" data-testid="play-guide-next" aria-label={t("次へ")} onClick={next}>
           <span aria-hidden="true">→</span>
         </button>}
       </div>}

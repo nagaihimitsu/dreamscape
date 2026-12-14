@@ -29,7 +29,7 @@ export function TravelTours({ game, onBook, onCancel }: {
   if (!offers.length && !bookedTour) return null;
   return <div className="travel-tours" data-testid="travel-tours">
     <TourBookedLine game={game} onCancel={onCancel} />
-    {offers.length > 0 && <button type="button" className="secondary travel-tour-open" data-testid="travel-tours-open" onClick={() => setOpen(true)}>{t("ツアーを見る")}</button>}
+    {offers.length > 0 && <button type="button" className="secondary is-small travel-tour-open" data-testid="travel-tours-open" onClick={() => setOpen(true)}>{t("ツアーを見る")}</button>}
     {open && <TourBooking game={game} onBook={onBook} onClose={() => setOpen(false)} />}
   </div>;
 }
@@ -44,7 +44,7 @@ function TourBookedLine({ game, onCancel }: { game: GameState; onCancel: () => b
     <p className="travel-tour-booked" data-testid="travel-tour-booked">
       {t("明日の予定：{title}（{seller}で予約）", { title: bookedTour.titleJa, seller: bookedTour.offers.find((offer) => offer.id === booked.offerId)?.sellerJa ?? t("予約先") })}
     </p>
-    <button type="button" className="secondary travel-tour-open" data-testid="travel-tour-cancel" onClick={() => setCancelling(true)}>{t("予約を取り消す")}</button>
+    <button type="button" className="secondary is-small travel-tour-open" data-testid="travel-tour-cancel" onClick={() => setCancelling(true)}>{t("予約を取り消す")}</button>
     {cancelling && <TourCancelDialog game={game} onCancel={onCancel} onClose={() => setCancelling(false)} />}
   </>;
 }

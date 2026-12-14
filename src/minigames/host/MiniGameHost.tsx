@@ -522,13 +522,13 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
         <div className="minigame-failed" role="alert">
           <p>{t("ミニゲームを読み込めませんでした。")}</p>
           <div className="minigame-failed-actions">
-            {load.status === "failed" && <button type="button" className="secondary" data-testid="minigame-retry" onClick={() => setAttempt((value) => value + 1)}>{t("もう一度")}</button>}
+            {load.status === "failed" && <button type="button" className="secondary is-on-scene" data-testid="minigame-retry" onClick={() => setAttempt((value) => value + 1)}>{t("もう一度")}</button>}
             <button type="button" className="primary" data-testid="minigame-fallback" disabled={!armed} onClick={() => choose(taken(tag.auto))}>{t("おまかせで進める")}</button>
           </div>
         </div>
       ) : (
         <div className="minigame-card-actions" data-practice={practiceOffer ? true : undefined}>
-          {practiceOffer && <button type="button" className="secondary minigame-practice" data-testid="minigame-practice"
+          {practiceOffer && <button type="button" className="secondary is-on-scene minigame-practice" data-testid="minigame-practice"
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(true, false, event.currentTarget)}>{t("練習する")}</button>}
           <button ref={startButton} type="button" className="primary minigame-start" data-testid="minigame-start"
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(false, false, event.currentTarget)}>
@@ -544,7 +544,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
         <div className="minigame-debug" role="group" aria-label="結果を選ぶ（Debug）">
           <p className="fine-print">Debug：結果を選ぶ</p>
           {definition.outcomes.map((item) => (
-            <button key={item.id} type="button" className="secondary" data-testid={`minigame-debug-${item.id}`} disabled={!armed || !!run}
+            <button key={item.id} type="button" className="secondary is-small" data-testid={`minigame-debug-${item.id}`} disabled={!armed || !!run}
               onClick={() => choose(taken(item.id))}>
               {item.labelJa}（{item.id}{taken(item.id) !== item.id ? ` → 今は ${taken(item.id)}` : ""}）</button>
           ))}

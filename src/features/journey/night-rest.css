@@ -132,17 +132,8 @@
   width: 100%;
   margin-top: var(--ds-space-4);
 }
-/* The night actions: panes of glass on the night (light ground buttons would light the city's night like a form), the
-   white hairline of a pressable on the dark, white words. */
-.night-screen-actions .secondary {
-  margin-top: var(--ds-space-2);
-  border: var(--ds-edge) solid var(--ds-action-edge);
-  background: var(--ds-night-glass);
-  color: var(--ds-on-dark);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-}
-.night-screen-actions .secondary:hover:enabled:not(:where([data-settling])) { background: var(--ds-night-glass-hover); }
+/* The night actions: panes of the night's glass (.secondary.is-on-dark). */
+.night-screen-actions .secondary { margin-top: var(--ds-space-2); }
 /* 「ホテルで休む」: the screen's main step, in the moon's pale grey (dark ink on it: about 13:1). */
 .night-screen-rest {
   width: 100%;

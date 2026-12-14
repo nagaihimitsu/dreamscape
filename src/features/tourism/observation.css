@@ -139,14 +139,8 @@
   justify-content: flex-end;
   margin: calc(-1 * var(--ds-space-1)) 0 var(--ds-space-2);
 }
-/* 印 on/off: a secondary pressable (.secondary), small and at its words' width. */
-.observation-marker-toggle {
-  width: auto;
-  min-height: var(--ds-press-small);
-  margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-3);
-  font-size: var(--ds-text-small);
-}
+/* 印 on/off: the small light press (.secondary.is-small) at its words' width. */
+.observation-marker-toggle { width: auto; }
 
 .observation-overlay {
   position: absolute;
@@ -166,14 +160,9 @@
 .observation-location { min-width: 0; overflow-wrap: anywhere; }
 .observation-overlay .notebook-button {
   flex: none;
+  width: auto;
   pointer-events: auto;
-  border: 0;
-  background: var(--ds-action-fill);
-  -webkit-backdrop-filter: var(--ds-smoke-blur);
-  backdrop-filter: var(--ds-smoke-blur);
-  box-shadow: var(--ds-action-shadow);
-  color: var(--ds-action-ink);
-  text-shadow: var(--ds-action-text-shadow);
+  font-size: var(--ds-text-note);
   white-space: nowrap;
 }
 .observation-options { align-items: center; gap: var(--ds-space-1); }
@@ -185,10 +174,7 @@
   flex: 1 1 auto;
   width: auto;
   min-width: 0;
-  min-height: var(--ds-press);
   margin: 0;
-  padding: var(--ds-space-2) var(--ds-space-4);
-  font-weight: var(--ds-weight-bold);
 }
 .observation-next .observation-proceed > span { font-size: var(--ds-text-heading); font-weight: var(--ds-weight-regular); }
 @media (max-width: 600px) {

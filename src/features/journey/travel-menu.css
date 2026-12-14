@@ -1,11 +1,11 @@
 .travel-rentals { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-3); margin: var(--ds-space-1) 0; }
 .travel-rented { margin: 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); }
-.travel-rent-open { width: auto; min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); font-size: var(--ds-text-note); }
+.travel-rent-open { width: auto; }
 /* Tours (tour stage 2a): the same place-action line as the rentals; the sheet's cards. */
 .travel-tours { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-3); margin: var(--ds-space-1) 0; }
 .travel-tour-booked { margin: 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-/* (Scoped: the shared .secondary is loaded later and would widen the line's buttons.) */
-.travel-tours .travel-tour-open { width: auto; min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); font-size: var(--ds-text-note); }
+/* At its words' width (.secondary.is-small is as wide as its place). */
+.travel-tours .travel-tour-open { width: auto; }
 .travel-tour-card { margin: var(--ds-space-3) 0 0; padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-2); border: var(--ds-edge-thin) solid var(--ds-line); border-radius: var(--ds-radius-control); }
 .travel-tour-card h3 { margin: 0; font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
 .travel-choice-modal .travel-tour-when { display: inline-block; margin: var(--ds-space-2) 0 0; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-pill);

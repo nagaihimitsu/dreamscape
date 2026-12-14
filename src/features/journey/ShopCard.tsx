@@ -62,7 +62,7 @@ export function ShopCard({ game, onBuy, onWear, onEnter, heading = true, quietGo
     {/* A new note when something is bought, so it comes in again (place-card-heroine). */}
     {line && <HeroineNote key={boughtOutfit?.id ?? "shop"} className="place-card-heroine" label={game.heroineName} hideLabel
       text={withNames(line, game)} emotion={boughtOutfit ? "happy" : "smile"} cityId={cityId} testId="shop-heroine-line" />}
-    {canEnter && <button type="button" className={`primary shop-enter${quietGo ? " is-quiet" : ""}`} data-testid="shop-enter"
+    {canEnter && <button type="button" className={`primary is-compact shop-enter${quietGo ? " is-quiet" : ""}`} data-testid="shop-enter"
       onKeyDown={ignoreRepeat} onClick={() => onEnter()}>{t("店に入る")}</button>}
     <ul className="shop-outfits" aria-label={t("売っている服")}>
       {choices.map((choice) => {
@@ -79,10 +79,10 @@ export function ShopCard({ game, onBuy, onWear, onEnter, heading = true, quietGo
             {choice.owned
               ? worn
                 ? <p className="shop-outfit-state" data-testid="shop-outfit-worn">{t("着ています")}</p>
-                : <button type="button" className="secondary shop-outfit-action" data-testid="shop-outfit-wear" onClick={() => onWear(outfit.id)}>{t("着てみる")}</button>
+                : <button type="button" className="secondary is-small shop-outfit-action" data-testid="shop-outfit-wear" onClick={() => onWear(outfit.id)}>{t("着てみる")}</button>
               : talks
                 ? <p className="shop-outfit-asking" data-testid="shop-outfit-asking">{t("店の言い値 {price}", { price: money(outfit.price) })}</p>
-                : <button type="button" className="primary shop-outfit-action" data-testid="shop-outfit-buy" disabled={!choice.available}
+                : <button type="button" className="primary is-compact shop-outfit-action" data-testid="shop-outfit-buy" disabled={!choice.available}
                 onClick={() => setConfirm(choice)}>
                 <span>{t("買う")}</span><span className="shop-outfit-price">{money(outfit.price)}</span>
               </button>}

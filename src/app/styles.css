@@ -471,9 +471,10 @@ h3 {
   /* A way on said by its arrow alone (2026-11-27 user decision: no words a tap tells; its name is for screen readers): the
      arrow at the right, where a worded button has it. */
   .primary.arrow-only { justify-content: flex-end; }
-  /* The one smaller primary: a dialog's way back beside a choice of the same row (the clue book's
-     「推理に戻る」), 48 px. */
-  .primary.is-compact { min-height: var(--ds-press); padding: var(--ds-space-2) var(--ds-space-4); }
+  /* The smaller primary, 48 px and bold as a talk's choice: a card's or a bar's own way on (街歩きの札・地図の「行く」, the shop's
+     「店に入る」・「買う」, 観察's 「進む」・手がかり帳, the play guide's ›, Debug's answer) and a dialog's way back beside a
+     choice (the clue book's 「推理に戻る」). Where it stands and how wide: the screen's. */
+  .primary.is-compact { min-height: var(--ds-press); padding: var(--ds-space-2) var(--ds-space-4); font-weight: var(--ds-weight-bold); }
   /* Secondary pressable (§2.3): a pane of the glass to press (2026-11-27 user request: one UI), as a quiz's answer and the
      mini-game's 練習: the glass's light ground with a fine edge and a soft shadow, the talk's choice's corner, never
      a form's part over the scene. On the glass its colours are the glass's
@@ -491,6 +492,36 @@ h3 {
   /* The small one: a few side by side or in a list's row (旅の記録's extras, 旅の思い出's ways to look
      back, a save slot's 開く/セーブ, the offline rows), 44 px, at the body's size. Where it stands is the screen's. */
   .secondary.is-small { min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); }
+  /* Straight on the scene, with no glass pane under it (a mini-game's 練習する and its retry): the light glass itself, so
+     it reads over the people and the place; under the pointer the glass's bar. */
+  .secondary.is-on-scene {
+    --ds-surface: var(--ds-glass-bg);
+    --ds-surface-chosen: var(--ds-glass-bar);
+    -webkit-backdrop-filter: var(--ds-glass-blur);
+    backdrop-filter: var(--ds-glass-blur);
+  }
+  /* On the dark (the night): a pane of the night's glass with the white hairline of a pressable and white words, as a
+     light ground would light the night like a form. */
+  .secondary.is-on-dark {
+    --ds-surface: var(--ds-night-glass);
+    --ds-surface-chosen: var(--ds-night-glass-hover);
+    border-color: var(--ds-action-edge);
+    color: var(--ds-on-dark);
+    -webkit-backdrop-filter: var(--ds-glass-blur);
+    backdrop-filter: var(--ds-glass-blur);
+  }
+  /* What deletes (a confirmation's 「消去する」): the primary's shape, on the light ground with the danger's edge and words. */
+  .danger-button {
+    width: 100%;
+    min-height: var(--ds-press-large);
+    padding: var(--ds-space-4) var(--ds-space-6);
+    border: var(--ds-edge) solid var(--ds-danger-edge);
+    border-radius: var(--ds-radius-pane);
+    background: var(--ds-surface);
+    color: var(--ds-danger);
+    font-size: var(--ds-text-body);
+    line-height: var(--ds-leading-body);
+  }
   /* The shared dialog frame (2026-11-25 user decision: every screen in the one immersive look):
      a pane of the light glass (.ds-glass, Modal.tsx) over the place it opens on, which shows on behind it, softened and a
      little dimmed (its ::backdrop, below), with a title bar (ModalTitle) across its top. No edge line; a soft shadow. What
@@ -721,8 +752,8 @@ h3 {
 .primary:focus-visible { box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-action-edge), var(--ds-focus-halo); }
 /* Every pane to press that cannot be pressed now looks the same: its own ground and ink, no edge and no shadow; the reason
    stays in the text beside it (§2.1; 2026-11-27 user request: one UI). */
-:is(.primary, .secondary, .ds-icon-button, .ds-tab, .ds-row):disabled,
-:is(.primary, .secondary, .ds-icon-button, .ds-tab, .ds-row)[data-settling] {
+:is(.primary, .secondary, .danger-button, .ds-icon-button, .ds-tab, .ds-row):disabled,
+:is(.primary, .secondary, .danger-button, .ds-icon-button, .ds-tab, .ds-row)[data-settling] {
   opacity: 1;
   border-color: transparent;
   background: var(--ds-disabled-bg);
@@ -1825,19 +1856,7 @@ dialog.old-data .old-data-notice:focus {
 }
 .debug-mode-actions .primary {
   justify-content: center;
-  min-height: var(--ds-press);
-  padding: var(--ds-space-2) var(--ds-space-3);
   text-align: center;
-}
-.danger-button {
-  width: 100%;
-  margin-top: var(--ds-space-3);
-  padding: var(--ds-space-3) var(--ds-space-4);
-  border: var(--ds-edge) solid var(--ds-danger-edge);
-  border-radius: var(--ds-radius-control);
-  color: var(--ds-danger);
-  background: var(--ds-surface);
-  min-height: var(--ds-press);
 }
 
 /* A complete view of the photograph, including details hidden by portraits. */

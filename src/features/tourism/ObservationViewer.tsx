@@ -256,7 +256,7 @@ export function ObservationViewer({
   }
 
   const fitted = fittedSize(asset, viewport);
-  const proceed = <button type="button" className="primary arrow-only observation-proceed" data-testid="observation-proceed" aria-label={t("進む")} onClick={onProceed}>
+  const proceed = <button type="button" className="primary is-compact arrow-only observation-proceed" data-testid="observation-proceed" aria-label={t("進む")} onClick={onProceed}>
     <span aria-hidden="true">→</span>
   </button>;
   return (
@@ -313,7 +313,7 @@ export function ObservationViewer({
       >
         <div className="observation-overlay">
           <span className="ds-chip is-dark observation-location">{landmarkName}</span>
-          <button type="button" className="notebook-button fx-host" onPointerDown={(event) => event.stopPropagation()} onClick={onNotebook}>
+          <button type="button" className="primary is-compact notebook-button fx-host" onPointerDown={(event) => event.stopPropagation()} onClick={onNotebook}>
             {t("手がかり帳")}<NotebookCueMarks />
           </button>
         </div>
@@ -414,7 +414,7 @@ export function ObservationViewer({
         <button
           type="button"
           data-testid="toggle-markers"
-          className="secondary observation-marker-toggle"
+          className="secondary is-small observation-marker-toggle"
           aria-pressed={!markersVisible}
           onClick={() => setMarkersVisible((visible) => !visible)}
         >

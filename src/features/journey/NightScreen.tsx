@@ -127,7 +127,7 @@ function NightLayout({ rootRef, cityId, line, recap, sns = null, onOpenSns, butt
       <h1 className="night-screen-line" tabIndex={-1}>{line}</h1>
       <div className="night-screen-actions">
         {buttons.map((button) => <button key={button.kind} type="button" data-testid={`night-action-${button.kind}`}
-          className={button.kind === "rest" ? "night-screen-rest" : "secondary"} onClick={() => onPress?.(button.kind)}>{button.label}</button>)}
+          className={button.kind === "rest" ? "night-screen-rest" : "secondary is-on-dark"} onClick={() => onPress?.(button.kind)}>{button.label}</button>)}
         {/* Where the buttons were (their room stays): how the leaving ends. */}
       </div>
       {/* Under the buttons, so the night's actions stay in view on a short phone (the screen scrolls to the rest), and apart

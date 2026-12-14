@@ -3,17 +3,6 @@
   max-width: var(--ds-width);
   margin: auto;
 }
-/* 手がかり帳 on the page: a secondary pressable (§2.3). */
-.notebook-button {
-  color: var(--ds-ink);
-  background: var(--ds-surface);
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  padding: var(--ds-space-2) var(--ds-space-4);
-  font-size: var(--ds-text-note);
-  min-height: var(--ds-press);
-}
 .tourism-observation {
   padding: 0 var(--ds-space-6);
 }
@@ -301,5 +290,4 @@
   .mobile-observation-active .observation-detail { flex: none; }
 }
 /* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
-.notebook-button:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 
