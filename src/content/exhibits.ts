@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { CONTENT_ID_PATTERN } from "./content-id";
 import { japaneseText } from "./text-language";
-import { TERM_ID } from "./glossary";
 import { imageRegionSchema, tourismSourceSchema } from "./tourism-schemas";
 
 // 旅の展示室 (2026-12-13 user decision): the things shown in museums, galleries and sites, explained in depth like an
@@ -13,7 +13,7 @@ import { imageRegionSchema, tourismSourceSchema } from "./tourism-schemas";
 // Light module (zod only).
 
 /** An exhibit's ID, as `# exhibit:` names it (the journey's prefix first, e.g. smp_exhibit_mihon_clock). */
-export const EXHIBIT_ID = TERM_ID;
+export const EXHIBIT_ID = CONTENT_ID_PATTERN;
 
 const optionalText = japaneseText.optional();
 
@@ -43,7 +43,7 @@ export const exhibitCatalogSchema = z.object({
 }).strict();
 
 /** An exhibit of the generated list, with the journey whose folder lists it. */
-export const listedExhibitSchema = exhibitSchema.extend({ journeyId: z.string().min(1) }).strict();
+const listedExhibitSchema = exhibitSchema.extend({ journeyId: z.string().min(1) }).strict();
 export type ListedExhibit = z.infer<typeof listedExhibitSchema>;
 /** The generated list (`src/content/generated/exhibits.json`): every journey's exhibits, each ID once. */
 export const exhibitListSchema = z.array(listedExhibitSchema)
@@ -51,22 +51,13 @@ export const exhibitListSchema = z.array(listedExhibitSchema)
 
 /**
  * The part of the picture a line points at (`# exhibit_focus: x y 幅 高さ`): fractions of the picture's width and height
- * from its top left, as a quiz's `reveal` and an observation's region are written.
+ * from its top left, as a quiz's `reveal` and an observation's region are written (and inside the picture, as theirs).
  */
-export interface ExhibitFocus {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-/** A line's exhibit (`# exhibit:`, with its `# exhibit_focus:`). */
-export interface LineExhibit {
-  id: string;
-  focus?: ExhibitFocus;
-}
-
-/** The schema of a focus (the bounds of a quiz's `reveal` and an observation's region: inside the picture). */
 export const exhibitFocusSchema = imageRegionSchema("Exhibit focus exceeds image bounds");
+export type ExhibitFocus = z.infer<typeof exhibitFocusSchema>;
+/** A line's exhibit (`# exhibit:`, with its `# exhibit_focus:`). */
+const lineExhibitSchema = z.object({ id: z.string().regex(EXHIBIT_ID), focus: exhibitFocusSchema.optional() }).strict();
+export type LineExhibit = z.infer<typeof lineExhibitSchema>;
 
 /** The focus of `# exhibit_focus:`'s four numbers; throws for anything else (Japanese first). */
 export function readExhibitFocus(value: string): ExhibitFocus {

@@ -28,7 +28,9 @@ export function glossaryBook(terms: readonly ListedTerm[], met: readonly string[
   return { groups, met: groups.reduce((sum, group) => sum + group.met, 0), total: terms.length };
 }
 
-/** How far 旅の図鑑 has come, as its head shows it: 「12 / 30」. */
-export const glossaryProgress = (book: Pick<GlossaryBook, "met" | "total">) => `${book.met} / ${book.total}`;
+/** How far a book (旅の図鑑, 旅の展示室: exhibit-book.ts) has come, as its head shows it: 「12 / 30」. */
+export const bookProgress = (book: { met: number; total: number }) => `${book.met} / ${book.total}`;
+/** 旅の図鑑's (GlossaryPage.tsx). */
+export const glossaryProgress = bookProgress;
 /** The same, as a reader hears it. */
 export const glossaryProgressSpoken = (book: Pick<GlossaryBook, "met" | "total">) => t("{total}語のうち{met}語に出会いました", { total: book.total, met: book.met });

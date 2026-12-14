@@ -92,7 +92,7 @@ export function derivedImageList(input: {
    * 旅の図鑑's terms (generated/glossary.json) and 旅の展示室's exhibits (generated/exhibits.json; 2026-12-13): the tourism photo
    * of each (`imageId`) made a `thumb` for the grids.
    */
-  terms?: readonly { imageId: string }[];
+  entries?: readonly { imageId: string }[];
   /** Each journey's title art (its manifest's `titleArt.imagePath`), made a `title` (titleImageFile). */
   titles?: readonly { journeyId: string; path: string }[];
 }): DerivedImage[] {
@@ -119,9 +119,10 @@ export function derivedImageList(input: {
     const served = derivedImageFile(picture.journeyId, picture.id, "thumb");
     if (!images.has(served)) images.set(served, { path: served, kind: "thumb", assetId: picture.id, source: requireServedFile(input.publicFiles, picture.path) });
   }
-  // 旅の図鑑's grid (after the pictures, so a tourism photo whose ID an album or SNS picture already has is caught above).
+  // 旅の図鑑's and 旅の展示室's grids (after the pictures, so a tourism photo whose ID an album or SNS picture already has is
+  // caught above).
   const assetById = new Map(input.assets.map((asset) => [asset.id, asset]));
-  for (const term of input.terms ?? []) add(assetById.get(term.imageId) ?? null, "thumb");
+  for (const entry of input.entries ?? []) add(assetById.get(entry.imageId) ?? null, "thumb");
   for (const title of input.titles ?? []) {
     const served = titleImageFile(title.journeyId);
     images.set(served, { path: served, kind: "title", assetId: title.journeyId, source: requireServedFile(input.publicFiles, title.path) });

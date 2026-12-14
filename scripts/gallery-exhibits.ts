@@ -1,4 +1,5 @@
 import { readExhibitFocus, type Exhibit, type ListedExhibit } from "../src/content/exhibits";
+import { checkLineExhibitTags } from "../src/content/tags";
 import type { ContentWarning } from "./content-report";
 import { displayPath, type ContentSources } from "./content-sources";
 import { layerOfFile } from "./image-rights";
@@ -45,7 +46,7 @@ export function exhibitsOf(sources: Pick<ContentSources, "root" | "layers" | "ca
 }
 
 /** The `# exhibit:` and `# exhibit_focus:` tags of an Ink source with the lines they belong to (a choice's ends at its bracket). */
-export const exhibitTagsOf = (source: string) =>
+const exhibitTagsOf = (source: string) =>
   taggedLines(source, ["exhibit", "exhibit_focus"]).map((tag) => ({ ...tag, value: tag.value.replace(/\].*$/u, "").trim() }));
 
 /**
@@ -58,19 +59,15 @@ export function checkExhibitTags(source: string, journeyId: string, exhibitJourn
   const tags = exhibitTagsOf(source);
   for (const { key, value, line, knot, textLine, choice } of tags) {
     const where = `${knot ? `knot ${knot} の` : ""}${line}行目の # ${key}:${value ? ` ${value}` : ""}`;
-    if (textLine !== null && tags.filter((other) => other.key === key && other.textLine === textLine && other.choice === choice).length > 1)
-      throw new Error(`1つの行に # ${key}: が2つあります：${where}。1つにしてください（Duplicate ${key} tag on one line）。`);
-    if (key === "exhibit_focus") {
-      try {
-        readExhibitFocus(value);
-      } catch (error) {
-        throw new Error(`${where}：${(error as Error).message}`);
-      }
-      if (!tags.some((other) => other.key === "exhibit" && other.textLine === textLine && other.choice === choice))
-        throw new Error(`展示のない # exhibit_focus: です：${where}。囲む所は、同じ行の # exhibit: の写真に示します。同じ行に # exhibit: <展示のID> を書いてください` +
-          `（# exhibit_focus: without # exhibit: on its line）。`);
-      continue;
+    const lineKeys = tags.filter((other) => other.textLine === textLine && other.choice === choice).map((other) => other.key);
+    try {
+      // The line's tags as the game reads them (src/content/tags.ts); tags of no line are not counted twice.
+      checkLineExhibitTags(textLine === null ? [...new Set(lineKeys)] : lineKeys);
+      if (key === "exhibit_focus") readExhibitFocus(value);
+    } catch (error) {
+      throw new Error(`${where}：${(error as Error).message}`);
     }
+    if (key === "exhibit_focus") continue;
     if (!value)
       throw new Error(`展示の ID がありません：${where}。# exhibit: <展示のID>（::: exhibit の欄）と書いてください（# exhibit: without an ID）。`);
     const owner = exhibitJourneys.get(value);

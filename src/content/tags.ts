@@ -356,6 +356,20 @@ function checkUnnamed(tags: StoryTags, context: TagContext): void {
       `書いてください（# unnamed: ${tags.speakerPersonId} has no callJa）。`);
 }
 
+/**
+ * The checks of a line's `# exhibit:` and `# exhibit_focus:` together (`keys`: the keys of the line's tags), made both where
+ * the game reads a line (parseStoryTags) and where content:build reads the Ink source (scripts/gallery-exhibits.ts): one of
+ * each at most, and a focus only on a line with its exhibit. Throws (Japanese first).
+ */
+export function checkLineExhibitTags(keys: readonly string[]): void {
+  for (const key of ["exhibit", "exhibit_focus"])
+    if (keys.filter((other) => other === key).length > 1)
+      throw new Error(`1つの行に # ${key}: が2つあります。1つにしてください（Duplicate ${key} tag on one line）。`);
+  if (keys.includes("exhibit_focus") && !keys.includes("exhibit"))
+    throw new Error("展示のない # exhibit_focus: です。囲む所は、同じ行の # exhibit: の写真に示します。同じ行に # exhibit: <展示のID> を書いてください" +
+      "（# exhibit_focus: without # exhibit: on its line）。");
+}
+
 /** Interpret Ink's official currentTags/choice.tags output, never Ink source. */
 export function parseStoryTags(
   tags: readonly string[],
@@ -491,13 +505,15 @@ export function parseStoryTags(
       result.termIds = [...(result.termIds ?? []), value];
     } else if (key === "exhibit") {
       // Its journey is checked by content:build (scripts/gallery-exhibits.ts), which knows each exhibit's journey.
-      if (!EXHIBIT_ID.test(value)) throw new Error(`Invalid exhibit tag: ${value} (write # exhibit: <exhibit ID>, an exhibit of a ::: exhibit block)`);
+      // Two on a line, or a focus without its exhibit: checkLineExhibitTags after the loop.
+      if (!EXHIBIT_ID.test(value))
+        throw new Error(`# exhibit: には展示の ID（a-z・0-9・_）を書きます：${value}。::: exhibit の欄に書いた展示の ID です` +
+          `（Invalid exhibit tag: ${value}; write # exhibit: <exhibit ID>, an exhibit of a ::: exhibit block）。`);
       if (context.exhibitIds && !context.exhibitIds.includes(value))
-        throw new Error(`Unknown exhibit: ${value} (not in gallery/exhibits.json: write its ::: exhibit block)`);
-      if (result.exhibit) throw new Error(`1つの行に # exhibit: が2つあります：${value}。1つにしてください（Duplicate exhibit tag）。`);
+        throw new Error(`旅の展示室の展示がありません：# exhibit: ${value} が gallery/exhibits.json にありません。先に ::: exhibit の欄を書いてください` +
+          `（Unknown exhibit: ${value}; not in gallery/exhibits.json）。`);
       result.exhibit = { id: value };
     } else if (key === "exhibit_focus") {
-      if (exhibitFocus) throw new Error("1つの行に # exhibit_focus: が2つあります。1つにしてください（Duplicate exhibit_focus tag）。");
       exhibitFocus = readExhibitFocus(value);
     } else if (key === "pause" || key === "shake" || key === "size") {
       result.delivery = readDelivery(key, value, result.delivery ?? {});
@@ -599,12 +615,8 @@ export function parseStoryTags(
     if (!result.photo) throw new Error("Photo show without a photo: write # photo_show: on the line of its # photo:");
     result.photo = { ...result.photo, show };
   }
-  if (exhibitFocus) {
-    if (!result.exhibit)
-      throw new Error("# exhibit_focus: は、同じ行の # exhibit: の写真に囲みを示します。同じ行に # exhibit: <展示のID> を書いてください" +
-        "（# exhibit_focus: without # exhibit: on its line）。");
-    result.exhibit = { ...result.exhibit, focus: exhibitFocus };
-  }
+  checkLineExhibitTags(tags.map((tag) => tag.split(":", 1)[0].trim()));
+  if (exhibitFocus && result.exhibit) result.exhibit = { ...result.exhibit, focus: exhibitFocus };
   if (result.phone && result.letter)
     throw new Error(`A line is a phone message or a letter, not both: # phone: ${result.phone} and # letter: ${result.letter}`);
   if (result.cutin && (result.speaker !== "enemy" && result.speaker !== "person"))
