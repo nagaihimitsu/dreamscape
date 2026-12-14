@@ -7,10 +7,12 @@ INCLUDE modules.ink
 // 舟は彼女の胸のバッグにある（手紙と一緒。南行きの寝台で、そこにしまった）。
 
 // 到着。ルクソールに着いた時点の場面（# at: arrive luxor・# priority: +1。都市の名前の絵の後に出る）。一度きりの場面なので、初めて着いたときだけ流れる（行き来の2回目からは流れない）。
-// 意図（設計 6章）：朝の河岸。マフムード船長のファルーカの日よけの縁に、帆を下ろした舟が二艘（下り4・下り5）。
-// 「北へ帰る舟は縁起がいい」。売る気はない。舟の話は、町の話が分かる客にだけする（フィナーレの5問の前振り）。
-// 夕方は神殿の前の岸にいる、と言わせて、フィナーレの場所を渡す。東の岸は生きる人の岸、西の岸は墓の岸、谷へは渡し船で西へ、もここで渡す。
-// 彼女は自分の舟を見せない（出しかけて、やめる）。ハーンの帳面を手がかり帳に持っていれば、船長がその「ルクソールの船長」だと気づく。
+// 2026-12-14 に一から書き直した（声・写真の札は付けていない）。南行きの夜行の場面（eg_cairo_depart_first）の続き。
+// - 朝の駅前。彼女は、ゆうべラシードに出されたなぞなぞ（答えは太陽）の答え方を、一晩で三通り考えてきた。
+// - 河岸。マフムード船長のファルーカの日よけの縁に、帆を下ろした舟が二艘（下り4・下り5）。「北へ帰る舟」。二艘なのは「片方がすねても、もう片方が連れて帰る」から。
+// - 夜行の寝る前の「12時間目の大蛇の口から、子どもになって出る」話で、彼女が子ども料金を聞く。船長は「大人一人と、子ども一人」と、彼女だけを子どもにする。
+// - 船長は舟を売らない。舟の話は、この町の話が分かる客にだけ（フィナーレの5問の前振り）。夕方は神殿の前の岸にいる。東の岸は生きる人の岸、西の岸は墓の岸、谷へは渡し船で西へ。
+// - 彼女は自分の舟を見せない（出しかけて、やめる）。ハーンの帳面を手がかり帳に持っていれば、船長がその「ルクソールの船長」だと気づく。
 === eg_luxor_arrival ===
 # scene
 # at: arrive luxor
@@ -18,124 +20,153 @@ INCLUDE modules.ink
 # person: eg_captain_mahmoud
 # background: eg_bg_luxor_station
 # speaker: narrator
-朝のルクソール駅を出ると、乾いた光がまっすぐ顔に当たった。一晩じゅう揺れていた足もとが、まだ少し揺れている。
+ルクソール駅を出ると、東の空の低い所から、乾いた光がまっすぐ顔に当たった。一晩じゅう揺れていた足もとが、まだ少し揺れている。
 # speaker: heroine
 # emotion: smile
-# voice: eg_luxor_arrival_007
-着いた。……ルクソール
+……出てきた。生まれたての顔
+{ cond("flag eg_cairo_train_class_seat"):
+    # speaker: heroine
+    # emotion: teasing
+    太陽の話だよ。わたしの顔は、窓ガラスのあとがついてるだけ
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    太陽の話だよ。わたしの顔は、枕のあとがついてるだけ
+}
 # speaker: narrator
-# photo: eg_album_l002 # photo_caption: 胸のバッグに手を当てて
-{heroine_name}は胸のバッグに手を当てた。中に、舟と、手紙。両方あるのを確かめてから、やっと大きく息を吸った。
+{heroine_name}は胸のバッグに手を当てた。舟と、手紙。両方あるのを確かめてから、やっと大きく息を吸った。
 # speaker: heroine
-# voice: eg_luxor_arrival_008
+ラシードさんに言う答え、一晩で三通り考えたの。「太陽です」。「太陽ですよ」。「太陽に決まってるじゃないですか」
+# speaker: heroine
+# emotion: teasing_big
+……三つ目にする。いちばん腹を立てそうだから
+# speaker: heroine
+# emotion: smile
 宿、川沿いなんだって。歩いて行ってみない？　川、見たいの
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-川沿いの道に出ると、ナイルは、カイロで見たのより広く、静かに見えた。岸に、帆を畳んだ小舟が何艘もつないである。
+川沿いの道に出ると、ナイルは、カイロで見たのより広く、静かだった。向こう岸の、草木のない茶色の山並みが、朝日を受けて赤く光っている。
 # speaker: narrator
-{heroine_name}の足が、一艘の前で止まった。
-# speaker: heroine
-# emotion: surprised
-# voice: eg_luxor_arrival_009
-……ねえ。あれ
-# speaker: narrator
-# photo: eg_album_l004 # photo_caption: 屋根の二艘
-船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。
-# speaker: narrator
-どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
-# speaker: heroine
-# voice: eg_luxor_arrival_010
-帆を下ろした舟。……二艘
-# speaker: narrator
-# photo: eg_album_l005 # photo_caption: バッグの上から、そっと
-彼女はバッグの口に手をかけて、やめた。代わりに、バッグの上から、そっと押さえた。
+岸には、帆を畳んだファルーカが何艘もつないであった。そのうちの一艘から、声が飛んできた。
 # speaker: eg_captain_mahmoud
 # unnamed
 # local_word: eg_cairo_word_sabah_el_kheir
-# photo: eg_album_l006 # photo_caption: 朝の川は、まだ誰のものでもない
-サバーフ・イル＝ヘール！　乗るかい。朝の川は、まだ誰のものでもない
+サバーフ・イル＝ヘール！　乗るかい。朝の川は、まだ誰のものでもない。早い者のものだ
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
     # local_word: eg_cairo_word_sabah_el_nour
     # emotion: smile
-    # voice: eg_luxor_arrival_021
-    サバーフ・インヌール。……カイロで、パン屋さんに返したら、通じたんです
+    サバーフ・インヌール！
     # speaker: eg_captain_mahmoud
     # unnamed
-    通じたなら、もう使える。朝の言葉は、朝の仕事の人に返すのがいちばんだ
+    おっ。返しを知ってる客だ。……返しを知ってる客は、たいてい値切る
 - else:
     # speaker: heroine
     # emotion: smile
-    # voice: eg_luxor_arrival_012
     お、おはようございます
     # speaker: eg_captain_mahmoud
     # unnamed
     # local_word: eg_cairo_word_sabah_el_nour
-    返事は「サバーフ・インヌール」。光の朝を、だ。覚えておきな。この町じゃ、朝がいちばん長い
+    返事は「サバーフ・インヌール」。光の朝を、だ。この町じゃ、朝がいちばん長い。覚えときな
 }
 # speaker: heroine
-# voice: eg_luxor_arrival_013
-あの……屋根の舟、かわいいですね
+# emotion: teasing
+……あの。子ども料金って、ありますか
+# speaker: eg_captain_mahmoud
+# unnamed
+子ども？
+# speaker: heroine
+# emotion: teasing_big
+ゆうべ、夜行で、大きな蛇のおなかを通ってきたんです。しっぽから入って、口から出ると、子どもになるんですよね
+# speaker: narrator
+船の男は、彼女の顔と、こちらの顔を、順に見た。
+# speaker: eg_captain_mahmoud
+# unnamed
+……王家の谷の本を、夜行で読んできた客は、たまにそれを言う。夜の、十二番目の時だろう
+# speaker: eg_captain_mahmoud
+# unnamed
+いいだろう。大人一人と、子ども一人だ
+# speaker: narrator
+男の指が、こちらを「大人」、彼女を「子ども」と指した。
+# speaker: heroine
+# reaction: heroine,exasperated,anger
+……わたしだけ？　一緒に通ってきたのに
+# speaker: eg_captain_mahmoud
+# unnamed
+蛇の中で、ちゃんと若返るのは、信じてる者だけだ
+# speaker: narrator
+言い返そうとした{heroine_name}の目が、ふっと、船の上で止まった。
+# speaker: narrator
+船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
+# speaker: heroine
+# emotion: surprised
+……帆を下ろした舟。二艘
+# speaker: narrator
+彼女の手が、胸のバッグの口にかかって、止まった。代わりに、バッグの上から、そっと押さえた。
+# speaker: heroine
+あの、屋根の舟……
 # speaker: eg_captain_mahmoud
 # cutin: name
-マフムード。この船の船長だ。……かわいいだけじゃない。縁起がいいんだ
+マフムード。この船の船長だ。……あれは、北へ帰る舟だ。帆を下ろしてるだろう
 # speaker: eg_captain_mahmoud
-帆を下ろした舟は、北へ帰る舟だ。この川は、南から北へ流れてる。帆を畳んでも、川が北へ運んでくれる
+この川は、南から北へ流れてる。南へは、北から吹く風で上る。北へは、帆を畳んで、流れに乗って下る
 # speaker: eg_captain_mahmoud
-# photo: eg_album_l007 # photo_caption: 行きは風に頼め、帰りは川に頼め
-行きは風に頼め。帰りは川に頼め。人間に頼るのは、そのあとだ
+船頭は、朝は風で上って、夕方は流れで帰ってくる。帰ってこない日がないように、屋根に、帰る舟を飾っておく
 # speaker: heroine
 # emotion: teasing
-# voice: eg_luxor_arrival_014
-人間は、いちばん最後なんですね
+どうして、二艘なんですか？
 # speaker: eg_captain_mahmoud
-いちばん当てにならないからね。船頭は、毎日、北から帰ってこなきゃならない。だから、北へ帰る舟を二艘だ
+一艘だと、すねたときに困る。二艘いれば、片方がすねても、もう片方が連れて帰ってくる
 # speaker: heroine
-# voice: eg_luxor_arrival_015
+# reaction: heroine,teasing_big,music
+……舟って、すねるんですか
+# speaker: eg_captain_mahmoud
+女房に聞いてみな。わたしが何回すねて、何回、連れて帰られたか
+# speaker: heroine
+# emotion: smile
 どこで、見つけたんですか
 # speaker: eg_captain_mahmoud
-先月、カイロのハーン・ハリーリの露店で
+先月、カイロのハーン・ハリーリの露店でだ。主が、十二艘で一式だから一式で買え、と、うるさくてな
 # speaker: eg_captain_mahmoud
-……主が、十二艘で一式だから一式で買え、と、うるさかった。二艘でいい、と言って、二艘だけ
+二艘でいい、と言い張ったら、最後は二艘でも売った。あれは、売る店だ
 { cond("clue eg_clue_cairo_adly_ledger"):
     # speaker: narrator
     {heroine_name}が、こちらにだけ聞こえる声で言った。
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_luxor_arrival_016
-    ……帳面の、ルクソールの船長さんだ
+    ……帳面の、ルクソールの船長さんだ。本当に、いた
 }
 # speaker: heroine
-# voice: eg_luxor_arrival_017
-その舟……譲ってもらえたりは、しませんか
+# emotion: serious
+その舟、譲ってもらえたりは……しませんか
 # speaker: eg_captain_mahmoud
 売らない
 # speaker: narrator
 答えは、早かった。
 # speaker: eg_captain_mahmoud
-帰り道を売る船頭が、どこにいる。……それに、舟の話は、誰にでもはしない
+帰り道を売る船頭が、どこにいる。……それにな、舟の話は、誰にでもはしない
 # speaker: eg_captain_mahmoud
-この町の話が分かる客にだけ、ゆっくりする。神殿の話でも、川の話でも。客を退屈させないのが、船長の仕事だからね
+この町の話が分かる客にだけ、ゆっくりする。神殿の話でも、川の話でも
 # speaker: heroine
-# emotion: serious
-# voice: eg_luxor_arrival_018
-分かる客に、なれたら。……もう一度、来てもいいですか
+# emotion: teasing
+分かる客かどうかって、どうやって決めるんですか
 # speaker: eg_captain_mahmoud
-たいてい、町の真ん中の神殿の前の岸にいる。来な。分かる客かどうかは、そのときだ
+わたしが問題を出す。客が答える。……客を退屈させないのが、船長の仕事だ
+# speaker: heroine
+# reaction: heroine,happy,sparkle
+……受けます。ゆうべ、なぞなぞを一つ解いたばかりなので
 # speaker: eg_captain_mahmoud
-# photo: eg_album_l009 # photo_caption: 生きてる人の岸、墓の岸
-こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓の岸だ。谷へ行くなら、渡し船で西へ
+夕方は、たいてい、町の真ん中の神殿の前の岸にいる。この町を少し歩いてから、来な
+# speaker: eg_captain_mahmoud
+こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓の岸だ。日が沈むほうだからな。谷へ行くなら、渡し船で西へ
 # speaker: narrator
-# photo: eg_album_l010 # photo_caption: 次の客に、同じ挨拶
-宿は、通りの角だった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。
+宿は、通りの角だった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。子ども料金の話をしているかは、聞こえなかった。
 # speaker: heroine
 # emotion: smile
-# voice: eg_luxor_arrival_022
 上りと下り、二つそろえて。……片割れ、こんな所にいた
 # speaker: heroine
 # emotion: teasing
-# voice: eg_luxor_arrival_020
-ハーゼムさんたち、今ごろ、あとの夜行に揺られてるころかな。……先に、見つけちゃった
+ハーゼムさんたち、今ごろ、まだ座席の夜行で揺られてるかな。……先に見つけちゃった。なぞなぞの答えも、片割れも
 -> END
 
 // 【到着】行き来で、2回目からルクソールに着いた朝（到着の会話は初めてのときだけなので、ここで迎える）。短く。
@@ -180,11 +211,11 @@ INCLUDE modules.ink
 }
 -> END
 
-// 【宿・起きた後】ルクソールの宿で初めて眠った翌朝（一度だけ）。
-// 屋上の朝食。ルクソールのパンには、焼き印がない（物語の上の設定。実在の店の話にしない：設計 15章）。
-// カイロの宿でサイードのパン（eg_cairo_bread_1）を見ていなければ、印の一言を出さない（SCENE_PLAN 7章）。
-// 西の岸が墓の岸なのは、日の沈む方だから（出典は scenes/catalog.json）。王家の谷の後なら、谷の上の峰を探す
-// （宿から峰が見えるかは確かめていないので、見つけたとは言わせない）。
+// 【宿・起きた後】ルクソールの宿で初めて眠った翌朝（一度だけ）。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
+// 屋上の朝食。籠のパンは、上エジプトのエイシ・シャムシ（太陽のパン）。名は、生地を日に当ててふくらませることから、と言われる。
+// 針で入れる切れ目の入れ方で、丸にも三角にもなり、墓の壁に描かれた供え物のパンに似ている（出典は scenes/catalog.json）。夜行の夜の舟の話（生まれ直す太陽）を受ける。
+// カイロの宿でサイードのパン（eg_cairo_bread_1）を見ていれば、焼き印がないことに気づく（印は、宿に届くあのパン屋のパンだけ。すり替えの種明かしの手がかりの一つ）。
+// 西の岸が墓の岸なのは、日の沈む方だから。王家の谷の後なら、谷の上の峰を探す（宿から峰が見えるかは確かめていないので、見つけたとは言わせない）。
 === eg_luxor_hotel_first_morning ===
 # scene
 # at: hotel luxor_hotel
@@ -192,49 +223,55 @@ INCLUDE modules.ink
 # background: eg_bg_luxor_hotel
 # speaker: narrator
 宿の屋上で、朝ごはんになった。川の向こうに、草木のない茶色の山並みが続いている。西の岸だ。
-# speaker: heroine
-# voice: eg_luxor_hotel_first_morning_007
-日が沈むほうに、お墓。……昔の人は、毎晩、お日さまが向こうの岸へ帰っていくのを見てたんだね
 # speaker: narrator
-# photo: eg_album_l014 # photo_caption: 印のないパン
-籠に、平たく丸いパンが積んであった。{heroine_name}は一枚取って、表を見て、裏を見て、また表に返した。
+籠に、ふっくらと厚いパンが積んであった。丸いのと、三角のと。丸いほうは、縁にぐるりと、細い切れ目が並んでいる。
+# speaker: heroine
+# reaction: heroine,surprised,question
+……カイロのパンより、ずっと厚い。中、空っぽじゃない
+# speaker: narrator
+{heroine_name}は携帯を出して、しばらく画面を指でたどった。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+「エイシ・シャムシ」。……太陽のパン、だって。上エジプトのパン
+# speaker: heroine
+生地を、お日さまに当てて、ふくらませるから。……そう言われてるんだって
+# speaker: heroine
+# emotion: teasing_big
+ゆうべ、蛇のおなかを通って生まれ直したお日さまで、ふくらんだパン。……縁起、よすぎない？
+# speaker: heroine
+切れ目は、針で入れるの。入れ方で、丸くなったり、三角になったり。……お墓の壁に描かれた、お供えのパンの形に似てるって
+# speaker: heroine
+# emotion: smile
+じゃあ、これから行くお墓で、このパンに会えるかもしれないね。壁の中で
 { cond("seen eg_cairo_bread_1"):
+    # speaker: narrator
+    彼女は丸いパンを一枚取って、表を見て、裏を見て、また表に返した。
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_luxor_hotel_first_morning_008
-    ……印が、ない
+    ……でも、印は、ない。切れ目だけ
     # speaker: heroine
-    # voice: eg_luxor_hotel_first_morning_014
     カイロの宿のパンには、目の印があったよね。舳先の目
     # speaker: heroine
     # emotion: serious
-    # voice: eg_luxor_hotel_first_morning_015
     パンって、どれにも何か押してあるものだと思ってた。……あれは、宿に届く、あのパン屋さんのパンだけなんだ
-    # speaker: narrator
-    彼女は印のないパンを半分にちぎって、片方をこちらの皿に置いた。
-    # speaker: heroine
-    # emotion: smile
-    # voice: eg_luxor_hotel_first_morning_011
-    おいしいよ。……おいしいけど、ちょっとだけ、さみしい
-- else:
-    # speaker: heroine
-    # emotion: happy
-    # voice: eg_luxor_hotel_first_morning_012
-    いただきます。……ふくらんでる。中、空っぽだ
-    # speaker: narrator
-    彼女はパンを半分にちぎって、片方をこちらの皿に置いた。
 }
 # speaker: heroine
-# voice: eg_luxor_hotel_first_morning_004
+# emotion: teasing
+三角のほう、あげる。……ピラミッドのほう
+# speaker: narrator
+彼女は三角のパンをこちらの皿に置いて、自分は丸いほうを半分にちぎった。
+# speaker: heroine
+# emotion: happy
+……ほんのり、すっぱい。お日さまの味かは、分からないけど
+# speaker: heroine
 向こうの岸、朝なのに静かだね。こっちは、もう馬車の鈴が鳴ってるのに
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
-    # voice: eg_luxor_hotel_first_morning_005
     谷の上の、ピラミッドみたいな峰。ここから見えるかな。……あれかな。違うかも
 - else:
     # speaker: heroine
-    # voice: eg_luxor_hotel_first_morning_013
-    あの山の奥に、王さまたちの谷があるんだよね。渡し船で、西へ
+    # emotion: smile
+    日が沈むほうに、お墓。あの山の奥に、王さまたちの谷があるんだよね。渡し船で、西へ
 }
 -> END
 
