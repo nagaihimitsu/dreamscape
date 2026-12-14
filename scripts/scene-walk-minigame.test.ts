@@ -21,7 +21,7 @@ function walk(body: string, extra: Partial<Parameters<typeof walkScene>[0]> = {}
   const compiled = compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK });
   const scene = placeScenes({ file, compiled, landmarkCity: () => "x", folderCityId: "x" })[0].entry;
   return walkScene({ compiled, start: scene.story.knot, label: scene.id, context, variables: {}, conds: scene.conds, options: scene.options,
-    ...(scene.when ? { when: scene.when } : {}), itemIds: [], memoryIds: [], ...extra });
+    ...(scene.when ? { when: scene.when } : {}), ...extra });
 }
 
 describe("a line's # minigame: in the scene walk", () => {
@@ -122,7 +122,7 @@ describe("a line's # minigame: in the scene walk", () => {
   it("stops a mini-game right before a quiz's call", () => {
     const source = `${top}\n=== smp_x_battle ===\n# minigame: cricket_batting\nBowl.\n-> quiz(1) ->\nDone.\n-> END\n`;
     const compiled = compileInk(source, "places/smp_x_arena.ink", { [MODULES_FILE]: MODULES_INK });
-    expect(() => walkScene({ compiled, start: "smp_x_battle", label: "smp_x_battle", context, conds: [], options: [], itemIds: [], memoryIds: [],
+    expect(() => walkScene({ compiled, start: "smp_x_battle", label: "smp_x_battle", context, conds: [], options: [],
       variables: { call_arg: 0, quiz_correct: false, answer_correct: false, battle_score: 0, reasoning_action: "", evidence_result: "" },
       calls: { quizzes: 1 } })).toThrow("comes right before a quiz's or reasoning's call");
   });

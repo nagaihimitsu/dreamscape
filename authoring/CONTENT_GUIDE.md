@@ -854,7 +854,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 
 ### 関係の空気を会話へ反映する
 
-新しい確率リアクション付き恋愛Inkは `relationship_tone`、`relationship_tone_before`、`relationship_tone_after` を文字列変数として宣言します。使用できる値は `reserved`、`strained`、`comfortable`、`guarded_attraction`、`warm`、`romantic_tension` です。冒頭では `relationship_tone`、選択の反応では `romance_result` と `relationship_tone_after` を使えます。数値や閾値をInkに書かず、共通本文を中心に少数の違いを作ります。内容検証で分岐とIDを確認し、文章と人物らしさは人間がレビューしてください。
+恋愛Inkは、`modules.ink` が文字列変数として宣言し、ゲームが値を入れる `relationship_tone` と `relationship_tone_after` を読みます（場所のファイルは `VAR` を書きません）。使用できる値は `reserved`、`strained`、`comfortable`、`guarded_attraction`、`warm`、`romantic_tension` です。冒頭では `relationship_tone`、選択の反応では `romance_result` と `relationship_tone_after` を使えます。数値や閾値をInkに書かず、共通本文を中心に少数の違いを作ります。内容検証で分岐とIDを確認し、文章と人物らしさは人間がレビューしてください。
 
 ### デートの場面の決まり
 
@@ -892,7 +892,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 
 漫符IDは `question`、`exclamation`、`interrobang`、`anger`、`sweat`、`blush`、`gloom`、`dizzy`、`music`、`heart`、`sparkle`、`sigh` です。`exasperated` は呆れの表情で、画像が未登録の衣装では同じ衣装の `neutral` を使います。演出は対象人物が表示されている間だけ現れ、ゲームの進行や保存には影響しません。台詞ごとに機械的に付けず、必要な瞬間を選んでください。
 
-順不同のデートなどで過去の出来事を参照する場合、Inkで `EXTERNAL has_memory(memory_id)` を宣言し、`has_memory("登録済みmemoryId")` を使います。引数は固定の登録済みIDだけで、任意コードを実行せず状態も変更しません。基本本文は思い出がなくても成立させます（`content:build` は思い出のない道を歩きます）。`romance_stage` と `ending_reached` に応じた反応、告白の `confession_result` は、`content:build` が値ごとに歩いて確かめます。
+順不同のデートなどで過去の出来事を参照する場合は、その出来事の場面を `cond("done <場面ID>")` で読みます（例：ミラノの告白 `mi_milano_confession_01` の `cond("done mi_milano_maurizio_date_sound")`）。基本本文は、その場面を遊んでいなくても成立させます（`content:build` は条件が真の道も偽の道も歩きます）。`romance_stage` と `ending_reached` に応じた反応、告白の `confession_result` は、`content:build` が値ごとに歩いて確かめます。
 
 ### ミニゲーム（任意、2026-11-13）
 
@@ -1065,7 +1065,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 
 ### 場面の時点
 
-現在の小さなミラノの寄り道は、観光地の場所のファイル（`journeys/milano/content/cities/milano/`）の knot に書き（出典は `scenes/catalog.json`）、品物は都市の台本 `journeys/milano/content/cities/milano/milano.ink` の `::: item` の欄で登録します（ガッレリアの願掛けも2026-11-13に場所のファイルへ移し、カタログの `encounters` は空です）。交流・選択肢・品物のIDは安定したものにし、土地の事実を言う場面の出典は `scenes/catalog.json` に書きます。選択肢は日本語で書きます（英語版の英語は英語の台本 `.en.ink`）。品物は欄を置いた都市のフォルダの都市のものになり、入手・所持条件・贈与・使用・Inkからの参照を同じ都市の場面に限ります。旅の間持ち歩く品物（欄の `carry: journey`）だけは、入手はその都市のまま、所持条件（`item … held`。`# when:`・`# requires:`・`cond("…")` のどれでも）・贈与・使用を旅の後の都市でも書けます（Inkの `has_item_status` は、今どおりその都市の品物だけ）。入手都市のクリア後も使える機会を設けてください。メモや手紙のように文字が書かれた品物は、品物の欄に任意の `lines`（1行に1つ、同じ名前をくり返す）で書かれている行を書くと、持ち物を開いたときに説明の下へ順に出ます。物語の途中で書き足される行は、欄でなくデータファイルの `encounters/catalog.json` の同じIDの項目の `linesJa` に、`{ "textJa": "…", "when": 条件 }` と書くと、条件を満たした後だけ出ます（2026-11-11のユーザー判断。`linesJa` を書く品物は、欄に `lines` を書きません）。価格や展示・人物はゲーム内の設定です。旅の予算と品物は別に扱います。観光地の場面・都市フィナーレ・デートが地図に出る条件に品物やお金を書くかは制作者が決め、書いたときは、どの都市もクリアできる道が残るようにします（`content:build` と探索テストが確かめます）。条件を書かない都市やデートは、購入しなくても続けられます。
+現在の小さなミラノの寄り道は、観光地の場所のファイル（`journeys/milano/content/cities/milano/`）の knot に書き（出典は `scenes/catalog.json`）、品物は都市の台本 `journeys/milano/content/cities/milano/milano.ink` の `::: item` の欄で登録します（ガッレリアの願掛けも2026-11-13に場所のファイルへ移し、カタログの `encounters` は空です）。交流・選択肢・品物のIDは安定したものにし、土地の事実を言う場面の出典は `scenes/catalog.json` に書きます。選択肢は日本語で書きます（英語版の英語は英語の台本 `.en.ink`）。品物は欄を置いた都市のフォルダの都市のものになり、入手・所持条件・贈与・使用・Inkからの参照を同じ都市の場面に限ります。旅の間持ち歩く品物（欄の `carry: journey`）だけは、入手はその都市のまま、所持条件（`item … held`。`# when:`・`# requires:`・`cond("…")` のどれでも）・贈与・使用を旅の後の都市でも書けます。入手都市のクリア後も使える機会を設けてください。メモや手紙のように文字が書かれた品物は、品物の欄に任意の `lines`（1行に1つ、同じ名前をくり返す）で書かれている行を書くと、持ち物を開いたときに説明の下へ順に出ます。物語の途中で書き足される行は、欄でなくデータファイルの `encounters/catalog.json` の同じIDの項目の `linesJa` に、`{ "textJa": "…", "when": 条件 }` と書くと、条件を満たした後だけ出ます（2026-11-11のユーザー判断。`linesJa` を書く品物は、欄に `lines` を書きません）。価格や展示・人物はゲーム内の設定です。旅の予算と品物は別に扱います。観光地の場面・都市フィナーレ・デートが地図に出る条件に品物やお金を書くかは制作者が決め、書いたときは、どの都市もクリアできる道が残るようにします（`content:build` と探索テストが確かめます）。条件を書かない都市やデートは、購入しなくても続けられます。
 
 時点に置く場面は、その時点で始まります。場面のInkの頭に札（`at: scene <場面>`（地図の出来事と同じIDの観光地の場面）か `at: place <場所>`・`priority:`・`when:`・`until:`・`repeat:`）を書くと、本筋の前（`-1` など）・本筋の後（`+1` など）に置けます。観察で「進む」を押したときの場面は、`at: observe <観察>` と数の `priority:` で書きます（下の表。見本の編では、時計塔の場面を場所のファイル `cities/mihon/smp_mihon_clock_tower.ink` の knot に書いている。ミラノ編のガッレリアの願掛けのほかの会話の場面も、観光地の場所のファイルの knot に `at: observe <観察>`・`priority: +1`・`when:` を書いている）。
 
@@ -1117,7 +1117,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 
 会話の選択（選択肢の数は自由。ふつうは3つ）は日本語で書き、費用や品物の受け渡しは、選択肢の札（安定した `# option:` のIDと `# money:`・`# give:` など）と頭の `# on_done:` に書きます（上の「[時点に会話の場面を足す](#時点に会話の場面を足す)」）。選択後の会話はどの枝も完走させます。返答に正誤を付けません。事実・伝承・創作を混同せず、出典の該当箇所を確認してください。
 
-場面のInkから以前の品物を参照する場合は `EXTERNAL has_item_status(id, status)` を宣言し、例えば `has_item_status("mi_milano_blue_pick", "gifted")` のように登録済みIDと `held`・`gifted`・`used` の固定文字列を使います。状態の変更はゲーム側だけが行います。この参照はどの場面のInkでも使えます。`npm run content:build` は重複ID、参照、選択肢と分岐、出典の形式、アイテム参照を検証します。既存の場面のInkを改稿した場合、過去の途中セーブを再開できなくなることがあります。
+場面のInkから以前の品物を参照する場合は、条件 `cond("item <品物ID> <状態>")` を使います（例：`cond("item mi_milano_blue_pick gifted")`。状態は `held`・`obtained`・`gifted`・`used`・`left_behind`）。状態の変更はゲーム側だけが行います。この参照はどの場面のInkでも使えます。`npm run content:build` は重複ID、参照、選択肢と分岐、出典の形式、アイテム参照を検証します。既存の場面のInkを改稿した場合、過去の途中セーブを再開できなくなることがあります。
 
 都市（都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` の `city`）の `id`、`countryCode`、`nameJa`、`themeJa`、`landmarkIdsPlanned`、`productionStatus` は都市と場所の識別、表示、予定と状態。順路は、地図から行く場面（`# at:` のない場面と同じIDの地図の出来事。観光地の場面・推理クイズの場面・都市フィナーレの場面・デート）の頭の札で書きます（`::: episode` の欄を書くと `content:build` が止めます）。地図から行く場面に題 `# title:` を書くと「話」になり、初めて始めたときに場所の写真の上に大きく出る題名の札と、初めて終えたときの「完」の判、セーブから再開したときの「前回までのあらすじ」（最後に終えた話。デートも話）に、その題が出ます（`{player_name}`・`{heroine_name}` は名前に変わります。あらすじは題だけで、文はありません：2026-12-09のユーザー判断「題だけにする」。旅の終わりのエンドロールには、2026-11-20から題も出会った人も出さず、都市ごとの写真だけを並べます）。都市フィナーレも、ほかの話と同じ題名の札と「完」の判が付きます（2026-12-09のユーザー判断「区別をなくす」）。フィナーレの場面の頭の `# then: <エピローグの場面>` で、終えたときにエピローグの場面が続けて開き、都市クリアは、エピローグの場面の `# on_done: clear` で、エピローグを終えたときです（都市クリアの音もそのとき鳴ります）。
 

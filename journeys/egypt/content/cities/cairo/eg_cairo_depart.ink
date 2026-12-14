@@ -788,7 +788,6 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # at: depart cairo
 # priority: -1
 # when: flag eg_letter_read_1
-# on_done: set eg_letter_read_2
 # on_done: item eg_cairo_letter
 # person: eg_hazem
 # person: eg_rashid

@@ -293,7 +293,7 @@ The shop lights on the street below went out, one by one. In which city was it t
 }
 - ->->
 
-// 【3】「待って」と言われた後のデート（kind: reassurance。JSON の needsDeferred で出る。噛み合いの選択は1回）
+// 【3】「待って」と言われた後のデート（頭の # when: deferred で出る。噛み合いの選択は1回）
 === gt_jaipur_date_reassurance ===
 # scene
 # title: Until the Chai Gets Cold
@@ -371,10 +371,10 @@ title: An Answer That Doesn't Blame the Night
 description: In front of Hawa Mahal, in the light of day, her answer. A cow walked right behind you.
 :::
 
-// 【3】「待って」の後の、彼女の返事（kind: answer。2026-11-13 のユーザー判断「彼女から返事をする場面を足す」）。
+// 【3】「待って」の後の、彼女の返事（# confession: answer。2026-11-13 のユーザー判断「彼女から返事をする場面を足す」）。
 // ジャイプールは旅の最後の都市なので、ここの告白で「待って」と言われると、後の都市の告白で告白し直せない。そこで、彼女から返事をする。
 // 主人公はもう一度告白しない（告白は各都市で1回）。彼女が誘い、彼女が先に話す。
-// 地図に出るのは、ジャイプールの告白のデートで「待って」と言われた後（JSON の needsDeferred と、頭の # when: flag。ジャイプールで告白する
+// 地図に出るのは、ジャイプールの告白のデートで「待って」と言われた後（頭の # when: deferred と # when: flag。ジャイプールで告白する
 // 選択肢を選んだ印。告白しない選択肢を選んだときは、アーグラの「待って」が残っていても出ない）の昼（# when: time day）。
 // 告白は夜にしか出ないので、返事は早くても次の日の昼になる（「旅の夜のせいにしたくない」と言った彼女が、昼を選ぶ）。
 // 地図の # when: は出かける前の時刻で読むので、遠くから夕方に出ると夜に始まってしまう。そこで travel/jaipur.json のこの出来事に
@@ -487,7 +487,7 @@ I was really happy that you were beside me on this trip. That's true, apart from
 Across the street, another shutter went up. The city was moving as usual.
 -> END
 
-// 【3】彼女から先に告白するデート（kind: confession。2026-11-20 のユーザー判断「インド編ではヒロインから先に告白される展開も作りたい」）。
+// 【3】彼女から先に告白するデート（# confession。2026-11-20 のユーザー判断「インド編ではヒロインから先に告白される展開も作りたい」）。
 // デリーでカムラに言われた「言いたいことは言いなさい」（デリーのエピローグ）と、アーグラで、人前で自分の言葉で言えたこと（アーグラの
 // フィナーレとエピローグ）を受けて、彼女が自分から言う。アーグラはエピローグの後も街に残れる（2026-11-29から、
 // インド編は自分で出発を選ぶ。manifest.json の cityTransition）が、物語の流れとして、成長の後の告白はジャイプールに置く。

@@ -1,8 +1,6 @@
 import { storyFrom } from "./ink-story";
 import type { GeneratedScenes, SceneEntry } from "../src/content/scene-schemas";
 import { parseStoryTags, type TagContext } from "../src/content/tags";
-import { bindItemReader } from "../src/story/items";
-import { bindMemoryReader } from "../src/story/memory";
 import { latinNameValues } from "./ink-validation";
 
 // journey:readthrough (the unified event design, stage 3a, 3.3): a tool for reading a journey's
@@ -42,8 +40,6 @@ export function scenePaths(scene: SceneEntry, compiled: string, context: TagCont
       const story = storyFrom(compiled);
       story.onError = (message) => { throw new Error(message); };
       story.BindExternalFunction("cond", () => value, true);
-      bindItemReader(story, {}, []);
-      bindMemoryReader(story, [], []);
       return story;
     };
     const first = make();

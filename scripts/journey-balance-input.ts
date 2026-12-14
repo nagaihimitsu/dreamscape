@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { generatedScenesSchema } from "../src/content/scene-schemas";
-import { balanceSchema, presentationSchema, progressionSchema, responseProfileCatalogSchema } from "../src/content/schemas";
+import { balanceSchema, progressionSchema, responseProfileCatalogSchema } from "../src/content/schemas";
 import { dateMapSceneIds } from "../src/content/map-scene-roles";
 import { tourCatalogSchema } from "../src/content/tour-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
@@ -25,8 +25,6 @@ export function balanceInputs(root: string, journeyId?: string): BalanceInput[] 
   const stories = read("stories.json") as Record<string, string>;
   // The items only (the merged catalog keeps the encounters in their authoring form).
   const items = (read("content/encounters/catalog.json") as { items: { id: string; nameJa: string }[] }).items;
-  const memoryIds = Object.keys(presentationSchema.parse(read("content/romance/presentation.json")).memories);
-  const itemIds = items.map((item) => item.id);
   const landmarks = (read("content/tourism/catalog.json") as { landmarks: { id: string; cityId: string }[] }).landmarks;
   const balance = balanceSchema.parse(read("content/romance/balance.json"));
   const shared = {
@@ -43,7 +41,7 @@ export function balanceInputs(root: string, journeyId?: string): BalanceInput[] 
     // Only the scenes whose choices change money or the relationship are walked for their choice points.
     const paths = Object.fromEntries(own.filter((scene) => scene.options.some(optionMatters) && stories[scene.story.storyId]).map((scene) =>
       [scene.id, walkOptionPaths({ compiled: stories[scene.story.storyId], start: scene.story.knot, conds: scene.conds,
-        romance: scene.options.some((option) => option.profile), itemIds, memoryIds })]));
+        romance: scene.options.some((option) => option.profile) })]));
     return {
       ...shared, journey, scenes: own, paths,
       cities: journey.cities.map(({ id }) => {

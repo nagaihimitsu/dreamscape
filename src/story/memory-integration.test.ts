@@ -10,7 +10,7 @@ describe("confession callback to an earlier date", () => {
     const conditions = (text: string) => text === "done mi_milano_maurizio_date_sound" && played;
     let step: StoryStep = beginStory(CONFESSION, { playerName: "航", heroineName: "澪" }, {
       player_address: "航さん", romance_stage: 1, ending_reached: false,
-    }, [], {}, undefined, conditions);
+    }, undefined, conditions);
     const lines: string[] = [];
     for (let count = 0; count < 25; count++) {
       lines.push(step.frame.text);
@@ -18,7 +18,7 @@ describe("confession callback to an earlier date", () => {
         playerName: "航", heroineName: "澪", choiceCount: 0,
       });
       if (step.frame.choices.length || step.frame.ended) break;
-      step = continueStory(CONFESSION, step.storyState, step.frame, [], {}, {}, conditions);
+      step = continueStory(CONFESSION, step.storyState, step.frame, {}, conditions);
     }
     expect(step.frame.choices).toHaveLength(3);
     expect(lines.some((line) => line.includes("待ち合わせるの、"))).toBe(played);

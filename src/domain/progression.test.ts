@@ -145,11 +145,11 @@ describe("confession and relationship ending", () => {
     const storyId = "mi_milano_confession_01";
     const opening = (played: string[]) => {
       const conditions = (text: string) => text.startsWith("done ") && played.includes(text.slice("done ".length));
-      let step = beginStory(storyId, { playerName: "晴", heroineName: "灯" }, {}, [], {}, undefined, conditions);
+      let step = beginStory(storyId, { playerName: "晴", heroineName: "灯" }, {}, undefined, conditions);
       const lines: string[] = [];
       for (let i = 0; !step.frame.choices.length && i < 100; i++) {
         lines.push(step.frame.text);
-        step = continueStory(storyId, step.storyState, step.frame, [], {}, {}, conditions);
+        step = continueStory(storyId, step.storyState, step.frame, {}, conditions);
       }
       expect(step.frame.choices).toHaveLength(3);
       lines.push(step.frame.text);
