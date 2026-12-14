@@ -223,7 +223,7 @@ const packedView = (item: (typeof encounters.items)[number]): PackedItem =>
   ({ id: item.id, nameJa: item.nameJa, ...(item.iconPath ? { iconPath: item.iconPath } : {}) });
 
 /**
- * What a departure would take and leave now (the departure's dialog 「{都市}へ出発」, 2026-11-13): the held items that go on
+ * What a departure would take and leave now (the departure's dialog 「{都市}へ出発」): the held items that go on
  * to the next city (registered to be carried through the journey: isCarriedItem, as leaveForNextCity keeps them; on a round
  * trip, `roundTrip`, every held item) and those that stay in this city, in the catalog's order. Both empty when nothing is held.
  */

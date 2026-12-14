@@ -5,7 +5,7 @@ import {
 } from "./preload-queue";
 import { served } from "../components/served";
 
-// The page's background loading (2026-11-13; its rules: preload-queue.ts). A picture is fetched with the URL its screen
+// The page's background loading (its rules: preload-queue.ts). A picture is fetched with the URL its screen
 // uses, so the browser's cache hands it over, and decoded before it is needed ("next"); a voice or a sound effect goes into
 // the decoded sounds of src/components/useVoice.ts and src/audio/sound-effects.ts (their own size limits), so that it
 // starts as its line does. A few files at a time, never while the page is hidden, and on a connection that saves data

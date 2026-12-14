@@ -2025,7 +2025,7 @@
           ]
         },
         {
-          "noteJa": "Part pictures made by the author for the mini-game “The Monkey's Dropped Items” (four monkey poses; a ledge on the gate wall; a perfume bottle; sunglasses; peanut shells; the player character's two catching hands). Cut out from one picture. Original artwork.",
+          "noteJa": "Part pictures made by the author for the mini-game “The Monkey's Dropped Items” (four monkey poses; a ledge on the gate wall; a perfume bottle; peanut shells; the player character's two catching hands). Cut out from one picture. Original artwork.",
           "paths": [
             "assets/minigames/gt_mg_monkey_hold.webp",
             "assets/minigames/gt_mg_monkey_open.webp",
@@ -2033,7 +2033,6 @@
             "assets/minigames/gt_mg_monkey_peer.webp",
             "assets/minigames/gt_mg_monkey_ledge.webp",
             "assets/minigames/gt_mg_monkey_bottle.webp",
-            "assets/minigames/gt_mg_monkey_glasses.webp",
             "assets/minigames/gt_mg_monkey_shell.webp",
             "assets/minigames/gt_mg_paw_cup_left.webp",
             "assets/minigames/gt_mg_paw_cup_right.webp"

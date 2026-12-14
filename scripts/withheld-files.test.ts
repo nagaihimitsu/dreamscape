@@ -48,13 +48,13 @@ describe("the rule", () => {
     ]);
     // The reduced copies sit in their journey's folder: trip's is no part of trip_b's, though one ID starts the other.
     const derived = [derivedImageFile("trip", "tower", "card"), derivedImageFile("trip_b", "harbour", "card"), derivedImageFile("trip_b", "harbour", "backdrop")];
-    expect(withheldFiles(journeys, publicFiles, derived)).toEqual({ schemaVersion: 1, journeys: {
+    expect(withheldFiles(journeys, journeyFiles(journeys, publicFiles, derived))).toEqual({ schemaVersion: 1, journeys: {
       trip_b: ["assets/album/b/first.webp", "assets/derived/trip_b/harbour.backdrop.webp", "assets/derived/trip_b/harbour.card.webp",
         "assets/tourism/b/harbour.webp", "assets/voice/b_line_01.mp3"],
       // A preparing journey without files is listed all the same: the dist check compares the journeys with the catalog.
       trip_c: [],
     } });
-    expect(withheldFiles([journeys[0]], publicFiles, derived)).toEqual({ schemaVersion: 1, journeys: {} });
+    expect(withheldFiles([journeys[0]], journeyFiles([journeys[0]], publicFiles, derived))).toEqual({ schemaVersion: 1, journeys: {} });
   });
 
   it("lists every journey's served files, playable or not, and gives the root public/ files to none", () => {
@@ -73,7 +73,7 @@ describe("the rule", () => {
     } });
     // The catalog's order, and one source of ownership: the withheld files are this list's, for the journeys that do not ship.
     expect(Object.keys(journeyFiles([...journeys].reverse(), publicFiles, derived).journeys)).toEqual(["trip_c", "trip_b", "trip"]);
-    expect(withheldFiles(journeys, publicFiles, derived)).toEqual({ schemaVersion: 1, journeys: { trip_b: owned.journeys.trip_b, trip_c: [] } });
+    expect(withheldFiles(journeys, owned)).toEqual({ schemaVersion: 1, journeys: { trip_b: owned.journeys.trip_b, trip_c: [] } });
     expect(Object.values(owned.journeys).flat()).not.toContain("assets/items/item.svg");
   });
 });

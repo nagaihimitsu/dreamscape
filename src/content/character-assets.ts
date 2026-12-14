@@ -53,7 +53,7 @@ const characterSchema = z.object({
   // smaller, feet where they were (character-portrait.css). Every screen that shows the character follows it.
   figureScale: z.number().min(0.5).max(1.2).optional(),
   variants: z.array(variantSchema),
-  // What someone other than the heroine wears in a scene (2026-12-02): the scene's ID → a costume one of their
+  // What someone other than the heroine wears in a scene: the scene's ID → a costume one of their
   // variants names (Kamla's pink saree in the Jaipur epilogue). Unlisted scenes keep their first picture.
   sceneCostumes: z.record(id, id).optional(),
   costumes: z.array(costumeSchema).optional(),
@@ -138,7 +138,7 @@ export type CharacterSelection = { emotion?: string; costume?: string; pose?: st
 export type CostumeContext = {
   sceneId?: string; cityId?: string; countryId?: string; regionId?: string; costume?: string; pose?: string;
   /**
-   * The heroine's costume the player chose (the header's 「服」, 2026-11-20; src/domain/outfits.ts wornCostume): over the
+   * The heroine's costume the player chose (the header's 「服」; src/domain/outfits.ts wornCostume): over the
    * city's, country's and region's outfit, under the scene's own (wardrobe.scenes: the writer's choice for that scene).
    */
   worn?: string;

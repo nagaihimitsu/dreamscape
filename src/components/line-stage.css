@@ -6,7 +6,7 @@
    behind the window alone is softened, by the window's own backdrop-filter, as through glass; the picture itself is not.) */
 
 /* The materials of the scene tags, named once: every colour below is one of these or of the design's rules (styles.css
-   --ds-*; 2026-11-25). */
+   --ds-*). */
 :root {
   --stage-recall-ground: var(--ds-gray-1); /* the quiet grey a memory comes up in */
   --stage-quiet-veil: radial-gradient(ellipse 90% 80% at 50% 40%, color-mix(in srgb, var(--ds-gray-1) 16%, transparent), color-mix(in srgb, var(--ds-gray-1) 50%, transparent));
@@ -92,7 +92,7 @@
 /* # remembered (2026-11-16 user decision): words said before, heard again in someone's head. The window (the element
    of data-dialogue-window: a talk's .vn-dialogue) takes a memory's tone through its
    own colours: a darker grey glass instead of the clear one, a dim rim inside, and its band a lighter grey (the
-   「回想」 label beside the name: dialogue-controls.css; 2026-11-28: white and greys only). Only colours change: no filter, no size, nothing
+   「回想」 label beside the name: dialogue-controls.css; 2026-11-28 user decision: white and greys only). Only colours change: no filter, no size, nothing
    moves. The text stays at 8:1 or more on the glass, and 5.7:1 on the band, over any picture behind (its 16 %
    show-through counted at black). */
 [data-dialogue-window][data-remembered] {
@@ -209,7 +209,7 @@
 
 /* # letter: what is written (a letter, a note, a card) as a sheet in the window, centred, its text larger, without the
    speaker's plate. Lines written on the same kind of paper stack on one sheet; a long sheet scrolls inside itself to its
-   newest line. Since 2026-11-28 (user decision: such things follow the one UI first) the sheet is not drawn as paper
+   newest line. By the 2026-11-28 user decision (such things follow the one UI first) the sheet is not drawn as paper
    (no grain, ruled lines or inner frame) but as a pane on the window's glass, the glass's press ground with its fine
    edge; the three kinds keep their rhythm: a letter and a note at the paper's line pitch, a card centred. */
 .letter-sheet {

@@ -5,7 +5,7 @@ import { taggedLines, tagsOf, tagStart } from "./line-tag-text";
 import { withoutComments } from "./place-files";
 import { PLAYER_SET_NAMES, voiceFilesOf } from "./voice-files";
 
-// The voice script (npm run voice:script, 2026-11-13): the spoken lines of a journey, one entry per line of text (one
+// The voice script (npm run voice:script): the spoken lines of a journey, one entry per line of text (one
 // recording, one file named by the entry's ID), with the scene, the branches it sits in, the line before it and its
 // emotion and staging tags, for the people who make the voices. Read statically from the Ink sources (so a line in a
 // branch no walk takes is in too), in the reading of the 2026-11-12 script of the India heroine (877 lines): a
@@ -16,11 +16,11 @@ import { PLAYER_SET_NAMES, voiceFilesOf } from "./voice-files";
 // `characterId` (progression/story.json people; several person IDs of one character share it), else the person ID;
 // `enemy` is who the game puts opposite (speaker-plate.ts): the scene's `# person:` (scene-person.ts: the first with a
 // characterId, else the first).
-// The IDs are stable (2026-11-13): a line with a `# voice:` keeps that ID (a recording is never renumbered); a line
+// The IDs are stable: a line with a `# voice:` keeps that ID (a recording is never renumbered); a line
 // whose text is as it was last sent for the same voice keeps the ID it was sent with (the scripts kept in authoring/,
 // newest first, matched as voice:changes does: matchSameLines); any other line gets the next number of its knot and
 // voice after the highest any script, recording or line has used, so one ID never names two texts. The heroine's lines
-// are `<knot>_<NNN>` (as since 2026-11-12), another voice's `<knot>_<voice without its first part>_<NNN>`.
+// are `<knot>_<NNN>`, another voice's `<knot>_<voice without its first part>_<NNN>`.
 // Pure on the loaded sources and the scripts sent (no file is read); voice-script-cli.ts writes the files.
 
 /** The voice of the heroine's lines. */
@@ -88,7 +88,7 @@ export type VoiceScript = Pick<VoiceScriptInput, "journeyId" | "nameJa" | "citie
 
 /**
  * What the comparisons read of a sent script's line (its entries.json may hold more): a line sent before 2026-11-17 has
- * no voice (it is the heroine's) nor speakerJa. `spoken` (2026-11-17): a line with a name the player sets that was
+ * no voice (it is the heroine's) nor speakerJa. `spoken`: a line with a name the player sets that was
  * requested up to the name says this (voice-cast.ts castEntries); voice:tag records it.
  */
 export type ScriptedLine = Pick<VoiceLine, "id" | "text" | "file" | "knot" | "title"> & Partial<Pick<VoiceLine, "voice" | "speakerJa">> &
@@ -363,7 +363,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput, sho
 
 /**
  * A line's emotion in words: its `# reaction:`'s face and mark (`<who>,<face>[,<mark>]`, or `<who>,<mark>`), else its
- * `# emotion:`. The heroine's lines read the line's reaction whoever it is for (as since 2026-11-12); another voice's
+ * `# emotion:`. The heroine's lines read the line's reaction whoever it is for; another voice's
  * only the reaction on the one opposite (`enemy`) when it is theirs, since a reaction on the heroine is her face.
  */
 function emotionWords(tags: ReadonlyMap<string, string>, reactions: ReadonlyMap<string, string>, speaker: string): string[] {
@@ -485,7 +485,7 @@ export function voiceScript(input: VoiceScriptInput): VoiceScript {
   for (const [voice, count] of read.flatMap((item) => [...item.skipped])) skipped.set(voice, (skipped.get(voice) ?? 0) + count);
   return {
     journeyId: input.journeyId, nameJa: input.nameJa, cities: input.cities, storiesPath: input.storiesPath,
-    // In the key order of the 2026-11-12 entries, then who speaks (2026-11-17).
+    // In the key order of the 2026-11-12 entries, then who speaks.
     lines: drafts.map(({ line, text, emo, staging, context, prev, flags, file, knot, title, speaker, voice, speakerJa }, index) =>
       ({ line, id: ids[index], text, emo, staging, context, prev, flags, file, knot, title, speaker, voice, speakerJa })),
     tagged: new Set(drafts.flatMap((draft) => draft.voiceId === undefined ? [] : [draft.voiceId])),

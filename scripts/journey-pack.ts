@@ -21,7 +21,7 @@ export type PackSubject = {
 
 /**
  * Why the journey cannot become a pack, for the person (none: it can): it does not exist, players cannot open it yet
- * (2026-11-16: a journey in preparation is not published), it declares no ID prefix, or IDs of it lack the prefix.
+ * (a journey in preparation is not published), it declares no ID prefix, or IDs of it lack the prefix.
  * content:build only warns of an ID without the prefix (nothing breaks while every journey is built together); a pack
  * that goes up alone must not (docs/15).
  */

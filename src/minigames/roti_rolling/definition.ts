@@ -18,7 +18,7 @@ import { t } from "../../i18n";
  * ring is reached, or the dough tears.
  *
  * The host's flow (docs/13 2.6): practice (the roti is the date's helper scene after the choice to aim round: its
- * outcomes carry no relationship effects) is a short roti of its own, never a rehearsal of the real one (2026-11-16): its
+ * outcomes carry no relationship effects) is a short roti of its own, never a rehearsal of the real one: its
  * `warmup` key gives a smaller ball and two strokes, the arrow's way then across it, ends at the second (a few seconds;
  * untouched, by itself at 6 s) with no Harbans's hand or beat, no tear, no ring, no meter and no lines (rules.ts ROTI_WARMUP, Warmup.tsx);
  * practice ends with no finish word or card, and the host's cut-in 「次は本番！」 starts the real play. Then the host's

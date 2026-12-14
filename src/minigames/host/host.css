@@ -273,7 +273,7 @@
 @keyframes minigame-finish-in { from { opacity: 0; transform: translateY(-50%) scale(1.4); } }
 /* High, under the band (finishAnchor "top"): off a key picture in the middle of the field (her scream). */
 .minigame-layer .minigame-finish[data-anchor="top"] { top: 22%; }
-/* Practice's cut-in (2026-11-16): a dark band across the field, 「練習おわり」 small over 「次は本番！」, sliding in (at once
+/* Practice's cut-in: a dark band across the field, 「練習おわり」 small over 「次は本番！」, sliding in (at once
    with less motion) for MINI_GAME_TO_REAL_MS; the real play's count follows in the same place. */
 .minigame-layer .minigame-cutin {
   position: absolute;
@@ -323,7 +323,7 @@
 @keyframes minigame-react-in { from { opacity: 0; transform: scale(0.85); transform-origin: 32px 32px; } }
 
 /* The result card (ResultCard.tsx): at the bottom in the place of the play's controls, which are hidden as it comes
-   (2026-11-14, the phone UI audit: the dead 「振る」 under the card still looked pressable), so its buttons lie where the
+   (the dead 「振る」 under the card would still look pressable), so its buttons lie where the
    thumb was and the field's key picture stays in view above it (or its words high: resultAnchor, below). ★, the label,
    the score, her face and line, its buttons. Its words have no box of their own here. */
 .minigame-layer[data-result] [data-minigame-controls] { visibility: hidden; }
@@ -340,7 +340,7 @@
   gap: var(--ds-space-1);
   max-width: var(--ds-width-narrow);
   margin: 0 auto;
-  /* A card of the talk's light glass (.ds-glass.ds-card; 2026-11-27 user decision: no longer a near-opaque slate card edged
+  /* A card of the talk's light glass (.ds-glass.ds-card; 2026-11-27 user decision: not a near-opaque slate card edged
      in gold): the place shows on behind it, softened; its blur keeps the dead controls under it from being read. */
   text-align: center;
   animation: minigame-result-in 220ms var(--ease-out) both;
@@ -408,7 +408,7 @@
 }
 .minigame-result-actions > .secondary:hover:enabled { background: var(--ds-glass-bar); }
 /* High (resultAnchor "top", a field whose key picture is low): the words are a card of their own under the band, and
-   the buttons a bar of their own at the bottom in the controls' place, as on every other game (2026-11-14). Between
+   the buttons a bar of their own at the bottom in the controls' place, as on every other game. Between
    them the field shows, and a press there reaches the ended play, which takes none. */
 .minigame-layer .minigame-result[data-anchor="top"] {
   top: calc(var(--scene-top, 0px) + 52px);

@@ -28,7 +28,7 @@ export type PlaceTableInput = {
   cityExists?: (cityId: string) => boolean;
   /** A tour's step (`# at: tour <tour> <step>`; tour stages 2b, 3): its tour's city and whether it is a leg or an event step. */
   tourStep?: (tourId: string, stepId: string) => { cityId: string; kind: "leg" | "event" } | undefined;
-  /** The city of a shop (shop/catalog.json; `# at: shop <shop>`, 2026-11-26). */
+  /** The city of a shop (shop/catalog.json; `# at: shop <shop>`). */
   shopCity?: (shopId: string) => string | undefined;
   /**
    * The city whose folder holds the file (`cities/<city>/`; none for the journey's own scenario at its root): the city of
@@ -271,7 +271,7 @@ export type SceneReferences = {
   /** Whether an item is carried through the journey (`"carry": "journey"`): a journey's scene gives away and uses only such items. */
   carried?: (itemId: string) => boolean;
   /**
-   * The clues of tourism/catalog.json (`# clue:`, `# on_done: clue`; 2026-11-18): each clue's journey, and the journey of a city.
+   * The clues of tourism/catalog.json (`# clue:`, `# on_done: clue`): each clue's journey, and the journey of a city.
    * A scene may give a clue of any city of its own journey (手がかり帳 shows the clues of the city or observation it is opened at).
    */
   clues: ReadonlyMap<string, string | undefined>;

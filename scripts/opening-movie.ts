@@ -1,7 +1,7 @@
 import type { Journey } from "../src/content/journey-catalog";
 import type { ContentWarning } from "./content-report";
 
-// content:build's notes on opening movie credits (2026-11-17; a manifest's openingMovie.credits,
+// content:build's notes on opening movie credits (a manifest's openingMovie.credits,
 // src/content/journey-catalog.ts): the works inside a journey's opening movie (photos, music), shown in 「出典・権利の一覧」
 // (src/content/credits.ts movieCredits). A movie is one picture made from them, changed and shipped with the game, so it
 // should take works made for Dreamscape (they need no credit), CC0, public domain or CC BY. A credit under any other

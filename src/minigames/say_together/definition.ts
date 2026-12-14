@@ -7,17 +7,17 @@ export const SAY_WORDS_FORM = /^[^\s/]{1,10}(?:\/[^\s/]{1,10}){3}$/u;
 
 /**
  * `say_together` (a skin of `rhythm_tap`): saying the words at the same moment as her. She counts 「せー」「の」 on a steady
- * beat and says the four words after it the way the phrase is said (round 3, 2026-11-14): the first on the next beat,
+ * beat and says the four words after it the way the phrase is said: the first on the next beat,
  * then her own rhythm (the second a little late after the long first word, the third quick, its long syllable held, a
- * breath before the last); the player taps 「言う」 on each (group2 S4, 2026-11-14: four words, not one tap). The story takes the first word, as it always did: on her beat (`together`),
+ * breath before the last); the player taps 「言う」 on each (group2 S4: four words, not one tap). The story takes the first word: on her beat (`together`),
  * before it (`early`: the player's voice alone first), after it (`late`: hers alone first), or no tap at all (`silent`:
  * she says them alone). The result card counts the words said together (★). Timing, not volume (2026-11-13 user
  * decision). A tap while she takes her breath, before 「せー」, does not count. First use: the Lodhi Garden date's
  * 「一緒に言おう」.
  *
  * The host's flow (docs/13 2.6): practice once, then the real one by itself (the host's cut-in 「次は本番！」), no 3・2・1
- * (her count is the count). Practice is a short warm-up of its own (`warmup: "yes"`, 2026-11-16: not a preview of the
- * real play): about 2.5 s, she counts a plain 「いち」「に」 and says 「さん」「し」 on the same even beat (its own, not her
+ * (her count is the count). Practice is a short warm-up of its own (`warmup: "yes"`; 2026-11-16 user decision: not a preview
+ * of the real play): about 2.5 s, she counts a plain 「いち」「に」 and says 「さん」「し」 on the same even beat (its own, not her
  * 「せー」「の」's), the player tapping 「言う」 with each, in wide windows: the basic control only, none of her phrasing
  * (two words, not four; no late, quick or held word, no breath); its outcome is never shown. The real play ends on the
  * last word (its peak when the two voices meet on it; the finish 「デーン！」 is that word); ★ from the four words

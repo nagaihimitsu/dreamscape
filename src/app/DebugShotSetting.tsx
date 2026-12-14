@@ -1,7 +1,7 @@
 import { useId } from "react";
 import "./debug-shot-setting.css";
 
-// Debug's 撮影の形 (2026-11-16; Debug mode only): loaded lazily by GameApp's ゲームの設定 while Debug mode is on, and shown in
+// Debug's 撮影の形 (Debug mode only): loaded lazily by GameApp's ゲームの設定 while Debug mode is on, and shown in
 // Debug's 場面の確認, so none of it is in the files the title page loads (scripts/dist-guard.ts lazyDebugMarkers). The stored
 // value is src/app/debug-mode.ts (useDebugShot); what it hides, GameApp and src/dev/DebugMode.tsx.
 

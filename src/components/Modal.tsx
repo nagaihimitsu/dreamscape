@@ -75,7 +75,7 @@ export function Modal({
       scrollPositions.push({ element: ancestor, top: ancestor.scrollTop, left: ancestor.scrollLeft });
     }
     const pagePosition = { top: window.scrollY, left: window.scrollX };
-    // No sound as it opens or closes (2026-11-15 user decision, as ≡メニュー's panel since 2026-11-14).
+    // No sound as it opens or closes (2026-11-15 user decision, as ≡メニュー's panel).
     element.showModal();
     return () => {
       element.close();
@@ -124,7 +124,7 @@ export function Modal({
       }}
       onPointerDown={closeOnBackdrop ? (event) => { pressOnBackdrop.current = event.isPrimary && onBackdrop(event); } : undefined}
       // Closed as the finger lifts, not on the click that follows: iPhone Safari does not always send a click for a tap
-      // on the dimmed page (2026-11-15). A press that turns into a scroll is cancelled and closes nothing.
+      // on the dimmed page. A press that turns into a scroll is cancelled and closes nothing.
       onPointerUp={closeOnBackdrop ? (event) => {
         const fromBackdrop = pressOnBackdrop.current;
         pressOnBackdrop.current = false;

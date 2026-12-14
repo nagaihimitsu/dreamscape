@@ -2,7 +2,7 @@
    close grid (no side accents). Every pressable is 44 px. */
 .travel-log .modal-title-bar { margin-bottom: var(--ds-space-2); }
 .travel-log-empty { margin: var(--ds-space-1) 0 var(--ds-space-2); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
-/* 「SNS｜写真」: tabs (.ds-tab) side by side, the one shown the smoked glass, as the note's pages (2026-12-12: one form of
+/* 「SNS｜写真」: tabs (.ds-tab) side by side, the one shown the smoked glass, as the note's pages (one form of
    switch; it was a grey groove with the shown one raised white). */
 .travel-log-axes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-2); margin: 0 0 var(--ds-space-3); }
 .travel-log-axes button { position: relative; }
@@ -14,7 +14,7 @@
 .travel-log-photos-title { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); }
 .travel-log-photos-title .travel-log-count { margin-left: var(--ds-space-2); }
 .travel-log .journey-numbers { margin-top: var(--ds-space-4); }
-/* 「写真」: square thumbnails five to a row (2026-11-27; their 256-px copies), close together, each one a button (about 60 px
+/* 「写真」: square thumbnails five to a row (their 256-px copies), close together, each one a button (about 60 px
    on a 320-px phone); about seven on a wide screen. No pinch to change the rows (the browser's own zoom has the pinch). */
 .travel-log-grid {
   display: grid;
@@ -46,7 +46,7 @@
 .travel-log-grid .is-missed img { filter: grayscale(1); opacity: var(--ds-opacity-dim); }
 .photo-viewer-frame img.is-missed { filter: grayscale(1); }
 .album-meta { font-size: var(--ds-text-small); line-height: var(--ds-leading-body); color: var(--ds-ink-muted); overflow-wrap: anywhere; }
-/* 「‹」「›」 (2026-11-29: one form of turning a page; its name is for screen readers): the square tool (.ds-icon-button). */
+/* 「‹」「›」 (one form of turning a page; its name is for screen readers): the square tool (.ds-icon-button). */
 .album-page-count { flex: 1 1 auto; min-width: 3em; font-size: var(--ds-text-note); color: var(--ds-ink-muted); text-align: center; }
 /* The photo opened larger (the wide dialog, .is-wide): the whole picture, its time and place, 「前の写真」「次の写真」 at the foot with more than one. The frame is the
    picture's own shape (2026-11-13 user decision: no empty band around a wide picture on a phone held upright), as wide as

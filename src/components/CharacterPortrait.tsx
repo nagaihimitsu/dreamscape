@@ -137,7 +137,7 @@ export function CharacterFace({ characterId, emotion, costume, fixed = false }: 
   emotion?: string;
   /** The outfit to show (the SNS's icon: progression/story.json `iconCostume`), over the scene's and the worn one. */
   costume?: string;
-  /** Never the outfit the player chose for her (the SNS's icon is the person's own, fixed: 2026-11-26). */
+  /** Never the outfit the player chose for her (the SNS's icon is the person's own, fixed). */
   fixed?: boolean;
 }) {
   const character = characters.find((item) => item.id === characterId);

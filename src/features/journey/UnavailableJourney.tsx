@@ -2,7 +2,7 @@ import type { Journey } from "../../content/journey-catalog";
 import { JourneySelection, type SelectorFocus } from "./JourneySelection";
 import { t } from "../../i18n";
 
-/** A journey not out yet (status preparing): it only says so (2026-11-29: no names stored ahead). */
+/** A journey not out yet (status preparing): it only says so (no names stored ahead). */
 export function UnavailableJourney({ journey, onSwitchJourney, selectorFocus }: { journey: Journey; onSwitchJourney: (id: string) => void; selectorFocus?: SelectorFocus }) {
   return <div className="app-shell">
     <header className="masthead">

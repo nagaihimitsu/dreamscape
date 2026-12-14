@@ -224,7 +224,7 @@ export function rotiGame(numbers: RotiNumbers = ROTI_NUMBERS): RotiGame {
   const perfect = (measures: ShapeMeasures) =>
     measures.span >= numbers.bigSpan && Math.round(measures.roundness * 100) >= Math.round(numbers.perfectRoundness * 100);
   // A box says how boxy (group2 N2: 「丸さ 81%」 on a box read like a round one); まん丸 only on the ★3 roti (N3). A ball
-  // barely rolled or not at all says so, not its roundness (2026-11-14 playtest: doing nothing read 「丸さ 100%」).
+  // barely rolled or not at all says so, not its roundness (doing nothing must not read 「丸さ 100%」).
   const score = (measures: ShapeMeasures, outcome: RotiOutcome): string | undefined => {
     if (outcome === "torn") return undefined;
     if (outcome === "truck_bed") return t("四角さ {percent}%", { percent: Math.round(measures.boxiness * 100) });

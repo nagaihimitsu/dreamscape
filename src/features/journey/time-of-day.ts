@@ -1,7 +1,7 @@
 // The colour of the time of day laid over the free-time background (user decision 2026-11-11): pale and cool in
-// the morning, none at midday, warm orange in the late afternoon and evening, a deep grey at night (2026-11-28: no navy). PhotoCardFreeTime
+// the morning, none at midday, warm orange in the late afternoon and evening, a deep grey at night. PhotoCardFreeTime
 // lays it as one fixed layer over the city's backdrop (or its map-like pattern), under every card. The title screen's art
-// takes its own, by the device's clock (titleArtTint, 2026-11-13).
+// takes its own, by the device's clock (titleArtTint).
 
 /** Red, green and blue (0–255) and the opacity (0–1). */
 type Rgba = readonly [red: number, green: number, blue: number, alpha: number];

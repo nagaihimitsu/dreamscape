@@ -7,8 +7,8 @@ import { JOURNEYS_DIRECTORY } from "./content-layout";
 import { voiceCastSchema, type VoiceCast } from "./voice-cast";
 import type { SentVoiceScript } from "./voice-script";
 
-// The records of a journey's voices in journeys/<journeyId>/authoring/voice/ (2026-11-13; the game never reads them):
-// - <date>/ (YYYY-MM-DD, or YYYY-MM-DD_<label> for another script of the day, 2026-11-17: a-z and 0-9, newer than the
+// The records of a journey's voices in journeys/<journeyId>/authoring/voice/ (the game never reads them):
+// - <date>/ (YYYY-MM-DD, or YYYY-MM-DD_<label> for another script of the day: a-z and 0-9, newer than the
 //   bare date): a script sent to the people who make the voices, kept as it was sent, with its entries.json.
 //   voice:script keeps the IDs they gave; voice:changes compares the lines not recorded with the newest.
 // - recorded.json: what each delivered clip says (the text it was made from and the date of that script), written by
@@ -17,7 +17,7 @@ import type { SentVoiceScript } from "./voice-script";
 //   a name the player sets (2026-11-17 author decision 「「……」まで録る」) also has `spoken`: what it says, the text
 //   the request asked for (the sent entries.json line's `spoken`); content:build lets only such a clip's `# voice:`
 //   stand on a line with a name (voice-files.ts checkVoiceTags).
-// - cast.json (optional, 2026-11-17): who voices each character other than the heroine (voice-cast.ts); voice:script
+// - cast.json (optional): who voices each character other than the heroine (voice-cast.ts); voice:script
 //   writes the requests for the engines from it.
 
 /** Where a journey's voice records are: `journeys/<journeyId>/authoring/voice/`. */

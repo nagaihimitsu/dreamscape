@@ -72,7 +72,7 @@ function Licences({ state }: { state: LicenceListState }) {
 }
 
 /**
- * The sound effects' or the music's sources (2026-11-12): each work once, with its author, licence (and its link), the
+ * The sound effects' or the music's sources: each work once, with its author, licence (and its link), the
  * page it comes from (none for one made for Dreamscape), the credit its author asks for, and what its sounds or tracks
  * are used for (`usesLabelJa`).
  */
@@ -95,7 +95,7 @@ function SoundCredits({ sounds, usesLabelJa = t("使っている音") }: { sound
 }
 
 /**
- * The works inside the journeys' opening movies (2026-11-17), journey by journey: what each is in the movie, the work,
+ * The works inside the journeys' opening movies, journey by journey: what each is in the movie, the work,
  * its author and licence (with its link), the credit its author asks for, what was changed for the movie and its page.
  */
 function MovieCredits({ movies }: { movies: readonly JourneyMovieCredits[] }) {
@@ -120,7 +120,7 @@ function MovieCredits({ movies }: { movies: readonly JourneyMovieCredits[] }) {
 /**
  * The body of 「出典・権利の一覧」: every served tourism photo by journey (preparing journeys
  * marked, D1: on the development server only, as a production build serves none of their photos), the sound effects', the music's and the ambience's sources, the voices' (by journey: only the
- * journeys with voices; 2026-11-13), the works inside the opening movies (by journey; 2026-11-17), the map, the fonts
+ * journeys with voices), the works inside the opening movies (by journey), the map, the fonts
  * (D4), the libraries (D7) and the note that artwork made for Dreamscape is not listed (D5). Each journey's photos and
  * movie works, the sounds' and the music's sources and each licence text open on demand. While the photos' and the
  * sounds' credits are still coming, or could not come (`pending`), the photos' section says so.
@@ -238,13 +238,13 @@ function useSourceCredits(): SourceCreditsState {
 }
 
 /**
- * 「出典・権利の一覧」 (WP20b), opened from the title screen and from ≡メニュー → 「画面の出典」 (ゲームの設定 until 2026-11-20).
+ * 「出典・権利の一覧」 (WP20b), opened from the title screen and from ≡メニュー → 「画面の出典」.
  * It lists every journey's photos and sounds, whichever is open (src/content/credits-data.ts, which this file alone imports:
  * a production build fetches each journey's from its pack as the list opens).
  */
 export function CreditsDialog({ onClose }: { onClose: () => void }) {
   const sources = useSourceCredits();
-  // English play has no voices (2026-11-29): nor their credits.
+  // English play has no voices, nor their credits.
   const [voices] = useState(() => (inEnglish ? [] : voiceCredits()));
   const [movies] = useState(movieCredits);
   const licences = useThirdPartyLicenses();

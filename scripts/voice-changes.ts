@@ -7,8 +7,8 @@ import {
   cityOfFile, HEROINE_VOICE, matchSameLines, showNames, voiceOf, type ScriptedLine, type SentVoiceScript, type VoiceLine, type VoiceScript,
 } from "./voice-script";
 
-// Which spoken lines (the heroine's and, 2026-11-17, every other voice's) changed since their voices were scripted or
-// recorded (2026-11-13): npm run voice:changes lists
+// Which spoken lines (the heroine's and every other voice's) changed since their voices were scripted or
+// recorded: npm run voice:changes lists
 // them (voiceChanges, formatVoiceChanges), and content:build warns about a recorded line whose text changed
 // (voiceRecordWarnings). A recorded line (one with a `# voice:`) is compared with what its clip says (recorded.json,
 // voice-records.ts), so it is reported until a new clip is recorded; the other lines with the newest script sent (a line
@@ -40,7 +40,7 @@ export function textSimilarity(left: string, right: string): number {
   }
   return (2 * previous[b.length]) / (a.length + b.length);
 }
-/** Below this a leftover pair is not one line rewritten (2026-11-13 compare: difflib's ratio 0.45). */
+/** Below this a leftover pair is not one line rewritten (as difflib's ratio 0.45). */
 const SIMILAR = 0.45;
 
 /**

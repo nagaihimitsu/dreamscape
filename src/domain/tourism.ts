@@ -59,7 +59,7 @@ export function discoverClue(
 }
 
 /**
- * Whether a clue may be in the saved records (2026-11-18): it exists, and a scene that opens its observation (`# observe:`) has
+ * Whether a clue may be in the saved records: it exists, and a scene that opens its observation (`# observe:`) has
  * started — seen, or running now (docs/17 stage 3c-2: an observation finds it there) — or a scene gives it (`# clue:`,
  * `# on_done: clue`: heard in conversation, anywhere). `given`: sceneGivenClueIds(), passed when many clues are checked at once.
  */

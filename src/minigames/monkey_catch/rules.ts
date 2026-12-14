@@ -1,6 +1,5 @@
 import type { MiniGameRules } from "../contract";
 import { cueTapRules, cueTapScriptFairness, cueTapTuningFor, type CueTapRecord, type CueTapScript, type CueTapTuning } from "../engines/cue_tap/engine";
-import type { MONKEY_THINGS } from "./definition";
 import { t } from "../../i18n";
 
 // The monkey's catch (docs/13 2.4): a cue_tap skin with a script. The monkey on the gate's wall teases before it gives
@@ -14,8 +13,8 @@ import { t } from "../../i18n";
 // Pure.
 
 export type MonkeyCatchOutcome = "caught" | "fumbled" | "missed";
-/** The tag's keys: what the monkey drops (the picture only; the timing is the same), and practice's plain drop. */
-export type MonkeyCatchParams = { thing: (typeof MONKEY_THINGS)[number]; warmup?: "yes" };
+/** The tag's keys: practice's plain drop. */
+export type MonkeyCatchParams = { warmup?: "yes" };
 
 /** Whether a play is practice's plain drop (the definition's practice sets `warmup`; a story never writes it). */
 export const isMonkeyWarmup = (params: MonkeyCatchParams): boolean => params.warmup === "yes";
