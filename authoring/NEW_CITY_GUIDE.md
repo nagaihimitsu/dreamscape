@@ -75,7 +75,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 地点・地図の出来事・経路 | `<旅行編>/cities/<都市ID>/<都市ID>.data.json` の `travel`（`places`・`events`・`routes`） | 最小 |
 | 宿と都市の設定 | 同じデータファイルの `travelSettings` | 最小 |
 | 交通判断台帳 | 同じデータファイルの `transit` | 乗り物を宣言した旅行編では最小 |
-| 観光写真と権利 | `<旅行編>/cities/<都市>/photos/tourism/…`（どの都市とも決めない写真は `<旅行編>/photos/tourism/…`）、`journey.data.json` の `tourism/catalog.json` の `assets` | 最小 |
+| 観光写真と権利 | `<旅行編>/cities/<都市>/photos/tourism/<フォルダ>/…`（どの都市とも決めない写真は `<旅行編>/photos/tourism/<フォルダ>/…`。フォルダは下の手順5）、`journey.data.json` の `tourism/catalog.json` の `assets` | 最小 |
 | 観光地（観察） | 案内の knot か観光地の場面の knot のすぐ上の `::: observation` の欄（2026-12-09 の段階3c-2 で `::: landmark` から名前を変えた）。英語の名前 `nameEn`・2枚目からの観察の写真 `observationImageAssetIds` は都市のデータファイルの `tourism/catalog.json` | 最小 |
 | 観察ポイント | 観察の欄の隣の `::: clue` の欄（観察は `observation:`）。`factId`・`relatedQuestionIds`・写真の上の範囲 `region`・出典 `sources` は都市のデータファイルの `tourism/catalog.json` | 観察を入れる観光地（場面の頭の `# observe:` で開く観察）では最小（ないと `journey:readiness` が `observations_missing`）。推理クイズの証拠にも要る |
 | 会話の背景 | `journey.data.json` の `romance/presentation.json` の `backgrounds` | 最小 |
@@ -224,7 +224,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 目的：観光地とデートの背景、観察、答えの後の写真の種明かしに使う写真をそろえる。
 - 前に要るもの：手順2。都市データの登録（手順6）より先に要る（画像を先に置いてから都市のデータを書く）。
 - 作るもの：
-  - 写真のファイル：`<旅行編>/cities/<都市>/photos/tourism/<フォルダ>/<名前>.webp`（配信時は `assets/tourism/<フォルダ>/<名前>.webp`。インド編のフォルダは `manifest.json` の `authoring.imageDirectory` の `assets/tourism/india`）。
+  - 写真のファイル：`<旅行編>/cities/<都市>/photos/tourism/<フォルダ>/<名前>.webp`（どの都市とも決めない写真は `<旅行編>/photos/tourism/<フォルダ>/<名前>.webp`。配信時は `assets/tourism/<フォルダ>/<名前>.webp`）。観光写真は、旅行編ごとに `tourism/<フォルダ>/` の中に置き、`tourism/` の直下には置かない（2026-12-12のユーザー判断「そろえる。ミラノ編もmilanoにする」）。`<フォルダ>` は、その旅行編の `manifest.json` の `authoring.imageDirectory` に書く（エジプト編は `assets/tourism/egypt`、ミラノ編は `assets/tourism/milano`）。インド編のフォルダは、今は `india`（`assets/tourism/india`）。
   - 画像の台帳：`journey.data.json` の `tourism/catalog.json` の `assets` に、`id`・`path`（配信時のパス。写真の置き場の `photos/<x>` なら `assets/<x>`）・`width`・`height`・`altJa`・`isPlaceholder: false`・`sourceUrl`・`licenseName`・`licenseUrl`・`creditJa`・`modificationJa`・`checkedAt`。
   - 背景：`journey.data.json` の `romance/presentation.json` の `backgrounds` に `imageAssetId`（任意で `imagePosition`）。写真がない背景は `fallback: "neutral"`。
 - 守る決まり：
