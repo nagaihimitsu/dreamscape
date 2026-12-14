@@ -38,7 +38,8 @@ description: 西岸の村の人。谷の墓の湿り気の数字を、毎日、�
 name: マナール
 character: eg_manar
 title: 熱気球の操縦士
-description: 確認を声に出して数える操縦士。娘に「空は大丈夫」と言えるように。
+description: 夜明けの気球の操縦士。燃料も風も客の顔色も、声に出して数える。昔の神官が蛇の人形を焼いて太陽を助けたように、自分は数えて朝を迎える、と言う。
+quote: 「わたしは、蛇は焼かない。……数える」
 :::
 
 ::: person eg_luxor_beard_seller

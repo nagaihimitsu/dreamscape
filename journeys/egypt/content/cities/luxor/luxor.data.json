@@ -3557,7 +3557,7 @@
       {
         "id": "eg_luxor_date_balloon",
         "placeId": "luxor_balloon",
-        "titleJa": "死者の岸の上の朝",
+        "titleJa": "太陽にしか分からない言葉",
         "activityMinutes": 60,
         "admissionCost": 3000
       },
@@ -5960,11 +5960,75 @@
             },
             {
               "publisher": "Wikipedia",
-              "title": "Hot air ballooning in Luxor",
-              "url": "https://en.wikipedia.org/wiki/Hot_air_ballooning_in_Luxor",
-              "checkedAt": "2026-11-29",
+              "title": "Amduat",
+              "url": "https://en.wikipedia.org/wiki/Amduat",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "王墓の冥界の書アムドゥアトでは、太陽神ラーは西の地平に沈んでから東に昇るまで、夜の12の時間（それぞれ別の領域）を舟で旅する。7時間目に大蛇アペプが舟を止めようとし、12時間目に太陽はケプリ（甲虫の姿）になって地平に昇る。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Apophis",
+              "url": "https://en.wikipedia.org/wiki/Apophis",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "大蛇アペプ（アポピス）は、毎夜、太陽神ラーと戦うと語られた。ラーの勝ちは神殿の神官や信者の祈りで助けられると考えられた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Apophis",
+              "url": "https://en.wikipedia.org/wiki/Apophis",
+              "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
-              "claimJa": "ルクソールの気球には事故の歴史がある。2009年の事故の後に飛行を6か月止めて操縦士の訓練と安全策を見直し、2013年には燃料の管の漏れによる火で19人が亡くなり、2018年にも強風で1人が亡くなった（要約で読んだ）。"
+              "claimJa": "神官は手引き『アペプを倒す書』を持っていた。章には「アペプにつばを吐く」「左の足でアペプを汚す」「ナイフを取ってアペプを打つ」「アペプに火をかける」などがあり、蝋の人形や小さな絵の蛇に、つばを吐き、傷つけ、焼いた。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan (eds.), The Quest for Immortality: Treasures of Ancient Egypt (2002)",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "冥界の夜の旅の終わりに、日の出をヒヒが告げる。太陽のヒヒは拳で胸を打ち、太陽神にしか分からない秘密の言葉で叫ぶ（Solar baboons ... beat their breasts with their fists and call out in a secret language comprehensible only to the sun god）。"
+            },
+            {
+              "publisher": "Musée du Louvre",
+              "title": "Antiquités égyptiennes : le Louvre retrouve d'anciens pensionnaires（2024-11-20）",
+              "url": "https://www.louvre.fr/decouvrir/vie-du-musee/antiquites-egyptiennes-le-louvre-retrouve-d-anciens-pensionnaires",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "後ろ足で立って両手を上げたヒヒの像は、昇る朝日に歓呼し崇めるので「太陽のヒヒ」と呼ばれる。エジプト人は日の出にヒヒが群れるのを見ていて、その群れを神殿の入口やオベリスクの台座に置いた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ramesseum",
+              "url": "https://en.wikipedia.org/wiki/Ramesseum",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ラメセウムはラムセス2世の葬祭殿。第一の中庭の奥にあった座った王の巨像は、台と胴のかけらだけが残り、重さ約1000トン、高さ16〜19メートルと見積もられる。肩のカルトゥーシュの王の名ウセルマアトラーを、ディオドロスはギリシア語で「オジマンディアス」と写した。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ramesseum",
+              "url": "https://en.wikipedia.org/wiki/Ramesseum",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "ナポレオンの遠征の技師ジョロワとヴィリエ・デュ・テラージュが、ラメセウムを、紀元前1世紀にディオドロスが書いた「オジマンディアスの墓」と同じものとした。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ozymandias",
+              "url": "https://en.wikipedia.org/wiki/Ozymandias",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "シェリーの詩「オジマンディアス」は、1818年1月11日の新聞『エグザミナー』に筆名「グリラステス」で載った。友人ホレス・スミスと同じ題で詩を書きくらべたもので、二人ともディオドロスが伝える巨像の台の言葉「王の中の王オジマンディアスはわたしである。わたしがどれほど大きく、どこに横たわるかを知りたい者は、わたしの仕事の一つでも越えてみよ」を元にした。筆名は「ヤマネを愛する者」の意味で、「ヤマネ」は妻メアリー・シェリーの呼び名だった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Younger Memnon",
+              "url": "https://en.wikipedia.org/wiki/Younger_Memnon",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ラメセウムのラムセス2世の巨像の上半身は、ベルツォーニが運び出し、1818年にロンドンに着いて「若いメムノン」と呼ばれた。シェリーとスミスの詩の書きくらべは、その到着の少し前だった。"
             }
           ]
         },
