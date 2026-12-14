@@ -189,9 +189,10 @@ INCLUDE modules.ink
 おや、またお会いしましたね。今夜も、少し遅れます。予定のうちです
 -> END
 
-// 【出発】ルクソールのクリアの後の、最初の北行き（一度だけ）。乗る前のホームの切符の窓口。
-// 南行きのホームで「寝台の値段は、眠る値段だ」と寝台代を惜しんだラシードが、神殿から宿まで歩いて足をくじき（ルクソールのエピローグでハーゼムが話す）、
-// はじめて寝台を買う。頑固者の最初の譲歩（設計 6章）。値段に一ポンドも上乗せしない人が、窓口で値段を聞かずに払う。
+// 【出発】ルクソールのクリアの後の、最初の北行き（一度だけ）。乗る前のホームの切符の窓口。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
+// 南行きのホームで「寝台の値段は、眠る値段だ」と寝台代を惜しんだラシードが、神殿から宿まで歩いて足をくじき
+// （ルクソールのエピローグで「くじいたのではない。足が、値切りに抗議しておるだけだ」）、はじめて寝台を買う。
+// 頑固者の最初の譲歩。値段に一ポンドも上乗せしない人が、窓口で値段を聞かずに払う（「今夜は、足の言い値で払う」）。けがは軽い扱いにする（REDESIGN 2-5）。
 // 選択肢の3つは、どれも正解にしない。
 === eg_luxor_depart_rashid ===
 # scene
@@ -202,69 +203,62 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_luxor_station
 # speaker: narrator
-# photo: eg_album_l180 # photo_caption: 杖と、白い布の足首
-列車を待つ間に駅舎へ戻ると、切符の窓口の前に、杖をついた白い口ひげの老人がいた。
-# speaker: narrator
-右の足首に、白い布がぐるぐる巻いてある。
+列車を待つ間に駅舎へ戻ると、切符の窓口の前に、杖をついた白い口ひげの老人がいた。右の足首に、白い布がぐるぐる巻いてある。
+# speaker: heroine
+# emotion: teasing
+ラシードさん。足との交渉、どうなりました？
+# speaker: eg_rashid
+……足の勝ちだ。一晩たっても、一ポンドも引かん。わたしに似て、頑固な足だ
 # speaker: eg_rashid
 寝台を、一つ。カイロまで
 # speaker: narrator
-# photo: eg_album_l181 # photo_caption: 言わなくていい。払う
 窓口の係が値段を言いかけると、ラシードは手のひらを上げて止めた。
 # speaker: eg_rashid
 言わなくていい。払う
 # speaker: heroine
 # reaction: heroine,surprised,question
-# voice: eg_luxor_depart_rashid_001
-……ラシードさん、値段、聞かないんですか
+……値段、聞かないんですか？　ラシードさんが？
 # speaker: eg_rashid
-聞けば、値切りたくなる。今夜は、値切る元気が足に残っておらん
+聞けば、値切りたくなる。今夜は、足の言い値で払う
 # speaker: narrator
-# photo: eg_album_l182 # photo_caption: 足の分の寝台
 ラシードは札を数えずに窓口へ押しやり、切符を受け取ると、しばらくそれを眺めていた。
 # speaker: eg_rashid
-寝台の値段は、眠る値段だ。……カイロで、そう言ったな
+寝台の値段は、眠る値段だ。……カイロのホームで、そう言ったな
 # speaker: eg_rashid
-今夜は、足が眠りたがっている。わたしではない。足だ
+今夜は、足が眠りたがっている。わたしではない。足だ。わたしの頭は、窯のなぞなぞで忙しい
 # speaker: heroine
-# emotion: teasing
-# voice: eg_luxor_depart_rashid_002
-……足の分、ですね
+# emotion: smile
+四十一年目の、ですね
 # speaker: eg_rashid
-わたしの手帳は、二枚足りなくなった。船長の舟の竜骨に、破って貸した頁だ。値段の書き留めの頁だったが
-# speaker: eg_rashid
-窯の話は、カイロでしよう。今夜は寝台で、横になって考える。頭は、足ほど素直に眠らん
+手帳は、二枚足りなくなった。竜骨に破って貸した頁だ。値段の書き留めの頁だったが……いい使い道だった
 * [「乗り口まで、肩を貸しましょうか」 # option: offer_shoulder]
     # rel: trust +1
     # speaker: eg_rashid
-    いらん。……と言いたいが、乗り口の段だけ、借りる。段は、わたしの若いころより高くなった
+    いらん。……と言いたいが、乗り口の段だけ、借りる。貸し賃は言うなよ。値切りたくなる
     # speaker: heroine
     # emotion: smile
-    # voice: eg_luxor_depart_rashid_004
-    段のせい、ですね
-* [「神殿から、歩いて帰ったんですね」 # option: tease_walk]
+    ただです。ちょうどの値段
+* [「足の言い値、高かったですね」 # option: tease_walk]
     # speaker: eg_rashid
-    タクシーは、言い値で乗る物だ。歩けば、ただだった
+    タクシーは、言い値で乗る物だ。だから歩いた。……歩いた分の言い値が、一晩たって、足から来た
     # speaker: eg_rashid
-    ただの代わりに、寝台代を払っておる。……計算は、どこかで合っているはずだ
+    ただの代わりに、寝台代を払っておる。計算は、どこかで合っているはずだ
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: eg_luxor_depart_rashid_005
     合ってない気がします
 * [隣の彼女と、顔を見合わせる # option: look_at_her]
     # rel: affection +1
     # speaker: narrator
     {heroine_name}も、こちらを見ていた。口もとが、笑うのをこらえて震えている。
     # speaker: eg_rashid
-    何を、こそこそ笑っておる。……若い者は、足が二本とも無事だから笑えるのだ
+    何を、こそこそ笑っておる。……笑うなら、ナビーラのように堂々と笑え。あれは、わたしの前で隠したことがなかった
 -
 # speaker: narrator
 ラシードは切符を胸のポケットにしまい、杖の先で、床を二度叩いた。
 # speaker: eg_rashid
-ナビーラの奴は、わたしが寝台に金を払うところを見たら、四十年分、笑うだろう
+ナビーラの奴は、わたしが寝台に金を払うところを見たら、四十年分、笑うだろう。……今夜は、笑わせておいてやる
 # speaker: narrator
-# photo: eg_album_l185 # photo_caption: 足を引きずって、寝台車へ
-そう言って、ラシードは足を引きずりながら、寝台車の乗り口の方へ歩いていった。
+そう言って、ラシードは杖をつきながら、寝台車の乗り口の方へ歩いていった。足音は、思ったより軽かった。
 -> END
 
 ::: observation luxor_station
@@ -302,14 +296,16 @@ title: ホームの案内板
 description: 北行きの夜行の欄に、今夜も「遅れ」の札が掛かっている。どのくらい遅れるかは、書いていない。
 :::
 
-// 【出発・クリアの後（2）ホーム】時点の推理クイズB「全部、確かめた」（設計 6章・9章、SCENE_PLAN 7章）。相手はハーゼム。サラーハがそばにいる。
-// 拍：①ホームでサラーハが追いつく（カイロから寝台で追ってきた。ルクソールのエピローグには出ない。2026-12-14）。ハーゼムは話をそらすため、案内人の問題を出す（第1問：なぜ南が「上」か）。
+// 【出発・クリアの後（2）ホーム】時点の推理クイズB「全部、確かめた」。相手はハーゼム。サラーハがそばにいる。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
+// 推理の向き（サラーハの前で、彼女がハーゼムの「全部確かめた」を崩す）と、資料・正解・3つのクイズは変えていない（2026-12-13 のユーザー判断「北行きの推理クイズBの向きは変えない」）。
+// 拍：①ホームでサラーハが追いつく（カイロから寝台で追ってきた。ルクソールのエピローグには出ない）。ハーゼムは話をそらすため、案内人の問題を出す（第1問：なぜ南が「上」か）。
 //   答えの後の「サイード（上の土地）」と、パン屋のサイード（幸せ）が、綴りの違う別の言葉だという一言は、Cの前触れ（彼女はまだ結ばない）。
-// ②主張：サラーハに聞かせる大声で「売る前に、十二艘とも確かめた。どれも空だった。写真もある」。彼女の舟（上り1）の縫い目は、一度もほどかれていない。
+// ②主張：サラーハに聞かせる大声で「売る前に、十二艘とも確かめた。どれも空だった。写真もある」。勢いで「窯の話」まで口にして、サラーハに帳面に書かれる。
 // ③推理：正しい資料はハーゼムの写真（十一艘が写り、腹を開けているのは十艘）。追及では「一晩で全部やった。証拠を残すのは案内人の基本」。
-// ④崩れた後：開けていないのは上り1（腹の板が縫いつけてあり、ほどき方を知らなかった）。写真にない一艘は上り6（祖母がいちばん好きだった舟）で、
+// ④崩れた後：先に笑うのはハーゼム（REDESIGN 2-5「崩した後で、ハーゼムが先に笑う」）。彼女は「十艘も、一晩で」と言い直して、責めない。
+//   開けていないのは上り1（腹の板が縫いつけてあり、ほどき方を知らなかった）。写真にない一艘は上り6（祖母がいちばん好きだった舟）で、
 //   はじめから露店に持っていかず（ハーンのBの「おまえが持ってきたのは、十一艘だ」）、鞄に入れている。開けてもいない。
-//   サラーハは帳面に書くが、取り立てには含めない（「借りた物だけ」）。責めるための推理にしない：彼女は「本当のことが聞きたかっただけ」。
+//   サラーハは帳面に書くが、取り立てには含めない（「借りた物だけ」）。彼女は、南行きの夜行で読んだセト（悪役なのに、夜の舟の用心棒）にたとえて笑う。
 // ⑤第2問（帆の字）の後、ハーゼムが祖母の工房の注文帳を出す。「2011年（十五年前）、上り1、船体の修理。縫い直し。弟子」。弟子の名は書いていない。
 //   王家の谷でラシードの「弟子の名を、四十年、聞きもしなかった」を聞いていれば、彼女がつなぐ。
 //   手がかり（工房の注文帳 eg_clue_cairo_workshop_ledger。カイロのCの場所の記録 cairo_nazlet_el_samman の資料）を、頭の # on_done: clue で渡す。
@@ -332,24 +328,26 @@ description: 北行きの夜行の欄に、今夜も「遅れ」の札が掛か�
 # background: eg_bg_luxor_station
 # bgm: eg_unanswered_questions
 # speaker: narrator
-# photo: eg_album_l186 # photo_caption: ぼくは、ここにいない
 ホームの灯りの下で、ハーゼムが、柱の陰から陰へ移っていた。肩に、ふくらんだ布の鞄をかけている。
 # speaker: eg_hazem
 # introduce: eg_hazem
 しっ。……ぼくは、ここにいない
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: eg_luxor_special_b_train_001
-いるよ。思いきり
+いるよ。鞄が、柱からはみ出してる
 # speaker: eg_salah
 こんばんは。ハーゼム様
 # speaker: narrator
 ハーゼムが、柱の陰で動かなくなった。
 # speaker: narrator
-# photo: eg_album_l187 # photo_caption: 一番上まで留めたボタン
-背広の男が、ホームの真ん中に、帳面を抱えて立っていた。今夜も、上着のボタンは一番上まで留めてある。
+背広の男が、ホームの真ん中に、帳面を抱えて立っていた。この暑さに、上着のボタンを一番上まで留めている。
+# speaker: eg_hazem
+……サラーハさん。どうやって。あとの夜行には、いなかった
 # speaker: eg_salah
-カイロから、寝台で追ってまいりました。北へ戻る夜は、ご一緒いたします。……お話を、伺えますか
+# cutin: name
+サラーハです。カイロから、寝台で追ってまいりました。眠らずに追いかける方とは、着く顔が違います
+# speaker: eg_salah
+北へ戻る夜は、ご一緒いたします。……お話を、伺えますか
 # speaker: eg_hazem
 そ、その前に！　案内人は、駅でも案内するんだ
 # speaker: eg_hazem
@@ -363,12 +361,10 @@ description: 北行きの夜行の欄に、今夜も「遅れ」の札が掛か�
 { cond("flag eg_cairo_tarek_upper_egypt"):
     # speaker: heroine
     # emotion: smile
-    # voice: eg_luxor_special_b_train_025
     あ、それ、ダハシュールへ行く車で、ターレクさんにも教わった。ルクソールは、地図の下の方なのに、「上エジプト」なんだよね
 - else:
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_luxor_special_b_train_002
     あ、それ、ずっと気になってた。ルクソールは、地図の下の方なのに、「上エジプト」なんだよね
 }
 
@@ -395,15 +391,12 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 { cond("seen eg_cairo_bread_2"):
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_luxor_special_b_train_003
     サイード……。宿のパン屋さんと、同じ名前だ
     # speaker: eg_hazem
     あっちは別の言葉。綴りが違うんだ。名前のサイードは「幸せ」。こっちは「上の土地」
     # speaker: heroine
-    # voice: eg_luxor_special_b_train_004
     幸せと、上の土地。……どっちも、いい名前だね
     # speaker: narrator
-    # photo: eg_album_l188 # photo_caption: 幸せと、上の土地
     {heroine_name}は手帳に、二つの言葉を並べて書いた。それから、ペンを止めて、少しだけその字を見ていた。
 }
 # speaker: eg_salah
@@ -411,12 +404,16 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: narrator
 ハーゼムは大きく息を吸った。ホームじゅうに聞こえる声だった。
 -> eg_luxor_special_b_train_claim ->
+# speaker: eg_salah
+……窯、とおっしゃいましたね
+# speaker: eg_hazem
+言ってない！
+# speaker: eg_salah
+では、聞こえなかったことにいたします。帳面には、書いておきますが
 # speaker: narrator
-# photo: eg_album_l189 # photo_caption: ……十二艘とも？
 {heroine_name}が、胸のバッグの上から、舟に手を当てた。
 # speaker: heroine
 # emotion: serious
-# voice: eg_luxor_special_b_train_005
 ……十二艘とも？
 - (stop)
 -> reasoning ->
@@ -429,61 +426,58 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
     # speaker: eg_hazem
     それが、ぼくの「全部」と、どう食い違うのさ
     # speaker: heroine
-    # emotion: worried
-    # voice: eg_luxor_special_b_train_006
-    ……違う。これじゃない。舟が、どう写ってたか
+    # emotion: teasing
+    ……違った。今のなし。舟が、どう写ってたか、だよね
     -> stop
 }
 # background: eg_bg_luxor_station
 # speaker: narrator
-# photo: eg_album_l190 # photo_caption: 十一艘、開けたのは十艘
 {heroine_name}は、ハーゼムの携帯の写真を、指で一枚ずつ送った。作業台の上の舟。腹の板が外れて、中は空っぽ。次も。その次も。
 # speaker: heroine
-# voice: eg_luxor_special_b_train_007
 九、十、……十一
 # speaker: heroine
 # emotion: serious
-# voice: eg_luxor_special_b_train_008
 写ってる舟は、十一艘。腹を開けて見せてるのは、十艘だけ
-# speaker: eg_hazem
-……数え間違いだよ
 # speaker: eg_salah
 帳面に書くときは、わたしも三度数えます。……十一艘。うち、開けた物、十艘
 # speaker: narrator
-# photo: eg_album_l191 # photo_caption: 写真の中の、わたしの舟
+ハーゼムは、しばらく携帯の画面を見ていた。それから、先に吹き出した。
+# speaker: eg_hazem
+……はは。数えるの、速いなあ。ばれた。全部じゃない
+# speaker: heroine
+# emotion: smile
+全部じゃなくて、十艘。……でも、一晩で十艘も開けたんだね。売る前の晩に、一人で
+# speaker: eg_hazem
+……そういう言い方、ずるいよ。怒られる用意してたのに
+# speaker: narrator
 {heroine_name}が、写真の一枚で指を止めた。閉じたままの、白い帆の舟。帆の綱が、本物の縄で結んである。
 # speaker: heroine
-# voice: eg_luxor_special_b_train_026
 これ、わたしの舟だ。……綱の結び目まで、同じだもの
 # speaker: eg_hazem
 その舟だけ、腹の板が、細い縄で縫いつけてあったんだ。ほどき方が、分からなかった
 # speaker: eg_hazem
-夜明けが来て、サラーハさんが戸を叩いた。……だから、開けたことにした。どうせ空だと思ったし
-# speaker: heroine
-# emotion: serious
-# voice: eg_luxor_special_b_train_027
-待って。手紙が出てきたのは、お祖母さまが亡くなってからだよね。……なのに、どうして売る前の晩に、腹を開けたの
+で、夜明けに、サラーハさんが工房の戸を叩いた。三回。……急ぎの用のノックだった
+# speaker: eg_salah
+急ぎでしたので
 # speaker: eg_hazem
-……売るって言ったとき、ばあちゃんは止めなかった。でも、もう一言、言ったんだ
+だから、開けたことにした。どうせ空だと思ったし
+# speaker: heroine
+# reaction: heroine,surprised,question
+でも、待って。手紙が出てきたのは、お祖母さまが亡くなってからだよね。……なのに、どうして売る前の晩に、腹を開けたの？
+# speaker: eg_hazem
+売るって言ったとき、ばあちゃんは止めなかった。でも、もう一言、言ったんだ
 # speaker: eg_hazem
 「売るなら、腹を見てからにしなさい。舟大工の孫でしょう」。……いつもの小言だと思った。だから、一応、開けただけ
 # speaker: heroine
 # emotion: serious
-# voice: eg_luxor_special_b_train_010
 それと、写真に、一艘足りない。……十二艘目は？
 # speaker: narrator
-ハーゼムは長いこと黙っていた。それから、肩の鞄をおろして、口の紐をほどいた。
-# speaker: narrator
-# photo: eg_album_l192 # photo_caption: 鞄の中の上り6
-古い布にくるまれて、白い帆を上げた舟が一艘、出てきた。帆の端に、小さな繕いの跡がある。
+ハーゼムは肩の鞄をおろして、口の紐をほどいた。古い布にくるまれて、白い帆を上げた舟が一艘、出てきた。帆の端に、小さな繕いの跡がある。
 # speaker: eg_hazem
 上り6。……ばあちゃんが、いちばん好きだった舟
 # speaker: eg_hazem
-これだけは、アドリーのところへ持っていけなかった。「あとで持ってくる」って言って、持っていかなかった
-# speaker: eg_hazem
-開けてもいない。開けたら、ばあちゃんの舟じゃなくなる気がして
+これだけは、アドリーのところへ持っていけなかった。「あとで持ってくる」って言って、持っていかなかった。開けてもいない。開けたら、ばあちゃんの舟じゃなくなる気がして
 # speaker: narrator
-# photo: eg_album_l193 # photo_caption: 取り立てには、含めません
 サラーハの鉛筆が、帳面の上を短く走った。
 # speaker: eg_salah
 「上り6、ハーゼム様の鞄の中」。……取り立てには、含めません
@@ -492,16 +486,25 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 # speaker: eg_salah
 お祖母様のいちばんを、借金のかたに取る商売は、しておりません。わたしの帳面に載るのは、借りた物だけです
 # speaker: heroine
+# reaction: heroine,teasing,music
+……サラーハさん、セトみたい
+# speaker: eg_salah
+セト、でございますか
+# speaker: heroine
+# emotion: teasing
+こわい顔の神さま。なのに夜は、太陽の舟のいちばんの用心棒なの。夜行で、本を読んだんです
+# speaker: eg_salah
+……帳面には、書かないでおきます
+# speaker: narrator
+ハーゼムが、また吹き出した。今度は、サラーハの口の端も、ほんの少しだけ動いた。
+# speaker: heroine
 # emotion: smile
-# voice: eg_luxor_special_b_train_011
-……責めたかったんじゃないの。本当のことが、聞きたかっただけ
+責めたかったんじゃないの。本当のことが、聞きたかっただけ
 # speaker: eg_hazem
 ……知ってる。だから、困るんだ
 # speaker: narrator
-# photo: eg_album_l194 # photo_caption: 白い帆が、二つ
 {heroine_name}は、胸のバッグから自分の舟を出して、上り6の隣に並べた。白い帆が、二つ。
 # speaker: heroine
-# voice: eg_luxor_special_b_train_012
 上りの舟は、みんな帆を上げてるね
 # speaker: eg_hazem
 ばあちゃんが言ってた。この川の舟には、上りの舟と下りの舟がある。……古い字にも、あるんだって
@@ -529,32 +532,27 @@ wrong: 「上流へ行く」には、帆を張った船の絵が使われまし�
 # speaker: eg_hazem
 それから、これ。サラーハさんに見せようと思って、工房から持ってきた。売れる物かと思って
 # speaker: narrator
-# photo: eg_album_l195 # photo_caption: 舳先の目の注文帳
 ハーゼムが鞄の底から出したのは、紐でくくった古い冊子の束だった。表紙に、舳先の目の印。工房の注文帳だ。
 # speaker: eg_salah
 注文帳は、売れる物には入りません。……拝見だけ、いたします
 # speaker: narrator
-# photo: eg_album_l196 # photo_caption: 縫い直し。弟子
 {heroine_name}が頁を繰った。注文の名前と、舟の名前と、値段。その間に、一行だけ、修理の行があった。
 # speaker: heroine
 # emotion: serious
-# voice: eg_luxor_special_b_train_013
 「2011年。上り1、船体の修理。縫い直し。弟子」
 # speaker: eg_hazem
 上り1。……君の舟だ
 # speaker: heroine
-# voice: eg_luxor_special_b_train_014
 十五年前。……わたしの舟を縫ったのは、お弟子さんだったんだ
 # speaker: eg_hazem
 弟子？　ばあちゃんに、弟子なんていたかな。ぼく、そのころ十くらいで、工房には寄りつかなかったから
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
-    # voice: eg_luxor_special_b_train_015
     王家の谷で、ラシードさんも言ってた。舟を直してたのは、若いお弟子さんだったって。……名前は、聞きもしなかったって
 }
 # speaker: heroine
-# voice: eg_luxor_special_b_train_016
-名前、書いてないね。「弟子」としか
+# emotion: teasing
+名前、書いてないね。「弟子」としか。……おばあさん、またなぞなぞを残してる
 # speaker: narrator
 {heroine_name}は、携帯でその頁を写した。シャッターの音が、ホームの放送に紛れた。
 # speaker: eg_salah
@@ -603,8 +601,10 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 ……代金は
 # speaker: eg_salah
 帳面に。いちばん安い寝台です。返していただく物は、少ないほうがよろしい
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+ほら。用心棒
 # speaker: narrator
-# photo: eg_album_l197 # photo_caption: 布でくるみ直す
 ハーゼムは何か言い返しかけて、やめた。上り6を、古い布でくるみ直した。
 * [「その舟、開けるかどうかは、ハーゼムさんが決めて」 # option: his_choice]
     # rel: trust +1
@@ -612,57 +612,47 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
     ……うん。決めるのは、ぼくだ。ばあちゃんの舟だから
     # speaker: heroine
     # emotion: smile
-    # voice: eg_luxor_special_b_train_017
     わたしも、自分の舟は、自分で決める。……まだ、決めてないけど
 * [「カイロに着いたら、全部の舟を並べてみよう」 # option: line_them_up]
     # speaker: eg_hazem
     全部？　ラシードさんの四艘も？　……あの人、並べるのに見物料を取るよ
     # speaker: heroine
     # reaction: heroine,teasing,music
-    # voice: eg_luxor_special_b_train_018
     一ポンドも上乗せしないで、ね
 * [隣の彼女を見る # option: look_at_her]
     # rel: affection +1
     # speaker: narrator
-    {heroine_name}は、二つの白い帆を見ていた。それから、こちらに気づいて、小さくうなずいた。
+    {heroine_name}は、二つの白い帆を見ていた。それから、こちらに気づいて、小さく笑った。
     # speaker: heroine
     # emotion: shy
-    # voice: eg_luxor_special_b_train_019
-    ……大丈夫。ちょっと、胸がいっぱいなだけ
+    ……なに？　今、ちょっと、いい気分なだけ。本当のことって、聞くと軽くなるんだね
 -
 # speaker: narrator
 # se: old_bell
 遠くで、鐘が鳴った。北へ向かう寝台の列車が、ようやくホームに入ってきた。
 # speaker: narrator
-# photo: eg_album_l199 # photo_caption: 同じ寝台車の乗り口へ
 サラーハが先に立ち、ハーゼムが布の包みを抱えて、そのあとに続いた。二人は、同じ寝台車の乗り口に消えた。
 # speaker: narrator
 # ambience: eg_amb_night_train
 やがて、列車が動きだす。窓の外を、ルクソールの灯りが、うしろへ流れていく。
 # speaker: narrator
-# photo: eg_album_l201 # photo_caption: 縫い目を灯りにかざす
 {heroine_name}が、胸のバッグから舟を出して、腹の縫い目を灯りにかざした。
 # speaker: heroine
-# voice: eg_luxor_special_b_train_020
 十五年前に、わたしの舟を縫った人。……どんな手をしてたんだろう
 # speaker: heroine
-# emotion: serious
-# voice: eg_luxor_special_b_train_021
+# emotion: smile
 きっと、丁寧な人。ほどくのが、もったいないくらいの縫い目だもの
 {
 - romance_stage >= 2:
     # speaker: heroine
     # emotion: shy
-    # voice: eg_luxor_special_b_train_022
     北へ帰る舟は縁起がいいって、船長さんが言ってたね。……この列車も、そうだといいな
     # speaker: heroine
     # emotion: smile
-    # voice: eg_luxor_special_b_train_023
     ……あなたと帰るから、たぶん、いい
 - else:
     # speaker: heroine
     # emotion: smile
-    # voice: eg_luxor_special_b_train_024
     おやすみ。カイロに着いたら、手紙の続きだね
 }
 -> END
@@ -683,6 +673,5 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 証拠を残すのは、案内人の基本だよ。……ほら、写真
 # speaker: heroine
 # emotion: serious
-# voice: eg_luxor_special_b_train_press_001
 一晩で、十二艘。……その写真、見せてもらってもいい？
 ->->
