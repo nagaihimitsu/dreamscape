@@ -93,8 +93,8 @@ function placeName(placeId: string): string {
 }
 const AMBIENCE_PLACES = ambiencePlaces(parsedAmbience.success ? parsedAmbience.data.journeys : {}, placeName);
 
-const WEATHER_LABELS: Readonly<Record<WeatherKind, string>> = { rain: "雨", dust: "砂ぼこり", colors: "色粉（ホーリー）", petals: "花びら" };
-const SHAKE_LABELS: Readonly<Record<SceneShakeSize, string>> = { small: "小（small）", normal: "ふつう", large: "大（large）" };
+const WEATHER_LABELS: Readonly<Record<WeatherKind, string>> = { dust: "砂ぼこり", petals: "花びら" };
+const SHAKE_LABELS: Readonly<Record<SceneShakeSize, string>> = { small: "小（small）", normal: "ふつう" };
 const DUCKS: readonly { duck: MusicDuck; labelJa: string }[] = [
   { duck: "none", labelJa: "下げない" },
   { duck: "quiz", labelJa: "クイズの問い（こもる）" },
@@ -556,7 +556,7 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
     <div className="effects-room-chips">
       {WEATHER_KINDS.map((kind) => <button key={kind} type="button" className="effects-room-chip" aria-pressed={weather === kind}
         onClick={() => setWeather(kind)}>{WEATHER_LABELS[kind]}</button>)}
-      <button type="button" className="effects-room-chip" aria-pressed={weather === undefined} onClick={() => setWeather(undefined)}>止める（stop）</button>
+      <button type="button" className="effects-room-chip" aria-pressed={weather === undefined} onClick={() => setWeather(undefined)}>なし</button>
     </div>
 
     <h3>揺れ（# shake）</h3>

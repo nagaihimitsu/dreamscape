@@ -87,7 +87,7 @@ export function SettingsDialog({ game, display, vibrationAvailable, names, creat
     <SettingCheck checked={value.bgm} disabled={locked} onChange={(on) => update({ bgm: on })}>{t("BGMを流す")}</SettingCheck>
     {value.bgm && <VolumeSetting label={t("BGMの大きさ")} value={value.bgmVolume} disabled={locked} onChange={(volume) => update({ bgmVolume: volume })} />}
     <SettingCheck checked={value.ambience} disabled={locked} onChange={(on) => update({ ambience: on })}
-      note={value.ambience && t("場所の音（雨・市場・鳥の声など）を、BGMの半分の大きさで流します。")}>{t("環境音を流す")}</SettingCheck>
+      note={value.ambience && t("場所の音（風・市場・鳥の声など）を、BGMの半分の大きさで流します。")}>{t("環境音を流す")}</SettingCheck>
     {vibrationAvailable && <SettingCheck checked={value.vibration} disabled={locked} onChange={(on) => update({ vibration: on })}
       note={value.vibration && t("品物や手がかりを手に入れたときに、端末が短く震えます。")}>{t("振動する")}</SettingCheck>}
     {/* 旅: the names, and how the journey plays — how tight money is (chosen at the title, kept for the journey)

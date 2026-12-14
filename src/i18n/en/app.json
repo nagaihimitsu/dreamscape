@@ -294,7 +294,7 @@
   "効果音の大きさ": "Sound effects volume",
   "BGMを流す": "Play music",
   "BGMの大きさ": "Music volume",
-  "場所の音（雨・市場・鳥の声など）を、BGMの半分の大きさで流します。": "Place sounds (rain, markets, birds and so on) play at half the music volume.",
+  "場所の音（風・市場・鳥の声など）を、BGMの半分の大きさで流します。": "Place sounds (wind, markets, birds and so on) play at half the music volume.",
   "環境音を流す": "Play ambient sounds",
   "品物や手がかりを手に入れたときに、端末が短く震えます。": "The device vibrates briefly when you get an item or a clue.",
   "振動する": "Vibrate",
