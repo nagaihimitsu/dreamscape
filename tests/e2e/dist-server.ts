@@ -2,20 +2,27 @@ import { createServer, type AddressInfo } from "node:net";
 import { preview, type PreviewServer } from "vite";
 
 /**
- * A server of its own for the built game (`dist/`), for the tests of 「オフラインで遊ぶ」 (tests/e2e/offline.spec.ts,
+ * A server of its own for the built game (DIST_DIRECTORY), for the tests of 「オフラインで遊ぶ」 (tests/e2e/offline.spec.ts,
  * production tier): the test stops it — real offline, whatever the browser's own offline switch does to a service
  * worker — and starts it again at the same address, reads what the browser asked it for, and makes it answer a file
  * with other bytes (a deploy, or a file that arrives broken).
  *
- * - It serves `dist/` under DIST_BASE, the sub-path GitHub Pages serves the game under: the service worker's scope and
+ * - It serves the build under DIST_BASE, the sub-path GitHub Pages serves the game under: the service worker's scope and
  *   every kept file's address are below a folder, not at the site's root (the production tier's own server is at the root).
  * - `vite preview` of the build as it is (no config file, so none of the build's plugins run): it answers a part of a
  *   file (`Range`) with 206 and sends `ETag`, as GitHub Pages does, and a missing file with 404 (no page in its place).
- * - `dist/` is the one the production tier's webServer built before the tests started (playwright.prod.config.ts).
+ * - DIST_DIRECTORY is the build with the sample journey that the production tier's webServer made before the tests
+ *   started (`npm run build:sample`, playwright.prod.config.ts): the production build's way, with the sample journey's
+ *   files too, so that the tests play the sample journey and Milan only (the user's decision 2026-12-09 and 2026-12-12).
  * - Each test has its own server on a port the system gives it (or one of DREAMSCAPE_DIST_PORTS), so tests of several
  *   workers never share one.
  */
 const DIST_BASE = "/dreamscape/";
+/**
+ * The built game these tests serve and read (its lists, its page): `npm run build:sample` writes it, the production build
+ * with the sample journey (never published: dist:check runs on `dist/` only).
+ */
+export const DIST_DIRECTORY = "dist-sample";
 
 /** A request the server got: the file's path under DIST_BASE (decoded; "" is the page), its query and its `Range` header. */
 export type DistRequest = { path: string; search: string; range: string | null };
@@ -86,7 +93,7 @@ function distRequest(url: string, range: string | undefined): DistRequest {
 export const isDownload = (request: DistRequest): boolean =>
   request.search.startsWith("?dreamscape-offline=") && request.search !== "?dreamscape-offline=list";
 
-/** Start a server for `root`'s `dist/`. */
+/** Start a server for `root`'s DIST_DIRECTORY. */
 export async function startDistServer(root = process.cwd()): Promise<DistServer> {
   const port = await freePort();
   const requests: DistRequest[] = [];
@@ -99,7 +106,7 @@ export async function startDistServer(root = process.cwd()): Promise<DistServer>
     async start() {
       if (running) return;
       running = await preview({
-        configFile: false, root, logLevel: "silent", base: DIST_BASE, appType: "mpa", build: { outDir: "dist" },
+        configFile: false, root, logLevel: "silent", base: DIST_BASE, appType: "mpa", build: { outDir: DIST_DIRECTORY },
         preview: { host: "127.0.0.1", port, strictPort: true },
         plugins: [{
           name: "dreamscape-dist-server",

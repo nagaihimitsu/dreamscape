@@ -60,19 +60,18 @@ export function ChoiceList({ label, className, children }: { label: string; clas
  * whether the game took it, and one it refused leaves the choices as they were. A choice taken sounds ui_confirm and is
  * handed to `onTaken` (the words that leave the scene: the conversation's choice.leave; a quiz's answers do not leave).
  */
-export function Choices({ point, open, choices, label = t("選択肢"), onChoose, onTaken, testId }: {
+export function Choices({ point, open, choices, label = t("選択肢"), onChoose, onTaken }: {
   point: string;
   open: boolean;
   choices: readonly ChoiceView[];
   label?: string;
   onChoose: (index: number) => boolean;
   onTaken?: (text: string) => void;
-  testId?: string;
 }) {
   const guard = useChoiceGuard(point, open);
   return <ChoiceList label={label}>
     {choices.map((choice, ordinal) => <ChoiceRow key={choice.index} text={choice.text} price={choice.price} reason={choice.reason}
-      disabled={!guard.armed} testId={testId} mark={choiceMark(ordinal)} onPress={() => {
+      disabled={!guard.armed} mark={choiceMark(ordinal)} onPress={() => {
         guard.take(() => {
           if (!onChoose(choice.index)) return false;
           playSe("ui_confirm");

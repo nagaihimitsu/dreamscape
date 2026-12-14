@@ -69,7 +69,6 @@ clues:
 # background: gt_bg_jaipur_amber_fort
 # speaker: narrator
 # term: gt_term_miniature
-# leave: enemy
 門の脇の土産物屋の前で、{heroine_name}は鞄の包みに手を当てた。中庭の露店で、自分のために買ったばかりの、この城の細密画。
 # speaker: narrator
 # photo: gt_album_j010 # photo_caption: 店先に並ぶ、三十枚の同じ絵

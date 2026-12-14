@@ -219,7 +219,7 @@ export function cityStoryScenes(cityId: string): string[] {
 /**
  * The 話 Debug offers to play for a city (2026-11-25 user request 「〇〇のエピソードを終えた状態を得る」; the scene picker's
  * 「話を終えたことにする」, a launch URL's `stories`): cityStoryScenes, without those at a tour-only place (played on their tour:
- * scene=tour).
+ * the tour's scene ID as `scene`).
  */
 export function debugStories(cityId: string): DebugStory[] {
   const { travel } = getCityContent(cityId);
@@ -238,7 +238,7 @@ export function checkDebugStories(cityId: string, ids: readonly string[]): void 
   if (refused === cityFinaleSceneId(cityId))
     throw new Error(`場面「${refused}」は${city}の最後の場面です。その後の状態は、旅の進行を「都市クリア後」にして開きます。`);
   if (cityStoryScenes(cityId).includes(refused))
-    throw new Error(`場面「${refused}」はツアーで訪ねる場所の場面です。ツアーの場面（scene=tour）から遊んでください。`);
+    throw new Error(`場面「${refused}」はツアーで訪ねる場所の場面です。ツアーの場面のIDを scene に指定して遊んでください。`);
   throw new Error(`場面「${refused}」は${city}の地図から行く場面ではありません（データファイルの travel の events にある、場面のID）。`);
 }
 
