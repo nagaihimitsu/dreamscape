@@ -50,8 +50,8 @@ import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAc
 import { loadGame, saveGame } from "../../src/persistence";
 import { journeyStorage } from "../../src/persistence/journey-storage";
 
-const FIXED_STEPS = 3600;
-const RESTART_STEPS = 3600;
+const FIXED_STEPS = 5400;
+const RESTART_STEPS = 5400;
 const TRACE_LENGTH = 25;
 
 function envList(name: string): number[] | undefined {
