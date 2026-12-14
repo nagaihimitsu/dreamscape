@@ -4472,7 +4472,7 @@
         },
         {
           "id": "gt_img_term_shiva",
-          "path": "assets/tourism/india/term_shiva.webp",
+          "path": "assets/tourism/india/term_shiva_parvati.webp",
           "width": 360,
           "height": 360,
           "altJa": "A miniature painting. On a grassland, the god Shiva with pale skin and his hair tied up sits on a tiger skin, and the goddess Parvati nestles against his knee.",
@@ -4486,7 +4486,7 @@
         },
         {
           "id": "gt_img_term_parvati",
-          "path": "assets/tourism/india/term_parvati.webp",
+          "path": "assets/tourism/india/term_shiva_parvati.webp",
           "width": 360,
           "height": 360,
           "altJa": "A miniature painting. On a grassland, the god Shiva sits on a tiger skin, and the goddess Parvati, in a red cloth over her head, nestles against his knee.",

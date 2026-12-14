@@ -213,7 +213,7 @@
 
 ## unused/
 
-ゲームに置いていたが、台詞がなくなって使わなくなった声です（ゲームは読みません。公開物にも入りません）。台詞を戻すときは、`journeys/golden_triangle/content/public/assets/voice/` へ戻し、Inkの台詞の前に `# voice: <ID>` を書き直します。`recorded.json` の記録は残してあります。
+ゲームに置いていたが、台詞がなくなって使わなくなった声を置いていたフォルダです。ユーザー判断（使っていないものは消す）で、下の15本も消し、フォルダはなくなりました（下の7本と同じく、`recorded.json` の記録は残してあるので、`voice:changes` の「使われなくなった声」に出ます）。台詞を戻すときは、git の履歴から `journeys/golden_triangle/content/public/assets/voice/` へ戻し、Inkの台詞の前に `# voice: <ID>` を書き直します。
 
 - 2026-11-16（デリーのデートのミニゲームを会話の流れの中に置き直したとき）の9本：
   - `gt_delhi_date_bangla_sahib_008`・`_009`（バングラー・サーヒブ「彼女の生地を、横から直そうとする」の返事）

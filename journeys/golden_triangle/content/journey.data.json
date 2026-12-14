@@ -4472,7 +4472,7 @@
         },
         {
           "id": "gt_img_term_shiva",
-          "path": "assets/tourism/india/term_shiva.webp",
+          "path": "assets/tourism/india/term_shiva_parvati.webp",
           "width": 360,
           "height": 360,
           "altJa": "細密画。草原で虎の毛皮に座る、髪を結い上げた白い肌の神シヴァと、その膝に寄りそう女神パールヴァティー。",
@@ -4486,7 +4486,7 @@
         },
         {
           "id": "gt_img_term_parvati",
-          "path": "assets/tourism/india/term_parvati.webp",
+          "path": "assets/tourism/india/term_shiva_parvati.webp",
           "width": 360,
           "height": 360,
           "altJa": "細密画。草原で虎の毛皮に座る神シヴァと、その膝に寄りそう、赤い布をかぶった女神パールヴァティー。",
