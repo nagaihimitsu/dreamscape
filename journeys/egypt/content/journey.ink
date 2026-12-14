@@ -131,6 +131,23 @@ image: eg_img_cairo_great_sphinx
 photo_note: 画像は大スフィンクス
 :::
 
+::: term eg_term_akhet
+name: アケト
+category: design
+line: 地平線を表すヒエログリフ。山と山のあいだに、太陽が一つ。
+image: eg_img_cairo_giza_pyramids
+photo_note: 画像はギザのピラミッド。大ピラミッドの元の名は「アケト・クフ」
+:::
+
+::: term eg_term_cartouche
+name: カルトゥーシュ
+alias: 名前の輪
+category: design
+line: 王の名を囲む輪。ひもの輪シェンを伸ばした形で、名を守る印。
+image: eg_img_cairo_memphis
+photo_note: 画像は、肩と胸に名前の輪が彫られた、メンフィスのラムセス2世の像
+:::
+
 ::: term eg_term_ptah
 name: プタハ
 category: legend
