@@ -2,11 +2,16 @@ INCLUDE modules.ink
 -> DONE
 
 // イスラーム地区（スルタン・ハサン・モスク、アズハル・モスク）の場所のファイル（2026-11-29）。
-// 本筋の前のスカーフ（eg_cairo_islamic_scarf）→ 観光案内（スルタン・ハサン・モスクの中）→ 観察 → クイズ（アズハルの門の前でアマルと電話の祖母）。
-// 宗教を笑いや小道具にしない（文化 A9）。礼拝の場面、礼拝する人を背景に使う描写は書かない。曜日に触れない。
-// スカーフは決まりを言い切らない（要るかは未確認：文化 A1）。モスクの服装の決まり（手首から足首まで）は、
-// カイロの服のお店で一度だけ言い、ここではくり返さない（設計 7章）。
-// ミナレットの倒壊（main I1）は重い話として。I6（ピラミッドの石？）は「分からない」のまま言い切らない。
+// 本筋の前のスカーフ（eg_cairo_islamic_scarf）→ 観光案内（スルタン・ハサン・モスクの中）→ 本筋（門の前でアマルと電話の祖母。歩いてアズハルへ）→ 観察。
+// 2026-12-14：観光案内と本筋を一から書き直した（REDESIGN_20261213.md 6章の5のユーザーの答え：アズハル・モスクとスルタン・ハサン・モスクの観光を主に。
+//   スルタン・ハサン・モスクは、当時の常識を超えた意匠を主にし、ミナレットの倒壊は主にしない）。調べは
+//   research/egypt-myth-20261213/sites/cairo_citadel_islamic.md の2章（SH1・SH2・SH4・SH7・SH8・SH10）と3章（AZ3・AZ5・AZ7）。声と写真は付けていない。
+// - 出会いは、スルタン・ハサン・モスクの門の前の石段。アマルは、村の祖母に「今日は門の話」とせがまれて見に来た。
+//   祖母は、若いころアズハルで学んだ父の話を覚えていて、教えるつもりの孫に、先に言いたがる。
+// - 第1問は門の向き（城塞のほうへ17度）、第2問は、彼女が自分で見つける描きかけの飾り（親方の下絵の線）。
+//   祖母の「門は、いくつあってもいいだろう」で、歩いてアズハルへ。頭が二つのガウリーのミナレット（スルタン・ハサンのなくなった北の塔の形）。第3問は床屋の門。
+// - 終わり（REDESIGN 2-7）：祖母は柱の話を今すぐ聞きたがり、アマルが「明日の分」と守る。
+// - 祖母の「あのモスクはピラミッドの石でできている、と聞いた」は残した（帰り道の差しこみ eg_cairo_islamic_casing が受ける）。
 
 // 本筋の前。スルタン・ハサン・モスクの入口で、スカーフを借りるか、自分のを巻くか。
 // 自分のを巻くと決めた道で eg_cairo_scarf_self（クイズの会話とギザで読む）。
@@ -76,7 +81,7 @@ INCLUDE modules.ink
 
 ::: observation cairo_islamic_cairo
 name: イスラーム地区
-description: 城塞の真下のスルタン・ハサン・モスクと、千年の学びの場アズハル・モスク。門の前で、学生の電話の祖母と話す。
+description: 城塞の真下のスルタン・ハサン・モスクと、千年の学びの場アズハル・モスク。斜めを向いた門の前で、学生が電話の祖母に門の話をしている。
 image_asset: eg_img_cairo_islamic_cairo
 clues: eg_obs_cairo_islamic_cairo_minaret eg_obs_cairo_islamic_cairo_dome eg_obs_cairo_islamic_cairo_roofline
 :::
@@ -102,165 +107,266 @@ title: 屋上の縁
 description: モスクは城塞の真下にある。争いが起きるたび、反乱者は屋上に上がって城塞へ撃ちかけた。1391年には入口の階段が壊され、扉がふさがれた。
 :::
 
-// 観光案内。
-// 中では彼女が自分から少し距離をあける（# stand: apart。設計 3章）。棺の主・ミナレットの話はクイズで問うので、ここでは言わない。
+// 観光案内（スルタン・ハサン・モスクの中）。門の向きと、門の描きかけの飾りは本筋のクイズで問うので、ここでは言わない。
+// 中では彼女が自分から少し距離をあける（# stand: apart）。
 === eg_cairo_islamic_cairo_guide ===
 # background: eg_bg_cairo_islamic_cairo
-// 写真は、自分の水色の布の道（eg_album_c265・c267）と借りた灰色の布の道（eg_album_c265b・c267b）で分ける。行の文は同じ。
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    # photo: eg_album_c265 # photo_caption: 三十八メートルの門
-    入口の門は、高さが三十八メートルあるという。ガイドブックの数字を読むより、見上げたほうが早かった。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c265b # photo_caption: 三十八メートルの門
-    入口の門は、高さが三十八メートルあるという。ガイドブックの数字を読むより、見上げたほうが早かった。
-}
+# speaker: narrator
+入口の門は、見上げると首が痛くなる高さだった。三十八メートルあるという。
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_islamic_cairo_guide_001
 門だけで、ビルみたい……
 # speaker: narrator
-暗い通路を折れて進むと、外の車の音が、すっと遠のいた。
+門をくぐると、小さな丸屋根の前室。そこから暗い通路を折れて進むと、急に、四角い空が開けた。
+# speaker: narrator
+中庭の四方に、口を大きく開けた丸天井の間が一つずつ。正面の一つが、ずば抜けて大きい。
 # speaker: heroine
 # stand: apart
-# voice: eg_cairo_islamic_cairo_guide_002
 中では、少し離れて歩くね。……そのほうが、ちゃんと見られる気がする
-// 写真は、借りた灰色の布の道だけ（eg_album_c266）。行の文は同じ。
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    石の床がひんやりしている。彼女は数歩先を、ゆっくり歩いていった。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c266 # photo_caption: 数歩先を、ゆっくり
-    石の床がひんやりしている。彼女は数歩先を、ゆっくり歩いていった。
-}
 # speaker: narrator
-奥の大きな丸屋根の下に、木の柵で囲まれた棺があった。そばには、大人の背丈ほどもある木の書見台。
+大きな間の高い天井から、長い鎖が何十本も下りていた。先に吊られているのは、新しい灯りだ。
+# speaker: narrator
+昔は、鎖の一本一本に、絵付けをしたガラスのランプが下がっていたという。十九世紀の終わりには、そのうちの三十四個が、町の博物館に移されていた。
 # speaker: heroine
-# voice: eg_cairo_islamic_cairo_guide_003
-この棺の人のために、こんなに大きな建物を……？
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    # photo: eg_album_c267 # photo_caption: 丸屋根の下の棺
-    彼女は柵の前で足を止め、しばらく、何も言わずに丸屋根を見上げていた。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c267b # photo_caption: 丸屋根の下の棺
-    彼女は柵の前で足を止め、しばらく、何も言わずに丸屋根を見上げていた。
-}
+# emotion: surprised
+鎖だけ、残ってるんだ。……全部に灯りが入ってたら、星空みたいだったのかな
+# speaker: narrator
+中庭の四隅には、小さな扉があった。のぞくと、奥にまた小さな中庭があって、何階分もの小部屋の窓が並んでいる。
+# speaker: heroine
+モスクの中に、もう一つ、町があるみたい
+# speaker: narrator
+正面の間の、祈る向きを示すくぼみの脇の扉を入ると、丸屋根の下の部屋に出た。柵に囲まれた棺と、象牙を嵌めた、大きな木の書見台。
 # speaker: narrator
 # term: eg_term_sultan_hasan
-建て始めたのは1356年。このモスクを建てさせたスルタンの名を取って、スルタン・ハサン・モスクと呼ばれている。
+建て始めたのは1356年。建てさせたスルタンの名を取って、スルタン・ハサン・モスクと呼ばれている。
 # speaker: narrator
-外へ出ると、すぐ上の丘に、城塞の壁が見えた。目と鼻の先だ。
+外へ出ると、すぐ上の丘に、城塞の壁と、鉛筆のような二本の塔が見えた。目と鼻の先だ。
 # speaker: heroine
 # stand: near
-# voice: eg_cairo_islamic_cairo_guide_004
-お城、すぐそこだね。こんなに近いと、落ち着かなさそう
-# speaker: narrator
-その落ち着かなさは、本当に起きたことだった。
-# speaker: narrator
-争いが起きるたび、反乱を起こした人たちがこの屋上に上がり、城塞へ撃ちかけたという。
-# speaker: heroine
-# emotion: worried
-# voice: eg_cairo_islamic_cairo_guide_005
-祈る場所の屋上から、お城を……
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    # photo: eg_album_c269 # photo_caption: またずれた水色の布
-    水色の布の端が、また少しずれていた。彼女はそれを押さえながら、道の先を見た。
-}
-# speaker: narrator
-道の先、アズハル・モスクのほうへ歩き出すと、彼女はまた、隣に並んだ。
+お城、すぐそこだね。……あっちからも、こっちが丸見えなんだろうな
 ->->
 
-// ───── クイズ（本筋）。
-// 出会い方：電話。アズハル・モスクの「床屋の門」の前の石段。アマルは名乗るまで呼び名「学生」（# unnamed）。
-// アマルは外の人には硬い丁寧語、電話の祖母にはやわらかい口調（なまりのまねはしない）。祖母は声だけ（電話のスピーカー）。
-// 反転：教えるつもりが、教わっていた（祖母の父が昔アズハルで学んだ、という架空の家の話。実在の人とつながない）。
-// 結末：祖母は孫の心細さを見抜いていて、「今日はよく話したね」とだけ言う。アマルは盛っている話を白状しない（祖母の「分かってるよ」で足りる）。
+// ───── 本筋。
 === eg_cairo_main_islamic_cairo_battle ===
 # scene
-# title: スープの門
+# title: 門の話は、一日一つ
 # on_done: count cairo_stories
 # person: eg_amal
 # observe: cairo_islamic_cairo
 -> eg_cairo_islamic_cairo_guide ->
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
-アズハル・モスクの正面の門の前に、低い石の段がある。
-# speaker: narrator
-# photo: eg_album_c271 # photo_caption: 段の端で電話する学生
-段の端に、リュックを抱えた若い女性が座って、携帯を耳に当てていた。
+門の前の石段の端に、リュックを抱えた若い女性が座っていた。携帯を耳に当てて、門を見上げている。
 # speaker: eg_amal
 # unnamed
-うん、おばあちゃん。今日は暑くないよ。……うん、ちゃんと食べた。お昼は、豆
+……うん、おばあちゃん。いま、門の前。……大きいよ。大きいとしか言えないくらい
+# speaker: eg_amal
+# unnamed
+え？　向き？　……向きって、何の
 # speaker: narrator
-電話の向こうの誰かに話すときだけの、やわらかい声だった。
-# speaker: narrator
-若い女性はこちらに気づくと、背筋を伸ばした。声が、急に硬くなる。
+若い女性は首をかしげて、それから、こちらに気づいた。背筋が伸びて、声が急に硬くなる。
 # speaker: eg_amal
 # introduce: eg_amal
 失礼いたしました。アズハル大学で学んでおります、アマルと申します
 # speaker: eg_amal
-突然で恐縮ですが……祖母が、外国の方にこの門がどう見えるか、うかがってほしいと申しておりまして
-# speaker: heroine
-# emotion: surprised
-# voice: eg_cairo_main_islamic_cairo_battle_001
-おばあさまが？
-# speaker: eg_amal
-はい。毎晩、村の祖母に、カイロの話を一つずつ電話で聞かせているんです。今日の分が、まだで
-// 写真（eg_album_c272）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    アマルが携帯を耳から離し、画面を押した。小さなスピーカーから、ゆっくりした声がした。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c272 # photo_caption: スピーカーの声
-    アマルが携帯を耳から離し、画面を押した。小さなスピーカーから、ゆっくりした声がした。
-}
-# speaker: eg_amal_grandmother
-聞こえるかい、外国の人。……孫が、ちゃんと話せているか、見ておくれ
-# speaker: heroine
-# emotion: smile
-# voice: eg_cairo_main_islamic_cairo_battle_002
-はい。すごく、ちゃんとしてます
+毎晩、村の祖母に、カイロの話を一つずつ電話で聞かせているんです。今日は門の話を、とせがまれまして。……ところが、祖母のほうが詳しくて
 # speaker: narrator
 アマルが、{heroine_name}の頭の布にちらりと目をやった。
 { cond("flag eg_cairo_scarf_self"):
     # speaker: eg_amal
     失礼ですが、布が少し……。端を、ここで一度折ると、落ちにくくなります
     # speaker: narrator
-    # photo: eg_album_c273 # photo_caption: 一度だけ折り返した布の端
-    アマルの指が、水色の布の端を一度だけ折り返した。そこから先は、彼女の手に任せた。
-    # speaker: heroine
-    # emotion: worried
-    # voice: eg_cairo_main_islamic_cairo_battle_003
-    わたし、変じゃない？
-    # speaker: narrator
-    聞いてから、彼女は自分の手で布の端を押さえ、少し考えた。
+    アマルの指が、水色の布の端を一度だけ折り返した。そこから先は、{heroine_name}が自分の手で押さえた。
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_main_islamic_cairo_battle_004
-    ……ううん。これでいい
+    ……これでいい。ありがとうございます
 - else:
     # speaker: eg_amal
-    # photo: eg_album_c273b # photo_caption: 一度だけ折り返した布の端
     入口でお借りになった布ですね。端を、こちらへ回すと落ちにくいです
     # speaker: heroine
-    # emotion: worried
-    # voice: eg_cairo_main_islamic_cairo_battle_005
-    わたし、変じゃない？
+    # emotion: smile
+    ほんとだ。……ありがとうございます
+}
+# speaker: narrator
+アマルが携帯を耳から離し、画面を押した。小さなスピーカーから、ゆっくりした声がした。
+# speaker: eg_amal_grandmother
+聞こえるかい、外国の人。……そこに立ったら、門をよく見ておくれ。両側の壁と、まっすぐ並んでいるかい
+# speaker: narrator
+言われて、三人で石段を下り、少し離れて門を見た。
+# speaker: narrator
+門の面は、両側の壁と同じ線に並んでいなかった。壁から少しはみ出して、斜めに、ぐいと顔を出している。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+ほんとだ。門だけ、よそ見してる
+# speaker: eg_amal_grandmother
+そうだろう。父さんが言ってたよ。あの門は、よそ見してるんだって。……どっちを見てるか、分かるかい
+
+::: quiz eg_cairo_islamic_portal_angle
+difficulty: easy
+question: スルタン・ハサン・モスクの入口の門は、建物の壁の線から外へ、17度ほど斜めにふって造られています。電話の祖母の言う「よそ見してる門」は、どちらへ顔を向けているのでしょう？
+answer: 祈る向きの、メッカのほう。
+answer: すぐ上の丘の、城塞のほう。
+answer: ナイル川の、船着き場のほう。
+correct: 2
+hint: スルタンは、ふだん、どこに住んでいた？　そこから、このモスクはどう見えた？
+right: 門は、壁の線から外へ17度ほどふって造られ、城塞から見えるようにしてあります。この場所に大きな建物を建てたこと自体、城塞の宮殿から見下ろすスルタンの目に映えるように、という狙いもあったらしい、と学者は見ています。
+wrong: 祈る向きや船着き場ではありません。門は壁の線から外へ17度ほどふって造られ、すぐ上の城塞から見えるようにしてあります。城の宮殿から見下ろすスルタンの目に映えるように、と学者は見ています。
+:::
+
+# background: eg_bg_cairo_islamic_cairo
+{ quiz_correct:
     # speaker: eg_amal
-    いいえ。少しも
+    お城のほう。……スルタンが、上の宮殿から見下ろしたときに、見栄えがするように
+- else:
+    # speaker: eg_amal
+    お城のほう、なんです。スルタンが上の宮殿から見下ろしたとき、見栄えがするように
 }
 # speaker: eg_amal_grandmother
-それで、門の名前は言ったのかい
+ほらね。王さまっていうのは、自分の建てた物を、自分の窓から眺めたいのさ
+# speaker: heroine
+# emotion: teasing
+門が、お城に向かって、どうですか、って胸を張ってるみたい
 # speaker: eg_amal
-……まだ。いま言うから、おばあちゃん
+……祖母に、今の言い方、そのまま伝えてもいいですか
+# speaker: eg_amal_grandmother
+もう聞こえたよ。いい言い方だね。父さんより、うまい
 # speaker: narrator
-アマルは携帯を胸の前に持ち直し、門を見上げた。
+門の下へ戻ると、左の壁に深いくぼみがあった。その下の石の面に、丸い唐草の飾りが二つ並んでいる。
+# speaker: narrator
+{heroine_name}が、左と右を見比べて、首をかしげた。
+# speaker: heroine
+# reaction: heroine,surprised,question
+……ねえ、これ。左のは、ちゃんと彫ってあるのに、右のは、線だけ
+# speaker: eg_amal
+え？
+# speaker: narrator
+アマルが顔を寄せた。右の丸い飾りは、模様の線が、石の表に細く引いてあるだけだった。彫り出されてはいない。
+# speaker: eg_amal_grandmother
+何だい。何を見つけたんだい
+# speaker: eg_amal
+おばあちゃん、門に、描いただけの飾りがあるの。……これは、わたしも知らなかった
+
+::: quiz eg_cairo_islamic_unfinished_portal
+difficulty: medium
+question: 門のくぼみに並ぶ、二つの丸い唐草の飾り。左は彫り上がっているのに、右は、石の表に細い線が引いてあるだけです。この線は、何だと考えられているでしょう？
+answer: 親方が石に描いた下絵の線。弟子が後から彫り出すはずだった。
+answer: のちの時代に、誰かが彫りの形をなぞった落書き。
+answer: 雨と風で、彫りがすり減って消えかけた跡。
+correct: 1
+hint: 大きな工事では、模様を描く人と、石を彫る人が、別だった。
+right: 門の飾りは、仕上がらないまま残りました。親方が石に模様の線を描き、後で弟子が彫り出す。その二つ目の手順が来なかったのが右の飾りだ、と考えられています。石彫りの段取りが目で見られる、珍しい例です。描きかけの模様の中には、同じ時代の工芸品にはあっても、マムルーク朝の建物ではほかに見られない、中国風の花の模様もあります。
+wrong: 落書きや、すり減った跡ではありません。親方が石に描いた下絵の線で、後で弟子が彫り出すはずだった、と考えられています。門の飾りは仕上がらないまま残り、石彫りの段取りを今に見せています。
+:::
+
+# background: eg_bg_cairo_islamic_cairo
+{ quiz_correct:
+    # speaker: eg_amal
+    下絵、なんだ。……親方が描いて、弟子が彫るはずだった
+- else:
+    # speaker: eg_amal
+    下絵だったんです。親方が描いて、弟子が彫るはずだった
+}
+# speaker: eg_amal
+スルタンは、このモスクができ上がる前に亡くなっています。工事はしばらく続いて、それから止まった、と習いました
+# speaker: eg_amal_grandmother
+じゃあ、その弟子は、明日彫るつもりで、のみを置いて帰ったんだね。……六百年あまり、明日のまま
+# speaker: heroine
+# emotion: smile
+明日のまま……。そう言われると、ちょっと楽しそう
+# speaker: heroine
+彫られなかったから、親方の線が、そのまま見られるんだ。親方の手書き、みたいなもの？
+# speaker: eg_amal
+親方の手書き。……それも、祖母に言っていいですか
+# speaker: eg_amal_grandmother
+もう聞こえてるよ
+# speaker: eg_amal_grandmother
+父さんはね、中の大きな間は、ペルシアの王さまの宮殿のアーチより大きいんだ、って自慢してたよ
+# speaker: eg_amal
+それは……昔の歴史家も、そう書いています。でも、本当は、ペルシアのほうが大きいそうです
+# speaker: eg_amal_grandmother
+父さんの自慢は、たいてい、ひと回り大きいんだよ
+# speaker: eg_amal
+中庭の四隅の扉の奥は、四つの法学派の学院です。寄進の書きつけでは、それぞれに先生が一人と、学生が百人
+# speaker: eg_amal
+学生の部屋の窓は、大きな中庭には向いていないんです。町の人が祈る中庭から、学生の静けさを守ったのだろう、と
+# speaker: heroine
+# emotion: teasing
+アマルさんの寮より、ちゃんとしてる？
+# speaker: eg_amal
+……わたしの部屋の窓は、隣の家の洗濯物に向いています
+# speaker: eg_amal_grandmother
+それとね。あのモスクはピラミッドの石でできている、と聞いたよ。本当かい
+# speaker: eg_amal
+そういう話は、あるの。でも、どの石がそうなのか、確かめた話は聞いたことがない、って先生は言います
+# speaker: heroine
+# emotion: smile
+じゃあ、ほんとかもしれないまま、見上げていいんだ
+# speaker: eg_amal_grandmother
+そっちの、黙っている人。……あなたは、門の前で、何を見てたんだい
+* [「よそ見してる門を」 # option: watched_gate]
+    # profile: playful
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: teasing
+        それ、わたしの言い方。……使用料、取ろうかな
+    - else:
+        # speaker: heroine
+        # reaction: heroine,smile,music
+        それ、わたしの言い方。……気に入ってくれたんだ
+    }
+* [「描きかけの線を」 # option: watched_lines]
+    # profile: attentive
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: teasing
+        見つけたのは、わたしだからね。そこは、ゆずらない
+    - else:
+        # speaker: heroine
+        # emotion: smile
+        ……ちゃんと見てたんだ。見つけたの、わたしだけど
+    }
+* [「見上げてる横顔を」 # option: watched_her]
+    # profile: bold
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: teasing
+        門を見に来たんでしょ。……門を見て
+    - else:
+        # speaker: heroine
+        # reaction: heroine,shy,blush
+        ……おばあさま、今のは、聞かなかったことにしてください
+        # speaker: eg_amal_grandmother
+        もう聞こえたよ
+    }
+-
+# speaker: eg_amal_grandmother
+ふふ。……さあ、次はアズハルだよ。父さんが頭を剃った門を、まだ見せてもらってない
+# speaker: eg_amal
+今日の話は、一つの約束でしょう
+# speaker: eg_amal_grandmother
+門の話を一つ。……門は、いくつあってもいいだろう
+# speaker: narrator
+アマルは困った顔で、こちらを見た。
+# speaker: eg_amal
+……すみません。アズハルまで、歩いて二十分あまりです。よろしければ
+# speaker: narrator
+旧市街の細い道を抜けると、アズハル・モスクの正面に出た。門の上に、形の違うミナレットが何本か突き出している。
+# speaker: narrator
+いちばん目立つ一本は、てっぺんが二つに分かれて、玉ねぎのような頭が二つ並んでいた。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+頭が、二つ
+# speaker: eg_amal
+十六世紀のはじめに、スルタン・ガウリーが建てた塔です。……さっきのスルタン・ハサンにも、昔、頭が二つの塔があったそうです。倒れて、建て直されて、今はふつうの形ですけど
+# speaker: heroine
+# emotion: surprised
+なくなった形が、こっちの塔に来てるんだ
+# speaker: eg_amal_grandmother
+それで、床屋の門は
+# speaker: eg_amal
+……今、言うから、おばあちゃん
+# speaker: narrator
+アマルは携帯を胸の前に持ち直し、正面の門を見上げた。
 
 ::: quiz eg_cairo_islamic_barbers_gate
 difficulty: easy
@@ -282,191 +388,38 @@ wrong: 門の名は、建てた人の仕事や、礼拝の決まりから来た�
     # speaker: eg_amal
     学生たちが、この門の外で頭を剃ってもらったから、床屋の門なんです
 }
-// 写真は、自分の水色の布の道（eg_album_c274・c275）と借りた灰色の布の道（eg_album_c274b・c275b）で分ける。行の文は同じ。
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: heroine
-    # emotion: happy
-    # photo: eg_album_c274 # photo_caption: 床屋の門
-    # voice: eg_cairo_main_islamic_cairo_battle_006
-    床屋さんの門。学校の門なのに、急に暮らしの匂いがするね
-- else:
-    # speaker: heroine
-    # emotion: happy
-    # photo: eg_album_c274b # photo_caption: 床屋の門
-    # voice: eg_cairo_main_islamic_cairo_battle_006
-    床屋さんの門。学校の門なのに、急に暮らしの匂いがするね
-}
-# speaker: eg_amal
-ほかにも、スープの門というのがあって——
-# speaker: eg_amal_grandmother
-スープの門なら、米のスープだよ。学生にふるまったんだ
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    # photo: eg_album_c275 # photo_caption: 開いたまま止まった口
-    アマルの口が、開いたまま止まった。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c275b # photo_caption: 開いたまま止まった口
-    アマルの口が、開いたまま止まった。
-}
-# speaker: eg_amal
-……おばあちゃん、なんで知ってるの
-# speaker: eg_amal_grandmother
-わたしの父さんが、若いころそこで学んだのさ。床屋の門の外で頭を剃って、スープの門で並んだって。何度も聞いたよ
-# speaker: eg_amal_grandmother
-同じ村の若い衆と、同じ部屋で寝起きしたそうだ。冬は、みんなで一つの毛布だったって
 # speaker: heroine
-# emotion: surprised
-# voice: eg_cairo_main_islamic_cairo_battle_007
-アマルさんの、ひいおじいさんも、ここに……
+# emotion: happy
+床屋さんの門。学校の門なのに、急に暮らしの匂いがするね
+# speaker: eg_amal_grandmother
+父さんも、ここで剃ったんだよ。それから、スープの門で米のスープに並んだって
 # speaker: eg_amal
-初めて聞きました。……十年、一緒に住んでいたのに
+……おばあちゃん、そのスープの話、初めて聞いた。十年、一緒に住んでたのに
 # speaker: eg_amal_grandmother
 聞かれなかったからね
-# speaker: narrator
-アマルは小さく笑って、首を振った。
-// 2026-11-30（4回目の直し）：彼女が自分から祖母に一つ聞く拍を足した（筋は変えない。スープの味は祖母の言い分）。
-// 写真（eg_album_c276）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    {heroine_name}が、アマルの携帯のほうへ、半歩近づいた。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c276 # photo_caption: 半歩、携帯のほうへ
-    {heroine_name}が、アマルの携帯のほうへ、半歩近づいた。
-}
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_main_islamic_cairo_battle_012
-あの……わたしからも、おばあさまに一つ聞いていいですか
-# speaker: narrator
-アマルが目を丸くして、それから、携帯をこちらへ向けてくれた。
-# speaker: heroine
-# voice: eg_cairo_main_islamic_cairo_battle_013
-ひいおじいさんは、スープの門のスープ、おいしかったって言ってましたか
+あの……わたしからも、一つ聞いていいですか。そのスープ、おいしかったって言ってましたか
 # speaker: eg_amal_grandmother
-……まずかった、ってさ。米がやわらかすぎて。でも、毎朝、並んだって
+まずかった、ってさ。米がやわらかすぎて。でも、毎朝、並んだって。……並ぶと、同じ村の顔がいたからだよ
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_main_islamic_cairo_battle_014
-毎朝……。まずいのに
-# speaker: eg_amal_grandmother
-並ぶと、同じ村の顔がいたからだよ。……そんなこと、孫には聞かれなかったね
+まずいのに、毎朝。……分かる気がします
 # speaker: narrator
-# photo: eg_album_c277 # photo_caption: 少しだけ悔しそうな顔
-アマルが、携帯を胸の前で持ち直した。少しだけ、悔しそうな顔だった。
+アマルが、携帯を胸の前で持ち直した。少しだけ、悔しそうな顔だった。それから、門の奥をのぞいた。
+# speaker: eg_amal
+中の祈りの間の柱は、一本一本、太さも色も違うんです。ファラオの時代、ローマの時代、コプトの時代の建物から運んできた柱で、高さの違いは、台の厚さで合わせてあって——
 # speaker: eg_amal_grandmother
-あなたたち、スルタン・ハサンのモスクは見てきたのかい
+その話、今、聞きたいね
+# speaker: eg_amal
+だめ。それは、明日の分
+# speaker: eg_amal_grandmother
+一本だけ。前借りで
+# speaker: eg_amal
+前借りは、なし。……おばあちゃん、一日一つって言ったの、おばあちゃんでしょう
 # speaker: heroine
-# voice: eg_cairo_main_islamic_cairo_battle_008
-はい、さっき。大きな丸屋根の下に、棺がありました
-# speaker: eg_amal_grandmother
-あの棺だね。……あれに眠っているのは、スルタン本人かい
-
-::: quiz eg_cairo_islamic_empty_tomb
-difficulty: medium
-question: スルタン・ハサンのモスクの大きなドームの下に、棺があります。「スルタンご本人が、ここで眠っているのかい？」と、祖母が電話で尋ねます。答えはどれでしょう？
-answer: いいえ。遺体は見つからなかった。ここに眠るのは、幼い二人の息子。
-answer: はい。モスクが完成したその日に、ここに葬られた。
-answer: いいえ。メッカに葬られることを望んだので、棺は空っぽだ。
-correct: 1
-hint: スルタン・ハサンは、モスクが出来上がる前に、思いがけない最期を迎えた。
-right: スルタン・ハサンは、モスクの完成前に自分の軍の司令官に殺され、遺体は見つかりませんでした。霊廟に眠るのは、彼の幼い二人の息子です。自分のために造らせた墓は、主を待ったままです。
-wrong: 棺の主はスルタン本人ではありません。スルタン・ハサンは殺されて遺体が見つからず、ここに葬られませんでした。霊廟に眠るのは、幼い二人の息子です。
-:::
-
-# background: eg_bg_cairo_islamic_cairo
-{ quiz_correct:
-    # speaker: eg_amal
-    ……はい。スルタンは殺されて、見つからなかった。眠っているのは、幼い息子さんが二人
-- else:
-    # speaker: eg_amal
-    スルタン本人ではないんです。殺されて、見つからなかった。眠っているのは、幼い息子さんが二人
-}
-# speaker: eg_amal
-主のいない墓なんだって、おばあちゃん
-// 写真（eg_album_c278）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    スピーカーの向こうが、しばらく静かになった。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c278 # photo_caption: 待っている墓
-    スピーカーの向こうが、しばらく静かになった。
-}
-# speaker: eg_amal_grandmother
-……待っている墓だね
-# speaker: eg_amal_grandmother
-昔、あのモスクはピラミッドの石でできている、と聞いたよ。本当かい
-# speaker: eg_amal
-それは……分からないの
-# speaker: eg_amal
-そう書いた本は、まだ見たことがない、って先生は言います
-# speaker: heroine
-# emotion: smile
-# voice: eg_cairo_main_islamic_cairo_battle_015
-じゃあ、ほんとかもしれないまま、見上げていいんだ
-# speaker: eg_amal
-# term: eg_term_minaret
-スルタン・ハサンのモスクは、ミナレットが四本の計画だったそうです。でも、今は二本しかありません
-
-::: quiz eg_cairo_islamic_two_minarets
-difficulty: medium
-question: 「最初の計画では、ミナレットは4本でした」と学生は言います。「でも、2本しかありません」。建てる人たちは、なぜやめたのでしょう？
-answer: スルタンが、空を背に2本の方が美しく見えると決めた。
-answer: 1361年に1本が倒れ、子どもを含む約300人が亡くなった。
-answer: 新しい法で、カイロのどのモスクも2本より多くは持てなくなった。
-correct: 2
-hint: 工事の途中で、取り返しのつかない出来事があった。
-right: 1361年、工事中のミナレットの1本が倒れ、下にあった子どもの学校の子らを含む約300人が亡くなりました。その後、残りのミナレットは造られませんでした。いま残る2本のうち南の1本は、マムルーク朝の建築でいちばん高いミナレットです。
-wrong: 好みや決まりで2本にしたのではありません。1361年にミナレットの1本が倒れ、子どもを含む約300人が亡くなり、残りは造られませんでした。
-:::
-
-# background: eg_bg_cairo_islamic_cairo
-{ quiz_correct:
-    # speaker: eg_amal
-    ……はい。下の学校の、子どもたちも
-- else:
-    # speaker: eg_amal
-    倒れたんです。1361年に。下の学校の子どもたちを含めて、三百人ほどが亡くなりました
-}
-# speaker: narrator
-アマルは、それ以上言わなかった。電話の向こうも、何も言わなかった。
-// 写真（eg_album_c279）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    {heroine_name}も、両手を重ねたまま、黙っていた。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c279 # photo_caption: 両手を重ねて、黙る
-    {heroine_name}も、両手を重ねたまま、黙っていた。
-}
-# speaker: eg_amal_grandmother
-……今日は、よく話したね
-# speaker: narrator
-それだけだった。アマルは携帯を口もとへ寄せた。声が、またやわらかくなる。
-# speaker: eg_amal
-……うん。おばあちゃん、あのね。カイロは——
-# speaker: narrator
-言いかけて、アマルは口をつぐんだ。
-# speaker: eg_amal_grandmother
-分かってるよ。また明日、かけておいで
-// 写真（eg_album_c280）は借りた灰色の布の絵なので、借りた道だけに付ける。行の文は両方同じ。
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    電話が切れた。アマルはしばらく、暗くなった画面を見ていた。
-- else:
-    # speaker: narrator
-    # photo: eg_album_c280 # photo_caption: 暗くなった画面
-    電話が切れた。アマルはしばらく、暗くなった画面を見ていた。
-}
-# speaker: eg_amal
-祖母に、カイロを教えているつもりでした。……教わっていたのは、わたしのほうでした
-# speaker: heroine
-# voice: eg_cairo_main_islamic_cairo_battle_010
-明日は、何の話をするんですか
-# speaker: eg_amal
-まだ決めていません。……床屋の門の外に、今も床屋があるのか、見てこようかな
+# reaction: heroine,smile,music
+ふふっ……
 {
 - quiz_score == 3:
     # speaker: eg_amal
@@ -478,29 +431,25 @@ wrong: 好みや決まりで2本にしたのではありません。1361年に�
     # speaker: eg_amal
     大丈夫です。わたしも、入学したころは、門の名前ひとつ知りませんでした
 }
-// 写真は、自分の水色の布の道（eg_album_c281）と借りた灰色の布の道（eg_album_c281b）で分ける。行の文は同じ。
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: narrator
-    # leave: enemy
-    # photo: eg_album_c281 # photo_caption: 背中で揺れるリュック
-    アマルは深く頭を下げて、門の中へ入っていった。リュックが、背中で小さく揺れた。
-- else:
-    # speaker: narrator
-    # leave: enemy
-    # photo: eg_album_c281b # photo_caption: 背中で揺れるリュック
-    アマルは深く頭を下げて、門の中へ入っていった。リュックが、背中で小さく揺れた。
-}
+# speaker: eg_amal_grandmother
+じゃあ、明日。……早めに、かけておいで。柱が待ってるから
+# speaker: narrator
+電話が切れた。アマルは画面を見て、小さく笑った。
+# speaker: eg_amal
+明日は、何時にかかってくるか分かりません。……たぶん、わたしより先に
+# speaker: narrator
+# leave: enemy
+アマルは深く頭を下げて、門の中へ入っていった。柱を見に行くのだろう。リュックが、背中で小さく揺れた。
 # speaker: heroine
-# emotion: smile
-# voice: eg_cairo_main_islamic_cairo_battle_011
-おばあさまの「分かってるよ」、すごく短かったね。……でも、たぶん全部入ってた
+# emotion: teasing
+今夜のうちに、下見しておくんだね。……明日の話、おばあさまより先に知っておかないと
 -> observe ->
 -> END
 
 // ───── 【差しこみ・訪問の後】ピラミッドの白い石（SCENE_PLAN 7章。読み1の後、ギザのフィナーレの前だけ。2026-12-07）。
 // 問いの入口だけを置く。白い化粧石がどこへ行ったか（main I6・G5）は、ギザのフィナーレのサイードの問題の種明かしなので、ここでは答えない。
 // 1356年・スルタン・ハサンの名・「運ばれたと伝えられる」も、ここでは言わない。
-// 同じ訪問のクイズで、アマルの祖母が「あのモスクはピラミッドの石でできている、と聞いた」と言い、アマルは「そう書いた本は見たことがない」とだけ返す。ここはそれを受けて始める。
+// 同じ訪問のクイズで、アマルの祖母が「あのモスクはピラミッドの石でできている、と聞いた」と言い、アマルは「確かめた話は聞いたことがない、って先生は言います」とだけ返す（2026-12-14に書き直した本筋）。ここはそれを受けて始める。
 // 宝は、なくなったのではなく、形を変えて町のどこかにあるのかもしれない、という予告（推理クイズC の「金は窯になった」の種）。
 // 事実：ピラミッドは、もとは白くなめらかな化粧石に覆われていた。出典は scenes/catalog.json（Wikipedia「Great Pyramid of Giza」）。
 === eg_cairo_islamic_casing ===
