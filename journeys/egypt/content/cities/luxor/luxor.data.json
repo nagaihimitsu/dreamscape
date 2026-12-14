@@ -3516,8 +3516,8 @@
       {
         "id": "eg_luxor_main_karnak_battle",
         "placeId": "luxor_karnak",
-        "titleJa": "ルクソール一の案内人",
-        "activityMinutes": 120,
+        "titleJa": "自称、ルクソール一",
+        "activityMinutes": 150,
         "admissionCost": 1200
       },
       {
@@ -5037,52 +5037,6 @@
         "claimJa": "ルクソール神殿はカルナックの南約3km。オペト祭では、アメン・ムト・コンスの神像がカルナックから行列で運ばれ、ルクソール神殿のアメンエムオペトを訪ねた。"
       }
     ],
-    "eg_luxor_karnak_scarab_walk": [
-      {
-        "publisher": "exploreluxor.org",
-        "title": "The Sacred Lake of Karnak",
-        "url": "https://exploreluxor.org/the-sacred-lake-of-karnak",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "像のまわりを願いごとをしながら7回歩く習わしは新しい（\"The tradition of walking around it seven times while making a wish is modern.\"）。今もよく見られる。観光案内のサイトで、公的な資料ではない。"
-      },
-      {
-        "publisher": "UC Santa Cruz, Digital Karnak",
-        "title": "Scarab of Amenhotep III",
-        "url": "https://digitalkarnak.ucsc.edu/Scarab-of-Amenhotep-III",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "台座の浮彫は、ひざまずいたアメンヘテプ3世が、低い玉座に座るケプリ神に捧げ物をする場面。もとは西岸のアメンヘテプ3世の葬祭殿にあり、のちに（おそらくタハルカ、前690〜664年）聖なる池の北西の角の近くへ移された。"
-      }
-    ],
-    "eg_luxor_karnak_hatshepsut_obelisk": [
-      {
-        "publisher": "UC Santa Cruz, Digital Karnak",
-        "title": "Obelisks of Wadjet Hall",
-        "url": "https://digitalkarnak.ucsc.edu/?p=3882",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "トトメス3世が広間の中に新しい門を立て、オベリスクの足もとを門の石の柱の中に包んだ。見えている部分に、女王の文の横へ新しい文を足した。南のオベリスクは倒れ、その上の部分は聖なる池の近くに展示されている。"
-      },
-      {
-        "publisher": "UC Santa Cruz, Digital Karnak",
-        "title": "Obelisks of Wadjet Hall",
-        "url": "https://digitalkarnak.ucsc.edu/?p=3882",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "ワジェトの広間の年代の新しい分析は、女王自身がオベリスクを囲ったかもしれないという仮説を出している（誰が・なぜ囲ったかは説が分かれる）。"
-      }
-    ],
-    "eg_luxor_karnak_cachette": [
-      {
-        "publisher": "Institut français d'archéologie orientale (IFAO)",
-        "title": "Cachette de Karnak — introduction",
-        "url": "https://www.ifao.egnet.net/bases/cachette/about",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ルグランが1903年に第7塔門の前の中庭の北西の部分で見つけた。石の像700体超、青銅1万7千などが出た。作業は1907年まで。像の多くはカイロの博物館へ。像は新王国からプトレマイオス朝の終わりまでのもので神官を表す。出土品の一覧を含む発掘日誌は見つかっていない。"
-      }
-    ],
     "eg_luxor_valley_of_kings_scorpion_sting": [
       {
         "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
@@ -5375,6 +5329,112 @@
         "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
         "claimJa": "玄室の脇の小部屋 Je に『天の牝牛の書』が書かれている。"
+      }
+    ],
+    "eg_luxor_karnak_pinedjem_colossus": [
+      {
+        "publisher": "UC Santa Cruz, Digital Karnak",
+        "title": "Colossal Statue of Ramesses II and Daughter",
+        "url": "https://digitalkarnak.ucsc.edu/colossal-statue-of-ramesses-ii-and-daughter/",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "第2塔門の前の、ラムセス2世と娘ベントアナトの巨像。王は腕を組み、杖と殻竿を持つ。娘が小さいのは、背丈ではなく王と王女の身分の差を表す。像は第21王朝の大神官パネジェムと、ラムセス6世に、名前を彫りこまれた（ページは「パネジェム、のちにラムセス6世」と書くが、ラムセス6世のほうが時代は前なので、場面では順を言わない）。"
+      },
+      {
+        "publisher": "Peter J. Brand（UCLA Encyclopedia of Egyptology、2010）",
+        "title": "Usurpation of Monuments",
+        "url": "https://journalpub.escholarship.org/nelc_uee/article/3996/galley/2572/download",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "第2塔門のホルエムヘブの浮き彫りは、ラムセス1世の短い治世に彫り直され、さらにラムセス2世がもう一度彫り直した。ラムセス2世は、祖先の王たちの像や浮き彫りを多く自分の名前に彫り直した（像は数十、たぶん数百）。"
+      }
+    ],
+    "eg_luxor_karnak_papyrus_thicket": [
+      {
+        "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+        "title": "About the Architecture",
+        "url": "https://www.memphis.edu/hypostyle/about-architecture/",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "134本の柱。まん中の通りの12本は高さ約20mで、花の開いたパピルスの柱頭。まわりの122本は約14mで、つぼみの柱頭。高い所の石の格子の窓から光が入った。天井の石はほとんど落ちて、今は日が差しこむが、昔は昼でも薄暗かった。"
+      },
+      {
+        "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+        "title": "A Model of the Universe",
+        "url": "https://www.memphis.edu/hypostyle/meaning_function/model-universe.php",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "神殿は世界の始まりの姿を写したもので、奥の至聖所は原初の丘。奥へ進むほど床は高く、天井は低く、暗くなる。列柱室は、原初の丘のふちの沼に茂るパピルスの林を写したもの。"
+      }
+    ],
+    "eg_luxor_karnak_gold_flesh": [
+      {
+        "publisher": "National Gallery of Art",
+        "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002）",
+        "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "「Gold was even called \"the flesh of the gods\"」（金は神々の肉とさえ呼ばれた）。"
+      },
+      {
+        "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+        "title": "Sacred Barks and Divine Rest Stations",
+        "url": "https://www.memphis.edu/hypostyle/meaning_function/sacred-barks.php",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "祭りの行列で、神官は金と宝石で飾った神像を、舟の形の持ち運べる厨子（聖なる舟）に乗せて運んだ。舟は金の箔で覆われ、ラピスラズリ・トルコ石・紅玉髄がはめこまれた。舳先と艫の頭で持ち主が分かり、アメンは羊、ムトは二重冠の女性、コンスは月をのせたハヤブサ。"
+      },
+      {
+        "publisher": "The Metropolitan Museum of Art",
+        "title": "Statuette of Amun（26.7.1412）",
+        "url": "https://www.metmuseum.org/art/collection/search/544874",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "金のアメンの小像。第22王朝、紀元前945〜721年ごろ。高さ17.5cm、重さ0.9kg。"
+      }
+    ],
+    "eg_luxor_karnak_electrum_heqat": [
+      {
+        "publisher": "J. H. Breasted（Internet Archive）",
+        "title": "Ancient Records of Egypt, Vol. II（1906）§§304–321「The Karnak Obelisks」",
+        "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "カルナックの立っているオベリスクの台座の文（ブレステッドの英訳）。「I gave for them of the finest electrum, which I had measured by the heket like sacks (of grain)」。注に、ヘケトは穀物の升（5リットル足らず）で、家臣トゥティも金銀を升で量った記録を残すとある。ほかに「in order that my name may abide, enduring in this temple forever and ever」「they are of one block of enduring granite without seam or joining」「Their rays flood the Two Lands when the sun rises between them」「beware (lest) ye say, 'I know not, I know not why this was made'」。"
+      },
+      {
+        "publisher": "UC Santa Cruz, Digital Karnak",
+        "title": "Obelisks of Wadjet Hall",
+        "url": "https://digitalkarnak.ucsc.edu/obelisks-of-wadjet-hall/",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "北のオベリスクは高さ30mで、今も立つ。トトメス3世が広間に新しい門を建て、オベリスクの足もとを門の石の柱で包み、見えている部分に新しい文を足した。新しい分析には、女王自身が囲ったかもしれないという仮説がある。"
+      }
+    ],
+    "eg_luxor_karnak_sun_disk": [
+      {
+        "publisher": "Peter J. Brand（UCLA Encyclopedia of Egyptology、2010）",
+        "title": "Usurpation of Monuments",
+        "url": "https://journalpub.escholarship.org/nelc_uee/article/3996/galley/2572/download",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "図1・図2：フィリッポス・アリダイオスの舟の祠の南の、ハトシェプストの礼拝の部屋。女王の名前と姿は消されて彫り直され、トトメス3世が父トトメス2世の名前にした。「The sun disk from Hatshepsut's prenomen was never erased. Faint traces of the excised glyphs, including the name of Amun at top of left cartouche and the Maat figure in right cartouche, are still visible.」女王の名前は、トトメス1世・2世（まれに3世）の名前に彫り直されることが多かった。消しはじめたのは、トトメス3世が一人で治めるようになって20年ほど後（Dorman 1988、Van Siclen）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Thutmose II",
+        "url": "https://en.wikipedia.org/wiki/Thutmose_II",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "トトメス2世の即位名はアア・ケペル・エン・ラー（Aakheperenre）。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Hatshepsut",
+        "url": "https://en.wikipedia.org/wiki/Hatshepsut",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ハトシェプストの即位名はマアト・カー・ラー（Maatkare）。"
       }
     ]
   },
@@ -5824,6 +5884,75 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "墓は、谷と王妃の谷のあいだの小さな谷にあるデイル・エル＝メディーナの村の職人が造り、テーベの丘を越えて通った。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_main_karnak_battle",
+          "sources": [
+            {
+              "publisher": "UC Santa Cruz, Digital Karnak",
+              "title": "1st Pylon",
+              "url": "https://digitalkarnak.ucsc.edu/1st-pylon/",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "第1塔門は仕上がっていない。中庭の側に日干しれんがの坂の跡が残る。"
+            },
+            {
+              "publisher": "UC Santa Cruz, Digital Karnak",
+              "title": "Taharqo Kiosk",
+              "url": "https://digitalkarnak.ucsc.edu/taharqo-kiosk/",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "第1中庭の、開いたパピルスの柱が5本ずつ2列（高さ21m）。今、立っているのは1本。"
+            },
+            {
+              "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+              "title": "The Name of the Hypostyle Hall",
+              "url": "https://www.memphis.edu/hypostyle/meaning_function/name.php",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "セティ1世は大列柱室を「アメンの家で役に立つ、アメンに愛されたセティ」と名づけた。"
+            },
+            {
+              "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+              "title": "Sacred Barks and Divine Rest Stations",
+              "url": "https://www.memphis.edu/hypostyle/meaning_function/sacred-barks.php",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "セティ1世は、大列柱室を、祭りのときのアメンの舟の「休み所」と梁の文に書いた（家を出る前の一休み）。アメンの舟は羊、ムトは女性、コンスはハヤブサの頭。"
+            },
+            {
+              "publisher": "Peter J. Brand（UCLA Encyclopedia of Egyptology、2010）",
+              "title": "Usurpation of Monuments",
+              "url": "https://journalpub.escholarship.org/nelc_uee/article/3996/galley/2572/download",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "ラムセス2世は治世のはじめ、セティ1世が仕上げた大列柱室の南の浮き彫りを自分の名前に彫り直した（自分が仕上げた所をそろえるためかもしれない）。治世21年より後に、まん中の通りと北の一部のセティの浮き彫りも彫り直した。祖先の記憶を消すためではない。"
+            },
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）§§304–321「The Karnak Obelisks」",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "オベリスクの台座の文「わたしの名が、この神殿に、いつまでも残るように」と、どちらのオベリスクも一つの石でつなぎ目がないこと。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Khepri",
+              "url": "https://en.wikipedia.org/wiki/Khepri",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ケプリは朝の太陽の神。ケペル（ḫpr）はスカラベと、「生じる」「生まれる」という動詞を表す言葉。スカラベはふんの玉に卵を産み、玉から子が出てくるので、何もない所から生まれると考えられ、毎朝生まれ直す太陽と結びついた。"
+            },
+            {
+              "publisher": "exploreluxor.org",
+              "title": "The Sacred Lake of Karnak",
+              "url": "https://exploreluxor.org/the-sacred-lake-of-karnak",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "聖なる池のそばのスカラベの像のまわりを、人々が歩いてまわる（7回まわって願う習わしは新しい）。"
             }
           ]
         }
@@ -6328,6 +6457,90 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "シャンポリオンは1828〜29年の調査で、2.26×1.05 m の壁の一枚を切り取った。ほかはロッセリーニやレプシウスが持ち出し、ルーヴル、フィレンツェ、ベルリンにある。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_karnak_capitals",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Félix Teynard, Karnak (Thèbes), Palais - Salle Hypostyle - Colonnade Centrale - Chapiteaux（1976.607.55）",
+              "url": "https://www.metmuseum.org/art/collection/search/261855",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "フェリックス・トゥナールの写真（1851〜52年撮影、1853〜54年刷り）。大列柱室のまん中の柱の柱頭。"
+            },
+            {
+              "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+              "title": "About the Architecture",
+              "url": "https://www.memphis.edu/hypostyle/about-architecture/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "まん中の通りの12本は高さ約20mで、花の開いたパピルスの柱頭。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_karnak_window",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Félix Teynard, Karnak (Thèbes), Palais - Salle Hypostyle - Fenêtre et Chapiteaux des Galleries Latérales（1976.607.56）",
+              "url": "https://www.metmuseum.org/art/collection/search/261856",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "フェリックス・トゥナールの写真（1851〜52年撮影、1853〜54年刷り）。大列柱室の窓と、横の列の柱頭。"
+            },
+            {
+              "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+              "title": "About the Architecture",
+              "url": "https://www.memphis.edu/hypostyle/about-architecture/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "まわりの122本は約14mで、つぼみの柱頭。高い所の巨大な石の格子の窓から光が入り、天井があったころは、ほかの明かりはほとんどなかった。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_karnak_gold_amun",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Statuette of Amun（26.7.1412）",
+              "url": "https://www.metmuseum.org/art/collection/search/544874",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "金のアメンの小像。第三中間期・第22王朝、紀元前945〜721年ごろ。高さ17.5cm、幅4.7cm、奥行5.8cm、重さ0.9kg。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality: Treasures of Ancient Egypt\"（2002）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "金は「神々の肉」と呼ばれた。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_karnak_ram_head",
+          "sources": [
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Ram head made for attachment to a barque（45.2.9）",
+              "url": "https://www.metmuseum.org/art/collection/search/545960",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "舟（聖なる舟）に取りつけるために作られた羊の頭。鉛を含む青銅、貴金属の箔、目の縁に銅合金の象眼。第三中間期（第21〜25王朝）、紀元前1080〜664年ごろ。高さ15.8cm。"
+            },
+            {
+              "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+              "title": "Sacred Barks and Divine Rest Stations",
+              "url": "https://www.memphis.edu/hypostyle/meaning_function/sacred-barks.php",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "アメンの舟の舳先と艫には羊の頭が付いた。羊はアメンの聖なる動物。"
             }
           ]
         }

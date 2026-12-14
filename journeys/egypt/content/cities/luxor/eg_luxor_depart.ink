@@ -192,7 +192,7 @@ INCLUDE modules.ink
 // 【出発】ルクソールのクリアの後の、最初の北行き（一度だけ）。乗る前のホームの切符の窓口。
 // 南行きのホームで「寝台の値段は、眠る値段だ」と寝台代を惜しんだラシードが、神殿から宿まで歩いて足をくじき（ルクソールのエピローグでハーゼムが話す）、
 // はじめて寝台を買う。頑固者の最初の譲歩（設計 6章）。値段に一ポンドも上乗せしない人が、窓口で値段を聞かずに払う。
-// カルナックで八回まわった（flag eg_luxor_scarab_eight）なら、その話を一言。選択肢の3つは、どれも正解にしない。
+// 選択肢の3つは、どれも正解にしない。
 === eg_luxor_depart_rashid ===
 # scene
 # at: depart luxor
@@ -230,19 +230,6 @@ INCLUDE modules.ink
 # emotion: teasing
 # voice: eg_luxor_depart_rashid_002
 ……足の分、ですね
-{ cond("flag eg_luxor_scarab_eight"):
-    # speaker: eg_rashid
-    カルナックの池で、スカラベを八回まわった客がいる、と、あの若いのが宿じゅうに言いふらしておった
-    # speaker: eg_rashid
-    七回で願いが叶う。……では、八回目は、何の分だ
-    # speaker: heroine
-    # reaction: heroine,shy,sweat
-    # photo: eg_album_l183 # photo_caption: 八回目は、おまけ
-    # voice: eg_luxor_depart_rashid_003
-    ……お、おまけです
-    # speaker: eg_rashid
-    おまけ。わたしの商売では、いちばん高くつく言葉だ
-}
 # speaker: eg_rashid
 わたしの手帳は、二枚足りなくなった。船長の舟の竜骨に、破って貸した頁だ。値段の書き留めの頁だったが
 # speaker: eg_rashid
