@@ -22062,14 +22062,30 @@
         "claimJa": "ファラオの墓に呪いの文が刻まれていたというのは誤解だとする記述（原文「Despite popular misconceptions, no curse was found inscribed in the Pharaoh's tomb.」）。"
       }
     ],
-    "eg_cairo_egyptian_museum_eight_of_58": [
+    "eg_cairo_egyptian_museum_medjed_unseen": [
+      {
+        "publisher": "Mykola Tarasenko（MDPI『Arts』14巻87号、2025年、CC BY 4.0）",
+        "title": "Visuality of the Invisible: The Image of Medjed in Sources of the 21st Dynasty",
+        "url": "https://ora.ox.ac.uk/objects/uuid:ed73a01f-1eff-48d3-a4ff-4359409ba304/files/r8c97ks313",
+        "checkedAt": "2026-12-13",
+        "claimType": "documented_fact",
+        "claimJa": "死者の書17章（ネブセニのパピルス、大英博物館 EA 9900 からの英訳）は、メジェドを「目で射るが、その姿は見えない。口の炎で天をめぐり、ナイルの増水を告げるが、その姿は見えない」と書く。布をかぶる・口がないとは書いていない。メジェドの姿が描かれた物はパピルス9本と棺1つで、エジプト考古学博物館にそのうち3本（JE 95637・JE 95658・S.R. VII 10222）。"
+      },
+      {
+        "publisher": "Mykola Tarasenko（MDPI『Arts』14巻87号、2025年、CC BY 4.0）",
+        "title": "Visuality of the Invisible: The Image of Medjed in Sources of the 21st Dynasty",
+        "url": "https://ora.ox.ac.uk/objects/uuid:ed73a01f-1eff-48d3-a4ff-4359409ba304/files/r8c97ks313",
+        "checkedAt": "2026-12-13",
+        "claimType": "interpretation",
+        "claimJa": "円すいの体に人の脚、目はあるが本当の頭はないメジェドの姿を、「見えない」存在を描こうとした工夫と読む。"
+      },
       {
         "publisher": "Wikipedia",
-        "title": "Curse of the pharaohs",
-        "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-        "checkedAt": "2026-11-29",
+        "title": "Medjed",
+        "url": "https://en.wikipedia.org/wiki/Medjed",
+        "checkedAt": "2026-12-13",
         "claimType": "documented_fact",
-        "claimJa": "墓と石棺を開けた場にいた58人のうち、12年以内に死んだのは8人だけ。ほかは皆生きていた。カーターは1939年に64歳で死去。カーナーヴォン卿の娘イヴリンは1980年まで生きた。"
+        "claimJa": "死者の書17章の Faulkner の英訳：「who shoots with his eyes, yet is unseen. The sky is encircled with the fiery blast of his mouth and Hāpi makes report, yet he is unseen」。"
       }
     ],
     "eg_cairo_ramses_station_square_name": [
@@ -24554,6 +24570,164 @@
               "checkedAt": "2026-12-07",
               "claimType": "hypothesis",
               "claimJa": "上り1の腹の書き付けは架空。"
+            }
+          ]
+        }
+      ]
+    },
+    "gallery/exhibits.json": {
+      "schemaVersion": 1,
+      "exhibits": [
+        {
+          "id": "eg_exhibit_cairo_museum_central_hall",
+          "sources": [
+            {
+              "publisher": "Museo Egizio Photo Archive（トリノ・エジプト博物館）",
+              "title": "Cairo / Egyptian Museum, Cairo / Antiquities（Album3_003）",
+              "url": "https://archiviofotografico.museoegizio.it/en/archive/cairo/egyptian-museum-cairo/antiquities/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "Album3_003 の説明「Photograph showing a view of the central hall in the Egyptian Museum in Cairo, opened in 1902 in Tahrir Square」。絵葉書（Cartes postales）、CC0。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_museum_narmer",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Narmer Palette",
+              "url": "https://en.wikipedia.org/wiki/Narmer_Palette",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "宮殿の正面の形の枠（セレク）の中に、ナマズ（nꜥr）とノミ（mr）で王の名を書く。ヒエラコンポリスで見つかった。資料番号 JE 32169（CG 14716）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Cartouche",
+              "url": "https://en.wikipedia.org/wiki/Cartouche",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "王の名を囲む楕円の輪（カルトゥーシュ）が広く使われるのはスネフェルの時代からで、前身はセレク。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "エジプト考古学博物館の秘宝を紹介する動画（動画ID en3DtTDqZnA。調べは字幕の要約による）",
+              "url": "https://www.youtube.com/watch?v=en3DtTDqZnA",
+              "checkedAt": "2026-12-13",
+              "claimType": "interpretation",
+              "claimJa": "王がはだしで、後ろにサンダルを持つ従者がいるのは、戦場ではなく神殿・聖域での儀式の場面と読める。パレットは1階の時代別の展示の始めにある（撮影の時点）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_museum_khafre",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Khafre Enthroned",
+              "url": "https://en.wikipedia.org/wiki/Khafre_Enthroned",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "エジプト考古学博物館の、カフラー王のカァの像。硬い石（anorthosite gneiss）。大スフィンクスの近くの河岸神殿のために彫られた。玉座はライオンの体、脚のあいだにロータスとパピルス。ハヤブサのホルスが翼で王の頭の後ろを守り、正面からは見えない。"
+            },
+            {
+              "publisher": "Museo Egizio Photo Archive（トリノ・エジプト博物館）",
+              "title": "Cairo / Egyptian Museum, Cairo / Antiquities（Album3_077）",
+              "url": "https://archiviofotografico.museoegizio.it/en/archive/cairo/egyptian-museum-cairo/antiquities/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "Album3_077 の説明「Statue of Pharaoh Khafra, ruler of the 4th dynasty (Cairo JE 10062)」。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "エジプト考古学博物館の秘宝を紹介する動画（動画ID en3DtTDqZnA。調べは字幕の要約による）",
+              "url": "https://www.youtube.com/watch?v=en3DtTDqZnA",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "カフラー王の座像を見つけたのはマリエット。河岸神殿の床の中から出た。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_museum_khufu",
+          "sources": [
+            {
+              "publisher": "W. M. Flinders Petrie（Egypt Exploration Fund）",
+              "title": "Abydos Part II（1903年）46節・図版 XIII（Internet Archive）",
+              "url": "https://archive.org/details/abydos24petr",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "クフ王の象牙の小像は、この王の像として初めて見つかった物。玉座の前にホルス名があり、誰の像か疑いがない。頭は掘るときの事故で折れて土の中に消え、3週間ふるい続けてやっと見つかった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Khufu",
+              "url": "https://en.wikipedia.org/wiki/Khufu",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ほぼ完全に残るクフ王の立体の像は、この象牙の小像だけ。膝の左にホルス名メジェドゥ。1903年にペトリーがアビドスのコム・エル＝スルタンで見つけ、ほかの仕事を止めて頭を探させ、3週間後に見つかった。32室、JE 36143。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Khufu",
+              "url": "https://en.wikipedia.org/wiki/Khufu",
+              "checkedAt": "2026-12-14",
+              "claimType": "hypothesis",
+              "claimJa": "多くのエジプト学者は同じ時代の物と見るが、ハワスらは第26王朝に作られた写しと見る。"
+            },
+            {
+              "publisher": "Mykola Tarasenko（MDPI『Arts』14巻87号、2025年、CC BY 4.0）",
+              "title": "Visuality of the Invisible: The Image of Medjed in Sources of the 21st Dynasty",
+              "url": "https://ora.ox.ac.uk/objects/uuid:ed73a01f-1eff-48d3-a4ff-4359409ba304/files/r8c97ks313",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "神メジェドの名 Mḏd は動詞 mdd から来た。クフ王のホルス名 Mḏd.w も同じ字で書く（調べ kawae-checks.md の K14・4-6）。古代の人が二つを結びつけていたかは分からない。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "エジプト考古学博物館の秘宝を紹介する動画（動画ID en3DtTDqZnA。調べは字幕の要約による）",
+              "url": "https://www.youtube.com/watch?v=en3DtTDqZnA",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "クフ王の象牙の小像は高さ7cmほど（話した人の目分量。別の動画の字幕では7.5cm）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_museum_medjed",
+          "sources": [
+            {
+              "publisher": "Mykola Tarasenko（MDPI『Arts』14巻87号、2025年、CC BY 4.0）",
+              "title": "Visuality of the Invisible: The Image of Medjed in Sources of the 21st Dynasty",
+              "url": "https://ora.ox.ac.uk/objects/uuid:ed73a01f-1eff-48d3-a4ff-4359409ba304/files/r8c97ks313",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "カイロの3本（JE 95637・JE 95658・S.R. VII 10222）は色付きで、メジェドはナイフを持つ3体の悪霊の最後の1体。JE 95658（アンクエフエンコンス）では148章の挿絵で、死者のバーが供物の台の前にいて、後ろに6柱が並ぶ（最初の3柱は17章の場面 XIII の神々）。メジェドの描かれた物はパピルス9本と棺1つ、色付きは4本。第21王朝のテーベの物。"
+            },
+            {
+              "publisher": "Mykola Tarasenko（MDPI『Arts』14巻87号、2025年、CC BY 4.0）",
+              "title": "Visuality of the Invisible: The Image of Medjed in Sources of the 21st Dynasty",
+              "url": "https://ora.ox.ac.uk/objects/uuid:ed73a01f-1eff-48d3-a4ff-4359409ba304/files/r8c97ks313",
+              "checkedAt": "2026-12-13",
+              "claimType": "interpretation",
+              "claimJa": "円すいの体に人の脚、目はあるが本当の頭はないメジェドの姿を、「見えない」存在を描こうとした工夫と読む。"
+            },
+            {
+              "publisher": "ushabtis.com（個人の記録サイト）",
+              "title": "Papyrus Ankhefenkhonsu",
+              "url": "https://www.ushabtis.com/papyrus-ankhefenkhonsu/",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "アンクエフエンコンスの称号に「アメン・ラーの神の父」。長さ159cm、高さ23cm。2021年の写真で29室。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Medjed",
+              "url": "https://en.wikipedia.org/wiki/Medjed",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "2012年、森美術館（東京）と福岡市美術館の大英博物館の古代エジプト展で、グリーンフィールド・パピルスのメジェドが話題になり、日本でミームになった。"
             }
           ]
         }

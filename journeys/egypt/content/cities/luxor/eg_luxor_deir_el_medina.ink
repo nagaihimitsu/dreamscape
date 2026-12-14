@@ -27,7 +27,6 @@ INCLUDE modules.ink
 //   図書室の本は架空。村の跡の看板に何が書いてあるかは確かめていないので、看板の話にしない。
 // 事実の元：クイズとケース資料の出典（トリノ・エジプト博物館のストライキ・パピルス、ハンブルク大学の EA 5634 の記事、
 //   Wikipedia「Deir el-Medina」）、地点の出典（travel/luxor.json の luxor_deir_el_medina）。
-// タハリールの推理クイズB（eg_cairo_egyptian_museum.ink）が、このバトルを遊んだかで「村の劇団が声をそろえて言った」を読む。
 
 ::: observation luxor_deir_el_medina
 name: デイル・エル＝メディーナ
