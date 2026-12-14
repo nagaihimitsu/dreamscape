@@ -98,7 +98,7 @@
 | `epilogue <都市>` | `scene <エピローグの場面>` |
 | `# priority: after observe` | `# at: observe <観察ID>`（段階3aで作った。観察のIDは、段階3c-2から `::: observation` の欄のID） |
 | `# priority: after battle`・`after leg`・`after logo` | 数の順。ツアーの道中の話と到着の話も、同じ時点のふつうの場面になるため。`after battle` は段階3c-2でなくした（地図から行く場面の後は正の数） |
-| `arrive`・`depart`・`hotel`・`trip`・`ticket`・`tour`・`shop` | 今のまま。`arrive` では、今どおり都市の名前の絵が先に出る |
+| `arrive`・`depart`・`hotel`・`trip`・`tour`・`shop` | 今のまま。`arrive` では、今どおり都市の名前の絵が先に出る |
 
 - **時点のクイズ**（出発やエピローグのときの推理クイズ）：その時点の場面にクイズの欄を置いた、ふつうの場面になる。
 - **宿・店・ツアー・出発**：宿で休む・店で買う・ツアー・出発は、場面の種類ではないので今のまま。場面は、その時点に置く。

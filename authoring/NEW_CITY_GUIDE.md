@@ -320,7 +320,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 告白 | 同上 | 頭に `# confession`。`# profile:` とミニゲームは書かない。ゲームが関係の状態から決めた `confession_result` で返事を分ける |
 | 彼女の返事 | 同上 | 保留の後に告白し直せない都市に置く。頭に `# confession: answer` と `# when: deferred`。告白と同じく `# profile:` を書かず、`confession_result`（`accepted` か `rejected`）で分ける。`# when:` で保留の後の一緒の時間（[CONTENT_GUIDE](CONTENT_GUIDE.md)の「彼女の返事」） |
 | 時点の会話 | その場所 | `# scene`。`# at:`・`# priority:`（どちらも必須）、任意の `# title:`・`# when:`・`# until:`・`# repeat:`。選択肢は日本語で書く（`# translation:` は書けない）。出典は `scenes/catalog.json` か `# sources: none` |
-| ほかの時点の場面 | その場所 | `# at:` に `scene`・`depart`・`arrive`・`trip`・`ticket`・`hotel`・`tour`（[CONTENT_GUIDE の「場面の時点」](CONTENT_GUIDE.md#場面の時点)の表） |
+| ほかの時点の場面 | その場所 | `# at:` に `scene`・`depart`・`arrive`・`trip`・`hotel`・`tour`（[CONTENT_GUIDE の「場面の時点」](CONTENT_GUIDE.md#場面の時点)の表） |
 | エピローグ | 宿（`<頭>_epilogue`） | `# scene` と頭の `# on_done: clear`（終えると都市クリア）。フィナーレの場面の頭の `# then:` にこの knot の名前を書く（2026-12-09） |
 | 出発の前 | 宿など | `# at: depart <都市ID>`（次の都市があるときだけ流れる） |
 

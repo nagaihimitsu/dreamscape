@@ -379,7 +379,7 @@ function validateSceneMoment(state: GameState, scene: SceneEntry, observer: Scen
   // The scene a "scene" occasion plays (its main part; docs/17 stage 2b): started from the map or by a # then: <scene>.
   if (occasion?.kind === "scene" && occasion.sceneId === scene.id && occasion.at === "main:scene") return;
   if (!occasion || !occasion.started.includes(scene.id)) return fail();
-  // A step of the occasion's sequence (a map scene's, or a stage-4 moment's: its trip, ticket counter, hotel, …).
+  // A step of the occasion's sequence (a map scene's, or a stage-4 moment's: its trip, hotel, …).
   const step = occasionSteps(occasion).find((item) => "scene" in item && item.scene === scene.id);
   if (occasion.at !== scene.id || !step) fail();
 }

@@ -28,8 +28,7 @@ export type RelationshipDelta = z.infer<typeof relationshipDeltaSchema>;
  * `# then: move` there (docs/17 stage 3c-2; the visits of landmarks are gone).
  * Stage 4: `depart <city>` (opens only when the city has a next
  * city), `arrive <city>` (the first city's is the opening), `hotel` (`any`: the scene's city's hotel) or `hotel <place>`,
- * `trip <mode>` (`walk` for walking; `from <place>`, `to <place>` narrow it) and `ticket <place>` (the ticket counter
- * of an admission there). Tour stages 2b and 3: `tour <tour> <step>`, a step of a tour (a leg: the scenes before its move,
+ * `trip <mode>` (`walk` for walking; `from <place>`, `to <place>` narrow it). Tour stages 2b and 3: `tour <tour> <step>`, a step of a tour (a leg: the scenes before its move,
  * the narration and the in-car talk among them, and after it; an event step: before and after the scene its map event opens).
  * 2026-11-26: `shop <shop>`, a city's shop (shop/catalog.json): its scenes run, in priority order, when the party goes in from
  * free time (no main part).
@@ -40,7 +39,6 @@ export const sceneAtSchema = z.union([
   z.object({ arrive: id }).strict(),
   z.object({ hotel: id }).strict(),
   z.object({ trip: id, from: id.optional(), to: id.optional() }).strict(),
-  z.object({ ticket: id }).strict(),
   z.object({ tour: id, step: id }).strict(),
   z.object({ shop: id }).strict(),
   /**

@@ -210,7 +210,7 @@ describe("check 9: the scenes the city\'s clear comes from (the epilogue\'s on_d
     expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_dt", cityId: "town", afterSceneIds: ["dt"] }] }))).toEqual([]);
     expect(progressionErrors(withWhen(town({}, { clearStarters: [{ sceneId: "talk_dt", cityId: "town", afterSceneIds: ["dt"] }] }), "dt", never)))
       .toHaveLength(1);
-    // A starter with no moment that opens (a ticket counter without admission, a departure): never.
+    // A starter with no moment that opens (a departure): never.
     expect(progressionErrors(town({}, { clearStarters: [{ sceneId: "talk_none", cityId: "town" }] }))).toHaveLength(1);
   });
 

@@ -134,11 +134,10 @@ export function clearStartersOf(scenes: readonly StarterScene[], mapScenes: read
   return scenes.filter((scene) => clears.has(scene.id) || [scene.then, ...scene.options.map((option) => option.then)].some(toClear)).map((scene) => {
     const routes = places.travel.find((city) => city.cityId === scene.cityId)?.routes ?? [];
     // Stage 4: a moment that comes whenever the player rests, travels or enters, by its real opening rule (2.3, 4.2): the hotel's
-    // on every rest; a trip's only on a route of its mode between two places it names; a ticket counter's only with an admission there.
+    // on every rest; a trip's only on a route of its mode between two places it names.
     const comesAgain = (moment: Readonly<Record<string, string>>) => "hotel" in moment ||
       ("trip" in moment && routes.some((route) => route.fromPlaceId !== route.toPlaceId && route.mode === moment.trip &&
-        (!moment.from || route.fromPlaceId === moment.from) && (!moment.to || route.toPlaceId === moment.to))) ||
-      ("ticket" in moment && eventsAt(moment.ticket).some((event) => (event.admissionCost ?? 0) > 0));
+        (!moment.from || route.fromPlaceId === moment.from) && (!moment.to || route.toPlaceId === moment.to)));
     // Around map scenes (docs/17 stage 2b): its # at: scene, and the map scenes of its # at: place.
     const afterSceneIds = [...new Set(scene.at.flatMap((moment) => "scene" in moment ? (mapScenes.some((item) => item.id === moment.scene) ? [moment.scene] : [])
       : "place" in moment ? scenesAt(moment.place) : []))];
@@ -285,7 +284,7 @@ function sceneSources(content: ProgressionContent, scene: SceneItems, seen: Read
     }
     // The arrival's scenes: a later-city start plays them as the city starts (settleArrival).
     if ("arrive" in moment) return [{ mainPath: true }];
-    return [{}]; // hotel, trip, ticket: they come as the city is played.
+    return [{}]; // hotel, trip: they come as the city is played.
   });
 }
 

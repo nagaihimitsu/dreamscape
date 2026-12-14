@@ -15,8 +15,8 @@ import { resultExitLabel, screenFor } from "./screen";
 import { beginTravelEvent, sleepAtHotel } from "./travel-game";
 
 // The stage-4 moments (the unified event design 2.3, 4.2): a city's departure (its scenes before the items are left
-// behind), an arrival (before its logo, after the logo, after the conversation; its # then:), the ticket counter and a
-// trip narrowed by from/to. Small fictional scenes added in memory to the Golden Triangle's Delhi → Agra (left with
+// behind), an arrival (before its logo, after the logo, after the conversation; its # then:) and a trip
+// narrowed by from/to. Small fictional scenes added in memory to the Golden Triangle's Delhi → Agra (left with
 // 「…へ出発」 after the epilogue), each a one-line talk that reuses a compiled knot of the sample journey as its story;
 // removed after each test. Delhi's departure and Agra's arrival also have Golden Triangle's own scenes (GT-4: the
 // station at -2 and -1, the reel at +1 when a date was played); the fictional ones run among them.
@@ -198,25 +198,24 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
   });
 });
 
-describe("the ticket counter and a trip narrowed by its places (2.3)", () => {
-  it("runs the trip's scene at the place it leaves, the move, the ticket counter's scene after the admission is paid, then the map scene", () => {
+describe("a trip narrowed by its places (2.3)", () => {
+  it("runs the trip's scene at the place it leaves, the move, then the map scene, with the fare and admission paid on departing", () => {
     const start = cityStart("delhi");
     const event = getCityContent("delhi").travel.events.find((item) => item.id === "gt_delhi_main_red_fort_battle")!;
     addTalk("zz_test_trip", "delhi", [{ trip: "walk", to: event.placeId }], -1);
-    addTalk("zz_test_ticket", "delhi", [{ ticket: event.placeId }], -1);
     const trip = restore(applyPlayerAction(start, (state) => beginTravelEvent(state, event.id, "walk", state.revision, () => 0), () => 0));
     expect(trip.activeScene?.sceneId).toBe("zz_test_trip");
     expect(trip.travel.currentPlaceId).toBe(start.travel.currentPlaceId);
-    expect(trip.occasion?.parts.slice(0, 2)).toEqual(["move", "ticket"]);
-    // Fare and admission were paid on departing (the counter's scene comes after the entry is paid).
+    expect(trip.occasion?.parts).toEqual(["move", "scene"]);
     expect(trip.travelBudget).toBeLessThanOrEqual(start.travelBudget - event.admissionCost!);
-    const counter = playUntil(trip, (state) => state.activeScene?.sceneId === "zz_test_ticket");
-    expect(counter.travel.currentPlaceId).toBe(event.placeId);
-    expect(counter.occasion?.ran).toEqual(["move"]);
-    // Then the map scene (docs/17 stage 3c-2: the map event opens its scene's moment).
-    const visit = playUntil(counter, (state) => state.activeScene?.sceneId === event.id);
+    // A save that still holds the ticket counter (gone: no scene ever ran there) loads without it.
+    const saved = JSON.parse(JSON.stringify(trip)) as GameState;
+    expect(validateGameState({ ...saved, occasion: { ...saved.occasion, ticket: event.placeId, parts: ["move", "ticket", "scene"] } })).toEqual(trip);
+    // Then the map scene (docs/17 stage 3c-2: the map event opens its scene's moment), after the move.
+    const visit = playUntil(trip, (state) => state.activeScene?.sceneId === event.id);
+    expect(visit.travel.currentPlaceId).toBe(event.placeId);
     expect(visit.occasion).toMatchObject({ kind: "scene", sceneId: event.id, at: "main:scene" });
-    expect(visit.occasion?.ran).toContain("ticket");
+    expect(visit.occasion?.ran).toContain("move");
     expect(playUntil(visit, (state) => !state.occasion).seenSceneIds).toContain(event.id);
   });
 });
