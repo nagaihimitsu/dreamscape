@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { isDownload, startDistServer, type DistRequest, type DistServer } from "./dist-server";
+import { DIST_DIRECTORY, isDownload, startDistServer, type DistRequest, type DistServer } from "./dist-server";
 import {
-  allStorage, expect, expectError, journeyCatalog, ops, playUntil, readOfflineStore, savedGame, test as base, tier,
+  allStorage, expect, expectError, ops, playUntil, readOfflineStore, savedGame, test as base, tier,
   type Locator, type Page,
 } from "./helpers";
+import type { JourneyCatalog } from "../../src/content/journey-catalog";
 import { titleImageFile } from "../../src/content/code-images";
 import {
   joinOfflineLists, JOURNEYS_LIST_FILE, journeyListPath, listSha, readEngineList, readIndexOffline, readJourneyList, type EngineList, type JourneyList,
@@ -18,11 +19,14 @@ import { OFFLINE_CACHE, offlineKey, stateKey } from "../../src/offline/state";
 // nothing is loaded for it unless the player asks.
 //
 // - Production tier only: the development server registers no service worker, and these tests need the built site.
-// - Each test has a server of its own for `dist/` (dist-server.ts), under the sub-path GitHub Pages uses. "Without a
+// - Each test has a server of its own for the build (dist-server.ts), under the sub-path GitHub Pages uses. "Without a
 //   network" is that server stopped (nothing answers at the game's address any more) together with the browser's own
 //   offline switch (so the page knows it, as on a phone). No test depends on Playwright cutting or routing a request
 //   the service worker makes: the page's own requests are what the server's log and the store show.
-// - Sizes are read from the build's list (dist/offline-files.json), never written here: the journeys grow.
+// - Sizes are read from the build's list (its offline-files.json), never written here: the journeys grow.
+// - The build is the production build's with the sample journey (DIST_DIRECTORY, `npm run build:sample`): the tests play
+//   the sample journey and Milan only (user decisions 2026-12-09 「テスト編とミラノ編だけにします」 and 2026-12-12
+//   「見本の旅に小さい声を置いてインド編を使わない」). The sample journey's one voice is a line of its market's guide.
 const test = base.extend<{ server: DistServer }>({
   server: async ({}, use) => {
     const server = await startDistServer();
@@ -36,19 +40,21 @@ const test = base.extend<{ server: DistServer }>({
 });
 
 const MILANO = "milano";
-const INDIA = "golden_triangle";
+const SAMPLE = "sample_trip";
+/** A file of the build under test (DIST_DIRECTORY). */
+const built = (file: string) => `${DIST_DIRECTORY}/${file}`;
 
 const sha16 = (data: Buffer | string) => listSha(createHash("sha256").update(data).digest("hex"));
 const byPath = (left: OfflineFile, right: OfflineFile) => (left[0] < right[0] ? -1 : left[0] > right[0] ? 1 : 0);
 /** The build under test's lists (編パック計画の段階2d): the engine's, the list of the journeys and each playable journey's. */
 function builtParts(): { engine: EngineList; index: Record<string, unknown>; journeys: Record<string, JourneyList> } {
-  const engine = readEngineList(JSON.parse(readFileSync("dist/offline-files.json", "utf8")));
-  if (typeof engine === "string" || engine.schemaVersion !== 2) throw new Error("dist/offline-files.json is not an engine's list");
-  const index = JSON.parse(readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8")) as Record<string, unknown>;
+  const engine = readEngineList(JSON.parse(readFileSync(built("offline-files.json"), "utf8")));
+  if (typeof engine === "string" || engine.schemaVersion !== 2) throw new Error(`${built("offline-files.json")} is not an engine's list`);
+  const index = JSON.parse(readFileSync(built(JOURNEYS_LIST_FILE), "utf8")) as Record<string, unknown>;
   const offline = readIndexOffline(index);
-  if (offline === "malformed") throw new Error(`dist/${JOURNEYS_LIST_FILE} names no lists`);
+  if (offline === "malformed") throw new Error(`${built(JOURNEYS_LIST_FILE)} names no lists`);
   const journeys = Object.fromEntries(offline.playable.map((journeyId) => {
-    const list = readJourneyList(JSON.parse(readFileSync(`dist/${journeyListPath(journeyId, offline.lists[journeyId])}`, "utf8")));
+    const list = readJourneyList(JSON.parse(readFileSync(built(journeyListPath(journeyId, offline.lists[journeyId])), "utf8")));
     if (typeof list === "string") throw new Error(`${journeyId}'s list is not one`);
     return [journeyId, list];
   }));
@@ -62,13 +68,13 @@ function joined(engine: EngineList, indexText: string, journeys: Record<string, 
   if (list === "malformed") throw new Error("the lists do not join");
   return list;
 }
-/** The whole list of the build under test, read when a test runs (the tier's own server builds dist/ before the tests). */
+/** The whole list of the build under test, read when a test runs (the tier's own server builds it before the tests). */
 function builtList(): OfflineList {
   const { engine, journeys } = builtParts();
-  return joined(engine, readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8"), journeys);
+  return joined(engine, readFileSync(built(JOURNEYS_LIST_FILE), "utf8"), journeys);
 }
 /** The page's asks for the site's list: the engine's, the list of the journeys and the lists of the playable journeys it names (`index`: as served). */
-function listAsks(index: unknown = JSON.parse(readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8"))): DistRequest[] {
+function listAsks(index: unknown = JSON.parse(readFileSync(built(JOURNEYS_LIST_FILE), "utf8"))): DistRequest[] {
   const offline = readIndexOffline(index);
   if (offline === "malformed") throw new Error("the list of the journeys names no lists");
   const lists = Object.entries(offline.lists).filter(([journeyId]) => offline.playable.includes(journeyId)).map(([journeyId, file]) => journeyListPath(journeyId, file));
@@ -104,13 +110,15 @@ function serveDeploy(server: DistServer, { swap, added = [], entry }: { swap: (f
   return { newer: joined(engine, indexText, journeys), index };
 }
 const bytes = (files: readonly OfflineFile[]) => files.reduce((sum, [, size]) => sum + size, 0);
-const nameOf = (journeyId: string) => journeyCatalog().journeys.find((journey) => journey.id === journeyId)!.nameJa;
+/** The journeys of the build under test, in its catalog's order (its list of the journeys holds the catalog). */
+const builtJourneys = () => (JSON.parse(readFileSync(built(JOURNEYS_LIST_FILE), "utf8")) as JourneyCatalog).journeys;
+const nameOf = (journeyId: string) => builtJourneys().find((journey) => journey.id === journeyId)!.nameJa;
 /** What the server was asked for 「オフラインで遊ぶ」: the list, and the files a device keeps (`downloads`: only those). */
 const offlineAsks = (server: DistServer) => server.requests.filter((request) => request.search.includes("dreamscape-offline=") || request.path === "offline-files.json");
 const downloads = (server: DistServer) => server.requests.filter(isDownload);
 /** A photo of Milano's own that the title does not show (a test serves other bytes for it). */
 function milanoPhoto(list: OfflineList): OfflineFile {
-  const shown = journeyCatalog().journeys.flatMap((journey) => journey.titleArt ? [journey.titleArt.imagePath, titleImageFile(journey.id)] : []);
+  const shown = builtJourneys().flatMap((journey) => journey.titleArt ? [journey.titleArt.imagePath, titleImageFile(journey.id)] : []);
   return list.journeys[MILANO].find(([path]) => path.endsWith(".webp") && !shown.includes(path))!;
 }
 
@@ -169,7 +177,7 @@ async function expectNoCopies(page: Page) {
 function deployNewer(page: Page, server: DistServer, list: OfflineList, { code = false } = {}) {
   const entry = code ? "assets/index-testnewer.js" : list.entry;
   const script = Buffer.from(`import "./${list.entry.split("/").at(-1)}";\n`);
-  const page0 = readFileSync("dist/index.html", "utf8");
+  const page0 = readFileSync(built("index.html"), "utf8");
   expect(page0).toContain(`src="./${list.entry}"`);
   const html = Buffer.from(page0.replace(`src="./${list.entry}"`, `src="./${entry}"`).replace("</head>", '<meta name="dreamscape-test-build" content="newer" /></head>'));
   const photo = milanoPhoto(list);
@@ -222,7 +230,7 @@ test("nothing is loaded for 「オフラインで遊ぶ」 until the player asks
 
 // 編パック計画の段階2d: a journey published alone changes the list of the journeys (its `media`) and not the worker.
 test("the worker caches the journeys' pictures by the version the list of the journeys names: a new version there has them fetched anew, with the same worker", { tag: tier.prod }, async ({ page, server }) => {
-  const media = (JSON.parse(readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8")) as { media: string }).media;
+  const media = (JSON.parse(readFileSync(built(JOURNEYS_LIST_FILE), "utf8")) as { media: string }).media;
   expect(media).toMatch(/^[0-9a-f]{16}$/u);
   const mediaCaches = () => page.evaluate(async () => (await caches.keys()).filter((name) => name.startsWith("dreamscape-media-")));
   const photo = milanoPhoto(builtList())[0];
@@ -240,7 +248,7 @@ test("the worker caches the journeys' pictures by the version the list of the jo
   expect(await seen()).toBe(size);
   // The journey's publish: the list of the journeys names another version of their media. The worker reads it as the
   // page loads it, drops the media it cached and fetches them anew.
-  const index = JSON.parse(readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8")) as Record<string, unknown>;
+  const index = JSON.parse(readFileSync(built(JOURNEYS_LIST_FILE), "utf8")) as Record<string, unknown>;
   server.replace(JOURNEYS_LIST_FILE, JSON.stringify({ ...index, media: "fedcba9876543210" }), "application/json");
   await page.reload();
   await expect(ops.startButton(page)).toBeVisible();
@@ -335,7 +343,7 @@ test("Milano kept from the title plays with the server stopped: the page, the pi
   const records = page.getByRole("dialog", { name: "旅の記録" });
   await expect(records).toBeVisible();
   await ops.closeDialog(records);
-  const licences = JSON.parse(readFileSync("dist/third-party-licenses.json", "utf8")) as { name: string; version: string; identifier: string }[];
+  const licences = JSON.parse(readFileSync(built("third-party-licenses.json"), "utf8")) as { name: string; version: string; identifier: string }[];
   const react = licences.find((licence) => licence.name === "react")!;
   const credits = await ops.openCredits(page, "menu");
   await expect(credits.getByTestId("credits-licences").getByText(`${react.name} ${react.version}（${react.identifier}）`, { exact: true })).toBeVisible();
@@ -346,21 +354,21 @@ test("Milano kept from the title plays with the server stopped: the page, the pi
 test("without a network the title opens a journey the device keeps, and index.html starts loading no part of a journey this device has no save of; the remembered journey stays, and with a network nothing changes", { tag: tier.prod }, async ({ page, server }) => {
   test.setTimeout(240_000);
   // The list of the journeys names each journey's pack (scripts/journey-parts-build.ts); index.html's own script preloads one.
-  const packs = (JSON.parse(readFileSync("dist/journeys/index.json", "utf8")) as { packs: Record<string, string> }).packs;
+  const packs = (JSON.parse(readFileSync(built(JOURNEYS_LIST_FILE), "utf8")) as { packs: Record<string, string> }).packs;
   const parts = Object.fromEntries(Object.entries(packs).map(([journeyId, file]) => [journeyId, `./journeys/${journeyId}/${file}`]));
-  expect(Object.keys(parts)).toEqual(expect.arrayContaining([MILANO, INDIA]));
+  expect(Object.keys(parts)).toEqual(expect.arrayContaining([MILANO, SAMPLE]));
   const selector = page.getByLabel("旅行編");
   const remembered = () => page.evaluate(() => localStorage.getItem("dreamscape.last-journey.v1"));
   const preloaded = () => page.locator('link[rel="preload"][as="fetch"]').evaluateAll((links) => links.map((link) => link.getAttribute("href")));
   await openTitle(page);
-  // The player opens the golden triangle (the remembered journey from now on) and keeps Milano only.
-  await ops.chooseJourney(page, INDIA);
-  await expect(selector).toHaveValue(INDIA);
+  // The player opens the sample journey (the remembered journey from now on) and keeps Milano only.
+  await ops.chooseJourney(page, SAMPLE);
+  await expect(selector).toHaveValue(SAMPLE);
   const dialog = await ops.openOfflinePlay(page, "title");
   await ops.keepJourney(page, MILANO);
   await ops.waitKept(page, MILANO);
   await ops.closeDialog(dialog);
-  expect(await remembered()).toBe(INDIA);
+  expect(await remembered()).toBe(SAMPLE);
   // What the title reads before it can read the store (src/offline/kept-journeys.ts).
   await expect.poll(() => page.evaluate(() => localStorage.getItem("dreamscape.offline.kept.v1"))).toBe(JSON.stringify([MILANO]));
 
@@ -373,9 +381,9 @@ test("without a network the title opens a journey the device keeps, and index.ht
   server.requests.length = 0;
   await page.reload();
   await expect(ops.startButton(page)).toBeVisible();
-  await expect(selector).toHaveValue(INDIA);
+  await expect(selector).toHaveValue(SAMPLE);
   // No save of either journey here: no pack is fetched ahead (journeyPackPreloadScript; its unit test picks the journey).
-  expect(await preloaded()).not.toContain(parts[INDIA]);
+  expect(await preloaded()).not.toContain(parts[SAMPLE]);
   await settled();
 
   // Without one: Milano, the journey that plays here; nothing says the chosen journey is missing; the remembered one stays.
@@ -384,10 +392,10 @@ test("without a network the title opens a journey the device keeps, and index.ht
   await expect(ops.startButton(page)).toBeVisible();
   await expect(selector).toHaveValue(MILANO);
   expect(await preloaded()).not.toContain(parts[MILANO]);
-  expect(await preloaded()).not.toContain(parts[INDIA]);
+  expect(await preloaded()).not.toContain(parts[SAMPLE]);
   await expect(page.locator(".offline-hint")).toHaveCount(0);
   await expect(page.getByTestId("offline-title-status")).toHaveText(`この端末に入っています：${nameOf(MILANO)}`);
-  expect(await remembered()).toBe(INDIA);
+  expect(await remembered()).toBe(SAMPLE);
   // (Milano's title has no picture of its own; the error guard fails this test on any file of the game that did not arrive.)
 
   // The network back: the remembered journey again.
@@ -395,25 +403,32 @@ test("without a network the title opens a journey the device keeps, and index.ht
   server.requests.length = 0;
   await page.reload();
   await expect(ops.startButton(page)).toBeVisible();
-  await expect(selector).toHaveValue(INDIA);
+  await expect(selector).toHaveValue(SAMPLE);
   await settled();
 });
 
-test("the golden triangle kept from セーブ・ロード plays its voices and its opening movie with the server stopped; a second journey loads only its own files; removing one keeps the other", { tag: tier.prod }, async ({ page, server }) => {
-  test.setTimeout(480_000);
+test("the sample journey kept from セーブ・ロード plays its voice with the server stopped; a second journey loads only its own files, and its opening movie comes from the kept file; removing one keeps the other", { tag: tier.prod }, async ({ page, server }) => {
+  test.setTimeout(240_000);
   const list = builtList();
-  const india = [...list.shared, ...list.journeys[INDIA]];
+  const sample = [...list.shared, ...list.journeys[SAMPLE]];
+  // The sample journey's one voiced line is its heroine's in the market's guide (smp_mihon_market_guide_001): the market's
+  // scene is open, and saved, when the journey is kept.
+  expect(list.journeys[SAMPLE].filter(([path]) => path.startsWith("assets/voice/")).map(([path]) => path)).toEqual(["assets/voice/smp_mihon_market_guide_001.mp3"]);
   await page.goto("./");
-  await ops.beginJourney(page, INDIA);
+  await ops.beginJourney(page, SAMPLE);
+  await playUntil(page, (state) => !state.activeScene && !state.occasion, { source: savedGame(SAMPLE) });
+  await expect(page.getByTestId("travel-menu")).toBeVisible();
+  await ops.goTo(page, "mihon_market");
   await expect(page.getByTestId("dialogue-text")).toBeVisible();
+  await expect.poll(async () => (await savedGame(SAMPLE)(page))?.activeScene?.sceneId).toBe("smp_mihon_special_b_market");
 
   let dialog = await ops.openOfflinePlay(page, "saveLoad");
-  await expect(ops.offlineRow(page, INDIA)).toContainText(`入れると${formatOfflineSize(bytes(india))}です。`);
-  await ops.keepJourney(page, INDIA);
-  await ops.waitKept(page, INDIA, 360_000);
-  expectStored((await readOfflineStore(page))!.keys, server.url, india);
+  await expect(ops.offlineRow(page, SAMPLE)).toContainText(`入れると${formatOfflineSize(bytes(sample))}です。`);
+  await ops.keepJourney(page, SAMPLE);
+  await ops.waitKept(page, SAMPLE);
+  expectStored((await readOfflineStore(page))!.keys, server.url, sample);
   await ops.closeDialog(dialog);
-  await expect(page.getByRole("dialog", { name: "セーブ・ロード" }).getByTestId("offline-summary")).toHaveText(`この端末に入っています：${nameOf(INDIA)}`);
+  await expect(page.getByRole("dialog", { name: "セーブ・ロード" }).getByTestId("offline-summary")).toHaveText(`この端末に入っています：${nameOf(SAMPLE)}`);
   await ops.closeDialog(page.getByRole("dialog", { name: "セーブ・ロード" }));
 
   // Without a network the game comes back from its save, and a voiced line's file is answered by the worker.
@@ -426,29 +441,26 @@ test("the golden triangle kept from セーブ・ロード plays its voices and i
   expect((await page.reload())?.fromServiceWorker()).toBe(true);
   await expect(page.getByTestId("dialogue-text")).toBeVisible();
   const voices = () => answered.filter((answer) => answer.path.includes("/assets/voice/"));
-  // (Through the arrival's moment: India's airport talk before it, GT-4, then the arrival itself.)
-  await playUntil(page, (state) => voices().length > 0 || (!state.activeScene && !state.occasion), { source: savedGame(INDIA) });
-  expect(voices().length, "a voiced line of the arrival was asked for").toBeGreaterThan(0);
+  // (Through the guide's lines: the voiced one is its third.)
+  await playUntil(page, (state) => voices().length > 0 || (!state.activeScene && !state.occasion), { source: savedGame(SAMPLE) });
+  expect(voices().length, "the voiced line of the market's guide was asked for").toBeGreaterThan(0);
   expect(voices().filter((answer) => !answer.worker || answer.status !== 200)).toEqual([]);
   await expectPictures(page);
 
-  // The save is deleted in 「セーブ・ロード」 (its confirmation says the kept files stay): the store is as it was.
+  // The save is deleted in 「セーブ・ロード」 (its confirmation says the kept files stay): the store is as it was, and a
+  // new journey starts without a network.
   const saveLoad = await ops.openSaveLoad(page, "save");
   await saveLoad.getByRole("button", { name: "保存データの消去", exact: true }).click();
   const confirm = page.getByRole("dialog", { name: "保存データを消去しますか？" });
   await expect(confirm).toContainText("この端末に入れた旅行編のファイル（オフラインで遊ぶ）は消えません。");
   await ops.pressOffline(confirm.getByRole("button", { name: "保存データを消去する", exact: true }));
   await expect(ops.startButton(page)).toBeVisible();
-  expect(await savedGame(INDIA)(page)).toBeNull();
-  expect((await readOfflineStore(page))?.state?.installed?.journeys).toEqual([INDIA]);
-  // A new journey: its opening movie is asked for in parts, and the worker answers them from the kept file (this
-  // browser cannot play the movie's format, so the answer is checked, not the picture).
-  const movie = journeyCatalog().journeys.find((journey) => journey.id === INDIA)!.openingMovie!.videoPath;
-  await ops.beginJourney(page, INDIA);
-  await expect(page.getByTestId("dialogue-text")).toBeVisible();
-  const parts = answered.filter((answer) => answer.path.endsWith(`/${movie}`));
-  expect(parts.length, "the opening movie was asked for").toBeGreaterThan(0);
-  expect(parts.filter((answer) => !answer.worker || answer.status !== 206)).toEqual([]);
+  expect(await savedGame(SAMPLE)(page)).toBeNull();
+  expect((await readOfflineStore(page))?.state?.installed?.journeys).toEqual([SAMPLE]);
+  await ops.beginJourney(page, SAMPLE);
+  await playUntil(page, (state) => !state.activeScene && !state.occasion, { source: savedGame(SAMPLE) });
+  await expect(page.getByTestId("travel-menu")).toBeVisible();
+  await expectPictures(page);
 
   // With the network back, Milano is added: only its own files are loaded (what the journeys share is there).
   await goOnline(page, server);
@@ -464,29 +476,37 @@ test("the golden triangle kept from セーブ・ロード plays its voices and i
   await ops.waitKept(page, MILANO);
   expect(downloads(server).map((request) => request.path).filter((path) => !own.some(([file]) => file === path))).toEqual([]);
   expect(downloads(server).length).toBeGreaterThan(0);
-  // Listed in the catalog's order (the Indian journey first since #367).
-  const catalogOrder = journeyCatalog().journeys.map((journey) => journey.id).filter((id) => id === MILANO || id === INDIA);
+  // Listed in the catalog's order.
+  const catalogOrder = builtJourneys().map((journey) => journey.id).filter((id) => id === MILANO || id === SAMPLE);
   expect((await readOfflineStore(page))?.state?.installed?.journeys).toEqual(catalogOrder);
 
-  // The golden triangle is removed: what the journeys share stays for Milano, and its own files go.
-  await ops.pressOffline(ops.offlineRow(page, INDIA).getByRole("button", { name: "端末から消す", exact: true }));
+  // The sample journey is removed: what the journeys share stays for Milano, and its own files go.
+  await ops.pressOffline(ops.offlineRow(page, SAMPLE).getByRole("button", { name: "端末から消す", exact: true }));
   await expect(dialog).toContainText(`ほかの旅行編と共通のファイル（${formatOfflineSize(bytes(list.shared))}）は、${nameOf(MILANO)}が使うので残ります。`);
   await ops.pressOffline(dialog.getByRole("button", { name: "端末から消す", exact: true }));
-  await expect(ops.offlineRow(page, INDIA)).toHaveAttribute("data-kind", "none");
-  await expect(ops.offlineRow(page, INDIA)).toContainText(`端末から消しました（${formatOfflineSize(bytes(list.journeys[INDIA]))}）。`);
+  await expect(ops.offlineRow(page, SAMPLE)).toHaveAttribute("data-kind", "none");
+  await expect(ops.offlineRow(page, SAMPLE)).toContainText(`端末から消しました（${formatOfflineSize(bytes(list.journeys[SAMPLE]))}）。`);
   const left = (await readOfflineStore(page))!;
   expect(left.state?.installed?.journeys).toEqual([MILANO]);
   expectStored(left.keys, server.url, [...list.shared, ...own]);
-  const voice = list.journeys[INDIA].find(([path]) => path.startsWith("assets/voice/"))!;
+  const voice = list.journeys[SAMPLE].find(([path]) => path.startsWith("assets/voice/"))!;
   expect(left.keys).not.toContain(offlineKey(server.url, voice[0], voice[2]));
   await ops.closeDialog(dialog);
-  // Milano opens from セーブ・ロード and plays without a network.
+  // Milano opens from セーブ・ロード and plays without a network. Its new journey's opening movie is asked for in parts,
+  // and the worker answers them from the kept file (this browser cannot play the movie's format, so the answer is
+  // checked, not the picture).
   await page.getByRole("dialog", { name: "セーブ・ロード" }).getByLabel("旅行編").selectOption(MILANO);
   await expect(ops.startButton(page)).toBeVisible();
   await goOffline(page, server);
   expect((await page.reload())?.fromServiceWorker()).toBe(true);
+  const movie = builtJourneys().find((journey) => journey.id === MILANO)!.openingMovie!.videoPath;
+  expect(own.some(([path]) => path === movie), "the opening movie is one of Milano's own files").toBe(true);
+  answered.length = 0;
   await ops.beginJourney(page, MILANO);
   await expect(page.getByTestId("travel-menu")).toBeVisible();
+  const parts = answered.filter((answer) => answer.path.endsWith(`/${movie}`));
+  expect(parts.length, "the opening movie was asked for").toBeGreaterThan(0);
+  expect(parts.filter((answer) => !answer.worker || answer.status !== 206)).toEqual([]);
   await expectPictures(page);
 });
 
@@ -713,10 +733,10 @@ test("two tabs never load at once: while one tab keeps a journey the other says 
   // (One journey is open in one tab at a time, so the second tab opens the other journey.)
   const second = await context.newPage();
   await second.goto("./");
-  await ops.chooseJourney(second, INDIA);
+  await ops.chooseJourney(second, SAMPLE);
   await expect(ops.startButton(second)).toBeVisible();
   const other = await ops.openOfflinePlay(second, "title");
-  for (const journeyId of [MILANO, INDIA]) {
+  for (const journeyId of [MILANO, SAMPLE]) {
     await expect(ops.offlineRow(second, journeyId)).toHaveAttribute("data-kind", "other-tab");
     await expect(ops.offlineRow(second, journeyId)).toContainText("別のタブで入れています。");
   }
@@ -726,8 +746,8 @@ test("two tabs never load at once: while one tab keeps a journey the other says 
   server.slow(0);
   await ops.waitKept(page, MILANO);
   await ops.waitKept(second, MILANO);
-  await expect(ops.offlineRow(second, INDIA)).toContainText(`入れると${formatOfflineSize(bytes(list.journeys[INDIA]))}です（ほかの旅行編と共通の分は入っています）。`);
-  await expect(ops.offlineRow(second, INDIA).getByRole("button", { name: "この端末に入れる", exact: true })).toBeVisible();
+  await expect(ops.offlineRow(second, SAMPLE)).toContainText(`入れると${formatOfflineSize(bytes(list.journeys[SAMPLE]))}です（ほかの旅行編と共通の分は入っています）。`);
+  await expect(ops.offlineRow(second, SAMPLE).getByRole("button", { name: "この端末に入れる", exact: true })).toBeVisible();
 });
 
 test("a quick double tap in 「オフラインで遊ぶ」 never confirms what it opened: nothing loads before 「入れる」, one run starts, and nothing is removed before the confirmation's own 「端末から消す」", { tag: tier.prod }, async ({ page, server }) => {
@@ -857,7 +877,7 @@ test("after a deploy with a new worker, its page's first start sees the takeover
   const list = builtList();
   // The deploy: a newer page with an entry script of its own, and a worker of that version (the same worker, which
   // names the newer entry script: the browser installs it as a new version).
-  const worker = readFileSync("dist/sw.js", "utf8");
+  const worker = readFileSync(built("sw.js"), "utf8");
   expect(worker.split(list.entry).length - 1, "the worker names the page's entry script once").toBe(1);
   const newerEntry = "assets/index-testnewer.js";
   // As a title that loads its pictures as it appears: the page asks for a picture every 10 ms during its first 2 s.
@@ -912,7 +932,7 @@ test("a site that has no list any more: starts stop opening the kept build (it o
 
   // The site's page gets a mark (the kept one has none), and the site drops its list: the way of keeping files has
   // ended there. The page asks twice before it believes it; the kept build stays on the device.
-  const html = readFileSync("dist/index.html", "utf8").replace("</head>", '<meta name="dreamscape-test-build" content="site" /></head>');
+  const html = readFileSync(built("index.html"), "utf8").replace("</head>", '<meta name="dreamscape-test-build" content="site" /></head>');
   for (const path of ["", "index.html"]) server.replace(path, html, "text/html");
   const mark = page.locator('meta[name="dreamscape-test-build"]');
   server.gone("offline-files.json");
