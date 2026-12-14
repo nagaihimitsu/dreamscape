@@ -27,11 +27,9 @@
     "backdropAssetId": "eg_img_cairo_tower"
   },
   "travel": {
-    "cityId": "cairo",
     "places": [
       {
         "id": "cairo_hotel",
-        "cityId": "cairo",
         "nameJa": "カイロの宿",
         "nameEn": "Cairo Hotel",
         "latitude": 30.0447,
@@ -50,7 +48,6 @@
       },
       {
         "id": "cairo_great_sphinx",
-        "cityId": "cairo",
         "nameJa": "大スフィンクス",
         "nameEn": "Great Sphinx of Giza",
         "descriptionJa": "ギザの台地に横たわる、人の頭とライオンの体の巨大な像。前脚の間には、トトメス4世が即位の最初の年に立てた「夢の碑文」の石板がある。",
@@ -129,7 +126,6 @@
       },
       {
         "id": "cairo_gem",
-        "cityId": "cairo",
         "nameJa": "大エジプト博物館",
         "nameEn": "Grand Egyptian Museum",
         "descriptionJa": "ギザのピラミッドの近くに2025年に全面開館した博物館。大広間に高さ11mのラムセス2世の像が立ち、ツタンカーメン王の副葬品を展示する。",
@@ -200,7 +196,6 @@
       },
       {
         "id": "cairo_saqqara",
-        "cityId": "cairo",
         "nameJa": "サッカラ",
         "nameEn": "Saqqara",
         "descriptionJa": "カイロの南の砂漠の台地に広がる古い墓地。ジェセル王の階段ピラミッドは、エジプトで最も古い巨大な石の建物とされる。",
@@ -257,7 +252,6 @@
       },
       {
         "id": "cairo_citadel",
-        "cityId": "cairo",
         "nameJa": "シタデルとムハンマド・アリー・モスク",
         "nameEn": "Cairo Citadel and Mosque of Muhammad Ali",
         "descriptionJa": "サラーフッディーン（サラディン）が築いた丘の上の城塞。中に、オスマン朝風のムハンマド・アリー・モスクが立つ。",
@@ -314,7 +308,6 @@
       },
       {
         "id": "cairo_islamic_cairo",
-        "cityId": "cairo",
         "nameJa": "イスラーム地区",
         "nameEn": "Islamic Cairo (Sultan Hasan and Al-Azhar)",
         "descriptionJa": "マムルーク朝などの古いモスクが集まる地区。城塞の下のスルタン・ハサン・モスクは14世紀、アズハル・モスクは10世紀に建てられた。",
@@ -387,7 +380,6 @@
       },
       {
         "id": "cairo_khan_el_khalili",
-        "cityId": "cairo",
         "nameJa": "ハーン・ハリーリ",
         "nameEn": "Khan el-Khalili",
         "descriptionJa": "マムルーク朝に商いの中心として生まれた市場の地区。路地に土産物や工芸の店が並び、1797年に開いたとされるエル・フィシャウィ・カフェもある。",
@@ -444,7 +436,6 @@
       },
       {
         "id": "cairo_coptic_cairo",
-        "cityId": "cairo",
         "nameJa": "オールド・カイロのコプト地区",
         "nameEn": "Coptic Cairo",
         "descriptionJa": "ローマの要塞バビロンの跡に、古い教会やシナゴーグが集まる地区。吊り下げ教会へは、29段の階段を上って入る。",
@@ -509,7 +500,6 @@
       },
       {
         "id": "cairo_giza_pyramids",
-        "cityId": "cairo",
         "nameJa": "ギザの三大ピラミッド",
         "nameEn": "Pyramids of Giza",
         "descriptionJa": "ギザの台地に、クフ王・カフラー王・メンカウラー王の三つのピラミッドが並ぶ。大ピラミッドの外側は、かつてトゥーラの白い石灰岩で覆われていた。",
@@ -585,7 +575,6 @@
       },
       {
         "id": "cairo_nile_felucca",
-        "cityId": "cairo",
         "nameJa": "ナイルのファルーカ",
         "nameEn": "Felucca on the Nile",
         "descriptionJa": "一枚か二枚の大きな三角の帆で走る、ナイルの木の帆船。ガーデン・シティの川岸などから乗れる。",
@@ -625,7 +614,6 @@
       },
       {
         "id": "cairo_azhar_park",
-        "cityId": "cairo",
         "nameJa": "アズハル公園",
         "nameEn": "Al-Azhar Park",
         "descriptionJa": "何百年もがれきを捨てた丘を公園にし、2005年に開いた。丘の上から城塞やモスクのミナレットの並びが見える。",
@@ -665,7 +653,6 @@
       },
       {
         "id": "cairo_tower",
-        "cityId": "cairo",
         "nameJa": "カイロタワー",
         "nameEn": "Cairo Tower",
         "descriptionJa": "ナイルの中州ゲジーラ島に立つ高さ187mの塔。格子の外壁はハスの花を思わせ、上に展望台と回転レストランがある。",
@@ -705,7 +692,6 @@
       },
       {
         "id": "cairo_muizz_street",
-        "cityId": "cairo",
         "nameJa": "ムイッズ通り",
         "nameEn": "Al-Muizz Street",
         "descriptionJa": "ファーティマ朝のカイロを南北に貫いた古い大通り。マムルーク朝の病院やモスク、学院が通りに並ぶ。",
@@ -753,7 +739,6 @@
       },
       {
         "id": "cairo_nmec",
-        "cityId": "cairo",
         "nameJa": "国立エジプト文明博物館",
         "nameEn": "National Museum of Egyptian Civilization",
         "descriptionJa": "フスタートにある博物館。2021年に、王と女王のミイラ22体がタハリールの博物館からここへ移された。",
@@ -807,7 +792,6 @@
       },
       {
         "id": "cairo_sound_and_light",
-        "cityId": "cairo",
         "nameJa": "ピラミッドの音と光のショー",
         "nameEn": "Pyramids Sound and Light Show",
         "descriptionJa": "夜のギザで、ピラミッドとスフィンクスを光で照らすショー。スフィンクスが語り手になり、言葉は10の言語から選べる。",
@@ -845,7 +829,6 @@
       },
       {
         "id": "cairo_ibn_tulun",
-        "cityId": "cairo",
         "nameJa": "イブン・トゥールーン・モスク",
         "nameEn": "Mosque of Ibn Tulun",
         "descriptionJa": "9世紀に建てられた、カイロに残る古いモスクの一つ。広い中庭と、外に階段の付いた螺旋のミナレットがある。",
@@ -902,7 +885,6 @@
       },
       {
         "id": "cairo_egyptian_museum",
-        "cityId": "cairo",
         "nameJa": "エジプト考古学博物館",
         "nameEn": "Egyptian Museum (Tahrir)",
         "descriptionJa": "タハリール広場に1902年に開いた博物館。前庭に、博物館を作ったマリエットの墓がある。",
@@ -959,7 +941,6 @@
       },
       {
         "id": "cairo_dahshur",
-        "cityId": "cairo",
         "nameJa": "ダハシュールの屈折ピラミッド",
         "nameEn": "Bent Pyramid, Dahshur",
         "descriptionJa": "ダハシュールに立つスネフェル王のピラミッド。急な角度で積み始め、途中で緩い角度に変えたので、側面が折れて見える。",
@@ -1006,7 +987,6 @@
       },
       {
         "id": "cairo_memphis",
-        "cityId": "cairo",
         "nameJa": "メンフィス",
         "nameEn": "Memphis (Mit Rahina)",
         "descriptionJa": "古代エジプトの都の跡（今のミト・ラヒーナ）。横たわるラムセス2世の巨像がある。",
@@ -1058,7 +1038,6 @@
       },
       {
         "id": "cairo_serapeum",
-        "cityId": "cairo",
         "nameJa": "セラペウム",
         "nameEn": "Serapeum of Saqqara",
         "descriptionJa": "サッカラの台地の砂の下に掘られた、聖なる牛アピスの墓の回廊。石の棺が並ぶ。",
@@ -13549,7 +13528,6 @@
     "events": [
       {
         "id": "eg_cairo_main_great_sphinx_battle",
-        "cityId": "cairo",
         "placeId": "cairo_great_sphinx",
         "titleJa": "スフィンクスに代わって",
         "activityMinutes": 90,
@@ -13557,7 +13535,6 @@
       },
       {
         "id": "eg_cairo_main_gem_battle",
-        "cityId": "cairo",
         "placeId": "cairo_gem",
         "titleJa": "明かりを持つ人",
         "activityMinutes": 150,
@@ -13565,7 +13542,6 @@
       },
       {
         "id": "eg_cairo_main_saqqara_battle",
-        "cityId": "cairo",
         "placeId": "cairo_saqqara",
         "titleJa": "にわか案内人",
         "activityMinutes": 120,
@@ -13573,7 +13549,6 @@
       },
       {
         "id": "eg_cairo_main_citadel_battle",
-        "cityId": "cairo",
         "placeId": "cairo_citadel",
         "titleJa": "値段を間違えた取引",
         "activityMinutes": 90,
@@ -13581,7 +13556,6 @@
       },
       {
         "id": "eg_cairo_main_islamic_cairo_battle",
-        "cityId": "cairo",
         "placeId": "cairo_islamic_cairo",
         "titleJa": "スープの門",
         "activityMinutes": 90,
@@ -13589,28 +13563,24 @@
       },
       {
         "id": "eg_cairo_main_khan_el_khalili_battle",
-        "cityId": "cairo",
         "placeId": "cairo_khan_el_khalili",
         "titleJa": "全部売れる店",
         "activityMinutes": 75
       },
       {
         "id": "eg_cairo_main_coptic_cairo_battle",
-        "cityId": "cairo",
         "placeId": "cairo_coptic_cairo",
         "titleJa": "消した一枚",
         "activityMinutes": 90
       },
       {
         "id": "eg_cairo_special_c_ibn_tulun",
-        "cityId": "cairo",
         "placeId": "cairo_ibn_tulun",
         "titleJa": "井戸に映らなかった顔",
         "activityMinutes": 90
       },
       {
         "id": "eg_cairo_finale_battle",
-        "cityId": "cairo",
         "placeId": "cairo_giza_pyramids",
         "titleJa": "窯が焼き上がるまで",
         "activityMinutes": 120,
@@ -13618,7 +13588,6 @@
       },
       {
         "id": "eg_cairo_date_nile_felucca",
-        "cityId": "cairo",
         "placeId": "cairo_nile_felucca",
         "titleJa": "行きは風、帰りは川",
         "activityMinutes": 60,
@@ -13626,7 +13595,6 @@
       },
       {
         "id": "eg_cairo_date_azhar_park",
-        "cityId": "cairo",
         "placeId": "cairo_azhar_park",
         "titleJa": "がれきに一本",
         "activityMinutes": 60,
@@ -13640,7 +13608,6 @@
       },
       {
         "id": "eg_cairo_date_tower",
-        "cityId": "cairo",
         "placeId": "cairo_tower",
         "titleJa": "小銭の塔",
         "activityMinutes": 60,
@@ -13648,14 +13615,12 @@
       },
       {
         "id": "eg_cairo_date_muizz_street",
-        "cityId": "cairo",
         "placeId": "cairo_muizz_street",
         "titleJa": "通りがかりの運び手",
         "activityMinutes": 60
       },
       {
         "id": "eg_cairo_date_nmec",
-        "cityId": "cairo",
         "placeId": "cairo_nmec",
         "titleJa": "静かな部屋の笑い声",
         "activityMinutes": 90,
@@ -13663,7 +13628,6 @@
       },
       {
         "id": "eg_cairo_date_sound_and_light",
-        "cityId": "cairo",
         "placeId": "cairo_sound_and_light",
         "titleJa": "スフィンクスの答え",
         "activityMinutes": 60,
@@ -13671,7 +13635,6 @@
       },
       {
         "id": "eg_cairo_special_b_egyptian_museum",
-        "cityId": "cairo",
         "placeId": "cairo_egyptian_museum",
         "titleJa": "呪いの最終章",
         "activityMinutes": 90,
@@ -13679,7 +13642,6 @@
       },
       {
         "id": "eg_cairo_date_confession",
-        "cityId": "cairo",
         "placeId": "cairo_nile_felucca",
         "titleJa": "行きは風、帰りは",
         "activityMinutes": 60,
@@ -13693,7 +13655,6 @@
       },
       {
         "id": "eg_cairo_date_answer",
-        "cityId": "cairo",
         "placeId": "cairo_hotel",
         "titleJa": "光の朝を",
         "activityMinutes": 30,
@@ -13712,7 +13673,6 @@
       },
       {
         "id": "eg_cairo_main_dahshur_battle",
-        "cityId": "cairo",
         "placeId": "cairo_dahshur",
         "titleJa": "途中で角度を変えた王",
         "activityMinutes": 90,
@@ -13720,7 +13680,6 @@
       },
       {
         "id": "eg_cairo_special_c_serapeum",
-        "cityId": "cairo",
         "placeId": "cairo_serapeum",
         "titleJa": "日誌のない回廊",
         "activityMinutes": 90,
@@ -13744,7 +13703,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "cairo",
     "sourceRefs": {
       "eg_cairo_fact": {
         "publisher": "Wikivoyage",
@@ -21456,7 +21414,6 @@
     {
       "schemaVersion": 1,
       "id": "eg_cairo_tour_dahshur",
-      "cityId": "cairo",
       "titleJa": "メンフィスとダハシュールの日帰りツアー",
       "summaryJa": "車で南へ、古い都メンフィスの跡と、ダハシュールの屈折ピラミッドへ。入場券つきで、昼過ぎに宿へ戻ります。案内がつくかは、買い方で変わります。",
       "steps": [

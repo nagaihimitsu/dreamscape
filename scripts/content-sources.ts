@@ -548,11 +548,16 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   for (const item of dataFiles) {
     const { cityId, data, file, layer } = item;
     if (cityId === undefined) continue;
-    cities.push({ id: cityId, layer, file, data: data.city, travel: data.travel, settings: data.travelSettings, transit: data.transit });
+    // The city's ID is its folder's name: the data file leaves it out of its map, places, events, ledger and tours.
+    const own = (value: unknown, where: string, after?: string) => withCityId(value, cityId, `${file} の ${where}`, after);
+    const map = own(data.travel, "travel");
+    const travel = isObject(map) ? { ...map, ...Object.fromEntries((["places", "events"] as const).filter((list) => Array.isArray(map[list]))
+      .map((list) => [list, (map[list] as unknown[]).map((entry) => own(entry, `travel.${list}`, "id"))])) } : map;
+    cities.push({ id: cityId, layer, file, data: data.city, travel, settings: data.travelSettings, transit: own(data.transit, "transit", "schemaVersion") });
     for (const tour of (data.tours as unknown[] | undefined) ?? []) {
       const id = isObject(tour) && typeof tour.id === "string" ? tour.id : undefined;
       if (!id) throw new Error(`ツアーに id がありません（Tour without an id）: ${file} の tours`);
-      tourFiles.push({ file, layer, id, data: tour });
+      tourFiles.push({ file, layer, id, data: own(tour, "tours", "id") });
     }
   }
   // Each knot's story: a knot's name is its scene's address (docs/16 stage 4c-3), so it is one in all the stories read.
@@ -701,6 +706,23 @@ function storyParts(kinds: readonly RegistrationKind[], layer: string, blocks: r
     else data[block.kind.list] = [...((data[block.kind.list] as unknown[] | undefined) ?? []), entry];
   }
   return parts;
+}
+
+/**
+ * A section or entry of a city's data file as the content reads it: with the city's ID (`cityId`), which the city's
+ * folder gives (cities/<cityId>/), after the key `after` (first without one), a copy when the file leaves it out.
+ * Written, it must be the folder's name.
+ */
+function withCityId(value: unknown, cityId: string, where: string, after?: string): unknown {
+  if (!isObject(value)) return value;
+  if ("cityId" in value) {
+    if (value.cityId !== cityId)
+      throw new Error(`${where} の cityId「${String(value.cityId)}」が、都市のフォルダの名前「${cityId}」と違います。cityId はフォルダの名前から入るので、書かずにおきます（cityId differs from the city folder）。`);
+    return value;
+  }
+  const entries = Object.entries(value);
+  const at = after === undefined ? 0 : entries.findIndex(([key]) => key === after) + 1;
+  return Object.fromEntries([...entries.slice(0, at), ["cityId", cityId], ...entries.slice(at)]);
 }
 
 function readDataFile(item: LayerFile, cityId: string | undefined): DataFileSource {

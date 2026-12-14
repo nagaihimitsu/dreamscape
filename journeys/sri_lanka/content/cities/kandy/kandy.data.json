@@ -16,11 +16,9 @@
     "backdropAssetId": "lk_img_kandy_lake"
   },
   "travel": {
-    "cityId": "kandy",
     "places": [
       {
         "id": "kandy_hotel",
-        "cityId": "kandy",
         "nameJa": "キャンディの宿",
         "nameEn": "Kandy Hotel",
         "latitude": 7.2878,
@@ -47,7 +45,6 @@
       },
       {
         "id": "kandy_temple_of_tooth",
-        "cityId": "kandy",
         "nameJa": "仏歯寺",
         "nameEn": "Temple of the Sacred Tooth Relic (Sri Dalada Maligawa)",
         "descriptionJa": "釈迦の歯（仏歯）をまつる寺。キャンディ王国の王宮の隣に建ち、今の二階建ての仏歯堂は18世紀前半の王が建てた。毎日、朝と夕方に儀式がある。",
@@ -106,7 +103,6 @@
       },
       {
         "id": "kandy_peradeniya",
-        "cityId": "kandy",
         "nameJa": "ペラデニヤ植物園",
         "nameEn": "Royal Botanic Gardens, Peradeniya",
         "descriptionJa": "1821年にできた王立の植物園。広さ147エーカー（約59ヘクタール）に4000種を超える植物があり、大きな芝生の上のベンジャミンの木やヤシの並木で知られる。",
@@ -165,7 +161,6 @@
       },
       {
         "id": "kandy_tea_museum",
-        "cityId": "kandy",
         "nameJa": "セイロン紅茶博物館",
         "nameEn": "Ceylon Tea Museum",
         "descriptionJa": "1925年に建った紅茶工場を直し、2001年に開いた博物館。古い機械や紅茶の歴史を見せ、いちばん上の階は紅茶の喫茶室。キャンディの町から約3km。",
@@ -227,7 +222,6 @@
       },
       {
         "id": "kandy_lake",
-        "cityId": "kandy",
         "nameJa": "キャンディ湖",
         "nameEn": "Kandy Lake",
         "descriptionJa": "1807年に最後のキャンディ王が田んぼをせき止めて造った人工の湖。まわりは約3.2kmで、雲の形の白い壁（ワラクル・ビャンマ）が岸の一部を囲む。",
@@ -272,7 +266,6 @@
       },
       {
         "id": "kandy_udawattakele",
-        "cityId": "kandy",
         "nameJa": "ウダワッタケレの森",
         "nameEn": "Udawattakele Forest Reserve",
         "descriptionJa": "仏歯寺の裏の丘に広がる森の保護区。王の時代は人が入れない王家の森だった。サルや鳥が多く、池のそばや尾根を歩く道がある。",
@@ -323,7 +316,6 @@
       },
       {
         "id": "kandy_arthurs_seat",
-        "cityId": "kandy",
         "nameJa": "アーサーズ・シート",
         "nameEn": "Arthur's Seat Viewpoint",
         "descriptionJa": "湖の南の丘の上にある展望台。キャンディの町と人工の湖、湖の向こうの仏歯寺を見わたせる。",
@@ -368,7 +360,6 @@
       },
       {
         "id": "kandy_dance",
-        "cityId": "kandy",
         "nameJa": "キャンディアン・ダンスの会場（キャンディ芸術協会）",
         "nameEn": "Kandyan Art Association & Cultural Centre (Kandyan dance show)",
         "descriptionJa": "湖の北の岸にあるキャンディ芸術協会の会館。毎日夕方に、太鼓と踊り、火の上を歩く技を見せるキャンディアン・ダンスの舞台がある。",
@@ -435,7 +426,6 @@
       },
       {
         "id": "kandy_market",
-        "cityId": "kandy",
         "nameJa": "キャンディ中央市場",
         "nameEn": "Kandy Municipal Central Market",
         "descriptionJa": "町の中心にある公営の市場。食べ物や香辛料、薬草の飲み物、手工芸品、布などを売り、公営なので値段は一つと案内されている。",
@@ -486,7 +476,6 @@
       },
       {
         "id": "kandy_garrison_cemetery",
-        "cityId": "kandy",
         "nameJa": "英国駐屯地墓地",
         "nameEn": "British Garrison Cemetery",
         "descriptionJa": "イギリスがキャンディ王国を取った直後の1817年にできた墓地。1873年まで使われ、植民地時代のイギリスの兵士や役人などが眠る。",
@@ -545,7 +534,6 @@
       },
       {
         "id": "kandy_queens_hotel",
-        "cityId": "kandy",
         "nameJa": "クイーンズ・ホテル",
         "nameEn": "Queen's Hotel",
         "descriptionJa": "湖の北西のはしにある古いホテル。もとは最後のキャンディ王の時代の屋敷で、イギリスの総督の館などを経て、1869年からクイーンズ・ホテルになった。",
@@ -8338,7 +8326,6 @@
     "events": [
       {
         "id": "lk_kandy_main_temple_of_tooth",
-        "cityId": "kandy",
         "placeId": "kandy_temple_of_tooth",
         "titleJa": "仏歯寺を訪ねる",
         "activityMinutes": 90,
@@ -8347,7 +8334,6 @@
       },
       {
         "id": "lk_kandy_main_peradeniya",
-        "cityId": "kandy",
         "placeId": "kandy_peradeniya",
         "titleJa": "ペラデニヤ植物園を歩いて巡る",
         "activityMinutes": 150,
@@ -8356,7 +8342,6 @@
       },
       {
         "id": "lk_kandy_main_tea_museum",
-        "cityId": "kandy",
         "placeId": "kandy_tea_museum",
         "titleJa": "セイロン紅茶博物館を見学する",
         "activityMinutes": 60,
@@ -8365,7 +8350,6 @@
       },
       {
         "id": "lk_kandy_main_lake",
-        "cityId": "kandy",
         "placeId": "kandy_lake",
         "titleJa": "キャンディ湖のまわりを歩く",
         "activityMinutes": 60,
@@ -8374,7 +8358,6 @@
       },
       {
         "id": "lk_kandy_date_udawattakele",
-        "cityId": "kandy",
         "placeId": "kandy_udawattakele",
         "titleJa": "ウダワッタケレの森の小道を歩く",
         "activityMinutes": 90,
@@ -8383,7 +8366,6 @@
       },
       {
         "id": "lk_kandy_date_arthurs_seat",
-        "cityId": "kandy",
         "placeId": "kandy_arthurs_seat",
         "titleJa": "アーサーズ・シートから湖と町を見下ろす",
         "activityMinutes": 30,
@@ -8392,7 +8374,6 @@
       },
       {
         "id": "lk_kandy_date_dance",
-        "cityId": "kandy",
         "placeId": "kandy_dance",
         "titleJa": "キャンディアン・ダンスの舞台を見る",
         "activityMinutes": 90,
@@ -8401,7 +8382,6 @@
       },
       {
         "id": "lk_kandy_date_market",
-        "cityId": "kandy",
         "placeId": "kandy_market",
         "titleJa": "中央市場で香辛料や果物の店を見て回る",
         "activityMinutes": 45,
@@ -8410,7 +8390,6 @@
       },
       {
         "id": "lk_kandy_date_garrison_cemetery",
-        "cityId": "kandy",
         "placeId": "kandy_garrison_cemetery",
         "titleJa": "英国駐屯地墓地の古い墓碑を見て歩く",
         "activityMinutes": 40,
@@ -8419,7 +8398,6 @@
       },
       {
         "id": "lk_kandy_date_queens_hotel",
-        "cityId": "kandy",
         "placeId": "kandy_queens_hotel",
         "titleJa": "クイーンズ・ホテルのラウンジでひと休みする",
         "activityMinutes": 60,
@@ -8437,7 +8415,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "kandy",
     "sourceRefs": {
       "walk_1": {
         "publisher": "Wikivoyage",

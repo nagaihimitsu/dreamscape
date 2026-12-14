@@ -16,11 +16,9 @@
     "backdropAssetId": "lk_img_sigiriya_rock"
   },
   "travel": {
-    "cityId": "sigiriya",
     "places": [
       {
         "id": "sigiriya_hotel",
-        "cityId": "sigiriya",
         "nameJa": "シーギリヤの宿",
         "nameEn": "Sigiriya Hotel",
         "latitude": 7.9498094,
@@ -47,7 +45,6 @@
       },
       {
         "id": "sigiriya_rock",
-        "cityId": "sigiriya",
         "nameJa": "シーギリヤ・ロック",
         "nameEn": "Sigiriya Rock",
         "descriptionJa": "平原から約200mそびえる岩の上に、5世紀にカッサパ1世が王宮を築いた古代都市の跡。中腹のライオンの門、壁画、鏡の壁、ふもとの庭園が残る。",
@@ -122,7 +119,6 @@
       },
       {
         "id": "sigiriya_pidurangala",
-        "cityId": "sigiriya",
         "nameJa": "ピドゥランガラ",
         "nameEn": "Pidurangala Rock",
         "descriptionJa": "シーギリヤ・ロックの北約1kmの岩山。古い僧院の跡で、中腹にれんがの大きな寝仏がある。頂上からシーギリヤ・ロックがよく見える。",
@@ -189,7 +185,6 @@
       },
       {
         "id": "sigiriya_dambulla",
-        "cityId": "sigiriya",
         "nameJa": "ダンブッラ石窟寺院",
         "nameEn": "Dambulla Cave Temple",
         "descriptionJa": "大きな岩の下の5つの洞窟に、153体の仏像と約2,100㎡の壁画がある寺院。紀元前1世紀から続き、スリランカで最も大きく、よく残る石窟寺院。",
@@ -256,7 +251,6 @@
       },
       {
         "id": "sigiriya_polonnaruwa",
-        "cityId": "sigiriya",
         "nameJa": "ポロンナルワ",
         "nameEn": "Polonnaruwa",
         "descriptionJa": "11〜13世紀のスリランカの都の跡。王宮、円形の仏塔堂ワタダーゲ、岩に彫った仏像のガル・ヴィハーラなどが広い森の中に残る。",
@@ -324,7 +318,6 @@
       },
       {
         "id": "sigiriya_kandalama",
-        "cityId": "sigiriya",
         "nameJa": "カンダラマ・ウェワ",
         "nameEn": "Kandalama Reservoir",
         "descriptionJa": "ダンブッラの東にある、かんがい用のため池。高さ21m・長さ1,600mの堤で川をせき止めて造られ、森の山に囲まれた景色で知られる。",
@@ -361,7 +354,6 @@
       },
       {
         "id": "sigiriya_popham",
-        "cityId": "sigiriya",
         "nameJa": "ポファム植物園",
         "nameEn": "Popham's Arboretum",
         "descriptionJa": "ダンブッラの東の、乾燥地帯の森を育て直した植物園。英国人サム・ポファムが1963年に買った土地から始まり、今は国の研究所が守る。",
@@ -420,7 +412,6 @@
       },
       {
         "id": "sigiriya_ibbankatuwa",
-        "cityId": "sigiriya",
         "nameJa": "イッバンカトゥワの巨石の墓",
         "nameEn": "Ibbankatuwa Megalithic Tombs",
         "descriptionJa": "ダンブッラの町の南西約5kmにある、先史〜原史時代の墓地の跡。石の板を組んだ墓が並び、考古学の保護地になっている。",
@@ -471,7 +462,6 @@
       },
       {
         "id": "sigiriya_kaludiya_pokuna",
-        "cityId": "sigiriya",
         "nameJa": "カルディヤ・ポクナ",
         "nameEn": "Kaludiya Pokuna Forest Monastery",
         "descriptionJa": "カンダラマ・ウェワの近くの森の中にある、古い仏教の僧院の跡。名前のもとになった黒い池のまわりに、仏塔や石の柱、洞窟が残る。",
@@ -522,7 +512,6 @@
       },
       {
         "id": "sigiriya_water_garden",
-        "cityId": "sigiriya",
         "nameJa": "シーギリヤの水の庭園",
         "nameEn": "Sigiriya Water Gardens",
         "descriptionJa": "シーギリヤ・ロックの西に広がる、5世紀の王の庭園の跡。池・水路・噴水が左右対称に並び、水の仕組みの一部は今も働いている。",
@@ -581,7 +570,6 @@
       },
       {
         "id": "sigiriya_golden_temple",
-        "cityId": "sigiriya",
         "nameJa": "ダンブッラの黄金寺院",
         "nameEn": "Golden Temple of Dambulla",
         "descriptionJa": "ダンブッラ石窟寺院の岩のふもとにある、新しく色あざやかな寺。建物の上に大きな金色の仏像が座り、石窟寺院から下りる道の遠くからも見える。",
@@ -8686,7 +8674,6 @@
     "events": [
       {
         "id": "lk_sigiriya_main_rock",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_rock",
         "titleJa": "シーギリヤ・ロックに登る",
         "activityMinutes": 180,
@@ -8695,7 +8682,6 @@
       },
       {
         "id": "lk_sigiriya_main_pidurangala",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_pidurangala",
         "titleJa": "ピドゥランガラに登る",
         "activityMinutes": 120,
@@ -8704,7 +8690,6 @@
       },
       {
         "id": "lk_sigiriya_main_dambulla",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_dambulla",
         "titleJa": "ダンブッラ石窟寺院を訪ねる",
         "activityMinutes": 90,
@@ -8713,7 +8698,6 @@
       },
       {
         "id": "lk_sigiriya_main_polonnaruwa",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_polonnaruwa",
         "titleJa": "ポロンナルワを巡る",
         "activityMinutes": 240,
@@ -8722,7 +8706,6 @@
       },
       {
         "id": "lk_sigiriya_date_kandalama",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_kandalama",
         "titleJa": "カンダラマ・ウェワのほとりを歩く",
         "activityMinutes": 60,
@@ -8731,7 +8714,6 @@
       },
       {
         "id": "lk_sigiriya_date_popham",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_popham",
         "titleJa": "ポファム植物園の森の小道を歩く",
         "activityMinutes": 60,
@@ -8740,7 +8722,6 @@
       },
       {
         "id": "lk_sigiriya_date_ibbankatuwa",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_ibbankatuwa",
         "titleJa": "イッバンカトゥワの石の墓を見て歩く",
         "activityMinutes": 45,
@@ -8749,7 +8730,6 @@
       },
       {
         "id": "lk_sigiriya_date_kaludiya_pokuna",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_kaludiya_pokuna",
         "titleJa": "カルディヤ・ポクナの池と僧院の跡を歩く",
         "activityMinutes": 60,
@@ -8758,7 +8738,6 @@
       },
       {
         "id": "lk_sigiriya_date_water_garden",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_water_garden",
         "titleJa": "シーギリヤの水の庭園を歩く",
         "activityMinutes": 60,
@@ -8767,7 +8746,6 @@
       },
       {
         "id": "lk_sigiriya_date_golden_temple",
-        "cityId": "sigiriya",
         "placeId": "sigiriya_golden_temple",
         "titleJa": "黄金寺院の大仏を見上げる",
         "activityMinutes": 45,
@@ -8813,7 +8791,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "sigiriya",
     "sourceRefs": {
       "walk_1": {
         "publisher": "Wikivoyage",
@@ -11627,7 +11604,6 @@
     {
       "schemaVersion": 1,
       "id": "lk_sigiriya_tour_polonnaruwa",
-      "cityId": "sigiriya",
       "titleJa": "ポロンナルワの日帰りツアー",
       "summaryJa": "宿から車でポロンナルワの古代都市へ行き、遺跡を4時間ほど見て回って宿へ戻る。運転手つきの車と、2人分の入場券が入る。",
       "steps": [

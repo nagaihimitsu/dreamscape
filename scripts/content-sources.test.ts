@@ -190,6 +190,25 @@ describe("loadContentSources with journey layers", () => {
     ]);
   });
 
+  it("puts the city folder's name in as cityId where the data file leaves it out, and stops a cityId of another city", () => {
+    city(MILANO, "milano", { travel: { places: [{ id: "duomo", nameJa: "ドゥオモ" }], events: [{ id: "mi_visit", placeId: "duomo" }], routes: [] },
+      transit: { schemaVersion: 2, sourceRefs: {} }, tours: [{ id: "mi_tour", titleJa: "ツアー" }] });
+    const sources = loadContentSources(root);
+    const milano = requireCity(sources, "milano");
+    const travel = milano.travel as { places: object[]; events: object[] };
+    expect(travel).toEqual({ cityId: "milano", places: [{ id: "duomo", cityId: "milano", nameJa: "ドゥオモ" }],
+      events: [{ id: "mi_visit", cityId: "milano", placeId: "duomo" }], routes: [] });
+    // In the place it was written in before (the key order of the generated files stays).
+    expect([travel, travel.places[0], travel.events[0], milano.transit as object].map((value) => Object.keys(value))).toEqual([
+      ["cityId", "places", "events", "routes"], ["id", "cityId", "nameJa"], ["id", "cityId", "placeId"], ["schemaVersion", "cityId", "sourceRefs"]]);
+    expect(sources.tourFiles.find((tour) => tour.id === "mi_tour")!.data).toEqual({ id: "mi_tour", cityId: "milano", titleJa: "ツアー" });
+    // The data file as read stays as written.
+    expect((sources.dataFiles.find((item) => item.cityId === "milano")!.data.travel as { places: object[] }).places).toEqual([{ id: "duomo", nameJa: "ドゥオモ" }]);
+    city(MILANO, "milano", { travel: { cityId: "milano", places: [{ id: "duomo", cityId: "delhi" }], events: [] } });
+    expect(() => loadContentSources(root)).toThrow(`${path.join(root, `${MILANO}/cities/milano/milano.data.json`)} の travel.places の cityId「delhi」が、` +
+      "都市のフォルダの名前「milano」と違います");
+  });
+
   it("stops an image in a journey's public/ and anything but an image in a photos folder, and one served path given twice", () => {
     write(`${MILANO}/public/assets/tourism/milano/duomo.webp`, "image");
     expect(() => loadContentSources(root)).toThrow(`Unknown content file: ${path.join(root, `${MILANO}/public/assets/tourism/milano/duomo.webp`)}` +

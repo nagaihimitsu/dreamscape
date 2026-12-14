@@ -56,7 +56,7 @@ export const tourismAssetSchema = z
     width: z.number().int().positive(),
     height: z.number().int().positive(),
     altJa: japanese,
-    isPlaceholder: z.boolean(),
+    isPlaceholder: z.boolean().default(false),
     sourceUrl: https,
     licenseName: text,
     licenseUrl: https,

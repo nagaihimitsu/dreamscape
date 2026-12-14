@@ -15,11 +15,9 @@
     "productionStatus": "prototype"
   },
   "travel": {
-    "cityId": "luang_prabang",
     "places": [
       {
         "id": "luang_prabang_xieng_thong",
-        "cityId": "luang_prabang",
         "nameJa": "ワット・シェントーン",
         "nameEn": "Wat Xieng Thong",
         "latitude": 19.8975,
@@ -61,7 +59,6 @@
       },
       {
         "id": "luang_prabang_royal_palace",
-        "cityId": "luang_prabang",
         "nameJa": "旧王宮・国立博物館",
         "nameEn": "Royal Palace National Museum",
         "latitude": 19.8921,
@@ -103,7 +100,6 @@
       },
       {
         "id": "luang_prabang_phousi",
-        "cityId": "luang_prabang",
         "nameJa": "プーシーの丘",
         "nameEn": "Phou Si Hill",
         "latitude": 19.8904,
@@ -145,7 +141,6 @@
       },
       {
         "id": "luang_prabang_wat_mai",
-        "cityId": "luang_prabang",
         "nameJa": "ワット・マイ",
         "nameEn": "Wat Mai Suwannaphumaham",
         "latitude": 19.8905738,
@@ -187,7 +182,6 @@
       },
       {
         "id": "luang_prabang_ethnology",
-        "cityId": "luang_prabang",
         "nameJa": "民族学センター",
         "nameEn": "Traditional Arts and Ethnology Centre",
         "latitude": 19.8886,
@@ -229,7 +223,6 @@
       },
       {
         "id": "luang_prabang_heuan_chan",
-        "cityId": "luang_prabang",
         "nameJa": "ヘウアン・チャン文化遺産の家",
         "nameEn": "Heuan Chan Heritage House",
         "latitude": 19.89288,
@@ -271,7 +264,6 @@
       },
       {
         "id": "luang_prabang_wat_sen",
-        "cityId": "luang_prabang",
         "nameJa": "ワット・セーン",
         "nameEn": "Wat Sensoukharam",
         "latitude": 19.89537,
@@ -313,7 +305,6 @@
       },
       {
         "id": "luang_prabang_wat_phol_phao",
-        "cityId": "luang_prabang",
         "nameJa": "ワット・ポンパオ",
         "nameEn": "Wat Phol Phao",
         "latitude": 19.878889,
@@ -355,7 +346,6 @@
       },
       {
         "id": "luang_prabang_haw_pha_bang",
-        "cityId": "luang_prabang",
         "nameJa": "ホー・パバーン",
         "nameEn": "Haw Pha Bang",
         "latitude": 19.89175,
@@ -397,7 +387,6 @@
       },
       {
         "id": "luang_prabang_night_market",
-        "cityId": "luang_prabang",
         "nameJa": "ルアンパパーン夜市",
         "nameEn": "Luang Prabang Night Market",
         "latitude": 19.8913699,
@@ -439,7 +428,6 @@
       },
       {
         "id": "luang_prabang_hotel",
-        "cityId": "luang_prabang",
         "nameJa": "ルアンパパーンの架空の滞在先",
         "nameEn": "Fictional Luang Prabang lodging",
         "latitude": 19.88888,
@@ -4552,7 +4540,6 @@
     "events": [
       {
         "id": "lpb_luang_prabang_main_xieng_thong",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_xieng_thong",
         "titleJa": "ワット・シェントーンを訪ねる",
         "contentStatus": "pending_content",
@@ -4561,7 +4548,6 @@
       },
       {
         "id": "lpb_luang_prabang_main_royal_palace",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_royal_palace",
         "titleJa": "旧王宮・国立博物館を訪ねる",
         "contentStatus": "pending_content",
@@ -4570,7 +4556,6 @@
       },
       {
         "id": "lpb_luang_prabang_main_phousi",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_phousi",
         "titleJa": "プーシーの丘を訪ねる",
         "contentStatus": "pending_content",
@@ -4579,7 +4564,6 @@
       },
       {
         "id": "lpb_luang_prabang_main_wat_mai",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_wat_mai",
         "titleJa": "ワット・マイを訪ねる",
         "contentStatus": "pending_content",
@@ -4588,7 +4572,6 @@
       },
       {
         "id": "lpb_luang_prabang_date_ethnology",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_ethnology",
         "titleJa": "民族学センターを訪ねる",
         "contentStatus": "pending_content",
@@ -4597,7 +4580,6 @@
       },
       {
         "id": "lpb_luang_prabang_date_heuan_chan",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_heuan_chan",
         "titleJa": "ヘウアン・チャン文化遺産の家を訪ねる",
         "contentStatus": "pending_content",
@@ -4606,7 +4588,6 @@
       },
       {
         "id": "lpb_luang_prabang_date_wat_sen",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_wat_sen",
         "titleJa": "ワット・セーンを訪ねる",
         "contentStatus": "pending_content",
@@ -4615,7 +4596,6 @@
       },
       {
         "id": "lpb_luang_prabang_date_wat_phol_phao",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_wat_phol_phao",
         "titleJa": "ワット・ポンパオを訪ねる",
         "contentStatus": "pending_content",
@@ -4624,7 +4604,6 @@
       },
       {
         "id": "lpb_luang_prabang_date_haw_pha_bang",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_haw_pha_bang",
         "titleJa": "ホー・パバーンを訪ねる",
         "contentStatus": "pending_content",
@@ -4633,7 +4612,6 @@
       },
       {
         "id": "lpb_luang_prabang_date_night_market",
-        "cityId": "luang_prabang",
         "placeId": "luang_prabang_night_market",
         "titleJa": "ルアンパパーン夜市を訪ねる",
         "contentStatus": "pending_content",
@@ -4686,7 +4664,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "luang_prabang",
     "sourceRefs": {
       "model": {
         "publisher": "Dreamscape ゲーム編集",

@@ -16,11 +16,9 @@
     "backdropAssetId": "lk_img_ella_nine_arch_bridge"
   },
   "travel": {
-    "cityId": "ella",
     "places": [
       {
         "id": "ella_hotel",
-        "cityId": "ella",
         "nameJa": "エラの宿",
         "nameEn": "Ella Hotel",
         "latitude": 6.8738,
@@ -47,7 +45,6 @@
       },
       {
         "id": "ella_nine_arch_bridge",
-        "cityId": "ella",
         "nameJa": "ナイン・アーチ・ブリッジ",
         "nameEn": "Nine Arch Bridge",
         "descriptionJa": "エラとデモダラの間の谷にかかる、九つのアーチの鉄道橋。1919年に完成し、「空の橋」とも呼ばれる。列車が渡る時間に合わせて多くの人が集まる。",
@@ -114,7 +111,6 @@
       },
       {
         "id": "ella_little_adams_peak",
-        "cityId": "ella",
         "nameJa": "リトル・アダムズ・ピーク",
         "nameEn": "Little Adam's Peak",
         "descriptionJa": "町の南東にある、ピラミッドのような形の高さ1,141mの山。茶畑を抜けて上り、頂上の尾根からエラ・ロックや谷を見わたせる。比べるとやさしい山歩き。",
@@ -173,7 +169,6 @@
       },
       {
         "id": "ella_halpewatte",
-        "cityId": "ella",
         "nameJa": "ウバ・ハルペワッテ紅茶工場",
         "nameEn": "Uva Halpewatte Tea Factory",
         "descriptionJa": "町の北西の丘にある、今も動いている紅茶工場。案内つきの見学で、摘んだ葉が紅茶になるまでの作り方を見て、最後に紅茶を飲みくらべる。",
@@ -240,7 +235,6 @@
       },
       {
         "id": "ella_horton_plains",
-        "cityId": "ella",
         "nameJa": "ホートン・プレインズ国立公園",
         "nameEn": "Horton Plains National Park",
         "descriptionJa": "海抜2,100〜2,300mの草原と雲霧林の国立公園。世界遺産「スリランカの中央高地」の一部。約9kmの輪の道で、870mの崖ワールズ・エンドとベイカーの滝を巡る。",
@@ -324,7 +318,6 @@
       },
       {
         "id": "ella_station",
-        "cityId": "ella",
         "nameJa": "エラ駅",
         "nameEn": "Ella Railway Station",
         "descriptionJa": "1918年に開いた、山の中の線路の小さな駅。ホームは一つで、本線を走るすべての列車が止まる。",
@@ -377,7 +370,6 @@
       },
       {
         "id": "ella_ravana_falls",
-        "cityId": "ella",
         "nameJa": "ラーワナの滝",
         "nameEn": "Ravana Falls (Ravana Ella)",
         "descriptionJa": "町の南、エラ・ギャップを下る道のわきにある、高さ約25mの幅の広い滝。雨の季節は水が多く、乾いた季節は少なくなる。",
@@ -436,7 +428,6 @@
       },
       {
         "id": "ella_rock",
-        "cityId": "ella",
         "nameJa": "エラ・ロック",
         "nameEn": "Ella Rock",
         "descriptionJa": "町の南にそびえる岩山。線路の上と茶畑を歩いて上る、リトル・アダムズ・ピークより大変な山歩きで、頂上からまわりの山や谷を広く見わたせる。",
@@ -487,7 +478,6 @@
       },
       {
         "id": "ella_demodara",
-        "cityId": "ella",
         "nameJa": "デモダラ駅のループ",
         "nameEn": "Demodara Railway Station (Demodara Loop)",
         "descriptionJa": "線路が丘を輪の形に回り、トンネルで自分の下をくぐる「デモダラ・ループ」で知られる駅。トンネルは駅のちょうど真下を通る。",
@@ -540,7 +530,6 @@
       },
       {
         "id": "ella_dowa",
-        "cityId": "ella",
         "nameJa": "ドーワ寺院",
         "nameEn": "Dhowa Rock Temple (Dowa Raja Maha Viharaya)",
         "descriptionJa": "岩の寺。2000年より前に建ったと言われ、岩の壁に彫りかけのまま残った高さ約11mの仏像と、壁画のある洞窟の堂がある。",
@@ -599,7 +588,6 @@
       },
       {
         "id": "ella_ravana_cave",
-        "cityId": "ella",
         "nameJa": "ラーワナの洞窟",
         "nameEn": "Ravana Cave (Ravana Ella Cave)",
         "descriptionJa": "町の南の崖にある洞窟。ラーワナ王がシーター姫を隠したという言い伝えがあり、2万5000年前に人が住んだ跡も見つかった。下の寺から長い石段を上る。",
@@ -6144,7 +6132,6 @@
     "events": [
       {
         "id": "lk_ella_main_nine_arch_bridge",
-        "cityId": "ella",
         "placeId": "ella_nine_arch_bridge",
         "titleJa": "ナイン・アーチ・ブリッジを訪ねる",
         "activityMinutes": 60,
@@ -6153,7 +6140,6 @@
       },
       {
         "id": "lk_ella_main_little_adams_peak",
-        "cityId": "ella",
         "placeId": "ella_little_adams_peak",
         "titleJa": "リトル・アダムズ・ピークに登る",
         "activityMinutes": 60,
@@ -6162,7 +6148,6 @@
       },
       {
         "id": "lk_ella_main_halpewatte",
-        "cityId": "ella",
         "placeId": "ella_halpewatte",
         "titleJa": "ハルペワッテ紅茶工場を見学する",
         "activityMinutes": 60,
@@ -6171,7 +6156,6 @@
       },
       {
         "id": "lk_ella_main_horton_plains",
-        "cityId": "ella",
         "placeId": "ella_horton_plains",
         "titleJa": "ホートン・プレインズのワールズ・エンドを巡る",
         "activityMinutes": 240,
@@ -6180,7 +6164,6 @@
       },
       {
         "id": "lk_ella_date_station",
-        "cityId": "ella",
         "placeId": "ella_station",
         "titleJa": "エラ駅のホームで列車を待つ",
         "activityMinutes": 30,
@@ -6189,7 +6172,6 @@
       },
       {
         "id": "lk_ella_date_ravana_falls",
-        "cityId": "ella",
         "placeId": "ella_ravana_falls",
         "titleJa": "ラーワナの滝を見上げる",
         "activityMinutes": 45,
@@ -6198,7 +6180,6 @@
       },
       {
         "id": "lk_ella_date_rock",
-        "cityId": "ella",
         "placeId": "ella_rock",
         "titleJa": "エラ・ロックに上って谷を見下ろす",
         "activityMinutes": 90,
@@ -6207,7 +6188,6 @@
       },
       {
         "id": "lk_ella_date_demodara",
-        "cityId": "ella",
         "placeId": "ella_demodara",
         "titleJa": "デモダラ駅で線路の輪とトンネルを見る",
         "activityMinutes": 45,
@@ -6216,7 +6196,6 @@
       },
       {
         "id": "lk_ella_date_dowa",
-        "cityId": "ella",
         "placeId": "ella_dowa",
         "titleJa": "ドーワ寺院で彫りかけの大仏を見る",
         "activityMinutes": 45,
@@ -6225,7 +6204,6 @@
       },
       {
         "id": "lk_ella_date_ravana_cave",
-        "cityId": "ella",
         "placeId": "ella_ravana_cave",
         "titleJa": "石段を上ってラーワナの洞窟に入る",
         "activityMinutes": 60,
@@ -6244,7 +6222,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "ella",
     "sourceRefs": {
       "walk_1": {
         "publisher": "Wikivoyage",
@@ -8762,7 +8739,6 @@
     {
       "schemaVersion": 1,
       "id": "lk_ella_tour_horton_plains",
-      "cityId": "ella",
       "titleJa": "ホートン・プレインズ国立公園への車のツアー",
       "summaryJa": "宿から車でホートン・プレインズへ行き、ワールズ・エンドとベイカーの滝を巡る輪の道を歩いて、宿へ戻る。車と運転手、2人分の公園の入場券と車の入場料が入る。",
       "steps": [

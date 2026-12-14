@@ -177,11 +177,11 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 作るもの：
   - 乗り物の宣言（`manifest.json` の `transportModes`）：`{ id, nameJa, movingJa, kind, rental?, se? }`。`kind` は演出の絵で、`rail`・`tram`・`bus`・`car`・`three_wheeler`・`bicycle` から選ぶ。徒歩（`walk`）は宣言しない。借りる乗り物は `"rental": true` と、設定の `rentals`。
   - 宿と都市の設定（都市のデータファイルの `travelSettings`）：`hotelPlaceId`、`initialBudget`、`lodgingCost`（`cityPlan.lodgingCost` と同じ）、`retryMinutes`、`notes`（ゲーム用の前提のメモ）、任意の `storyBackgroundId`・`rentals`。
-  - 地点（`travel` の `places`）：`id`・`cityId`・`nameJa`・`nameEn`・`latitude`・`longitude`・`backgroundId`・`sources`、任意の `openingWindows`・`closedWeekdays`。観光地の地点は `landmarkIds` で観察を指す（合わないと止まる）。デートの地点は、デートの地図の出来事の `placeId` が指す。
-  - 地図の出来事（同じファイルの `events`）：それが始める場面（観光地の場面・推理クイズ・フィナーレ）かデートと同じID、`cityId`・`placeId`・`titleJa`・`activityMinutes`・任意の `admissionCost`（2人分）。脚本がまだない出来事は `"contentStatus": "pending_content"`（制作中の都市だけ。`journey:release -- --apply` が外す）。
+  - 地点（`travel` の `places`）：`id`・`nameJa`・`nameEn`・`latitude`・`longitude`・`backgroundId`・`sources`、任意の `openingWindows`・`closedWeekdays`。観光地の地点は `landmarkIds` で観察を指す（合わないと止まる）。デートの地点は、デートの地図の出来事の `placeId` が指す。
+  - 地図の出来事（同じファイルの `events`）：それが始める場面（観光地の場面・推理クイズ・フィナーレ）かデートと同じID、`placeId`・`titleJa`・`activityMinutes`・任意の `admissionCost`（2人分）。脚本がまだない出来事は `"contentStatus": "pending_content"`（制作中の都市だけ。`journey:release -- --apply` が外す）。
   - 経路（`routes`）：片道ごとに `fromPlaceId`・`toPlaceId`・`mode`・`minutes`・`cost`（片道の `farePartySize` 人分）・`estimation: "game_model"`・`sources`・任意の `transferNote`（40字まで。超えると止まる）。各地点に同じ地点への徒歩0分の経路も置く（ないと止まる）。
   - 交通判断台帳（`transit`、`schemaVersion: 2`）：地点の組（向きを区別）×乗り物ごとに `available`・`not_suitable`・`not_applicable`・`inconclusive` と、`checkedAt`・`reasonJa`・出典。
-  - 地点・経路・台帳は手順6の都市のデータファイルにまとめて書ける。
+  - 地点・経路・台帳は手順6の都市のデータファイルにまとめて書ける。都市のID（`cityId`）は、`travel`・地点・出来事・台帳・ツアーには書かない（読み込むときに都市のフォルダの名前から入る）。
 - 守る決まり：
   - 乗り物は旅行編で徒歩のほかに2つまで（場合Aでは今の2つから選ぶ）。
   - 乗り物の経路は、ゲーム用の推定の印と事実の出典（`documented_fact`）を持つ。推定の根拠は `hypothesis` の出典にする。資料のない仮の値は、台帳の理由にそう書く。
@@ -225,7 +225,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 前に要るもの：手順2。都市データの登録（手順6）より先に要る（画像を先に置いてから都市のデータを書く）。
 - 作るもの：
   - 写真のファイル：`<旅行編>/cities/<都市>/photos/tourism/<フォルダ>/<名前>.webp`（どの都市とも決めない写真は `<旅行編>/photos/tourism/<フォルダ>/<名前>.webp`。配信時は `assets/tourism/<フォルダ>/<名前>.webp`）。観光写真は、旅行編ごとに `tourism/<フォルダ>/` の中に置き、`tourism/` の直下には置かない（2026-12-12のユーザー判断「そろえる。ミラノ編もmilanoにする」）。`<フォルダ>` は、その旅行編の `manifest.json` の `authoring.imageDirectory` に書く（エジプト編は `assets/tourism/egypt`、ミラノ編は `assets/tourism/milano`）。インド編のフォルダは、今は `india`（`assets/tourism/india`）。
-  - 画像の台帳：`journey.data.json` の `tourism/catalog.json` の `assets` に、`id`・`path`（配信時のパス。写真の置き場の `photos/<x>` なら `assets/<x>`）・`width`・`height`・`altJa`・`isPlaceholder: false`・`sourceUrl`・`licenseName`・`licenseUrl`・`creditJa`・`modificationJa`・`checkedAt`。
+  - 画像の台帳：`journey.data.json` の `tourism/catalog.json` の `assets` に、`id`・`path`（配信時のパス。写真の置き場の `photos/<x>` なら `assets/<x>`）・`width`・`height`・`altJa`・`sourceUrl`・`licenseName`・`licenseUrl`・`creditJa`・`modificationJa`・`checkedAt`。
   - 背景：`journey.data.json` の `romance/presentation.json` の `backgrounds` に `imageAssetId`（任意で `imagePosition`）。写真がない背景は `fallback: "neutral"`。
 - 守る決まり：
   - 写真家の権利と、写っているもの（被写体）の権利を確かめる。AIで作った図を、実物の細部の根拠にしない。

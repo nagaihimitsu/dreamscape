@@ -17,11 +17,9 @@
     "backdropAssetId": "eg_img_luxor_temple"
   },
   "travel": {
-    "cityId": "luxor",
     "places": [
       {
         "id": "luxor_hotel",
-        "cityId": "luxor",
         "nameJa": "ルクソールの宿",
         "nameEn": "Luxor Hotel",
         "latitude": 25.7035,
@@ -40,7 +38,6 @@
       },
       {
         "id": "luxor_karnak",
-        "cityId": "luxor",
         "nameJa": "カルナック神殿",
         "nameEn": "Karnak Temple Complex",
         "descriptionJa": "ルクソールの東岸にあるアメン神の大神殿。羊の頭のスフィンクスが並ぶ入口から、塔門・列柱室・聖なる池が奥へ続く。",
@@ -89,7 +86,6 @@
       },
       {
         "id": "luxor_valley_of_kings",
-        "cityId": "luxor",
         "nameJa": "王家の谷",
         "nameEn": "Valley of the Kings",
         "descriptionJa": "ナイルの西岸の乾いた谷。新王国の王たちが地下の墓に葬られ、1922年にツタンカーメン王の墓が見つかった。",
@@ -144,7 +140,6 @@
       },
       {
         "id": "luxor_temple",
-        "cityId": "luxor",
         "nameJa": "ルクソール神殿",
         "nameEn": "Luxor Temple",
         "descriptionJa": "ルクソールの町の真ん中、ナイル沿いに立つ神殿。塔門の前には、対になるはずのオベリスクが1本だけ残る。",
@@ -190,7 +185,6 @@
       },
       {
         "id": "luxor_hatshepsut",
-        "cityId": "luxor",
         "nameJa": "ハトシェプスト女王葬祭殿",
         "nameEn": "Temple of Hatshepsut",
         "descriptionJa": "西岸の崖の前に、三段のテラスで建てられた女王の葬祭殿。中段の柱廊に、遠い国への船旅が描かれる。",
@@ -239,7 +233,6 @@
       },
       {
         "id": "luxor_memnon",
-        "cityId": "luxor",
         "nameJa": "メムノンの巨像",
         "nameEn": "Colossi of Memnon",
         "descriptionJa": "西岸の道ばたに座る、アメンヘテプ3世の2体の巨像。ローマ時代には、夜明けに像が音を出すと言われ、旅人が足に詩を刻んだ。",
@@ -279,7 +272,6 @@
       },
       {
         "id": "luxor_balloon",
-        "cityId": "luxor",
         "nameJa": "熱気球の発着場",
         "nameEn": "Hot Air Balloon Launch Site",
         "descriptionJa": "西岸の発着場から、日の出のころ熱気球が飛び立つ。空から、神殿や王家の谷のある西岸の山並みを見渡せる。",
@@ -327,7 +319,6 @@
       },
       {
         "id": "luxor_deir_el_medina",
-        "cityId": "luxor",
         "nameJa": "デイル・エル＝メディーナ",
         "nameEn": "Deir el-Medina",
         "descriptionJa": "西岸の小さな谷間に残る、王家の谷の墓を造った職人たちの村の跡。石の土台の上に、日干し煉瓦の家の壁が並ぶ。",
@@ -3524,7 +3515,6 @@
     "events": [
       {
         "id": "eg_luxor_main_karnak_battle",
-        "cityId": "luxor",
         "placeId": "luxor_karnak",
         "titleJa": "ルクソール一の案内人",
         "activityMinutes": 120,
@@ -3532,7 +3522,6 @@
       },
       {
         "id": "eg_luxor_main_valley_of_kings_battle",
-        "cityId": "luxor",
         "placeId": "luxor_valley_of_kings",
         "titleJa": "言った言葉、書いた言葉",
         "activityMinutes": 120,
@@ -3540,7 +3529,6 @@
       },
       {
         "id": "eg_luxor_special_c_hatshepsut",
-        "cityId": "luxor",
         "placeId": "luxor_hatshepsut",
         "titleJa": "四十二問目",
         "activityMinutes": 90,
@@ -3548,7 +3536,6 @@
       },
       {
         "id": "eg_luxor_finale_battle",
-        "cityId": "luxor",
         "placeId": "luxor_temple",
         "titleJa": "分かる客",
         "activityMinutes": 105,
@@ -3556,7 +3543,6 @@
       },
       {
         "id": "eg_luxor_date_hatshepsut",
-        "cityId": "luxor",
         "placeId": "luxor_hatshepsut",
         "titleJa": "付けひげの命令",
         "activityMinutes": 75,
@@ -3564,14 +3550,12 @@
       },
       {
         "id": "eg_luxor_date_memnon",
-        "cityId": "luxor",
         "placeId": "luxor_memnon",
         "titleJa": "聞こえた人のノート",
         "activityMinutes": 45
       },
       {
         "id": "eg_luxor_date_balloon",
-        "cityId": "luxor",
         "placeId": "luxor_balloon",
         "titleJa": "死者の岸の上の朝",
         "activityMinutes": 60,
@@ -3579,7 +3563,6 @@
       },
       {
         "id": "eg_luxor_special_b_deir_el_medina",
-        "cityId": "luxor",
         "placeId": "luxor_deir_el_medina",
         "titleJa": "一礼で終わる劇",
         "activityMinutes": 90,
@@ -3602,7 +3585,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "luxor",
     "sourceRefs": {
       "eg_luxor_fact": {
         "publisher": "Wikivoyage",

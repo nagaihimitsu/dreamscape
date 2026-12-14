@@ -18,11 +18,9 @@
     "backdropAssetId": "mi_milano_duomo_photo"
   },
   "travel": {
-    "cityId": "milano",
     "places": [
       {
         "id": "milano_duomo",
-        "cityId": "milano",
         "nameJa": "ドゥオモ広場",
         "nameEn": "Piazza del Duomo",
         "descriptionJa": "ドゥオモ広場は、ミラノの地理的・社会的な中心にある大広場で、ゴシック様式の大聖堂ドゥオモが名の由来。大聖堂は1386年に着工し、最後の扉が開かれた1965年まで、完成にほぼ6世紀を要した。中央に国王ヴィットーリオ・エマヌエーレ2世の像が立ち、王宮やガッレリアが広場を囲む。",
@@ -62,7 +60,6 @@
       },
       {
         "id": "milano_galleria",
-        "cityId": "milano",
         "nameJa": "ガッレリア",
         "nameEn": "Galleria Vittorio Emanuele II",
         "descriptionJa": "ヴィットーリオ・エマヌエーレ2世のガッレリアは、ミラノ中心部にある19世紀の屋根付きアーケード。建築家ジュゼッペ・メンゴーニが1867年に着工し、1878年に完成した。ガラスと鉄の天窓が大理石の床とモザイクを覆い、中央の八角形のまわりに老舗のカフェや店が並ぶ。",
@@ -102,7 +99,6 @@
       },
       {
         "id": "milano_supper",
-        "cityId": "milano",
         "nameJa": "最後の晩餐",
         "nameEn": "Last Supper Museum",
         "descriptionJa": "「最後の晩餐」は、サンタ・マリア・デッレ・グラツィエのドミニコ会修道院の旧食堂に描かれた、レオナルド・ダ・ヴィンチの壁画。1494年から1498年初めにかけて制作され、縦4.6m・横8.8mの画面が食堂の北の壁いっぱいを占める。1980年に教会・修道院とともに世界遺産に登録された。",
@@ -150,7 +146,6 @@
       },
       {
         "id": "milano_castello",
-        "cityId": "milano",
         "nameJa": "スフォルツェスコ城",
         "nameEn": "Sforza Castle, Filarete Gate",
         "descriptionJa": "スフォルツェスコ城は、15世紀にミラノ公フランチェスコ・スフォルツァが14世紀の城塞の跡に築いた城。正門のフィラレーテの塔は1521年に爆発で失われ、1900〜1905年に16世紀の図面をもとに再建された。現在は市の博物館や美術コレクションを数多く収めている。",
@@ -190,7 +185,6 @@
       },
       {
         "id": "milano_scala",
-        "cityId": "milano",
         "nameJa": "スカラ座前",
         "nameEn": "Piazza della Scala",
         "descriptionJa": "スカラ座前のスカラ広場は、ミラノ中心部にある歩行者用の広場。北西側に名の由来となった名高い歌劇場スカラ座が建ち、向かいの南東側にはミラノ市庁舎パラッツォ・マリーノが面している。広場の中央には、彫刻家ピエトロ・マーニによるレオナルド・ダ・ヴィンチの記念像（1872年）が立つ。",
@@ -230,7 +224,6 @@
       },
       {
         "id": "milano_brera",
-        "cityId": "milano",
         "nameJa": "ブレラ",
         "nameEn": "Brera Picture Gallery",
         "descriptionJa": "ブレラ絵画館は、ミラノのブレラ宮殿にある美術館。13世紀から20世紀までのイタリア絵画を代表する名品を集め、宗教画や大きな祭壇画が多く、ラファエロ《聖母の婚礼》やカラヴァッジョ《エマオの晩餐》などを所蔵する。宮殿には美術アカデミーや国立ブライデンセ図書館、天文台も同居している。",
@@ -270,7 +263,6 @@
       },
       {
         "id": "milano_darsena",
-        "cityId": "milano",
         "nameJa": "ダルセナ",
         "nameEn": "Scodellino Bridge, Darsena",
         "descriptionJa": "ダルセナは、ミラノのポルタ・ティチネーゼ地区、ヴェンティクアットロ・マッジョ広場に面して広がる水辺。長い工事を経て2015年4月に再整備され、歩いて巡れる広い水辺の空間と屋根付きの市営市場が生まれた。夕暮れには散策やアペリティーボを楽しむ人々でにぎわう、ナヴィリオ地区の玄関口。",
@@ -307,7 +299,6 @@
       },
       {
         "id": "milano_navigli",
-        "cityId": "milano",
         "nameJa": "ナヴィリオ洗濯屋小路",
         "nameEn": "Vicolo dei Lavandai",
         "descriptionJa": "ナヴィリオ洗濯屋小路（ヴィコロ・デイ・ラヴァンダイ）は、ナヴィリオ・グランデ運河沿いの通りから入る歴史ある小さな路地。名は「洗濯屋」を意味し、19世紀にこの仕事を男性が取り仕切ったため男性形のラヴァンダイと呼ばれる。かつての商店は、暖炉や格天井の趣を残すレストランになっている。",
@@ -352,7 +343,6 @@
       },
       {
         "id": "milano_satiro",
-        "cityId": "milano",
         "nameJa": "サン・サティロ教会",
         "nameEn": "Church of Santa Maria presso San Satiro",
         "descriptionJa": "サン・サティロ教会は、ドゥオモから数歩、トリノ通りの入口にある教会。9世紀に大司教アンスペルトが建てた小礼拝堂に始まり、聖母子像への信仰の高まりを受けて15世紀後半に新しい聖堂が建てられ、ブラマンテも工事に関わった。創建期の前ロマネスク様式の鐘楼が今も残る。",
@@ -397,7 +387,6 @@
       },
       {
         "id": "milano_roastery",
-        "cityId": "milano",
         "nameJa": "ロースタリー",
         "nameEn": "Starbucks Reserve Roastery Milan",
         "descriptionJa": "スターバックス・リザーブ・ロースタリー・ミラノは、ミラノ中心部のコルドゥージオ広場にある焙煎所併設のカフェ。2018年9月、1901年にルイジ・ブロッジが設計した歴史的建物の中に開業した。大きな焙煎機を囲んで焙煎の様子をぐるりと見渡せ、エスプレッソのバーや薪窯のベーカリーも備える。",
@@ -434,7 +423,6 @@
       },
       {
         "id": "milano_prada",
-        "cityId": "milano",
         "nameJa": "プラダ財団",
         "nameEn": "Fondazione Prada Milan",
         "descriptionJa": "プラダ財団ミラノは、ミラノ南端のラルゴ・イザルコにある現代美術の文化施設。1910年代のジン蒸留所跡をレム・コールハース率いるOMAが改装し、2015年5月に開館した。倉庫や醸造用サイロを生かした展示空間に加え、ウェス・アンダーソンが昔のミラノのカフェを再現したバーもある。",
@@ -470,7 +458,6 @@
       },
       {
         "id": "milano_novecento",
-        "cityId": "milano",
         "nameJa": "ノヴェチェント美術館",
         "nameEn": "Museum of the Twentieth Century",
         "descriptionJa": "ノヴェチェント美術館は、ドゥオモ広場のそばに建つアレンガリオ宮殿にある20世紀美術の美術館。2010年12月に開館し、主にイタリアの20世紀の作品約400点を展示する。バッラやボッチョーニ、カッラら未来派の作品を集めた展示や、デ・キリコら個々の作家を紹介するコーナーが見どころ。",
@@ -507,7 +494,6 @@
       },
       {
         "id": "milano_maurizio",
-        "cityId": "milano",
         "nameJa": "サン・マウリツィオ教会",
         "nameEn": "Church of San Maurizio al Monastero Maggiore",
         "descriptionJa": "サン・マウリツィオ教会は、ミラノのコルソ・マジェンタにある、かつて町で最も重要だったベネディクト会女子修道院の聖堂。1503年に建設が始まり、内部はベルナルディーノ・ルイーニらレオナルド派の画家による壁画で彩られている。「ミラノのシスティーナ礼拝堂」とも呼ばれる。",
@@ -551,7 +537,6 @@
       },
       {
         "id": "milano_hotel",
-        "cityId": "milano",
         "nameJa": "架空ホテル（コルドゥージオ付近）",
         "nameEn": "Fictional Hotel near Cordusio",
         "latitude": 45.46555,
@@ -4686,21 +4671,18 @@
     "events": [
       {
         "id": "mi_milano_duomo_01",
-        "cityId": "milano",
         "placeId": "milano_duomo",
         "titleJa": "無人の広場、一名追加",
         "activityMinutes": 75
       },
       {
         "id": "mi_milano_galleria_01",
-        "cityId": "milano",
         "placeId": "milano_galleria",
         "titleJa": "そこ、映っています",
         "activityMinutes": 75
       },
       {
         "id": "mi_milano_last_supper_01",
-        "cityId": "milano",
         "placeId": "milano_supper",
         "titleJa": "五本の指で話す人",
         "activityMinutes": 75,
@@ -4719,7 +4701,6 @@
       },
       {
         "id": "mi_milano_castello_01",
-        "cityId": "milano",
         "placeId": "milano_castello",
         "titleJa": "鼻がなくなる前に",
         "activityMinutes": 75,
@@ -4738,21 +4719,18 @@
       },
       {
         "id": "mi_milano_city_boss_01",
-        "cityId": "milano",
         "placeId": "milano_darsena",
         "titleJa": "この十秒を誰に渡す",
         "activityMinutes": 45
       },
       {
         "id": "mi_milano_la_scala_b01",
-        "cityId": "milano",
         "placeId": "milano_scala",
         "titleJa": "椅子にも身元がある",
         "activityMinutes": 40
       },
       {
         "id": "mi_milano_brera_c01",
-        "cityId": "milano",
         "placeId": "milano_brera",
         "titleJa": "青い布をほどくまで",
         "activityMinutes": 40,
@@ -4771,7 +4749,6 @@
       },
       {
         "id": "mi_milano_cafe_01",
-        "cityId": "milano",
         "placeId": "milano_roastery",
         "titleJa": "冷めてからが本番",
         "activityMinutes": 60,
@@ -4790,21 +4767,18 @@
       },
       {
         "id": "mi_milano_walk_01",
-        "cityId": "milano",
         "placeId": "milano_duomo",
         "titleJa": "わたしを探す一枚",
         "activityMinutes": 60
       },
       {
         "id": "mi_milano_invitation_01",
-        "cityId": "milano",
         "placeId": "milano_galleria",
         "titleJa": "片道だけの先導",
         "activityMinutes": 15
       },
       {
         "id": "mi_milano_night_01",
-        "cityId": "milano",
         "placeId": "milano_navigli",
         "titleJa": "拍を外して歩く",
         "activityMinutes": 60,
@@ -4817,21 +4791,18 @@
       },
       {
         "id": "mi_milano_confession_01",
-        "cityId": "milano",
         "placeId": "milano_darsena",
         "titleJa": "橋の途中で、こちらを向く",
         "activityMinutes": 15
       },
       {
         "id": "mi_milano_reassurance_01",
-        "cityId": "milano",
         "placeId": "milano_galleria",
         "titleJa": "今日は返事をしない日",
         "activityMinutes": 15
       },
       {
         "id": "mi_milano_answer_01",
-        "cityId": "milano",
         "placeId": "milano_darsena",
         "titleJa": "今日は返事をする日",
         "activityMinutes": 15,
@@ -4844,21 +4815,18 @@
       },
       {
         "id": "mi_milano_city_date_01",
-        "cityId": "milano",
         "placeId": "milano_galleria",
         "titleJa": "帰り道の予約",
         "activityMinutes": 60
       },
       {
         "id": "mi_milano_la_scala_date_01",
-        "cityId": "milano",
         "placeId": "milano_scala",
         "titleJa": "故意のアンコール",
         "activityMinutes": 60
       },
       {
         "id": "mi_milano_brera_date_01",
-        "cityId": "milano",
         "placeId": "milano_brera",
         "titleJa": "振り返る前のひとこと",
         "activityMinutes": 60,
@@ -4877,14 +4845,12 @@
       },
       {
         "id": "mi_milano_navigli_date_01",
-        "cityId": "milano",
         "placeId": "milano_navigli",
         "titleJa": "片方だけの手袋",
         "activityMinutes": 60
       },
       {
         "id": "mi_milano_san_satiro_date_01",
-        "cityId": "milano",
         "placeId": "milano_satiro",
         "titleJa": "一歩ぶんの秘密",
         "activityMinutes": 60,
@@ -4903,7 +4869,6 @@
       },
       {
         "id": "mi_milano_starbucks_roastery_date_01",
-        "cityId": "milano",
         "placeId": "milano_roastery",
         "titleJa": "買わないおみやげ",
         "activityMinutes": 60,
@@ -4922,7 +4887,6 @@
       },
       {
         "id": "mi_milano_fondazione_prada_date_01",
-        "cityId": "milano",
         "placeId": "milano_prada",
         "titleJa": "金色のせいにする",
         "activityMinutes": 60,
@@ -4941,21 +4905,18 @@
       },
       {
         "id": "mi_milano_rain_pause_01",
-        "cityId": "milano",
         "placeId": "milano_galleria",
         "titleJa": "雨が決めた相席",
         "activityMinutes": 15
       },
       {
         "id": "mi_milano_recovery_01",
-        "cityId": "milano",
         "placeId": "milano_galleria",
         "titleJa": "一言ずつ先に言う",
         "activityMinutes": 15
       },
       {
         "id": "mi_milano_novecento_date_01",
-        "cityId": "milano",
         "placeId": "milano_novecento",
         "titleJa": "空中に書いた名前",
         "activityMinutes": 60,
@@ -4974,7 +4935,6 @@
       },
       {
         "id": "mi_milano_maurizio_date_sound",
-        "cityId": "milano",
         "placeId": "milano_maurizio",
         "titleJa": "別々に見て、ここで会う",
         "activityMinutes": 60,
@@ -5003,7 +4963,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "milano",
     "sourceRefs": {
       "art_parere_34_2024": {
         "publisher": "Autorità di regolazione dei trasporti（ART）",

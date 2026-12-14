@@ -17,11 +17,9 @@
     "backdropVideoPath": "assets/backdrops/jaipur-free-time.mp4"
   },
   "travel": {
-    "cityId": "jaipur",
     "places": [
       {
         "id": "jaipur_amber_fort",
-        "cityId": "jaipur",
         "nameJa": "アンベール城",
         "nameEn": "Amber Fort and Palace",
         "descriptionJa": "アンベール城は、ジャイプール中心部から約11km、町を見下ろす険しい丘の上に建つ城塞宮殿。かつてアンベールの王たちが暮らした城で、淡い黄色と桃色の砂岩で築かれている。城内はそれぞれに中庭を持つ四つの区画に分かれ、一般謁見の間ディーワーニ・アームなどが並ぶ世界遺産。",
@@ -129,7 +127,6 @@
       },
       {
         "id": "jaipur_hawa_mahal",
-        "cityId": "jaipur",
         "nameJa": "ハワー・マハル",
         "nameEn": "Hawa Mahal",
         "descriptionJa": "ハワー・マハルは、ジャイプールの中心部に立つ「風の宮殿」。1799年にマハーラージャ・サワーイー・プラタープ・シングが建て、ラール・チャンド・ウスタードが設計した。地元産の桃色砂岩でできた5層の建物で、華やかな桃色の正面に格子窓が並ぶ。",
@@ -229,7 +226,6 @@
       },
       {
         "id": "jaipur_city_palace",
-        "cityId": "jaipur",
         "nameJa": "シティ・パレス",
         "nameEn": "City Palace Jaipur",
         "descriptionJa": "シティ・パレスは、アンベールとジャイプールを治めたカチュワーハ家の王宮。18世紀半ばに建てられ、20世紀半ばまで増築が続いた。ムガル時代のヒンドゥーの王の宮廷が一つの史跡として残る数少ない例で、1959年開館の博物館では、王家が何世紀もかけて集めた品々を公開している。",
@@ -345,7 +341,6 @@
       },
       {
         "id": "jaipur_jantar_mantar",
-        "cityId": "jaipur",
         "nameJa": "ジャンタル・マンタル",
         "nameEn": "Jantar Mantar Jaipur",
         "descriptionJa": "ジャンタル・マンタルは、ジャイプールにある石造りの天文台。マハーラージャ・サワーイー・ジャイ・シング2世が1728〜1734年に造らせ、時間や天体・惑星の動きを測るための巨大な観測器具が屋外に並ぶ。世界一高い日時計とされるサムラート・ヤントラがひときわ目を引く世界遺産。",
@@ -445,7 +440,6 @@
       },
       {
         "id": "jaipur_jal_mahal",
-        "cityId": "jaipur",
         "nameJa": "ジャル・マハル",
         "nameEn": "Jal Mahal",
         "descriptionJa": "ジャル・マハルは、ジャイプールのマン・サーガル湖の中央に浮かぶ赤砂岩の宮殿。17世紀末に礎が築かれたとされ、18世紀に王たちの手で改修・拡張された。湖に面した道沿いの遊歩道から、水の上に浮かぶような宮殿の姿を眺める景観で知られる。",
@@ -526,7 +520,6 @@
       },
       {
         "id": "jaipur_nahargarh_fort",
-        "cityId": "jaipur",
         "nameJa": "ナハルガル城",
         "nameEn": "Nahargarh Fort",
         "descriptionJa": "ナハルガル城は、ジャイプールの町を見下ろすアラヴァリ丘陵の尾根に建つ城。1734年にマハーラージャ・サワーイー・ジャイ・シング2世が完成させ、王家の夏の離宮として、またアンベール城やジャイガル城とともに町を守る砦として使われた。城壁からはジャイプールの街並みを一望できる。",
@@ -607,7 +600,6 @@
       },
       {
         "id": "jaipur_albert_hall",
-        "cityId": "jaipur",
         "nameJa": "アルバート・ホール博物館",
         "nameEn": "Albert Hall Museum",
         "descriptionJa": "アルバート・ホール博物館は、ジャイプールのラームニワース庭園に建つ博物館で、政府中央博物館とも呼ばれる。サミュエル・スウィントン・ジェイコブの設計で、インドとイスラームの建築にラージプートの趣を融合させた建物は、1887年に一般公開された。館内にはインド内外の美術工芸品が並ぶ。",
@@ -688,7 +680,6 @@
       },
       {
         "id": "jaipur_jaigarh_fort",
-        "cityId": "jaipur",
         "nameJa": "ジャイガル城",
         "nameEn": "Jaigarh Fort",
         "descriptionJa": "ジャイガル城は、アンベール城の約400m上、「鷲の丘」チール・カ・ティーラーに建つ城。1726年にマハーラージャ・サワーイー・ジャイ・シング2世が築かせ、その名を冠している。眼下のアンベール城と宮殿群を守る砦で、3km以上続く砂岩の城壁から周囲の丘陵を見渡せる。",
@@ -793,7 +784,6 @@
       },
       {
         "id": "jaipur_johari_bazaar",
-        "cityId": "jaipur",
         "nameJa": "ジョーハリー・バザール",
         "nameEn": "Johari Bazaar",
         "descriptionJa": "ジョーハリー・バザールは、ハワー・マハルの近くにある、ジャイプールで最も古い市場の一つ。18世紀の町の建設とともに生まれ、宝飾品好きの楽園と呼ばれるほど宝石や金銀の店が並ぶ。クンダンやミーナーカーリーの装身具のほか、レヘリヤやバンデージの染め布、サリーも見つかる。",
@@ -882,7 +872,6 @@
       },
       {
         "id": "jaipur_panna_meena_kund",
-        "cityId": "jaipur",
         "nameJa": "パンナ・ミーナー・クンド",
         "nameEn": "Panna Meena ka Kund",
         "descriptionJa": "パンナ・ミーナー・クンドは、ジャイプールとアンベールを結ぶ道の近くにある階段井戸。雨季の水をためるために造られ、16世紀のものと紹介されるが、確かな記録はほとんど残っていない。三方の壁を交差する階段が幾何学模様のように埋め、残る一方には多層のバルコニーが設けられている。",
@@ -987,7 +976,6 @@
       },
       {
         "id": "jaipur_hotel_hub",
-        "cityId": "jaipur",
         "nameJa": "ジャイプールの架空宿（旧市街・城壁の内側）",
         "nameEn": "fictional lodging / Badi Chaupar metro",
         "latitude": 26.92296,
@@ -6584,7 +6572,6 @@
     "events": [
       {
         "id": "gt_jaipur_main_amber_fort_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_amber_fort",
         "titleJa": "アンベール城を巡る",
         "activityMinutes": 165,
@@ -6592,7 +6579,6 @@
       },
       {
         "id": "gt_jaipur_main_hawa_mahal_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_hawa_mahal",
         "titleJa": "ハワー・マハルを巡る",
         "activityMinutes": 60,
@@ -6600,7 +6586,6 @@
       },
       {
         "id": "gt_jaipur_main_city_palace_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_city_palace",
         "titleJa": "シティ・パレスを巡る",
         "activityMinutes": 120,
@@ -6608,7 +6593,6 @@
       },
       {
         "id": "gt_jaipur_main_jantar_mantar_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_jantar_mantar",
         "titleJa": "ジャンタル・マンタルを巡る",
         "activityMinutes": 85,
@@ -6616,7 +6600,6 @@
       },
       {
         "id": "gt_jaipur_date_jal_mahal",
-        "cityId": "jaipur",
         "placeId": "jaipur_jal_mahal",
         "titleJa": "ジャル・マハルで過ごす",
         "activityMinutes": 30,
@@ -6624,7 +6607,6 @@
       },
       {
         "id": "gt_jaipur_date_nahargarh_fort",
-        "cityId": "jaipur",
         "placeId": "jaipur_nahargarh_fort",
         "titleJa": "ナハルガル城で過ごす",
         "activityMinutes": 90,
@@ -6632,7 +6614,6 @@
       },
       {
         "id": "gt_jaipur_date_albert_hall",
-        "cityId": "jaipur",
         "placeId": "jaipur_albert_hall",
         "titleJa": "アルバート・ホール博物館で過ごす",
         "activityMinutes": 90,
@@ -6640,7 +6621,6 @@
       },
       {
         "id": "gt_jaipur_date_jaigarh_fort",
-        "cityId": "jaipur",
         "placeId": "jaipur_jaigarh_fort",
         "titleJa": "ジャイガル城で過ごす",
         "activityMinutes": 90,
@@ -6648,7 +6628,6 @@
       },
       {
         "id": "gt_jaipur_date_johari_bazaar",
-        "cityId": "jaipur",
         "placeId": "jaipur_johari_bazaar",
         "titleJa": "ジョーハリー・バザールで過ごす",
         "activityMinutes": 70,
@@ -6656,7 +6635,6 @@
       },
       {
         "id": "gt_jaipur_date_panna_meena_kund",
-        "cityId": "jaipur",
         "placeId": "jaipur_panna_meena_kund",
         "titleJa": "パンナ・ミーナー・クンドで過ごす",
         "activityMinutes": 45,
@@ -6664,7 +6642,6 @@
       },
       {
         "id": "gt_jaipur_finale_battle",
-        "cityId": "jaipur",
         "placeId": "jaipur_hawa_mahal",
         "titleJa": "窓の外へ",
         "activityMinutes": 45,
@@ -6672,7 +6649,6 @@
       },
       {
         "id": "gt_jaipur_date_confession",
-        "cityId": "jaipur",
         "placeId": "jaipur_hotel_hub",
         "titleJa": "屋上の、言いたいこと",
         "activityMinutes": 15,
@@ -6680,7 +6656,6 @@
       },
       {
         "id": "gt_jaipur_date_her_confession",
-        "cityId": "jaipur",
         "placeId": "jaipur_hotel_hub",
         "titleJa": "先に、言わせて",
         "activityMinutes": 15,
@@ -6688,7 +6663,6 @@
       },
       {
         "id": "gt_jaipur_date_reassurance",
-        "cityId": "jaipur",
         "placeId": "jaipur_hotel_hub",
         "titleJa": "チャイが冷めるまで",
         "activityMinutes": 15,
@@ -6696,7 +6670,6 @@
       },
       {
         "id": "gt_jaipur_date_answer",
-        "cityId": "jaipur",
         "placeId": "jaipur_hotel_hub",
         "titleJa": "夜のせいにしない返事",
         "activityMinutes": 30,
@@ -6726,7 +6699,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "jaipur",
     "sourceRefs": {
       "s4_tomtom_delhi": {
         "publisher": "TomTom",

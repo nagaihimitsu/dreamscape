@@ -16,11 +16,9 @@
     "backdropAssetId": "lk_img_anuradhapura_ruwanwelisaya"
   },
   "travel": {
-    "cityId": "anuradhapura",
     "places": [
       {
         "id": "anuradhapura_hotel",
-        "cityId": "anuradhapura",
         "nameJa": "アヌラーダプラの宿",
         "nameEn": "Anuradhapura Hotel",
         "latitude": 8.3325,
@@ -47,7 +45,6 @@
       },
       {
         "id": "anuradhapura_sri_maha_bodhi",
-        "cityId": "anuradhapura",
         "nameJa": "スリー・マハー菩提樹",
         "nameEn": "Jaya Sri Maha Bodhi",
         "descriptionJa": "仏陀が悟りを開いたインドの菩提樹から分けた枝が育ったと信じられる木。植えた年が分かる、人が植えた木では世界で最も古いとされる。",
@@ -106,7 +103,6 @@
       },
       {
         "id": "anuradhapura_ruwanwelisaya",
-        "cityId": "anuradhapura",
         "nameJa": "ルワンウェリ・サーヤ",
         "nameEn": "Ruwanwelisaya",
         "descriptionJa": "紀元前140年ごろにドゥトゥゲムヌ王が建て始めた白い大仏塔。高さ103m。仏陀の遺骨（仏舎利）を納め、今も多くの人が拝みに来る。",
@@ -165,7 +161,6 @@
       },
       {
         "id": "anuradhapura_abhayagiri",
-        "cityId": "anuradhapura",
         "nameJa": "アバヤギリ大塔",
         "nameEn": "Abhayagiri Dagoba",
         "descriptionJa": "紀元前1世紀にワラガンバ王が建てた僧院の大仏塔。5世紀には中国の僧・法顕が訪れ、外国の学者も集まる大きな僧院だった。",
@@ -240,7 +235,6 @@
       },
       {
         "id": "anuradhapura_mihintale",
-        "cityId": "anuradhapura",
         "nameJa": "ミヒンタレー",
         "nameEn": "Mihintale",
         "descriptionJa": "アヌラーダプラの東約10kmの岩山。僧マヒンダと王が出会い、スリランカに仏教が伝わった地とされる。1840段の石段の上に仏塔や仏像がある。",
@@ -307,7 +301,6 @@
       },
       {
         "id": "anuradhapura_isurumuniya",
-        "cityId": "anuradhapura",
         "nameJa": "イスルムニヤ精舎",
         "nameEn": "Isurumuniya",
         "descriptionJa": "ティッサ・ウェワの近くの、岩に寄りそう古い寺。「イスルムニヤの恋人たち」の浮き彫りや、池の岩に彫られたゾウで知られる。",
@@ -374,7 +367,6 @@
       },
       {
         "id": "anuradhapura_ranmasu_uyana",
-        "cityId": "anuradhapura",
         "nameJa": "ランマス・ウヤナ",
         "nameEn": "Ranmasu Uyana",
         "descriptionJa": "イスルムニヤとティッサ・ウェワのそばにある王家の庭園の跡。約40エーカーの中に池や小さな建物の跡が残る。ランマスは金魚の意味。",
@@ -417,7 +409,6 @@
       },
       {
         "id": "anuradhapura_tissa_wewa",
-        "cityId": "anuradhapura",
         "nameJa": "ティッサ・ウェワ",
         "nameEn": "Tissa Wewa",
         "descriptionJa": "紀元前3世紀にデーワーナンピヤ・ティッサ王が都の水のために造った貯水池。土手は長さ約2マイル、高さ25フィート。",
@@ -462,7 +453,6 @@
       },
       {
         "id": "anuradhapura_kuttam_pokuna",
-        "cityId": "anuradhapura",
         "nameJa": "クッタム・ポクナ（双子の池）",
         "nameEn": "Kuttam Pokuna",
         "descriptionJa": "アバヤギリ僧院の一部の、石で造った2つの古い水浴びの池。よく残った古代の池で、水を引く仕組みや彫刻も見られる。",
@@ -521,7 +511,6 @@
       },
       {
         "id": "anuradhapura_jetavanaramaya",
-        "cityId": "anuradhapura",
         "nameJa": "ジェータワナ・ラーマヤ",
         "nameEn": "Jetavanaramaya",
         "descriptionJa": "3世紀にマハーセーナ王が建て始めた、れんがの大仏塔。建てた時の高さは122mで、今は71m。世界でいちばん高い仏塔とされる。",
@@ -580,7 +569,6 @@
       },
       {
         "id": "anuradhapura_thuparamaya",
-        "cityId": "anuradhapura",
         "nameJa": "トゥーパーラーマ",
         "nameEn": "Thuparamaya",
         "descriptionJa": "スリランカで最初に建てられた仏塔（ダーガバ）とされる、つり鐘の形の白い塔。まわりに石の柱が並ぶ。今の塔は1842年に建て直したもの。",
@@ -12789,7 +12777,6 @@
     "events": [
       {
         "id": "lk_anuradhapura_main_sri_maha_bodhi",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_sri_maha_bodhi",
         "titleJa": "スリー・マハー菩提樹を訪ねる",
         "activityMinutes": 60,
@@ -12798,7 +12785,6 @@
       },
       {
         "id": "lk_anuradhapura_main_ruwanwelisaya",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_ruwanwelisaya",
         "titleJa": "ルワンウェリ・サーヤを巡る",
         "activityMinutes": 60,
@@ -12807,7 +12793,6 @@
       },
       {
         "id": "lk_anuradhapura_main_abhayagiri",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_abhayagiri",
         "titleJa": "アバヤギリ大塔を巡る",
         "activityMinutes": 90,
@@ -12816,7 +12801,6 @@
       },
       {
         "id": "lk_anuradhapura_main_mihintale",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_mihintale",
         "titleJa": "ミヒンタレーに登る",
         "activityMinutes": 120,
@@ -12825,7 +12809,6 @@
       },
       {
         "id": "lk_anuradhapura_date_isurumuniya",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_isurumuniya",
         "titleJa": "イスルムニヤ精舎で岩の彫刻を見る",
         "activityMinutes": 45,
@@ -12834,7 +12817,6 @@
       },
       {
         "id": "lk_anuradhapura_date_ranmasu_uyana",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_ranmasu_uyana",
         "titleJa": "ランマス・ウヤナの池の跡を歩く",
         "activityMinutes": 45,
@@ -12843,7 +12825,6 @@
       },
       {
         "id": "lk_anuradhapura_date_tissa_wewa",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_tissa_wewa",
         "titleJa": "ティッサ・ウェワのほとりで夕日を見る",
         "activityMinutes": 45,
@@ -12852,7 +12833,6 @@
       },
       {
         "id": "lk_anuradhapura_date_kuttam_pokuna",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_kuttam_pokuna",
         "titleJa": "クッタム・ポクナの2つの池を見比べる",
         "activityMinutes": 45,
@@ -12861,7 +12841,6 @@
       },
       {
         "id": "lk_anuradhapura_date_jetavanaramaya",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_jetavanaramaya",
         "titleJa": "ジェータワナ・ラーマヤのれんがの大塔を一周する",
         "activityMinutes": 45,
@@ -12870,7 +12849,6 @@
       },
       {
         "id": "lk_anuradhapura_date_thuparamaya",
-        "cityId": "anuradhapura",
         "placeId": "anuradhapura_thuparamaya",
         "titleJa": "トゥーパーラーマの白い塔を訪ねる",
         "activityMinutes": 45,
@@ -12915,7 +12893,6 @@
   },
   "transit": {
     "schemaVersion": 2,
-    "cityId": "anuradhapura",
     "sourceRefs": {
       "walk_1": {
         "publisher": "Wikivoyage",
