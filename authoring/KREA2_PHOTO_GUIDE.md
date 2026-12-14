@@ -78,6 +78,7 @@
 8. **画角は人数で決める**。3人以上は全身か膝から上。腰から上は2人まで。`close-up` の語は使わない（6.2）。
 9. **字の出やすい物は、なるべく画面に出さない**。出すときは色・模様・形だけを書く（6.4）。
 10. **種は1つ**（3章）。うまくいかなければ、種を増やさずプロンプトごと書き直す。書き方は1通り（文で書く。09 の A の形）にする。
+    - 2026-12-14 のユーザーの言葉「戦略的に訂正しないのもありですし、少し変えたものを入れて一枚の写真を2つ,3つ、4つのプロンプトとかで作ってみるのもありです。もっとも効率的なのは、何をどのように出したいかでプロンプトに効く言葉を調べることです。ヒロインのバッグの言葉のように」。作り直しでは、1枚に少し違うプロンプトを2〜4通り書いてもよく、前と同じ文をもう一度回してもよい。エジプト編の 12 は、1枚に2通り（ファイル名の後ろに `_a`・`_b`）で書いた（[エジプト編の README の「12」](../journeys/egypt/authoring/album-photos/README.md#12重いものが残った絵の作り直しの依頼2026-12-14)）。
 
 ## 3. 生成の設定
 
@@ -160,7 +161,7 @@ The young woman has chin-length bob hair in one even dark brown color with soft 
 | 裸足 | 全身の文から `, and black flat sandals` だけを外し、決め手の文に書く（例 `barefoot on the marble`・`holding her black sandals by their straps in one hand`）。サンダルを外見の文にも書くと、足と手の両方にサンダルが出るおそれがある（2章の5。2026-12-11 の点検） |
 
 - バッグは、この文のほかに書きません（ほかの人物やクオッカに移るため）。
-- 座る絵（2026-12-01）：座ると、身につけたバッグがお腹の前に下がる。座る絵だけ、外見の文のバッグの句（`a small black fabric fanny pack worn crossbody, its flat black strap running from her left shoulder diagonally down across her chest and the slim curved pouch with a zip along its top resting on the right side of her chest`）を外し、決め手の文に `her small black fabric fanny pack, a slim curved zipped pouch on a flat black strap, lies on the seat beside her` と1度だけ書く（置く所は場面に合わせる）。
+- 座る絵（2026-12-01）：座ると、身につけたバッグがお腹の前に下がる。（2026-12-14：エジプト編の 11 で置くと書いた21枚のうち8枚は、置いた袋と身につけた袋の2つが出た。置いた袋は箱形にもなりやすかった。12 では、置かずに身につけた文で試した。結果は [エジプト編の README の「12」](../journeys/egypt/authoring/album-photos/README.md#12重いものが残った絵の作り直しの依頼2026-12-14)）座る絵だけ、外見の文のバッグの句（`a small black fabric fanny pack worn crossbody, its flat black strap running from her left shoulder diagonally down across her chest and the slim curved pouch with a zip along its top resting on the right side of her chest`）を外し、決め手の文に `her small black fabric fanny pack, a slim curved zipped pouch on a flat black strap, lies on the seat beside her` と1度だけ書く（置く所は場面に合わせる）。
 - 立った腰から上の絵：上の腰から上の文のまま。2026-12-01 に前の `sling bag` の文へ足した `its strap crossing her collarbone and the bag resting just below her collar` は、2026-12-13 の文では使わない（今の文が袋の位置まで書いている）。
 - 立ち絵：`public/assets/characters/heroine/default_01/standing_01/neutral.webp`。
 
@@ -253,7 +254,7 @@ Krea 2 Turbo（cfg 1.0）では、否定の文が効かず、否定した物が�
 ### 6.4 字を出さない
 
 - 看板・貼り紙・名札・新聞・地図・封筒・本は、字のような線が出やすい物です。場面に要らなければ書きません。
-- 要るときは、色・模様・形・たたみ方だけを書きます（`brown cardboard boxes`・`a folded newspaper`・`a red and yellow painted board`）。`plain`・`blank` は書きません（字の話題に触れることになる）。
+- 要るときは、色・模様・形・たたみ方だけを書きます（`brown cardboard boxes`・`a folded newspaper`・`a red and yellow painted board`）。`plain`・`blank` は書きません（字の話題に触れることになる）。（2026-12-14：この見立ては確かめた記録がない。エジプト編の 12 の `_b` の3件で `blank` を試した）
 - 携帯の画面は、写すなら `glowing screen` とだけ書きます。
 - 字の出る面（新聞・暦・帳面・身分証・電池・秤の目盛り・駅の看板・ナンバーの板）は、こちらに向けません（2026-12-01）。たたむ・裏返す・横から見る・遠くに置く、のどれかで書きます（`a newspaper folded in half, seen edge-on`・`an ID card lying face down`）。
 
