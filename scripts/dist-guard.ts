@@ -63,7 +63,7 @@ export const lazyDebugMarkers: readonly DevOnlyMarker[] = [
   { text: "人物素材の確認", source: "src/dev/CharacterPreview.tsx" },
   { text: "仮の場面の都市なら data=fixture を付けます", source: "src/dev/debug-state.ts" },
   // Debug launch URLs and the shared scene builders.
-  { text: "?debug だけで場面の確認を開いてください", source: "src/dev/debug-query.ts" },
+  { text: "は場面（scene）を開くときに使います", source: "src/dev/debug-query.ts" },
   { text: "地図の場面を終えられませんでした", source: "src/dev/scenario-builders.ts" },
   { text: "時点を止める所まで進められませんでした", source: "src/dev/scenario-builders.ts" },
   // Debug's explanation of an unmet condition.

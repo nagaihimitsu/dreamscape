@@ -153,7 +153,7 @@ describe("every mini-game use with every outcome (the generated uses list)", () 
     // once per branch of its story): when a use is hidden behind a condition Debug's start lacks (a relationship value, a
     // flag…), give its scene's opening the settings it needs there.
     const opening = miniGameUseOpening(sceneUses[0]);
-    if (typeof opening === "string") throw new Error(`${opening}: give its scene kind an opener in src/dev/minigame-room.ts`);
+    if (typeof opening === "string") throw new Error(`${opening}: make Debug able to open its scene (src/dev/debug-state.ts debugSceneRoute)`);
     const met = new Set<string>();
     const greyed = new Set<string>();
     for (const roll of ["positive", "negative"] as const) {

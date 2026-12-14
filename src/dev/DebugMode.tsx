@@ -7,13 +7,10 @@ import { getCities, getCityContent } from "../content";
 import { loadGame, saveGame } from "../persistence";
 import { debugTemplateDescription, installPreparingJourneyTestCities } from "./test-cities";
 import { installDebugHook, type DebugSceneInfo } from "./debug-hook";
+import { debugQueryString, debugValueRanges, parseDebugQuery, settingsQuery, type DebugDataMode, type DebugQuery } from "./debug-query";
 import {
-  debugQueryString, debugSceneLabels, debugScenes, debugValueRanges, parseDebugQuery, settingsQuery,
-  type DebugDataMode, type DebugQuery,
-} from "./debug-query";
-import {
-  debugSceneLocation, debugTargets, defaultDebugCityId, defaultDebugSettings, firstDebugTarget, openDebugScene, resolveDebugLaunch,
-  type DebugScene, type DebugSettings,
+  debugDefaultProgress, debugPlaces, debugSceneLocation, debugSceneRoute, debugSceneTargets, defaultDebugCityId, defaultDebugSettings, openDebugScene,
+  resolveDebugLaunch, type DebugSettings,
 } from "./debug-state";
 import { rollTickets } from "./scenario-builders";
 import { relationshipAxisLabels } from "../domain/relationship-change";
@@ -40,7 +37,8 @@ type Session = { storage: MemoryStorage; roll: () => number; key: number; info: 
 const errorText = (error: unknown, fallback: string) => error instanceof Error ? error.message : fallback;
 /** The address bar shows what a reload opens: the open scene's launch URL, or 「場面の確認」. */
 const showInAddressBar = (search: string) => window.history.replaceState(null, "", search);
-const mapQuery = (dataMode: DebugDataMode, cityId: string): DebugQuery => ({ dataMode, cityId, scene: "map" });
+/** A prototype city's map and transport: its city alone. */
+const mapQuery = (dataMode: DebugDataMode, cityId: string): DebugQuery => ({ dataMode, cityId });
 /** A scene's launch URL, with 撮影の形 while it is on (so the URL opens the same view on another device). */
 const sceneSearch = (dataMode: DebugDataMode, settings: DebugSettings, shot: boolean) =>
   debugQueryString({ ...settingsQuery(dataMode, settings), ...(shot ? { shot: true as const } : {}) });
@@ -59,7 +57,8 @@ export default function DebugMode() {
   const [template] = useState(debugTemplateDescription);
   const [settings, setSettings] = useState<DebugSettings>(() => defaultDebugSettings());
   const cityId = settings.cityId ?? defaultDebugCityId;
-  const options = debugTargets(cityId);
+  const sceneTargets = useMemo(() => debugSceneTargets(cityId), [cityId, dataMode]);
+  const places = useMemo(() => debugPlaces(cityId), [cityId, dataMode]);
   const flagGroups = useMemo(() => debugFlagGroups(cityId), [cityId, dataMode]);
   const clueGroups = useMemo(() => debugClueGroups(cityId), [cityId, dataMode]);
   const personGroups = useMemo(() => debugPersonGroups(cityId), [cityId, dataMode]);
@@ -108,21 +107,27 @@ export default function DebugMode() {
   }) : undefined, []);
 
   function update(next: DebugSettings) {
-    // A tour's step (scene=tour; only a launch URL sets it) belongs to that tour: another scene or tour drops it. The flags,
-    // clues and people chosen belong to the city's journey (another city keeps those of its journey); the day and time, to any scene.
-    // The 話 played first belong to the city, from the journey's start (a cleared city has played them all).
-    const { step: _step, stories, ...rest } = next;
+    // The flags, clues and people chosen belong to the city's journey (another city keeps those of its journey); the day and time,
+    // to any scene. The 話 played first belong to the city, from the journey's start (a cleared city has played them all). `prep`,
+    // `without` and `before` (only a launch URL sets them) belong to the scene: another scene or city drops them.
+    const { stories, prep, without, before, ...rest } = next;
     const keepStories = !!stories?.length && next.cityId === settings.cityId && next.progress === "initial";
-    const keepStep = !next.step || (next.scene === "tour" && next.id === settings.id && next.cityId === settings.cityId);
+    const keepScene = next.scene === settings.scene && next.cityId === settings.cityId;
     const offered = next.flags?.length && next.cityId !== settings.cityId ? debugFlagIds(next.cityId ?? defaultDebugCityId) : null;
     const offeredClues = next.clues?.length && next.cityId !== settings.cityId ? debugClueIds(next.cityId ?? defaultDebugCityId) : null;
     const offeredPeople = next.met?.length && next.cityId !== settings.cityId
       ? debugPersonGroups(next.cityId ?? defaultDebugCityId).flatMap((group) => group.people.map((person) => person.id)) : null;
-    setSettings({ ...rest, ...(keepStep && next.step ? { step: next.step } : {}), ...(keepStories ? { stories } : {}),
+    setSettings({ ...rest, ...(keepScene ? { ...(prep ? { prep } : {}), ...(without ? { without } : {}), ...(before ? { before } : {}) } : {}),
+      ...(keepStories ? { stories } : {}),
       ...(offered ? { flags: next.flags!.filter((flag) => offered.includes(flag)) } : {}),
       ...(offeredClues ? { clues: next.clues!.filter((clue) => offeredClues.includes(clue)) } : {}),
       ...(offeredPeople ? { met: next.met!.filter((person) => offeredPeople.includes(person)) } : {}) });
     setCopyMessage("");
+  }
+  /** `settings` with the scene (none: free time) chosen in `city`: its progress the scene's own, its place the hotel. */
+  function choose(city: string, scene: string | undefined): DebugSettings {
+    const { scene: _scene, place: _place, ...rest } = settings;
+    return { ...rest, cityId: city, ...(scene ? { scene } : {}), progress: debugDefaultProgress(city, scene) };
   }
   /**
    * Open `chosen` (a prototype city's map, else its scene in fresh memory storage; an encounter the cleared city will not
@@ -145,7 +150,7 @@ export default function DebugMode() {
     const search = sceneSearch(mode, next, shot.on);
     const ticket = rollTickets[next.roll];
     setSession({ storage, roll: () => ticket, key: Date.now(),
-      info: { dataMode: mode, settings: next, cityId: target, url: search, location: debugSceneLocation(next, state) } });
+      info: { dataMode: mode, settings: next, cityId: target, url: search, location: debugSceneLocation(state) } });
     showInAddressBar(search);
     window.scrollTo(0, 0);
   }
@@ -176,7 +181,9 @@ export default function DebugMode() {
     try {
       if (next === "fixture") fixtureCleanup.current = installPreparingJourneyTestCities();
       else { fixtureCleanup.current?.(); fixtureCleanup.current = null; }
-      update({ ...settings, id: firstDebugTarget(debugTargets(cityId)[settings.scene]) });
+      // 仮の場面 replace the scenes of a city: a scene chosen before may be gone.
+      const kept = settings.scene && debugSceneTargets(cityId).some((item) => item.id === settings.scene) ? settings.scene : undefined;
+      update(choose(cityId, kept));
       setDataMode(next);
       setMessage("");
     } catch (error) {
@@ -260,34 +267,34 @@ export default function DebugMode() {
         <label>都市
           <select data-testid="debug-city" value={cityId} onChange={(event) => {
             const next = event.target.value;
-            update({ ...settings, cityId: next, id: firstDebugTarget(debugTargets(next)[settings.scene]) });
+            // A scene of the journey runs in each of its cities (`hotel any`): it stays; another city's scene is not there.
+            const kept = settings.scene && debugSceneTargets(next).some((item) => item.id === settings.scene) ? settings.scene : undefined;
+            update(choose(next, kept));
           }}>
             {getCities().map((item) => <option key={item.id} value={item.id}>{item.nameJa}{item.productionStatus === "prototype" ? "（制作中）" : ""}</option>)}
           </select>
         </label>
         {isPrototype ? <p>物語・クイズは未制作です。候補地点と登録された交通手段を確認できます。</p> : <>
         <label>場面
-          <select data-testid="debug-scene" value={settings.scene} onChange={(event) => {
-            const scene = event.target.value as DebugScene;
-            // A tour is booked before the city is cleared: its scene starts at the city's start.
-            update({ ...settings, scene, id: firstDebugTarget(options[scene]), ...(scene === "tour" ? { progress: "initial" as const } : {}) });
-          }}>
-            {debugScenes.map((scene) => <option key={scene} value={scene} disabled={!firstDebugTarget(options[scene])}>
-              {debugSceneLabels[scene]}{!options[scene].length ? "（この都市にはありません）" : firstDebugTarget(options[scene]) ? "" : "（開ける場面がありません）"}</option>)}
+          <select data-testid="debug-scene" value={settings.scene ?? ""} onChange={(event) => update(choose(cityId, event.target.value || undefined))}>
+            <option value="">街歩き（地図）</option>
+            {sceneTargets.map((item) => <option key={item.id} value={item.id} disabled={!!item.unavailable}>
+              {item.name ? `${item.name} ` : ""}({item.id})・{item.startJa}{item.unavailable ? `（${item.unavailable}）` : ""}</option>)}
           </select>
         </label>
-        <label>{settings.scene === "free" ? "地点" : "対象"}
-          <select data-testid="debug-target" value={settings.id} onChange={(event) => update({ ...settings, id: event.target.value })}>
-            {options[settings.scene].map((item) => <option key={item.id} value={item.id} disabled={!!item.unavailable}>
+        {!settings.scene && <label>地点
+          <select data-testid="debug-free-place" value={settings.place ?? places[0]?.id ?? ""} onChange={(event) => update({ ...settings, place: event.target.value })}>
+            {places.map((item) => <option key={item.id} value={item.id} disabled={!!item.unavailable}>
               {item.name} ({item.id}){item.unavailable ? `（${item.unavailable}）` : ""}</option>)}
           </select>
-        </label>
+        </label>}
         <label>旅の進行
           <select data-testid="debug-progress" value={settings.progress} onChange={(event) => update({ ...settings, progress: event.target.value as DebugSettings["progress"] })}>
             <option value="completed">都市クリア後</option><option value="initial">旅の開始時</option>
           </select>
         </label>
-        <DebugClockFields scene={settings.scene} time={settings.time} day={settings.day}
+        <DebugClockFields use={!settings.scene ? "free" : debugSceneRoute(settings.scene, cityId).via === "hotel" ? "hotel" : "other"}
+          time={settings.time} day={settings.day}
           onChange={(clock) => update({ ...settings, ...clock })} />
         <div className="debug-values">
           {([["affection", relationshipAxisLabels.affection], ["trust", relationshipAxisLabels.trust], ["spark", relationshipAxisLabels.spark]] as const).map(([key, label]) => {
