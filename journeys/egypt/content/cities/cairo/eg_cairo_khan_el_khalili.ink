@@ -5,6 +5,7 @@ INCLUDE modules.ink
 // 観光案内 → 推理クイズB（露店の主アドリー）→ 観察 → 観察の後のランタンの屋台（eg_cairo_khan_fanous）→ 本筋の後の路地のアフワ（カリーム。天井の下り3と、屋根の追いかけっこ）。
 // 案内と観察は、推理クイズの場面の中（頭の札の後の -> 案内の knot -> と、終わりの -> observe ->）。
 // 本筋は手紙の一度目の読みの後（場面の頭の # when: flag eg_letter_read_1）。前の晩の値切りは、到着の差しこみ（eg_cairo_hotel.ink の eg_cairo_arrival_stall）。
+// 2026-12-14：観光案内と本筋を一から書き直した（ハーゼムへの疑いを彼女の探偵ごっこに。カリフの骨の話はアズハル公園に任せた）。ランタンの屋台とアフワは変えていない。
 // 実在のエル・フィシャウィ・カフェの店員・家族は作らない。カリームは一本入った路地の、別の小さなアフワの給仕（架空）。アドリーと娘も架空。
 
 ::: observation cairo_khan_el_khalili
@@ -58,7 +59,7 @@ title: 路地の奥
 description: 市場の名は、1380年代にここに隊商宿を建てたマムルークの厩舎長、ジャハルカス・アル＝ハリーリから。彼はファーティマ朝のカリフたちの墓所を壊して建てた。
 :::
 
-// 観光案内。
+// 観光案内。2026-12-14 に本筋と一緒に書き直した。
 // 市場の下の墓（クイズ1）・宮殿の町（クイズ2）・カフェの客（クイズ3）は言わない。
 // 年配の旅行者の「聞いて、歩き去る」値切りを、彼女はここで見る（着いた晩に自分も値切ったので、比べて笑う）。
 === eg_cairo_khan_el_khalili_guide ===
@@ -68,47 +69,43 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # speaker: narrator
 門を建てたのは、五百年ほど前のスルタン、ガウリー。その名を取って、ガウリー門と呼ばれている。
 # speaker: narrator
-# photo: eg_album_c286 # photo_caption: すき間なく続く店
 屋根の下に、店がすき間なく続く。真鍮の皿、色ガラスのランタン、刺繍の布、細い首のガラスの瓶。
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_khan_el_khalili_guide_007
-あの晩とは、ぜんぜん違う市場みたい。……全部のお店が、こっちを見てる
+昼間だと、ぜんぜん違う市場みたい。……全部のお店が、こっちを見てる
 # speaker: narrator
-# photo: eg_album_c287 # photo_caption: 真鍮の皿を叩く槌
 奥の店では、男が小さな槌で真鍮の皿を叩いていた。この辺りには、売り物を自分の手で作る職人の工房が多い。
 # speaker: narrator
 # local_word: eg_cairo_word_kam
-前を歩く年配の旅行者が、ランタンを指さして「カーム？」と聞いた。
+前を歩く年配の旅行者が、ランタンを指さして「カーム？」と聞いた。返ってきた値段に首を振って、すたすたと歩き出す。
 # speaker: narrator
-返ってきた値段に、旅行者は首を振った。そのまま、すたすたと歩き出す。
-# speaker: narrator
-# photo: eg_album_c288 # photo_caption: 七歩目で振り返る旅行者
 三歩、五歩。後ろから、さっきより安い値段が追いかけてくる。七歩目で、旅行者はくるりと振り返った。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-# voice: eg_cairo_khan_el_khalili_guide_005
 今の、見た？　歩いただけで、値段が下がった
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_khan_el_khalili_guide_006
-あの晩のわたし、ずっと立ったまま粘ってた。……歩けばよかったんだ
+あの晩のわたし、ずっと立ったまま粘ってた。……歩けばよかったんだ。次は歩く。七歩
 # speaker: narrator
 # term: eg_term_ahwa
 どこかのアフワから、ラジオの歌が流れてくる。ミントの匂いと、甘い煙。
 ->->
 
-// ───── 推理クイズB・矛盾追及（資料と正解は、データファイルの scenes/catalog.json の、この場面の reasoning。資料を選ぶ所は -> reasoning ->）。knot の名前＝バトルID。
-// 設計 8章「露店の主アドリー：娘の宿題（観光の問題集）を手伝ってくれたら、帳面を見せる」。3問は娘の問題集の問い（前の稿の3問の中身のまま）。
+// ───── 推理クイズB・矛盾追及（資料と正解は、データファイルの scenes/catalog.json の、この場面の reasoning。資料を選ぶ所は -> reasoning ->）。
+// 2026-12-14：一から書き直した（REDESIGN_20261213.md 2-5「ハーゼムへの疑い」・2-4 のカリフの骨）。声と写真は付けていない。
+// 設計 8章「露店の主アドリー：娘の宿題（観光の問題集）を手伝ってくれたら、帳面を見せる」。3問は娘の問題集の問い。
+// - ハーゼムへの疑いは、彼女の探偵ごっこにした。ハーゼムが目をそらすたびに、彼女が手帳に一つずつ書く（「目をそらした所」）。
+//   終わりに読み上げると、三つとも舟。暗い疑いでなく、明日も追いかける好奇心で閉じる。
+// - カリフの骨とごみの丘は、アズハル公園の場面に任せて、ここでは言わない（2-4 の「1回にする案」）。
 // 第1問（市場の下の墓）→ 礼に帳面を開く → 主張「十二艘、全部売った」と資料 → 崩れる（売り先の行は十）
 // → 一艘は娘の誕生日の贈り物（上り5。札の「売約済み」は、代金が娘のほっぺたに一回）、もう一艘は、ハーゼムが持ってこなかった（北行きの寝台の推理クイズBの種）
-// → ハーゼムが「舟の腹に金が」と口走り、路地じゅうに聞こえる（「金の舟」の噂。アフワとサラーハの甥の追いかけっこの種）
+// → ハーゼムが「舟の腹に金が」と口走り、路地じゅうに聞こえる（「金の舟」の噂。ランタンの屋台とアフワと、サラーハの甥の追いかけっこの種）
 // → 第2問（宮殿の町）→ 第3問（カフェの客）→ 娘の舟は開けない（決めるのは彼女）。
-// 主人公の3択はどれも正解にしない。どれでも、包みを開けないと決めるのは彼女。
+// 主人公の3択はどれも正解にしない（選択肢の ID は前のまま）。どれでも、包みを開けないと決めるのは彼女。
 // 帳面の行き先（ラシード・支配人・アフワ・ルクソールの船長・船頭アッバース・彼女）は、ほかの場面で見つかる舟の場所と同じ（DESIGN 5章の表）。
 // 頭の # on_done: clue で、帳面を手がかり帳に残す（北行きの寝台の推理クイズBで、売り先の数を読む）。
-// ルクソールの後、北行きの推理クイズBでハーゼムが白状した後（フィナーレの後も）に遊ぶ道は、ハーゼムの台詞だけを
-// cond("done eg_luxor_special_b_train") で分ける（腹を確かめたがらない・上り6は鞄の中と認める。噂の「金の舟」は残す。2026-12-07 の点検 G1-01）。
+// 北行きの推理クイズBでハーゼムが白状した後に遊ぶ道は、ハーゼムの台詞と探偵ごっこを cond("done eg_luxor_special_b_train") で分ける
+// （腹を確かめたがらない・上り6は鞄の中と認める。噂の「金の舟」は残す。2026-12-07 の点検 G1-01）。
 === eg_cairo_main_khan_el_khalili_battle ===
 # scene
 # title: 全部売れる店
@@ -121,32 +118,32 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 -> eg_cairo_khan_el_khalili_guide ->
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
-あの晩の露店は、あらためて見ると、ずいぶん小さかった。
+あの晩の露店は、昼の光で見ると、ずいぶん小さかった。
 # speaker: narrator
-# photo: eg_album_c289 # photo_caption: 舟のあった場所に、樹脂のピラミッド
 店先の真ん中、舟が置いてあった場所には、樹脂のピラミッドが三つ並んでいる。
 # speaker: narrator
-露店の前で、ハーゼムが先に待っていた。
+露店の前で、ハーゼムが先に待っていた。今日の名刺には「カイロ一の」の上に、さらに「たぶん」と書き足してある。
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
-    アドリーは、売った客の名前を全部覚えてる。帳面につけてるんだ
-    # speaker: eg_hazem
-    ……ばあちゃんの舟の行き先、一度、ちゃんと書き写しておきたい
+    アドリーは、売った客の名前を全部、帳面につけてる。……ばあちゃんの舟の行き先、一度、ちゃんと書き写しておきたい
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_main_khan_el_khalili_battle_039
-    ……うん。今度は、確かめるためじゃなくて、だね
+    うん。今度は、確かめるためじゃなくて、だね
     # speaker: eg_hazem
     見るだけだよ。……ほんとに、見るだけ
 - else:
     # speaker: eg_hazem
-    アドリーは、売った客の名前を全部覚えてる。帳面につけてるんだ。……十二艘の行き先が分かれば、腹を確かめられる
+    アドリーは、売った客の名前を全部、帳面につけてる。十二艘の行き先が分かれば、腹を確かめられる
     # speaker: heroine
     # emotion: serious
-    # voice: eg_cairo_main_khan_el_khalili_battle_020
     確かめるって……買った人の舟だよ
     # speaker: eg_hazem
     見るだけだよ。見るだけ
+    # speaker: narrator
+    {heroine_name}は、胸のバッグから手帳を出して、何か一行書いた。
+    # speaker: heroine
+    # emotion: teasing
+    ……気にしないで。メモ
 }
 # speaker: narrator
 奥の椅子で、アドリーが顔を上げた。膝の上に、表紙のよれた薄い本を広げている。
@@ -154,22 +151,23 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 おう、あの晩の値切り上手か。あの舟、もう割ってないだろうな
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_main_khan_el_khalili_battle_021
 割ってません。……あの、あの工房の舟、ほかに誰が買ったか、教えてもらえませんか
 # speaker: eg_adly
 客の名前は、売り物じゃない
 # speaker: narrator
-# photo: eg_album_c290 # photo_caption: 娘の宿題を、こちらへ
-アドリーは、膝の本を閉じかけて、手を止めた。それから、その本を、こちらへ向けた。
+アドリーは膝の本を閉じかけて、手を止めた。それから、その本を、こちらへ向けた。表紙に、子どもの字で「わたしたちの町カイロ」。
 # speaker: eg_adly
 # introduce: eg_adly
 ……と言いたいところだが、取引だ。アドリー。全部売れる店の、主だ
 # speaker: eg_adly
-娘の宿題だ。「わたしたちの町カイロ」。問題が三つ。おれには、一つも分からない
+娘の宿題だ。問題が三つ。今夜までに埋めておかないと、娘が、おれを見る目が変わる
+# speaker: heroine
+# emotion: teasing
+今は、どんな目なんですか
 # speaker: eg_adly
-今夜までに埋めておかないと、娘が、おれを見る目が変わる
+「お父さんは、何でも知ってる」の目だ。……今夜までは
 # speaker: eg_adly
-手伝ってくれたら、帳面を見せてやる。……一問目からだ。この市場が建つ前、ここには何があったか
+手伝ってくれたら、帳面を見せてやる。……一問目。この市場が建つ前、ここには何があったか
 
 ::: quiz eg_cairo_khan_tombs_below
 difficulty: medium
@@ -179,30 +177,33 @@ answer: 昔、川の渡り場を守るために築かれた、ローマの砦。
 answer: スルタンたちが王の船を置いていた、大きな湖。
 correct: 1
 hint: 市場の名になったハリーリは、隊商宿を建てるために、そこにあった物を壊した。壊されたのは、誰のためのものだったか。
-right: 1380年代、マムルークの厩舎長ジャハルカス・アル＝ハリーリが、ファーティマ朝のカリフたちの霊廟を壊して隊商宿を建てました。市場の名はこの人から来ています。カリフ一族の骨は町の東のごみの丘へ捨てられた、とも伝えられます。いま値切り合う市場の下は、王たちの墓の跡です。
-wrong: ここにあったのは砦や湖ではなく、ファーティマ朝のカリフたちの墓所でした。ハリーリはそれを壊して隊商宿を建て、骨を町の東のごみの丘へ捨てた、とも伝えられます。
+right: 1380年代、マムルークの厩舎長ジャハルカス・アル＝ハリーリが、ファーティマ朝のカリフたちの霊廟を壊して、その跡に隊商宿を建てました。市場の名はこの人から来ています。いま値切り合う路地の下は、王たちの墓の跡です。
+wrong: ここにあったのは砦や湖ではなく、ファーティマ朝のカリフたちの墓所でした。厩舎長ハリーリがそれを壊して隊商宿を建て、市場の名になりました。
 :::
 
 # background: eg_bg_cairo_khan_el_khalili
 { quiz_correct:
     # speaker: eg_adly
     # reaction: enemy,surprised
-    カリフの墓。……おれの店の下が、王さまの墓か。毎晩、王さまの上で値切ってたわけだ
+    カリフの墓。……おれの店の下が、王さまの墓か
 - else:
     # speaker: eg_adly
-    カリフの墓、だそうだ。……おれの店の下が、王さまの墓か。毎晩、王さまの上で値切ってたわけだ
+    カリフの墓、だそうだ。……おれの店の下が、王さまの墓か
 }
 # speaker: eg_adly
-骨は、町の東の、ごみの丘へ。……王さまでも、売れ残りは出るんだな
+毎晩、王さまの上で値切ってたわけだ。……王さまのほうは、一度も値切らなかったろうな
+# speaker: heroine
+# emotion: teasing
+王さまは、言い値で買いそう
+# speaker: eg_adly
+そういう客ばかりなら、おれは今ごろ、宮殿に住んでる
 # speaker: narrator
-# photo: eg_album_c291 # photo_caption: 油じみた帳面
 アドリーは問題集に、太い字で答えを書きこんだ。それから、椅子の下から、油じみた帳面を引っぱり出した。
 # speaker: eg_adly
 一問の礼だ。見ていい。……ただし、先に言っとく
 -> eg_cairo_main_khan_el_khalili_battle_claim ->
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_main_khan_el_khalili_battle_022
 ……一艘も？　ほんとに、全部？
 - (stop)
 -> reasoning ->
@@ -216,53 +217,42 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     それが、売れ残りの証拠かい？　うちの棚が空っぽなのは、見りゃ分かるだろ
     # speaker: heroine
     # emotion: worried
-    # voice: eg_cairo_main_khan_el_khalili_battle_023
     ……違う。数えられるものが、どこかにあったはず
     -> stop
 }
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
-# photo: eg_album_c292 # photo_caption: 一行ずつ、声に出して
 {heroine_name}は帳面の頁に、人さし指を置いた。一行ずつ、声に出して数えていく。
 # speaker: heroine
-# voice: eg_cairo_main_khan_el_khalili_battle_024
 ラシードさん、四艘。宿の支配人さん、一艘。路地のアフワ、一艘
 # speaker: heroine
-# voice: eg_cairo_main_khan_el_khalili_battle_025
-ルクソールの船長さん、二艘。船頭のアッバースさん、一艘。……値切りの娘さん、一艘
+ルクソールの船長さん、二艘。船頭のアッバースさん、一艘。……値切りの娘さん、一艘。これ、わたし
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_main_khan_el_khalili_battle_026
 十。……十二艘じゃなくて、十艘です
 # speaker: eg_adly
 # reaction: enemy,sweat
 ……十？
 # speaker: narrator
-# photo: eg_album_c293 # photo_caption: 三度目は、途中でやめた
 アドリーは帳面を自分の方へ引き寄せ、太い指で数え直した。二度、数えた。三度目は、途中でやめた。
 # speaker: narrator
-# photo: eg_album_c294 # photo_caption: 売約済みの札
 その目が、ほんの一瞬、露店の裏の棚へ行った。古い新聞でくるんだ細長い包みが一つ。紐に、札が下がっている。
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_main_khan_el_khalili_battle_027
 ……売約済み
 # speaker: eg_adly
 売れたんだよ。売約済みだ。売れた舟は、売れた舟だ
 # speaker: heroine
-# voice: eg_cairo_main_khan_el_khalili_battle_028
 誰に、ですか
 # speaker: narrator
-# photo: eg_album_c295 # photo_caption: 代金は、ほっぺたに一回
 アドリーは、しばらく黙っていた。それから、問題集の表紙を、指でとんとんと叩いた。
 # speaker: eg_adly
 ……娘だ。来週、十になる。あの子は、店先のあの白い帆の舟ばかり見てた
 # speaker: eg_adly
-代金は、誕生日の朝に払ってもらう。ほっぺたに一回だ。……うちは、全部売れる店だ。売れ残りじゃない。売約済みだ
+代金は、誕生日の朝に払ってもらう。ほっぺたに一回だ。……売れ残りじゃない。売約済みだ
 # speaker: heroine
-# reaction: heroine,happy,heart
-# voice: eg_cairo_main_khan_el_khalili_battle_029
-……それは、いちばん高い値段ですね
+# reaction: heroine,smile,music
+……それは、この市場でいちばん高い値段ですね
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     十と、娘さんので、十一。……十二艘目のことは、ぼくが言うよ
@@ -275,19 +265,22 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: narrator
 アドリーは、ハーゼムを見もしないで言った。
 # speaker: eg_adly
-「一艘は、あとで持ってくる」と言ってな。数えたよ。おれは、仕入れは数える
-# speaker: eg_adly
-……あの工房の舟は十二艘で一式だから、十二艘と言っただけだ
+「一艘は、あとで持ってくる」と言ってな。数えたよ。おれは、仕入れは数える。……十二艘で一式の舟だから、十二艘と言っただけだ
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     ……うん。その一艘は、ぼくの鞄の中だ。はじめから
+    # speaker: heroine
+    # emotion: smile
+    知ってる。……寝台で、聞いたもん
 - else:
     # speaker: eg_hazem
     ……数え間違いだよ、アドリー
+    # speaker: narrator
+    ハーゼムの目が、ランタンの屋台へ逃げた。{heroine_name}が、手帳にまた一行書いた。今度は、こちらに見えるように、ペンの先で軽く叩いた。
+    # speaker: heroine
+    # emotion: teasing
+    二つ目
 }
-# speaker: narrator
-# photo: eg_album_c296 # photo_caption: あの晩と同じ肩の角度
-ハーゼムは、ランタンの屋台の方を見ていた。あの晩と同じ肩の角度だった。{heroine_name}が、その横顔を、少し長く見ていた。
 # speaker: eg_adly
 で、なんでそんなに、あの舟の行き先を知りたい
 { cond("done eg_luxor_special_b_train"):
@@ -305,20 +298,18 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 路地じゅうの槌の音が、一度に止まった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
-# voice: eg_cairo_main_khan_el_khalili_battle_030
 ハーゼムさん……！
 # speaker: narrator
-# photo: eg_album_c297 # photo_caption: 口をふさいだ両手
 {heroine_name}が彼の口を両手でふさいだときには、もう遅かった。向かいの屋台で、ランタンを磨いていた売り子が、ゆっくり振り返った。
 # speaker: eg_cairo_fanous_seller
 ……金の舟、だってさ
 # speaker: narrator
-その声が、隣の店へ、そのまた隣の店へ、路地の奥へ転がっていった。
+その声が、隣の店へ、そのまた隣の店へ、路地の奥へ転がっていった。槌の音が、一つずつ戻ってくる。前より、少しにぎやかに。
 # speaker: eg_adly
 # reaction: enemy,sigh
 ……おまえは昔から、売り声だけは一流だな、ハーゼム
 # speaker: eg_adly
-宿題は、まだ二問ある。取引は取引だ。最後まで頼む。……問二。千年前、この路地を、ふつうの人は歩けたか
+宿題は、まだ二問ある。取引は取引だ。……問二。千年前、この路地を、ふつうの人は歩けたか
 
 ::: quiz eg_cairo_khan_closed_city
 difficulty: medium
@@ -335,16 +326,20 @@ wrong: ファーティマ朝のころのカイロは、庶民には閉じた「�
 # background: eg_bg_cairo_khan_el_khalili
 { quiz_correct:
     # speaker: eg_adly
-    歩けなかった。宮殿の町だ。……じゃあ、千年前なら、おれの店もなかったわけだ
+    歩けなかった。宮殿の町だ。……千年前なら、おれの店もなかったわけだ
 - else:
     # speaker: eg_adly
-    歩けなかったんだとさ。宮殿の町だ。町が皆に開かれたのは、サラディンの後。……千年前なら、おれの店もなかったわけだ
+    歩けなかったんだとさ。宮殿の町だ。皆に開かれたのは、サラディンの後。……千年前なら、おれの店もなかったわけだ
 }
 # speaker: eg_adly
 今は誰でも入れて、誰でも値切って、誰でも噂する。……金の舟、だとよ
 # speaker: narrator
-# photo: eg_album_c298 # photo_caption: 問題集の陰の顔
 路地の奥から、まだ「金の舟」という言葉が、ときどき聞こえてくる。ハーゼムは、問題集の陰に顔を隠していた。
+# speaker: heroine
+# emotion: teasing
+ハーゼムさん。問題集、逆さま
+# speaker: eg_hazem
+……読んでるふりに、向きは関係ない
 # speaker: eg_adly
 問三。あの角の古いカフェだ。1797年から開いてる。あの椅子に、どんな客が座ってきたか
 
@@ -368,6 +363,13 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     # speaker: eg_adly
     作家に、学者だとさ。ノーベル賞の作家も、あそこで考えた。……おれは、あの前を毎朝通って、一度も座ったことがない
 }
+# speaker: heroine
+# emotion: smile
+娘さんの誕生日に、座ってみたらどうですか。二人で
+# speaker: eg_adly
+……あそこのお茶は、高いんだ
+# speaker: eg_adly
+……まあ、一年に一回なら
 {
 - quiz_score == 3:
     # speaker: eg_adly
@@ -382,70 +384,78 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: narrator
 アドリーは問題集を閉じ、裏の棚から、あの細長い包みを下ろした。新聞の端を、少しだけめくる。
 # speaker: narrator
-# photo: eg_album_c299 # photo_caption: 新聞の端からのぞく白い帆
 白い帆がのぞいた。舳先に、目。帆の綱は、帆に描いてあるだけだった。
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_main_khan_el_khalili_battle_031
 ……これも、同じ工房の舟だ。目が、同じ
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
-    ……それも、ばあちゃんの舟だ
+    ……それも、ばあちゃんの舟だ。いい舟だよ
 - else:
     # speaker: eg_hazem
-    腹を開けて確かめれば、すぐ分かる。継ぎ目をほどいて、また閉じれば——
+    腹の継ぎ目をほどいて、ちょっと見て、また閉じれば——
+    # speaker: narrator
+    問題集が、ハーゼムの手の甲を、ぽん、と叩いた。
 }
 # speaker: eg_adly
 娘の舟だ
 # speaker: narrator
-アドリーの声は、低かった。ハーゼムは口を閉じた。{heroine_name}が、こちらを見た。
+アドリーの声は、低かった。{heroine_name}が、こちらを見た。
 * [「振って、音を聞くだけなら」 # option: just_shake]
     # speaker: heroine
     # emotion: serious
-    # voice: eg_cairo_main_khan_el_khalili_battle_032
     ……音を聞くのも、やめとこう
     # speaker: heroine
-    # voice: eg_cairo_main_khan_el_khalili_battle_033
     誕生日の朝に、娘さんが、最初に振るんだと思う。それ、取っちゃだめだよ
     -> decided
 * [「娘さんの舟だね」 # option: daughters_boat]
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_main_khan_el_khalili_battle_034
     うん。……先に言ってくれて、ありがと。わたしも、そう言おうと思ってた
     -> decided
 * [黙って、彼女の答えを待つ # option: her_call]
     # speaker: heroine
     # emotion: serious
-    # voice: eg_cairo_main_khan_el_khalili_battle_035
     ……わたしが決めていいなら
     -> decided
 = decided
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_main_khan_el_khalili_battle_036
 アドリーさん。それ、そのまま包んでおいてください。誕生日の朝まで
 # speaker: heroine
-# voice: eg_cairo_main_khan_el_khalili_battle_037
 中に何が入ってても、入ってなくても、それは娘さんへの贈り物だから
 # speaker: narrator
-# photo: eg_album_c300 # photo_caption: 前よりきつく結んだ紐
 アドリーは、しばらく{heroine_name}の顔を見ていた。それから、包みを新聞で巻き直し、紐を、前よりきつく結んだ。
 # speaker: eg_adly
 ……あの晩、あんたに負けたのが、少し分かった
 # speaker: eg_adly
-帳面の頁は、写していけ。行き先が分かれば、あんたらの足で回れる
-# speaker: eg_adly
-おれの店は、全部売れる店だ。……売り先まで、売り物にはしないがな
-# speaker: narrator
-# photo: eg_album_c301 # photo_caption: 手帳に写す売り先
-{heroine_name}が手帳に売り先を写しているあいだ、ハーゼムは、帳面ではなく、裏の棚の細長い包みのほうを見ていた。
+帳面の頁は、写していけ。売り先まで、売り物にはしないが、……宿題の礼だ
+{ cond("done eg_luxor_special_b_train"):
+    # speaker: narrator
+    {heroine_name}が手帳に売り先を写し、ハーゼムが横から一つずつ読み上げた。ばあちゃんの舟の、今の住所を。
+    # speaker: eg_hazem
+    ……思ったより、みんな、いい所にいる
+    # speaker: heroine
+    # emotion: smile
+    ね。アフワの天井とか、船長さんの船とか。飾られてるより、ずっと舟らしい
+- else:
+    # speaker: narrator
+    {heroine_name}が手帳に売り先を写しているあいだ、ハーゼムは、帳面ではなく、裏の棚の細長い包みのほうを見ていた。
+    # speaker: narrator
+    {heroine_name}は売り先の下に、もう一行足した。それから、手帳をこちらへ傾けた。
+    # speaker: heroine
+    # emotion: teasing
+    ハーゼムさんが、目をそらした所。わたしの舟。十二艘目の話。娘さんの舟
+    # speaker: heroine
+    三つとも、舟。……ね、探偵みたいで、ちょっと楽しくなってきた
+    # speaker: heroine
+    四つ目が出たら、聞いてみる。何を見ないようにしてるのか
+}
 # speaker: narrator
 路地の奥から、また聞こえた。金の舟。金の舟。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-# voice: eg_cairo_main_khan_el_khalili_battle_038
 ……「金の舟」って、わたしの舟のことだよね。たぶん
 -> observe ->
 -> END
@@ -466,7 +476,6 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 売れ残りを店先から下げる店は、二流だ。うちは、売れ残りを出さない店だ
 # speaker: heroine
 # emotion: serious
-# voice: eg_cairo_main_khan_el_khalili_battle_press_001
 店先には、ない。……でも、店先にないことと、全部売れたことは、同じなのかな
 ->->
 
