@@ -3537,7 +3537,7 @@
       {
         "id": "eg_luxor_finale_battle",
         "placeId": "luxor_temple",
-        "titleJa": "分かる客",
+        "titleJa": "両岸の言い分",
         "activityMinutes": 105,
         "admissionCost": 1000
       },
@@ -4955,88 +4955,6 @@
     ]
   },
   "sources": {
-    "eg_luxor_temple_mosque_door": [
-      {
-        "publisher": "Egyptian Streets",
-        "title": "Islam Meets Ancient Egypt: The Mosque Located Inside Luxor's Iconic Temple",
-        "url": "https://egyptianstreets.com/2020/01/27/islam-meets-ancient-egypt-the-mosque-located-inside-luxors-iconic-temple/",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "モスクの元の木の扉は今の入口の反対側にあり、モスクの高さを物語る。神殿が瓦礫の山から掘り出される前に、どれほど深く掘る必要があったか。マスペロが19世紀に発掘を始めた。"
-      }
-    ],
-    "eg_luxor_temple_obelisk_owner": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities",
-        "title": "Luxor Temple - Discover Egypt's Monuments",
-        "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ラムセス2世は塔門の前に高さ25mのオベリスクを2本立てたが、その場に残るのは1本で、もう1本は1836年からパリのコンコルド広場にある。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Luxor Obelisks",
-        "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ムハンマド・アリーが1830年11月にフランスへ正式に贈った。1833年にパリに着き、1836年に立てられた。1981年、ミッテランが2本目（ルクソールに残る方）の所有を最終的に放棄した。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Luxor Obelisks",
-        "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
-        "checkedAt": "2026-11-29",
-        "claimType": "interpretation",
-        "claimJa": "お返しは1840年代の時計で、今はカイロのシタデルの時計（ムハンマド・アリー・モスクの外）。時計の贈り物の位置づけには異論がある。"
-      }
-    ],
-    "eg_luxor_temple_roman_emperors": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities",
-        "title": "Luxor Temple - Discover Egypt's Monuments",
-        "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "3世紀後半、ローマ人が神殿のまわりに砦を作り、アメンヘテプ3世の多柱室の先の最初の部屋を聖所にした。元の浮彫を漆喰で覆い、ディオクレティアヌス帝（284〜305年）と3人の共同統治者をギリシア・ローマ風に描いた。大部分は消えていたが、修復が進んでいる。"
-      }
-    ],
-    "eg_luxor_temple_divine_birth": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities",
-        "title": "Luxor Temple - Discover Egypt's Monuments",
-        "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "奥の部屋の一つに「神の誕生」と呼ばれる場面があり、王の本当の父はトトメス4世に化けたアメン・ラー神だという話を語る。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Dream Stele",
-        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "トトメス4世が治世1年に大スフィンクスの前足の間に立てた花崗岩の碑。王子がスフィンクスの影で眠ると、神が王国を与えると語りかけた夢を記す。神に選ばれて生まれる王という主題は第18王朝によくある。"
-      }
-    ],
-    "eg_luxor_temple_opet_axis": [
-      {
-        "publisher": "Ministry of Tourism and Antiquities",
-        "title": "Karnak - Discover Egypt's Monuments",
-        "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "アメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、ルクソール神殿の方を向く。二つの神殿はスフィンクスの並ぶ参道で結ばれ、オペト祭に使われた。"
-      },
-      {
-        "publisher": "Ministry of Tourism and Antiquities",
-        "title": "Luxor Temple - Discover Egypt's Monuments",
-        "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ルクソール神殿はカルナックの南約3km。オペト祭では、アメン・ムト・コンスの神像がカルナックから行列で運ばれ、ルクソール神殿のアメンエムオペトを訪ねた。"
-      }
-    ],
     "eg_luxor_valley_of_kings_scorpion_sting": [
       {
         "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
@@ -5535,6 +5453,96 @@
         "checkedAt": "2026-12-14",
         "claimType": "interpretation",
         "claimJa": "竪琴弾きの歌は、墓の壁などに書かれ、生きているうちに楽しめと勧める歌の仲間で、宴の席と結びつけて考えられている。"
+      }
+    ],
+    "eg_luxor_temple_obelisk_heights": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Luxor Obelisks",
+        "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "二本のオベリスクは高さが少し違い、ルクソールに残る一本のほうが高い。低いほうは高い台に載せ、塔門から遠くに置かれた。歩いてくる人には同じ高さに見えたかもしれず、わざとそうしたのかもしれない。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Luxor Temple",
+        "url": "https://en.wikipedia.org/wiki/Luxor_Temple",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "塔門の前の二本のオベリスク（西の、低いほうが今パリのコンコルド広場にある）は高さが違うが、置き方で同じ高さに見えるようにしてあった（Badawy の「エジプト建築の錯視」）。"
+      }
+    ],
+    "eg_luxor_temple_baboons": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Luxor Obelisks",
+        "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "元の台座には、男の印をはっきり見せ、太陽に両手を上げるヒヒたちが彫られていた。台座のかけらはオベリスクと一緒にパリへ運ばれ、並べて飾るつもりだったが、人前に出すにはみだらだとされ、ルーヴル美術館のエジプトの部へ送られた。パリのオベリスクは今、近代の台の上に立つ。"
+      }
+    ],
+    "eg_luxor_temple_kadesh_letter": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Battle of Kadesh",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Kadesh",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "この戦いは、古代の中東のどの戦いよりも多くの文と壁の浮彫が残り、ほとんどがエジプトの側から見たもの。ラムセス2世がハットゥシリ3世に書いた手紙は、戦いに勝ったというファラオの言い分へのハットゥシリの文句に答えたもの。Bryce は、両方が勝ったと言ったと書く。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Kadesh inscriptions",
+        "url": "https://en.wikipedia.org/wiki/Kadesh_inscriptions",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "カデシュの戦いの文と浮彫は、アビュドス・カルナック・ルクソール・アブ・シンベルの神殿に残る。ルクソール神殿では、ラムセス2世の塔門の正面（北側）の両方の塔の下の部分にある。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Ramesses II",
+        "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "和平の条約はヒエログリフの版とヒッタイト語（楔形文字）の版が両方残り、ヒッタイトの版は「エジプトが和平を求めてきた」、エジプトの版はその逆を書く。"
+      }
+    ],
+    "eg_luxor_temple_ramesses_name": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Ramesses II",
+        "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ノメンは Rꜥ-ms-sw mrj-Jmn「ラーが彼を生んだ者、アメンに愛された者」。ハットゥシャで見つかった楔形文字の手紙などから、ラムセスの名は「Riamessesa」と発音されたと分かる。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Egyptian hieroglyphs",
+        "url": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "ヒエログリフは、楔形文字と違って、ふつう母音を書かない。今の転写では、読みやすくするために子音の間に e を足す。"
+      }
+    ],
+    "eg_luxor_temple_mawlid_boat": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Abu Haggag Mosque",
+        "url": "https://en.wikipedia.org/wiki/Abu_Haggag_Mosque",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "モスクには聖者ユースフ・アブー・ル・ハッガーグの墓がある。毎年の誕生祭（マウリド）では、舟がモスクのまわりを練り歩く。祭りはオペト祭をとてもよく思わせる。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Opet Festival",
+        "url": "https://en.wikipedia.org/wiki/Opet_Festival",
+        "checkedAt": "2026-12-14",
+        "claimType": "interpretation",
+        "claimJa": "オペト祭では、アメン・ラー、ムト、コンスの像を乗せた舟（神輿）の行列が、カルナックからルクソール神殿へ向かった。この記事は、古い祭りが、聖者アブー・ル・ハッガーグの舟を担いで町を回る今の祭りに残っている、と書く（台本は「よく似ていて、名残だと言う人もいる。確かめられてはいない」にとどめた）。"
       }
     ]
   },
@@ -6385,6 +6393,59 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "聖なる池のそばのスカラベの像のまわりを、人々が歩いてまわる（7回まわって願う習わしは新しい）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_finale_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Luxor Temple",
+              "url": "https://en.wikipedia.org/wiki/Luxor_Temple",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "中世から町の人々が神殿のまわりと中に住み、瓦礫が積もって高さ14.5〜15 m の丘になっていた。マスペロが1884年から掘り出した。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Abu Haggag Mosque",
+              "url": "https://en.wikipedia.org/wiki/Abu_Haggag_Mosque",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "モスクはラムセス2世の中庭に立つ。この場所は395年にコプトのキリスト教徒の教会になり、その後モスクになった。3400年を超えて祈りの場として使われてきたとされる。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Opet Festival",
+              "url": "https://en.wikipedia.org/wiki/Opet_Festival",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "オペト祭は、トトメス3世のころ11日、ラムセス3世の治世の終わりには27日に延びた。アメンの川の舟は「ウセルハト・アメン（舳先の力強いアメン）」と呼ばれ、レバノン杉に金を張り、舳先と艫を羊の頭で飾った。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Luxor Temple",
+              "url": "https://en.wikipedia.org/wiki/Luxor_Temple",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "オペト祭では、カルナックからアメンの像が運ばれ、妻ムトとともにしばらく滞在した。スフィンクスの参道は「wꜣt nṯr（神の道）」と呼ばれ、まっすぐ約2.7 km 続いた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ramesses II",
+              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ラムセス2世の子どもは88〜103人とされる。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Merneptah",
+              "url": "https://en.wikipedia.org/wiki/Merneptah",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "メルエンプタハはラムセス2世の13番目の息子で、兄たちがみな先に亡くなったので王になった。"
             }
           ]
         }
