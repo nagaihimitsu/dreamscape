@@ -62,7 +62,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 見習いのヤーシーン。泳ぐのは、わたしより速い。口は、もっと速い
 { cond("flag eg_letter_read_1"):
     # speaker: narrator
-    {heroine_name}が、息をのんだ。紐の先の舟の舳先に、小さな目が一つ、描いてある。
+    {heroine_name}が、息をのんだ。紐の先の舟の舳先に、小さな目が一つ、描いてある。彼女の舟と、同じ目だ。
     # speaker: heroine
     # emotion: surprised
     ……その舟。もしかして、ハーン・ハリーリの露店の
@@ -71,10 +71,14 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     親方が買ってくれた。見習いには舟がいる、本物はまだ早いって
     # speaker: heroine
     十二艘のうちの、一艘……。こんな所で、泳いでた
+    # speaker: narrator
+    ハーゼムのおじいさんが彫って、先月ハーゼムが露店に売ってしまった、あの十二艘だ。
 - else:
     # speaker: heroine
     # emotion: surprised
     あ、わたしの舟と、そっくり。舳先に、目があって
+    # speaker: narrator
+    {heroine_name}は、バッグから自分の舟を出して、ヤーシーンに見せた。
     # speaker: eg_cairo_felucca_boy
     # cutin: name
     そっちは帆を上げてる。上る舟。こっちは下る舟。帆はたたむ
@@ -241,6 +245,8 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 { cond("flag eg_letter_read_1"):
     # speaker: narrator
     艫の紐の先で、ヤーシーンの小さな舟が、波のたびに軽く跳ねていた。水を吸って沈む気配は、少しもない。
+    # speaker: narrator
+    金は、舟の腹。ハーゼムの祖母の、にじんだ手紙で、読めた言葉だ。
     # speaker: heroine
     # emotion: teasing
     ……ぷかぷか。おなかに金が入ってたら、こんなに軽く浮かないよね
@@ -486,6 +492,8 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     今日は、わたしが誘ったんだからね。……帰ってきたら、川の上に出てみたかったの
 }
 { cond("done eg_cairo_date_nile_felucca"):
+    # speaker: narrator
+    前にこの船を降りるとき、足りない渡し賃は、ルクソールの風の話で払え、と言われていた。
     # speaker: eg_abbas
     来たな。……南の風の話を、聞かせてくれ
     # speaker: heroine
@@ -505,6 +513,8 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # speaker: narrator
 # se: cloth_flap
 帆が上がった。北から来た風が布をふくらませ、船は流れに逆らって、南へ走りだした。
+# speaker: eg_abbas
+ヤッラ
 # speaker: narrator
 アッバースが、帆の綱をこちらへ差し出した。舵は、何も言わずに、彼女に渡す。
 * [綱を、ゆるめずに持っている # option: hold_rope]

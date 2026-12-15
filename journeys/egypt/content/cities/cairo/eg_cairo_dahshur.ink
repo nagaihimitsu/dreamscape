@@ -117,7 +117,7 @@ image: eg_img_cairo_dahshur_nefer_amulet
 入口は、あそこです。北
 # speaker: heroine
 # emotion: teasing
-ねえ、ターレクさん。お父さんの家に、着きましたよ。三つ目の話は？
+ねえ、ターレクさん。クフ王のお父さんの家に、着きましたよ。三つ目の話は？
 # speaker: eg_tarek
 ……中を、見てからです
 ->->

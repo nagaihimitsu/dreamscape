@@ -74,7 +74,7 @@ image: eg_img_luxor_kv17_hathor
 {heroine_name}は、口に手を当てて、ささやき声にした。
 # speaker: heroine
 # emotion: smile
-おはようございます。……ラシードさんは、どうして、ここに？
+……ラシードさんは、どうして、ここに？
 # speaker: eg_rashid
 墓を掘った手を、見に来た
 # speaker: eg_rashid
@@ -813,7 +813,9 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # speaker: narrator
 ラシードは、杖がわりの傘の先で、足もとの砂を一度だけつついた。
 # speaker: eg_rashid
-ルクソールで、四十年、舟を買い付けてきた。ナビーラの工房の舟もだ
+四十年、舟を買い付けてきた。ナビーラの工房の舟もだ
+# speaker: narrator
+ハーゼムの亡くなった祖母の工房だ。{heroine_name}の舟も、もとは、そこの棚にあった。
 # speaker: eg_rashid
 彫ったのは、ナビーラの亭主だった。だが、傷んだ舟を直していたのは、若い弟子だった
 # speaker: eg_rashid

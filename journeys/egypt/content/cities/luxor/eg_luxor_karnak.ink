@@ -146,7 +146,7 @@ description: アメン大神殿は、東西の軸に沿って建つ。けれど�
 # observe: luxor_karnak
 # background: eg_bg_luxor_karnak
 # speaker: narrator
-朝のうちに来たのに、カルナックの入口の前は、もう人でいっぱいだった。
+カルナックの入口の前は、観光の人でいっぱいだった。
 # speaker: narrator
 # term: eg_term_ram_sphinx
 門までの道の両側に、羊の頭のスフィンクスが並んでいる。どれも道のほうを向いて、行儀よく前足をそろえている。
@@ -447,6 +447,8 @@ wrong: 金は「神々の肉」とも呼ばれ、神の体は金でできてい�
 # speaker: narrator
 {heroine_name}が、ゆっくり言った。
 # speaker: narrator
+あの手紙の、にじまずに読めた字。「金は」「舟の腹」。
+# speaker: narrator
 ハーゼムの手が、肩の鞄の紐へ行った。紐を握って、離して、また握った。
 # speaker: narrator
 {heroine_name}が、こちらにだけ聞こえる声で言った。
@@ -686,6 +688,8 @@ wrong: 削られずに残ったのは、太陽の丸（ラーを書く字）で�
 ハーゼムが、それを見て、ふき出した。
 # speaker: eg_hazem
 ばあちゃんの字だ
+# speaker: narrator
+亡くなった祖母の字。{heroine_name}が預かっている、あの手紙と同じ字だった。
 # speaker: eg_hazem
 最初の名刺を刷った日に、ばあちゃんが勝手に書いたんだ。「カイロ一の」。で、うしろに「（自称）」
 # speaker: heroine

@@ -30,6 +30,8 @@ description: 夜の台地のショーの客席で、サルマのおじいさん�
 # speaker: narrator
 台地のふもとに、客席の列が並んでいた。椅子は冷たく、砂の上を渡ってくる風は、昼とは別の土地のように冷えている。
 # speaker: narrator
+客席の正面の暗がりに、スフィンクスがうずくまっていた。
+# speaker: narrator
 ピラミッドの肩の上に、月が出ていた。まんまるには、少しだけ足りない。
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
