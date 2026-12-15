@@ -39,7 +39,9 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 # tint: off
 # speaker: narrator
 # se: eg_balloon_burner
-川を渡った先の暗い原っぱで、ごうっと火が鳴った。炎の明かりに、地面に寝そべった気球の布が、大きな生き物のお腹みたいに浮かび上がる。
+川を渡った先の暗い原っぱで、ごうっと火が鳴った。
+# speaker: narrator
+炎の明かりに、地面に寝そべった気球の布が、大きな生き物のお腹みたいに浮かび上がる。
 # speaker: narrator
 あちこちで火が鳴り、寝そべった気球が、ひとつ、またひとつ、起き上がっていく。
 # speaker: eg_manar
@@ -143,7 +145,9 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 # emotion: worried
 ……毎晩？
 # speaker: eg_manar
-毎晩。だから、昔の神官は、神殿で太陽を手伝った。蝋で蛇の人形を作って、つばを吐いて、左の足で踏んで、ナイフで切って、火にくべた
+毎晩。だから、昔の神官は、神殿で太陽を手伝った
+# speaker: eg_manar
+蝋で蛇の人形を作って、つばを吐いて、左の足で踏んで、ナイフで切って、火にくべた
 # speaker: heroine
 # emotion: surprised
 神官さんが、つば……
@@ -165,6 +169,11 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 ……ヒヒ？
 # speaker: eg_manar
 十二時間目の終わりに、太陽を迎える係がいる。ヒヒ。墓の壁でも、神殿のオベリスクの台でも、両手を上げて、朝日を拝んでいる
+{ cond("done eg_luxor_finale_battle"):
+    # speaker: heroine
+    # emotion: happy
+    ルクソール神殿の、オベリスクの台のヒヒだ
+}
 # speaker: eg_manar
 本物のヒヒも、朝、日の当たる所に集まって、騒ぐ。昔の人は、それを見ていた
 # speaker: eg_manar
@@ -276,6 +285,8 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 # speaker: narrator
 # letter: card
 わたしがどれほど大きく、どこに横たわるかを知りたい者は、わたしの仕事を一つでも越えてみよ。
+# speaker: eg_manar
+オジマンディアスは、ラムセス2世の名前を、ギリシアの人が書き写した呼び方だ
 # speaker: heroine
 # emotion: surprised
 ……えらそう！
