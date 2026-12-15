@@ -240,7 +240,7 @@ INCLUDE modules.ink
 # speaker: eg_adly
 その工房の舟は、それが最後の一艘だったんだ。これで十二艘、全部売れた。……うちは、品物が全部売れる店だからな
 # speaker: narrator
-# photo: eg_album_c011 # photo_caption: 「十二艘とも売れた」と聞いて、ハーゼムの肩が少し動いた
+# photo: eg_album_c011 # photo_caption: 「十二艘、全部売れた」と聞いて、ハーゼムの肩が少し動いた
 アドリーがそう言ったとき、ランタンを見ていたハーゼムの肩が、ぴくりと動いた。
 # speaker: narrator
 # photo: eg_album_c012 # photo_caption: 初めて値切って買った舟

@@ -3,7 +3,7 @@
 ::: term eg_term_ahwa
 name: アフワ
 category: place
-line: エジプトの昔ながらの喫茶店。名前は「コーヒー」と同じ言葉だが、お茶やカルカデも出す。
+line: エジプトの昔ながらの喫茶店。「コーヒー」と同じ言葉で、お茶やカルカデも出す。
 image: eg_img_cairo_khan_el_khalili
 photo_note: 画像は、アフワも並ぶハーン・ハリーリの屋根のある路地
 :::
@@ -27,14 +27,14 @@ photo_note: 画像はハーン・ハリーリの路地。左の店先に長い�
 ::: term eg_term_minaret
 name: ミナレット
 category: building
-line: モスクに建つ、細く高い塔。スルタン・ハサン・モスクの南の塔は、マムルーク朝の建物でいちばん高い。
+line: モスクの細く高い塔。スルタン・ハサン・モスクの南の塔は、マムルーク朝で最も高い。
 image: eg_img_cairo_islamic_cairo
 :::
 
 ::: term eg_term_alabaster
 name: アラバスター
 category: design
-line: 乳白色の石。ムハンマド・アリーは、すたれた国の石細工を立て直そうと、この石を使わせた。
+line: 乳白色の石。ムハンマド・アリーが、すたれた石細工を立て直そうと使わせた。
 image: eg_img_cairo_citadel
 photo_note: 画像は「アラバスター・モスク」とも呼ばれるムハンマド・アリー・モスク
 :::
@@ -44,7 +44,7 @@ name: ズワイラ門
 reading: ずわいらもん
 alias: バーブ・ズワイラ
 category: building
-line: ムイッズ通りの南の端にある門。上に立つ二本の塔は、門の隣に建てたモスクのミナレット。
+line: ムイッズ通りの南の端の門。上の二本の塔は、隣のモスクのミナレット。
 image: eg_img_cairo_muizz_street
 photo_note: 画像はムイッズ通り
 :::
@@ -59,7 +59,7 @@ image: eg_img_luxor_temple
 ::: term eg_term_serdab
 name: セルダブ
 category: building
-line: 王の像を納めて、入口をふさいだ石の小部屋。名前は、アラビア語で「地下室」という意味。
+line: 王の像を納めて、ふさいだ石の小部屋。アラビア語で「地下室」という意味。
 image: eg_img_cairo_saqqara
 photo_note: 画像はジェセル王の階段ピラミッド。セルダブは、ピラミッドの北側にある
 :::
@@ -77,7 +77,7 @@ photo_note: 画像は、化粧石が多く残るダハシュールの屈折ピ�
 name: 羊の頭のスフィンクス
 reading: ひつじのあたまのすふぃんくす
 category: design
-line: 人ではなく、羊の頭をしたスフィンクス。カルナック神殿の入口へ続く道の両側に並んでいる。
+line: 羊の頭をしたスフィンクス。カルナック神殿の入口へ続く道の両側に並ぶ。
 image: eg_img_luxor_karnak
 :::
 
@@ -94,7 +94,7 @@ photo_note: 画像は大スフィンクス。石碑は前脚の間に立って�
 name: 付けひげ
 reading: つけひげ
 category: clothing
-line: 王の力を示す、あごにつける細長いひげ。女王ハトシェプストも、公式の像では着けている。
+line: 王の力の印の、あごにつける細長いひげ。ハトシェプストも公式の像で着けた。
 image: eg_img_luxor_hatshepsut
 photo_note: 画像は女王ハトシェプストの葬祭殿
 :::
@@ -118,7 +118,7 @@ image: eg_img_cairo_nile_felucca
 ::: term eg_term_punt
 name: プント
 category: place
-line: 女王ハトシェプストが船を送った、香料の採れる国。今のエリトリアのあたりと考えられている。
+line: 女王ハトシェプストが船を送った、香料の国。今のエリトリアのあたりとされる。
 image: eg_img_luxor_hatshepsut
 photo_note: 画像は、プントへの船旅が壁に描かれたハトシェプスト女王葬祭殿
 :::
@@ -143,7 +143,7 @@ photo_note: 画像はギザのピラミッド
 name: カルトゥーシュ
 alias: 名前の輪
 category: design
-line: 王の名前を囲む楕円の輪。「シェン」というひもの輪を長く伸ばした形で、名前を守る印。
+line: 王の名前を囲む楕円の輪。ひもの輪「シェン」を長くした形で、名前を守る印。
 image: eg_img_cairo_memphis
 photo_note: 画像は、肩と胸に名前の輪が彫られた、メンフィスのラムセス2世の像
 :::
@@ -151,7 +151,7 @@ photo_note: 画像は、肩と胸に名前の輪が彫られた、メンフィ�
 ::: term eg_term_ptah
 name: プタハ
 category: legend
-line: 古代エジプトの神（神話の存在）。都メンフィスの神で、聖なる牛アピスは、その化身とされた。
+line: 古代エジプトの神（神話の存在）。都メンフィスの神で、聖なる牛アピスはその化身。
 image: eg_img_cairo_memphis
 photo_note: 画像は、プタハの大神殿があった都メンフィスに残る王の巨像
 :::
@@ -159,7 +159,7 @@ photo_note: 画像は、プタハの大神殿があった都メンフィスに�
 ::: term eg_term_apis
 name: アピス
 category: legend
-line: 古代エジプトの聖なる牛（神話の存在）。プタハが生きた姿で現れたものとされ、いつも一頭だけだった。
+line: 古代エジプトの聖なる牛（神話の存在）。プタハの生きた姿とされ、いつも一頭だけ。
 image: eg_img_cairo_serapeum_apis_bronze
 photo_note: 画像は、アピスの青銅の小像（メトロポリタン美術館）
 :::
@@ -167,7 +167,7 @@ photo_note: 画像は、アピスの青銅の小像（メトロポリタン美�
 ::: term eg_term_amun
 name: アメン
 category: legend
-line: 古代エジプトの神（神話の存在）。カルナックにある大神殿には、大きな力を持つ神官団がいた。
+line: 古代エジプトの神（神話の存在）。カルナックの大神殿には、力の強い神官団がいた。
 image: eg_img_luxor_karnak
 photo_note: 画像は、アメンの大神殿のあるカルナック神殿
 :::
@@ -176,7 +176,7 @@ photo_note: 画像は、アメンの大神殿のあるカルナック神殿
 name: ジェセル王
 reading: じぇせるおう
 category: person
-line: 古王国の王。サッカラに階段ピラミッドを造らせた。当時の碑文での名前は、ネチェリケト。
+line: 古王国の王。サッカラに階段ピラミッドを造らせた。碑文での名前はネチェリケト。
 image: eg_img_cairo_saqqara
 photo_note: 画像は、彼の階段ピラミッド
 mentions: ジェセル王
@@ -247,7 +247,7 @@ mentions: ラムセス2世
 ::: term eg_term_horemheb
 name: ホルエムヘブ
 category: person
-line: 将軍から王になった人。王になる前にサッカラに造った墓は使わず、王家の谷に墓を造り直した。
+line: 将軍から王になった人。サッカラに造った墓を使わず、王家の谷に墓を造り直した。
 image: eg_img_luxor_valley_of_kings
 photo_note: 画像は、彼が王になってから墓を造った王家の谷
 :::
@@ -255,7 +255,7 @@ photo_note: 画像は、彼が王になってから墓を造った王家の谷
 ::: term eg_term_tutankhamun
 name: ツタンカーメン
 category: person
-line: 若くして王になり、9年ほどで亡くなった王。小さな墓から、約5,000点の品が見つかった。
+line: 若くして王になり、9年ほどで亡くなった王。小さな墓から約5,000点の品が出た。
 image: eg_img_luxor_valley_of_kings
 photo_note: 画像は、彼の墓のある王家の谷
 :::
@@ -308,7 +308,7 @@ photo_note: 画像は、彼が建てさせ、彼自身も眠っているムハ�
 ::: term eg_term_sultan_hasan
 name: スルタン・ハサン
 category: person
-line: マムルーク朝のスルタン。1356年に、城塞の下で、大きなモスクと学院を建て始めた。
+line: マムルーク朝のスルタン。1356年、城塞の下に大きなモスクと学院を建て始めた。
 image: eg_img_cairo_islamic_cairo
 photo_note: 画像は、彼の名を取ったスルタン・ハサン・モスク
 :::
@@ -316,7 +316,7 @@ photo_note: 画像は、彼の名を取ったスルタン・ハサン・モス�
 ::: term eg_term_strabo
 name: ストラボン
 category: person
-line: 古代ギリシアの地理学者。紀元前20年ごろにエジプトを旅して、見聞きしたことを書き残した。
+line: 古代ギリシアの地理学者。紀元前20年ごろエジプトを旅し、見聞きしたことを書いた。
 image: eg_img_luxor_memnon
 photo_note: 画像は、夜明けに鳴るという音を聞きに、彼が訪ねたメムノンの巨像
 :::
