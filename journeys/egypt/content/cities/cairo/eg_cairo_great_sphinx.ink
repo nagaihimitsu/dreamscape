@@ -305,6 +305,7 @@ wrong: 夏至のころの夕日は、クフ王とカフラー王の、二つの�
 # speaker: eg_rashid
 毎朝生まれ、毎朝食べられ、それでも毎朝帰ってくる。名を呼べば、命と答えるもの
 # speaker: narrator
+# item_out: eg_cairo_riddle_notes
 {heroine_name}は手帳を出して、なぞを一字ずつ書き写した。
 # speaker: heroine
 # emotion: serious

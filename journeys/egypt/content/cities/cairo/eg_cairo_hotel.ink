@@ -265,7 +265,7 @@ INCLUDE modules.ink
 === eg_cairo_hotel_first_night ===
 # scene
 # at: hotel cairo_hotel
-# priority: -1
+# priority: -3
 # when: not flag eg_letter_read_1
 # on_done: set eg_letter_read_1
 # person: eg_hazem
@@ -770,7 +770,7 @@ INCLUDE modules.ink
 === eg_cairo_hotel_riddle_hint ===
 # scene
 # at: hotel cairo_hotel
-# priority: -2
+# priority: -4
 # when: city luxor
 # when: not clue eg_clue_cairo_aish
 # sources: none
@@ -797,6 +797,7 @@ INCLUDE modules.ink
 便せんのいちばん下。ナビーラのなぞの行は、最初の夜から、茶色いにじみの中に沈んだままだ。
 # speaker: heroine
 # emotion: teasing
+# item_out: eg_cairo_riddle_notes 1
 なぞの文を知ってるのは、ラシードさんだけ。……で、ラシードさんは、スフィンクスの前でしか問わない
 # speaker: heroine
 場所にうるさい人だよね。値段にも、うるさいけど
@@ -881,6 +882,7 @@ INCLUDE modules.ink
 # speaker: heroine
 それから、その前の字。……こっちは、なぞのほう
 # speaker: narrator
+# item_out: eg_cairo_riddle_notes 2
 彼女は手帳の頁を、便せんの横に並べた。毎朝生まれ、毎朝食べられ、それでも毎朝帰ってくる。その最初の言葉の、字の形。
 # speaker: narrator
 にじみの中にも、同じ形が沈んでいた。
@@ -1391,6 +1393,9 @@ INCLUDE modules.ink
 腹が立ちますか
 # speaker: eg_rashid
 立つ。……焼きたてを食べながらだと、あまり立たない
+# speaker: narrator
+# item_out: eg_cairo_riddle_notes
+{heroine_name}は手帳のうしろの頁を開いて、なぞなぞの答えを、最後まで書き足した。
 # speaker: narrator
 {heroine_name}は、パン屋の戸口の段に座って、舟の腹を縫い直していた。四つにたたんだ書き付けを、腹の板の下に戻して、ほどいた縄を、もとの穴に、一目ずつ。
 # speaker: heroine
