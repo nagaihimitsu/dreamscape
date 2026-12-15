@@ -23,86 +23,90 @@ INCLUDE modules.ink
 # ambience: eg_amb_tahrir_traffic
 # speaker: narrator
 # se: car_horn
-空港からのタクシーは、最後の角までクラクションを鳴らしていた。
+空港から乗ったタクシーは、宿の手前の角を曲がるまで、ずっとクラクションを鳴らしていた。
 # speaker: narrator
-ダウンタウンの古い宿。ビルとビルの間に、夕方の桃色が細く残っている。
+宿は、ダウンタウンにある古い建物だった。ビルとビルの間の細い空に、夕焼けの桃色が少しだけ残っている。
 # speaker: narrator
-車を降りると、宿の入口の段に、アイロンのきいたシャツの青年が座っていた。立ち上がるより先に、もう名刺を差し出している。
+車を降りると、宿の入口の段に、アイロンのきいたシャツを着た青年が座っていた。
+# speaker: narrator
+彼は立ち上がるより先に、こちらへ名刺を差し出してきた。
 # speaker: eg_hazem
 # unnamed
 # local_word: eg_cairo_word_ahlan_wa_sahlan
-アハラン・ワ・サハラン！　ようこそ、カイロへ。荷物は二つ？　……二つ。いい旅の数だ
+アハラン・ワ・サハラン！　ようこそ、カイロへ。荷物は二つだね。二人で二つ。いい旅になるよ
 # speaker: heroine
 # reaction: heroine,surprised,question
 # voice: eg_cairo_arrival_005
 あ……こんばんは
 # speaker: eg_hazem
 # cutin: name
-ハーゼム。カイロ一の案内人。名刺をどうぞ
+ぼくはハーゼム。カイロ一の案内人だよ。名刺をどうぞ
 # speaker: narrator
-# photo: eg_album_c002 # photo_caption: 手書きの「カイロ一の」
-名刺には、英語とアラビア語で「ハーゼム観光　代表」。その上に、ボールペンで「カイロ一の」と書き足してある。
+# photo: eg_album_c002 # photo_caption: 名刺に手書きで足された「カイロ一の」
+名刺には、英語とアラビア語で「ハーゼム観光　代表」と印刷してある。
+# speaker: narrator
+その上に、ボールペンの手書きで「カイロ一の」と書き足してあった。
 # speaker: heroine
 # emotion: smile
 # voice: eg_cairo_arrival_006
-……「カイロ一」は、手書きなんですね
+「カイロ一」のところだけ、手書きなんですね
 # speaker: eg_hazem
-今日の名刺はね。昨日のは忘れて。明日のは、まだ刷ってない
+今日の名刺はね。名刺はしょっちゅう作り直してるんだ。次のは、まだ印刷してない
 # speaker: narrator
-宿の扉が開いて、黒い上着の男が顔を出した。胸の札に「支配人」。
+宿の扉が開いて、黒い上着の男の人が顔を出した。胸の名札に「支配人」と書いてある。
 # speaker: eg_cairo_hotel_manager
-ハーゼムさん。当館の玄関で、ご商売は……
+ハーゼムさん。うちの玄関で客引きをされては困ります……
 # speaker: eg_hazem
-商売じゃない。歓迎だよ。お客さんが最初に会うカイロの顔が、ぼくなら、カイロは得をする
+客引きじゃないよ。歓迎してるんだ。お客さんがカイロで最初に会うのがぼくなら、カイロの印象がよくなるだろう？
 # speaker: eg_cairo_hotel_manager
 # cutin: name
-……お客さま、ようこそお越しくださいました。お部屋のご用意はできております。この方のことは、どうぞお気になさらず
+お客さま、ようこそお越しくださいました。お部屋のご用意はできております。この方のことは、どうぞお気になさらずに
 # speaker: narrator
-支配人は二人の荷物を受け取り、ハーゼムには目を合わせずに、中へ運んでいった。慣れた手つきだった。
+支配人は二人の荷物を受け取ると、ハーゼムとは目を合わせずに、中へ運んでいった。こういうことには慣れているようだった。
 # speaker: eg_hazem
-今夜は、ハーン・ハリーリ。カイロの最初の夜は、あそこって決まってる。夜中まで灯りがついてる市場だ
+今夜は、ハーン・ハリーリに行こう。夜中まで灯りがついている市場なんだ。カイロの最初の夜は、あそこに行くって決まってる
 # speaker: eg_hazem
-案内の代金は、今夜はただ。明日から、お気持ちで
+今夜の案内は、ただでいいよ。明日からは、払える分だけ払ってくれればいい
 # speaker: eg_hazem
-それから、ルクソールも案内できるよ。夜の寝台列車で、ひと晩
+それから、ルクソールの案内もできるよ。カイロから夜の寝台列車に乗れば、ひと晩で着く
 # speaker: eg_hazem
-行って、また戻ってこられる。カイロとルクソールは、行ったり来たりが正しい旅だ
+行ったあと、またカイロに戻ってくることもできる。カイロとルクソールは、行ったり来たりして楽しむのがいちばんだよ
 # speaker: narrator
-{heroine_name}が、名刺とハーゼムの顔を見比べて、それから、こちらを見た。
-* [「……怪しくない？」と小声で聞く # option: suspicious]
+{heroine_name}は名刺とハーゼムの顔を見比べてから、こちらを見た。
+* [「この人、怪しくない？」と小声で聞く # option: suspicious]
     # speaker: heroine
     # emotion: teasing
     # voice: eg_cairo_arrival_007
-    ……ちょっと思った。カイロ一が手書きだし
+    わたしも、ちょっと思った。「カイロ一」が手書きだし
     # speaker: heroine
     # emotion: smile
     # voice: eg_cairo_arrival_008
-    でも、夜の市場は見たいな。人の多い所だけ、なら。疲れたら、すぐ帰るって言うね
+    でも、夜の市場は見てみたいな。人の多い所だけなら、大丈夫だと思う。疲れたら、すぐに帰ろうって言うね
     -> go
 * [「行ってみようか」 # option: lets_go]
     # speaker: heroine
     # reaction: heroine,happy,music
     # voice: eg_cairo_arrival_009
-    うん。……ふふ、着いたばっかりなのに
+    うん、行こう。ふふ、着いたばっかりなのにね
     # speaker: heroine
     # voice: eg_cairo_arrival_010
-    でも、疲れたら、すぐ帰るって言うね。わたし、言うときは言うから
+    でも、疲れたらすぐに帰ろうって言うね。わたし、言うときはちゃんと言うから
     -> go
 * [黙って、彼女の答えを待つ # option: her_call]
     # speaker: heroine
     # emotion: shy
     # voice: eg_cairo_arrival_011
-    わたしが決めるの？　……じゃあ、行きたい
+    わたしが決めていいの？　……じゃあ、行きたい
     # speaker: heroine
     # emotion: smile
     # voice: eg_cairo_arrival_012
-    夜の市場、写真でしか見たことないの。ずっと、行ってみたかった
+    夜の市場って、写真でしか見たことがないの。ずっと行ってみたかったんだ
     -> go
 = go
 # speaker: eg_hazem
-決まり。タクシーは呼ばない。カイロの道は、歩いた人のものだ
+決まりだね。タクシーは呼ばないよ。カイロの街は、歩いてこそ分かるんだ
 # speaker: narrator
-三十分後、結局タクシーに乗った。ハーゼムは運転手と、道の選び方について最後まで言い争っていた。
+三十分後、三人は結局タクシーに乗っていた。ハーゼムは、どの道を通るかで、最後まで運転手と言い争っていた。
 -> END
 
 // ───── 【到着の時点・差しこみ】夜のハーン・ハリーリ、アドリーの露店（設計 6章「到着」、直した所1）。
@@ -123,131 +127,137 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_khan_el_khalili
 # ambience: eg_amb_old_street
 # speaker: narrator
-# photo: eg_album_c004 # photo_caption: 何百ものランタンの天井
-夜のハーン・ハリーリは、昼より明るかった。色ガラスのランタンが、路地の天井から何百も下がっている。
+# photo: eg_album_c004 # photo_caption: 路地の天井に下がる、何百ものランタン
+夜のハーン・ハリーリは、昼間よりも明るかった。路地の天井から、色ガラスのランタンが何百も下がっている。
 # speaker: narrator
-真鍮を打つ音。カルダモンの匂いのコーヒー。ハーゼムは歩きながら、ずっと何か説明している。半分は、たぶん本当だ。
+どこかで真鍮を打つ音がして、カルダモンの入ったコーヒーの匂いがする。
+# speaker: narrator
+ハーゼムは歩きながら、ずっと何か説明していた。話の半分くらいは、たぶん本当だろう。
 # speaker: heroine
 # emotion: happy
 # voice: eg_cairo_arrival_stall_001
-ねえ、見て。ランタンの影が、足もとで全部ちがう模様になってる
+ねえ、見て。足もとに落ちたランタンの影が、全部ちがう模様になってる
 # speaker: eg_hazem
-それは、ぼくが説明しようとしてたとこ
+それ、ぼくが今から説明しようとしてたんだよ
 # speaker: heroine
 # emotion: teasing
 # voice: eg_cairo_arrival_stall_002
-ふふ。じゃあ、先に言っちゃった
+ふふ。じゃあ、わたしが先に言っちゃったね
 # speaker: narrator
-角を曲がった所に、小さな露店があった。真鍮の皿、ガラスの香水瓶、樹脂のピラミッド、緑のスカラベ。
+角を曲がった所に、小さな露店があった。真鍮の皿、ガラスの香水瓶、樹脂のピラミッド、緑のスカラベが並んでいる。
 # speaker: narrator
-店の奥の椅子から、太った男が手を上げた。
+店の奥の椅子に座っていた太った男が、こちらに手を上げた。
 # speaker: eg_adly
 # cutin: name
-いらっしゃい。うちは、全部売れる店だ。毎晩、棚が空っぽになる。……おや、ハーゼムじゃないか。今夜は客連れか
+いらっしゃい。うちの品物は、毎晩全部売れて、棚が空っぽになるんだ。
+# speaker: eg_adly
+……おや、ハーゼムじゃないか。今夜はお客さんを連れてるのか
 # speaker: eg_hazem
-……仕事中だよ、アドリー
+……仕事中なんだよ、アドリー
 # speaker: narrator
-# photo: eg_album_c005 # photo_caption: 露店の主と、そっぽを向く案内人
+# photo: eg_album_c005 # photo_caption: 露店の主人と、そっぽを向くハーゼム
 ハーゼムは、隣の店のランタンを急に熱心に見はじめた。
 # speaker: narrator
-{heroine_name}は、店先の真ん中で足を止めていた。
+{heroine_name}は、店先の真ん中で立ち止まっていた。
 # speaker: narrator
-# photo: eg_album_c006 # photo_caption: 樹脂のピラミッドの間の一艘
-樹脂のピラミッドの間に、一艘だけ、木の舟が置いてある。手のひらに乗るくらいの大きさで、白い帆を高く上げている。
+# photo: eg_album_c006 # photo_caption: 樹脂のピラミッドに囲まれた、一艘の木の舟
+樹脂のピラミッドが並ぶ中に、木の舟が一艘だけ置いてある。手のひらに乗るくらいの大きさで、白い帆を高く上げていた。
 # speaker: heroine
 # emotion: surprised
 # voice: eg_cairo_arrival_002
 あ……
 # speaker: heroine
 # voice: eg_cairo_arrival_stall_003
-見て。この舟だけ、帆の綱が本物の縄で結んである
+見て。この舟だけ、帆を張る綱に本物の縄が使ってある
 # speaker: narrator
-言われて見ると、ほかの土産の舟は、綱が帆に描いてあるだけだった。
+言われてみると、ほかのお土産の舟は、綱が帆に絵で描いてあるだけだった。
 # speaker: narrator
-# photo: eg_album_c007 # photo_caption: 本物の縄と、舳先の目
-この一艘は、髪の毛ほどの細い縄が、帆柱から舳先へ、きちんと張ってある。結び目まで、小さい。
+# photo: eg_album_c007 # photo_caption: 本物の縄の綱と、舳先に描かれた目
+この舟だけは、髪の毛ほどの細い縄が、帆柱から舳先までしっかり張ってある。結び目も、ちゃんと小さく作ってあった。
 # speaker: heroine
 # voice: eg_cairo_arrival_stall_004
-それに、舳先に目が描いてある。……こっちを見てるみたい
+それに、舳先に目が描いてある。なんだか、こっちを見てるみたい
 # speaker: eg_adly
-お目が高い。それは、ある工房の手彫りでね。その工房の舟で、いちばんの出来だ。だから、店先に置いてる
+お目が高いね。それは、ある工房で手彫りした舟なんだ。その工房の舟の中でも、いちばんの出来だよ。だから、店先に飾ってるのさ
 # speaker: eg_adly
 # local_word: eg_cairo_word_kam
-カーム？　いくら、って顔だ。……六百ポンド
+カーム？　いくらか聞きたいって顔だね。……六百ポンドだよ
 # speaker: narrator
-{heroine_name}が舟を手に取り、それから、こちらに小声で言った。
+{heroine_name}は舟を手に取ってから、こちらに小声で話しかけてきた。
 # speaker: heroine
 # emotion: worried
 # voice: eg_cairo_arrival_stall_005
-……ねえ。値切るのって、失礼じゃないのかな
+ねえ。値切るのって、失礼にならないのかな
 # speaker: eg_hazem
-値切らないほうが失礼。ここじゃ、値段は会話だよ。黙って払う客は、話しかけても返事をしない客と同じ
+ここでは、値切らないほうが失礼なんだ。値段は、店の人と話して決めるものだからね。
+# speaker: eg_hazem
+黙って言い値で払うのは、話しかけられて返事をしないのと同じだよ
 # speaker: narrator
-ハーゼムはそれだけ言って、また隣のランタンの方を向いた。舟の方は、見ない。
+ハーゼムはそれだけ言うと、また隣の店のランタンの方を向いた。舟の方は見ようとしない。
 # speaker: heroine
 # emotion: serious
 # voice: eg_cairo_arrival_stall_006
 ……やってみたい
 # speaker: heroine
 # voice: eg_cairo_arrival_stall_007
-怖いけど。わたし、値切ったこと、一回もないの。……隣で、アドリーさんの顔、見ててくれる？
+ちょっと怖いけどね。わたし、値切ったことが一回もないの。……隣で、アドリーさんの顔を見ててくれる？
 # speaker: narrator
 # minigame: boat_haggle auto rope_deal
-アドリーは腕を組み、目を細めた。視線が、ときどき、舟の帆の結び目へ行く。
-* [値切り：アドリーが結び目を見た時に、彼女が本物の縄の話をした。三百まで下がった # option: rope_deal]
+アドリーは腕を組んで、目を細めた。その目が、ときどき舟の帆の結び目の方へ動く。
+* [値切り：アドリーが結び目を見たときに、彼女が本物の縄の話をした。三百ポンドまで下がった # option: rope_deal]
     # money: -300
     # item: eg_cairo_up_boat
     # set: eg_cairo_haggled
     # speaker: eg_adly
-    縄に気づく客には、負けるしかない。……三百。おれの負けだ
+    本物の縄に気づくお客さんには、かなわないな。……三百ポンド。おれの負けだ
     -> bought
-* [値切り：何度か空振りしたが、二人で粘って四百まで下げた # option: ground_deal]
+* [値切り：何度かうまくいかなかったが、二人で粘って四百ポンドまで下げた # option: ground_deal]
     # money: -400
     # item: eg_cairo_up_boat
     # set: eg_cairo_haggled
     # speaker: eg_adly
-    粘るねえ。……四百。それ以下は、舟が泣く
+    粘るねえ。……四百ポンド。それより下げたら、舟がかわいそうだ
     -> bought
-* [値切り：任せると、彼女が一人で、小さな声のまま三百五十まで下げた # option: her_own_deal]
+* [値切り：彼女に任せると、小さな声のまま一人で三百五十ポンドまで下げた # option: her_own_deal]
     # money: -350
     # item: eg_cairo_up_boat
     # set: eg_cairo_haggled
     # speaker: eg_adly
-    ……三百五十。小さい声のほうが、値切りは効くんだ。覚えときな
+    ……三百五十ポンド。値切るときは、小さい声のほうが効くんだ。覚えておきな
     -> bought
 = bought
 # speaker: eg_adly
 # local_word: eg_cairo_word_khalas
-ハラース。決まりだ
+ハラース。これで決まりだ
 # speaker: narrator
 # item_show: eg_cairo_up_boat
-アドリーが、舟を古い新聞で包もうとした。{heroine_name}は、首を振って、そのまま両手で受け取った。
+アドリーが舟を古い新聞で包もうとすると、{heroine_name}は首を振って、包まないまま両手で受け取った。
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 # voice: eg_cairo_arrival_stall_008
-# photo: eg_album_c010 # photo_caption: 包まずに、両手で
-……買えた。わたし、自分で値切って買えた
+# photo: eg_album_c010 # photo_caption: 包まずに、両手で受け取った舟
+……買えた。わたし、自分で値切って買えたよ
 # speaker: eg_adly
-その工房の舟は、それが最後の一艘だ。これで、十二艘とも売れた。……うちは、全部売れる店だからな
+その工房の舟は、それが最後の一艘だったんだ。これで十二艘、全部売れた。……うちは、品物が全部売れる店だからな
 # speaker: narrator
-# photo: eg_album_c011 # photo_caption: 「十二艘とも売れた」で動く肩
-アドリーがそう言ったとき、ランタンを見ていたハーゼムの肩が、少しだけ動いた。
+# photo: eg_album_c011 # photo_caption: 「十二艘とも売れた」と聞いて、ハーゼムの肩が少し動いた
+アドリーがそう言ったとき、ランタンを見ていたハーゼムの肩が、ぴくりと動いた。
 # speaker: narrator
-# photo: eg_album_c012 # photo_caption: 初めて値切った舟
-{heroine_name}は、舟をランタンの下にかざして、携帯で一枚撮った。指が、もう何か打っている。
+# photo: eg_album_c012 # photo_caption: 初めて値切って買った舟
+{heroine_name}は舟をランタンの下にかざして、携帯で写真を一枚撮った。そのまま、もう何か文字を打っている。
 # speaker: heroine
 # emotion: shy
 # voice: eg_cairo_arrival_stall_009
-載せちゃった。「初めて値切った舟」。……記念だから
+SNSに載せちゃった。「初めて値切って買った舟」って。……記念だから
 # speaker: narrator
-宿へ戻る道で、ハーゼムは珍しく黙っていた。宿の入口の段で、ようやく振り返る。
+宿へ戻る道で、ハーゼムは珍しく黙っていた。宿の入口の段まで来て、ようやくこちらを振り返った。
 # speaker: eg_hazem
-いい舟を選んだね。……いい目だ。ほんとに
+いい舟を選んだね。……本当に、いい目をしてるよ
 # speaker: eg_hazem
-明日も来る。案内がいる時は、いつでも。名刺の電話番号は、今日の名刺のが正しい
+明日も来るよ。案内が必要なら連絡して。電話番号は名刺に書いてあるから
 # speaker: narrator
-# photo: eg_album_c013 # photo_caption: 部屋の灯りの下で、結び目をなぞる
-彼が帰った後も、{heroine_name}は部屋の灯りの下で、舟の帆の結び目を、しばらく指でなぞっていた。
+# photo: eg_album_c013 # photo_caption: 部屋の灯りの下で、舟の結び目を指でなぞる
+ハーゼムが帰った後も、{heroine_name}は部屋の灯りの下で、舟の帆の結び目をしばらく指でなぞっていた。
 -> END
 
 // ───── 【宿・眠る前】最初の夜。手紙の一度目の読み（設計 5章「手紙の三度の読み」の1、6章「宿の最初の夜」）。
