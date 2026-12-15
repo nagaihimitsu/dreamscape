@@ -113,10 +113,10 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # speaker: eg_abbas
 ネムティという、ハヤブサの神さまだ。舟の上に止まって、人を向こう岸へ渡した
 # speaker: eg_abbas
+# term: eg_term_horus
 昔、神さまたちが裁判をした。死んだ王オシリスの跡を、息子のホルスが継ぐか、オシリスの弟のセトが継ぐか
 # speaker: eg_abbas
 八十年たっても、決まらなかった
-# term: eg_term_horus
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 八十年……

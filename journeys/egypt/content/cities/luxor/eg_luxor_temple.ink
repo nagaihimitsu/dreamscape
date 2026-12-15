@@ -438,7 +438,7 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
 # speaker: eg_hazem
 だって、先に答えたのは、ラシードさんじゃないもん
 # speaker: eg_rashid
-……ナビーラの孫は、だんだん、あれに似てくるな
+……孫というのは、だんだん、ばあさんに似てくるものだな
 # speaker: eg_captain_mahmoud
 太陽の、夜の舟の話か
 { cond("time night"):
