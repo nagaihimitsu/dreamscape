@@ -3,7 +3,7 @@ INCLUDE modules.ink
 
 ::: memory eg_cairo_date_sound_and_light_memory
 title: 五日ぶんの月
-description: 夜の台地のショーの客席で、サルマのおじいさんから、月と賭けをして五日を勝ち取った神さまの話を聞いた。サルマは、誕生日の分からないスフィンクスに、自分と同じ「小さい月」の三日目をあげた。
+description: ピラミッドの音と光のショーの客席で、隣の席のサルマのおじいさんから、月と賭けをして五日を勝ち取った神さまの話を聞いた。サルマは、誕生日の分からないスフィンクスに、自分と同じ誕生日「小さい月の三日目」をあげた。
 :::
 
 // ピラミッドの音と光のショーのデート（2026-12-14、一から書き直した。前の題は「スフィンクスの答え」）。噛み合いは2回。クイズはない。
@@ -28,24 +28,26 @@ description: 夜の台地のショーの客席で、サルマのおじいさん�
 # background: eg_bg_cairo_sound_and_light
 # tint: off
 # speaker: narrator
-台地のふもとに、客席の列が並んでいた。椅子は冷たく、砂の上を渡ってくる風は、昼とは別の土地のように冷えている。
+ピラミッドのある台地のふもとに、音と光のショーの客席が何列も並んでいた。
+# speaker: narrator
+椅子は冷たい。砂の上を吹いてくる風も、昼とはまるで別の場所のように冷たかった。
 # speaker: narrator
 客席の正面の暗がりに、スフィンクスがうずくまっていた。
 # speaker: narrator
-ピラミッドの肩の上に、月が出ていた。まんまるには、少しだけ足りない。
+ピラミッドの上の空に、月が出ていた。満月には、少しだけ足りない。
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
-    昼に見上げた顔、ですよね。……夜だと、知らない人みたいです
+    昼間に見上げた、あのスフィンクスですよね。夜に見ると、知らない人みたいです
 - else:
     # speaker: heroine
     # emotion: teasing
-    昼に会いに行った顔なのに。夜だと、ちょっと偉そう
+    昼間に会いに行ったばかりなのに。夜に見ると、ちょっと偉そうな顔してる
 }
 # speaker: narrator
-隣の席では、七つくらいの女の子と、おじいさんが、膝の上の小さな盤をはさんで、さいころを振っていた。
+隣の席では、七歳くらいの女の子とおじいさんが、膝の上に小さな盤を置いて、さいころを振っていた。
 # speaker: narrator
-寄せ木の盤に、白と黒の駒。からから、とさいころが鳴る。
+盤は寄せ木細工で、白と黒の駒が並んでいる。さいころが、からからと鳴った。
 # speaker: eg_salma
 # unnamed
 六と五！　また、わたしの勝ち
@@ -53,100 +55,114 @@ description: 夜の台地のショーの客席で、サルマのおじいさん�
 ……タウラで孫に勝てなくなったら、じいさんもおしまいだ
 # speaker: heroine
 # emotion: surprised
-タウラ……すごろくみたいな遊びですか？
+タウラって、すごろくみたいな遊びですか？
 # speaker: eg_salma_grandfather
-エジプトじゅうのアフワで、男たちが一日じゅう打ってる。……わしは、月にだって勝ったことがあるのに
+そうだ。エジプトじゅうのアフワ（喫茶店）で、男たちが一日じゅう打ってる
+# speaker: eg_salma_grandfather
+……わしは、月にだって勝ったことがあるんだがな
 # speaker: eg_salma
 # cutin: name
-うそ。……サルマ。七歳。おじいちゃんは、ショーが始まると寝るから、今のうちに話を聞いといたほうがいいよ
+うそばっかり。……わたし、サルマ。七歳。おじいちゃんはショーが始まると寝ちゃうから、話を聞くなら今のうちだよ
 # speaker: eg_salma_grandfather
-寝ない。……今夜は
+寝ないぞ。……今夜はな
 # speaker: heroine
 月に勝ったって、どういうことですか？
 # speaker: eg_salma_grandfather
-わしじゃない。わしのご先祖の、神さまの話だ
+勝ったのは、わしじゃない。わしらのご先祖の、神さまの話だ
 # speaker: eg_salma_grandfather
-昔、空の女神が、こっそり大地の神と結ばれた
+昔々、空の女神が、大地の神とこっそり結ばれた
 # speaker: eg_salma_grandfather
-太陽の神はそれを知って、怒って、呪った。「一年の、どの月にも、どの年にも、子は産ませない」
+それを知った太陽の神は、怒って女神を呪った。「一年のどの月にも、どの年にも、子は産ませない」
 # speaker: eg_salma_grandfather
-そのころ一年は、三百六十日だった。どの日も、どこかの月のものだ。……女神には、産む日がない
+そのころ、一年は三百六十日だった。どの日も、どこかの月に入っている
+# speaker: eg_salma_grandfather
+……だから女神には、子を産める日が一日もない
 # speaker: heroine
 # emotion: worried
 ひどい……
 # speaker: eg_salma_grandfather
-そこで、知恵の神のトトが、月と盤の遊びをした。賭けたのは、月の光。月が光るたびに、その七十分の一ずつ
+そこで、知恵の神のトトが、月を相手に盤の遊びをした。賭けたのは、月の光だ
 # speaker: eg_salma_grandfather
-トトは、勝った。勝った光を集めて、五日を作った。どの月にも入らない五日だ。……そこでなら、産める
+毎日の月の光から、七十分の一ずつ。それを賭けた
+# speaker: eg_salma_grandfather
+トトは勝った。そして、勝ち取った光を集めて、五日を作った。どの月にも入らない五日だ
+# speaker: eg_salma_grandfather
+……その五日なら、女神は子を産める
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-呪いの、抜け道……！
+呪いの抜け道だ……！
 # speaker: eg_salma_grandfather
-五日のあいだに、一日に一人ずつ、神さまが生まれた。オシリス。大きいほうのホルス。セト。イシス。ネフティス
+その五日のあいだに、一日に一人ずつ、神さまが生まれた
 # speaker: eg_salma_grandfather
-ギリシアの人が書いた話だがな
+オシリス、年上のほうのホルス、セト、イシス、ネフティスだ
 # speaker: eg_salma_grandfather
-……その人は、もう一つ書いている。トトも、その女神が好きだった、と。イシスは、トトの子だ、と
+まあ、これはギリシアの人が書き残した話だがな
+# speaker: eg_salma_grandfather
+……その人は、こんなことも書いている。トトも、その空の女神のことが好きだった。そして、イシスはトトの子だ、とな
 # speaker: heroine
 # reaction: heroine,surprised,sweat
-……え。じゃあ、大地の神さまと、太陽の神さまと、トトと……
+え……ちょっと待って。大地の神さまと、太陽の神さまと、トトと……
 # speaker: eg_salma_grandfather
-ややこしいだろう。神さまは、暇だからな
+ややこしいだろう。神さまは暇だからな
 # speaker: heroine
 # emotion: teasing
-自分の子の生まれる日を、賭けで作ったんだ……。トト、やり手すぎない？
+自分の子が生まれる日を、賭けで作っちゃったんだ……。トト、やり手すぎない？
 # speaker: eg_salma_grandfather
-賭けは、勝つ者がやるものだ
+賭けってのは、勝てる者がやるものだ
 # speaker: eg_salma
 # emotion: exasperated
-おじいちゃん、さっき負けた
+おじいちゃんは、さっき負けたよね
 # speaker: narrator
-サルマは駒を盤にしまいながら、胸を張った。
+サルマは駒を片づけながら、胸を張った。
 # speaker: eg_salma
 わたしね、その五日に生まれたの
 # speaker: heroine
 # emotion: surprised
 えっ？
 # speaker: eg_salma_grandfather
-コプトの暦だ。三十日の月が十二。そのあとに、五日だけの小さい月がある。四年に一度は、六日
+コプトの暦の話だ。三十日の月が十二あって、そのあとに五日だけの「小さい月」がある
 # speaker: eg_salma_grandfather
-畑の者は、今もこの暦で、種をまく日を数える。わしもだ。……この子は、その小さい月に生まれた
+四年に一度は、その小さい月が六日になる
+# speaker: eg_salma_grandfather
+畑をやる者は、今もこの暦で種まきの日を数える。わしもそうだ
+# speaker: eg_salma_grandfather
+……この子は、その小さい月に生まれたんだ
 # speaker: eg_salma
-学校で言ったら、そんな月ないって笑われた。だから、おじいちゃんが毎年、この話をするの
+学校で言ったら、そんな月はないって笑われたの。だから、おじいちゃんが毎年この話をしてくれるの
 # speaker: heroine
 # emotion: smile
-神さまたちと、同じ誕生日なんだ。……ちょっと、うらやましい
+神さまたちと同じ日に生まれたんだね。……ちょっと、うらやましいな
 # speaker: eg_salma
-でしょ
+でしょ！
 # speaker: narrator
 {heroine_name}は、月を見上げた。それから、こちらに顔を寄せて、声を落とした。
 # speaker: heroine
-ねえ。もし賭けに勝って、五日もらえたら、何に使う？
-* [「この旅を、五日延ばす」 # option: first_extend]
+ねえ。もし月との賭けに勝って、五日もらえたら、何に使う？
+* [「この旅を五日延ばす」 # option: first_extend]
     # profile: bold
     # memory: eg_cairo_date_sound_and_light_memory
     { romance_result == "negative":
         # speaker: heroine
         # emotion: teasing
-        延ばすだけ？　……欲がないなあ。せっかく月から取ってきたのに
+        延ばすだけ？　……欲がないなあ。せっかく月から勝ち取ったのに
     - else:
         # speaker: heroine
         # emotion: shy
-        ……うん。それ、いい。延ばした五日で、どこへ行くかは、わたしが決めてもいい？
+        ……うん。それ、いいね。延ばした五日でどこへ行くかは、わたしが決めてもいい？
     }
-* [「君に、全部あげる」 # option: first_give]
+* [「五日とも、君にあげる」 # option: first_give]
     # profile: attentive
     # memory: eg_cairo_date_sound_and_light_memory
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        全部？　……それ、考えるのを丸ごと押しつけてない？
+        全部？　……それって、何に使うか考えるのを、丸ごとわたしに押しつけてない？
     - else:
         # speaker: heroine
         # emotion: shy
-        ……全部？　じゃあ、一日だけ、返すね。あなたの分
+        ……全部？　じゃあ、一日だけ返すね。その一日は、あなたの分
     }
-* [「月に、もう一回勝負を挑む」 # option: first_rematch]
+* [「月にもう一回、勝負を挑む」 # option: first_rematch]
     # profile: playful
     # memory: eg_cairo_date_sound_and_light_memory
     { romance_result == "negative":
@@ -156,79 +172,89 @@ description: 夜の台地のショーの客席で、サルマのおじいさん�
     - else:
         # speaker: heroine
         # reaction: heroine,teasing,music
-        いいね。勝ったら十日。……負けたら、月に何を払うの？
+        いいね。勝ったら十日になる。……でも、負けたら月に何を払うの？
     }
 -
 # speaker: narrator
-客席の明かりが落ちた。風の音だけが残る。
+客席の明かりが消えた。聞こえるのは、風の音だけになった。
 # speaker: narrator
-光が一筋、スフィンクスの顔に当たった。低い声が、台地いっぱいに響く。スフィンクスが、自分のことを語りはじめた。
+一筋の光が、スフィンクスの顔を照らした。低い声が、台地いっぱいに響く。
+# speaker: narrator
+ショーの語り手はスフィンクスで、自分の話を語りはじめたのだった。
 # speaker: heroine
 # emotion: surprised
-……低くて、遅くて、短い。ラシードさんみたい
+……低くて、ゆっくりで、言葉が短い。ラシードさんの話し方みたい
 # speaker: narrator
-白い口ひげのラシード。彼女の舟を、十倍の値で譲ってくれと言った老人だ。
+ラシードは、{heroine_name}が買った舟を、十倍の値段で譲ってほしいと言ってきた、白い口ひげの老人だ。
 # speaker: narrator
-おじいさんは腕を組んで、目を閉じた。寝ない、と言ったのに。
+サルマのおじいさんは腕を組んで、目を閉じていた。寝ないと言っていたのに。
 # speaker: narrator
-クフ王のピラミッドが、下から順に光に染まっていく。赤。青。緑。
+クフ王のピラミッドが、下から順に、赤、青、緑の光に染まっていく。
 # speaker: eg_salma
 昔のピラミッドって、何色だったの？
 # speaker: heroine
-白。外側が、つるつるの白い石で覆われてたんだって。お日さまが当たったら、きっと光ってた
+白だよ。外側が、つるつるの白い石で覆われてたんだって。日が当たったら、きっと光ってたね
 # speaker: heroine
-ほら、まん中のピラミッドのてっぺん。少しだけ、色の違う所があるでしょう。あれが、残ってる白い石
+ほら、まん中のピラミッドのてっぺんを見て。少しだけ色の違う所があるでしょう
+# speaker: heroine
+あれが、今も残ってる白い石なの
 # speaker: eg_salma
 ほんとだ。帽子みたい
 # speaker: narrator
-光が、スフィンクスの顔に戻ってきた。
+光が、またスフィンクスの顔を照らした。
 # speaker: eg_salma
 スフィンクスは、何色だったの？
 # speaker: heroine
-顔に、赤い色が少し残ってるの。ほかにも、黄色や青のかけらが見つかってる。……昔は、けっこう派手だったみたい
+顔に、赤い色が少しだけ残ってるの。ほかの所からも、黄色や青のかけらが見つかってる
+# speaker: heroine
+……昔は、けっこう派手だったみたい
 # speaker: eg_salma
 ひげは？
 # speaker: heroine
-ひげも、あった。前足のあいだから、かけらが出てきたの。かけらの一つは、今、ロンドンの博物館にある
+ひげもあったよ。前足のあいだから、ひげのかけらが出てきたの
+# speaker: heroine
+そのかけらの一つは、今はロンドンの博物館にある
 # speaker: eg_salma
 # emotion: exasperated
-スフィンクス、色も、ひげも、取られちゃったの
+スフィンクスは、色もひげも取られちゃったの？
 # speaker: heroine
-名前もね。最初に造った人たちが何て呼んだか、誰も知らないの。「地平線のホルス」って呼んだのは、千年くらい後の人
+名前もだよ。最初に造った人たちがスフィンクスを何て呼んでたか、誰も知らないの
+# speaker: heroine
+「地平線のホルス」って呼んだのは、千年くらい後の人たち
 # speaker: eg_salma
-頭の中に、人はいる？　声、どこから出してるの？
+頭の中に、人が入ってるの？　声はどこから出してるの？
 # speaker: heroine
 # emotion: teasing
-今夜の声は、スピーカー。……でも、四百五十年くらい前の旅の人が書いてるの
+今夜の声は、スピーカーから出てるの。……でも、四百五十年くらい前に来た旅の人が、こんなことを書いてるんだ
 # speaker: heroine
 # emotion: teasing
-神官が頭の中に入ってしゃべると、スフィンクスがしゃべってるみたいだったって
+昔は神官がスフィンクスの頭の中に入ってしゃべって、スフィンクスの声みたいに聞かせてたんだって
 # speaker: heroine
-頭のてっぺんに、ほんとに穴があるんだって。冠をはめた穴じゃないか、って言う人もいる
+頭のてっぺんには、本当に穴があるんだって。昔、冠をはめこんだ穴じゃないかって言う人もいる
 # speaker: eg_salma
-じゃあ、スフィンクスの声も、あとから来た人のなんだ
+じゃあ、スフィンクスの声も、あとから来た人がつけたんだ
 # speaker: heroine
 # emotion: smile
-そうだね。名前も、色も、ひげも、声も。みんな、あとから来た人がつけた
+そうだね。名前も、色も、ひげも、声も、みんなあとから来た人がつけたの
 # speaker: eg_salma
-誕生日は？
+じゃあ、誕生日は？
 # speaker: heroine
-……誕生日は、分からない。誰も、書いてないの
+……誕生日は、分からないの。いつ造られたか、誰も書き残してないから
 # speaker: narrator
 サルマは、しばらくスフィンクスの顔を見ていた。それから、座席の上に立ち上がった。
 # speaker: eg_salma
-じゃあ、わたしがあげる
+じゃあ、わたしが誕生日をあげる
 # speaker: narrator
-語りがひと息ついた、その切れ目に、サルマは両手を口に当てた。
+ショーの語りがひと息ついたとき、サルマは両手を口に当てて叫んだ。
 # speaker: eg_salma
-スフィンクスの誕生日は、小さい月の、三日目！　わたしと、おんなじ！
+スフィンクスの誕生日は、小さい月の三日目！　わたしと、おんなじだよ！
 # speaker: narrator
-近くの席で、誰かが小さく笑った。前の列の人が振り返って、拍手を二つだけした。
+近くの席で、誰かが小さく笑った。前の列の人は振り返って、二回だけ拍手をした。
 # speaker: narrator
 スフィンクスは、何も言わずに、光の中で前を向いていた。
 # speaker: heroine
 # emotion: happy
-……スフィンクスに、誕生日ができた。何千年ぶりに
+……スフィンクスに、誕生日ができたね。造られてから何千年もたって、やっと
 # speaker: narrator
 閉じていたおじいさんの目が、片方だけ開いた。
 # speaker: eg_salma_grandfather
@@ -237,28 +263,32 @@ description: 夜の台地のショーの客席で、サルマのおじいさん�
 # emotion: exasperated
 起きてた！
 # speaker: eg_salma_grandfather
-寝ないと言った
+寝ないと言っただろう
 # speaker: eg_salma_grandfather
-……セトは、待ちきれなくて、母親のわき腹を破って、早く出てきた。だから昔の王さまは、三日目には仕事をしなかった
+……セトは生まれるのを待ちきれなくて、母親のわき腹を破って、早く出てきた
 # speaker: eg_salma_grandfather
-この子も、予定より、ひと月早かった
+だから昔の王さまは、その三日目には仕事をしなかったんだ
+# speaker: eg_salma_grandfather
+この子も、予定よりひと月早く生まれてきた
 # speaker: eg_salma
-いいの。スフィンクス、強いから。セトより強い
+いいの。スフィンクスは強いから。セトより強いもん
 # speaker: heroine
 # reaction: heroine,teasing_big,music
-三日目は、お仕事お休みの日だね。スフィンクスも、サルマも
+じゃあ、三日目はお仕事お休みの日だね。スフィンクスも、サルマも
 # speaker: eg_salma
-宿題も、お休み
+宿題もお休み！
 # speaker: eg_salma_grandfather
-それは、だめだ
+それはだめだ
 # speaker: narrator
-語りは終わりに近づき、三つのピラミッドが、いっせいに光の中に浮かんだ。その上で、少し足りない月が、黙って見ていた。
+ショーが終わりに近づくと、三つのピラミッドが、いっせいに光の中に浮かび上がった。
+# speaker: narrator
+その上の空から、満月に少し足りない月が、黙って見下ろしていた。
 # speaker: narrator
 最後の光が消えて、客席の明かりがついた。
 # speaker: narrator
-サルマはおじいさんの手を引いて、出口のほうへ歩きだす。途中で一度だけ振り返り、スフィンクスに大きく手を振った。
+サルマはおじいさんの手を引いて、出口のほうへ歩きだした。途中で一度だけ振り返って、スフィンクスに大きく手を振った。
 # speaker: eg_salma
-またね、三日目！
+またね、三日目のスフィンクス！
 # speaker: narrator
 それから、こちらにも手を振った。
 # speaker: eg_salma
@@ -273,15 +303,15 @@ description: 夜の台地のショーの客席で、サルマのおじいさん�
 出口へ向かう人の列は、ゆっくりしか進まなかった。{heroine_name}はスカーフを首に巻き直して、こちらを見上げた。
 # speaker: heroine
 # emotion: shy
-……さっき、ひみつって言ったの。あなたには、教えてもいいんだけど
-* [当ててみる # option: second_guess]
+……さっき、サルマにはひみつって言ったでしょ。あなたになら、教えてもいいんだけど
+* [誕生日を当ててみる # option: second_guess]
     # profile: playful
     # speaker: narrator
-    思いついた日を、一つ言ってみた。
+    思いついた日付を、一つ言ってみた。
     { romance_result == "negative":
         # speaker: heroine
         # emotion: teasing
-        はずれ。季節から、ちがう。……わたし、そんな顔して生まれてない
+        はずれ。季節からちがう。……わたし、そんな季節に生まれた顔してる？
     - else:
         # speaker: heroine
         # reaction: heroine,surprised,exclamation
@@ -292,39 +322,39 @@ description: 夜の台地のショーの客席で、サルマのおじいさん�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        当日に言ったら、プレゼント、間に合わないでしょ。……ちゃんと考えて
+        当日に言ったら、プレゼントが間に合わないでしょ。……ちゃんと考えてよ
     - else:
         # speaker: heroine
         # emotion: smile
-        ……うん。じゃあ、その日に言う。「今日だよ」って、それだけ
+        ……うん。じゃあ、その日になったら言うね。「今日だよ」って、それだけ
     }
 * [自分の誕生日を、先に耳打ちする # option: second_tell]
     # profile: honest
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        え、先に言っちゃうの？　……交換条件みたいで、ずるい
+        え、先に言っちゃうの？　……それじゃ、わたしも言わなきゃいけないみたいで、ずるい
     - else:
         # speaker: heroine
         # emotion: shy
-        ……覚えた。忘れないよ。小さい月じゃなくて、よかったね
+        ……覚えた。忘れないよ。小さい月の生まれじゃなくて、よかったね
     }
 -
 { romance_stage >= 4 and not cond("done eg_cairo_date_confession"):
     # speaker: heroine
     # emotion: shy
-    ……あのおじいさんの話の本ね
+    ……あのおじいさんが言ってた、ギリシアの人の本ね
     # speaker: heroine
     # emotion: shy
-    イシスとオシリスは、生まれる前から、お母さんのお腹の暗がりで、もう好き合ってた、って書いてあるんだって
+    イシスとオシリスは、生まれる前から、お母さんのお腹の中でもう好き合ってた、って書いてあるんだって
     # speaker: heroine
     # emotion: shy
     生まれる前からって、ずるいよね。……わたしたちは、ちゃんと言葉で言わないといけないのに
 - else:
     # speaker: heroine
     # emotion: smile
-    スフィンクス、来年から、誕生日を祝ってもらえるね。……三日目に
+    スフィンクス、来年からは誕生日を祝ってもらえるね。小さい月の、三日目に
 }
 # speaker: narrator
-振り返ると、スフィンクスの顔は、もう暗がりの中に戻っていた。月だけが、まだピラミッドの肩の上にあった。
+振り返ると、スフィンクスの顔は、もう暗がりの中に消えていた。月だけが、まだピラミッドの上で光っていた。
 -> END
