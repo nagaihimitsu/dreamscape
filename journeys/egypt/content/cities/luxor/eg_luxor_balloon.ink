@@ -197,7 +197,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 {heroine_name}の両手が、思わずぱっと上がった。
 # speaker: heroine
 # emotion: surprised
-……生まれた！
+……お日さまが、生まれた！
 # speaker: eg_manar
 一匹
 # speaker: heroine
@@ -261,7 +261,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 -
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
-    王家の谷のお墓の天井にいた女神さま、ヌトだっけ。夕方に太陽を飲みこんで、朝に産むんだって
+    王家の谷のお墓の天井に描かれてた女神さま、ヌトだっけ。夕方に太陽を飲みこんで、朝に産むんだって
     # speaker: heroine
     ……今、産まれたんだね
 }

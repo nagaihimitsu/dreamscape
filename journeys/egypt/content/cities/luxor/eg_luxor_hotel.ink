@@ -25,7 +25,7 @@ INCLUDE modules.ink
 夜行列車に一晩じゅう揺られていたせいで、足もとがまだ少し揺れている気がする。
 # speaker: heroine
 # emotion: smile
-……出てきたね。生まれたての顔だ
+……出てきた。生まれたての顔だね
 { cond("flag eg_cairo_train_class_seat"):
     # speaker: heroine
     # emotion: teasing
@@ -229,7 +229,7 @@ INCLUDE modules.ink
 {
 - cond("flag eg_letter_read_3"):
     # speaker: eg_captain_mahmoud
-    舟の竜骨に彫ってあった字の「窯」。何を焼く窯か、分かったかい
+    竜骨に彫ってあった「窯」の字。何を焼く窯か、分かったかい
     # speaker: heroine
     # emotion: teasing
     # voice: eg_luxor_arrive_again_002
@@ -238,7 +238,7 @@ INCLUDE modules.ink
     毎朝？　……なら、うまいものが焼ける窯だ
 - cond("city luxor"):
     # speaker: eg_captain_mahmoud
-    舟の竜骨に彫ってあった字の「窯」。何を焼く窯か、分かったかい
+    竜骨に彫ってあった「窯」の字。何を焼く窯か、分かったかい
     # speaker: heroine
     # emotion: serious
     # voice: eg_luxor_arrive_again_003
@@ -278,9 +278,9 @@ INCLUDE modules.ink
 # reaction: heroine,surprised,exclamation
 「アエーシ・シャムシ」。……太陽のパン、っていう意味だって
 # speaker: heroine
-上エジプト、エジプトの南のほうのパンなんだって
+上エジプト、つまりエジプトの南のほうのパンみたい
 # speaker: heroine
-生地をお日さまに当ててふくらませるから、その名前なんだって。……そう言われてるみたい
+生地をお日さまに当ててふくらませるから、その名前がついた、って言われてるんだって
 # speaker: heroine
 # emotion: teasing_big
 ゆうべ蛇のおなかを通って生まれ直したお日さまで、ふくらませたパンだよ。……縁起、よすぎない？

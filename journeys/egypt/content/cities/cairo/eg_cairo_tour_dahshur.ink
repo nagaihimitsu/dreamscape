@@ -343,7 +343,9 @@ INCLUDE modules.ink
 # speaker: narrator
 指の先ほどの大きさの、青い小さなお守りが写っている。
 # speaker: eg_tarek
-メンフィスという名前は、昔の「メン・ネフェル」という呼び名から来ています。意味は、「いつまでも美しい」
+メンフィスという名前は、昔の「メン・ネフェル」という呼び名から来ています。
+# speaker: eg_tarek
+意味は、「いつまでも美しい」
 # speaker: eg_tarek
 ……その「ネフェル」、「よい」とか「美しい」という意味の字が、これです
 # speaker: narrator
