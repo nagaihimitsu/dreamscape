@@ -504,12 +504,9 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
-    うん。四十年間、毎年半分ずつ、答えをもらってたんだね
+    うん。四十年間、毎年半分ずつ答えをもらってたんだね。……ナビーラさん、上手な払い方をするね
     # speaker: heroine
-    # emotion: smile
-    ……ナビーラさん、お金の代わりに答えで払うなんて、上手だね
-    # speaker: heroine
-    値引きはしないけど、ちゃんと何かをあげてたんだ
+    値引きはしないけど、代わりに答えを少しずつ払ってたんだ
 * [「明日の朝、パンの名前を呼んでみよう」 # option: call_the_bread]
     # rel: affection +1
     # speaker: heroine

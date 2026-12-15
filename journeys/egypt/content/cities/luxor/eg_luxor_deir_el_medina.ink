@@ -405,7 +405,7 @@ wrong: 答えは、舟の部品の一つひとつに、名前を言い当てる�
 # speaker: narrator
 {heroine_name}が読んでいるあいだ、サミーハの唇も、同じ言葉をなぞるように動いていた。
 # speaker: heroine
-この村の「大きな穴」から出た壺に書かれていた、恋の歌です。三千年くらい前の
+三千年くらい前の、恋の歌です。この村の「大きな穴」から出た壺に書かれていたんです
 # speaker: eg_fathy
 # reaction: enemy,surprised
 ……三千年
