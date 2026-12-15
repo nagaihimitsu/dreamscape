@@ -116,7 +116,9 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: eg_hazem
 この方は、石を積んで作ったんじゃない。台地の岩を、そのまま彫り残したんだ
 # speaker: eg_hazem
-この台地は、ピラミッドの石を切り出す場所でもあった。……頭のところは固い岩で、胴のところは柔らかい岩。だから、胴だけ風に負けた
+この台地は、ピラミッドの石を切り出す場所でもあった
+# speaker: eg_hazem
+……頭のところは固い岩で、胴のところは柔らかい岩。だから、胴だけ風に負けた
 # speaker: heroine
 # emotion: surprised
 一つの岩なのに、場所で強さが違うんだ
@@ -174,7 +176,9 @@ description: あごの下には、もとはひげが付いていた。前脚の�
     足は、少し文句を言っている。聞かないことにした
 }
 # speaker: eg_rashid
-ギリシアには、旅人を問いで通せんぼするスフィンクスがいた。声は一つなのに、四本足にも、二本足にも、三本足にもなるものは何か、と
+ギリシアには、旅人を問いで通せんぼするスフィンクスがいた
+# speaker: eg_rashid
+声は一つなのに、四本足にも、二本足にも、三本足にもなるものは何か、と
 # speaker: eg_rashid
 答えられない者は、食われた。答えたのは、オイディプスという男だ。答えは、人。這う赤ん坊と、歩く大人と、杖をつく年寄り
 # speaker: eg_rashid
@@ -328,7 +332,9 @@ wrong: 夏至のころの夕日は、クフ王とカフラー王の、二つの�
 # speaker: eg_rashid
 だから、名前が違うのだと思った。名を呼べば、命と答える。……太陽の、本当の名前がいるのだと
 # speaker: eg_rashid
-朝のケプリ。昼のラー。夕べのアトゥム。地平線のホルス。古い本も、壁の字も、ずいぶん読んだ。太陽の名前を、四十年かけて集めた
+朝のケプリ。昼のラー。夕べのアトゥム。地平線のホルス
+# speaker: eg_rashid
+古い本も、壁の字も、ずいぶん読んだ。太陽の名前を、四十年かけて集めた
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
     # emotion: surprised
@@ -398,9 +404,15 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 ハーゼムが、指を鳴らした。
 # speaker: eg_hazem
 上エジプトのパン。アエーシ・シャムシ。……太陽のパン、って意味。生地を、お日さまに当てて膨らませるんだ
-# speaker: heroine
-# reaction: heroine,surprised_big,sparkle
-太陽の、パン！
+{ cond("seen eg_luxor_hotel_first_morning"):
+    # speaker: heroine
+    # reaction: heroine,surprised_big,sparkle
+    ルクソールの宿の、あの太陽のパン！
+- else:
+    # speaker: heroine
+    # reaction: heroine,surprised_big,sparkle
+    太陽の、パン！
+}
 # speaker: narrator
 ラシードは、しばらく黙っていた。それから、紙を、元の折り目どおりにたたんだ。
 # speaker: eg_rashid
@@ -438,7 +450,7 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 # speaker: narrator
 ハーゼムは何か言いかけて、腕時計を見た。顔色が変わる。
 # speaker: eg_hazem
-三時のバス！　日本の団体！
+バスの時間！　日本の団体！
 # speaker: eg_hazem
 侍の写真、見せなきゃ
 # speaker: narrator
@@ -618,18 +630,24 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # speaker: heroine
 それで、ラーは？
 # speaker: eg_shaimaa
-最後には、明かした。息子のホルスにだけ伝えること、っていう約束で。名前は、ラーの体から、イシスの体へ移った。毒は消えて、ラーは元気になった
+最後には、明かした。息子のホルスにだけ伝えること、っていう約束で
+# speaker: eg_shaimaa
+名前は、ラーの体から、イシスの体へ移った。毒は消えて、ラーは元気になった
 # speaker: eg_shaimaa
 秘密の名前そのものは、どこにも書いてない。その話のパピルスにも
 # speaker: eg_shaimaa
-この話はね、蛇やサソリに噛まれた人を治すおまじないの中に書いてあったの。病気の人を、苦しむラーに見立てて、同じように治りますように、って
+この話はね、蛇やサソリに噛まれた人を治すおまじないの中に書いてあったの
+# speaker: eg_shaimaa
+病気の人を、苦しむラーに見立てて、同じように治りますように、って
 # speaker: heroine
 # emotion: smile
 自分の名前を言えば、生きる。……名を呼べば、命と答える
 # speaker: heroine
 ナビーラさん、この話、知ってたのかな
 # speaker: eg_shaimaa
-王さまの名前の輪も、名前を守る輪だった、って言われてる。輪のもとは、ひもを結んで閉じた輪、シェン。いつまでも守る、っていう印
+王さまの名前の輪も、名前を守る輪だった、って言われてる
+# speaker: eg_shaimaa
+輪のもとは、ひもを結んで閉じた輪、シェン。いつまでも守る、っていう印
 # speaker: eg_shaimaa
 名前、書いていかない？　輪の中に、一つずつ
 { cond("money >= 400"):
@@ -744,7 +762,7 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # sources: none
 # background: eg_bg_cairo_great_sphinx
 # speaker: narrator
-台地の入口の向かいは、もう町だった。土産物の店、ラクダ引き、窓に干した洗濯物。
+パピルスの店を出て、台地の入口の向かいまで戻った。土産物の店、ラクダ引き、窓に干した洗濯物。
 # speaker: narrator
 角の小さな店が、ちょうど鉄の戸を半分下ろしたところだった。戸の上に、色のはげた看板がかかっている。
 # speaker: heroine

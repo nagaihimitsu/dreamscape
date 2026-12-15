@@ -640,8 +640,6 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 # se: old_bell
 遠くで、鐘が鳴った。北へ向かう寝台の列車が、ようやくホームに入ってきた。
 # speaker: narrator
-# leave: eg_salah
-# leave: eg_hazem
 サラーハが先に立ち、ハーゼムが布の包みを抱えて、そのあとに続いた。二人は、同じ寝台車の乗り口に消えた。
 # speaker: narrator
 # ambience: eg_amb_night_train
