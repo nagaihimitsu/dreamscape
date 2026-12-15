@@ -20,42 +20,47 @@ INCLUDE modules.ink
 # person: eg_captain_mahmoud
 # background: eg_bg_luxor_station
 # speaker: narrator
-ルクソール駅を出ると、東の空の低い所から、乾いた光がまっすぐ顔に当たった。
+ルクソール駅を出ると、昇ったばかりの朝日の、乾いた光がまっすぐ顔に当たった。
 # speaker: narrator
-一晩じゅう揺れていた足もとが、まだ少し揺れている。
+夜行列車に一晩じゅう揺られていたせいで、足もとがまだ少し揺れている気がする。
 # speaker: heroine
 # emotion: smile
-……出てきた。生まれたての顔
+……出てきた。生まれたての顔だね
 { cond("flag eg_cairo_train_class_seat"):
     # speaker: heroine
     # emotion: teasing
-    太陽の話だよ。わたしの顔は、窓ガラスのあとがついてるだけ
+    太陽の話だよ。わたしの顔には、窓ガラスにもたれて寝たあとがついてるだけ
 - else:
     # speaker: heroine
     # emotion: teasing
-    太陽の話だよ。わたしの顔は、枕のあとがついてるだけ
+    太陽の話だよ。わたしの顔には、枕のあとがついてるだけ
 }
 # speaker: narrator
-{heroine_name}は胸のバッグに手を当てた。舟と、手紙。両方あるのを確かめてから、やっと大きく息を吸った。
+{heroine_name}は胸のバッグに手を当てて、舟と手紙が両方あるのを確かめた。それから、やっと大きく息を吸った。
 # speaker: heroine
-ラシードさんに言う答え、一晩で三通り考えたの。「太陽です」。「太陽ですよ」。「太陽に決まってるじゃないですか」
+ゆうべラシードさんに出されたなぞなぞ、答えの言い方を一晩で三通り考えたの
+# speaker: heroine
+「太陽です」「太陽ですよ」「太陽に決まってるじゃないですか」
 # speaker: heroine
 # emotion: teasing_big
-……三つ目にする。いちばん腹を立てそうだから
+……三つ目にする。ラシードさんが、いちばん腹を立てそうだから
 # speaker: heroine
 # emotion: smile
-宿、川沿いなんだって。歩いて行ってみない？　川、見たいの
+宿は川沿いなんだって。歩いて行ってみない？　川が見たいの
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-川沿いの道に出ると、ナイルは、カイロで見たのより広く、静かだった。
+川沿いの道に出た。ここのナイルは、カイロで見たときより広くて、静かだった。
 # speaker: narrator
 向こう岸の、草木のない茶色の山並みが、朝日を受けて赤く光っている。
 # speaker: narrator
-岸には、帆を畳んだファルーカが何艘もつないであった。そのうちの一艘から、声が飛んできた。
+岸には、帆を畳んだ帆掛け舟、ファルーカが何艘もつないであった。そのうちの一艘から、声が飛んできた。
 # speaker: eg_captain_mahmoud
 # unnamed
 # local_word: eg_cairo_word_sabah_el_kheir
-サバーフ・イル＝ヘール！　乗るかい。朝の川は、まだ誰のものでもない。早い者のものだ
+サバーフ・イル＝ヘール！　乗っていくかい
+# speaker: eg_captain_mahmoud
+# unnamed
+朝の川は、まだ誰のものでもない。早く来た者のものだ
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
     # local_word: eg_cairo_word_sabah_el_nour
@@ -63,7 +68,7 @@ INCLUDE modules.ink
     サバーフ・インヌール！
     # speaker: eg_captain_mahmoud
     # unnamed
-    おっ。返しを知ってる客だ。……返しを知ってる客は、たいてい値切る
+    おっ。返事の仕方を知ってる客だ。……そういう客は、たいてい値切るんだよな
 - else:
     # speaker: heroine
     # emotion: smile
@@ -71,7 +76,10 @@ INCLUDE modules.ink
     # speaker: eg_captain_mahmoud
     # unnamed
     # local_word: eg_cairo_word_sabah_el_nour
-    返事は「サバーフ・インヌール」。光の朝を、だ。この町じゃ、朝がいちばん長い。覚えときな
+    返事は「サバーフ・インヌール」。「光の朝を」って意味だ
+    # speaker: eg_captain_mahmoud
+    # unnamed
+    この町じゃ、一日でいちばん長いのが朝だ。覚えときな
 }
 # speaker: heroine
 # emotion: teasing
@@ -81,68 +89,82 @@ INCLUDE modules.ink
 子ども？
 # speaker: heroine
 # emotion: teasing_big
-ゆうべ、夜行で、大きな蛇のおなかを通ってきたんです。しっぽから入って、口から出ると、子どもになるんですよね
+ゆうべ、夜行列車で、大きな蛇のおなかを通ってきたんです
+# speaker: heroine
+# emotion: teasing_big
+しっぽから入って口から出ると、子どもに若返るんですよね
 # speaker: narrator
 船の男は、彼女の顔と、こちらの顔を、順に見た。
 # speaker: eg_captain_mahmoud
 # unnamed
-……王家の谷の本を、夜行で読んできた客は、たまにそれを言う。夜の、十二番目の時だろう
+……王家の谷の墓に書かれた本を、夜行で読んできた客が、たまにそれを言う
+# speaker: eg_captain_mahmoud
+# unnamed
+夜の十二番目の時間の話だろう
 # speaker: eg_captain_mahmoud
 # unnamed
 いいだろう。大人一人と、子ども一人だ
 # speaker: narrator
-男の指が、こちらを「大人」、彼女を「子ども」と指した。
+男は、こちらを指さして「大人」、彼女を指さして「子ども」と言った。
 # speaker: heroine
 # reaction: heroine,exasperated,anger
-……わたしだけ？　一緒に通ってきたのに
+……子どもは、わたしだけ？　一緒に蛇のおなかを通ってきたのに
 # speaker: eg_captain_mahmoud
 # unnamed
-蛇の中で、ちゃんと若返るのは、信じてる者だけだ
+蛇のおなかの中で、ちゃんと若返るのは、それを信じてる者だけだ
 # speaker: narrator
-言い返そうとした{heroine_name}の目が、ふっと、船の上で止まった。
+言い返そうとした{heroine_name}の目が、船の上の何かを見て、ふっと止まった。
 # speaker: narrator
 船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。
 # speaker: narrator
-どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
+どちらも帆を畳んで、小さな櫂を下ろした形だ。舳先には、目が描いてある。
 # speaker: heroine
 # emotion: surprised
-……帆を下ろした舟。二艘
+……帆を下ろした舟が、二艘
 # speaker: narrator
-彼女の手が、胸のバッグの口にかかって、止まった。代わりに、バッグの上から、そっと押さえた。
+彼女の手が、胸のバッグの口を開けかけて、止まった。
+# speaker: narrator
+中の舟を出す代わりに、バッグの上からそっと押さえた。
 # speaker: heroine
-あの、屋根の舟……
+あの、屋根の上の舟……
 # speaker: eg_captain_mahmoud
 # cutin: name
-マフムード。この船の船長だ。……あれは、北へ帰る舟だ。帆を下ろしてるだろう
+わたしはマフムード。この船の船長だ。……あれは、北へ帰る舟だよ。帆を下ろしてるだろう
 # speaker: eg_captain_mahmoud
-この川は、南から北へ流れてる。南へは、北から吹く風で上る。北へは、帆を畳んで、流れに乗って下る
+この川は、南から北へ流れてる
+# speaker: eg_captain_mahmoud
+南へ行くときは、北から吹く風を帆に受けて上る。北へ行くときは、帆を畳んで、流れに乗って下る
 # speaker: eg_captain_mahmoud
 行きは風に頼め。帰りは川に頼め。……船頭は、そう教わる
 # speaker: eg_captain_mahmoud
-朝は風で上って、夕方は流れで帰ってくる。帰ってこない日がないように、屋根に、帰る舟を飾っておく
+朝は風で上って、夕方は流れに乗って帰ってくる
+# speaker: eg_captain_mahmoud
+帰ってこられない日がないように、屋根に「帰る舟」を飾っておくのさ
 # speaker: heroine
 # emotion: teasing
 どうして、二艘なんですか？
 # speaker: eg_captain_mahmoud
-一艘だと、すねたときに困る。二艘いれば、片方がすねても、もう片方が連れて帰ってくる
+一艘だけだと、その舟がすねたときに困る。二艘いれば、片方がすねても、もう片方が連れて帰ってくれる
 # speaker: heroine
 # reaction: heroine,teasing_big,music
-……舟って、すねるんですか
+……舟って、すねるんですか？
 # speaker: eg_captain_mahmoud
-女房に聞いてみな。わたしが何回すねて、何回、連れて帰られたか
+うちの女房に聞いてみな。わたしが何回すねて、何回連れて帰られたか
 # speaker: heroine
 # emotion: smile
-どこで、見つけたんですか
+あの舟、どこで見つけたんですか？
 # speaker: eg_captain_mahmoud
-先月、カイロのハーン・ハリーリの露店でだ。主が、十二艘で一式だから一式で買え、と、うるさくてな
+先月、カイロのハーン・ハリーリの露店で買った
 # speaker: eg_captain_mahmoud
-二艘でいい、と言い張ったら、最後は二艘でも売った。あれは、売る店だ
+店の主人が、十二艘で一そろいだから全部まとめて買え、とうるさくてな
+# speaker: eg_captain_mahmoud
+二艘でいい、と言い張ったら、最後には二艘でも売ってくれた。あそこは、とにかく売る店だよ
 { cond("clue eg_clue_cairo_adly_ledger"):
     # speaker: narrator
     {heroine_name}が、こちらにだけ聞こえる声で言った。
     # speaker: heroine
     # emotion: surprised
-    ……帳面の、ルクソールの船長さんだ。本当に、いた
+    ……アドリーさんの帳面に書いてあった、「ルクソールの船長」だ。本当にいた
 }
 # speaker: heroine
 # emotion: serious
@@ -150,34 +172,41 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 売らない
 # speaker: narrator
-答えは、早かった。
+即答だった。
 # speaker: eg_captain_mahmoud
-帰り道を売る船頭が、どこにいる。……それにな、舟の話は、誰にでもはしない
+帰り道を売る船頭が、どこにいる。……それにな、あの舟の話は、誰にでもするわけじゃない
 # speaker: eg_captain_mahmoud
-この町の話が分かる客にだけ、ゆっくりする。神殿の話でも、川の話でも
+この町の話が分かる客にだけ、ゆっくり話す。神殿の話でも、川の話でもな
 # speaker: heroine
 # emotion: teasing
-分かる客かどうかって、どうやって決めるんですか
+分かる客かどうかって、どうやって決めるんですか？
 # speaker: eg_captain_mahmoud
 わたしが問題を出す。客が答える。……客を退屈させないのが、船長の仕事だ
 # speaker: heroine
 # reaction: heroine,happy,sparkle
-……受けます。ゆうべ、なぞなぞを一つ解いたばかりなので
+……その問題、受けて立ちます。ゆうべ、なぞなぞを一つ解いたばかりなので
 # speaker: eg_captain_mahmoud
-夕方は、たいてい、町の真ん中の神殿の前の岸にいる。この町を少し歩いてから、来な
+夕方は、たいてい町の真ん中の、神殿の前の岸にいる。この町を少し歩いてから、来な
 # speaker: eg_captain_mahmoud
-こっちの岸は、生きてる人の岸。神殿と、町と、駅
+こっちの岸は、生きてる人の岸だ。神殿と、町と、駅がある
 # speaker: eg_captain_mahmoud
-向こうの岸は、王さまたちの墓の岸だ。日が沈むほうだからな。谷へ行くなら、渡し船で西へ
+向こうの岸は、王さまたちの墓の岸だ。日が沈むほうだからな
+# speaker: eg_captain_mahmoud
+王家の谷へ行くなら、渡し船で西へ渡りな
 # speaker: narrator
 # leave: eg_captain_mahmoud
-宿は、通りの角だった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。子ども料金の話をしているかは、聞こえなかった。
+宿は、通りの角にあった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。
+# speaker: narrator
+その客にも子ども料金の話をしているかどうかは、聞こえなかった。
 # speaker: heroine
 # emotion: smile
-上りと下り、二つそろえて。……片割れ、こんな所にいた
+手紙に書いてあった「上りと下り、二つそろえて」。……舟の片割れが、こんな所にいたんだ
 # speaker: heroine
 # emotion: teasing
-ハーゼムさんたち、今ごろ、まだ座席の夜行で揺られてるかな。……先に見つけちゃった。なぞなぞの答えも、片割れも
+ハーゼムさんたち、今ごろまだ夜行の座席で揺られてるかな
+# speaker: heroine
+# emotion: teasing
+……わたしたちが先に見つけちゃった。なぞなぞの答えも、舟の片割れも
 -> END
 
 // 【到着】行き来で、2回目からルクソールに着いた朝（到着の会話は初めてのときだけなので、ここで迎える）。短く。
@@ -192,22 +221,24 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-朝の川沿いの道。見覚えのある日よけの屋根の船が、岸につないであった。
+朝の川沿いの道に出ると、見覚えのある、日よけの屋根の船が岸につないであった。
 # speaker: eg_captain_mahmoud
-帰ってきたな。北へ帰った舟は、また南へ来る。縁起がいいのは、行ったり来たりするからだ
+帰ってきたな。北へ帰った舟は、また南へ来る
+# speaker: eg_captain_mahmoud
+舟の縁起がいいのは、そうやって行ったり来たりするからだ
 {
 - cond("flag eg_letter_read_3"):
     # speaker: eg_captain_mahmoud
-    竜骨の字の窯。何を焼く窯か、分かったかい
+    竜骨に彫ってあった「窯」の字。何を焼く窯か、分かったかい
     # speaker: heroine
     # emotion: teasing
     # voice: eg_luxor_arrive_again_002
     分かりました。……毎朝、焼いてる窯です
     # speaker: eg_captain_mahmoud
-    毎朝？　……なら、うまい窯だ
+    毎朝？　……なら、うまいものが焼ける窯だ
 - cond("city luxor"):
     # speaker: eg_captain_mahmoud
-    竜骨の字の窯。何を焼く窯か、分かったかい
+    竜骨に彫ってあった「窯」の字。何を焼く窯か、分かったかい
     # speaker: heroine
     # emotion: serious
     # voice: eg_luxor_arrive_again_003
@@ -218,7 +249,7 @@ INCLUDE modules.ink
     # voice: eg_luxor_arrive_again_005
     ただいま、です。また、神殿の前の岸に行きますね
     # speaker: eg_captain_mahmoud
-    来な。屋根の二艘も、待ってる
+    来な。屋根の二艘も待ってるぞ
 }
 -> END
 
@@ -233,56 +264,65 @@ INCLUDE modules.ink
 # priority: +1
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-宿の屋上で、朝ごはんになった。川の向こうに、草木のない茶色の山並みが続いている。西の岸だ。
+宿の屋上で、朝ごはんを食べた。川の向こうの西の岸に、草木のない茶色の山並みが続いている。
 # speaker: narrator
-籠に、ふっくらと厚いパンが積んであった。丸いのと、三角のと。丸いほうは、縁にぐるりと、細い切れ目が並んでいる。
+籠に、ふっくらと厚いパンが積んであった。丸いパンと、三角のパンがある。
+# speaker: narrator
+丸いほうは、縁にぐるりと細い切れ目が並んでいる。
 # speaker: heroine
 # reaction: heroine,surprised,question
-……カイロのパンより、ずっと厚い。中、空っぽじゃない
+……カイロのパンより、ずっと厚い。カイロのは中が空っぽだったけど、これは詰まってる
 # speaker: narrator
 {heroine_name}は携帯を出して、しばらく画面を指でたどった。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-「アエーシ・シャムシ」。……太陽のパン、だって。上エジプトのパン
+「アエーシ・シャムシ」。……太陽のパン、っていう意味だって
 # speaker: heroine
-生地を、お日さまに当てて、ふくらませるから。……そう言われてるんだって
+上エジプト、つまりエジプトの南のほうのパンみたい
+# speaker: heroine
+生地をお日さまに当ててふくらませるから、その名前がついた、って言われてるんだって
 # speaker: heroine
 # emotion: teasing_big
-ゆうべ、蛇のおなかを通って生まれ直したお日さまで、ふくらんだパン。……縁起、よすぎない？
+ゆうべ蛇のおなかを通って生まれ直したお日さまで、ふくらませたパンだよ。……縁起、よすぎない？
 # speaker: heroine
-切れ目は、針で入れるの。入れ方で、丸くなったり、三角になったり。……お墓の壁に描かれた、お供えのパンの形に似てるって
+切れ目は、針で入れるの。入れ方で、丸くなったり三角になったりするんだって
+# speaker: heroine
+……お墓の壁に描かれた、お供えのパンの形に似てるらしいよ
 # speaker: heroine
 # emotion: smile
-じゃあ、これから行くお墓で、このパンに会えるかもしれないね。壁の中で
+じゃあ、これから行くお墓の壁の絵で、このパンに会えるかもしれないね
 { cond("seen eg_cairo_bread_1"):
     # speaker: narrator
     彼女は丸いパンを一枚取って、表を見て、裏を見て、また表に返した。
     # speaker: heroine
     # emotion: surprised
-    ……でも、印は、ない。切れ目だけ
+    ……でも、印は押してない。切れ目だけ
     # speaker: heroine
-    カイロの宿のパンには、目の印があったよね。舳先の目
+    カイロの宿のパンには、目の印が押してあったよね。舟の舳先に描いてあるのと同じ目
     # speaker: heroine
     # emotion: serious
-    パンって、どれにも何か押してあるものだと思ってた。……あれは、宿に届く、あのパン屋さんのパンだけなんだ
+    パンって、どれにも何か印が押してあるものだと思ってた
+    # speaker: heroine
+    # emotion: serious
+    ……あの印は、カイロの宿に届く、あのパン屋さんのパンだけなんだ
 }
 # speaker: heroine
 # emotion: teasing
-三角のほう、あげる。……ピラミッドのほう
+三角のほう、あげる。……ピラミッドの形のほうね
 # speaker: narrator
 彼女は三角のパンをこちらの皿に置いて、自分は丸いほうを半分にちぎった。
 # speaker: heroine
 # emotion: happy
-……ほんのり、すっぱい。お日さまの味かは、分からないけど
+……ほんのり、すっぱいね。お日さまの味かどうかは、分からないけど
 # speaker: heroine
-向こうの岸、朝なのに静かだね。こっちは、もう馬車の鈴が鳴ってるのに
+向こうの岸は、朝なのに静かだね。こっちの岸は、もう馬車の鈴が鳴ってるのに
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
-    谷の上の、ピラミッドみたいな峰。ここから見えるかな。……あれかな。違うかも
+    王家の谷の上にそびえていた、ピラミッドみたいな形の峰。ここから見えるかな。……あれかな。違うかも
 - else:
     # speaker: heroine
     # emotion: smile
-    日が沈むほうに、お墓。あの山の奥に、王さまたちの谷があるんだよね。渡し船で、西へ
+    日が沈むほうに、お墓があるんだね。あの山の奥に、王家の谷があるんでしょう。渡し船で西へ渡って
 }
 -> END
 
@@ -301,38 +341,38 @@ INCLUDE modules.ink
 # bgm: touching_moments_four
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-その夜の、宿の屋上。川の向こうは、黒い山の影が、ぼんやり見えるだけだった。
+その夜、二人は宿の屋上にいた。川の向こうには、黒い山の影がぼんやり見えるだけだった。
 # speaker: narrator
 # item_show: eg_luxor_keel_rubbing
-{heroine_name}は手帳を開いた。重ねたまま挟んでおいた、鉛筆でこすった二枚の紙。
+{heroine_name}は手帳を開いた。二艘の舟の竜骨を鉛筆でこすって写した紙が、二枚重ねて挟んである。
 # speaker: heroine
 # emotion: serious
-フルン。……窯
+「フルン」。……窯、っていう意味
 { cond("seen eg_luxor_hotel_first_morning"):
     # speaker: heroine
     # emotion: teasing
-    何を焼く窯なんだろう。お皿？　れんが？　……パン、だったりして。太陽のパンみたいに
+    何を焼く窯なんだろう。お皿？　れんが？　……パンだったりして。宿で食べた、太陽のパンみたいに
 - else:
     # speaker: heroine
     # emotion: teasing
-    何を焼く窯なんだろう。お皿？　れんが？　……パン、だったりして
+    何を焼く窯なんだろう。お皿？　れんが？　……パンだったりして
 }
 # speaker: heroine
 # emotion: smile
-分からないのって、ちょっと楽しいね。なぞなぞの答えを、まだ誰も知らない時間
+答えが分からないのって、ちょっと楽しいね。まだ誰も、なぞなぞの答えを知らない時間
 { cond("item eg_luxor_down_boat held"):
     # speaker: narrator
     # item_show: eg_luxor_down_boat
-    テーブルの上に、白い帆の舟と、帆を下ろした舟が、並んでいる。舳先の目が、同じ向きを見ていた。
+    テーブルの上に、白い帆の舟と、帆を下ろした舟が並んでいる。二艘の舳先の目は、同じ方向を見ていた。
     # speaker: heroine
     # emotion: smile
     並べると、ほんとに一組だね。……行く舟と、帰る舟
 - else:
     # speaker: narrator
-    テーブルの上に、白い帆の舟が一艘。舳先の目が、川のほうを見ていた。
+    テーブルの上には、白い帆の舟が一艘だけ置いてある。舳先の目は、川のほうを見ていた。
     # speaker: heroine
     # emotion: smile
-    片割れは、今夜も船長さんの屋根の上。……すねてないといいけど
+    この舟の片割れは、今夜も船長さんの船の屋根の上。……すねてないといいけど
 }
 # speaker: eg_hazem
 # se: footsteps_run
@@ -340,16 +380,16 @@ INCLUDE modules.ink
 # speaker: narrator
 階段を駆け上がってきたハーゼムが、屋上じゅうに聞こえる声で言った。
 # speaker: eg_hazem
-金は、窯にあるんだ。ばあちゃんは、どこかの窯に金を隠した
+金は窯にあるんだ。ばあちゃんは、どこかの窯に金を隠したんだよ
 # speaker: eg_hazem
-それが見つかれば、今月の末の、借金を返す約束にも間に合う。……で、どこの窯？
+それが見つかれば、今月の末までに借金を返す約束にも間に合う。……で、どこの窯？
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 それを、今、楽しく考えてたところなんです
 # speaker: eg_hazem
-ラシードさんにも聞こうと思ったのに、あの人、神殿から宿まで歩いて帰るって言い張って、足をくじいた
+ラシードさんにも聞こうと思ったのに、あの人、神殿から宿まで歩くって言い張って、足をくじいちゃった
 # speaker: eg_hazem
-今、下の中庭で、足をたらいにつけてる
+今、下の中庭で、足をたらいの水につけてるよ
 # speaker: heroine
 # emotion: worried
 ……大丈夫なのかな
@@ -360,23 +400,25 @@ INCLUDE modules.ink
 中庭のほうから、よく通る声が上がってきた。
 # speaker: eg_rashid
 # leave: eg_rashid
-足が、タクシー代の値切りに抗議しておるだけだ。……一晩たてば、話はつく
+わたしがタクシー代を値切って歩いたことに、足が抗議しておるだけだ。……一晩たてば、話はつく
 # speaker: eg_hazem
-……聞こえてた
+……聞こえてたみたい
 # speaker: heroine
 # reaction: heroine,teasing_big,music
-足と、交渉中なんだ
+自分の足と、交渉中なんだ
 # speaker: eg_rashid
 # leave: eg_rashid
-それから、ハーゼム。窯の話は、宿じゅうに聞こえている。金の話を大声でする者に、金は寄ってこない
+それから、ハーゼム。窯の話は、宿じゅうに聞こえておるぞ
+# speaker: eg_rashid
+金の話を大声でする者のところに、金は寄ってこない
 # speaker: eg_hazem
-……ぼくは、もう寝る。窯の夢を見る。小さい声で
+……ぼく、もう寝る。窯の夢を見るよ。小さい声で
 # speaker: narrator
 # leave: eg_hazem
 ハーゼムが階段を下りていくと、屋上には、川の風の音だけが残った。
 # speaker: heroine
 # emotion: smile
-四十年なぞなぞを出し続けたナビーラさんと、四十年外し続けたラシードさん。……ちょっと、うらやましい
+四十年間なぞなぞを出し続けたナビーラさんと、四十年間答えを外し続けたラシードさん。……ちょっと、うらやましいな
 # speaker: heroine
 # emotion: teasing
 答えを言い合える相手が、ずっといるって
@@ -384,25 +426,31 @@ INCLUDE modules.ink
 - romance_stage >= 3:
     # speaker: heroine
     # emotion: shy
-    ねえ。カイロに戻ったら、川に出たいな。今度は、わたしから誘うから
+    ねえ。カイロに戻ったら、舟で川に出たいな。今度は、わたしから誘うから
     # speaker: heroine
     # emotion: teasing
     どこの川かは、着くまで内緒。……ナイルしかないけど
 - romance_stage == 2:
     { cond("item eg_luxor_down_boat held"):
         # speaker: heroine
-        船長さんの二艘、片方はわたしの舟の隣に来ちゃったね。……片割れって、いいね。離れても、片割れのままでいられるの
+        船長さんの二艘のうち、片方はわたしの舟の隣に来ちゃったね
+        # speaker: heroine
+        ……片割れって、いいね。離れても、片割れのままでいられるの
     - else:
         # speaker: heroine
-        船長さんの二艘、離れずに並んでたでしょ。……片割れって、いいね。ずっと、片割れのままでいられるの
+        船長さんの二艘、離れずに並んでたでしょ
+        # speaker: heroine
+        ……片割れって、いいね。ずっと片割れのままでいられるの
     }
     # speaker: heroine
     # emotion: shy
     ……舟の話だよ？
 - else:
     # speaker: heroine
-    カイロに戻ったら、窯のこと、ちゃんと考える。……一緒に考えてくれるよね。なぞなぞは、二人のほうが楽しいから
+    カイロに戻ったら、窯のこと、ちゃんと考えるね
+    # speaker: heroine
+    ……一緒に考えてくれるよね。なぞなぞは、二人のほうが楽しいから
 }
 # speaker: narrator
-手帳を閉じると、二枚の紙が、中で小さく鳴った。
+手帳を閉じると、中の二枚の紙が、かさりと小さく鳴った。
 -> END

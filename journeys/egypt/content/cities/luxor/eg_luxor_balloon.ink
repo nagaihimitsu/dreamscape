@@ -3,7 +3,7 @@ INCLUDE modules.ink
 
 ::: memory eg_luxor_date_balloon_memory
 title: 太陽にしか分からない言葉
-description: 夜明けの気球で、日が出た瞬間に、彼女の両手が上がった。操縦士のマナールは、それを「ヒヒが一匹」と数えた。降りてから彼女が朝日に言った言葉は、まだ教えてもらっていない。
+description: 夜明けの気球の上で、日が出た瞬間に、彼女は思わず両手を上げた。操縦士のマナールさんは、それを「ヒヒが一匹」と数えた。降りてから彼女が朝日に向かって言った言葉は、まだ教えてもらっていない。
 :::
 
 // 夜明けの熱気球のデート（2026-12-14、一から書き直した。前の題は「死者の岸の上の朝」）。噛み合いの選択は2回。クイズはない。
@@ -24,14 +24,14 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 # on_done: count dates
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-宿の受付で、夜明けの気球を頼んだ。迎えの車は、まだ暗いうちに来るという。
+宿の受付で、夜明けに飛ぶ熱気球を予約した。迎えの車は、まだ暗いうちに来るという。
 { romance_stage >= 3:
     # speaker: heroine
     # emotion: teasing
-    起きられなかったら、起こしてね。ノックは三回。……四回目からは、怒るかも
+    起きられなかったら、起こしてね。ノックは三回でお願い。……四回目からは、怒るかも
 - else:
     # speaker: heroine
-    気球、一回乗ってみたかったの。……高い所、ちょっと苦手なんだけど
+    気球、一回乗ってみたかったの。……高い所は、ちょっと苦手なんだけど
 }
 # speaker: narrator
 少しだけ眠って、まだ星の残るうちに宿を出た。
@@ -39,14 +39,14 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 # tint: off
 # speaker: narrator
 # se: eg_balloon_burner
-川を渡った先の暗い原っぱで、ごうっと火が鳴った。
+ナイル川を渡った先の暗い原っぱで、バーナーの火が、ごうっと音を立てて噴き上がった。
 # speaker: narrator
-炎の明かりに、地面に寝そべった気球の布が、大きな生き物のお腹みたいに浮かび上がる。
+地面に広げられた気球の布が、炎に照らされて、大きな生き物のお腹のように浮かび上がる。
 # speaker: narrator
-あちこちで火が鳴り、寝そべった気球が、ひとつ、またひとつ、起き上がっていく。
+あちこちでバーナーの音がして、地面に寝ていた気球が、一つ、また一つと起き上がっていく。
 # speaker: eg_manar
 # cutin: name
-おはようございます。操縦士のマナールです。飛ぶ前に、数えます
+おはようございます。操縦士のマナールです。飛ぶ前に、確かめることを数えます
 # speaker: eg_manar
 一、燃料
 # speaker: narrator
@@ -54,27 +54,27 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 # speaker: eg_manar
 二、風
 # speaker: narrator
-指を一本なめて、暗い空にかざす。
+マナールは指を一本なめて、暗い空にかざした。
 # speaker: heroine
 # emotion: surprised
-……それで、分かるんですか？
+……それで、風が分かるんですか？
 # speaker: eg_manar
-分かる。あと、さっき無線でも聞いた。……両方やる
+分かる。それと、さっき無線でも確かめた。……両方やる
 # speaker: eg_manar
-三、お客さんの顔色。……そちらの方、少し白い
+三、お客さんの顔色。……そちらの方、少し顔が白い
 # speaker: heroine
 # reaction: heroine,surprised,sweat
-ばれました。……高い所、苦手で。でも、乗りたいんです。苦手なまま
+ばれました。……高い所が苦手で。でも、乗りたいんです。苦手なままでも
 # speaker: eg_manar
-いい答え。苦手な人は、ちゃんとかごにつかまる。いちばん安全なお客さん
+いい答え。苦手な人は、ちゃんとかごにつかまってくれる。だから、いちばん安全なお客さん
 # speaker: narrator
-気球がすっかり立ち上がり、かごが、地面の上でまっすぐになった。乗りこむ番だ。
-* [手を差し出す # option: first_hand]
+気球がすっかり立ち上がって、横になっていたかごも、地面の上でまっすぐに起きた。いよいよ乗りこむ番だ。
+* [彼女に手を差し出す # option: first_hand]
     # profile: bold
     # memory: eg_luxor_date_balloon_memory
     { romance_result == "negative":
         # speaker: heroine
-        ありがとう。でも、最初の一歩は、自分で上がりたいの。……手は、降りるときに借りるね
+        ありがとう。でも、最初の一歩は自分で上がりたいの。……手は、降りるときに借りるね
         # speaker: narrator
         彼女はかごの縁に両手をかけて、えいっと足を上げた。
     - else:
@@ -82,15 +82,15 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
         # emotion: shy
         ……うん。じゃあ、一回だけ
         # speaker: narrator
-        彼女は手を借りて、かごの中へ降りた。降りてからも、すぐには離さなかった。
+        彼女はこちらの手を借りて、かごの中へ降りた。降りてからも、手をすぐには離さなかった。
     }
-* [先に乗って、中から待つ # option: first_ahead]
+* [先に乗って、かごの中で待つ # option: first_ahead]
     # profile: attentive
     # memory: eg_luxor_date_balloon_memory
     { romance_result == "negative":
         # speaker: heroine
         # emotion: teasing
-        あ、先に行っちゃった。……ずるい。そっち、いちばん景色のいい角でしょう
+        あ、先に乗っちゃった。……ずるい。そこ、いちばん景色のいい角でしょう
         # speaker: narrator
         彼女は少し遅れて、かごの縁をまたいだ。
     - else:
@@ -112,7 +112,7 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
     - else:
         # speaker: heroine
         # emotion: smile
-        閉じない。……でも、閉じたくなったら、そっちの袖をつかむね。先に言っとく
+        閉じないよ。……でも、閉じたくなったら、あなたの袖をつかむね。先に言っておくから
         # speaker: narrator
         彼女は笑って、自分からかごの縁をまたいだ。
     }
@@ -121,77 +121,83 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 四、全員乗った。……上がります
 # speaker: narrator
 # se: eg_balloon_burner
-火が鳴るたびに、地面が少しずつ遠くなる。気がつくと、まわりの暗い空に、いくつもの気球が浮かんでいた。
+バーナーの火が音を立てるたびに、地面が少しずつ遠くなる。
 # speaker: narrator
-東の空のふちが、ほんの少し、白くなりはじめた。
+気がつくと、まわりの暗い空に、いくつもの気球が浮かんでいた。
+# speaker: narrator
+東の空の低いところが、ほんの少し白くなりはじめた。
 # speaker: eg_manar
-下の崖の向こうに、王さまの墓の谷がある。墓の壁には、夜のことが描いてある
+あの崖の向こうが、王家の谷。王さまの墓の壁には、夜の世界のことが描いてある
 # speaker: eg_manar
-太陽は、夕方、西に沈んで、地面の下の国を、舟で通る。夜は十二の時間に分かれていて、一時間ごとに、違う国がある
+太陽は夕方に西へ沈むと、舟に乗って、地面の下の国を通っていく
 # speaker: eg_manar
-今は、十二時間目。いちばん最後の時間
+夜は十二の時間に分かれていて、一時間ごとに、違う国を通る
+# speaker: eg_manar
+今は、その十二時間目。夜のいちばん最後の時間
 # speaker: heroine
 最後の時間には、何があるんですか？
 # speaker: eg_manar
-太陽が、甲虫の姿になって、東から出る
+太陽が、甲虫の姿になって、東から出てくる
 { cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
     # emotion: happy
-    スカラベだ。カルナックの池で、まわりをぐるぐる歩いてる人たちがいた
+    スカラベだ。カルナックの池のほとりで、スカラベの像のまわりを歩いてる人たちがいたね
 }
 # speaker: eg_manar
-でも、出る前に、蛇がいる。アペプ。夜のあいだ、太陽の舟を止めようとする、大きな蛇
+でも、その前に蛇がいる。アペプ。夜のあいだ、太陽の舟を止めようとする大きな蛇
 # speaker: heroine
 # emotion: worried
 ……毎晩？
 # speaker: eg_manar
 毎晩。だから、昔の神官は、神殿で太陽を手伝った
 # speaker: eg_manar
-蝋で蛇の人形を作って、つばを吐いて、左の足で踏んで、ナイフで切って、火にくべた
+蝋で蛇の人形を作って、つばを吐きかけて、左の足で踏んで、ナイフで切って、火にくべた
 # speaker: heroine
 # emotion: surprised
-神官さんが、つば……
+神官さんが、つばを……
 # speaker: eg_manar
-本に、手順が書いてある。章ごとに。「アペプにつばを吐く」「左の足でアペプを汚す」
+そのための本があって、章ごとに手順が書いてある。「アペプにつばを吐く」「左の足でアペプを汚す」
 # speaker: heroine
 # reaction: heroine,smile,sweat
 手順書があるんだ……！
 # speaker: eg_manar
-わたしは、蛇は焼かない。……数える。燃料、風、顔色
+わたしは、蛇は焼かない。……その代わりに数える。燃料、風、お客さんの顔色
 # speaker: eg_manar
-古代の神官と、だいたい同じ仕事。太陽が、ちゃんと出るように
+古代の神官と、だいたい同じ仕事。太陽がちゃんと出るように
 # speaker: heroine
 # emotion: teasing
 じゃあ、今朝お日さまが出たら、マナールさんのおかげですね
 # speaker: eg_manar
-半分。残りの半分は、ヒヒ
+半分はね。残りの半分は、ヒヒのおかげ
 # speaker: heroine
 ……ヒヒ？
 # speaker: eg_manar
-十二時間目の終わりに、太陽を迎える係がいる。ヒヒ。墓の壁でも、神殿のオベリスクの台でも、両手を上げて、朝日を拝んでいる
+十二時間目の終わりに、太陽を迎える係がいる。それがヒヒ
+# speaker: eg_manar
+お墓の壁でも、神殿のオベリスクの台でも、ヒヒは両手を上げて、朝日を拝んでいる
 { cond("done eg_luxor_finale_battle"):
     # speaker: heroine
     # emotion: happy
-    ルクソール神殿の、オベリスクの台のヒヒだ
+    ルクソール神殿のオベリスクの台にいた、あのヒヒだ
 }
 # speaker: eg_manar
-本物のヒヒも、朝、日の当たる所に集まって、騒ぐ。昔の人は、それを見ていた
+本物のヒヒも、朝になると日の当たる所に集まって、騒ぐ。昔の人は、それを見ていた
 # speaker: eg_manar
-壁の文では、ヒヒは拳で胸を叩いて、太陽にしか分からない言葉で、叫ぶ
+お墓の壁の文では、ヒヒは拳で胸を叩いて、太陽にしか分からない言葉で叫ぶ
 # speaker: heroine
 太陽にしか分からない言葉……。何て言ってるんだろう
 # speaker: eg_manar
 さあ。わたしは、太陽じゃないから
 # speaker: narrator
-東の空が、赤から金に変わっていく。かごの中の誰も、もう何も言わなかった。
+東の空が、赤から金色に変わっていく。かごの中では、もう誰も何も言わなかった。
 # speaker: narrator
 # pause: 800
-地平のふちから、日が顔を出した。ナイルが、一本の光る線になった。
+地平線から、太陽が顔を出した。下を流れるナイルが、一本の光る線になった。
 # speaker: narrator
-{heroine_name}の両手が、ぱっと上がった。
+{heroine_name}の両手が、思わずぱっと上がった。
 # speaker: heroine
 # emotion: surprised
-……生まれた！
+……お日さまが、生まれた！
 # speaker: eg_manar
 一匹
 # speaker: heroine
@@ -200,17 +206,17 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 ヒヒが、一匹
 # speaker: heroine
 # reaction: heroine,surprised,sweat
-ちょっと……！　今のは、勝手に上がったの。手が
+ちょっと……！　今のは、手が勝手に上がったの
 # speaker: eg_manar
-本物のヒヒも、そう言う
+本物のヒヒも、みんなそう言う
 # speaker: narrator
-彼女は真っ赤になって手を下ろしかけて、……やめた。朝の光が、上げた指の先を金色にしていた。
+彼女は真っ赤になって手を下ろしかけたが、途中でやめた。朝の光が、上げた指の先を金色に染めていた。
 * [自分も両手を上げる # option: second_raise]
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        ……なんで乗っかるの。マナールさんに数えられるよ
+        ……なんでまねするの。マナールさんに数えられちゃうよ
         # speaker: eg_manar
         二匹
         # speaker: heroine
@@ -218,26 +224,26 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
     - else:
         # speaker: heroine
         # emotion: happy
-        ……ふふ。仲間がいた
+        ……ふふ。仲間ができた
         # speaker: eg_manar
         二匹
         # speaker: narrator
         二人で手を上げたまま、しばらく黙って朝日を見ていた。
     }
-* [「似合ってる」 # option: second_suits]
+* [「その格好、似合ってる」 # option: second_suits]
     # profile: honest
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        ……それ、ほめてる？　ヒヒが似合うって
+        ……それ、ほめてる？　ヒヒが似合うってこと？
         # speaker: narrator
-        彼女は手を上げたまま、横目でこちらをにらんだ。にらみながら、口のはしが笑っていた。
+        彼女は手を上げたまま、横目でこちらをにらんだ。でも、口のはしは笑っていた。
     - else:
         # speaker: heroine
         # emotion: shy
-        ……ヒヒが？　それとも、わたしが？
+        ……ヒヒの格好が？　それとも、わたしが？
         # speaker: narrator
-        答える前に、彼女は朝日のほうを向いた。上げた手は、下ろさなかった。
+        こちらが答える前に、彼女は朝日のほうを向いてしまった。上げた手は、下ろさないままだった。
     }
 * [その姿を写真に撮る # option: second_photo]
     # profile: attentive
@@ -248,37 +254,41 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
     - else:
         # speaker: heroine
         # emotion: teasing
-        撮ったの？　……じゃあ、それ、ヒヒの資料ね。マナールさんに、壁に貼ってもらう
+        撮ったの？　……じゃあ、それはヒヒの資料ね。マナールさんに、壁に貼ってもらおう
         # speaker: eg_manar
-        貼らない。数えるだけ
+        貼らない。ヒヒの数に、一匹足しておくだけ
     }
 -
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
-    谷のお墓の天井の女神さま、ヌトだっけ。夜のうちに太陽を飲みこんで、朝に産むって。……今、産まれたんだね
+    王家の谷のお墓の天井に描かれてた女神さま、ヌトだっけ。夕方に太陽を飲みこんで、朝に産むんだって
+    # speaker: heroine
+    ……今、産まれたんだね
 }
 { cond("item eg_luxor_down_boat held"):
     # speaker: narrator
     下のナイルを、帆を下ろした小さな舟が一艘、流れに乗って北へ下っていく。
     # speaker: narrator
-    船長の船から、こちらの手もとへ来た、あの下りの舟と同じ姿だ。
+    マフムード船長の船から手に入れた、帆を下ろした木の舟と同じ姿だ。
     # speaker: narrator
-    {heroine_name}は、胸のバッグの上から、自分の舟を押さえた。帆を上げた、上りの舟を。
+    {heroine_name}は、胸に下げたバッグの上から、自分の舟をそっと押さえた。帆を上げて川を上る、あの白い帆の舟だ。
 }
 # speaker: narrator
-上がってからも、マナールはときどき小さな声で数えていた。燃料の目盛り。風の向き。ほかの気球との間。
+空に上がってからも、マナールはときどき小さな声で数えていた。燃料の目盛り、風の向き、ほかの気球との距離。
 -> eg_luxor_balloon_spotting ->
 # speaker: narrator
-気球は、西の岸の上を、ゆっくり南へ流れていた。畑のあいだに、崩れた柱の並ぶ神殿が見えてくる。
+気球は、ナイルの西岸の上を、ゆっくり南へ流れていた。畑のあいだに、崩れた柱が並ぶ神殿が見えてくる。
 # speaker: eg_manar
-ラメセウム。ラムセス2世の神殿
+あれがラメセウム。ラムセス2世の神殿
 # term: eg_term_ramesses_ii
 # speaker: eg_manar
-中庭に、倒れた王さまの像がある。座った姿で、立っていたら、十九メートル。……今は、ばらばら
+中庭に、倒れた王さまの像がある。座った姿の像で、昔は高さが十九メートルあった。……今は、ばらばら
 # speaker: heroine
 上から見ると……指でつまめそう
 # speaker: eg_manar
-二千年ほど前のギリシアの本に、この神殿らしい話がある。大きな王の像の台に、こう書いてあった、と
+二千年ほど前のギリシアの本に、この神殿のことらしい話が出てくる
+# speaker: eg_manar
+大きな王の像の台に、こう書いてあった、と
 # speaker: narrator
 # letter: card
 王の中の王、オジマンディアスとは、わたしのことだ。
@@ -286,85 +296,89 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 # letter: card
 わたしがどれほど大きく、どこに横たわるかを知りたい者は、わたしの仕事を一つでも越えてみよ。
 # speaker: eg_manar
-オジマンディアスは、ラムセス2世の名前を、ギリシアの人が書き写した呼び方だ
+オジマンディアスというのは、ラムセス2世の名前を、ギリシアの人が書き写した呼び方
 # speaker: heroine
 # emotion: surprised
 ……えらそう！
 # speaker: eg_manar
-えらかった
+実際、えらかった
 # speaker: heroine
 # emotion: teasing
-それに、「どこに横たわるか」って。……今、ほんとに横たわってる
+それに、「どこに横たわるか」って書いてある。……今、ほんとに横たわってるね
 # speaker: eg_manar
 書いたとおりになった
 # speaker: eg_manar
-二百年ほど前、イギリスの詩人が、この話で詩を書いた。友だちと、同じ題で、書きくらべて
+二百年ほど前、イギリスの詩人が、この話をもとに詩を書いた。友だちと同じ題で、書きくらべをして
 # speaker: narrator
 # letter: note
 わが名はオジマンディアス、王の中の王。
 # speaker: narrator
 # letter: note
-力ある者よ、わが業を見よ、そして絶望せよ。
+力ある者よ、わが偉業を見て、絶望せよ。
 # speaker: narrator
 # letter: note
 ほかには、何も残っていない。
 { cond("done eg_luxor_date_memnon"):
     # speaker: eg_manar
-    ちょうどそのころ、この神殿の王さまの胸から上を、イギリスへ運んだ。ロンドンでは、「若いメムノン」と呼ばれた
+    ちょうどそのころ、この神殿にあった王さまの像の、胸から上をイギリスへ運んだ人がいる
+    # speaker: eg_manar
+    ロンドンでは、その像は「若いメムノン」と呼ばれた
     # speaker: heroine
     # reaction: heroine,surprised,sweat
     また、メムノン……！　ガマールさんに教えなきゃ
 }
 # speaker: heroine
-……上から見ると、ほんとに、何も残ってないみたい
+……上から見ると、ほんとに何も残ってないみたい
 # speaker: heroine
-でも、毎朝、気球がこんなに来るのにね。王さまの仕事を見に
+でも、毎朝こんなにたくさん気球が来るのにね。王さまの仕事を見に
 # speaker: eg_manar
-見に来るのは、ほとんど、日の出。王さまは、ついで
+みんなが見に来るのは、ほとんど日の出。王さまは、ついで
 # speaker: heroine
 # emotion: teasing
-言っちゃった
+あ、言っちゃった
 # speaker: eg_manar
-前に乗ったイギリスのお客さんが、もう一つ教えてくれた。その詩人は、名前を出さないで、新聞に詩を載せた
+前に乗ったイギリスのお客さんが、もう一つ教えてくれた
 # speaker: eg_manar
-署名は、「グリラステス」
+その詩人は、自分の名前を出さないで、新聞にその詩を載せた
+# speaker: eg_manar
+署名は、「グリラステス」だった
 # speaker: heroine
 グリラ……？
 # speaker: eg_manar
-「ヤマネが好きな人」。ヤマネは、詩人が奥さんを呼ぶときの名前
+意味は「ヤマネが好きな人」。ヤマネは、詩人が奥さんを呼ぶときのあだ名
 # speaker: heroine
 # emotion: surprised
-え……！　王さまが崩れる、こわい詩に？　奥さんへの、合図？
+え……！　王さまの像が崩れてる、こわい詩なのに？　そこに、奥さんへの合図を入れてたの？
 # speaker: eg_manar
 読んだ人のほとんどは、気がつかなかった
 # speaker: narrator
-{heroine_name}は、下のばらばらの王さまを見て、それから、昇りきった朝日を見た。
+{heroine_name}は、下に見えるばらばらの王さまの像を見て、それから、すっかり昇った朝日を見た。
 # speaker: heroine
-……太陽にしか分からない言葉、みたいだね
+……奥さんにしか分からない言葉。太陽にしか分からない言葉みたいだね
 # speaker: narrator
-気球は、畑の真ん中にゆっくり降りた。地上の人たちが走ってきて、かごの縁を押さえる。
+気球は、畑の真ん中にゆっくり降りた。地上の係の人たちが走ってきて、かごの縁を押さえた。
 # speaker: eg_manar
-五、全員、無事
+五、全員無事
 # speaker: eg_manar
-六、ヒヒ。……今朝は、いい数
+六、ヒヒ。……今朝は、いい数だった
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 それは、数えなくていいです……！
 # speaker: narrator
-かごを降りると、{heroine_name}は、もう一度だけ朝日のほうを向いた。それから、口の中で、小さく何か言った。
+かごを降りると、{heroine_name}はもう一度だけ朝日のほうを向いて、口の中で小さく何か言った。
 # speaker: narrator
-聞き返すと、彼女は振り向いた。
+何て言ったのか聞くと、彼女は振り向いた。
 { romance_stage >= 3:
     # speaker: heroine
     # emotion: shy
-    今の？　……太陽にしか分からない言葉。いつか、訳してあげる
+    今の？　……太陽にしか分からない言葉だよ。いつか、訳してあげる
 - else:
     # speaker: heroine
     # emotion: teasing
     今の？　太陽にしか分からない言葉だから、教えない
 }
 # speaker: narrator
-宿に戻ると、二人とも、もう一度だけ少し眠った。
+宿に戻ると、二人とももう一度、少しだけ眠った。
 -> END
 
 // ───── 気球の上の見つけっこ（2026-11-30）。ミニゲーム「気球から見つけっこ」（# minigame: balloon_spotting）。
@@ -374,7 +388,7 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 === eg_luxor_balloon_spotting ===
 # speaker: heroine
 # emotion: teasing
-ねえ、見つけっこしよう。わたしが言うものを、先に見つけたほうが、えらい
+ねえ、見つけっこしよう。わたしが言うものを、先に見つけたほうの勝ちね
 # speaker: eg_manar
 どうぞ。数えるのは、わたしの仕事。見つけるのは、あなたたちの仕事
 # speaker: narrator
@@ -383,13 +397,13 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
 * [見つけっこ：三つとも、こちらが先に見つけた # option: all_you]
     # speaker: heroine
     # reaction: heroine,surprised,sweat
-    巨像も、神殿も、手を振ってた子も。……もう、全部先に言われた
+    巨像も、神殿も、手を振ってた子も。……全部、先に見つけられちゃった
     # speaker: narrator
     下の子に手を振り返すと、子どもは跳びはねて、両手をもっと大きく振った。
 * [見つけっこ：彼女と分けあって見つけた # option: together]
     # speaker: heroine
     # emotion: happy
-    半分こだね。……手を振ってた子、まだ振ってる。両手で
+    半分こだね。……手を振ってた子、まだ両手で振ってる
     # speaker: narrator
     二人で手を振り返すと、子どもは跳びはねて、両手をもっと大きく振った。
 * [見つけっこ：三つとも、彼女が先に見つけた # option: all_her]
@@ -400,8 +414,8 @@ description: 夜明けの気球で、日が出た瞬間に、彼女の両手が�
     彼女が下の子に手を振ると、子どもは跳びはねて、両手をもっと大きく振った。
 -
 # speaker: eg_manar
-あの子も、ヒヒ
+あの子も、ヒヒ一匹
 # speaker: heroine
 # emotion: teasing
-もう、なんでもヒヒにする……
+もう、なんでもヒヒにするんだから……
 ->->

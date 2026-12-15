@@ -15,7 +15,7 @@ INCLUDE modules.ink
 
 ::: memory eg_cairo_date_nile_felucca_memory
 title: 渡し賃は、南の風
-description: ナイルのファルーカで、船頭アッバースから、金の指輪で女神を渡して足の指を失った渡し守の話を聞いた。降りるとき、渡し賃の残りは、ルクソールの風の話で払うことになった。
+description: ナイルのファルーカで、船頭アッバースから、金の指輪をもらって女神を渡し、罰に足の指を失った渡し守の神さまの話を聞いた。降りるとき、足りない渡し賃は、ルクソールの風の話で払うことになった。
 :::
 
 === eg_cairo_date_nile_felucca ===
@@ -30,7 +30,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # background: eg_bg_cairo_nile_felucca
 # speaker: narrator
 # term: eg_term_felucca
-川岸の石段の下で、木の帆船が一艘、波に揺れていた。大きな三角の帆は、まだ畳んだまま。
+川岸の石段の下で、木の帆船が一艘、波に揺れていた。大きな三角の帆は、まだ畳んである。
 # speaker: narrator
 舳先に座っていた年配の船頭が、二人を見て、黙って手を差し出した。乗れ、ということらしい。
 {
@@ -40,50 +40,52 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 - else:
     # speaker: heroine
     # emotion: teasing
-    先に乗って。落ちたら、ちゃんと引き上げてあげる。……笑ってから
+    先に乗って。落ちたら、ちゃんと引き上げてあげるから。……ちょっと笑ってからね
 }
 # speaker: heroine
 あの、おいくらですか？
 # speaker: narrator
-船頭は川を指さして、それから二人の足もとを指さした。降りるとき、ということらしい。陸の上では、それ以上何も言わなかった。
+船頭は川を指さして、それから二人の足もとを指さした。お金は降りるときでいい、ということらしい。
 # speaker: narrator
-竿で岸をひと突きして、船が川へ出たところで、ようやく口が開いた。
+陸の上では、船頭はそれ以上何も言わなかった。
+# speaker: narrator
+船頭が竿で岸をひと突きして、船が川へ出ると、ようやく口を開いた。
 # speaker: eg_abbas
 # cutin: name
-アッバース。陸では、しゃべらない。川の上では、しゃべる。……女房は、逆ならいいと言う
+アッバースだ。陸の上ではしゃべらない。川の上ではしゃべる。……女房は、逆ならいいのにと言う
 # speaker: narrator
-艫のほうで、ぱしゃん、と水の音がした。
+船の後ろのほうで、ぱしゃんと水の音がした。
 # speaker: narrator
 十歳くらいの男の子が、船べりから身を乗り出している。
 # speaker: narrator
-手に持った紐の先で、小さな木の舟が、波に揺れていた。帆をたたんだ舟だった。
+男の子が持っている紐の先には、小さな木の舟がつないであって、波に揺れていた。帆をたたんだ舟だった。
 # speaker: eg_cairo_felucca_boy
 # unnamed
-見て。帆がなくても、ちゃんと北へ流れてく
+見て。帆を張らなくても、ちゃんと北へ流れていくよ
 # speaker: eg_abbas
-見習いのヤーシーン。泳ぐのは、わたしより速い。口は、もっと速い
+見習いのヤーシーンだ。泳ぐのは、わたしより速い。口は、もっと速い
 { cond("flag eg_letter_read_1"):
     # speaker: narrator
-    {heroine_name}が、息をのんだ。紐の先の舟の舳先に、小さな目が一つ、描いてある。彼女の舟と、同じ目だ。
+    {heroine_name}が息をのんだ。紐の先の舟の舳先に、小さな目が描いてある。彼女の舟に描いてあるのと同じ目だ。
     # speaker: heroine
     # emotion: surprised
-    ……その舟。もしかして、ハーン・ハリーリの露店の
+    ……その舟、もしかして、ハーン・ハリーリの露店で買ったもの？
     # speaker: eg_cairo_felucca_boy
     # cutin: name
-    親方が買ってくれた。見習いには舟がいる、本物はまだ早いって
+    親方が買ってくれたんだ。見習いには舟がいるけど、本物はまだ早いって
     # speaker: heroine
-    十二艘のうちの、一艘……。こんな所で、泳いでた
+    十二艘のうちの、一艘……。こんな所で、川を泳いでたんだね
     # speaker: narrator
-    ハーゼムのおじいさんが彫って、先月ハーゼムが露店に売ってしまった、あの十二艘だ。
+    ハーゼムのおじいさんが彫って、先月ハーゼムが露店に売ってしまった十二艘。その中の一艘だ。
 - else:
     # speaker: heroine
     # emotion: surprised
-    あ、わたしの舟と、そっくり。舳先に、目があって
+    あ、わたしの舟とそっくり。舳先に目が描いてある
     # speaker: narrator
     {heroine_name}は、バッグから自分の舟を出して、ヤーシーンに見せた。
     # speaker: eg_cairo_felucca_boy
     # cutin: name
-    そっちは帆を上げてる。上る舟。こっちは下る舟。帆はたたむ
+    そっちは帆を上げてるから、川を上る舟。こっちは川を下る舟だから、帆はたたむんだ
     # speaker: heroine
     # emotion: smile
     くわしいね
@@ -92,73 +94,77 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 }
 # speaker: narrator
 # se: cloth_flap
-帆が上がった。風を受けた布が、ばん、と鳴る。
+帆が上がった。風を受けた布が、ばんと鳴る。
 # speaker: eg_abbas
-ヤッラ
+ヤッラ。……さあ、行くぞ
 # speaker: narrator
 帆に言ったのか、風に言ったのか、分からない言い方だった。
 # speaker: eg_abbas
-風は北から来る。流れは南から来る。帆を張れば上り、帆を畳めば下る。……ナイルは、行きと帰りを、両方くれる
+風は北から吹く。川は南から流れてくる。帆を張れば川を上れて、帆を畳めば下れる
+# speaker: eg_abbas
+……ナイルは、行きの力も帰りの力も、両方くれるんだ
 # speaker: heroine
 アッバースさんは、いつから船頭なんですか？
 # speaker: eg_abbas
-父から。父は、祖父から。……いちばん古い船頭は、神さまだ
+父の代からだ。父は、祖父から継いだ。……いちばん古い船頭は、神さまだった
 # speaker: heroine
 # emotion: surprised
-神さまが、船頭？
+神さまが、船頭をしてたんですか？
 # speaker: eg_abbas
-ネムティ。ハヤブサの神さまで、舟の上に止まって、人を渡した
+ネムティという、ハヤブサの神さまだ。舟の上に止まって、人を向こう岸へ渡した
 # speaker: eg_abbas
-昔、神さまたちが、裁判をした。死んだ王の跡を、息子のホルスが継ぐか、弟のセトが継ぐか。八十年たっても、決まらなかった
 # term: eg_term_horus
+昔、神さまたちが裁判をした。死んだ王オシリスの跡を、息子のホルスが継ぐか、オシリスの弟のセトが継ぐか
+# speaker: eg_abbas
+八十年たっても、決まらなかった
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 八十年……
 # speaker: eg_abbas
-セトは、ホルスの母のイシスがこわかった。魔法を使うから
+セトは、ホルスの母のイシスがこわかった。イシスは魔法を使うからだ
 # speaker: eg_abbas
-それで、裁判を川の中の島でやって、ネムティに言った。「イシスに似た女は、一人も渡すな」
+それで、裁判を川の中の島で開くことにして、渡し守のネムティに言いつけた。「イシスに似た女は、一人も渡すな」
 # speaker: eg_abbas
-イシスは、おばあさんに化けて、岸に来た。最初に、おかゆを一椀出した。ネムティは、断った
+イシスは、おばあさんに化けて岸に来た。渡し賃に、まずおかゆを一杯出した。ネムティは断った
 # speaker: eg_abbas
 次に、金の指輪を出した
 # speaker: heroine
 # emotion: teasing
-……受け取ったんでしょう
+……それは、受け取ったんでしょう
 # speaker: eg_abbas
-受け取った。渡した。島に着いたイシスは、魔法で裁判をかき回した
+受け取って、島へ渡した。島に着いたイシスは、魔法で裁判をひっかき回した
 # speaker: eg_abbas
-罰に、ネムティは、足の指を切られた
+その罰に、ネムティは足の指を切られた
 # speaker: heroine
 # emotion: surprised
-指！？
+足の指を！？
 # speaker: eg_abbas
-ハヤブサは、指で、舟に止まる。指がなければ、もう舟に止まれない
+ハヤブサは、足の指でつかんで舟に止まる。指がなければ、もう舟に止まれない
 # speaker: heroine
-……指輪も、はめられないじゃない
+……それじゃ、指輪もはめられないじゃない
 # speaker: eg_abbas
-そうだ。何のために、もらったのか
+そうだ。何のためにもらったのか、分からない
 # speaker: eg_abbas
-それで、ネムティは金を呪った。あの神さまの町では、金はきらわれるものになった
+それで、ネムティは金を呪った。ネムティを祀る町では、それから金がきらわれるようになった
 # speaker: heroine
 # emotion: smile
-船頭さんの、いちばん古い失敗だ
+船頭さんの、いちばん古い失敗だね
 # speaker: eg_abbas
 だから、船頭は、金を見たら、自分の足を見る
 # speaker: narrator
-アッバースは、サンダルの中の足の指を、一本ずつ動かしてみせた。{heroine_name}が、吹き出した。
+アッバースは、サンダルをはいた足の指を、一本ずつ動かしてみせた。{heroine_name}が吹き出した。
 # speaker: narrator
-川の真ん中あたりで、風が止んだ。帆がしぼみ、船はゆっくりと回りはじめる。
+川の真ん中あたりで、風が止んだ。帆がしぼんで、船はゆっくりとその場で回りはじめた。
 # speaker: eg_abbas
 ヤッラ……
 # speaker: narrator
-今度は、頼むような声だった。アッバースは舵の柄から手を放し、帆の綱をたぐる。
+今度は、風に頼むような声だった。アッバースは舵の柄から手を放して、帆の綱をたぐりはじめた。
 # speaker: narrator
-{heroine_name}が、空いた舵の柄を、じっと見ていた。
+{heroine_name}は、誰も握っていない舵の柄を、じっと見ていた。
 # speaker: heroine
 ……あの。わたし、舵を持ってみてもいいですか
 # speaker: eg_abbas
-いいよ。まっすぐ持つだけだ。風が来たら、教える
+いいよ。まっすぐ持っているだけでいい。風が来たら、教える
 * [「やってみて。ここで見てる」 # option: first_watch]
     # profile: attentive
     # memory: eg_cairo_date_nile_felucca_memory
@@ -169,16 +175,16 @@ description: ナイルのファルーカで、船頭アッバースから、金�
         # reaction: heroine,surprised,sweat
         わっ、重い……！　見てないで、なんか言って。応援とか
         # speaker: narrator
-        アッバースが、後ろから柄の端に指を一本だけ添えた。船首が、すっと戻る。
+        アッバースが後ろから、柄の端に指を一本だけ添えた。船首がすっと元に戻った。
         # speaker: heroine
         # emotion: teasing
-        ……今の、指一本ぶんは、アッバースさんの手柄ね
+        ……今のは、指一本ぶんだけ、アッバースさんの手柄ね
     - else:
         # speaker: narrator
-        彼女は両手で柄を握り、川上をにらんだ。船首が、少しずつまっすぐになっていく。
+        彼女は両手で柄を握り、川上をにらんだ。船首が少しずつ、川上へまっすぐ向いていく。
         # speaker: heroine
         # emotion: happy
-        見てて。……ほら、まっすぐ。わたし、今、船を動かしてる
+        見てて。……ほら、まっすぐになった。わたし、今、船を動かしてるよ
     }
 * [「一緒に持とう」と手を添える # option: first_together]
     # profile: bold
@@ -188,13 +194,13 @@ description: ナイルのファルーカで、船頭アッバースから、金�
         # emotion: serious
         ……あ、待って。最初の一回は、ひとりでやらせて
         # speaker: narrator
-        こちらが手を引くと、彼女は柄を握り直した。ぎこちないが、船首は川上を向いた。
+        こちらが手を引くと、彼女は柄を握り直した。ぎこちない手つきだったが、船首はちゃんと川上を向いた。
         # speaker: heroine
         # emotion: teasing
         ほら、できた。……二回目からなら、手伝わせてあげる
     - else:
         # speaker: narrator
-        柄の上で、手が重なった。彼女は一瞬だけこちらを見て、すぐ前を向いた。
+        舵の柄の上で、手が重なった。彼女は一瞬だけこちらを見て、すぐ前を向いた。
         # speaker: heroine
         # emotion: shy
         ……二人で持つと、軽いね。軽すぎて、どっちが動かしてるのか分からない
@@ -204,18 +210,18 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     # memory: eg_cairo_date_nile_felucca_memory
     { romance_result == "negative":
         # speaker: narrator
-        アッバースの説明は、短かった。握る場所。力を抜く場所。彼女は聞きながら、何度も柄を見た。
+        アッバースの説明は短かった。どこを握るか。どこで力を抜くか。彼女は聞きながら、ちらちらと柄のほうを見ていた。
         # speaker: heroine
         # emotion: exasperated
         分かった、分かったから。……説明が終わる前に、風が来ちゃう
     - else:
         # speaker: eg_abbas
-        握るのは端。力は入れない。船は、押すと逆へ行く
+        柄の端を握る。力は入れない。船は、柄を押したのと逆のほうへ向く
         # speaker: narrator
-        彼女は言われたとおりに柄の端を持ち、そっと押した。船首が、反対へ向く。
+        彼女は言われたとおりに柄の端を持って、そっと押した。船首が、押したのと反対のほうへ向いた。
         # speaker: heroine
         # reaction: heroine,surprised_big,exclamation
-        ほんとに逆に行った……！　面白い。もう一回
+        ほんとに逆に向いた……！　面白い。もう一回やらせて
     }
 -
 -> eg_cairo_nile_felucca_wind ->
@@ -224,9 +230,9 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # speaker: narrator
 三度目の「ヤッラ」は、短くて、明るかった。
 # speaker: heroine
-それで、裁判は、どうなったんですか？　ネムティの指の後
+それで、裁判はどうなったんですか？　ネムティが足の指を切られた後
 # speaker: eg_abbas
-まだ続いた。セトが言った。「石の舟で、競争しよう。勝ったほうが、王だ」
+まだ続いた。セトが言いだした。「石の舟で競争しよう。勝ったほうが王だ」
 # speaker: heroine
 # reaction: heroine,surprised,question
 石の舟って……浮くんですか？
@@ -234,9 +240,9 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 セトは、本物の石で舟を作った。……沈んだ
 # speaker: heroine
 # emotion: teasing
-当たり前……！
+当たり前です……！
 # speaker: eg_abbas
-ホルスは、木で舟を作って、石に見えるように、色を塗った。浮いた
+ホルスは、木で舟を作って、石に見えるように色を塗った。……浮いた
 # speaker: heroine
 # emotion: surprised
 ずるい！
@@ -245,22 +251,22 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # speaker: heroine
 アッバースさんは、どっちの味方なんですか
 # speaker: eg_abbas
-浮くほう
+浮くほうだ
 { cond("flag eg_letter_read_1"):
     # speaker: narrator
-    艫の紐の先で、ヤーシーンの小さな舟が、波のたびに軽く跳ねていた。水を吸って沈む気配は、少しもない。
+    船の後ろでは、ヤーシーンの紐の先の小さな舟が、波のたびに軽く跳ねていた。水を吸って沈みそうな様子は、少しもない。
     # speaker: narrator
-    金は、舟の腹。ハーゼムの祖母の、にじんだ手紙で、読めた言葉だ。
+    「金は、舟の腹」。ハーゼムのおばあさんの、にじんだ手紙の中で読めた言葉だ。
     # speaker: heroine
     # emotion: teasing
-    ……ぷかぷか。おなかに金が入ってたら、こんなに軽く浮かないよね
+    ……ぷかぷか浮いてる。舟の腹に金が入ってたら、こんなに軽くは浮かないよね
     # speaker: eg_cairo_felucca_boy
-    金？　入ってないよ。入ってたら、親方が売ってる
+    金？　入ってないよ。入ってたら、親方がとっくに売ってる
     # speaker: eg_abbas
-    売らん。……足の指が惜しい
+    売らん。……足の指が惜しいからな
 - else:
     # speaker: narrator
-    艫の紐の先で、ヤーシーンの小さな舟が、波のたびに軽く跳ねていた。
+    船の後ろでは、ヤーシーンの紐の先の小さな舟が、波のたびに軽く跳ねていた。
     # speaker: heroine
     # emotion: smile
     あの子の舟、ちゃんと浮いてる。……石じゃなくて、よかったね
@@ -268,22 +274,22 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     木だよ！
 }
 # speaker: narrator
-しばらく上ったところで、アッバースは帆を下ろした。船の向きが変わり、今度は流れに乗って、北へ下りはじめる。
+しばらく川を上ったところで、アッバースは帆を下ろした。船は向きを変えて、今度は流れに乗って北へ下りはじめた。
 # speaker: narrator
 帆の音も、風の音もしない。水が船の腹をなでる音だけが残った。
 { cond("time night"):
     # speaker: narrator
-    岸の灯りが、ゆっくり後ろへ流れていく。川の真ん中で、小舟の漁師が、ランプの下で網を打っていた。
+    岸の灯りが、ゆっくり後ろへ流れていく。川の真ん中では、小舟に乗った漁師が、ランプの灯りの下で網を打っていた。
 - else:
     # speaker: narrator
-    岸の建物が、ゆっくり後ろへ流れていく。川の真ん中で、小舟の漁師が、網を打っていた。
+    岸の建物が、ゆっくり後ろへ流れていく。川の真ん中では、小舟に乗った漁師が網を打っていた。
 }
 # speaker: narrator
 網の中で、ひげのある魚が跳ねた。
 # speaker: eg_cairo_felucca_boy
 親方。あの魚、昔は食べちゃだめだったやつ？
 # speaker: eg_abbas
-……昔は、な。食べない人がいた
+……昔は、な。あれを食べない人たちがいた
 # speaker: heroine
 どうしてですか？
 # speaker: narrator
@@ -294,43 +300,45 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # reaction: heroine,surprised,sweat
 ……大事な、ところ
 # speaker: eg_abbas
-口は、もっと速い。……ギリシアの人が、書いた話だ
+な、口はもっと速いだろう。……今のは、ギリシアの人が書いた話だ
 # speaker: eg_abbas
-セトは、兄のオシリスの体の寸法を、こっそり測った。それに合わせて、きれいな箱を作らせた
+セトは、兄のオシリスの体の寸法を、こっそり測った。その寸法に合わせて、きれいな箱を作らせた
 # speaker: eg_abbas
-宴の席で言った。「この箱にぴったり入った者に、やろう」
+それから宴を開いて、言った。「この箱にぴったり入れた者に、この箱をやろう」
 # speaker: eg_abbas
-みんな入ってみたが、合わない。オシリスが横になると、ぴったりだった
+みんな入ってみたが、誰も合わない。オシリスが横になると、ぴったりだった
 # speaker: eg_abbas
-仲間がふたを閉めて、釘を打って、溶かした鉛で封をした。それから、この川に流した
+すぐにセトの仲間がふたを閉めて、釘を打ち、溶かした鉛で封をした。それから、この川に流した
 # speaker: heroine
 # emotion: exasperated
 体の寸法を測られた時点で、気づいてよ、オシリス……
 # speaker: eg_abbas
-イシスが、やっと箱を見つけた。それをセトが奪って、体をばらばらにして、まいた
+イシスが、やっとその箱を見つけた。ところがセトがそれを奪って、オシリスの体をばらばらにして、あちこちにまいた
 # speaker: eg_abbas
-イシスは、舟で探して回った。見つけるたびに、そこで弔った
+イシスは、舟に乗って体を探して回った。一つ見つけるたびに、その場所で弔った
 # speaker: eg_abbas
-見つからなかったのが、一つだけ。すぐに川に投げこまれて、魚が食べた
+一つだけ、見つからなかった。それはすぐに川に投げこまれて、魚が食べてしまったんだ
 # speaker: eg_cairo_felucca_boy
 だから、その魚は食べないの
 # speaker: heroine
 # emotion: teasing
 ……説明、ありがとう
 # speaker: eg_abbas
-イシスは、代わりを作って、祀った。それを祝う祭りが、ずっと後まであった、と書いてある
+イシスは、見つからなかった所の代わりを作って祀った。それを祝う祭りが、ずっと後の時代まであった、と書いてある
 # speaker: heroine
 # emotion: smile
 ……イシス、強い
 # speaker: eg_cairo_felucca_boy
 強い
 # speaker: eg_abbas
-エジプトの古い文書には、箱は出てこない。大事なところも、ちゃんと見つかっている。……魚の話は、ギリシアの人の話だ
+エジプトの古い文書には、箱の話は出てこない。大事なところも、ちゃんと見つかっている
+# speaker: eg_abbas
+……魚の話は、ギリシアの人が書いた話だ
 # speaker: heroine
 # reaction: heroine,smile,sweat
-よかった……のかな。オシリスさん的には
+よかった……のかな。オシリスさんにとっては
 # speaker: eg_abbas
-でも、川の上では、ギリシアの話のほうが、よく売れる
+でも、舟の客には、ギリシアの話のほうがよくうける
 # speaker: narrator
 {heroine_name}は船べりにもたれて、少し考えてから、こちらを見た。
 # speaker: heroine
@@ -345,7 +353,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     - else:
         # speaker: heroine
         # emotion: shy
-        ……じゃあ、指輪は、取っておく。別のことに使うから
+        ……じゃあ、指輪は取っておくね。別のことに使うから
     }
 * [「化けても、すぐ分かる」 # option: second_know]
     # profile: attentive
@@ -363,23 +371,23 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        ひどい。……じゃあ、泳いで渡る。ヤーシーンと一緒に、追い越してやる
+        ひどい。……じゃあ、泳いで渡る。ヤーシーンと一緒に、この船を追い越してやるんだから
         # speaker: eg_cairo_felucca_boy
         おれ、速いよ
     - else:
         # speaker: heroine
         # reaction: heroine,teasing,music
-        正直！　……いいよ。断られたら、おかゆを出す。二回目は、断れないでしょ
+        正直！　……いいよ。断られたら、おかゆを出すね。ネムティだって、二回目は断れなかったでしょ
     }
 -
 # speaker: narrator
-船が岸の石段に寄った。アッバースは綱を杭に掛け、二人が降りるのを、手を差し出して待っている。
+船が岸の石段に着いた。アッバースは綱を杭に掛けて、二人が降りるのを、手を差し出して待っている。
 # speaker: narrator
-ヤーシーンが紐をたぐり、濡れた小さな舟を、シャツの裾で拭いていた。
+ヤーシーンは紐をたぐって小さな舟を引き上げ、濡れた舟をシャツの裾で拭いていた。
 # speaker: narrator
 {heroine_name}が財布からお札を出すと、アッバースはそれを受け取って、空にすかして見た。
 # speaker: eg_abbas
-紙だ。金じゃない。……足の指は、無事だ
+紙のお札だ。金じゃない。……足の指は、無事だ
 # speaker: heroine
 # emotion: smile
 よかった
@@ -389,31 +397,31 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # reaction: heroine,surprised,question
 え？　足りないんですか？
 # speaker: eg_cairo_felucca_boy
-おれ、大きくなったら、帆だけでルクソールまで上る
+おれ、大きくなったら、帆だけでルクソールまで川を上るんだ
 # speaker: eg_abbas
 わたしの父も、祖父も、そう言った。言っただけで、誰も行かなかった
 # speaker: eg_cairo_felucca_boy
 おれは、行く
 # speaker: eg_abbas
-……だから、向こうの風の話がいる。北から来るか。どれくらい強いか。この子に、聞かせてやってくれ
+……だから、向こうの風の話が要るんだ。風は北から吹くのか。どれくらい強いのか。この子に、聞かせてやってくれ
 { cond("city luxor"):
     # speaker: heroine
     わたしたち、ルクソールから戻ってきたところなんです
     # speaker: eg_abbas
-    そうか、戻ったのか。……じゃあ、今度、ゆっくり払ってくれ。風の日に、また来な
+    そうか、もう行ってきたのか。……じゃあ、残りは今度、ゆっくり話して払ってくれ。風のある日に、また来な
 - else:
     # speaker: eg_abbas
-    ルクソールへ行くなら、見てきてくれ。……残りは、それで払え
+    ルクソールへ行くなら、向こうの風を見てきてくれ。……足りない分は、それで払え
 }
 # speaker: heroine
 # emotion: smile
-渡し賃は、南の風、ですね
+じゃあ、渡し賃は、南の風の話ですね
 # speaker: eg_abbas
-そうだ。金は、いらない
+そうだ。金はいらない
 # speaker: heroine
 # emotion: smile
 # local_word: eg_cairo_word_shukran
-シュクラン、アッバースさん。ヤーシーンも
+シュクラン、アッバースさん。ヤーシーンも、ありがとう
 # speaker: narrator
 石段を上がって振り返ると、アッバースは舳先に座って、また黙っていた。陸の上では、話すことがないらしい。
 # speaker: narrator
@@ -428,27 +436,27 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # speaker: narrator
 アッバースが、たぐっていた帆の綱を、こちらの手に押しつけた。
 # speaker: eg_abbas
-持ってな。舵はそっち、綱はあんた。……風は、先に水に来る。暗くなった所が、風だ
+持ってな。舵はお嬢さんに任せて、綱はあんたが持つ。……風は、先に水の上に来る。水が暗くなった所が、風だ
 # speaker: narrator
 # minigame: felucca_wind auto caught art.river eg_img_cairo_nile_felucca
-川の北のほうで、水面が、ところどころ暗くさざめきはじめた。
+川の北のほうで、水面がところどころ暗くなって、さざ波が立ちはじめた。
 * [風：届いた瞬間に綱を引いて、帆が一度で風をつかんだ # option: caught]
     # speaker: narrator
-    綱を引いた瞬間、帆が風を抱えこんで、ばん、と鳴った。
+    綱を引いた瞬間、帆が風をいっぱいに受けて、ばんと鳴った。
     # speaker: heroine
     # emotion: happy
-    わたしも、舵で合わせたんだよ。……二人で、風をつかまえた
+    わたしも、舵で合わせたんだよ。……二人で風をつかまえたね
 * [風：少し早く引いて、張りすぎた帆に船が傾いた # option: heeled]
     # speaker: narrator
-    少し早かった。張りつめた帆に風がぶつかり、船がぐらりと傾く。
+    引くのが少し早かった。ぴんと張った帆に風がぶつかって、船がぐらりと傾いた。
     # speaker: heroine
     # reaction: heroine,surprised,sweat
     ……舵、離さなかったよ。えらいでしょ
     # speaker: narrator
-    アッバースが綱を少しゆるめると、船はゆっくり起き上がった。
+    アッバースが綱を少しゆるめると、船はゆっくりとまっすぐに戻った。
 * [風：引くのが遅れて、帆がばたついた # option: flapped]
     # speaker: narrator
-    遅れた。先に届いた風に、ゆるんだ帆がばたばたと暴れ、綱が手の中で跳ねる。
+    引くのが遅れた。風が先に届いて、ゆるんだ帆がばたばたと暴れる。綱が手の中で跳ねた。
     # speaker: narrator
     両手で引き直すと、帆はようやく静かにふくらんだ。
     # speaker: heroine
@@ -456,7 +464,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     帆が、怒ってるみたいだった。……次は、わたしが「今」って言ってあげようか
 * [風：アッバースが綱を取って引いた # option: abbas]
     # speaker: narrator
-    アッバースの手が、横から綱をつかんだ。ひと引きで、帆がふくらむ。
+    アッバースの手が、横から綱をつかんだ。ひと引きで、帆がふくらんだ。
     # speaker: eg_abbas
     風は、待てば来る。来てから、引けばいい
     # speaker: heroine
@@ -464,7 +472,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     取られちゃったね。……でも、わたしの舵は、ちゃんと合ってたでしょ？
 -
 # speaker: narrator
-船はまた南へ傾いて、走りだした。
+帆に風を受けて、船はまた南へ走りだした。
 ->->
 
 // ───── 告白のデート（場面の頭の # confession。彼女から。DESIGN 6章「告白のデート」・11章、SCENE_PLAN 7章）。場面 eg_cairo_date_confession。
@@ -501,7 +509,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     # speaker: heroine
     # emotion: shy
     # voice: eg_cairo_date_confession_037
-    今日は、わたしが誘ったんだからね。……帰ってきたら、川の上に出てみたかったの
+    今日は、わたしが誘ったんだからね。……カイロに帰ってきたら、一度、川の上に出てみたかったの
 }
 { cond("done eg_cairo_date_nile_felucca"):
     # speaker: narrator
@@ -511,11 +519,14 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     # speaker: heroine
     # emotion: smile
     # voice: eg_cairo_date_confession_038
-    見てきました。ルクソールでも、風は北から来てました。船長さんが、行きは風に頼め、帰りは川に頼めって
+    見てきました。ルクソールでも、風は北から吹いてました
+    # speaker: heroine
+    # emotion: smile
+    向こうの船長さんは、『行きは風に頼め、帰りは川に頼め』って言ってました
     # speaker: eg_abbas
-    そうか。……川の上の者は、どこでも同じことを言う
+    そうか。……川で働く者は、どこでも同じことを言うな
     # speaker: narrator
-    # photo: eg_album_c422 # photo_caption: 南の風の報告
+    # photo: eg_album_c422 # photo_caption: アッバースに、ルクソールの風の話を届けた
     アッバースは、それ以上は聞かなかった。ただ、帆の綱をほどく手が、いつもより少し丁寧だった。
 - else:
     # speaker: eg_abbas
@@ -526,15 +537,15 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # se: cloth_flap
 帆が上がった。北から来た風が布をふくらませ、船は流れに逆らって、南へ走りだした。
 # speaker: eg_abbas
-ヤッラ
+ヤッラ。……行くぞ
 # speaker: narrator
-アッバースが、帆の綱をこちらへ差し出した。舵は、何も言わずに、彼女に渡す。
-* [綱を、ゆるめずに持っている # option: hold_rope]
+アッバースが、帆の綱をこちらへ差し出した。舵の柄のほうは、何も言わずに彼女に渡した。
+* [帆の綱を、ゆるめずにしっかり持つ # option: hold_rope]
     # rel: trust +1
     # speaker: heroine
     # emotion: smile
     # voice: eg_cairo_date_confession_039
-    あなたが綱で、わたしが舵。……ほら、ちゃんとまっすぐ
+    あなたが綱で、わたしが舵。……ほら、ちゃんとまっすぐ走ってる
 * [「舵、似合ってるね」と言う # option: tease_tiller]
     # rel: spark +1
     # speaker: heroine
@@ -544,10 +555,10 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 * [綱を持ったまま、彼女の隣に座る # option: sit_close]
     # rel: affection +1
     # speaker: narrator
-    肩が、触れそうで触れない所に座った。彼女は前を見たまま、舵の柄を握り直した。
+    肩が触れそうで触れない所に、並んで座った。彼女は前を見たまま、舵の柄を握り直した。
 -
 # speaker: narrator
-しばらく上ったところで、アッバースが帆を下ろした。船の向きが変わり、今度は流れに乗って、北へ戻りはじめる。
+しばらく川を上ったところで、アッバースが帆を下ろした。船は向きを変えて、今度は流れに乗って北へ戻りはじめた。
 # speaker: narrator
 風の音が消えて、水が船の腹をなでる音だけが残った。
 # speaker: narrator
@@ -558,16 +569,16 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     ねえ。あなたの舟も、出して
     # speaker: narrator
     # item_show: eg_luxor_down_boat
-    船べりの板の上に、二艘を並べた。帆を上げた舟と、帆を下ろした舟。
+    船べりの板の上に、二艘の舟を並べた。帆を上げた舟と、帆を下ろした舟だ。
     # speaker: heroine
     # emotion: serious
     # voice: eg_cairo_date_confession_042
-    わたしのは、南へ行く舟。あなたのは、北へ帰る舟。……二つそろうと、行って、帰ってこられるんだって
+    わたしのは、南へ行く舟。あなたのは、北へ帰る舟。……二つそろうと、行って帰ってこられるんだって
 - else:
     # speaker: heroine
     # emotion: serious
     # voice: eg_cairo_date_confession_043
-    わたしのは、南へ行く舟。帰りの舟は、持ってないの。……でも、帰り道に、誰かがいてくれたらいいなって
+    わたしのは、南へ行く舟。帰りの舟は、持ってないの。……でも、帰り道に、誰かが一緒にいてくれたらいいなって
 }
 {
 - confession_result == "accepted":
@@ -592,34 +603,34 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     # speaker: heroine
     # emotion: shy_deep
     # voice: eg_cairo_date_confession_016
-    ……うん。知ってた、って言いたいけど。聞けて、よかった
+    ……うん。『知ってた』って言いたいけど。ちゃんと聞けて、よかった
     # speaker: heroine
     # emotion: smile
     # voice: eg_cairo_date_confession_017
-    怖かったの、本当だから
+    言うのが怖かったのは、本当だから
 * [黙って、舵の柄の上の彼女の手に、手を重ねる # option: reach_hand]
     # speaker: narrator
-    舵の柄の上で、手が重なった。彼女は手を引かずに、柄ごと、少しだけ握り返した。
+    舵の柄の上で、手が重なった。彼女は手を引かずに、柄といっしょに、少しだけ握り返してきた。
     # speaker: heroine
     # emotion: shy
     # voice: eg_cairo_date_confession_046
-    ……今、どっちが舵を持ってるのか、分からないね。分からなくていいか
+    ……今、どっちが舵を持ってるのか、分からないね。……分からなくても、いいか
 * [「帰りの舟は、僕が持つ」と言う # option: carry_return]
     # speaker: heroine
     # emotion: teasing
     # voice: eg_cairo_date_confession_047
-    また舟の話。……ずるい。わたしが、やめたのに
+    また舟の話。……ずるい。わたしは、たとえ話をやめたのに
     # speaker: heroine
     # emotion: shy_deep
     # voice: eg_cairo_date_confession_048
-    ……でも、うれしい。ちゃんと、帰ってきてね。わたしのところに
+    ……でも、うれしい。ちゃんと、わたしのところに帰ってきてね
 -
 # speaker: narrator
 アッバースは、何も聞いていないという顔で、ずっと岸のほうを見ていた。
 # speaker: eg_abbas
 ヤッラ
 # speaker: narrator
-帆に言ったのでも、風に言ったのでもない、いちばんやわらかい言い方だった。
+帆にでも風にでもなく、二人に向けたような、いちばんやわらかい言い方だった。
 -> END
 
 // 保留：言いかけて、まだ言葉にならない。逃げているのではなく、自分で決めてから言いたい。宿で一度眠った朝に書き置き、屋上で返事（eg_cairo_date_answer）。
@@ -631,7 +642,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # speaker: heroine
 # emotion: serious
 # voice: eg_cairo_date_confession_050
-でも、まだ、ちゃんとした言葉にならないの。言いたいことは、ここまで来てるのに
+でも、まだ、ちゃんとした言葉にならないの。言いたいことは、もう喉まで出かかってるのに
 # speaker: heroine
 # emotion: shy
 # voice: eg_cairo_date_confession_051
@@ -653,8 +664,8 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     うん。……そう言ってくれるから、ちゃんと決めたくなる
 -
 # speaker: narrator
-# photo: eg_album_c431 # photo_caption: 川上の南を、一度だけ
-船が岸の石段に寄った。彼女は舟を胸のバッグにしまい、降りる前に一度だけ、川上の南のほうを見た。
+# photo: eg_album_c431 # photo_caption: 降りる前に、一度だけ川上の南を見ていた
+船が岸の石段に着いた。彼女は舟を胸のバッグにしまって、降りる前に一度だけ、川上の南のほうを見た。
 -> END
 
 // 断り：恋かどうか分からないまま、好きとは言わない。言葉の重さを大事にする彼女の答え（バイブル 03）。主人公の返しは、どれも受け止める言葉。
@@ -666,7 +677,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # speaker: heroine
 # emotion: serious
 # voice: eg_cairo_date_confession_030
-あなたといる旅が好き。でも、恋人かどうかは、今のわたしには、まだ分からない
+あなたと旅をするのは好き。でも、恋人になりたいのかどうかは、今のわたしにはまだ分からない
 # speaker: heroine
 # voice: eg_cairo_date_confession_031
 分からないまま、好きって言いたくないの。その言葉は、軽くしたくないから
@@ -687,5 +698,5 @@ description: ナイルのファルーカで、船頭アッバースから、金�
     なにそれ。……でも、ちょっと元気出た。一艘でも、ちゃんと浮くもんね
 -
 # speaker: narrator
-船が岸の石段に寄った。アッバースは綱を杭に掛け、二人が降りるのを、手を差し出して待っていた。
+船が岸の石段に着いた。アッバースは綱を杭に掛けて、二人が降りるのを、手を差し出して待っていた。
 -> END

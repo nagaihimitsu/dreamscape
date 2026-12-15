@@ -19,17 +19,17 @@ INCLUDE modules.ink
 
 ::: shop eg_luxor_cloth_shop
 name: 市場の布屋
-description: ルクソールの市場の奥の、布の棚でできた細い店。主人は、値切られるのが何より好き。
-heroine_line: わたしの背より高い棚に、布がぎっしり。……奥から、誰かの大きなため息が聞こえる
+description: ルクソールの市場の奥にある、布の棚に囲まれた細い店。主人は、値切られるのが何より好き。
+heroine_line: わたしの背より高い棚に、布がぎっしり詰まってる。……奥から、誰かの大きなため息が聞こえるね
 outfits: eg_galabeya_white
 :::
 
 ::: outfit eg_galabeya_white
 costume: salwar_kameez_01
 name: 白い綿のガラベーヤ
-description: エジプトの国民服とされる、ゆったりした長い服。白い綿の一着で、首回りに同じ白い糸の細かな刺繍が入っている。
+description: エジプトの国民服といわれる、ゆったりした長い服。これは白い綿の一着で、首回りに、同じ白い糸で細かな刺繍が入っている。
 price: 900
-bought_line: 白は、汚したら目立つ。……だから、ちゃんと前を見て歩く。たぶん
+bought_line: 白は、汚したら目立つよね。……だから、ちゃんと前を見て歩くことにする。たぶんね
 :::
 
 // 初めて店に入ったときだけ。この後に、交渉の場面（eg_luxor_cloth_shop_haggle）が続く。
@@ -40,58 +40,74 @@ bought_line: 白は、汚したら目立つ。……だから、ちゃんと前�
 # person: eg_luxor_cloth_seller
 # background: eg_bg_luxor_cloth_shop
 # speaker: narrator
-市場の奥へ入ると、布屋は店というより、布の棚でできた細い通路だった。その奥から、深いため息が聞こえた。
+市場の奥の布屋は、店というより、布の棚にはさまれた細い通路のようだった。その奥から、深いため息が聞こえてきた。
 # speaker: eg_luxor_cloth_seller
-……三百？　三百だって？　それじゃ、うちの孫が、明日から裸で歩く
+……三百？　三百だって？　そんな値段じゃ、うちの孫は明日から裸で歩くことになる
 # speaker: narrator
-白いひげの主人が、胸に手を当てて天井を仰いでいた。向かいでは、黒い服の女の人が、腕を組んで動かない。
+白いひげの主人が、胸に手を当てて天井を仰いでいた。
 # speaker: narrator
-主人が、もう一度ため息をついた。今度は、さっきよりずっと小さい。女の人の口の端が、少し上がった。
+その向かいで、黒い服の女の人が腕を組んで立っている。一歩も引く気はないようだ。
+# speaker: narrator
+主人が、もう一度ため息をついた。今度のは、さっきよりずっと小さかった。
+# speaker: narrator
+それを聞いて、女の人の口の端が少し上がった。
 # speaker: eg_luxor_cloth_seller
 ……三百五十。孫には、わたしから謝っておく
 # speaker: narrator
-女の人は布を受け取ると、主人の肩をぽんとたたいて帰っていった。主人は、うれしそうに手をもんでいる。
+女の人は布を受け取ると、主人の肩をぽんとたたいて帰っていった。主人は、なぜかうれしそうに手をもんでいる。
 # speaker: heroine
 # reaction: heroine,surprised,question
-……けんか、してたんじゃないんですか？
+……今の、けんかしてたんじゃないんですか？
 # speaker: eg_luxor_cloth_seller
-けんか？　あれは隣の通りのウンム・アフマドだ。三十年、毎週ああやって、わたしから五十ポンドずつ取っていく
+けんか？　あれは隣の通りのウンム・アフマドだよ
 # speaker: eg_luxor_cloth_seller
-いい客だよ。値切りのうまい客は、布をちゃんと見てる
+三十年、毎週ああやって、わたしから五十ポンドずつ値切っていくんだ
+# speaker: eg_luxor_cloth_seller
+いい客さ。値切りのうまい客は、布をちゃんと見てるからね
 # speaker: heroine
 # emotion: teasing
-今の大きなため息、わざとですか
+さっきの大きなため息って、わざとですか？
 # speaker: eg_luxor_cloth_seller
-大きいのは、わざとだ。小さいのが、本物だ。……覚えておくといい。この店では役に立つ
+大きいほうはわざとだ。小さいほうが本物のため息だよ
+# speaker: eg_luxor_cloth_seller
+……覚えておくといい。この店で値切るときに役に立つ
 # speaker: narrator
-棚には、色のついたガラベーヤが並んでいた。エジプトの、ゆったりした長い服だ。
+棚には、色とりどりのガラベーヤが並んでいた。ガラベーヤは、エジプトの人が着る、ゆったりした長い服だ。
 # speaker: narrator
-刺繍の赤、深い青、黒。その端に、一着だけ白がある。
+赤い刺繍の入ったもの、深い青、黒。その端に、一着だけ白いガラベーヤがある。
 # speaker: heroine
-あの白いの、見てもいいですか
+あの白いガラベーヤ、見せてもらってもいいですか？
 # speaker: eg_luxor_cloth_seller
-いいよ。ただ、女の人は、たいてい色のを選ぶ
+いいよ。ただ、女の人はたいてい、色のついた服を選ぶけどね
 # speaker: narrator
-主人が広げた白い綿の首回りに、同じ白い糸で、細かな刺繍が入っていた。光に向けたときだけ、模様が浮かぶ。
+主人が白い綿のガラベーヤを広げると、首回りに、同じ白い糸で細かな刺繍が入っていた。
+# speaker: narrator
+光に向けたときだけ、模様が浮かんで見える。
 # speaker: heroine
 # emotion: happy
-白の上に、白で刺繍してある。……近くで見ないと、分からないね
+白い布に、白い糸で刺繍してある。……近くで見ないと、分からないね
 # speaker: eg_luxor_cloth_seller
-近くで見る客には、見える。……この国の綿も、そうやって見つかった
+近くで見る客には、ちゃんと見えるのさ。……この国の綿も、そうやって見つかったんだ
 # speaker: heroine
 # reaction: heroine,surprised,question
-綿が、見つかった？
+綿が見つかった、って？
 # speaker: eg_luxor_cloth_seller
-二百年ほど前、カイロの庭に、飾りとして植えてある木があった。誰も、ただの庭木だと思っていた
+二百年ほど前、カイロのある庭に、飾りとして植えてある綿の木があった
 # speaker: eg_luxor_cloth_seller
-ジュメルというフランス人が、その木の綿を、近くで見た。……毛が、長かった。長い毛は、細くて強い糸になる
+誰もが、ただの庭木だと思っていた
 # speaker: eg_luxor_cloth_seller
-それが、エジプトの綿の始まりだ。庭の飾りが、そのうち、国じゅうの畑になった
+ジュメルというフランス人が、その木の綿を近くで見てみた。……綿の毛が、長かったんだ
+# speaker: eg_luxor_cloth_seller
+長い毛からは、細くて強い糸ができる
+# speaker: eg_luxor_cloth_seller
+それが、エジプトの綿の始まりだ
+# speaker: eg_luxor_cloth_seller
+庭の飾りだった木が、そのうち国じゅうの畑に植えられるようになった
 # speaker: heroine
 # emotion: smile
-飾りだと思われてたのに。……近くで見た人が、一人いたんだ
+ただの飾りだと思われてたのに。……近くで見た人が、一人だけいたんだね
 # speaker: eg_luxor_cloth_seller
-続きは、値切りが済んでからだ。いい値切りには、いい話がつく
+話の続きは、値切りが済んでからだ。いい値切りには、いい話がおまけにつくものさ
 -> END
 
 // 交渉の場面。何度でも入れる（# repeat: always）。服を買うと、もう流れない（# when:）。
@@ -106,19 +122,19 @@ bought_line: 白は、汚したら目立つ。……だから、ちゃんと前�
 # background: eg_bg_luxor_cloth_shop
 { cond("seen eg_luxor_cloth_shop_haggle"):
     # speaker: eg_luxor_cloth_seller
-    戻ってきたね。白いのは、まだここだ。……さあ、続きをやろう
+    戻ってきたね。白いガラベーヤは、まだここにあるよ。……さあ、値切りの続きをやろう
 - else:
     # speaker: narrator
     主人は白いガラベーヤを台の上に置いて、両手をもみ合わせた。
 }
 # speaker: eg_luxor_cloth_seller
-九百。……さあ、どうぞ。そっちの番だ
+九百ポンドだ。……さあ、どうぞ。次はそっちが値段を言う番だ
 # speaker: heroine
 # emotion: teasing
-……すごく、うれしそう
+……すごく、うれしそうですね
 # speaker: eg_luxor_cloth_seller
 うれしいとも。値切りは、この店でいちばん楽しい時間だ
-* [九百、払います。 # option: pay_asking]
+* [九百ポンド、そのまま払います。 # option: pay_asking]
     # outfit: eg_galabeya_white
     # money: -900
     # speaker: eg_luxor_cloth_seller
@@ -126,37 +142,39 @@ bought_line: 白は、汚したら目立つ。……だから、ちゃんと前�
     # speaker: narrator
     主人は胸に手を当てて、天井を仰いだ。今度のため息は、さっきのどれよりも大きかった。
     # speaker: eg_luxor_cloth_seller
-    値切らないのか。……わたしの楽しみを、まるごと値切られた
+    値切らないのかい。……これじゃあ、わたしの楽しみのほうを、まるごと値切られたようなもんだ
     # speaker: heroine
     # reaction: heroine,teasing_big,sweat
-    そっちを値切ったことになるんだ……
+    楽しみのほうを値切ったことになっちゃうんだ……
     # speaker: eg_luxor_cloth_seller
-    いい。負けた。負けた客には、たたみ方を教える
+    まあいい、わたしの負けだ。負けた相手には、たたみ方を教えてやろう
     # speaker: narrator
     主人は袖を内側へ折り、すそを三つに折って、刺繍の首回りがいちばん上に来るようにたたんだ。
     # speaker: eg_luxor_cloth_seller
-    刺繍を内側にしまうと、しわになる。見せるために縫ったものは、見えるようにしまう
+    刺繍を内側にしてしまうと、しわになる。見せるために縫ったものは、見えるようにしまっておくんだ
     # speaker: heroine
     # emotion: smile
     見せるために縫ったものは、見えるように。……覚えておきます
-* [七百では？ # option: haggle]
+* [七百ポンドではどうですか？ # option: haggle]
     # outfit: eg_galabeya_white
     # money: -700
     # rel: spark +1
     # speaker: eg_luxor_cloth_seller
-    七百！　……いい数字だ。腹が立つ。八百五十
+    七百！　……いい数字を出すね。腹が立つ。八百五十だ
     # speaker: narrator
-    主人の目が、楽しそうに光った。{heroine_name}は白いのを胸に当てたまま、主人の肩を、横目でじっと見ている。
+    主人の目が、楽しそうに光った。
+    # speaker: narrator
+    {heroine_name}は白いガラベーヤを胸に当てたまま、横目で主人の肩をじっと見ている。
     # speaker: heroine
     # emotion: teasing
-    小さいため息、だよね。……わたしが目で合図するから、そこで言って
+    本物は、小さいほうのため息だったよね。……わたしが目で合図するから、そこで「七百」って言って
     -> eg_luxor_cloth_shop_haggle_play ->
     # speaker: eg_luxor_cloth_seller
-    七百。……いい値切りだった！　今日は、ウンム・アフマドの次にうまい
+    七百だ。……いい値切りだった！　今日の客の中で、ウンム・アフマドの次にうまかったよ
     # speaker: heroine
     # reaction: heroine,happy,sparkle
     二番！　……一番になるには、三十年かかりそう
-* [君が決めて。白いのがいい？ # option: ask_her]
+* [君が決めていいよ。白にする？ # option: ask_her]
     # outfit: eg_galabeya_white
     # money: -800
     # rel: trust +1
@@ -167,38 +185,42 @@ bought_line: 白は、汚したら目立つ。……だから、ちゃんと前�
     彼女は色のついた棚を一度見て、それから白い一着に目を戻した。
     # speaker: heroine
     # emotion: serious
-    白がいいです。色のじゃなくて、これが。……汚すのは、ちょっとこわいけど
+    白がいいです。色のついた服じゃなくて、この一着が。……汚すのは、ちょっとこわいけど
     # speaker: eg_luxor_cloth_seller
-    たいていの人は、迷ってから色にする。迷って白にした人は、八百でいい
+    たいていの人は、迷ったあげく色のついたほうにする。迷って白にした人には、八百でいいよ
     # speaker: heroine
     # emotion: happy
-    迷ったの、ばれてた
+    迷ったの、ばれてた……
     # speaker: eg_luxor_cloth_seller
-    値切りは、なしか。……まあいい。客が自分で決めた顔は、値切りの次に好きだ
+    値切りはなしか。……まあいい。客が自分で決めたときの顔は、値切りの次に好きなんだ
 * [少し考えさせてください。 # option: think_later]
     # later
     # speaker: eg_luxor_cloth_seller
-    白は逃げない。逃げるのは、値切りの機会だけだ。……また来な。話の続きも、取っておく
+    白いのは逃げないよ。逃げるのは、値切りの機会だけだ。……また来な。綿の話の続きも、取っておくから
     # speaker: heroine
     # emotion: smile
-    じゃあ、売れ残っててください。また来ます
+    じゃあ、それまで売れ残っててくださいね。また来ます
     -> END
 -
 # speaker: eg_luxor_cloth_seller
-さて、約束の続きだ
+さて、約束していた話の続きだ
 # speaker: eg_luxor_cloth_seller
-庭の木の綿は、よく売れた。それから四十年ほどして、アメリカで大きな戦争が起きた。アメリカの綿が、海を渡ってこなくなった
+庭の木から始まった綿は、よく売れた。それから四十年ほどして、アメリカで大きな戦争が起きたんだ
 # speaker: eg_luxor_cloth_seller
-世界じゅうの機屋が、エジプトの綿を欲しがった。わたしのひいじいさんは、畑を全部、綿にした
+それで、アメリカの綿が海を渡ってこなくなった
 # speaker: eg_luxor_cloth_seller
-ひいばあさんは、豆も植えろ、と怒った。……どっちが正しかったかは、うちでは今も言い合いだ
+世界じゅうの布を織る工場が、エジプトの綿を欲しがった
+# speaker: eg_luxor_cloth_seller
+わたしのひいじいさんは、畑を全部、綿の畑にした
+# speaker: eg_luxor_cloth_seller
+ひいばあさんは、豆も植えろと怒った。……どっちが正しかったかは、うちでは今でも言い合いになる
 # speaker: heroine
 # reaction: heroine,teasing_big,music
-ひいおじいさんの代から、ずっとですか
+ひいおじいさんの代から、ずっと言い合ってるんですか？
 # speaker: eg_luxor_cloth_seller
-値切りと同じだ。終わらないほうが、楽しい
+値切りと同じさ。終わらないほうが楽しい
 # speaker: narrator
-白いガラベーヤを受け取ると、思っていたより、少しだけ重かった。
+白いガラベーヤを受け取ると、思っていたより少しだけ重かった。
 -> END
 
 // ───── 白いガラベーヤの値切り（ミニゲーム「白いガラベーヤの値段」。# minigame: galabeya_haggle）。
@@ -208,38 +230,40 @@ bought_line: 白は、汚したら目立つ。……だから、ちゃんと前�
 === eg_luxor_cloth_shop_haggle_play ===
 # speaker: narrator
 # minigame: galabeya_haggle auto clean_deal
-主人は布の端をつまんだまま、天井の反物を見上げた。数字は、まだ下がらない。
-* [値切り：目配せの後のため息に合わせて、七百まで下がった # option: clean_deal]
+主人は布の端をつまんだまま、天井近くまで積まれた反物を見上げた。値段は、まだ下がらない。
+* [値切り：彼女の目配せの後、小さいため息に合わせて言うと、七百まで下がった # option: clean_deal]
     # speaker: narrator
-    彼女の目配せの、すぐ後だった。主人が小さく息を吐いたところへ「七百」を重ねる。
+    {heroine_name}が目で合図した、すぐ後だった。主人が小さく息を吐いたところへ、すかさず「七百」と言った。
     # speaker: narrator
-    数字は音もなく、八百、七百五十と下がっていった。
+    値段は、八百、七百五十と、すんなり下がっていった。
     # speaker: eg_luxor_cloth_seller
-    ……見抜かれた。小さいほうを
+    ……見抜かれたか。小さいほうのため息を
     # speaker: heroine
     # emotion: teasing
-    ね。小さいため息の前に、肩が下がるの。……見てて分かった
-* [値切り：何度か空振りして、粘って七百まで下げた # option: ground_deal]
+    ね。小さいため息の前には、肩が下がるの。……ずっと見てたら分かったんだ
+* [値切り：何度かうまくいかなかったが、粘って七百まで下げた # option: ground_deal]
     # speaker: narrator
-    何度か、空振りした。大きなため息に乗りかけるたびに、主人が、うれしそうに首を振る。
+    何度か、うまくいかなかった。
     # speaker: narrator
-    それでも粘るうちに、数字は八百、七百五十と下がった。
+    わざとついた大きなため息につられて値段を言いかけるたびに、主人はうれしそうに首を振る。
+    # speaker: narrator
+    それでも粘るうちに、値段は八百、七百五十と下がった。
     # speaker: eg_luxor_cloth_seller
-    大きいほうに、三回も釣られる客は久しぶりだ。……楽しかった
+    大きいほうのため息に三回も釣られる客は、久しぶりだよ。……楽しかった
     # speaker: heroine
     # emotion: smile
-    楽しまれてた……
-* [値切り：主人が話を聞かなくなり、彼女が代わった # option: she_closed]
+    わたしたち、楽しまれてたんだ……
+* [値切り：主人が聞こえないふりをしたので、彼女が代わりに値切った # option: she_closed]
     # speaker: narrator
-    主人は、こちらの「七百」に、わざと耳をふさいでみせた。
+    こちらが「七百」と言うと、主人はわざと耳をふさいでみせた。
     # speaker: narrator
-    彼女は白いのを抱えたまま、一歩前へ出て、にこっと笑った。
+    {heroine_name}は白いガラベーヤを抱えたまま一歩前へ出て、にこっと笑った。
     # speaker: heroine
     # emotion: smile
-    七百で、お願いします。……白、大事に着ますから
+    七百で、お願いします。……このガラベーヤ、大事に着ますから
     # speaker: eg_luxor_cloth_seller
-    ……その顔で言われると、値切りにならん。ずるい客だ
+    ……そんな顔で言われたら、値切り合いにならん。ずるい客だ
     # speaker: narrator
-    主人は笑いながら、紙を取った。数字を、七百まで下げながら。
+    主人は笑いながら紙を取って、書いてあった値段を七百に書き直した。
 -
 ->->
