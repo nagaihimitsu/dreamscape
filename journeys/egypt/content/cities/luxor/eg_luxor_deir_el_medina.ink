@@ -382,6 +382,8 @@ wrong: 答えは、舟の部品に、名前を言い当てること。死者の�
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
 {heroine_name}は、紙の詩と、壺の恋の歌とを、声に出して比べた。
+# speaker: narrator
+壺の歌では、恋人どうしが、たがいを「妹」「兄」と呼ぶ。
 # speaker: heroine
 「妹の愛は、向こう岸にある。川が、ふたりのからだのあいだにある。増水の水は強く、浅瀬にはワニが待つ」
 # speaker: heroine

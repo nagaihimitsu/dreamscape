@@ -98,7 +98,9 @@ description: 大きな中央のドームは、重さを支える石が傷んだ�
 -> eg_cairo_citadel_guide ->
 # background: eg_bg_cairo_citadel
 # speaker: narrator
-時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。左の手首の腕時計と、足場の中の文字盤を、かわるがわる見比べている。
+時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝に、パンの包み紙を広げている。
+# speaker: narrator
+左の手首の腕時計と、足場の中の文字盤を、かわるがわる見比べていた。
 { cond("city luxor"):
     # speaker: narrator
     ベンチの端に、杖が一本、立てかけてある。右の足首には、まだ白い布が巻いてあった。
@@ -171,7 +173,9 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 # emotion: surprised
 二本で、一対……
 # speaker: narrator
-{heroine_name}が、バッグの上から舟に触れた。上りの舟と、下りの舟。二つで一組。
+{heroine_name}が、バッグの上から舟に触れた。
+# speaker: narrator
+ハーゼムの祖父が彫った十二艘の舟も、そうだった。上りの舟と、下りの舟。二つで一組。
 {
 - cond("done eg_cairo_finale_battle"):
     # speaker: heroine
@@ -193,6 +197,10 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
         # speaker: eg_rashid
         なぞは、スフィンクスの前で、と言った。約束は、場所ごと守る。……舟の話なら、少しだけだ
     }
+    # speaker: narrator
+    ナビーラの手紙で、にじまずに読めた三つの言葉。「金は」「舟の腹」「十二」。
+    # speaker: narrator
+    その十二艘のうち、四艘を、ラシードはもう買い集めている。
     # speaker: heroine
     四艘は……振ってみましたか
     # speaker: eg_rashid

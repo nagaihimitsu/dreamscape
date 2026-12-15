@@ -78,7 +78,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: eg_hanan
 ただ、知らないのが嫌なの。……わたしがつけたら、三歩で気づかれる。四十年、わたしの足音を聞いてきた人だから
 # speaker: narrator
-彼女はこちらを見た。目が、もう半分くらい、引き受けている。
+{heroine_name}が、こちらを見た。目が、もう半分くらい、引き受けている。
 # speaker: heroine
 # emotion: teasing
 ……やります。やらせてください。ね？
@@ -91,7 +91,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: narrator
 老人は、人の流れに乗って、南へ歩きだした。
 # speaker: narrator
-十歩ほどあけて、後をつけた。彼女は前を向いたまま、口の端だけで笑っている。
+十歩ほどあけて、二人で後をつけた。{heroine_name}は前を向いたまま、口の端だけで笑っている。
 # speaker: heroine
 # emotion: teasing
 包みの中身、何だろう。……平たいね。お皿くらいの大きさ

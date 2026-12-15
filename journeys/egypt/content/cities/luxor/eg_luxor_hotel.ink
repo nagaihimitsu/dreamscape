@@ -111,7 +111,9 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 この川は、南から北へ流れてる。南へは、北から吹く風で上る。北へは、帆を畳んで、流れに乗って下る
 # speaker: eg_captain_mahmoud
-船頭は、朝は風で上って、夕方は流れで帰ってくる。帰ってこない日がないように、屋根に、帰る舟を飾っておく
+行きは風に頼め。帰りは川に頼め。……船頭は、そう教わる
+# speaker: eg_captain_mahmoud
+朝は風で上って、夕方は流れで帰ってくる。帰ってこない日がないように、屋根に、帰る舟を飾っておく
 # speaker: heroine
 # emotion: teasing
 どうして、二艘なんですか？

@@ -782,7 +782,22 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: narrator
 ラシードが、口ひげに手をやって、咳ばらいを一つした。
 # speaker: eg_rashid
-ナビーラの、なぞなぞだ。四十年、あれは毎年一つ、わたしに問題を出した。わたしは、毎年、外した
+ナビーラの、なぞなぞだ
+{ cond("done eg_cairo_main_great_sphinx_battle"):
+    # speaker: heroine
+    # reaction: heroine,surprised,question
+    スフィンクスの前の、パンのなぞなぞとは、別の？
+    # speaker: eg_rashid
+    別だ。あれは、四十年かけて、半分だった一つだ
+- else:
+    # speaker: heroine
+    # reaction: heroine,surprised,question
+    手紙の、最後の行の……？
+    # speaker: eg_rashid
+    あれは、スフィンクスの前で問うと言ったろう。これは、別だ
+}
+# speaker: eg_rashid
+四十年、あれは毎年一つ、新しい問題を出した。わたしは、毎年、外した
 # speaker: eg_hazem
 ばあちゃんは数えてた。ラシードさんの、四十敗
 # speaker: eg_rashid

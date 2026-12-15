@@ -564,7 +564,7 @@ wrong: 17章は、メジェドを「目で射るが、その姿は見えない�
 # exhibit: eg_exhibit_cairo_museum_khufu # exhibit_focus: 0.635 0.69 0.06 0.155
 ……同じ字で、書いてございます
 # speaker: eg_farida
-四十年。毎日、団体さまの前で「メジェドゥ」と申してまいりました。……一度も、二階へ上がらずに
+四十年。毎日、団体さまの前で「メジェドゥ」と申してまいりました。……一度も、29番まで足をのばさずに
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 じゃあ、大ピラミッドの王さまと、足だけの神さまが、同じ名前！

@@ -674,7 +674,11 @@ wrong: 手がかりは、オシリスがネフティスのもとに置いてい�
 # speaker: narrator
 # photo: eg_album_c088 # photo_caption: 舟のおなかの縫い目
 舟の腹の真ん中を、舳先から艫まで、細い線が一本走っている。目をこらすと、それは線ではなかった。髪の毛ほどの縄が、小さな縫い目を並べていた。
+# speaker: narrator
+ハーゼムの祖母の手紙に、にじまずに残っていた字。「金は」「舟の腹」。
 { cond("done eg_luxor_special_b_train"):
+    # speaker: narrator
+    北行きのホームで見た、工房の注文帳の一行。「2011年。上り1、船体の修理。縫い直し。弟子」
     # speaker: heroine
     # emotion: serious
     # voice: eg_cairo_gem_hull_012

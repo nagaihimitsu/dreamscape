@@ -461,6 +461,8 @@ wrong: 王は、石のまわりを走りました。曲がった石はセド祭�
     # speaker: heroine
     # emotion: serious
     誰かの手書きを、続きから読ませてもらうの、この旅で、二度目かも
+    # speaker: narrator
+    一度目は、お茶でにじんだ、ハーゼムのおばあさんの手紙だ。
 }
 
 // ───── セルダブ。
@@ -930,6 +932,8 @@ wrong: 「ジェセル」は、千年以上あとの新王国の時代に、こ�
     # speaker: heroine
     # voice: eg_cairo_saqqara_serdab_004
     そういえば、サイードさん。毎朝、帰る前に、一度だけ振り返るの。……誰を見てるんだろう
+    # speaker: narrator
+    ギザのふもとから、毎朝、宿にパンを届けに来る人だ。
 }
 # speaker: narrator
 # photo: eg_album_c126 # photo_caption: 舳先の目は、前を向いてるだけ

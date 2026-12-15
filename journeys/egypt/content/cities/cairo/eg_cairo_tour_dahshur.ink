@@ -175,11 +175,11 @@ INCLUDE modules.ink
 }
 # speaker: narrator
 {heroine_name}は、胸のバッグから、白い帆の舟を出した。手のひらの上で、帆を窓の方へ向ける。
+# speaker: eg_tarek
+北の風を帆に受けて、南へ上る。帆を下ろして、流れで北へ下る。……ナイルの舟は、ずっとそうです
 # speaker: heroine
 # emotion: smile
-この舟、上りの舟なんです。帆を上げて、南へ行く方
-# speaker: eg_tarek
-北の風で、南へ上る。帆を下ろして、流れで北へ下る。……ナイルの舟は、ずっとそうです
+この舟も、上りの舟。帆を上げて、南へ行く方
 # speaker: heroine
 じゃあ、今日のこの車も、上りの舟だね
 # speaker: narrator
