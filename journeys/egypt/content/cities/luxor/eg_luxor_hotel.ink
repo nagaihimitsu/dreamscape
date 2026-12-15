@@ -20,7 +20,9 @@ INCLUDE modules.ink
 # person: eg_captain_mahmoud
 # background: eg_bg_luxor_station
 # speaker: narrator
-ルクソール駅を出ると、東の空の低い所から、乾いた光がまっすぐ顔に当たった。一晩じゅう揺れていた足もとが、まだ少し揺れている。
+ルクソール駅を出ると、東の空の低い所から、乾いた光がまっすぐ顔に当たった。
+# speaker: narrator
+一晩じゅう揺れていた足もとが、まだ少し揺れている。
 # speaker: heroine
 # emotion: smile
 ……出てきた。生まれたての顔
@@ -45,7 +47,9 @@ INCLUDE modules.ink
 宿、川沿いなんだって。歩いて行ってみない？　川、見たいの
 # background: eg_bg_luxor_hotel
 # speaker: narrator
-川沿いの道に出ると、ナイルは、カイロで見たのより広く、静かだった。向こう岸の、草木のない茶色の山並みが、朝日を受けて赤く光っている。
+川沿いの道に出ると、ナイルは、カイロで見たのより広く、静かだった。
+# speaker: narrator
+向こう岸の、草木のない茶色の山並みが、朝日を受けて赤く光っている。
 # speaker: narrator
 岸には、帆を畳んだファルーカが何艘もつないであった。そのうちの一艘から、声が飛んできた。
 # speaker: eg_captain_mahmoud
@@ -97,7 +101,9 @@ INCLUDE modules.ink
 # speaker: narrator
 言い返そうとした{heroine_name}の目が、ふっと、船の上で止まった。
 # speaker: narrator
-船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
+船尾の日よけの屋根の縁に、手のひらほどの木の舟が二艘、並べて結びつけてあった。
+# speaker: narrator
+どちらも帆を畳み、小さな櫂を下ろしている。舳先に、目が描いてある。
 # speaker: heroine
 # emotion: surprised
 ……帆を下ろした舟。二艘
@@ -160,8 +166,11 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 夕方は、たいてい、町の真ん中の神殿の前の岸にいる。この町を少し歩いてから、来な
 # speaker: eg_captain_mahmoud
-こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓の岸だ。日が沈むほうだからな。谷へ行くなら、渡し船で西へ
+こっちの岸は、生きてる人の岸。神殿と、町と、駅
+# speaker: eg_captain_mahmoud
+向こうの岸は、王さまたちの墓の岸だ。日が沈むほうだからな。谷へ行くなら、渡し船で西へ
 # speaker: narrator
+# leave: eg_captain_mahmoud
 宿は、通りの角だった。振り返ると、船長はもう、次の客に同じ挨拶をしていた。子ども料金の話をしているかは、聞こえなかった。
 # speaker: heroine
 # emotion: smile
@@ -214,7 +223,7 @@ INCLUDE modules.ink
 -> END
 
 // 【宿・起きた後】ルクソールの宿で初めて眠った翌朝（一度だけ）。2026-12-14 に一から書き直した（声・写真の札は付けていない）。
-// 屋上の朝食。籠のパンは、上エジプトのエイシ・シャムシ（太陽のパン）。名は、生地を日に当ててふくらませることから、と言われる。
+// 屋上の朝食。籠のパンは、上エジプトのアエーシ・シャムシ（太陽のパン）。名は、生地を日に当ててふくらませることから、と言われる。
 // 針で入れる切れ目の入れ方で、丸にも三角にもなり、墓の壁に描かれた供え物のパンに似ている（出典は scenes/catalog.json）。夜行の夜の舟の話（生まれ直す太陽）を受ける。
 // カイロの宿でサイードのパン（eg_cairo_bread_1）を見ていれば、焼き印がないことに気づく（印は、宿に届くあのパン屋のパンだけ。すり替えの種明かしの手がかりの一つ）。
 // 西の岸が墓の岸なのは、日の沈む方だから。王家の谷の後なら、谷の上の峰を探す（宿から峰が見えるかは確かめていないので、見つけたとは言わせない）。
@@ -234,7 +243,7 @@ INCLUDE modules.ink
 {heroine_name}は携帯を出して、しばらく画面を指でたどった。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-「エイシ・シャムシ」。……太陽のパン、だって。上エジプトのパン
+「アエーシ・シャムシ」。……太陽のパン、だって。上エジプトのパン
 # speaker: heroine
 生地を、お日さまに当てて、ふくらませるから。……そう言われてるんだって
 # speaker: heroine
@@ -299,9 +308,15 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: serious
 フルン。……窯
-# speaker: heroine
-# emotion: teasing
-何を焼く窯なんだろう。お皿？　れんが？　……パン、だったりして。太陽のパンみたいに
+{ cond("seen eg_luxor_hotel_first_morning"):
+    # speaker: heroine
+    # emotion: teasing
+    何を焼く窯なんだろう。お皿？　れんが？　……パン、だったりして。太陽のパンみたいに
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    何を焼く窯なんだろう。お皿？　れんが？　……パン、だったりして
+}
 # speaker: heroine
 # emotion: smile
 分からないのって、ちょっと楽しいね。なぞなぞの答えを、まだ誰も知らない時間
@@ -325,7 +340,9 @@ INCLUDE modules.ink
 # speaker: narrator
 階段を駆け上がってきたハーゼムが、屋上じゅうに聞こえる声で言った。
 # speaker: eg_hazem
-金は、窯にあるんだ。ばあちゃんは、どこかの窯に金を隠した。それが見つかれば、今月の末の約束にも間に合う。……で、どこの窯？
+金は、窯にあるんだ。ばあちゃんは、どこかの窯に金を隠した
+# speaker: eg_hazem
+それが見つかれば、今月の末の、借金を返す約束にも間に合う。……で、どこの窯？
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 それを、今、楽しく考えてたところなんです
@@ -337,10 +354,12 @@ INCLUDE modules.ink
 # emotion: worried
 ……大丈夫なのかな
 # speaker: eg_rashid
+# leave: eg_rashid
 くじいたのではない！
 # speaker: narrator
 中庭のほうから、よく通る声が上がってきた。
 # speaker: eg_rashid
+# leave: eg_rashid
 足が、タクシー代の値切りに抗議しておるだけだ。……一晩たてば、話はつく
 # speaker: eg_hazem
 ……聞こえてた
@@ -348,14 +367,16 @@ INCLUDE modules.ink
 # reaction: heroine,teasing_big,music
 足と、交渉中なんだ
 # speaker: eg_rashid
+# leave: eg_rashid
 それから、ハーゼム。窯の話は、宿じゅうに聞こえている。金の話を大声でする者に、金は寄ってこない
 # speaker: eg_hazem
 ……ぼくは、もう寝る。窯の夢を見る。小さい声で
 # speaker: narrator
+# leave: eg_hazem
 ハーゼムが階段を下りていくと、屋上には、川の風の音だけが残った。
 # speaker: heroine
 # emotion: smile
-四十年なぞなぞを出し続けたおばあさんと、四十年外し続けたおじいさん。……ちょっと、うらやましい
+四十年なぞなぞを出し続けたナビーラさんと、四十年外し続けたラシードさん。……ちょっと、うらやましい
 # speaker: heroine
 # emotion: teasing
 答えを言い合える相手が、ずっといるって

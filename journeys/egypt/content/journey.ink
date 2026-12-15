@@ -59,7 +59,7 @@ image: eg_img_luxor_temple
 ::: term eg_term_serdab
 name: セルダブ
 category: building
-line: 王の像を納めた石の小部屋。王の魂は像に宿り、壁の穴から儀式を見たとされる。
+line: 王の像を納めた、閉じた石の小部屋。名は、アラビア語で「地下室」。
 image: eg_img_cairo_saqqara
 photo_note: 画像はジェセル王の階段ピラミッド。セルダブはその北の面にある
 :::
@@ -136,7 +136,7 @@ name: アケト
 category: design
 line: 地平線を表すヒエログリフ。山と山のあいだに、太陽が一つ。
 image: eg_img_cairo_giza_pyramids
-photo_note: 画像はギザのピラミッド。大ピラミッドの元の名は「アケト・クフ」
+photo_note: 画像はギザのピラミッド
 :::
 
 ::: term eg_term_cartouche
@@ -283,7 +283,7 @@ name: ヘロドトス
 category: person
 line: 古代ギリシアの歴史家。前5世紀にエジプトを旅して、『歴史』を書いた。
 image: eg_img_cairo_serapeum_apis_bronze
-photo_note: 画像は、彼が印を書き残した聖なる牛アピスの小像（メトロポリタン美術館）
+photo_note: 画像は、聖なる牛アピスの小像（メトロポリタン美術館）
 :::
 
 ::: term eg_term_cambyses
@@ -292,7 +292,7 @@ reading: かんびゅせすにせい
 category: person
 line: ペルシアの王。前525年にエジプトを攻め取り、エジプトの王にもなった。
 image: eg_img_cairo_serapeum_mariette_plate
-photo_note: 画像は、彼が棺を贈った聖なる牛アピスの墓の部屋（1856年の本の挿し絵）
+photo_note: 画像は、聖なる牛アピスの墓の部屋（1856年の本の挿し絵）
 mentions: カンビュセス2世
 mentions: カンビュセス
 :::

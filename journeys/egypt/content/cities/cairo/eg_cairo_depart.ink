@@ -214,6 +214,10 @@ INCLUDE modules.ink
 帆を張った舟の字は、「川を上る」。南へ行く。帆のない舟の字は、「川を下る」。北へ行く
 # speaker: eg_hazem
 ナイルは北へ流れて、風は北から吹く。南へは風で、北へは流れで。……字が、そのまま舟の乗り方なんだ
+# speaker: narrator
+昔の墓の壁にある、絵で書く字だという。
+# speaker: narrator
+描き終えると、ハーゼムは切符を彼女の手に戻した。
 # speaker: heroine
 # emotion: surprised
 じゃあ、今夜のわたしたちは、帆を張った舟の字だ。南へ行くから
@@ -230,6 +234,8 @@ INCLUDE modules.ink
 ばあちゃんは、その十二艘を四十年、工房に飾ってた。一艘も売らなかった
 # speaker: eg_hazem
 ……先月、ぼくが売った。十二艘とも。借金があって
+# speaker: narrator
+ハーン・ハリーリの露店で、アドリーが言っていた。「その工房の舟は、これで十二艘とも売れた」
 # speaker: heroine
 # emotion: surprised
 アドリーさんのお店に……？
@@ -250,12 +256,14 @@ INCLUDE modules.ink
 白い口ひげの老人だった。仕立てのいい背広に、白く埃をかぶった靴。額に、汗が光っている。
 # speaker: eg_rashid
 # unnamed
-宿から、歩いてきた。タクシーは、四十ポンドと言った。距離からすれば、三十が正しい値段だ
+宿で、南行きの夜行だと聞いて、歩いてきた。タクシーは、四十ポンドと言った。距離からすれば、三十が正しい値段だ
 # speaker: eg_hazem
 ラシードさん……
 # speaker: eg_rashid
 # cutin: name
 ラシードだ。手仕事の模型を集めている。ナビーラの工房の客を、四十年やった
+# speaker: eg_hazem
+……ばあちゃんの名前だ
 # speaker: eg_rashid
 四十年、あの人は、わたしに一ポンドも引かなかった。わたしも、一ポンドも足さなかった
 # speaker: eg_rashid
@@ -494,7 +502,9 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 # emotion: surprised
 王さまの、足もとで？
 # speaker: eg_mustafa
-ええ。広場には、石の大きな王が立っていた。南へ行く寝台は、毎晩、あの駅から出た。発つ前の窓に夕刊を投げこむのが、わたくしの商売で
+ええ。広場には、石の大きな王が立っていた。南へ行く寝台は、毎晩、あの駅から出た
+# speaker: eg_mustafa
+発つ前の窓に夕刊を投げこむのが、わたくしの商売で
 # speaker: eg_mustafa
 ところが、王が先に、広場からいなくなった。それから夜行も、この新しい……建物から出るようになった
 # speaker: eg_mustafa
@@ -544,7 +554,9 @@ wrong: 広場は、首相の名ではなく王の名をもらい、「ラムセ�
 # speaker: narrator
 ムスタファは指を折って数え、その指を、ゆっくり握った。
 # speaker: eg_mustafa
-わたくしより、ほんの少し先に来ただけの王だ。……それでも、五十年あまり、あの広場の王だった。だから、見出しは、ここからです
+わたくしより、ほんの少し先に来ただけの王だ
+# speaker: eg_mustafa
+……それでも、五十年あまり、あの広場の王だった。だから、見出しは、ここからです
 -> eg_cairo_special_b_ramses_station_claim ->
 # speaker: heroine
 # emotion: teasing
@@ -619,7 +631,7 @@ wrong: 像を傷めていたのは、噴水の水でも放送の声でもなく�
 # speaker: eg_mustafa
 看板に、そこまでする人は、おりませんな。……今夜の見出しは、取り消しだ
 # speaker: eg_mustafa
-それから、もう一つ。鉄の門、と言いましたな。あの名前は、ほかにも残っておりますよ。……お分かりかな
+それから、もう一つ。鉄の門、と言いましたな。あの名前で呼ばれていたのは、何だったか。……お分かりかな
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 え、ええと……
@@ -701,7 +713,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 売り声が、構内の放送より大きかった。ホームじゅうの人が、いっせいにこちらを振り向いた。
 # speaker: heroine
 # reaction: heroine,teasing_big,music
-……結局、自分の見出しにしちゃった
+……最後の一言は、結局、自分の見出しにしちゃった
 # speaker: eg_mustafa
 見出しは、売り声が決める。わたくしの五十年の、いちばんの決まりです
 # speaker: narrator
@@ -834,7 +846,9 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: eg_rashid
 今年のは、まだ答えていない。答えを聞いて、笑う者が、もういないからな
 # speaker: eg_rashid
-「毎晩、門をくぐりながら、十二の時を渡る旅人がいる。一つの時を渡るあいだに、人の一生が、一つ過ぎる。それなのに、朝には、生まれたての顔で出てくる。誰だ」
+「毎晩、門をくぐりながら、十二の時を渡る旅人がいる。一つの時を渡るあいだに、人の一生が、一つ過ぎる」
+# speaker: eg_rashid
+「それなのに、朝には、生まれたての顔で出てくる。誰だ」
 # speaker: heroine
 # reaction: heroine,surprised,question
 ……一晩で、人の一生が、十二回？
@@ -873,7 +887,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
     # speaker: narrator
     ホームの二人も、新聞の束を抱えた背中も、すぐに灯りの向こうで小さくなった。
     # speaker: narrator
-    {heroine_name}は、膝の上で夕刊を開いた。アラビア語の見出しが、右から左へ並んでいる。一字も読めない。写真は、どこかの大臣の握手だった。
+    {heroine_name}は、膝の上で夕刊を開いた。写真は、どこかの大臣の握手だった。
     # speaker: heroine
     # reaction: heroine,teasing,music
     王さまの記事、載ってない。……そうだった。見出しは、ムスタファさんの声のほうにしかないんだ
@@ -954,7 +968,10 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 ……あった。ねえ、見て。「門の書」
 # speaker: heroine
 # emotion: serious
-王さまのお墓の壁に描かれた、夜の地図なんだって。夜は、十二の時に分かれてて、時と時の境目に、一つずつ、見張りつきの大きな門がある
+王さまのお墓の壁に描かれた、夜の地図なんだって
+# speaker: heroine
+# emotion: serious
+夜は、十二の時に分かれてて、時と時の境目に、一つずつ、見張りつきの大きな門がある
 # speaker: heroine
 # reaction: heroine,teasing,music
 答えは、まだ言わないね。……先に、あなたの答えを聞きたい
@@ -1097,7 +1114,9 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 # speaker: heroine
 この本ね、もう一つ、夜の地図が載ってるの。「アムドゥアト」。冥界にあるものの書
 # speaker: heroine
-夜の七つ目の時、真夜中ごろに、大蛇のアポピスが出るんだって。太陽の舟を止めたい蛇。冥界のナイルの水を、音を立てて吸いこんで、川に砂州を作って、舟を乗り上げさせようとする
+夜の七つ目の時、真夜中ごろに、大蛇のアポピスが出るんだって。太陽の舟を止めたい蛇
+# speaker: heroine
+冥界のナイルの水を、音を立てて吸いこんで、川に砂州を作って、舟を乗り上げさせようとする
 # speaker: heroine
 # reaction: heroine,teasing,question
 ……今、うちの列車、砂州に乗り上げてない？
@@ -1153,7 +1172,10 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 -
 # speaker: heroine
 # emotion: serious
-それでね。アポピスを止めるのは、セト。死者の書だと、セトが槍で、大蛇の体を突き刺して、飲みこんだ水を、全部吐き出させるの。それで、舟は、また進める
+それでね。アポピスを止めるのは、セト
+# speaker: heroine
+# emotion: serious
+死者の書だと、セトが槍で、大蛇の体を突き刺して、飲みこんだ水を、全部吐き出させるの。それで、舟は、また進める
 # speaker: narrator
 その時、がくん、と床が揺れた。列車が、ゆっくり動きだした。
 # speaker: heroine
@@ -1188,7 +1210,10 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 ……ねえ。この本にね、冥界の人たちが太陽の舟を迎える歓声のことも書いてあるの
 # speaker: heroine
 # emotion: teasing
-人間の耳には、蜂の羽音とか、金物をたたく音とか、雄猫の叫び声とか、牛の声に聞こえるんだって。神さまにだけ、ちゃんと言葉に聞こえる
+人間の耳には、蜂の羽音とか、金物をたたく音とか、雄猫の叫び声とか、牛の声に聞こえるんだって
+# speaker: heroine
+# emotion: teasing
+神さまにだけ、ちゃんと言葉に聞こえる
 # speaker: heroine
 # emotion: smile
 金物と、牛。……もう、二つそろってる。この列車、今、すごく歓迎されてるよ
@@ -1238,7 +1263,10 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 彼女は上の段に上がって、顔だけ出した。
 # speaker: heroine
 # emotion: teasing
-最後の、十二番目の時ではね、太陽の舟が、大きな蛇のしっぽから入って、口から出てくるの。入るときは、よぼよぼのお年寄り。出てくるときは、小さな子ども
+最後の、十二番目の時ではね、太陽の舟が、大きな蛇のしっぽから入って、口から出てくるの
+# speaker: heroine
+# emotion: teasing
+入るときは、よぼよぼのお年寄り。出てくるときは、小さな子ども
 # speaker: heroine
 # emotion: teasing_big
 だから朝、ルクソールに着いたら、わたしたち、子どもになってるかも。……切符、子ども料金にしてもらえるかな
@@ -1262,7 +1290,10 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 二つの個室は、壁一枚で隣り合っていた。自分の個室へ戻ろうとすると、彼女が扉の前で立ち止まった。
 # speaker: heroine
 # emotion: teasing
-最後の、十二番目の時ではね、太陽の舟が、大きな蛇のしっぽから入って、口から出てくるの。入るときは、よぼよぼのお年寄り。出てくるときは、小さな子ども
+最後の、十二番目の時ではね、太陽の舟が、大きな蛇のしっぽから入って、口から出てくるの
+# speaker: heroine
+# emotion: teasing
+入るときは、よぼよぼのお年寄り。出てくるときは、小さな子ども
 # speaker: heroine
 # emotion: teasing_big
 朝、扉を開けて、知らない子どもが立ってたら、それ、わたしだから。……ちゃんと見つけてね
@@ -1309,7 +1340,10 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 = seat_night
 # speaker: heroine
 # emotion: teasing
-最後の、十二番目の時ではね、太陽の舟が、大きな蛇のしっぽから入って、口から出てくるの。入るときは、よぼよぼのお年寄り。出てくるときは、小さな子ども
+最後の、十二番目の時ではね、太陽の舟が、大きな蛇のしっぽから入って、口から出てくるの
+# speaker: heroine
+# emotion: teasing
+入るときは、よぼよぼのお年寄り。出てくるときは、小さな子ども
 # speaker: heroine
 # emotion: teasing_big
 朝、ルクソールに着いたら、わたしたち、子どもになってるかも。……この座席、子ども料金にならないかな
@@ -1502,13 +1536,21 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 北行きの夜行を降りて、まだ眠っている大通りを抜け、宿の扉を押した。
 # speaker: narrator
 ロビーの扇風機が、出かけた朝と同じ速さで回っていた。帳場の後ろの棚には、白い帆の舟。
+# speaker: narrator
+舳先に、{heroine_name}の舟と同じ目が描いてある。
 # speaker: eg_cairo_hotel_manager
 お帰りなさいませ。お部屋は、そのままにしてございます
 # speaker: eg_cairo_hotel_manager
 お留守のあいだ、ロビーは、たいへん静かでございました
-# speaker: heroine
-# emotion: teasing
-よかったですね。競りも、柱の陰の人も、なしで
+{ cond("seen eg_cairo_hotel_first_night"):
+    # speaker: heroine
+    # emotion: teasing
+    よかったですね。競りも、柱の陰の人も、なしで
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    よかったですね。静かな夜が、いちばんですもんね
+}
 # speaker: eg_cairo_hotel_manager
 はい。……静かすぎて、少し、さびしゅうございました
 # speaker: heroine
@@ -1623,7 +1665,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 # reaction: heroine,surprised,question
 どうかしました？
 # speaker: eg_cairo_hotel_manager
-あの方は、毎朝、来たときに一度しか鳴らしません。……二度目は、初めてでございます
+あの方は、毎朝、一度しか鳴らしません。……二度目は、初めてでございます
 # speaker: heroine
 二度目は、どういう意味なんですか
 # speaker: eg_cairo_hotel_manager

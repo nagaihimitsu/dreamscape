@@ -115,7 +115,7 @@ INCLUDE modules.ink
 # reaction: heroine,surprised_big,sweat
 あっ、今のは、ちがうんです。わたしのが、うつっただけで
 # speaker: eg_tarek
-あくびは、あくびです。……二回。まだ、川も見えないうちに
+あくびは、あくびです。……二回。まだ、町も出ないうちに
 # speaker: heroine
 # reaction: heroine,shy,sweat
 ……ごめんなさい。試してみたくて
@@ -147,7 +147,9 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 いちばん好きなのは、三つ目の話です。クフ王のお父さん、スネフェル王の話
 # speaker: eg_tarek
-スネフェル王は、ダハシュールにピラミッドを建てました。……ですから、三つ目は、お父さんの家に着いてから話します。それが、筋です
+スネフェル王は、ダハシュールにピラミッドを建てました
+# speaker: eg_tarek
+……ですから、三つ目は、お父さんの家に着いてから話します。それが、筋です
 # speaker: heroine
 # emotion: teasing
 えー。続きが気になって、あくび、出なくなっちゃう
@@ -267,7 +269,9 @@ INCLUDE modules.ink
 名前が、どこにも書いてないんです。ですから、顔で当てるしかない
 # speaker: eg_tarek
 # term: eg_term_thutmose_iv
-ハトシェプスト女王だ、という本。アメンヘテプ2世だ、という本。トトメス4世だ、という本。……みんな、顔を見て、自分の好きな王さまにしています
+ハトシェプスト女王だ、という本。アメンヘテプ2世だ、という本。トトメス4世だ、という本
+# speaker: eg_tarek
+……みんな、顔を見て、自分の好きな王さまにしています
 # speaker: narrator
 {heroine_name}は、スフィンクスの顔の正面に回って、しばらく見ていた。
 # speaker: heroine
@@ -305,7 +309,9 @@ INCLUDE modules.ink
 # speaker: narrator
 ターレクは、携帯電話を出して、写真を一枚、こちらに向けた。指の先ほどの、青い小さなお守りだった。
 # speaker: eg_tarek
-メンフィスという名前は、昔の「メン・ネフェル」から来ています。「いつまでも、美しい」。……その「ネフェル」、よい、美しい、という字が、これです
+メンフィスという名前は、昔の「メン・ネフェル」から来ています。「いつまでも、美しい」
+# speaker: eg_tarek
+……その「ネフェル」、よい、美しい、という字が、これです
 # speaker: narrator
 # exhibit: eg_exhibit_cairo_dahshur_nefer_amulet
 細い棒の上に横木が一本。下に、ふくらんだ実のような形。
@@ -395,7 +401,7 @@ INCLUDE modules.ink
 # person: eg_tarek
 # background: default_scene
 # speaker: narrator
-帰りの車の窓に、西日が斜めに差しこんでいた。砂の台地が、後ろへ遠ざかっていく。
+帰りの車の窓に、昼の日が斜めに差しこんでいた。砂の台地が、後ろへ遠ざかっていく。
 # speaker: narrator
 しばらく、誰も話さなかった。ターレクの指が、ハンドルの上で、落ちつかずに動いている。
 # speaker: heroine
@@ -417,7 +423,9 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 ……漕ぎ手と、同じことを言いますね
 # speaker: eg_tarek
-父の話です。父は十九で、ダハシュールの入口の番になりました。車が、一日に七台。残りの時間は、ずっと、砂とピラミッドを見ていた
+父の話です。父は十九で、ダハシュールの入口の番になりました
+# speaker: eg_tarek
+車が、一日に七台。残りの時間は、ずっと、砂とピラミッドを見ていた
 # speaker: eg_tarek
 あんまり退屈なので、父は、自分のあくびを、この数取器で数えはじめました
 # speaker: heroine
@@ -464,10 +472,10 @@ INCLUDE modules.ink
 * [肩を動かさずに、じっとしている # option: stay_still]
     # rel: affection +1
     # speaker: narrator
-    車が揺れるたびに、肩の上の重さが、少しだけずれて、また戻った。窓の外の光が、だんだん橙色になっていく。
+    車が揺れるたびに、肩の上の重さが、少しだけずれて、また戻った。窓の外を、椰子の林と畑が、ゆっくり流れていく。
     # speaker: eg_tarek
     ……いい乗せ方です。わたしより、うまい
-* [窓の日よけを下ろして、彼女の顔に西日が当たらないようにする # option: shade]
+* [窓の日よけを下ろして、彼女の顔に日が当たらないようにする # option: shade]
     # rel: trust +1
     # speaker: narrator
     日よけを下ろすと、彼女の顔から、まぶしい筋が消えた。眉のあいだが、ふっとゆるむ。
@@ -540,6 +548,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 次のお客さまの分に、取っておきます。……あくびが出たら、話します
 # speaker: narrator
+# leave: eg_tarek
 白い車は、角を曲がって見えなくなった。{heroine_name}は、まだ車の消えた方を見ていた。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat

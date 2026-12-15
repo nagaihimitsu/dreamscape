@@ -23,7 +23,7 @@ INCLUDE modules.ink
 
 ::: observation cairo_ibn_tulun
 name: イブン・トゥールーン・モスク
-description: らせんの塔の下で、空港の出発の案内を閉じたり開いたりしている女性が、「どっちでも」を指で数えている。
+description: らせんの塔の下の日陰で、女性が一人、携帯の画面を閉じたり開いたりしている。
 image_asset: eg_img_cairo_ibn_tulun
 clues: eg_obs_cairo_ibn_tulun_spiral eg_clue_cairo_ibn_tulun_ark_hill eg_clue_cairo_ibn_tulun_flood_well eg_clue_cairo_ibn_tulun_samarra eg_clue_cairo_ibn_tulun_cretan_house
 :::
@@ -71,7 +71,9 @@ description: 隣の家は1545年と1631年の二つの家からなり、クレ�
 # speaker: narrator
 入口で靴を脱いで、手に提げた。足の裏に、日を吸った石の温かさが来る。
 # speaker: narrator
-中は、四方をアーチの回廊に囲まれた、広い中庭だった。九世紀の終わりに建ち、元の形をよく残すモスクとしては、エジプトでいちばん古い。
+中は、四方をアーチの回廊に囲まれた、広い中庭だった。
+# speaker: narrator
+九世紀の終わりに建ち、元の形をよく残すモスクとしては、エジプトでいちばん古い。
 # speaker: heroine
 # emotion: surprised
 ……静か。外は、あんなにクラクションが鳴ってたのに
@@ -162,7 +164,9 @@ wrong: 言い伝えでは、イブン・トゥールーンは、うっかり羊�
 # reaction: heroine,smile,music
 照れ隠しで、塔一本
 # speaker: eg_rana
-言い訳は、大きいほうが通るの。……ちなみに学者に言わせると、イラクのサーマッラーにある螺旋の塔をまねた形。今の石の塔は、何度も直された後のもの
+言い訳は、大きいほうが通るの。……ちなみに学者に言わせると、イラクのサーマッラーにある螺旋の塔をまねた形
+# speaker: eg_rana
+今の石の塔は、何度も直された後のもの
 # speaker: eg_rana
 昔の本には、元の塔の階段は、ラクダが二頭並んで上れるくらい広かった、なんて書いてあるのよ
 # speaker: heroine
@@ -198,7 +202,9 @@ wrong: 塔に上らない誓いでも、階段を作り直す誓いでもあり�
 # speaker: narrator
 ラナは、中庭の真ん中の丸屋根を、あごで指した。
 # speaker: eg_rana
-あれが、約束を守った分。人殺しの片棒をかついで、逃げこんで、誓って、王さまになって、約束だけはきっちり守る。……ややこしい人
+あれが、約束を守った分
+# speaker: eg_rana
+人殺しの片棒をかついで、逃げこんで、誓って、王さまになって、約束だけはきっちり守る。……ややこしい人
 # speaker: heroine
 # emotion: teasing
 ……ここ、隠れるのに、いい場所なんですね
@@ -212,11 +218,13 @@ wrong: 塔に上らない誓いでも、階段を作り直す誓いでもあり�
 # speaker: eg_rana
 ……見てたの。言うわね、あなた
 # speaker: eg_rana
-友だち。モナ。今夜の飛行機で、シドニーへ行くの。向こうで働くって
+友だち。モナ。今日の飛行機で、シドニーへ行くの。向こうで働くって
 # speaker: eg_rana
 先週、「行くの？」って聞かれて、わたし、「行けば？　どっちでもいいでしょ」って言ったの
 # speaker: eg_rana
-それきり話してない。見送りに行くか、決められない。だから、遠足の場所で隠れてるの。……ラージーンみたいに。一年はいないけど
+それきり話してない。見送りに行くか、決められない
+# speaker: eg_rana
+だから、遠足の場所で隠れてるの。……ラージーンみたいに。一年はいないけど
 # speaker: eg_rana
 で、隣の家の井戸を見に行く？　それとも、塔に上る？
 # speaker: heroine
@@ -231,7 +239,11 @@ wrong: 塔に上らない誓いでも、階段を作り直す誓いでもあり�
 # speaker: eg_rana
 モナと作った、子どものころの決まり。「どっちでも」を三回言ったら、罰。井戸をのぞいて、映った自分の顔に、本音を言うの
 # speaker: eg_rana
-隣の家の言い伝えから作ったのよ。泥棒が三人入ったとき、床の下に眠る聖者さまが三人とも目を見えなくして、三日三晩、家の中をうろうろさせた。……だから、三回目は罰
+隣の家の言い伝えから作ったのよ
+# speaker: eg_rana
+泥棒が三人入ったとき、床の下に眠る聖者さまが三人とも目を見えなくして、三日三晩、家の中をうろうろさせた
+# speaker: eg_rana
+……だから、三回目は罰
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 泥棒と「どっちでも」が、同じ扱い……
@@ -291,13 +303,11 @@ wrong: 塔に上らない誓いでも、階段を作り直す誓いでもあり�
 }
 # background: eg_bg_cairo_ibn_tulun
 # speaker: narrator
-ラナは二枚を受け取って、井戸の縁に一枚ずつ並べた。
+{heroine_name}が手帳に二つの言い伝えを並べて書くと、ラナがそれをのぞきこんだ。
 # speaker: eg_rana
 方舟は、この丘に着いた。……で、洪水の最後の水は、この井戸から……
 # speaker: narrator
-読み上げる声が、だんだん遅くなった。
-# speaker: eg_rana
-……引いていった
+読み上げる声が、そこで止まった。
 
 ::: quiz eg_cairo_ibn_tulun_well_legend
 difficulty: hard
@@ -344,7 +354,9 @@ wrong: 言い伝えの中で、この井戸は洪水の水をためた所では�
 # speaker: eg_rana
 ……言うわね、本当に
 # speaker: eg_rana
-じゃあ、ついでに。この井戸、もう一つ言い伝えがあるの。恋をしてる人がのぞくと、自分の顔じゃなくて、恋しい人の顔が映るんだって
+じゃあ、ついでに。この井戸、もう一つ言い伝えがあるの
+# speaker: eg_rana
+恋をしてる人がのぞくと、自分の顔じゃなくて、恋しい人の顔が映るんだって
 # speaker: eg_rana
 のぞいてみて
 # speaker: heroine

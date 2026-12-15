@@ -138,7 +138,9 @@ INCLUDE modules.ink
 # voice: eg_cairo_arrival_stall_002
 ふふ。じゃあ、先に言っちゃった
 # speaker: narrator
-角を曲がった所に、小さな露店があった。真鍮の皿、ガラスの香水瓶、樹脂のピラミッド、緑のスカラベ。店の奥の椅子から、太った男が手を上げた。
+角を曲がった所に、小さな露店があった。真鍮の皿、ガラスの香水瓶、樹脂のピラミッド、緑のスカラベ。
+# speaker: narrator
+店の奥の椅子から、太った男が手を上げた。
 # speaker: eg_adly
 # cutin: name
 いらっしゃい。うちは、全部売れる店だ。毎晩、棚が空っぽになる。……おや、ハーゼムじゃないか。今夜は客連れか
@@ -160,8 +162,10 @@ INCLUDE modules.ink
 # voice: eg_cairo_arrival_stall_003
 見て。この舟だけ、帆の綱が本物の縄で結んである
 # speaker: narrator
+言われて見ると、ほかの土産の舟は、綱が帆に描いてあるだけだった。
+# speaker: narrator
 # photo: eg_album_c007 # photo_caption: 本物の縄と、舳先の目
-言われて見ると、ほかの土産の舟は、綱が帆に描いてあるだけだった。この一艘は、髪の毛ほどの細い縄が、帆柱から舳先へ、きちんと張ってある。結び目まで、小さい。
+この一艘は、髪の毛ほどの細い縄が、帆柱から舳先へ、きちんと張ってある。結び目まで、小さい。
 # speaker: heroine
 # voice: eg_cairo_arrival_stall_004
 それに、舳先に目が描いてある。……こっちを見てるみたい
@@ -343,7 +347,9 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 帆を張った舟の字は、「川を上る」。南へ行く、って意味になる。帆のない舟の字は、「川を下る」。北へ行く
 # speaker: eg_hazem
-ナイルは南から北へ流れて、風は、たいてい北から吹く。だから、南へ行くときは帆を張って、風に押してもらう。北へ帰るときは帆を下ろして、流れに乗る
+ナイルは南から北へ流れて、風は、たいてい北から吹く
+# speaker: eg_hazem
+だから、南へ行くときは帆を張って、風に押してもらう。北へ帰るときは帆を下ろして、流れに乗る
 # speaker: heroine
 # emotion: surprised
 字が、風の向きを知ってるんだ
@@ -395,6 +401,8 @@ INCLUDE modules.ink
 # speaker: eg_rashid
 # cutin: name
 ラシードだ。手仕事の模型を集めている。ナビーラの工房の客を、四十年やった
+# speaker: eg_hazem
+……ばあちゃんの名前だ
 # speaker: eg_rashid
 四十年、あの人は、わたしに一ポンドも引かなかった。わたしも、一ポンドも足さなかった。……いい取引相手だった
 # speaker: eg_rashid
@@ -776,7 +784,9 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_cairo_hotel
 # speaker: narrator
-ロビーの長椅子の前の低い卓に、{heroine_name}が、店でも開くように物を並べていた。茶色くにじんだ手紙。竜骨の写しを挟んだ手帳。鉛筆。
+ロビーの長椅子の前の低い卓に、{heroine_name}が、店でも開くように物を並べていた。
+# speaker: narrator
+茶色くにじんだ手紙。竜骨の写しを挟んだ手帳。鉛筆。
 # speaker: heroine
 # emotion: teasing
 これより、捜査会議を始めます。助手さんの席は、そこ
@@ -794,7 +804,7 @@ INCLUDE modules.ink
 # emotion: serious
 でも、その前の字が読めない。……この形、いちばん下の、なぞなぞの行と同じ書き方なの
 # speaker: narrator
-便せんのいちばん下。ナビーラのなぞの行は、最初の夜から、茶色いにじみの中に沈んだままだ。
+便せんのいちばん下。ナビーラのなぞの行は、手紙を初めて読んだ夜から、茶色いにじみの中に沈んだままだ。
 # speaker: heroine
 # emotion: teasing
 # item_out: eg_cairo_riddle_notes 1
@@ -856,7 +866,9 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 会議には、シャイがいるだろ。厨房に、知り合いがいるんだ
 # speaker: narrator
-盆が卓に下りる前に、支配人が音もなく現れた。グラスを三つとも、隣の卓へ移す。それから壁のつまみを回して、天井の扇風機を止めた。
+盆が卓に下りる前に、支配人が音もなく現れた。グラスを三つとも、隣の卓へ移す。
+# speaker: narrator
+それから壁のつまみを回して、天井の扇風機を止めた。
 # speaker: eg_cairo_hotel_manager
 お手紙のそばに、お茶と風は置かないことにいたしましょう。……当館の決まりでございます
 # speaker: eg_hazem
@@ -1196,7 +1208,7 @@ INCLUDE modules.ink
     「（自称）」より、ひどい……
     # speaker: heroine
     # emotion: teasing
-    （自称）は、自分で写さなかったでしょう。だから、代わりに、わたしが書いたの
+    カイロの名刺には、（自称）、写さなかったでしょう。だから、代わりに、わたしが書いたの
 - else:
     # speaker: eg_hazem
     ……ひどい。ばあちゃんより、ひどい
@@ -1260,7 +1272,9 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_hotel
 # bgm: morning
 # speaker: narrator
-朝の食堂に降りると、皿の上に、焼きたてのパンが一枚と、たたんだ紙が一枚のっていた。紙の端が、パンの湯気で、少しだけ反っている。
+朝の食堂に降りると、皿の上に、焼きたてのパンが一枚と、たたんだ紙が一枚のっていた。
+# speaker: narrator
+紙の端が、パンの湯気で、少しだけ反っている。
 # speaker: narrator
 戸口で、自転車の荷台に籠を戻す背中が見えた。
 { cond("seen eg_cairo_bread_2"):
@@ -1332,7 +1346,9 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムは、ふき出した。笑いながら、目もとを手の甲でこすった。どっちの訳かは、聞かないことにした。
 # speaker: eg_hazem
-ばあちゃん、全部わかってて売らせたんだ。……ぼくが舟を売って、手紙を読んで、カイロとルクソールを走り回って、最後に、ここへ来るって
+ばあちゃん、全部わかってて売らせたんだ
+# speaker: eg_hazem
+……ぼくが舟を売って、手紙を読んで、カイロとルクソールを走り回って、最後に、ここへ来るって
 # speaker: eg_hazem
 「売るなら、腹を見てからにしなさい」。いつもの小言だと思ってた
 # speaker: heroine
