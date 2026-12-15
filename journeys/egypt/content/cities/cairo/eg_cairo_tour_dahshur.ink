@@ -134,7 +134,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 むかし、クフ王という王さまがいました。ギザで、いちばん大きなピラミッドを建てた王です
 # speaker: eg_tarek
-ある日、王さまの息子たちが一人ずつ前に進み出て、昔の王さまの時代の、不思議な話をしました。
+ある日、王さまの息子たちが一人ずつ前に進み出て、昔の王さまの時代の、不思議な話をしました
 # speaker: eg_tarek
 父親の王さまを、楽しませるためです
 # speaker: eg_tarek
@@ -146,7 +146,7 @@ INCLUDE modules.ink
 # reaction: heroine,surprised,question
 ウェストカー……。「ウェスト」は西で、「カー」は車？
 # speaker: eg_tarek
-その巻物をエジプトから持ち帰った、イギリスの人の名前です。
+その巻物をエジプトから持ち帰った、イギリスの人の名前です
 # speaker: eg_tarek
 ……でも、今日はこの車で、ナイルの西の岸を走ります
 # speaker: heroine
@@ -186,7 +186,7 @@ INCLUDE modules.ink
 # speaker: narrator
 {heroine_name}は、胸のバッグから白い帆の舟を出した。手のひらにのせて、帆を窓の方へ向ける。
 # speaker: eg_tarek
-北から吹く風を帆に受けて、南へ上る。帰りは帆を下ろして、川の流れに乗って北へ下る。
+北から吹く風を帆に受けて、南へ上る。帰りは帆を下ろして、川の流れに乗って北へ下る
 # speaker: eg_tarek
 ……ナイルの舟は、昔からずっとそうしてきました
 # speaker: heroine
@@ -229,7 +229,7 @@ INCLUDE modules.ink
 わ……。王さまを、上から見下ろすんだ
 # speaker: eg_tarek
 # term: eg_term_ramesses_ii
-ラムセス2世の像です。長さは十メートルくらい。
+ラムセス2世の像です。長さは十メートルくらい
 # speaker: eg_tarek
 二百年ほど前に、この近くの神殿の跡で見つかりました
 # speaker: eg_tarek
@@ -245,7 +245,7 @@ INCLUDE modules.ink
     片方はみんなに見上げられて、もう片方は上から見下ろされてるんだね
 - else:
     # speaker: eg_tarek
-    もとは、二体で一組でした。
+    もとは、二体で一組でした
     # speaker: eg_tarek
     もう一体は立てられて、今は大エジプト博物館の、入ってすぐの所に立っています
     # speaker: heroine
@@ -276,7 +276,7 @@ INCLUDE modules.ink
 # term: eg_term_alabaster
 アラバスターという、ろうそくのような色の石でできています。長さは八メートルです
 # speaker: eg_tarek
-百年と少し前に、発掘に来た人が、砂の山から何かが突き出ているのを見つけました。
+百年と少し前に、発掘に来た人が、砂の山から何かが突き出ているのを見つけました
 # speaker: eg_tarek
 次の年に掘ってみたら、それはスフィンクスの尻尾でした
 # speaker: heroine
@@ -309,11 +309,11 @@ INCLUDE modules.ink
 ターレクは、スフィンクスの向こうの、何もない草地を指さした。
 # speaker: eg_tarek
 # term: eg_term_ptah
-このあたりに、プタハという神さまの、大きな神殿がありました。
+このあたりに、プタハという神さまの、大きな神殿がありました
 # speaker: eg_tarek
 プタハは職人の神さまです。石を彫る人や、金属を打つ人、家を建てる人の神さま
 # speaker: eg_tarek
-その神殿の名前が、ギリシアの言葉で「アイギュプトス」と書かれました。
+その神殿の名前が、ギリシアの言葉で「アイギュプトス」と書かれました
 # speaker: eg_tarek
 それが、エジプトという国の名前になったと考えられています
 # speaker: heroine
@@ -322,13 +322,13 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 プタハは、世界を作った神さまでもあります。その作り方が、少し変わっているんです
 # speaker: eg_tarek
-まず、心臓で考えました。それから、舌で言葉にしました。
+まず、心臓で考えました。それから、舌で言葉にしました
 # speaker: eg_tarek
 ……すると、言ったものが、そのとおりにできたのです
 # speaker: heroine
 考えて、言っただけで？
 # speaker: eg_tarek
-そう書いてある石が、残っているんです。
+そう書いてある石が、残っているんです
 # speaker: eg_tarek
 その石には、「虫に食われた古い巻物を見つけて、写しました」とも書いてあります
 # speaker: eg_tarek
@@ -343,7 +343,7 @@ INCLUDE modules.ink
 # speaker: narrator
 指の先ほどの大きさの、青い小さなお守りが写っている。
 # speaker: eg_tarek
-メンフィスという名前は、昔の「メン・ネフェル」という呼び名から来ています。
+メンフィスという名前は、昔の「メン・ネフェル」という呼び名から来ています
 # speaker: eg_tarek
 意味は、「いつまでも美しい」
 # speaker: eg_tarek
@@ -361,7 +361,7 @@ INCLUDE modules.ink
 下のふくらみが心臓で、上にのびる管が、のどの気管だ。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
-心臓と、のど……。さっきのプタハさんが、世界を作るのに使ったのと同じだ。
+心臓と、のど……。さっきのプタハさんが、世界を作るのに使ったのと同じだ
 # speaker: heroine
 考える所と、声を出す所
 # speaker: eg_tarek
@@ -387,7 +387,7 @@ INCLUDE modules.ink
 # speaker: narrator
 村を抜けると、道の片側から、ふっと緑が消えた。西の方に、砂の台地が低く長く続いている。
 # speaker: eg_tarek
-ダハシュールは長いあいだ、軍の土地でした。
+ダハシュールは長いあいだ、軍の土地でした
 # speaker: eg_tarek
 旅行者が入れるようになったのは、一九九六年からです
 # speaker: eg_tarek
@@ -399,7 +399,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 父のものです
 # speaker: eg_tarek
-父は若いころ、兵隊として、ダハシュールの入口で番をしていました。
+父は若いころ、兵隊として、ダハシュールの入口で番をしていました
 # speaker: eg_tarek
 この数取器で、通る車を数えていたんです
 # speaker: heroine
@@ -481,18 +481,18 @@ INCLUDE modules.ink
 # reaction: heroine,happy,music
 ひゃく……っ
 # speaker: eg_tarek
-ダハシュールが開いた年に、父は兵隊を辞めて、運転手になりました。
+ダハシュールが開いた年に、父は兵隊を辞めて、運転手になりました
 # speaker: eg_tarek
 ここへ旅行者を乗せてくる運転手です
 # speaker: eg_tarek
-父の決まりは、一つだけです。
+父の決まりは、一つだけです
 # speaker: eg_tarek
 「お客さんに、あくびをさせるな。あくびなら、わたしが一生分した」
 # speaker: heroine
 # emotion: smile
 それで、あくびが出たら、お話を一つするんですね
 # speaker: eg_tarek
-はい。わたしが一人でお客さまを乗せるようになった日に、この数取器をもらいました。
+はい。わたしが一人でお客さまを乗せるようになった日に、この数取器をもらいました
 # speaker: eg_tarek
 数字を0000に戻して
 # speaker: narrator

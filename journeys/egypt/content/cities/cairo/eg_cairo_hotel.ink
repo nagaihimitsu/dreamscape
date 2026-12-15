@@ -149,7 +149,7 @@ INCLUDE modules.ink
 店の奥の椅子に座っていた太った男が、こちらに手を上げた。
 # speaker: eg_adly
 # cutin: name
-いらっしゃい。うちの品物は、毎晩全部売れて、棚が空っぽになるんだ。
+いらっしゃい。うちの品物は、毎晩全部売れて、棚が空っぽになるんだ
 # speaker: eg_adly
 ……おや、ハーゼムじゃないか。今夜はお客さんを連れてるのか
 # speaker: eg_hazem
@@ -189,7 +189,7 @@ INCLUDE modules.ink
 # voice: eg_cairo_arrival_stall_005
 ねえ。値切るのって、失礼にならないのかな
 # speaker: eg_hazem
-ここでは、値切らないほうが失礼なんだ。値段は、店の人と話して決めるものだからね。
+ここでは、値切らないほうが失礼なんだ。値段は、店の人と話して決めるものだからね
 # speaker: eg_hazem
 黙って言い値で払うのは、話しかけられて返事をしないのと同じだよ
 # speaker: narrator
@@ -240,8 +240,8 @@ INCLUDE modules.ink
 # speaker: eg_adly
 その工房の舟は、それが最後の一艘だったんだ。これで十二艘、全部売れた。……うちは、品物が全部売れる店だからな
 # speaker: narrator
-# photo: eg_album_c011 # photo_caption: 「十二艘、全部売れた」と聞いて、ハーゼムの肩が少し動いた
-アドリーがそう言ったとき、ランタンを見ていたハーゼムの肩が、ぴくりと動いた。
+# photo: eg_album_c011 # photo_caption: 「十二艘、全部売れた」と聞いて、びくっとしたハーゼム
+アドリーがそう言ったとき、ランタンを見ていたハーゼムが、一瞬びくっとした。
 # speaker: narrator
 # photo: eg_album_c012 # photo_caption: 初めて値切って買った舟
 {heroine_name}は舟をランタンの下にかざして、携帯で写真を一枚撮った。そのまま、もう何か文字を打っている。

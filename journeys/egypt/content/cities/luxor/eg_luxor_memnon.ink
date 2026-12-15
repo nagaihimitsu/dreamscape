@@ -375,7 +375,7 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 # speaker: eg_gamal
 ……こっちは、書いた本人がまた来るんだからな
 # speaker: eg_gamal
-一日目は、黙る。北の人は、そういう人だ
+初めての客には、黙っている。北側のあの人は、そういう人だ
 { cond("stage >= 3"):
     # speaker: heroine
     # emotion: teasing

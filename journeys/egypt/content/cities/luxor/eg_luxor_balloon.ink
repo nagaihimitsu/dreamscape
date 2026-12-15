@@ -256,7 +256,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
         # emotion: teasing
         撮ったの？　……じゃあ、それはヒヒの資料ね。マナールさんに、壁に貼ってもらおう
         # speaker: eg_manar
-        貼らない。数えるだけ
+        貼らない。ヒヒの数に、一匹足しておくだけ
     }
 -
 { cond("done eg_luxor_main_valley_of_kings_battle"):
