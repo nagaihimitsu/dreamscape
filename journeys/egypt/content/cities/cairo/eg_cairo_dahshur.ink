@@ -243,6 +243,7 @@ wrong: 梁は、海の向こうから船で運んだ杉の木です。この王�
 # speaker: eg_tarek
 本によると、上の部屋の石の一つに、王の名前が書いてあるそうです
 # speaker: eg_tarek
+# term: eg_term_sneferu
 それで、これがスネフェル王のピラミッドだと分かりました
 # speaker: heroine
 どれですか？

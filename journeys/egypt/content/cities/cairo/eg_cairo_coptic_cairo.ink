@@ -574,6 +574,7 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 { cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
     # emotion: serious
+    # term: eg_term_djoser
     サッカラで、ガイドの見習いのマルワさんに聞いたの。ジェセル王のピラミッドの下から、石の器が四万個も出てきたって
     # speaker: heroine
     ほとんどは、前の王さまたちの器なの

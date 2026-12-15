@@ -111,6 +111,7 @@ image: eg_img_cairo_gem_anubis_treasury
 見て、底にも何か彫ってある。楕円の輪っかの中に、字が並んでるよ
 # speaker: heroine
 # emotion: happy
+# term: eg_term_ramesses_ii
 これ、ラムセス2世の名前なんだって。底の名前が下から見えるように、わざと浮かせてあるの。ガイドブックに書いてあった
 # speaker: heroine
 # emotion: teasing
@@ -139,6 +140,7 @@ image: eg_img_cairo_gem_anubis_treasury
 # emotion: smile
 さっきは名前で、今度は本人の顔だね。思ってたより、やさしい顔をしてる
 # speaker: narrator
+# term: eg_term_tutankhamun
 王の像の後ろから、広い大階段が何階分も上へ続いていた。上りきった所から、ツタンカーメンの宝の部屋が始まる。
 # speaker: narrator
 どの部屋にも、ため息が出るほどたくさんの金色の品が並んでいる。人だかりの向こうに、黄金のマスクの青い縞がちらりと見えた。
@@ -389,12 +391,14 @@ wrong: 巻物に見えたのは、王の腰布（下着）を小さくきちん�
 -
 # speaker: eg_hamdy
 # exhibit: eg_exhibit_cairo_gem_throne # exhibit_focus: 0.64 0.23 0.15 0.17
+# term: eg_term_cartouche
 楕円の名前の輪が並んでいる。中に、二人の名前が彫ってある
 # speaker: eg_soha
 二人とも、途中で名前を変えたのよ
 # speaker: eg_hamdy
 王の最初の名前は、トゥトアンクアテン。「アテンの生きた似姿」という意味だ
 # speaker: eg_soha
+# term: eg_term_amun
 それが、トゥトアンクアメンになったの。「アメンの生きた似姿」に
 # speaker: eg_hamdy
 王妃も、アンケセンパアテンから、アンケセナーメンに名前を変えた

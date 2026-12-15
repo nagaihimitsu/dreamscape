@@ -134,6 +134,7 @@ description: 職人の村の現場監督パネブを訴えた文書（パピル�
 小さなピラミッドの前の中庭に、年配の夫婦がいた。
 # speaker: narrator
 # term: eg_term_galabeya
+# local_word: eg_cairo_word_galabeya
 ガラベーヤを着た、日に焼けた男の人が、地面の四角い穴をのぞきこんでいる。墓の入口の縦穴だ。
 # speaker: narrator
 その隣で、眼鏡をかけた女の人が、厚い本を胸に抱えていた。本の上から、しおりが何枚も飛び出している。

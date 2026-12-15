@@ -93,8 +93,10 @@ description: アメン大神殿の建物は、東西にのびる一本の軸に�
 === eg_luxor_karnak_guide ===
 # background: eg_bg_luxor_karnak
 # speaker: narrator
+# term: eg_term_ram_sphinx
 羊の頭のスフィンクスの列のあいだを、ハーゼムが先に立って歩いた。歩きながら、手の中の名刺を一枚、くるりと裏返している。
 # speaker: eg_hazem
+# term: eg_term_amun
 羊は、アメンの聖なる動物なんだ。だから、アメンの家であるこの神殿の前には、羊の頭のスフィンクスが並んでる
 # speaker: narrator
 {heroine_name}が、こちらにだけ聞こえる声で言った。
@@ -239,6 +241,7 @@ wrong: この像には、のちの大神官パネジェムの名前が彫りこ�
     知ってたの？　ぼくは、ゆうべ列車の中で知ったのに
 - else:
     # speaker: eg_hazem
+    # term: eg_term_amun
     パネジェムだよ。ずっとあとの時代の、アメンの大神官。ラムセス2世の像に、自分の名前を彫ったんだ
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
@@ -249,6 +252,7 @@ wrong: この像には、のちの大神官パネジェムの名前が彫りこ�
 # speaker: narrator
 ハーゼムは、像のうしろの門を指さした。崩れかけた壁に、人と神々の浮き彫りが残っている。
 # speaker: eg_hazem
+# term: eg_term_horemheb
 あの門の壁を見て。最初はホルエムヘブ王の浮き彫りだったのを、次の王のラムセス1世が、自分の名前に彫り直した
 # speaker: eg_hazem
 そのあと、孫のラムセス2世が、もう一回、自分の名前に彫り直したんだ
@@ -320,6 +324,7 @@ wrong: この柱の林は、世界の始まりの丘のまわりの沼に茂る�
 # speaker: eg_hazem
 ここを建てたセティ1世は、この広間を「休み所」と書き残した
 # speaker: eg_hazem
+# term: eg_term_amun
 祭りの日にアメンが舟に乗って出かけるとき、ここで一休みするんだって
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -418,7 +423,6 @@ wrong: この柱の林は、世界の始まりの丘のまわりの沼に茂る�
 # exhibit: eg_exhibit_luxor_karnak_ram_head
 舟の前と後ろの両端に、羊の頭がついていた。
 # speaker: eg_hazem
-# term: eg_term_amun
 アメンの舟だよ。羊の頭がついてるのが、アメンの舟の印
 # speaker: eg_hazem
 ほかの神さまの舟は、頭がちがうんだ。女神ムトの舟なら女の人の頭、コンスの舟ならハヤブサの頭
@@ -567,6 +571,7 @@ wrong: 女王は、金銀を「麦の袋のように」、穀物を量る升（�
 # speaker: narrator
 ハーゼムは名刺を裏返すと、さっきより自信のある声で言った。
 # speaker: eg_hazem
+# term: eg_term_cartouche
 ここがすごいんだ。名前の輪の中も、削られた
 # speaker: eg_hazem
 でも、削った人たちも、神さまの名前の「アメン」の字だけは、怖くて削れなかったんだ

@@ -144,6 +144,7 @@ INCLUDE modules.ink
 # voice: eg_cairo_arrival_stall_002
 ふふ。じゃあ、わたしが先に言っちゃったね
 # speaker: narrator
+# term: eg_term_scarab
 角を曲がった所に、小さな露店があった。真鍮の皿、ガラスの香水瓶、樹脂のピラミッド、緑のスカラベが並んでいる。
 # speaker: narrator
 店の奥の椅子に座っていた太った男が、こちらに手を上げた。
@@ -377,6 +378,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 へえ……字の形で、風の向きまでわかるんだね
 { cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
+    # term: eg_term_felucca
     ファルーカの見習いの子も言ってたね。帆を上げてるのが、川を上る舟だって。字まで同じなんだ
 }
 # speaker: eg_hazem
@@ -849,6 +851,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 字の形だけがうっすら残っている所と、線の曲がり方が、ぴたりと重なった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# local_word: eg_luxor_word_furn
 フルン。……「窯」だ。ナビーラさん、手紙にも同じ字を書いてたんだ
 # speaker: heroine
 # emotion: serious
@@ -919,6 +922,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # speaker: narrator
 厨房の戸が開いて、ハーゼムが出てきた。湯気の立つグラスを三つ、盆にのせている。
 # speaker: eg_hazem
+# local_word: eg_cairo_word_shai
 会議には、お茶がいるだろ？　シャイをもらってきたよ。厨房に知り合いがいるんだ
 # speaker: narrator
 盆がテーブルに置かれる前に、支配人が音もなく現れた。そして、グラスを三つとも隣のテーブルへ移した。
@@ -945,6 +949,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # speaker: narrator
 写しの灰色の線と、にじんだ字の曲がり方が、ぴたりと重なった。
 # speaker: heroine
+# local_word: eg_luxor_word_furn
 フルン。……「窯」だ
 # speaker: eg_hazem
 また窯か。竜骨にも窯、手紙にも窯だ
@@ -1150,6 +1155,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # speaker: narrator
 ハーゼムは向かいの席ではなく、舟のある側の椅子に座った。
 # speaker: narrator
+# local_word: eg_cairo_word_shai
 シャイを頼んで、届いたグラスを、すぐに倒した。
 # speaker: eg_hazem
 わっ……ごめん！
@@ -1264,9 +1270,11 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 { cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: teasing
+    # term: eg_term_felucca
     ファルーカの船頭さんに、神さまたちの石の舟の競争の話を聞いたの
     # speaker: heroine
     # emotion: teasing
+    # term: eg_term_horus
     ホルスは木の舟に色を塗って、石の舟に見せかけて勝ったんだって
     # speaker: eg_hazem
     ずるいな、ホルス。……ぼくと同じだ
@@ -1653,6 +1661,7 @@ description: カイロの宿の屋上で。たとえ話にならない場所を�
 手すりのそばで、{heroine_name}が両手にパンを一枚ずつ持って待っていた。屋根の向こうに、ミナレットが何本も立っている。
 # speaker: heroine
 # emotion: smile
+# local_word: eg_cairo_word_sabah_el_kheir
 サバーフ・イル＝ヘール
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
@@ -1660,6 +1669,7 @@ description: カイロの宿の屋上で。たとえ話にならない場所を�
     このあいさつの返し方、覚えてる？　「光の朝を」っていう意味のやつ
 - else:
     # speaker: heroine
+    # local_word: eg_cairo_word_sabah_el_nour
     「おはよう」って意味なの。返すときは「サバーフ・インヌール」。「光の朝を」って意味なんだって
 }
 # speaker: heroine
@@ -1743,6 +1753,7 @@ description: カイロの宿の屋上で。たとえ話にならない場所を�
 * [「残りの旅も、いつもどおりで」 # option: as_usual]
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # local_word: eg_cairo_word_shai
     それ、わたしが言おうと思ってたのに。……うん、いつもどおりね。まずは朝のシャイから
 -
 # speaker: narrator

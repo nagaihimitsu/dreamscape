@@ -53,6 +53,7 @@ INCLUDE modules.ink
 # speaker: narrator
 向こう岸の、草木のない茶色の山並みが、朝日を受けて赤く光っている。
 # speaker: narrator
+# term: eg_term_felucca
 岸には、帆を畳んだ帆掛け舟、ファルーカが何艘もつないであった。そのうちの一艘から、声が飛んできた。
 # speaker: eg_captain_mahmoud
 # unnamed
@@ -276,6 +277,7 @@ INCLUDE modules.ink
 {heroine_name}は携帯を出して、しばらく画面を指でたどった。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# local_word: eg_cairo_word_aish
 「アエーシ・シャムシ」。……太陽のパン、っていう意味だって
 # speaker: heroine
 上エジプト、つまりエジプトの南のほうのパンみたい
@@ -347,6 +349,7 @@ INCLUDE modules.ink
 {heroine_name}は手帳を開いた。二艘の舟の竜骨を鉛筆でこすって写した紙が、二枚重ねて挟んである。
 # speaker: heroine
 # emotion: serious
+# local_word: eg_luxor_word_furn
 「フルン」。……窯、っていう意味
 { cond("seen eg_luxor_hotel_first_morning"):
     # speaker: heroine

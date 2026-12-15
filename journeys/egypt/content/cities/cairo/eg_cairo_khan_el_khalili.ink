@@ -92,6 +92,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てた、マ
 あの晩のわたし、ずっとお店の前に立ったまま粘ってた。……歩いて離れればよかったんだ。次は歩くね。七歩
 # speaker: narrator
 # term: eg_term_ahwa
+# local_word: eg_cairo_word_ahwa
 どこかのアフワから、ラジオの歌が流れてくる。ミントの匂いと、水たばこの甘い煙が漂ってきた。
 ->->
 
@@ -236,6 +237,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: narrator
 {heroine_name}は帳面のページに人さし指を置いて、一行ずつ声に出して数えていった。
 # speaker: heroine
+# local_word: eg_cairo_word_ahwa
 ラシードさん、四艘。宿の支配人さん、一艘。路地のアフワ、一艘
 # speaker: heroine
 ルクソールの船長さん、二艘。船頭のアッバースさん、一艘。……値切りの娘さん、一艘。これ、わたしね
@@ -682,6 +684,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 }
 # speaker: narrator
 # term: eg_term_ahwa
+# local_word: eg_cairo_word_ahwa
 有名なカフェの前は、席が空くのを待つ人でいっぱいだった。そこから一本入った路地に、小さなアフワがあった。
 # speaker: narrator
 椅子が四つと、ラジオが一つだけの店だ。隣の卓では、年配の客が二人、水たばこの煙をゆっくり吐いていた。
@@ -816,6 +819,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: narrator
 # se: footsteps_run
 # minigame: rooftop_chase auto clean_escape
+# term: eg_term_minaret
 裏の階段を駆け上がって屋根に出ると、干した敷布と古いアンテナが並び、その向こうにミナレットの先が見えた。
 * [屋根の追いかけっこ：一度も跳びそこねずに、ムーサを引き離した # option: clean_escape]
     # speaker: narrator

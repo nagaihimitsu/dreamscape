@@ -124,10 +124,12 @@ image: eg_img_cairo_museum_medjed
 * [「ツタンカーメン？」と聞く # option: museum_guess_tut]
     # speaker: heroine
     # emotion: teasing
+    # term: eg_term_tutankhamun
     ざんねん。ツタンカーメンは王さまで、神さまじゃないよ
 * [「ホルス？」と聞く # option: museum_guess_horus]
     # speaker: heroine
     # emotion: teasing
+    # term: eg_term_horus
     ホルスもこの博物館にいるけど、ちがうの。もっと、こう……白くて、まるいの
 * [黙って、続きを待つ # option: museum_wait]
     # speaker: heroine
@@ -260,6 +262,7 @@ image: eg_img_cairo_museum_medjed
 # speaker: eg_farida
 団体さまをご案内していた最後の何年かは、日本のお客さまの三人に一人が、真っ先に「メジェド」とおっしゃいました
 # speaker: eg_farida
+# term: eg_term_tutankhamun
 そのたびに、「二階の奥でございます」とだけ申し上げて、ツタンカーメンさまのほうへお連れしておりました
 # speaker: narrator
 ファリーダは手提げから、音声ガイドの台本らしい紙の束を出して、ぱらぱらとめくった。
@@ -414,6 +417,7 @@ wrong: 二つの絵は、物としてではなく、音として読みます。�
 はい、皆さま。三番、カフラー王でございます。ギザの二つ目のピラミッドを建てた王さまでございます
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_khafre
+# term: eg_term_mariette
 この像を見つけたのは、前庭に眠っているマリエットでございます
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_khafre
@@ -537,6 +541,7 @@ wrong: 頭は、土の中に消えていました。ペトリーたちが3週間
 # exhibit: eg_exhibit_cairo_museum_medjed
 この死者の書の持ち主は、アンクエフエンコンス
 # speaker: eg_farida
+# term: eg_term_amun
 アメン・ラー神に仕えた神官でございますね。三千年ほど前の物です
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_medjed

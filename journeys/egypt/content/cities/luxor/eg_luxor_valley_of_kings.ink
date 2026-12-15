@@ -268,6 +268,7 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 { cond("done eg_cairo_date_nmec"):
     # speaker: heroine
     # emotion: teasing
+    # term: eg_term_ramesses_ii
     文明博物館で、アズィーザさんが言ってた。ラムセス2世の棺も、借り物だったって
     # speaker: heroine
     # emotion: teasing
@@ -531,6 +532,7 @@ wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を�
 { cond("done eg_cairo_main_saqqara_battle"):
     # speaker: heroine
     # emotion: teasing
+    # term: eg_term_djoser
     サッカラでも、そうでした。階段ピラミッドの王さまの「ジェセル」って名前は、千年あとの人たちが付けた呼び名なんだって
     # speaker: eg_hasan
     名前は、あとから来た者が付けるもんだ。……王でも、墓でもな
@@ -703,6 +705,7 @@ wrong: 描かれているのは、神ホルスに導かれてあの世へ向か�
     彼女はハサンから鉛筆を借りて、記録簿の余白に何か書いた。ハサンはそれを読んでうなずき、こちらにも見せてくれた。
     # speaker: narrator
     # letter: note
+    # term: eg_term_ramesses_ii
     ラムセス2世も、ここにいたんですか？
     # speaker: narrator
     # letter: note

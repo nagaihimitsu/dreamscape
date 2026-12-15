@@ -52,6 +52,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
     ちょっと、そこのお二人。今夜、ひまでしょう？
     # speaker: eg_hanan
     # cutin: name
+    # local_word: eg_cairo_word_galabeya
     ハナーンよ。この脇道の店で、ガラベーヤっていうエジプトの長い服を売ってるの
 }
 # speaker: eg_hanan
@@ -64,6 +65,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: eg_hanan
 毎晩この時間になると、ひげを剃って、シャツにアイロンをかけて、香水までつけて出かけるの
 # speaker: eg_hanan
+# local_word: eg_cairo_word_ahwa
 「アフワへ行く」って言ってね。近所の喫茶店よ
 # speaker: eg_hanan
 なのに、そのアフワの主人は、もう何か月も父の顔を見てないって言うのよ

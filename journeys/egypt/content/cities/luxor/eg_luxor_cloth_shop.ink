@@ -72,6 +72,7 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
 # speaker: eg_luxor_cloth_seller
 ……覚えておくといい。この店で値切るときに役に立つ
 # speaker: narrator
+# local_word: eg_cairo_word_galabeya
 棚には、色とりどりのガラベーヤが並んでいた。ガラベーヤは、エジプトの人が着る、ゆったりした長い服だ。
 # speaker: narrator
 赤い刺繍の入ったもの、深い青、黒。その端に、一着だけ白いガラベーヤがある。
@@ -122,9 +123,11 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
 # background: eg_bg_luxor_cloth_shop
 { cond("seen eg_luxor_cloth_shop_haggle"):
     # speaker: eg_luxor_cloth_seller
+    # local_word: eg_cairo_word_galabeya
     戻ってきたね。白いガラベーヤは、まだここにあるよ。……さあ、値切りの続きをやろう
 - else:
     # speaker: narrator
+    # local_word: eg_cairo_word_galabeya
     主人は白いガラベーヤを台の上に置いて、両手をもみ合わせた。
 }
 # speaker: eg_luxor_cloth_seller
@@ -257,6 +260,7 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
     # speaker: narrator
     こちらが「七百」と言うと、主人はわざと耳をふさいでみせた。
     # speaker: narrator
+    # local_word: eg_cairo_word_galabeya
     {heroine_name}は白いガラベーヤを抱えたまま一歩前へ出て、にこっと笑った。
     # speaker: heroine
     # emotion: smile

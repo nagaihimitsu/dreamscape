@@ -66,6 +66,7 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 老人は、やかんとは別の鍋から、濃い赤の飲み物をグラスに注いだ。湯気が立っている。
 # speaker: eg_gamal
 # unnamed
+# local_word: eg_cairo_word_karkade
 カルカデ。花のお茶だ。……エジプトでは、結婚式の乾杯もこれでする
 # speaker: narrator
 老人は、二人の顔を順に見た。それから、グラスを二つ、ぴたりと並べた。
@@ -153,14 +154,17 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 次の朝、像は鳴いた。皇后は喜んだ、と詩の続きに書いてある
 { cond("done eg_cairo_special_c_serapeum"):
     # speaker: eg_gamal
+    # term: eg_term_cambyses
     同じ詩人は、像の舌と耳を切ったのはカンビュセスだ、とも書いた
     # speaker: eg_gamal
+    # term: eg_term_apis
     神の牛アピスを殺した、ひどい王だ、とな
     # speaker: heroine
     # emotion: surprised
     カンビュセス……。セラペウムでは、アピスに棺を贈った王さまだって分かったのに
     # speaker: heroine
     # emotion: surprised
+    # term: eg_term_herodotus
     ……二千年前の詩人も、ヘロドトスが書いた悪口を信じてたんだ
 }
 # speaker: eg_gamal
