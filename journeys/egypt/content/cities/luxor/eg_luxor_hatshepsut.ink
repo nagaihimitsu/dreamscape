@@ -134,6 +134,7 @@ description: 北の柱廊の壁に彫られた文。アメン神は、王妃イ�
 # speaker: narrator
 ここは、ハトシェプスト女王葬祭殿。王妃から、王（ファラオ）になった女の人の神殿だ。
 # speaker: heroine
+# mention: off
 昔の名前は、ジェセル・ジェセルウ。「聖なるものの中の聖なるもの」って意味なんだって
 # speaker: heroine
 # emotion: teasing
@@ -206,11 +207,11 @@ description: 北の柱廊の壁に彫られた文。アメン神は、王妃イ�
 # speaker: narrator
 ワーエルは、案内書をこちらへ傾けた。古い本から写したという、白黒の図が載っている。
 # speaker: eg_wael
+# term: eg_term_punt
 この壁に彫ってあるのは、女王さまがプントという遠い国へ船を出した話です。これは、そのプントの人たちの図
 # speaker: eg_wael
 この辺りの石は、ずいぶん昔に壁から持ち去られてしまって、もうここにはないそうです
 # speaker: narrator
-# term: eg_term_punt
 # exhibit: eg_exhibit_luxor_hatshepsut_punt_people # exhibit_focus: 0.02 0.12 0.31 0.25
 図の左上に、あごひげの男の人と、大きな体の女の人が並んでいた。そのうしろに、器を頭の上に掲げた人が続いている。
 # speaker: narrator
@@ -287,6 +288,7 @@ wrong: 名前でも値段でもなく、「彼の妻を運ぶロバ」と書い�
 この色の図を描いたのは、ハワード・カーター。1896年に、本物の半分の大きさで写した、と書いてありますね
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# term: eg_term_tutankhamun
 カーターって、ツタンカーメンのお墓を見つけた人？
 # speaker: eg_wael
 ええ。お墓を見つける二十六年前です。若いころ、ここで壁の絵を写す仕事をしていたそうです

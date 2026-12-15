@@ -96,6 +96,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # se: cloth_flap
 帆が上がった。風を受けた布が、ばんと鳴る。
 # speaker: eg_abbas
+# local_word: eg_cairo_word_yalla
 ヤッラ。……さあ、行くぞ
 # speaker: narrator
 帆に言ったのか、風に言ったのか、分からない言い方だった。
@@ -537,6 +538,7 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # se: cloth_flap
 帆が上がった。北から来た風が布をふくらませ、船は流れに逆らって、南へ走りだした。
 # speaker: eg_abbas
+# local_word: eg_cairo_word_yalla
 ヤッラ。……行くぞ
 # speaker: narrator
 アッバースが、帆の綱をこちらへ差し出した。舵の柄のほうは、何も言わずに彼女に渡した。

@@ -90,6 +90,7 @@ image: eg_img_cairo_nmec_coffin_docket
 この中にいるの。もっとも、三千二百年くらい前に死んじゃった人だけど
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# term: eg_term_ramesses_ii
 ……もしかして、ラムセス2世ですか？
 # speaker: eg_aziza
 # introduce: eg_aziza
@@ -98,7 +99,6 @@ image: eg_img_cairo_nmec_coffin_docket
 # speaker: narrator
 部屋の中には、ガラスの箱が間をあけて並んでいた。どの箱にも、布に包まれた小さな体が横たわり、王の名前の札が添えてある。
 # speaker: narrator
-# term: eg_term_ramesses_ii
 アズィーザは迷わず、一つの箱の前へ行った。札には、ラムセス2世と書いてある。
 # speaker: eg_aziza
 アハラン、ラムセス。今月も来たわよ

@@ -141,6 +141,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 { cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
     # emotion: happy
+    # term: eg_term_scarab
     スカラベだ。カルナックの池のほとりで、スカラベの像のまわりを歩いてる人たちがいたね
 }
 # speaker: eg_manar
@@ -174,6 +175,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 # speaker: eg_manar
 十二時間目の終わりに、太陽を迎える係がいる。それがヒヒ
 # speaker: eg_manar
+# term: eg_term_obelisk
 お墓の壁でも、神殿のオベリスクの台でも、ヒヒは両手を上げて、朝日を拝んでいる
 { cond("done eg_luxor_finale_battle"):
     # speaker: heroine
@@ -279,8 +281,8 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 # speaker: narrator
 気球は、ナイルの西岸の上を、ゆっくり南へ流れていた。畑のあいだに、崩れた柱が並ぶ神殿が見えてくる。
 # speaker: eg_manar
-あれがラメセウム。ラムセス2世の神殿
 # term: eg_term_ramesses_ii
+あれがラメセウム。ラムセス2世の神殿
 # speaker: eg_manar
 中庭に、倒れた王さまの像がある。座った姿の像で、昔は高さが十九メートルあった。……今は、ばらばら
 # speaker: heroine
@@ -322,6 +324,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
     # speaker: eg_manar
     ちょうどそのころ、この神殿にあった王さまの像の、胸から上をイギリスへ運んだ人がいる
     # speaker: eg_manar
+    # term: eg_term_memnon
     ロンドンでは、その像は「若いメムノン」と呼ばれた
     # speaker: heroine
     # reaction: heroine,surprised,sweat

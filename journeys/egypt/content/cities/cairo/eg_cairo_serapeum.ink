@@ -112,6 +112,7 @@ image: eg_img_cairo_serapeum_mariette_plate
 どれも、人が何人も入れそうなほど大きい。
 # speaker: heroine
 # emotion: serious
+# term: eg_term_apis
 ここは、聖なる牛のお墓なんだって。アピスっていう名前の牛
 # speaker: heroine
 牛一頭のために、こんなに大きな箱を作ったんだ。……どんな牛だったら、ここまでしてもらえるんだろう
@@ -202,6 +203,7 @@ image: eg_img_cairo_serapeum_mariette_plate
 # speaker: eg_petra
 五十二年ぶりよ。……数字は、正確にね
 # speaker: heroine
+# term: eg_term_apis
 アピスって、神さまの牛なんですよね。生きている神さまだって
 # speaker: eg_petra
 その話、どこに書いてあるの？
@@ -213,7 +215,7 @@ image: eg_img_cairo_serapeum_mariette_plate
 # speaker: narrator
 ペトラはうれしそうにうなずいた。どうやら、本気でほめているらしい。
 # speaker: eg_petra
-# term: eg_term_apis
+# term: eg_term_ptah
 そう。アピスは、メンフィスの神プタハが、生きた牛の姿になったもの。神殿で暮らしていた、本物の牛よ
 # speaker: eg_petra
 ……そして、アピスはいつも一頭だけ
@@ -400,6 +402,7 @@ wrong: 怒りの言葉でも、こっそり葬った記録でもありません�
 # speaker: narrator
 そのふたの上には、石が壁のように積み上げてあった。
 # speaker: eg_petra
+# term: eg_term_mariette
 1856年に出た、マリエットの本よ。この回廊を発掘した人
 # speaker: eg_petra
 ふたの上の石は、墓を荒らした人たちが、さげすみの印として積んだんだろうって、彼は書いているわ
@@ -444,6 +447,7 @@ wrong: 怒りの言葉でも、こっそり葬った記録でもありません�
 ……メスティウラー
 # speaker: heroine
 # emotion: serious
+# term: eg_term_djoser
 サッカラの階段ピラミッドの王さまも、名前が二つあったんです。ジェセルとネチェリケト。だから、もしかしたらって思って
 # speaker: heroine
 # emotion: smile
@@ -572,6 +576,7 @@ wrong: 王が自分で付けたのでも、ヘロドトスが付けたのでも�
 # speaker: eg_petra
 最後に、ここだけ読ませて。マリエットの本の九ページ。この旅で、いちばん読みたかった所なの
 # speaker: eg_petra
+# term: eg_term_ramesses_ii
 ラムセス2世の時代に、入口を壁でふさいだ部屋が一つ、荒らされずに残っていたの
 # speaker: eg_petra
 マリエットは、それを閉じられたままの姿で見つけたのよ
@@ -653,11 +658,14 @@ wrong: 王が自分で付けたのでも、ヘロドトスが付けたのでも�
 === eg_cairo_special_c_serapeum_claim ===
 # background: eg_bg_cairo_serapeum
 # speaker: eg_petra
+# term: eg_term_apis
+# term: eg_term_cambyses
 この棺は、その前にいた、年をとったアピスのためのもの。カンビュセスが刺したのは、そのあとに現れた新しい子牛よ
 # speaker: eg_petra
 子牛は傷がもとで死んで、王に隠れて葬られた
 # speaker: eg_petra
 だから、カンビュセスの時代に生まれたアピスの記録は、どこにも残っていないの
 # speaker: eg_petra
+# term: eg_term_herodotus
 ……ヘロドトスは、まだ負けていないわ
 ->->

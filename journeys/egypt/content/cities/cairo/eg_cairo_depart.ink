@@ -235,6 +235,7 @@ INCLUDE modules.ink
 じゃあ、今夜のわたしたちは、帆を張った舟の字だね。南へ行くんだから
 { cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
+    # term: eg_term_felucca
     ファルーカの見習いの子も言ってたよね。帆を上げてるのが、川を上る舟だって
 }
 # speaker: eg_hazem
@@ -979,6 +980,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 ……はい。たぶん
 { cond("item eg_cairo_fanous held"):
     # speaker: narrator
+    # local_word: eg_cairo_word_fanous
     食事の後、{heroine_name}が鞄から小さなランタンを出した。ハーン・ハリーリで買った、電池で灯るファヌースだ。
     # speaker: narrator
     スイッチを入れると、色ガラスの模様が、個室の天井いっぱいに散らばった。
@@ -995,6 +997,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 ……修学旅行の夜行バスを思い出しちゃう。先生が見回りに来たら、寝たふりね
 { cond("item eg_cairo_fanous held"):
     # speaker: narrator
+    # local_word: eg_cairo_word_fanous
     彼女は膝の上で、ハーン・ハリーリで買った小さなファヌースを一度だけ灯して、すぐに消した。
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -1249,6 +1252,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 { cond("done eg_cairo_date_nile_felucca"):
     # speaker: heroine
     # emotion: teasing
+    # term: eg_term_felucca
     ファルーカでアッバースさんに聞いたでしょ。石の舟で競争して沈んだ、セトの話。ずるをされて負けた、あの神さま
     # speaker: heroine
     # emotion: smile

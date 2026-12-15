@@ -730,6 +730,7 @@ wrong: 青い壁は、王宮の壁に掛けた葦のむしろ（ござ）をま�
 # reaction: heroine,surprised,exclamation
 あ。……ねえ、あれがあるよ
 # speaker: narrator
+# local_word: eg_cairo_word_taameya
 {heroine_name}が、こちらの鞄を指さした。鞄には、タクシーの運転手に持たされたターメイヤが入っている。
 * [ターメイヤの包みを、マルワに渡す # option: give_taameya]
     # give: eg_cairo_taameya eg_marwa

@@ -153,6 +153,7 @@ INCLUDE modules.ink
 # reaction: heroine,happy,music
 ふふ。じゃあ今日のお話は、本当に「西の車」のパピルスだね
 # speaker: eg_tarek
+# term: eg_term_sneferu
 わたしがいちばん好きなのは、三つ目の話です。クフ王のお父さん、スネフェル王の話です
 # speaker: eg_tarek
 スネフェル王は、ダハシュールにピラミッドを建てました
@@ -465,6 +466,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ルームミラーの中で、ターレクが少し目を見開いた。それから、短く笑った。
 # speaker: eg_tarek
+# term: eg_term_sneferu
 ……スネフェル王の湖の、あの漕ぎ手と同じことを言いますね
 # speaker: eg_tarek
 では、父の話をします。父は十九歳で、ダハシュールの入口の番になりました

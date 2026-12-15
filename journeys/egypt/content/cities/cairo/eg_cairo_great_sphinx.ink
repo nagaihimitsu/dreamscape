@@ -236,6 +236,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: eg_rashid
 太陽の名前を、四つ重ねて名乗ったのだ
 # speaker: eg_rashid
+# term: eg_term_horus
 地平線のホルス。朝の太陽ケプリ。昼の太陽ラー。夕方の太陽アトゥム
 # speaker: eg_rashid
 「おまえを、地上の王にしよう。白い冠と赤い冠をかぶせ、南と北の二つの国を、おまえのものにしよう」
@@ -271,7 +272,6 @@ wrong: 鼻でも神殿でもなく、砂でした。碑文の神は「手足の�
 # speaker: eg_rashid
 砂を払う覚悟があるならな
 # speaker: eg_rashid
-# term: eg_term_horus
 ホルエムアケトは、地平線のホルスという意味だ。……アケトが、地平線だ
 # speaker: narrator
 ラシードは、足もとの砂に靴の先で字を描いた。なだらかな山が二つ並び、そのあいだに小さな丸が一つある。
@@ -366,6 +366,7 @@ wrong: 夏至のころの夕日は、クフ王とカフラー王の、二つの�
 }
 { cond("done eg_luxor_main_karnak_battle"):
     # speaker: eg_hazem
+    # term: eg_term_scarab
     ケプリなら、ぼくがカルナックで教えたよね。スカラベの姿をした、朝の太陽
     # speaker: eg_rashid
     教えるのが、四十年遅い
@@ -393,12 +394,14 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 # background: eg_bg_cairo_great_sphinx
 { quiz_correct:
     # speaker: eg_rashid
+    # local_word: eg_cairo_word_aish
     ……アエーシ
     # speaker: narrator
     ラシードはその言葉を、噛みしめるように、口の中でもう一度くり返した。
 - else:
     # speaker: heroine
     # emotion: serious
+    # local_word: eg_cairo_word_aish
     ……アエーシ。答えはパンなんだ。名前の意味が、「命」
     # speaker: narrator
     ラシードは、紙から目を上げなかった。
@@ -664,6 +667,7 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # speaker: heroine
 それで、ラーはどうなったんですか？
 # speaker: eg_shaimaa
+# term: eg_term_horus
 最後には、本当の名前を明かしたの。イシスの息子のホルスにだけ伝える、っていう約束でね
 # speaker: eg_shaimaa
 名前は、ラーの体からイシスの体へ移って、毒は消えた。ラーは元気になったの

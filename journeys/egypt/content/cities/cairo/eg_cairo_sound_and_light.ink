@@ -57,6 +57,7 @@ description: ピラミッドの音と光のショーの客席で、隣の席の�
 # emotion: surprised
 タウラって、すごろくみたいな遊びですか？
 # speaker: eg_salma_grandfather
+# local_word: eg_cairo_word_ahwa
 そうだ。エジプトじゅうのアフワ（喫茶店）で、男たちが一日じゅう打ってる
 # speaker: eg_salma_grandfather
 ……わしは、月にだって勝ったことがあるんだがな
@@ -94,6 +95,7 @@ description: ピラミッドの音と光のショーの客席で、隣の席の�
 # speaker: eg_salma_grandfather
 その五日のあいだに、一日に一人ずつ、神さまが生まれた
 # speaker: eg_salma_grandfather
+# term: eg_term_horus
 オシリス、年上のほうのホルス、セト、イシス、ネフティスだ
 # speaker: eg_salma_grandfather
 まあ、これはギリシアの人が書き残した話だがな

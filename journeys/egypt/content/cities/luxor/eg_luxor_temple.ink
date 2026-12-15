@@ -31,6 +31,7 @@ INCLUDE modules.ink
 # speaker: narrator
 町の真ん中にある神殿の前の岸に、見覚えのある船がつないであった。
 # speaker: narrator
+# term: eg_term_felucca
 ルクソールに着いた朝に声をかけてきた、船長の日よけの屋根のファルーカだ。
 # speaker: narrator
 日よけの屋根の縁には、帆を下ろした小さな木の舟が二艘、結びつけてある。
@@ -127,6 +128,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 ……漕ぐ係って
 # speaker: narrator
+# term: eg_term_obelisk
 船長は塔門の前で足を止めた。一本だけ残ったオベリスクを見上げてから、何も立っていない左の台を、あごで指した。
 # speaker: eg_captain_mahmoud
 昔ここに二本立ってたころ、遠くから歩いてくると、二本は同じ高さに見えた。……だが、本当は同じじゃなかった
@@ -224,6 +226,7 @@ wrong: 重さでも、返してほしいと頼まれたからでもありませ�
 # speaker: narrator
 塔門の正面の壁には、浮彫がびっしり並んでいた。馬が駆け、戦車と戦車がぶつかり合っている。
 # speaker: eg_captain_mahmoud
+# term: eg_term_ramesses_ii
 カデシュの戦いだ。この王さま、ラムセス2世が、北のヒッタイトの国と戦った。壁は全部、王さまの大勝利の話だ
 # speaker: eg_captain_mahmoud
 ……大勝利の話を、相手の国の王が聞いたら、どうなると思う？
@@ -411,6 +414,7 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
 # person: eg_hazem
 # background: eg_bg_luxor_temple
 # speaker: narrator
+# term: eg_term_felucca
 船長のファルーカは、神殿の前の岸につながれたまま、ゆっくり揺れていた。
 # speaker: narrator
 ラシードは船べりに腰かけて、口ひげをなでている。{heroine_name}が、その前に立った。

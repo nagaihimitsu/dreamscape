@@ -388,6 +388,7 @@ wrong: 落書きや、すり減った跡ではありません。親方が石に�
 # speaker: eg_amal
 ……すみません。アズハルまでは、歩いて二十分ちょっとです。よろしければ、ご一緒に
 # speaker: narrator
+# term: eg_term_minaret
 旧市街の細い道を抜けると、アズハル・モスクの正面に出た。門の上に、形の違うミナレットが何本か突き出している。
 # speaker: narrator
 いちばん目立つ一本は、てっぺんが二つに分かれて、玉ねぎのような頭が二つ並んでいた。
@@ -397,6 +398,7 @@ wrong: 落書きや、すり減った跡ではありません。親方が石に�
 # speaker: eg_amal
 十六世紀のはじめに、スルタン・ガウリーが建てた塔です
 # speaker: eg_amal
+# term: eg_term_sultan_hasan
 ……さっきのスルタン・ハサン・モスクにも、昔は頭が二つある塔があったそうです
 # speaker: eg_amal
 その塔は倒れて建て直されたので、今はふつうの形ですけど
@@ -519,6 +521,7 @@ wrong: 門の名前は、建てた人の仕事や、礼拝の決まりから来�
 # until: done eg_cairo_finale_battle
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
+# term: eg_term_sultan_hasan
 帰り道、スルタン・ハサン・モスクの高い壁の下を、もう一度通った。
 # speaker: narrator
 壁の根もとに、さとうきびジュースの屋台が出ていた。
