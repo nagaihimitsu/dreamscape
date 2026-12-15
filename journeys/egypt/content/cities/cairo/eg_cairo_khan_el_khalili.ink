@@ -72,7 +72,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 屋根の下に、店がすき間なく続く。真鍮の皿、色ガラスのランタン、刺繍の布、細い首のガラスの瓶。
 # speaker: heroine
 # emotion: surprised
-昼間だと、ぜんぜん違う市場みたい。……全部のお店が、こっちを見てる
+あの晩は、ランタンしか見てなかった。……全部のお店が、こっちを見てる
 # speaker: narrator
 奥の店では、男が小さな槌で真鍮の皿を叩いていた。この辺りには、売り物を自分の手で作る職人の工房が多い。
 # speaker: narrator
@@ -118,7 +118,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 -> eg_cairo_khan_el_khalili_guide ->
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
-あの晩の露店は、昼の光で見ると、ずいぶん小さかった。
+あの晩の露店は、改めて見ると、ずいぶん小さかった。
 # speaker: narrator
 店先の真ん中、舟が置いてあった場所には、樹脂のピラミッドが三つ並んでいる。
 # speaker: narrator
@@ -140,6 +140,8 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
     # speaker: eg_hazem
     見るだけだよ。見るだけ
     # speaker: narrator
+    ハーゼムの目が、{heroine_name}の胸のバッグの舟へ行って、すぐ隣の店のランタンへ逃げた。
+    # speaker: narrator
     {heroine_name}は、胸のバッグから手帳を出して、何か一行書いた。
     # speaker: heroine
     # emotion: teasing
@@ -155,7 +157,9 @@ description: 市場の名は、1380年代にここに隊商宿を建てたマム
 # speaker: eg_adly
 客の名前は、売り物じゃない
 # speaker: narrator
-アドリーは膝の本を閉じかけて、手を止めた。それから、その本を、こちらへ向けた。表紙に、子どもの字で「わたしたちの町カイロ」。
+アドリーは膝の本を閉じかけて、手を止めた。それから、その本を、こちらへ向けた。
+# speaker: narrator
+表紙に、子どもの字で「わたしたちの町カイロ」。
 # speaker: eg_adly
 # introduce: eg_adly
 ……と言いたいところだが、取引だ。アドリー。全部売れる店の、主だ
@@ -265,7 +269,9 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 # speaker: narrator
 アドリーは、ハーゼムを見もしないで言った。
 # speaker: eg_adly
-「一艘は、あとで持ってくる」と言ってな。数えたよ。おれは、仕入れは数える。……十二艘で一式の舟だから、十二艘と言っただけだ
+「一艘は、あとで持ってくる」と言ってな。数えたよ。おれは、仕入れは数える
+# speaker: eg_adly
+……十二艘で一式の舟だから、十二艘と言っただけだ
 { cond("done eg_luxor_special_b_train"):
     # speaker: eg_hazem
     ……うん。その一艘は、ぼくの鞄の中だ。はじめから
@@ -276,7 +282,9 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     # speaker: eg_hazem
     ……数え間違いだよ、アドリー
     # speaker: narrator
-    ハーゼムの目が、ランタンの屋台へ逃げた。{heroine_name}が、手帳にまた一行書いた。今度は、こちらに見えるように、ペンの先で軽く叩いた。
+    ハーゼムの目が、ランタンの屋台へ逃げた。
+    # speaker: narrator
+    {heroine_name}が、手帳にまた一行書いた。今度は、こちらに見えるように、ペンの先で軽く叩いた。
     # speaker: heroine
     # emotion: teasing
     二つ目
@@ -334,12 +342,16 @@ wrong: ファーティマ朝のころのカイロは、庶民には閉じた「�
 # speaker: eg_adly
 今は誰でも入れて、誰でも値切って、誰でも噂する。……金の舟、だとよ
 # speaker: narrator
-路地の奥から、まだ「金の舟」という言葉が、ときどき聞こえてくる。ハーゼムは、問題集の陰に顔を隠していた。
+路地の奥から、まだ「金の舟」という言葉が、ときどき聞こえてくる。
+# speaker: narrator
+ハーゼムは、アドリーの膝から問題集を取って、その陰に顔を隠していた。
 # speaker: heroine
 # emotion: teasing
 ハーゼムさん。問題集、逆さま
 # speaker: eg_hazem
 ……読んでるふりに、向きは関係ない
+# speaker: narrator
+アドリーが、問題集を取り返した。
 # speaker: eg_adly
 問三。あの角の古いカフェだ。1797年から開いてる。あの椅子に、どんな客が座ってきたか
 
@@ -379,7 +391,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     二問。娘には、ちょうどいい。満点だと、おれが解いてないのがばれる
 - else:
     # speaker: eg_adly
-    一問か。……まあ、埋まってりゃいい。宿題ってのは、埋まってることが大事なんだ
+    ……まあ、埋まってりゃいい。宿題ってのは、埋まってることが大事なんだ
 }
 # speaker: narrator
 アドリーは問題集を閉じ、裏の棚から、あの細長い包みを下ろした。新聞の端を、少しだけめくる。
@@ -438,7 +450,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     ……思ったより、みんな、いい所にいる
     # speaker: heroine
     # emotion: smile
-    ね。アフワの天井とか、船長さんの船とか。飾られてるより、ずっと舟らしい
+    ね。路地のアフワとか、船長さんの船とか。飾られてるより、ずっと舟らしい
 - else:
     # speaker: narrator
     {heroine_name}が手帳に売り先を写しているあいだ、ハーゼムは、帳面ではなく、裏の棚の細長い包みのほうを見ていた。
@@ -774,6 +786,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 裏の階段を駆け上がると、屋根の上には、干した敷布と、古いアンテナと、ミナレットの先が並んでいた。
 * [屋根の追いかけっこ：跳ぶ時を一度も外さずに、ムーサを引き離した # option: clean_escape]
     # speaker: narrator
+    # leave: eg_karim
     屋根から屋根へ。すき間を跳ぶたびに、後ろの足音が遠くなった。三つ目の屋根で、振り返っても、もう誰もいなかった。
     # speaker: heroine
     # emotion: surprised
@@ -781,6 +794,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     ……跳べた。わたし、屋根と屋根の間、跳べた
 * [屋根の追いかけっこ：一度つまずいて、ぎりぎりで逃げきった # option: close_call]
     # speaker: narrator
+    # leave: eg_karim
     敷布の紐に足を取られた。すぐ後ろで、ムーサの手が空を切った。二人で転がるように次の屋根へ跳び、階段を駆け下りた。
     # speaker: heroine
     # reaction: heroine,surprised,sweat
@@ -788,7 +802,10 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     今の、近かった……！　敷布、ごめんなさい……
 * [屋根の追いかけっこ：彼女が近道の階段を見つけた # option: her_shortcut]
     # speaker: narrator
-    彼女が、給水塔の陰の細い階段を指さした。下りた先は、別の路地だった。上の屋根を、ムーサの足音が、まっすぐ通り過ぎていった。
+    # leave: eg_karim
+    彼女が、給水塔の陰の細い階段を指さした。
+    # speaker: narrator
+    下りた先は、別の路地だった。上の屋根を、ムーサの足音が、まっすぐ通り過ぎていった。
     # speaker: heroine
     # emotion: teasing
     # voice: eg_cairo_khan_ahwa_020

@@ -47,7 +47,7 @@ terms: eg_term_galabeya
     # speaker: eg_hanan
     いらっしゃい。……あら、父の後をつけてくれた探偵さんたち
     # speaker: eg_hanan
-    今日は、誰もつけなくていいのよ。……あなた、まだ肩に力が入ってる
+    今日は、誰もつけなくていいのよ。……あなた、肩に力が入ってるわね。旅の人の肩
 - else:
     # speaker: eg_hanan
     # unnamed

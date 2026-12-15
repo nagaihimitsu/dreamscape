@@ -38,7 +38,11 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 }
 # speaker: narrator
 # term: eg_term_minaret
-古い通りの両側に、石の建物が続いている。丸屋根、細いミナレット、格子の窓。壁に当てた灯りで、石の面の彫り物が、一つ一つ浮かび上がっている。
+古い通りの両側に、石の建物が続いている。丸屋根、細いミナレット、格子の窓。
+# speaker: narrator
+壁に当てた灯りで、石の面の彫り物が、一つ一つ浮かび上がっている。
+# speaker: narrator
+脇道の入口で、女の人が、店の明かりを背にして手招きしていた。声をひそめている。
 { cond("seen eg_cairo_cloth_shop_intro"):
     # speaker: eg_hanan
     あら、肩に力の入ってた人たち。……ちょうどいい。今夜、ひまでしょう
@@ -50,15 +54,15 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
     # cutin: name
     ハナーンよ。この脇道で、ガラベーヤを売ってるの
 }
-# speaker: narrator
-脇道の入口で、女の人が、店の明かりを背にして手招きしていた。声をひそめている。
 # speaker: eg_hanan
 頼みがあるの。……父の後を、つけてほしい
 # speaker: heroine
 # reaction: heroine,surprised,question
 ……え？　つける、って
 # speaker: eg_hanan
-父は、角の仕立て屋。毎晩この時間になると、ひげを剃って、シャツにアイロンをかけて、香水までつけて、「アフワへ行く」って出ていくの
+父は、角の仕立て屋
+# speaker: eg_hanan
+毎晩この時間になると、ひげを剃って、シャツにアイロンをかけて、香水までつけて、「アフワへ行く」って出ていくの
 # speaker: eg_hanan
 なのに、アフワの主人は、もう何か月も父の顔を見てないって言う
 # speaker: heroine
@@ -69,7 +73,9 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: eg_hanan
 マフフーズの『バイナル・カスライン』。この辺りの名前よ。二つの宮殿のあいだ、っていう意味
 # speaker: eg_hanan
-小説のお父さんは、昼は、家族に笑った顔ひとつ見せない堅物。なのに夜になると、歌い手の家で、お酒を飲んで、タンバリンを叩いてた。女の人も、一人じゃなかった
+小説のお父さんは、昼は、家族に笑った顔ひとつ見せない堅物
+# speaker: eg_hanan
+なのに夜になると、歌い手の家で、お酒を飲んで、タンバリンを叩いてた。女の人も、一人じゃなかった
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 ……お父さんも、そういう人なんですか？
@@ -91,6 +97,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: narrator
 老人は、人の流れに乗って、南へ歩きだした。
 # speaker: narrator
+# leave: eg_hanan
 十歩ほどあけて、二人で後をつけた。{heroine_name}は前を向いたまま、口の端だけで笑っている。
 # speaker: heroine
 # emotion: teasing
@@ -165,7 +172,9 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: narrator
 裸電球の下で、年寄りが三人、椅子を並べていた。一人は胴の丸い弦楽器を胸に抱え、一人は細い葦の笛を膝にのせている。
 # speaker: narrator
-老人は空いた椅子に座ると、包みの布をほどいた。中から出てきたのは、縁に小さなシンバルがいくつも付いた、丸いタンバリンだった。
+老人は空いた椅子に座ると、包みの布をほどいた。
+# speaker: narrator
+中から出てきたのは、縁に小さなシンバルがいくつも付いた、丸いタンバリンだった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 タンバリン……！　小説と、同じ……！
@@ -179,7 +188,9 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: narrator
 楽器を抱えた年寄りが、顔をしかめて首を振った。老人は気にする様子もなく、また半拍おくれて、しゃらん、と鳴らした。
 # speaker: narrator
-広場の向かいの家の、二階の格子窓に、明かりがついていた。木の格子の奥に、白い髪の女の人の影が見える。肘をついて、こちらを見下ろしている。
+広場の向かいの家の、二階の格子窓に、明かりがついていた。
+# speaker: narrator
+木の格子の奥に、白い髪の女の人の影が見える。肘をついて、こちらを見下ろしている。
 # speaker: narrator
 タンバリンが外れるたびに、格子の奥で、影の肩が小さく揺れた。笑っているのだ。
 # speaker: heroine
@@ -195,7 +206,9 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: eg_cairo_tailor
 ベシュタクの屋敷の前からだ。あそこで振り返るのは、わたしの毎晩の癖でね
 # speaker: eg_cairo_tailor
-あの屋敷を建てたのは、スルタンの衣装係だ。わたしの、大先輩だな。……ハナーンの好きな小説の一家も、ちょうどあそこに住んでいたことになっている
+あの屋敷を建てたのは、スルタンの衣装係だ。わたしの、大先輩だな
+# speaker: eg_cairo_tailor
+……ハナーンの好きな小説の一家も、ちょうどあそこに住んでいたことになっている
 # speaker: eg_cairo_tailor
 上の階の格子の窓はな、昔、女たちが、自分は見られずに、下の宴を見るための窓だった
 # speaker: narrator
@@ -277,6 +290,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
     }
 -
 # speaker: narrator
+# leave: eg_cairo_tailor
 脇道の店に戻ると、ハナーンが、店先の椅子から立ち上がった。
 # speaker: eg_hanan
 どうだった？
