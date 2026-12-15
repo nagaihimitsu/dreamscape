@@ -136,7 +136,7 @@ image: eg_img_cairo_museum_medjed
 -
 # speaker: heroine
 # reaction: heroine,teasing,music
-答えは、メジェド。目が二つあって、下から足だけ出てる神さま
+答えは、メジェド。目が二つあって、体の下から足だけ出てる神さま
 # speaker: heroine
 # emotion: happy
 2012年に、大英博物館の古代エジプト展が東京と福岡で開かれてね。そこで人気になったの
