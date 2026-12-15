@@ -340,7 +340,7 @@ wrong: 落書きや、すり減った跡ではありません。親方が石に�
     }
 -
 # speaker: eg_amal_grandmother
-ふふ。……さあ、次はアズハルだよ。父さんが頭を剃った門を、まだ見せてもらってない
+ふふ。……さあ、次はアズハルだよ。父さんが通った門を、まだ見せてもらってない
 # speaker: eg_amal
 今日の話は、一つの約束でしょう
 # speaker: eg_amal_grandmother
