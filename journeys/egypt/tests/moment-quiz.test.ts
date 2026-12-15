@@ -66,12 +66,15 @@ describe("エジプト編 the quiz scene at Cairo's first departure south (befor
     expect(cairo.completedCityIds).not.toContain("cairo");
     const departing = depart(cairo);
     const budget = departing.travelBudget;
-    // The hotel's ticket scene (-4) first: the night seats; the letter's first reading at the station (-3); then the quiz (-2).
+    // The hotel's ticket scene (-4) first: the night seats; the letter's first reading at the station (-3); the riddle notes
+    // (-2, written before the quiz in the same file: the item eg_cairo_riddle_notes, 2026-12-15); then the quiz (-2).
     const platform = playUntil(departing, (state) => state.activeScene?.sceneId === QUIZ, ["night_seat"]);
     expect(platform.travelBudget).toBe(budget - 8080);
     expect(platform.currentCityId).toBe("cairo");
-    expect(platform.occasion).toMatchObject({ kind: "depart", cityId: "cairo", at: QUIZ, started: ["eg_cairo_depart_first_hotel", "eg_cairo_depart_first_night", QUIZ] });
+    expect(platform.occasion).toMatchObject({ kind: "depart", cityId: "cairo", at: QUIZ,
+      started: ["eg_cairo_depart_first_hotel", "eg_cairo_depart_first_night", "eg_cairo_riddle_notes_start", QUIZ] });
     expect(platform.inventory[TICKET]).toBeUndefined();
+    expect(platform.inventory.eg_cairo_riddle_notes).toBe("held");
     // Played through saves (each step saved and loaded) on to the night on the train (-1).
     const night = playUntil(reload(platform), (state) => state.activeScene?.sceneId === "eg_cairo_depart_first", [], reload);
     expect(night.inventory[TICKET]).toBe("held");

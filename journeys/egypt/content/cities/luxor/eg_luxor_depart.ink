@@ -228,6 +228,7 @@ INCLUDE modules.ink
 今夜は、足が眠りたがっている。わたしではない。足だ。わたしの頭は、窯のなぞなぞで忙しい
 # speaker: heroine
 # emotion: smile
+# item_out: eg_cairo_riddle_notes
 四十一年目の、ですね
 # speaker: eg_rashid
 手帳は、二枚足りなくなった。竜骨に破って貸した頁だ。値段の書き留めの頁だったが……いい使い道だった

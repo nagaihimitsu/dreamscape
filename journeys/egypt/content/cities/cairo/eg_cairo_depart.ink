@@ -388,6 +388,35 @@ title: 映画『カイロ駅』
 description: 1958年、ユーセフ・シャヒーン監督のエジプト映画。カイロの駅で新聞を売る青年の話で、アラビア語の題は『バーブ・アル＝ハディード（鉄の門）』。
 :::
 
+// 【最初の夜の後】なぞなぞのメモ（品物 eg_cairo_riddle_notes）。2026-12-15 のユーザーの案（インド編のカムラのメモのように、なぞなぞを彼女が書き留めていく）。
+// 最初の夜は宿の版（宿の -3）と駅の版（出発の -3）の2つがあり、品物は1つの場面からしか手に入らない（A25）ので、
+// どちらのすぐ後にも流れる短い場面にした（宿でも出発でも -2。出発では、同じ -2 の北行きのBより先に書く）。
+// メモの行は、データファイルの encounters/catalog.json の linesJa に、なぞが出た場面・解けた場面の条件つきで書く。
+// メモを開く行（# item_out:）：スフィンクスで書き写す所、南行きのホーム、竜骨の場面、北行きのラシード、三度目の読み、カイロのエピローグ。
+=== eg_cairo_riddle_notes_start ===
+# scene
+# at: hotel cairo_hotel
+# at: depart cairo
+# priority: -2
+# when: flag eg_letter_read_1
+# sources: none
+# on_done: item eg_cairo_riddle_notes
+{ cond("seen eg_cairo_depart_first_night"):
+    # background: eg_bg_cairo_station
+    # speaker: narrator
+    # item_show: eg_cairo_riddle_notes
+    {heroine_name}は手帳を出して、いちばんうしろの白い頁に、一行だけ書いた。手紙の、読めない最後の行のこと。
+- else:
+    # background: eg_bg_cairo_hotel
+    # speaker: narrator
+    # item_show: eg_cairo_riddle_notes
+    {heroine_name}は手帳をいちばんうしろからめくって、白い頁に、一行だけ書いた。手紙の、読めない最後の行のこと。
+}
+# speaker: heroine
+# emotion: teasing
+なぞなぞは、うしろの頁。……解けたら、答えも書くの
+-> END
+
 // 【出発・初めて（2）ホーム】時点の推理クイズB「駅を見捨てた王」（拡張の設計 2.1）。
 // 2026-12-14 に一から書き直した（前の稿の「記者だと思いこまれる」「手紙を出して十一年、返事は一度もなかった」はやめた。REDESIGN_20261213.md 2-5 の駅の新聞売り）。
 // 芯：ムスタファ（架空。69歳。子どものころからラムセス駅前の王の足もとで新聞を売ってきた）は、売り声の見出しを、毎晩、自分で付ける。
@@ -816,6 +845,9 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 どっちでも怒るんですね
 # speaker: eg_rashid
 四十年、そうしてきた。今さら、やめ方が分からん
+# speaker: narrator
+# item_out: eg_cairo_riddle_notes
+{heroine_name}は、手帳のうしろの頁に、なぞを書き写した。今年の分、と見出しをつけて。
 # speaker: narrator
 # se: whistle
 笛が鳴った。

@@ -22788,6 +22788,77 @@
     ]
   },
   "catalogs": {
+    "encounters/catalog.json": {
+      "schemaVersion": 1,
+      "items": [
+        {
+          "id": "eg_cairo_riddle_notes",
+          "linesJa": [
+            "手紙の最後の行は、ナビーラさんのなぞなぞ。問いは、スフィンクスの前で（ラシードさんいわく）。",
+            {
+              "textJa": "「毎朝生まれ、毎朝食べられ、それでも毎朝帰ってくる。名を呼べば、命と答えるもの」",
+              "when": {
+                "sceneStarted": "eg_cairo_main_great_sphinx_battle"
+              }
+            },
+            {
+              "textJa": "答えは、アエーシ（パン）。ラシードさんは四十年、「太陽」と答えて、「半分」。",
+              "when": {
+                "sceneDone": "eg_cairo_main_great_sphinx_battle"
+              }
+            },
+            {
+              "textJa": "今年の分。毎晩、門をくぐって十二の時を渡り、朝には生まれたての顔で出てくる旅人は、誰。",
+              "when": {
+                "sceneStarted": "eg_cairo_depart_first"
+              }
+            },
+            {
+              "textJa": "わたしの答えは、太陽。ルクソールで言う。同じ答えなら腹が立つ、違えばもっと、だそう。",
+              "when": {
+                "sceneDone": "eg_cairo_depart_first"
+              }
+            },
+            {
+              "textJa": "ラシードさんと同じ答えだった。今年も、ラシードさんの負け（ハーゼムさん判定）。",
+              "when": {
+                "sceneDone": "eg_luxor_finale_keel"
+              }
+            },
+            {
+              "textJa": "四十一年目のなぞなぞ。竜骨を二つ重ねたら、フルン（窯）。金は、窯？　どこの窯？",
+              "when": {
+                "sceneDone": "eg_luxor_finale_keel"
+              }
+            },
+            {
+              "textJa": "手紙の三度目。「舟の腹から出た金は／毎朝／窯の腹から」。明日の朝、確かめる。",
+              "when": {
+                "sceneDone": "eg_cairo_third_reading"
+              }
+            },
+            {
+              "textJa": "金は、サイードさんのパン屋の窯になっていた。条件は、毎朝、焼くこと。",
+              "when": {
+                "sceneDone": "eg_cairo_special_c_bakery"
+              }
+            },
+            {
+              "textJa": "工房の注文帳。「2011年。上り1、船体の修理。縫い直し。弟子」。弟子の名前は？",
+              "when": {
+                "sceneDone": "eg_luxor_special_b_train"
+              }
+            },
+            {
+              "textJa": "弟子は、サイードさん。",
+              "when": {
+                "sceneDone": "eg_cairo_special_c_bakery"
+              }
+            }
+          ]
+        }
+      ]
+    },
     "learning/local-words.json": {
       "schemaVersion": 1,
       "words": [

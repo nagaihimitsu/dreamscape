@@ -12,6 +12,12 @@ description: ハーゼムの祖母ナビーラが、孫にあてて書いた手�
 carry: journey
 :::
 
+::: item eg_cairo_riddle_notes
+name: なぞなぞのメモ
+description: 彼女が手帳のいちばんうしろの頁に書きとめている、この旅のなぞなぞ。解けたら、答えも書き足していく。
+carry: journey
+:::
+
 ::: item eg_cairo_fanous
 name: 小さなファヌース
 description: ハーン・ハリーリの屋台で買った、電池で灯る小さなランタン。灯すと、色ガラスの模様が壁に広がる。
