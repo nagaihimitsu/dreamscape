@@ -1024,13 +1024,22 @@ wrong: 像を傷めていたのは、噴水の水でも拡声器の音でもな�
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
 # term: eg_term_book_of_gates
+# exhibit: eg_exhibit_cairo_train_book_of_gates
 ……あった。ねえ、見て。「門の書」だって
 # speaker: heroine
 # emotion: serious
-王さまのお墓の壁に描かれた、夜の地図なんだって
+# exhibit: eg_exhibit_cairo_train_book_of_gates
+王さまのお墓に描かれた、夜の地図なんだって
 # speaker: heroine
 # emotion: serious
-夜は十二の時に分かれてて、時と時の境目に一つずつ、見張りのいる大きな門があるの
+# exhibit: eg_exhibit_cairo_train_book_of_gates
+# exhibit_focus: 0 0.03 0.36 0.95
+夜は十二の時に分かれてて、時と時の境目に一つずつ、大きな門があるの
+# speaker: heroine
+# emotion: teasing
+# exhibit: eg_exhibit_cairo_train_book_of_gates
+# exhibit_focus: 0.26 0.03 0.09 0.93
+この、縦に長くのびてる蛇が、門の見張り。しっぽで立ってるんだって
 # speaker: heroine
 # reaction: heroine,teasing,music
 答えは、まだ言わないね。……先に、あなたの答えを聞きたい
@@ -1057,6 +1066,11 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
     # reaction: heroine,teasing,music
     ぶー。正解は、太陽でした。……わたしも、本を読むまで分からなかったけどね
 }
+# speaker: heroine
+# emotion: smile
+# exhibit: eg_exhibit_cairo_train_book_of_gates
+# exhibit_focus: 0.35 0.46 0.25 0.19
+ほら、門をくぐったばかりの、太陽の舟。まん中に立ってるのが、太陽の神さま
 # speaker: heroine
 # emotion: smile
 夜の一時間が、人の一生ひとつ分。一晩で十二回分の一生を過ごして、朝には、また赤ちゃんみたいな顔で出てくるの
@@ -1188,11 +1202,15 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 # speaker: narrator
 彼女は、閉じかけていた本をもう一度開いた。
 # speaker: heroine
+# exhibit: eg_exhibit_cairo_train_amduat_boat
 この本、真夜中のページもあるの。ほら、太陽の舟
 # speaker: heroine
 # term: eg_term_apep
-で、舟の前にいる、このくねくねしたのが大蛇のアポピス。太陽の舟を止めようとする蛇なの
+# exhibit: eg_exhibit_cairo_train_amduat_apep
+で、舟の行く手にいるのが、この長い蛇。大蛇のアポピス。太陽の舟を止めようとする蛇なの
 # speaker: heroine
+# exhibit: eg_exhibit_cairo_train_amduat_apep
+# exhibit_focus: 0.01 0.7 0.13 0.25
 川の水をぜんぶ飲みこんで、舟を砂の上に乗り上げさせるんだって
 # speaker: heroine
 # reaction: heroine,teasing,question
@@ -1211,7 +1229,9 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
         彼女は本で口もとをかくして、肩を揺らして笑った。
         # speaker: heroine
         # reaction: heroine,happy,music
-        じゃあ、わたしは呪文の係ね。この本だと、アポピスは、まず魔法で動けなくされるんだって
+        # exhibit: eg_exhibit_cairo_train_amduat_boat
+        # exhibit_focus: 0.79 0.42 0.17 0.47
+        じゃあ、わたしは呪文の係ね。舟の先で腕をのばしてる、この女神さま。呪文で、舟を前に進めるの
     }
 * [「アポピスも、夜食の時間なんじゃない？」 # option: supper]
     # profile: playful
@@ -1241,6 +1261,10 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
         彼女は灯りのほうへ、本を少しかたむけた。
     }
 -
+# speaker: heroine
+# exhibit: eg_exhibit_cairo_train_amduat_apep
+# exhibit_focus: 0.06 0.62 0.78 0.37
+見て。この絵だと、アポピスは大きな刃物を六本も刺されて、動けなくされてるの
 # speaker: heroine
 # emotion: serious
 # term: eg_term_set
