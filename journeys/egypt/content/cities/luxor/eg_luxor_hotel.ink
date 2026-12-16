@@ -69,6 +69,7 @@ INCLUDE modules.ink
     サバーフ・インヌール！
     # speaker: eg_captain_mahmoud
     # unnamed
+    # term: eg_term_haggling
     おっ。返事の仕方を知ってる客だ。……そういう客は、たいてい値切るんだよな
 - else:
     # speaker: heroine
@@ -193,6 +194,7 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 向こうの岸は、王さまたちの墓の岸だ。日が沈むほうだからな
 # speaker: eg_captain_mahmoud
+# term: eg_term_ferry
 王家の谷へ行くなら、渡し船で西へ渡りな
 # speaker: narrator
 # leave: eg_captain_mahmoud
@@ -281,6 +283,8 @@ INCLUDE modules.ink
 # local_word: eg_cairo_word_aish_shamsi
 「アエーシ・シャムシ」。……太陽のパン、っていう意味だって
 # speaker: heroine
+# term: eg_term_aish
+# term: eg_term_upper_egypt
 上エジプト、つまりエジプトの南のほうのパンみたい
 # speaker: heroine
 生地をお日さまに当ててふくらませるから、その名前がついた、って言われてるんだって
@@ -318,6 +322,7 @@ INCLUDE modules.ink
 # emotion: happy
 ……ほんのり、すっぱいね。お日さまの味かどうかは、分からないけど
 # speaker: heroine
+# term: eg_term_caleche
 向こうの岸は、朝なのに静かだね。こっちの岸は、もう馬車の鈴が鳴ってるのに
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
@@ -325,6 +330,7 @@ INCLUDE modules.ink
 - else:
     # speaker: heroine
     # emotion: smile
+    # term: eg_term_ferry
     日が沈むほうに、お墓があるんだね。あの山の奥に、王家の谷があるんでしょう。渡し船で西へ渡って
 }
 -> END
@@ -404,6 +410,7 @@ INCLUDE modules.ink
 中庭のほうから、よく通る声が上がってきた。
 # speaker: eg_rashid
 # leave: eg_rashid
+# term: eg_term_haggling
 わたしがタクシー代を値切って歩いたことに、足が抗議しておるだけだ。……一晩たてば、話はつく
 # speaker: eg_hazem
 ……聞こえてたみたい

@@ -67,6 +67,7 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 # speaker: eg_gamal
 # unnamed
 # local_word: eg_cairo_word_karkade
+# term: eg_term_karkade
 カルカデ。花のお茶だ。……エジプトでは、結婚式の乾杯もこれでする
 # speaker: narrator
 老人は、二人の顔を順に見た。それから、グラスを二つ、ぴたりと並べた。
@@ -132,6 +133,8 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 # speaker: eg_gamal
 日本語のは、日本の学生が書いてくれた。左の足に刻まれた詩だ
 # speaker: eg_gamal
+# term: eg_term_hadrian
+# term: eg_term_balbilla
 皇帝ハドリアヌスの一行に、バルビッラという詩人がいた。皇后サビナのお供で、ここへ来た
 # speaker: eg_gamal
 一行が来た一日目、像は黙っていた
@@ -274,6 +277,7 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 # speaker: eg_gamal
 後の王たちは、石を持っていった。……門番の二人だけが残った
 # speaker: eg_gamal
+# term: eg_term_sekhmet
 神殿には、像が何百もあった。いちばん多かったのは、獅子の顔をした女神、セクメトの像だ
 # speaker: heroine
 獅子の顔……。こわい女神さま？
@@ -285,6 +289,7 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
     待って。その話、知ってる。王家の谷のお墓の、小部屋の壁に書いてあった
     # speaker: heroine
     # emotion: teasing
+    # term: eg_term_beer
     ビールに赤い土を混ぜて、血みたいに見せて、夜のうちに野原にまいたんでしょう
     # speaker: heroine
     # emotion: teasing
@@ -301,6 +306,7 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
     # speaker: eg_gamal
     夕方になって、神は人間がかわいそうになった
     # speaker: eg_gamal
+    # term: eg_term_beer
     そこで、ビールに赤い土を混ぜて血のように見せ、夜のうちに野原いっぱいにまいた
     # speaker: eg_gamal
     朝になると、女神はそれを飲んで酔っぱらい、おとなしく帰っていった。……人間は、それで助かったんだ

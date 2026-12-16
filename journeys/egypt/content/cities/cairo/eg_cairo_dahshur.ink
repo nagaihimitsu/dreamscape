@@ -119,6 +119,7 @@ image: eg_img_cairo_dahshur_nefer_amulet
 入口は、あそこです。北の面にあります
 # speaker: heroine
 # emotion: teasing
+# term: eg_term_khufu
 ねえ、ターレクさん。クフ王のお父さん、スネフェル王の家に着きましたよ。約束の三つ目の話は？
 # speaker: eg_tarek
 ……中を見てからです
@@ -220,9 +221,11 @@ wrong: 梁は、海の向こうから船で運んだ杉の木です。この王�
 # background: eg_bg_cairo_dahshur
 { quiz_correct:
     # speaker: eg_tarek
+    # term: eg_term_cedar
     杉です。海の向こうから、船で運ばれてきた木です
 - else:
     # speaker: eg_tarek
+    # term: eg_term_cedar
     杉です。エジプトの木ではありません。海の向こうから、船で運ばれてきました
 }
 # speaker: eg_tarek
@@ -257,6 +260,7 @@ wrong: 梁は、海の向こうから船で運んだ杉の木です。この王�
 # speaker: narrator
 ピラミッドの東側に、細い影ができていた。三人でその影の中に腰を下ろした。
 # speaker: eg_tarek
+# term: eg_term_khufu
 クフ王のお父さんの家に着きました。約束どおり、三つ目の話をします
 { cond("tour eg_cairo_tour_dahshur by web"):
     # speaker: eg_tarek
@@ -284,6 +288,7 @@ wrong: 梁は、海の向こうから船で運んだ杉の木です。この王�
 # reaction: heroine,surprised_big,interrobang
 ……網？　服の代わりに？
 # speaker: eg_tarek
+# term: eg_term_papyrus
 ……パピルスに書いてあるとおりに、言っただけです
 # speaker: heroine
 # emotion: teasing
@@ -313,6 +318,7 @@ wrong: 梁は、海の向こうから船で運んだ杉の木です。この王�
 # speaker: eg_tarek
 ところが、先頭で拍子をとっていた漕ぎ手の娘の、編んだ髪がもつれて、髪飾りが一つ、水に落ちてしまいました
 # speaker: eg_tarek
+# term: eg_term_turquoise
 トルコ石でできた、新しい魚の形の飾りです
 # speaker: eg_tarek
 その娘は黙って、漕ぐのをやめました。すると、同じ側に並んだ娘たちも、みんな漕ぐのをやめてしまいました
@@ -381,6 +387,7 @@ wrong: 漕ぎ手は、二つ欲しいとも、王に漕げとも言いません�
 三つ目は、ひよこのような鳥だった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# term: eg_term_memphis
 あっ、真ん中の字！　メンフィスで見た、心臓とのどの字だ……
 # speaker: eg_tarek
 ネフェルです。ス・ネフェル・ウ。スネフェル王の名前です
@@ -391,6 +398,7 @@ wrong: 漕ぎ手は、二つ欲しいとも、王に漕げとも言いません�
 # speaker: narrator
 ターレクは北を指さした。砂の向こうに、赤みがかった、低くて幅の広いピラミッドが見える。
 # speaker: eg_tarek
+# term: eg_term_red_pyramid
 あれが赤いピラミッドです。王の、次の挑戦です。初めから、ゆるい角度で積みました
 # speaker: eg_tarek
 斜面がまっすぐなピラミッドが初めてうまくできたのは、あちらのほうです

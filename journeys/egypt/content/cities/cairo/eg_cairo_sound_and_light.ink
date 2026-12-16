@@ -82,6 +82,7 @@ description: ピラミッドの音と光のショーの客席で、隣の席の�
 # emotion: worried
 ひどい……
 # speaker: eg_salma_grandfather
+# term: eg_term_thoth
 そこで、知恵の神のトトが、月を相手に盤の遊びをした。賭けたのは、月の光だ
 # speaker: eg_salma_grandfather
 毎日の月の光から、七十分の一ずつ。それを賭けた
@@ -96,10 +97,14 @@ description: ピラミッドの音と光のショーの客席で、隣の席の�
 その五日のあいだに、一日に一人ずつ、神さまが生まれた
 # speaker: eg_salma_grandfather
 # term: eg_term_horus
+# term: eg_term_osiris
 オシリス、年上のほうのホルス、セト、イシス、ネフティスだ
 # speaker: eg_salma_grandfather
+# term: eg_term_set
+# term: eg_term_isis
 まあ、これはギリシアの人が書き残した話だがな
 # speaker: eg_salma_grandfather
+# term: eg_term_nephthys
 ……その人は、こんなことも書いている。トトも、その空の女神のことが好きだった。そして、イシスはトトの子だ、とな
 # speaker: heroine
 # reaction: heroine,surprised,sweat
@@ -191,6 +196,7 @@ description: ピラミッドの音と光のショーの客席で、隣の席の�
 # speaker: narrator
 サルマのおじいさんは腕を組んで、目を閉じていた。寝ないと言っていたのに。
 # speaker: narrator
+# term: eg_term_khufu
 クフ王のピラミッドが、下から順に、赤、青、緑の光に染まっていく。
 # speaker: eg_salma
 昔のピラミッドって、何色だったの？
@@ -302,6 +308,7 @@ description: ピラミッドの音と光のショーの客席で、隣の席の�
 # leave: eg_salma
 サルマは不満そうに口をとがらせて、おじいさんに引っぱられていった。
 # speaker: narrator
+# term: eg_term_scarf
 出口へ向かう人の列は、ゆっくりしか進まなかった。{heroine_name}はスカーフを首に巻き直して、こちらを見上げた。
 # speaker: heroine
 # emotion: shy

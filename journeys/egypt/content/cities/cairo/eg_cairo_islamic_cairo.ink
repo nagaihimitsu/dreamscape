@@ -22,12 +22,15 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
 # term: eg_term_sultan_hasan
+# term: eg_term_sultan
 スルタン・ハサン・モスクの門の前で、靴を脱いで預けた。
 # speaker: narrator
 # photo: eg_album_c263 # photo_caption: 畳んだ灰色の布を抱えた係の人
+# term: eg_term_shoes
 門の脇では、係の人が、畳んだ灰色の布を何枚も抱えていた。髪を覆うために貸してくれる布らしい。
 # speaker: heroine
 # voice: eg_cairo_islamic_scarf_001
+# term: eg_term_scarf
 あ……。わたしも、スカーフを持ってきてるんだ。鞄の底に入れてある
 # speaker: heroine
 # emotion: worried
@@ -128,6 +131,7 @@ description: モスクは城塞のすぐ下にある。争いが起きるたび�
 # speaker: narrator
 正面の広間の高い天井から、長い鎖が何十本も下がっていた。鎖の先に吊られているのは、新しい電灯だ。
 # speaker: narrator
+# term: eg_term_mosque_lamp
 昔は、鎖の一本一本に、絵付けをしたガラスのランプが下がっていたという。
 # speaker: narrator
 十九世紀の終わりには、そのランプのうち三十四個が、もう町の博物館に移されていたそうだ。
@@ -145,9 +149,11 @@ description: モスクは城塞のすぐ下にある。争いが起きるたび�
 # speaker: narrator
 その脇の扉を入ると、大きな丸屋根の下の部屋に出た。
 # speaker: narrator
+# term: eg_term_kursi
 部屋には、柵に囲まれた棺と、象牙をはめこんだ大きな木の書見台が置かれていた。
 # speaker: narrator
 # term: eg_term_sultan_hasan
+# term: eg_term_sultan
 このモスクが建て始められたのは1356年。建てさせたスルタンの名前を取って、スルタン・ハサン・モスクと呼ばれている。
 # speaker: narrator
 外へ出ると、すぐ上の丘に、城塞の壁と、鉛筆のように細い二本の塔が見えた。目と鼻の先だ。
@@ -177,6 +183,7 @@ description: モスクは城塞のすぐ下にある。争いが起きるたび�
 若い女性は首をかしげてから、こちらに気づいた。背筋がぴんと伸びて、声が急に硬くなる。
 # speaker: eg_amal
 # introduce: eg_amal
+# term: eg_term_azhar
 失礼いたしました。アズハル大学で学んでおります、アマルと申します
 # speaker: eg_amal
 毎晩、村の祖母に、カイロの話を一つずつ電話で聞かせているんです
@@ -188,6 +195,7 @@ description: モスクは城塞のすぐ下にある。争いが起きるたび�
     # speaker: eg_amal
     失礼ですが、布が少しずれています。端をここで一度折ると、落ちにくくなりますよ
     # speaker: narrator
+    # term: eg_term_scarf
     アマルは、水色のスカーフの端を一度だけ折り返した。そこから先は、{heroine_name}が自分の手で押さえて整えた。
     # speaker: heroine
     # emotion: smile
@@ -238,11 +246,13 @@ wrong: 祈る方角や、船着き場のほうではありません。門は壁�
     # speaker: eg_amal
     そう、お城のほうです
     # speaker: eg_amal
+    # term: eg_term_sultan
     ……スルタンが上の宮殿から見下ろしたときに、見栄えがするように
 - else:
     # speaker: eg_amal
     正解は、お城のほうなんです
     # speaker: eg_amal
+    # term: eg_term_sultan
     スルタンが上の宮殿から見下ろしたときに、見栄えがするように
 }
 # speaker: eg_amal_grandmother
@@ -257,6 +267,7 @@ wrong: 祈る方角や、船着き場のほうではありません。門は壁�
 # speaker: narrator
 門の下へ戻ると、左の壁に深いくぼみがあった。
 # speaker: narrator
+# term: eg_term_arabesque
 その下の石の面に、丸い唐草模様の飾りが二つ並んでいる。
 # speaker: narrator
 {heroine_name}が、左右の飾りを見比べて、首をかしげた。
@@ -312,6 +323,7 @@ wrong: 落書きや、すり減った跡ではありません。親方が石に�
 # speaker: eg_amal_grandmother
 もう聞こえてるよ
 # speaker: eg_amal_grandmother
+# term: eg_term_persia
 父さんはね、中の大きな広間のアーチは、ペルシアの王さまの宮殿のアーチより大きいんだって、自慢してたよ
 # speaker: eg_amal
 それは……昔の歴史家も、そう書いています。でも本当は、ペルシアのほうが大きいそうです
@@ -396,6 +408,7 @@ wrong: 落書きや、すり減った跡ではありません。親方が石に�
 # reaction: heroine,surprised,exclamation
 あの塔、頭が二つある
 # speaker: eg_amal
+# term: eg_term_ghuri
 十六世紀のはじめに、スルタン・ガウリーが建てた塔です
 # speaker: eg_amal
 # term: eg_term_sultan_hasan
@@ -522,8 +535,10 @@ wrong: 門の名前は、建てた人の仕事や、礼拝の決まりから来�
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
 # term: eg_term_sultan_hasan
+# term: eg_term_sultan
 帰り道、スルタン・ハサン・モスクの高い壁の下を、もう一度通った。
 # speaker: narrator
+# term: eg_term_sugarcane
 壁の根もとに、さとうきびジュースの屋台が出ていた。
 # speaker: narrator
 古い機械が緑の茎をぎしぎしと噛んで、薄い黄緑の汁を絞り出している。

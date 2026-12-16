@@ -38,6 +38,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 }
 # speaker: narrator
 # term: eg_term_minaret
+# term: eg_term_mashrabiya
 古い通りの両側に、石の建物が続いている。丸屋根や細いミナレット、木の格子をはめた窓が見える。
 # speaker: narrator
 壁を照らす灯りで、石の壁の彫り物が一つ一つ浮かび上がっている。
@@ -76,10 +77,12 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 この通りはね、そういうことが起きる通りなの。小説にまでなってるんだから
 # speaker: eg_hanan
 # local_word: eg_cairo_word_bayn_al_qasrayn
+# term: eg_term_mahfouz
 マフフーズの『バイナル・カスライン』。題は、この辺りの地名よ。「二つの宮殿のあいだ」っていう意味
 # speaker: eg_hanan
 小説に出てくるお父さんは、昼は家族に笑った顔ひとつ見せない堅物なの
 # speaker: eg_hanan
+# term: eg_term_riq
 なのに夜になると、歌い手の家でお酒を飲んで、タンバリンを叩いてた。付き合ってた女の人も、一人じゃなかった
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
@@ -179,6 +182,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: narrator
 裸電球の下に、年寄りが三人、椅子を並べて座っていた。
 # speaker: narrator
+# term: eg_term_reed
 一人は胴の丸い弦楽器を胸に抱え、一人は細い葦の笛を膝にのせている。
 # speaker: narrator
 老人は空いた椅子に座ると、包みの布をほどいた。
@@ -215,8 +219,10 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # reaction: heroine,surprised,sweat
 ……いつから、ばれてました？
 # speaker: eg_cairo_tailor
+# term: eg_term_beshtak
 さっきの古い屋敷、ベシュタク宮殿の前からだ。あそこで振り返るのが、毎晩のわたしの癖でね
 # speaker: eg_cairo_tailor
+# term: eg_term_sultan
 あの屋敷を建てたベシュタクは、スルタンの衣装係だった。仕立て屋のわたしから見れば、大先輩だな
 # speaker: eg_cairo_tailor
 ……ハナーンの好きな小説の一家も、ちょうどあそこに住んでいたことになっている
@@ -242,6 +248,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # reaction: heroine,teasing_big,music
 ふふっ……！　じゃあ、「アフワへ行く」っていうのは？
 # speaker: eg_cairo_tailor
+# term: eg_term_caliph
 昔、カリフには、宮殿から庭まで、人に会わずに通れる地下の道があったそうだ
 # speaker: eg_cairo_tailor
 わたしには、そんな道はない。だから、「アフワへ行く」と言って出てくるのさ

@@ -106,6 +106,7 @@ description: アメン大神殿の建物は、東西にのびる一本の軸に�
 # speaker: narrator
 道の先に、大きな門が空をふさぐように立っていた。門の左右の塔は、上のほうの石の面がでこぼこのままだ。
 # speaker: eg_hazem
+# term: eg_term_pylon
 これが第1塔門。……実は、作りかけなんだ
 # speaker: heroine
 # emotion: surprised
@@ -127,6 +128,8 @@ description: アメン大神殿の建物は、東西にのびる一本の軸に�
 # speaker: narrator
 ハーゼムが、また名刺を一枚裏返した。
 # speaker: eg_hazem
+# term: eg_term_nubia
+# term: eg_term_taharqa
 もとは十本あって、これはそのうちの一本。ヌビアから来た王さま、タハルカが建てた柱だよ。残りの九本は倒れたんだ
 # speaker: heroine
 残ったのは、一本だけなんだ……
@@ -207,6 +210,7 @@ description: アメン大神殿の建物は、東西にのびる一本の軸に�
 ハーゼムが、名刺を裏返した。
 # speaker: eg_hazem
 # term: eg_term_ramesses_ii
+# term: eg_term_bentanat
 これはラムセス2世の像。足もとにいるのは、娘のベントアナトだよ
 # speaker: heroine
 娘さん、ずいぶん小さいね
@@ -235,6 +239,7 @@ wrong: この像には、のちの大神官パネジェムの名前が彫りこ�
 # background: eg_bg_luxor_karnak
 { quiz_correct:
     # speaker: heroine
+    # term: eg_term_pinedjem
     パネジェムさんでしょ。……あとの時代の人が、自分の名前を彫ったんだよね
     # speaker: eg_hazem
     # reaction: enemy,surprised
@@ -242,6 +247,7 @@ wrong: この像には、のちの大神官パネジェムの名前が彫りこ�
 - else:
     # speaker: eg_hazem
     # term: eg_term_amun
+    # term: eg_term_pinedjem
     パネジェムだよ。ずっとあとの時代の、アメンの大神官。ラムセス2世の像に、自分の名前を彫ったんだ
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
@@ -253,6 +259,7 @@ wrong: この像には、のちの大神官パネジェムの名前が彫りこ�
 ハーゼムは、像のうしろの門を指さした。崩れかけた壁に、人と神々の浮き彫りが残っている。
 # speaker: eg_hazem
 # term: eg_term_horemheb
+# term: eg_term_ramesses1
 あの門の壁を見て。最初はホルエムヘブ王の浮き彫りだったのを、次の王のラムセス1世が、自分の名前に彫り直した
 # speaker: eg_hazem
 そのあと、孫のラムセス2世が、もう一回、自分の名前に彫り直したんだ
@@ -316,12 +323,14 @@ wrong: この柱の林は、世界の始まりの丘のまわりの沼に茂る�
     わたしたち、世界のいちばん最初の沼の中を、歩いてるんだね
 - else:
     # speaker: eg_hazem
+    # term: eg_term_papyrus
     沼だよ。世界のいちばん最初の丘の、まわりにあった沼。この柱は、そこに生えたパピルスなんだ
     # speaker: heroine
     # emotion: surprised
     沼……。じゃあ、わたしたち、今、沼の中を歩いてるんだ
 }
 # speaker: eg_hazem
+# term: eg_term_seti1
 ここを建てたセティ1世は、この広間を「休み所」と書き残した
 # speaker: eg_hazem
 # term: eg_term_amun
@@ -425,8 +434,12 @@ wrong: この柱の林は、世界の始まりの丘のまわりの沼に茂る�
 # speaker: eg_hazem
 アメンの舟だよ。羊の頭がついてるのが、アメンの舟の印
 # speaker: eg_hazem
+# term: eg_term_mut
+# term: eg_term_khonsu
 ほかの神さまの舟は、頭がちがうんだ。女神ムトの舟なら女の人の頭、コンスの舟ならハヤブサの頭
 # speaker: narrator
+# term: eg_term_falcon
+# term: eg_term_naos
 舟のまん中には、小さな家のような箱がのっている。扉の閉じた箱で、厨子と呼ばれるものだ。
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -496,6 +509,7 @@ wrong: 金は「神々の肉」とも呼ばれ、神の体は金でできてい�
 # term: eg_term_obelisk
 先のとがった石の柱が一本、空を刺すように立っていた。その根もとのまわりには、あとから積まれた石の壁が残っている。
 # speaker: eg_hazem
+# term: eg_term_hatshepsut
 ハトシェプスト女王のオベリスクだよ。高さはおよそ三十メートル。これ全部で、一つの石なんだ
 # speaker: eg_hazem
 台座に、女王の言葉が彫ってあるんだ。……ここが、ぼくのいちばん好きな所。列車の中で、三回も写した
@@ -556,6 +570,7 @@ wrong: 女王は、金銀を「麦の袋のように」、穀物を量る升（�
 # speaker: eg_hazem
 オベリスクはね。……でも、女王の名前のほうがどうなったかは、次の所で見せるよ
 # speaker: narrator
+# term: eg_term_granite
 奥へ進むと、小さな部屋がいくつも並んでいた。神の舟を納めた、赤い花崗岩の祠のすぐ南だ。
 # speaker: narrator
 壁の浮き彫りに、王の姿があった。けれど、よく見ると、姿の輪郭のまわりに削った跡が残っている。
@@ -621,9 +636,11 @@ wrong: 削られずに残ったのは、太陽の丸（ラーを書く字）で�
 # speaker: narrator
 {heroine_name}は、もう一度、名前の輪をのぞきこんだ。
 # speaker: heroine
+# term: eg_term_thutmose2
 ねえ。この名前、トトメス2世の名前に彫り直してあるんでしょ
 # speaker: heroine
 # reaction: heroine,surprised,question
+# term: eg_term_ra
 トトメス2世の名前にも、ラーの丸い字って入ってる？
 # speaker: narrator
 ハーゼムが、名刺の束をめくった。
@@ -643,6 +660,7 @@ wrong: 削られずに残ったのは、太陽の丸（ラーを書く字）で�
 # speaker: eg_hazem
 名刺の裏の続きを読むよ。……これは、まちがってないといいけど
 # speaker: eg_hazem
+# term: eg_term_thutmose3
 女王の名前が消されはじめたのは、トトメス3世が一人で国を治めるようになって、二十年くらいたってから
 # speaker: heroine
 # emotion: serious
@@ -671,11 +689,13 @@ wrong: 削られずに残ったのは、太陽の丸（ラーを書く字）で�
 # speaker: eg_hazem
 名刺の裏に、書いとく
 # speaker: narrator
+# term: eg_term_sacred_lake
 部屋を出て南へ歩くと、急に空が広くなった。四角い池に、水が静かにたたえられている。聖なる池だ。
 # speaker: narrator
 # term: eg_term_scarab
 池のほとりの台の上に、大きな石のスカラベがのっていた。そのまわりを、何人もの人が同じ向きにゆっくり歩いている。
 # speaker: eg_hazem
+# term: eg_term_hieroglyph
 名刺の裏も、これが最後の一枚。……スカラベだよ。ヒエログリフでは、この虫の字で「ケペル」と書くんだ
 # speaker: eg_hazem
 意味は、「なる」とか「生まれる」
@@ -687,6 +707,7 @@ wrong: 削られずに残ったのは、太陽の丸（ラーを書く字）で�
 # speaker: eg_hazem
 昔の人には、何もない所から生まれてくるように見えたんだって
 # speaker: eg_hazem
+# term: eg_term_khepri
 だから、毎朝生まれ直す朝の太陽を、スカラベの神さまのケプリと呼んだんだ
 # speaker: heroine
 # emotion: smile

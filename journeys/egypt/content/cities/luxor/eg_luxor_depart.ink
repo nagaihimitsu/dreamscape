@@ -210,6 +210,7 @@ INCLUDE modules.ink
 # emotion: teasing
 ラシードさん。足との交渉は、どうなりました？
 # speaker: eg_rashid
+# term: eg_term_pound
 ……足の勝ちだ。一晩たっても、一ポンドもまけようとせん。わたしに似て、頑固な足だ
 # speaker: eg_rashid
 寝台を一つ。カイロまでだ
@@ -221,6 +222,7 @@ INCLUDE modules.ink
 # reaction: heroine,surprised,question
 ……値段、聞かないんですか？　ラシードさんが？
 # speaker: eg_rashid
+# term: eg_term_haggling
 聞けば、値切りたくなる。今夜は、足の言い値で払う
 # speaker: narrator
 ラシードは札を数えずに窓口へ押しやり、切符を受け取ると、しばらくそれを眺めていた。
@@ -373,10 +375,12 @@ description: 北行きの夜行列車の欄に、今夜も「遅れ」の札が�
     あ、それ、ダハシュールへ行く車で、ターレクさんにも教わったよ
     # speaker: heroine
     # emotion: smile
+    # term: eg_term_upper_egypt
     ルクソールは地図の下の方なのに、「上エジプト」なんだよね
 - else:
     # speaker: heroine
     # emotion: surprised
+    # term: eg_term_upper_egypt
     あ、それ、ずっと気になってた。ルクソールは地図の下の方なのに、「上エジプト」なんだよね
 }
 
@@ -511,11 +515,13 @@ wrong: 上と下は、ナイルの流れで決まります。川は南の高地�
 お祖母様のいちばん大事な舟を、借金のかたに取るような商売は、しておりません。わたしの帳面に載るのは、借りた物だけです
 # speaker: heroine
 # reaction: heroine,teasing,music
+# term: eg_term_set
 ……サラーハさん、セトみたい
 # speaker: eg_salah
 セト、でございますか
 # speaker: heroine
 # emotion: teasing
+# term: eg_term_solar_boat
 こわい顔の神さまなんです。なのに夜は、太陽の舟を守るいちばんの用心棒なの
 # speaker: heroine
 # emotion: teasing
@@ -651,6 +657,7 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
     全部？　ラシードさんの四艘も？　……あの人、並べるのに見物料を取るよ
     # speaker: heroine
     # reaction: heroine,teasing,music
+    # term: eg_term_pound
     ちゃんと、一ポンドも上乗せしない値段でね
 * [隣の彼女を見る # option: look_at_her]
     # rel: affection +1
@@ -662,6 +669,7 @@ wrong: 兵を運んだのは、観光客をナイルの船旅に連れていた�
 -
 # speaker: narrator
 # se: old_bell
+# term: eg_term_sleeper
 遠くで鐘が鳴った。北へ向かう寝台列車が、ようやくホームに入ってきた。
 # speaker: narrator
 サラーハが先に立ち、ハーゼムが布の包みを抱えて、そのあとに続いた。二人は、同じ寝台車の乗り口へ入っていった。

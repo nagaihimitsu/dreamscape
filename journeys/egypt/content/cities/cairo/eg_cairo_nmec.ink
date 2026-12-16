@@ -46,6 +46,7 @@ image: eg_img_cairo_nmec_coffin_docket
 # on_done: count dates
 # background: eg_bg_cairo_nmec
 # speaker: narrator
+# term: eg_term_fustat
 フスタートにある、国立エジプト文明博物館に来た。建物の前の湖に、白っぽい空が映っている。
 # speaker: heroine
 # emotion: smile
@@ -64,10 +65,13 @@ image: eg_img_cairo_nmec_coffin_docket
     彼女は入口の前で、一度だけ深く息を吸った。
 }
 # speaker: narrator
+# term: eg_term_mummy
 王のミイラが並ぶ部屋の手前に、長いすが一つ置いてあった。
 # speaker: narrator
 そこに年配の女の人が座って、手鏡をのぞいていた。よそ行きの、きちんとした服を着ている。
 # speaker: narrator
+# term: eg_term_scarf
+# term: eg_term_henna
 スカーフの縁から、ヘンナで染めた赤い前髪が少しのぞいていた。
 # speaker: eg_aziza
 # unnamed
@@ -151,6 +155,7 @@ wrong: 詰められていたのは、黒コショウの粒でした。鼻の形�
 - else:
     # speaker: heroine
     # reaction: heroine,surprised_big,exclamation
+    # term: eg_term_pepper
     黒コショウ……！　王さまの鼻に入ってたの？
 }
 # speaker: heroine
@@ -197,8 +202,11 @@ wrong: 詰められていたのは、黒コショウの粒でした。鼻の形�
 今と同じ顔よ。彼はずっと同じ顔なの。そこがいいのよ
 
 # speaker: eg_aziza
+# term: eg_term_set
+# term: eg_term_osiris
 赤い髪はね、昔のエジプトでは、セトの色だったの。オシリスを殺した神さまの色よ
 # speaker: eg_aziza
+# term: eg_term_seti1
 彼のお父さんの名前はセティ。「セトの人」っていう意味なの
 # speaker: eg_aziza
 彼には妻が何人もいて、子どもは百人近くいた。自分の娘とまで結婚したのよ。悪い男の家系ね
@@ -214,6 +222,8 @@ wrong: 詰められていたのは、黒コショウの粒でした。鼻の形�
 # speaker: eg_aziza
 そう。セトはお兄さんのオシリスを殺して、体を十四に切り分けて、国じゅうにばらまいたの
 # speaker: eg_aziza
+# term: eg_term_isis
+# term: eg_term_nephthys
 オシリスの妻のイシスは、妹のネフティスと二人でトビになって、泣きながら空から夫の体を探したの
 # speaker: eg_aziza
 見つけた体を一つずつ拾って、つなぎ合わせて、布で巻いたのよ

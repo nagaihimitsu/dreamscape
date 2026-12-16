@@ -120,6 +120,7 @@ description: 北の柱廊の壁に彫られた文。アメン神は、王妃イ�
 === eg_luxor_hatshepsut_guide ===
 # background: eg_bg_luxor_hatshepsut
 # speaker: narrator
+# term: eg_term_west_bank
 ナイルの西岸の乾いた平地を進むと、道は崖に突き当たった。
 # speaker: narrator
 切り立った茶色の崖の前に、白い神殿が三段に重なって建っている。真ん中を、長い坂がまっすぐ上っていく。
@@ -132,6 +133,7 @@ description: 北の柱廊の壁に彫られた文。アメン神は、王妃イ�
     来るのは二回目なのに、また「わ」って言っちゃった
 }
 # speaker: narrator
+# term: eg_term_hatshepsut
 ここは、ハトシェプスト女王葬祭殿。王妃から、王（ファラオ）になった女の人の神殿だ。
 # speaker: heroine
 # mention: off
@@ -146,6 +148,7 @@ description: 北の柱廊の壁に彫られた文。アメン神は、王妃イ�
 # speaker: narrator
 左手の崖のくぼみには、もう一つ、崩れた神殿の段の跡があった。
 # speaker: heroine
+# term: eg_term_mentuhotep2
 あっちは、女王さまより六百年くらい前の、メンチュヘテプ2世っていう王さまの神殿
 # speaker: heroine
 女王さまの神殿は、あれを手本にしたんだって
@@ -163,6 +166,7 @@ description: 北の柱廊の壁に彫られた文。アメン神は、王妃イ�
 長いまっすぐな坂を上った。中段のテラスに着いたとき、左手の柱廊から、女の子の大きな声が聞こえてきた。
 # speaker: eg_nour
 # unnamed
+# term: eg_term_donkey
 名前だよ！　ロバの名前！
 ->->
 
@@ -189,11 +193,13 @@ description: 北の柱廊の壁に彫られた文。アメン神は、王妃イ�
 ヌール、パパはまだ問題を半分しか読んでないよ
 # speaker: eg_nour
 # unnamed
+# term: eg_term_donkey
 でも、名前だよ。ロバの上に字があるもん。この字の表で、音が二つ読めたよ
 # speaker: narrator
 # together: enemy eg_nour
 男の人がこちらに気づいて、困ったように笑った。
 # speaker: eg_wael
+# term: eg_term_alexandria
 すみません、騒がしくて。ワーエルといいます。アレクサンドリアから来ました。こっちは娘のヌール、九歳です
 # speaker: eg_nour
 # cutin: name
@@ -281,6 +287,7 @@ wrong: 名前でも値段でもなく、「彼の妻を運ぶロバ」と書い�
 ワーエルが頁をめくった。今度は色のついた図で、割れた壁のかけらが、色もそのまま写してあった。
 # speaker: narrator
 # exhibit: eg_exhibit_luxor_hatshepsut_punt_huts # exhibit_focus: 0.04 0.01 0.52 0.5
+# term: eg_term_date_palm
 高い柱の上に家が建っていて、斜めにはしごが掛かっている。下には、ヤシのような木が生えていた。
 # speaker: eg_nour
 柱の上のおうちだ。……住んでみたい
@@ -332,6 +339,7 @@ wrong: 名前でも値段でもなく、「彼の妻を運ぶロバ」と書い�
 # speaker: eg_nour
 だから、女王さまは女の人だって、ちゃんと書いてある所を探して、ノートに写して帰るの。それをユースフに見せるんだ
 # speaker: narrator
+# term: eg_term_hieroglyph
 ヌールがノートを開いた。最後の頁に、ヒエログリフの字の表が貼ってあり、字の横に鉛筆で読み方が書きこんであった。
 # speaker: eg_wael
 ただね、ヌール。ユースフくんの言うことにも一理あるんだよ。上の段の女王さまの像は、みんなあごにひげを着けてるからね
@@ -361,17 +369,21 @@ wrong: 名前でも値段でもなく、「彼の妻を運ぶロバ」と書い�
 坂の上り口をはさんで、テラスの反対側へ移った。右手の柱廊の壁にも、人や神々の姿が並んでいる。
 # speaker: eg_wael
 # term: eg_term_amun
+# term: eg_term_ibis
 こっちが、女王さまが生まれるまでの話。まず、トキの頭をした神トトが、アメン神を王妃のところへ案内します
 # speaker: narrator
 # exhibit: eg_exhibit_luxor_hatshepsut_amun_ahmose # exhibit_focus: 0.03 0.23 0.58 0.29
+# term: eg_term_thoth
 その先の壁には、男の神と女の人が、向かい合って座っていた。膝が触れそうなほど近い。
 # speaker: narrator
 神は、命の印を女の人の顔の前へ差し出している。
 # speaker: eg_wael
+# term: eg_term_ahmose_queen
 アメン神と、王妃イアフメスです。王妃は、女王さまのお母さんです
 # speaker: narrator
 ワーエルは、案内書の続きを読み上げた。いつもより、ずっと早口だった。
 # speaker: eg_wael
+# term: eg_term_thutmose1
 アメンは、王妃の夫トトメス1世の姿になって、眠っている王妃のところへ行き……。はい、次
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -442,6 +454,7 @@ wrong: 足音でも光でもなく、香りです。壁の文によると、王�
 # exhibit: eg_exhibit_luxor_hatshepsut_khnum # exhibit_focus: 0.39 0.46 0.15 0.24
 ろくろの台の上に、小さな人の姿が二つ、並んで立っていた。神は、その上に両手をかざしている。
 # speaker: eg_wael
+# term: eg_term_khnum
 羊の頭をした神、クヌムです。ろくろで人の体を作る神さまです
 # speaker: narrator
 # exhibit: eg_exhibit_luxor_hatshepsut_khnum # exhibit_focus: 0.64 0.57 0.25 0.32
@@ -470,9 +483,11 @@ wrong: 双子でも家来でもなく、生まれてくる女王と、その「�
 # background: eg_bg_luxor_hatshepsut
 { quiz_correct:
     # speaker: eg_wael
+    # term: eg_term_ka
     正解です。女王さまと、そのカー。二人に見えて、本当は一人なんですね
 - else:
     # speaker: eg_wael
+    # term: eg_term_ka
     答えは、女王さまと、そのカーです。カーは、もう一人の自分のようなものだそうです
 }
 # speaker: narrator
@@ -525,6 +540,7 @@ wrong: 双子でも家来でもなく、生まれてくる女王と、その「�
 # speaker: heroine
 訳した人も驚いて、注にびっくりマークを付けてる
 # speaker: heroine
+# term: eg_term_champollion
 それから、もう一つ。二百年くらい前に、シャンポリオンっていう人が、ここに来たの
 # speaker: heroine
 ヒエログリフを、初めて読めるようになった人だよ
@@ -605,6 +621,7 @@ wrong: 「娘」は、カモの字に、小さな半円の字を足して書き�
 この神殿の近くの石切り場から、百年くらい前に掘り出された像なの。今は、ニューヨークの美術館にあるんだ
 # speaker: narrator
 # exhibit: eg_exhibit_luxor_hatshepsut_seated_statue
+# term: eg_term_nemes
 女王は、両手を膝に置いて、四角い椅子に座っていた。頭には、王さまのしま模様の頭巾をかぶっている。
 # speaker: narrator
 あごにひげはなく、胸はほんの少しふくらんでいる。
@@ -624,6 +641,8 @@ wrong: 「娘」は、カモの字に、小さな半円の字を足して書き�
 # speaker: heroine
 かごにパンで、「女主人」。「二つの国の女主人」って書いてあるんだ
 # speaker: heroine
+# term: eg_term_maat
+# term: eg_term_ra
 その下の輪の中が、女王さまの王さまとしての名前。マアト・カー・ラー。いちばん上の丸は、太陽の字
 { cond("done eg_luxor_main_karnak_battle"):
     # speaker: heroine
@@ -654,6 +673,7 @@ wrong: 「娘」は、カモの字に、小さな半円の字を足して書き�
 # term: eg_term_false_beard
 高さは五メートルあまり。……さっき、ユースフくんにも一理あると言ったのは、この像のことです
 # speaker: narrator
+# term: eg_term_granite
 並んだ像のまん中に、桃色の花崗岩でできた門が立っていた。
 # speaker: heroine
 シャンポリオンさんが字を読んだ桃色の門って、たぶんこれだよ。ひげの王さまの文なのに女の形だって、びっくりした門
@@ -716,6 +736,7 @@ wrong: 「娘」は、カモの字に、小さな半円の字を足して書き�
 # speaker: narrator
 二人きりになると、{heroine_name}は門の奥をのぞきこんだ。
 # speaker: heroine
+# term: eg_term_senenmut
 この奥の扉の陰にね、センエンムトさんっていう人の姿が彫ってあるんだって。扉を開けると、ちょうど隠れちゃう所に
 # speaker: heroine
 女王さまの、いちばん偉い家来だった人。この神殿を建てたのも、たぶんこの人なんだって
@@ -775,6 +796,7 @@ wrong: 「娘」は、カモの字に、小さな半円の字を足して書き�
 === eg_luxor_special_c_hatshepsut_claim ===
 # background: eg_bg_luxor_hatshepsut
 # speaker: eg_nour
+# term: eg_term_hatshepsut
 ユースフが言ったの。ハトシェプストは男のふりをして、女だってことを隠してたって
 # speaker: eg_nour
 だから、女の子は、女の子のままじゃ王さまになれないんだって
@@ -807,6 +829,7 @@ description: 坂の下の土産物屋で見つけた、紐の付いた付けひ�
 # on_done: count dates
 # background: eg_bg_luxor_hatshepsut
 # speaker: narrator
+# term: eg_term_hatshepsut
 ハトシェプスト女王葬祭殿へは、長い坂を上っていく。
 # speaker: narrator
 # photo: eg_album_l069 # photo_caption: 籠いっぱいの、ファラオの付けひげ
@@ -890,6 +913,7 @@ description: 坂の下の土産物屋で見つけた、紐の付いた付けひ�
         やめるの？　……言い出したのは、わたしなのに
         # speaker: heroine
         # emotion: worried
+        # term: eg_term_pound
         五十ポンドのひげかあ。旅から帰ったら、どこに飾ろう
         # speaker: narrator
         # photo: eg_album_l072 # photo_caption: 五十ポンドで買ったひげ
@@ -989,6 +1013,7 @@ description: 坂の下の土産物屋で見つけた、紐の付いた付けひ�
 # emotion: teasing
 # local_word: eg_cairo_word_karkade
 # voice: eg_luxor_date_hatshepsut_046
+# term: eg_term_karkade
 ……こほん。王の命令です。帰りに、冷たいカルカデを飲みます
 # speaker: narrator
 # photo: eg_album_l078 # photo_caption: 腕を組んで「王の命令です」
@@ -1114,6 +1139,7 @@ description: 坂の下の土産物屋で見つけた、紐の付いた付けひ�
 { romance_stage >= 3:
     # speaker: narrator
     # photo: eg_album_l085 # photo_caption: 冷たいグラスを手に、葬祭殿を振り返る
+    # term: eg_term_mortuary_temple
     冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
     # speaker: heroine
     # emotion: smile
@@ -1125,6 +1151,7 @@ description: 坂の下の土産物屋で見つけた、紐の付いた付けひ�
 - else:
     # speaker: narrator
     # photo: eg_album_l085 # photo_caption: 冷たいグラスを手に、葬祭殿を振り返る
+    # term: eg_term_mortuary_temple
     冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
     # speaker: heroine
     # emotion: smile

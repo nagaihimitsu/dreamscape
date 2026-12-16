@@ -69,6 +69,7 @@ description: モスクの隣の家は、1545年と1631年に建った二つの�
 === eg_cairo_ibn_tulun_guide ===
 # background: eg_bg_cairo_ibn_tulun
 # speaker: narrator
+# term: eg_term_shoes
 入口で靴を脱いで、手に持った。日に温められた石の温かさが、足の裏に伝わってくる。
 # speaker: narrator
 中に入ると、広い中庭があった。四方を、アーチの並ぶ回廊が囲んでいる。
@@ -178,10 +179,12 @@ wrong: 言い伝えでは、イブン・トゥールーンは、うっかり羊�
 # speaker: eg_rana
 言い訳は、大きいほうが通るものなのよ
 # speaker: eg_rana
+# term: eg_term_samarra
 もっとも学者に言わせると、この形は、イラクのサーマッラーにあるらせんの塔をまねたものらしいけど
 # speaker: eg_rana
 それに、今の石の塔は、何度も直されたあとのものなの
 # speaker: eg_rana
+# term: eg_term_camel
 昔の本には、元の塔の階段は、ラクダが二頭並んで上れるくらい広かった、なんて書いてあるのよ
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
@@ -212,11 +215,13 @@ wrong: 塔に上らない誓いでも、階段を作り直す誓いでもあり�
 # background: eg_bg_cairo_ibn_tulun
 { quiz_correct:
     # speaker: eg_rana
+    # term: eg_term_sultan
     そう。誓ったとおり、本当にスルタンになって、本当にモスクを直したの
 - else:
     # speaker: eg_rana
     誓ったのは、このモスクを直すこと
     # speaker: eg_rana
+    # term: eg_term_sultan
     それで、本当にスルタンになって、本当に直したのよ
 }
 # speaker: narrator
@@ -248,6 +253,7 @@ wrong: 塔に上らない誓いでも、階段を作り直す誓いでもあり�
 # speaker: eg_rana
 それから一度も話してないの。空港へ見送りに行くかどうかも、まだ決められない
 # speaker: eg_rana
+# term: eg_term_lajin
 だから、遠足で来たこの場所に隠れてるの。……ラージーンみたいにね。一年もいる気はないけど
 # speaker: eg_rana
 それで、隣の家の井戸を見に行く？　それとも、塔に上る？
@@ -298,8 +304,10 @@ wrong: 塔に上らない誓いでも、階段を作り直す誓いでもあり�
 # speaker: narrator
 モスクの壁に寄りかかるように、古い家が建っている。ラナは慣れた足取りで、その戸口をくぐった。
 # speaker: narrator
+# term: eg_term_mashrabiya
 家の中は、急に涼しくなった。木の格子窓に囲まれて、石を敷いた中庭がある。
 # speaker: eg_rana
+# term: eg_term_gayer_anderson
 ここは「クレタの女の家」。十六世紀の家と十七世紀の家を、二つつないだものなの
 # speaker: eg_rana
 『007』の映画にも出たのよ。英国のスパイが、この家の中を歩いたの

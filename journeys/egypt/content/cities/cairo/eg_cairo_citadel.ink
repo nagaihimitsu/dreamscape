@@ -60,6 +60,7 @@ description: 真ん中の大きなドームは、重さを支える石が傷ん�
 # speaker: narrator
 ここの二本は、削りたての鉛筆のように先がとがって、まっすぐ空へ伸びている。
 # speaker: narrator
+# term: eg_term_shoes
 入口で靴を脱いで、中へ入った。
 # speaker: narrator
 # term: eg_term_alabaster
@@ -88,6 +89,7 @@ description: 真ん中の大きなドームは、重さを支える石が傷ん�
 # speaker: narrator
 外の中庭へ出ると、真ん中に、祈りの前に体を清めるための泉があった。木の屋根がついている。
 # speaker: narrator
+# term: eg_term_clock_tower
 その向こうの壁の上に、時計塔が立っていた。塔は工事の足場に囲まれている。
 # speaker: heroine
 # emotion: surprised
@@ -108,6 +110,7 @@ description: 真ん中の大きなドームは、重さを支える石が傷ん�
 -> eg_cairo_citadel_guide ->
 # background: eg_bg_cairo_citadel
 # speaker: narrator
+# term: eg_term_clock_tower
 時計塔の下の日陰のベンチに、白い口ひげの老人が座っていた。膝の上に、パンの包み紙を広げている。
 # speaker: narrator
 老人は左の手首の腕時計と、足場の奥の文字盤を、かわるがわる見比べていた。
@@ -138,6 +141,7 @@ description: 真ん中の大きなドームは、重さを支える石が傷ん�
 # speaker: narrator
 言ってから、ラシードは口ひげの下で、むっと口を結んだ。
 # speaker: narrator
+# term: eg_term_pound
 それから財布を出して、一ポンドの硬貨を一枚、{heroine_name}の手のひらに置いた。
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -264,6 +268,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 # speaker: eg_rashid
 あの鉛筆の形は、イスタンブールの塔の形だ
 # speaker: eg_rashid
+# term: eg_term_sultan
 丸屋根の重ね方も、この中庭も、イスタンブールにあるスルタンの大モスクをまねたのだ
 # speaker: eg_rashid
 わたしは四十年、外国から品物を仕入れて商売をしてきた
@@ -271,6 +276,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 よその国の形をわざわざ取り入れるときは、取り入れた者に、必ず何かわけがあるものだ
 # speaker: eg_rashid
 # term: eg_term_muhammad_ali
+# term: eg_term_ottoman
 ムハンマド・アリーは、形の上ではオスマン帝国のスルタンの家来だ。エジプトを任された総督にすぎん
 # speaker: eg_rashid
 このモスクの最初の設計図は、フランスの技師が描いた、カイロの昔ながらの形だった
@@ -339,8 +345,10 @@ wrong: 婚礼でも、費用の援助でもありません。ムハンマド・�
     ラシードは靴の先で、中庭の石の床をとんと叩いた。
 }
 # speaker: eg_rashid
+# term: eg_term_mamluk
 それと、足もとを見なさい。ここには、十四世紀のはじめにマムルーク朝のスルタンが建てた宮殿があった
 # speaker: eg_rashid
+# term: eg_term_ablaq
 赤と黒の石を縞模様に積んだ、「縞の宮殿」だ
 # speaker: eg_rashid
 ムハンマド・アリーはそれを壊して、その瓦礫で土台をこしらえ、上にこのモスクを建てた
@@ -425,6 +433,7 @@ wrong: 婚礼でも、費用の援助でもありません。ムハンマド・�
 城塞の坂を下りきった道ばたに、屋台が出ていた。大きなガラスの壺に、赤い飲み物がなみなみと入っている。
 # speaker: eg_cairo_karkade_seller
 # local_word: eg_cairo_word_karkade
+# term: eg_term_karkade
 カルカデ！　冷たいのも、温かいのもあるよ
 # speaker: heroine
 # emotion: surprised

@@ -143,6 +143,7 @@ image: eg_img_cairo_gem_anubis_treasury
 # term: eg_term_tutankhamun
 王の像の後ろから、広い大階段が何階分も上へ続いていた。上りきった所から、ツタンカーメンの宝の部屋が始まる。
 # speaker: narrator
+# term: eg_term_gold_mask
 どの部屋にも、ため息が出るほどたくさんの金色の品が並んでいる。人だかりの向こうに、黄金のマスクの青い縞がちらりと見えた。
 # speaker: heroine
 # reaction: heroine,happy,sparkle
@@ -154,6 +155,7 @@ image: eg_img_cairo_gem_anubis_treasury
 # exhibit: eg_exhibit_cairo_gem_guardians
 入口の両脇に、黒い王の像が二体、向かい合って立っている。
 # speaker: narrator
+# term: eg_term_nemes
 背丈は人と同じくらいで、金の頭巾をかぶり、金の腰布を着け、手には杖を持っている。
 # speaker: narrator
 それぞれの像の隣には、制服を着た番の人が一人ずつ立っていた。
@@ -215,6 +217,7 @@ wrong: 黒は、ナイル川の毎年の増水が残す、肥えた泥の色で�
     # speaker: eg_soha
     # unnamed
     # exhibit: eg_exhibit_cairo_gem_guardians
+    # term: eg_term_inundation
     毎年、川の増水が置いていく、肥えた泥の色よ。麦が育つ土の色
 }
 # speaker: narrator
@@ -363,6 +366,7 @@ wrong: 巻物に見えたのは、王の腰布（下着）を小さくきちん�
 上の、光がいっぱい伸びてるお日さまは何？　光の先が、小さな手になってるよ
 # speaker: eg_hamdy
 # exhibit: eg_exhibit_cairo_gem_throne # exhibit_focus: 0.40 0.07 0.2 0.33
+# term: eg_term_aten
 あれはアテンという太陽の神だ。光の先の手で、二人に光を届けている
 # speaker: eg_soha
 足もとも見てごらんなさい。二人とも、サンダルを片方ずつしか履いていないの
@@ -401,6 +405,7 @@ wrong: 巻物に見えたのは、王の腰布（下着）を小さくきちん�
 # term: eg_term_amun
 それが、トゥトアンクアメンになったの。「アメンの生きた似姿」に
 # speaker: eg_hamdy
+# term: eg_term_ankhesenamun
 王妃も、アンケセンパアテンから、アンケセナーメンに名前を変えた
 # speaker: heroine
 # reaction: heroine,surprised,sparkle
@@ -454,6 +459,7 @@ wrong: 名前の輪は、全部は直していません。アテンを削って�
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 # exhibit: eg_exhibit_cairo_gem_anubis # exhibit_focus: 0.50 0.42 0.27 0.58
+# term: eg_term_anubis
 わ、黒いわんちゃん……じゃなくて、アヌビスだ。お墓の神さまだよね
 # speaker: eg_soha
 # exhibit: eg_exhibit_cairo_gem_anubis
@@ -465,13 +471,17 @@ wrong: 名前の輪は、全部は直していません。アテンを削って�
 # speaker: eg_soha
 それは、長い話になるわ
 # speaker: eg_soha
+# term: eg_term_osiris
+# term: eg_term_isis
 オシリスという神がいたの。妻はイシス。イシスには、ネフティスという妹がいた
 # speaker: eg_soha
+# term: eg_term_nephthys
 ある夜、オシリスは、ネフティスを妻のイシスだと思いこんで……一夜を共にしたの
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 えっ
 # speaker: eg_soha
+# term: eg_term_set
 ネフティスにも夫がいたの。オシリスの弟の、セトという、こわい神さま
 # speaker: eg_soha
 セトがこわくて、ネフティスは生まれた子を、すぐに捨ててしまった
@@ -524,9 +534,12 @@ wrong: 手がかりは、オシリスがネフティスのもとに置いてい�
 # exhibit: eg_exhibit_cairo_gem_anubis
 見つかったとき、この方には亜麻の服が掛けてあった
 # speaker: eg_hamdy
+# term: eg_term_akhenaten
 前の王アクエンアテンの時代の年が、書き入れてある服だ
 # speaker: eg_soha
 # exhibit: eg_exhibit_cairo_gem_anubis
+# term: eg_term_lotus
+# term: eg_term_cornflower
 首には長い布が結んであったの。青いハスとヤグルマギクの花輪が付いた布よ
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
@@ -652,6 +665,7 @@ wrong: 手がかりは、オシリスがネフティスのもとに置いてい�
 # speaker: narrator
 しばらくすると、隣のテーブルに制服の二人が座った。休憩の時間らしい。
 # speaker: narrator
+# term: eg_term_tea
 ハムディとソーハだった。二人は向かい合って座り、紅茶のグラスを置くなり、ものすごい早口のアラビア語で話しはじめた。
 # speaker: narrator
 ソーハが笑い、ハムディが手を振り回し、ソーハがまた笑う。
@@ -687,6 +701,7 @@ wrong: 手がかりは、オシリスがネフティスのもとに置いてい�
 # until: done eg_cairo_finale_battle
 # background: eg_bg_cairo_gem
 # speaker: narrator
+# term: eg_term_khufu_boat
 帰る前に、二人はクフ王の船の展示室に寄った。
 # speaker: narrator
 薄暗い大きな部屋に、細長い木の船が一艘、まるごと浮かぶように置いてあった。長さは、端から端まで四十メートルを超える。

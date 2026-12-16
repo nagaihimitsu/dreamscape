@@ -67,6 +67,8 @@ description: 市場の名は、1380年代にここに隊商宿を建てた、マ
 # speaker: narrator
 石の門をくぐると、路地の上に屋根がかかっていた。着いた晩はランタンの灯りばかり見ていて、屋根があることに気づかなかった。
 # speaker: narrator
+# term: eg_term_sultan
+# term: eg_term_ghuri
 この門を建てたのは、五百年ほど前のスルタン、ガウリーだ。その名を取って、ガウリー門と呼ばれている。
 # speaker: narrator
 屋根の下には、店がすき間なく続いていた。真鍮の皿、色ガラスのランタン、刺繍の布、首の細いガラスの瓶が並んでいる。
@@ -159,6 +161,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てた、マ
 # speaker: narrator
 奥の椅子で、アドリーが顔を上げた。膝の上に、表紙のよれた薄い本を広げている。
 # speaker: eg_adly
+# term: eg_term_haggling
 おう、あの晩の値切り上手か。あの舟、まさか、もう割っちゃいないだろうな
 # speaker: heroine
 # emotion: smile
@@ -198,9 +201,11 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 { quiz_correct:
     # speaker: eg_adly
     # reaction: enemy,surprised
+    # term: eg_term_caliph
     カリフの墓か。……おれの店の下が、王さまの墓だったとはな
 - else:
     # speaker: eg_adly
+    # term: eg_term_caliph
     カリフの墓だそうだ。……おれの店の下が、王さまの墓だったとはな
 }
 # speaker: eg_adly
@@ -289,6 +294,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     ……うん。その一艘は、ぼくの鞄の中にある。はじめから、ずっと
     # speaker: heroine
     # emotion: smile
+    # term: eg_term_sleeper
     知ってる。……寝台列車で聞いたもん
 - else:
     # speaker: eg_hazem
@@ -353,6 +359,7 @@ wrong: ファーティマ朝のころのカイロは、ふつうの人々は入�
     歩けなかった。宮殿の町だったんだ。……千年前なら、おれの店もなかったわけだ
 - else:
     # speaker: eg_adly
+    # term: eg_term_saladin
     歩けなかったんだとさ。宮殿の町で、誰でも入れるようになったのはサラディンの後だ
     # speaker: eg_adly
     ……千年前なら、おれの店もなかったわけだ
@@ -545,10 +552,12 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 ファヌース。ランタンのことだよ。ラマダンの月には、この市場じゅうに灯るんだ
 # speaker: heroine
 # voice: eg_cairo_khan_fanous_002
+# term: eg_term_ramadan
 今は、ラマダンじゃないですよね
 # speaker: eg_cairo_fanous_seller
 うちは一年中売ってる。きれいな物が好きな人は、一年中いるからね
 # speaker: eg_cairo_fanous_seller
+# term: eg_term_caliph
 昔、ラマダンの夜にカリフがカイロへ着いたとき、町の人たちがランタンを持って迎えた……って言われてるんだ
 # speaker: eg_cairo_fanous_seller
 ファヌースって言葉は、ギリシアの言葉の「ランタン」から来たそうだ。あんたたちみたいに、遠くから来た言葉だよ
@@ -687,6 +696,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # local_word: eg_cairo_word_ahwa
 有名なカフェの前は、席が空くのを待つ人でいっぱいだった。そこから一本入った路地に、小さなアフワがあった。
 # speaker: narrator
+# term: eg_term_shisha
 椅子が四つと、ラジオが一つだけの店だ。隣の卓では、年配の客が二人、水たばこの煙をゆっくり吐いていた。
 # speaker: eg_karim
 # unnamed
@@ -701,6 +711,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: eg_karim
 # cutin: name
 # local_word: eg_cairo_word_karkade
+# term: eg_term_karkade
 カリームです。お茶も、ハイビスカスのお茶のカルカデもあります。ご注文は？
 * [シャイ（お茶）をください。 # option: shai]
     # money: -150
@@ -736,6 +747,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # photo: eg_album_c309 # photo_caption: 長い前奏に目を閉じる客
 ラジオから、長い前奏が流れはじめた。隣の卓の客が、目を閉じた。
 # speaker: eg_karim
+# term: eg_term_umm_kulthum
 ウンム・クルスームです。今の前奏、隣のお客さんより、ぼくのほうが一秒早く当てました
 # speaker: eg_karim
 ……毎月第一木曜の夜に、何時間も歌った歌手です
@@ -789,6 +801,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 あれは、ムーサです。サラーハさんの甥っ子ですよ。帳面を持って歩いてる、あのサラーハさんの
 { cond("seen eg_cairo_depart_first"):
     # speaker: narrator
+    # term: eg_term_sleeper
     南行きの寝台列車の通路で会って、頭を下げて去っていった、あの若い男だった。
     # speaker: eg_musa
     あっ……寝台列車の
@@ -853,6 +866,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     上ばっかり見てると、下の階段は見えないんだよ。……さっき屋根に出たとき、見つけておいたの
 -
 # speaker: narrator
+# term: eg_term_ghuri
 下りた所は、ガウリー門の近くの路地だった。ランタンの屋台の売り子が、二人を見て、黙って口笛を吹いた。
 # speaker: narrator
 {heroine_name}は壁にもたれて、しばらく息を整えていた。それから、急に笑いだした。

@@ -62,6 +62,8 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
 # local_word: eg_cairo_word_umm
 けんか？　あれは隣の通りのウンム・アフマドだよ
 # speaker: eg_luxor_cloth_seller
+# term: eg_term_pound
+# term: eg_term_haggling
 三十年、毎週ああやって、わたしから五十ポンドずつ値切っていくんだ
 # speaker: eg_luxor_cloth_seller
 いい客さ。値切りのうまい客は、布をちゃんと見てるからね
@@ -98,6 +100,7 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
 # speaker: eg_luxor_cloth_seller
 誰もが、ただの庭木だと思っていた
 # speaker: eg_luxor_cloth_seller
+# term: eg_term_jumel
 ジュメルというフランス人が、その木の綿を近くで見てみた。……綿の毛が、長かったんだ
 # speaker: eg_luxor_cloth_seller
 長い毛からは、細くて強い糸ができる
@@ -125,6 +128,7 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
 { cond("seen eg_luxor_cloth_shop_haggle"):
     # speaker: eg_luxor_cloth_seller
     # local_word: eg_cairo_word_galabeya
+    # term: eg_term_haggling
     戻ってきたね。白いガラベーヤは、まだここにあるよ。……さあ、値切りの続きをやろう
 - else:
     # speaker: narrator
@@ -132,11 +136,13 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
     主人は白いガラベーヤを台の上に置いて、両手をもみ合わせた。
 }
 # speaker: eg_luxor_cloth_seller
+# term: eg_term_pound
 九百ポンドだ。……さあ、どうぞ。次はそっちが値段を言う番だ
 # speaker: heroine
 # emotion: teasing
 ……すごく、うれしそうですね
 # speaker: eg_luxor_cloth_seller
+# term: eg_term_haggling
 うれしいとも。値切りは、この店でいちばん楽しい時間だ
 * [九百ポンド、そのまま払います。 # option: pay_asking]
     # outfit: eg_galabeya_white
@@ -268,6 +274,7 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
     # emotion: smile
     七百で、お願いします。……このガラベーヤ、大事に着ますから
     # speaker: eg_luxor_cloth_seller
+    # term: eg_term_haggling
     ……そんな顔で言われたら、値切り合いにならん。ずるい客だ
     # speaker: narrator
     主人は笑いながら紙を取って、書いてあった値段を七百に書き直した。

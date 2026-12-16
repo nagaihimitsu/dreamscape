@@ -62,6 +62,7 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 川には、岸が二つある。……話も同じで、たいてい言い分が二つある。片方の岸の話しか知らない客には、舟の話はできない
 # speaker: narrator
+# term: eg_term_pylon
 岸から見上げると、神殿の大きな門（塔門）の前に、先のとがった細い石の柱が一本立っていた。
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -129,6 +130,7 @@ INCLUDE modules.ink
 ……漕ぐ係って
 # speaker: narrator
 # term: eg_term_obelisk
+# term: eg_term_pylon
 船長は塔門の前で足を止めた。一本だけ残ったオベリスクを見上げてから、何も立っていない左の台を、あごで指した。
 # speaker: eg_captain_mahmoud
 昔ここに二本立ってたころ、遠くから歩いてくると、二本は同じ高さに見えた。……だが、本当は同じじゃなかった
@@ -166,6 +168,7 @@ wrong: 帽子を足したのでも、埋めたのでもありません。背の�
 # speaker: heroine
 連れ？
 # speaker: eg_captain_mahmoud
+# term: eg_term_baboon
 もとの台座には、ヒヒが彫ってあった。朝日に向かって、両手を上げてるヒヒだ
 { cond("done eg_luxor_date_balloon"):
     # speaker: heroine
@@ -227,8 +230,10 @@ wrong: 重さでも、返してほしいと頼まれたからでもありませ�
 塔門の正面の壁には、浮彫がびっしり並んでいた。馬が駆け、戦車と戦車がぶつかり合っている。
 # speaker: eg_captain_mahmoud
 # term: eg_term_ramesses_ii
+# term: eg_term_kadesh
 カデシュの戦いだ。この王さま、ラムセス2世が、北のヒッタイトの国と戦った。壁は全部、王さまの大勝利の話だ
 # speaker: eg_captain_mahmoud
+# term: eg_term_hittite
 ……大勝利の話を、相手の国の王が聞いたら、どうなると思う？
 
 ::: quiz eg_luxor_temple_kadesh_letter
@@ -285,11 +290,13 @@ wrong: 強い息子でも、長生きの名でもありません。ラムセス�
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: heroine
+    # term: eg_term_ra
     「ラーが、彼を生んだ」。……太陽の神さまがお母さん、っていう名前なんだ
     # speaker: eg_captain_mahmoud
     神さまから生まれた、というところが、王さまには大事だったんだろう
 - else:
     # speaker: eg_captain_mahmoud
+    # term: eg_term_ra
     「ラーが、彼を生んだ」だ。太陽の丸がラーで、その横の字が「生む」だ
 }
 # speaker: eg_captain_mahmoud
@@ -325,8 +332,11 @@ wrong: 強い息子でも、長生きの名でもありません。ラムセス�
 中庭の奥の、柱が並ぶ廊下の壁には、長い行列の浮彫が続いていた。舟の形の神輿を、たくさんの人が肩に担いでいる。
 # speaker: eg_captain_mahmoud
 # term: eg_term_amun
+# term: eg_term_opet
 オペトの祭りだ。年に一度、カルナックの神殿のアメンの像が、奥さんのムトと息子のコンスと一緒に、舟に乗ってここまで来た
 # speaker: eg_captain_mahmoud
+# term: eg_term_mut
+# term: eg_term_khonsu
 そして、この神殿にしばらく泊まっていくんだ
 # speaker: eg_captain_mahmoud
 川を行く本物の舟は、レバノン杉で造って、金を張ってあった
@@ -461,6 +471,7 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
 # speaker: eg_captain_mahmoud
 開けない。これは、わたしの帰り道の舟だ
 # speaker: eg_rashid
+# term: eg_term_pound
 では、わたしが買おう。値段を言ってくれ。それより一ポンドも高くは払わないが
 # speaker: eg_captain_mahmoud
 売らない。……あんたは、値段の話から始めたからな
