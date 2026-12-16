@@ -938,6 +938,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # background: eg_bg_cairo_night_train
 # ambience: eg_amb_night_train
 # speaker: narrator
+# leave: eg_rashid
 列車が動きだした。
 { cond("done eg_cairo_special_b_ramses_station"):
     # speaker: narrator
@@ -990,6 +991,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # reaction: heroine,exasperated,sweat
 それって、安心していいところですか？
 # speaker: eg_samir
+# leave: eg_samir
 ……はい。たぶん
 { cond("item eg_cairo_fanous held"):
     # speaker: narrator
@@ -1327,6 +1329,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
     # speaker: eg_samir
     ……さあ。夜の線路には、いろいろおります
     # speaker: narrator
+    # leave: eg_samir
     サミールが盆を置いて出ていくと、彼女は本のページを指でたたいた。
     # speaker: heroine
     # reaction: heroine,teasing_big,music
@@ -1429,6 +1432,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 # speaker: eg_samir
 失礼いたします。三回たたいたのは、急ぎの用だからです。……朝食のお時間を、お伝えし忘れておりました
 # speaker: narrator
+# leave: eg_samir
 サミールの足音が、廊下の向こうへ遠ざかっていった。壁の向こうで、彼女が枕に顔をうずめて笑う気配がした。
 ->->
 = seat_night
@@ -1547,6 +1551,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 = twin_night
 # background: eg_bg_cairo_station
 # speaker: narrator
+# leave: eg_cairo_hotel_manager
 # term: eg_term_upper_egypt
 上エジプト駅に着くと、南へ向かう夜行列車が、もうホームに入っていた。
 { cond("not seen eg_cairo_depart_again"):
@@ -1588,6 +1593,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 = single_night
 # background: eg_bg_cairo_station
 # speaker: narrator
+# leave: eg_cairo_hotel_manager
 上エジプト駅に着くと、南へ向かう夜行列車が、もうホームに入っていた。
 { cond("not seen eg_cairo_depart_again"):
     # speaker: narrator
@@ -1606,6 +1612,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 = seat_night
 # background: eg_bg_cairo_station
 # speaker: narrator
+# leave: eg_cairo_hotel_manager
 上エジプト駅に着くと、南へ向かう夜行列車が、もうホームに入っていた。
 { cond("not seen eg_cairo_depart_again"):
     # speaker: narrator
