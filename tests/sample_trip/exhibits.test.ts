@@ -81,6 +81,9 @@ describe("the door's stone in the clock tower's guide", () => {
     expect(markup).toContain(`aria-label="時計塔の扉石を大きく見る"`);
     expect(markup).toContain(`src="/${path}"`);
     expect(markup).toContain("left:39%;top:26%;width:49%;height:25%");
+    // The whole first (2026-12-16): the picture glides in to the part once the frame is on the screen.
+    expect(markup).toContain(`data-scale="1"`);
+    expect(markup).toContain("transform:translate(0%, 0%) scale(1)");
     expect(markup).toContain("見本の時計塔の扉の上");
     expect(markup).toContain("（見本用に図形だけで描いた絵です）");
     expect(renderToStaticMarkup(createElement(ExhibitShowLayer, { exhibit: { id: "smp_exhibit_gone" } }))).toBe("");

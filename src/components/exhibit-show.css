@@ -24,6 +24,16 @@
   position: relative;
   display: block;
   align-self: center;
+  overflow: hidden;
+  border-radius: var(--ds-radius-control);
+}
+/* The picture moving in to the part the line points at (ExhibitShow.tsx; 2026-12-16 user decision 「すべておすすめで」): the
+   same glide as an exhibit opened larger's (--motion-slow), its outline moving with it. At once where motion is reduced
+   (styles.css stops every transition). */
+.exhibit-show-zoom {
+  display: block;
+  transform-origin: center;
+  transition: transform var(--motion-slow) var(--ease-in-out);
 }
 .exhibit-show-picture img {
   display: block;
@@ -33,7 +43,6 @@
   /* As a line's photo (photo-show.css): 40 % of the screen at most, within the room above the window less the frame's own
      room round it and its words, and smaller only where it would still be over the talk (--photo-fit). */
   max-height: max(var(--ds-size-5), min(40dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-8) - var(--ds-space-6)), var(--photo-fit, 100dvh)));
-  border-radius: var(--ds-radius-control);
 }
 .exhibit-show-words {
   display: flex;
@@ -72,6 +81,11 @@
     inset 0 0 0 var(--ds-edge-thin) color-mix(in srgb, var(--ds-shade) 70%, transparent);
   pointer-events: none;
   animation: ds-fade-in var(--motion-short) var(--ease-out);
+}
+.exhibit-show-picture .exhibit-focus {
+  transition-property: width, height, left, top;
+  transition-duration: var(--motion-slow);
+  transition-timing-function: var(--ease-in-out);
 }
 
 /* 旅の展示室's page in the note (ExhibitsPage.tsx; the cards are 旅の図鑑's, glossary.css): one grid of cards in the
