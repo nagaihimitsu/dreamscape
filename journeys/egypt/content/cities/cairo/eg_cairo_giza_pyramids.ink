@@ -66,6 +66,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 その舟の縫い目だけは、ぼくにはほどけなかった。……何回やっても、結び目に爪も入らなかったんだ
 # speaker: narrator
+# term: eg_term_bread_bicycle
 坂の下から、自転車のベルの音がした。
 # speaker: narrator
 荷台に大きな籠を積んだ自転車を、誰かが押して砂の坂を上ってくる。籠には、布をかけたパンが山になっていた。
@@ -149,9 +150,11 @@ wrong: 牢屋でもナポレオンの陣地でもなく、ピラミッドを造�
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
     # speaker: eg_said_baker
+    # term: eg_term_beer
     墓だ。あの世で食べるパンとビールまで、添えてあった
 - else:
     # speaker: eg_said_baker
+    # term: eg_term_beer
     牢屋でも、陣地でもない。造った者たちの墓だ。パンとビールの壺まで、添えてあった
 }
 # speaker: eg_said_baker
@@ -188,9 +191,11 @@ wrong: 奴隷の名簿でも、隠し部屋の計画でもありません。メ�
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
     # speaker: eg_said_baker
+    # term: eg_term_tura
     石を運んだ一隊の日誌だ。トゥーラから、白い石を舟で運んだ
 - else:
     # speaker: eg_said_baker
+    # term: eg_term_tura
     名簿でも、秘密の計画でもない。石を運んだ一隊の日誌だ。トゥーラから、白い石を舟で運んだ
 }
 # speaker: eg_said_baker
@@ -208,6 +213,7 @@ wrong: 奴隷の名簿でも、隠し部屋の計画でもありません。メ�
 食べ物を取りに舟を出した日のことも、書いてある。……腹が減っては、石は動かせない
 { cond("seen eg_cairo_gem_hull"):
     # speaker: heroine
+    # term: eg_term_khufu_boat
     大エジプト博物館で見たクフ王の船も、このピラミッドの脇から出てきたんだよね。板を縄で縫い合わせた船
     # speaker: eg_said_baker
     縫った舟は、ほどけば、また組める。……ほどき方を、知っていればな
@@ -253,6 +259,7 @@ wrong: 呪いでも、たたえる言葉でもありません。赤い字は、�
 # speaker: eg_rashid
 勘定のためか。……それなら、わたしにもよく分かる
 # speaker: eg_hazem
+# term: eg_term_khufu
 王さまの名前を、自分たちの組の名前に借りて……「クフは愛を呼び起こす」組か。ぼくの「カイロ一」より、ずっと大きく出たな
 # speaker: heroine
 # emotion: teasing
@@ -332,6 +339,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
     穴を掘った工事の費用と、ちょうど同じ額だ。……と、言われている
 }
 # speaker: eg_hazem
+# term: eg_term_caliph
 カリフが自分で置いたんだろ。……ずるいな
 # speaker: eg_said_baker
 ずるくても、掘った者たちは、ちゃんと払ってもらえた
@@ -391,6 +399,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
 # sources: none
 # background: eg_bg_cairo_giza_pyramids
 # speaker: narrator
+# term: eg_term_bread_bicycle
 自転車のベルの音が、坂の下へ遠ざかっていった。
 # speaker: narrator
 布の上に並んだ舟は、日の光を受けて、どれも同じ色に見えた。

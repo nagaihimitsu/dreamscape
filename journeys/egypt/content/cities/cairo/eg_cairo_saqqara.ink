@@ -51,6 +51,7 @@ INCLUDE modules.ink
     # item: eg_cairo_taameya
     # speaker: narrator
     # photo: eg_album_c094 # photo_caption: 運転手さんの昼ごはん
+    # term: eg_term_taameya
     薄いパンに、揚げた豆の団子と野菜がはさんである。{heroine_name}は両手で受け取って、ひと口かじった。
     # speaker: heroine
     # reaction: heroine,surprised,sweat
@@ -77,6 +78,7 @@ INCLUDE modules.ink
     # speaker: eg_ashraf
     そら豆だ。よその国の豆の揚げ団子は、ひよこ豆で作るのが多いだろう？
     # speaker: eg_ashraf
+    # term: eg_term_taameya
     でも、エジプトのターメイヤは、たいていそら豆なんだ
     # speaker: narrator
     そう言いながら、アシュラフは紙袋ごとこちらへ差し出した。
@@ -183,6 +185,7 @@ description: 階段ピラミッドの地下、東側の回廊から、石の器�
 # speaker: narrator
 壁の表面は平らではなかった。出っ張りと引っこみが縦の溝になって、波のように繰り返している。
 # speaker: narrator
+# term: eg_term_false_door
 壁のところどころに、閉じた扉の形が彫ってあった。
 # speaker: heroine
 # emotion: surprised
@@ -223,6 +226,7 @@ description: 階段ピラミッドの地下、東側の回廊から、石の器�
 # speaker: narrator
 壁から突き出した柱が二本ずつ組になって、奥へ奥へと続いている。柱は全部で四十本ある。
 # speaker: narrator
+# term: eg_term_reed
 柱は、葦の束をまとめて縛ったような形をしていた。表面には、縦の筋が細かく刻んである。
 # speaker: narrator
 {heroine_name}は、柱の一本に手のひらを当てた。
@@ -276,16 +280,19 @@ description: 階段ピラミッドの地下、東側の回廊から、石の器�
 # speaker: narrator
 声の主は、中庭のまん中に一人で立っていた。
 # speaker: narrator
+# term: eg_term_scarf
 二十代半ばくらいの女の人だった。淡い色のスカーフを巻いて、首から名札を下げている。
 # speaker: narrator
 片手で、角のすり切れた手帳を開いていた。
 # speaker: narrator
 けれど、彼女の前には誰もいなかった。
 # speaker: narrator
+# term: eg_term_camel
 少し離れた所で、ラクダの横にしゃがんだ男が、退屈そうに彼女を眺めているだけだ。
 # speaker: eg_marwa
 # unnamed
 # term: eg_term_imhotep
+# term: eg_term_mummy
 このピラミッドを設計したのは、王さまの大臣のイムホテプ。映画に出てくるミイラとは、別の人で、ございます
 # speaker: narrator
 彼女は手帳に目を落とし、同じ調子のまま続きを読み上げた。
@@ -395,6 +402,7 @@ wrong: 王は、石のまわりを走りました。曲がった石はセド祭�
 # emotion: teasing
 三十年がんばったのに、ごほうびじゃなくて、テストなんだ
 # speaker: eg_marwa
+# term: eg_term_sed
 そのお祭りには、もう一つ名前があります。……しっぽの祭り、です
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -492,6 +500,7 @@ wrong: 王は、石のまわりを走りました。曲がった石はセド祭�
 こちらを向いた面に、小さな穴が二つ並んで開いている。
 # speaker: eg_marwa
 # term: eg_term_serdab
+# local_word: eg_cairo_word_serdab
 セルダブで、ございます。……アラビア語で「地下室」という意味です
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -578,6 +587,7 @@ wrong: 穴は、像に宿った王が、外で行われる「口開け」の儀�
 # speaker: narrator
 ピラミッドを囲む壁の南の端に、もう一つ墓があった。
 # speaker: narrator
+# term: eg_term_cobra
 墓の石の壁の上の縁に、鎌首をもたげたコブラの頭が、ずらりと並んで彫られている。
 # speaker: eg_marwa
 南の墓で、ございます。ここは……
@@ -632,6 +642,7 @@ wrong: 穴は、像に宿った王が、外で行われる「口開け」の儀�
 # speaker: eg_marwa
 三十メートルくらいです。……今のは、手帳を見ないで言えました
 # speaker: narrator
+# term: eg_term_granite
 いちばん下には、桃色の花崗岩の大きな塊を組んで造った、石の棺の部屋があった。
 # speaker: narrator
 その先の低い通路を抜けたとき、電灯の光が壁に当たって、青く光った。
@@ -676,6 +687,7 @@ wrong: 青い壁は、王宮の壁に掛けた葦のむしろ（ござ）をま�
     草で編んだござを、焼き物で作ったんだ。……入口の廊下の柱と同じだね
 - else:
     # speaker: eg_marwa
+    # term: eg_term_reed
     むしろです。葦で編んだござを、王宮の壁に掛けていたんです
     # speaker: heroine
     # reaction: heroine,surprised,question
@@ -692,6 +704,7 @@ wrong: 青い壁は、王宮の壁に掛けた葦のむしろ（ござ）をま�
 # speaker: narrator
 青い壁の途中に、扉の形をした枠が三つ並んでいた。その中の一つに、王の姿が浮き彫りにしてある。
 # speaker: narrator
+# term: eg_term_crowns
 王は背の高い白い冠をかぶり、あごにひげを付けて、大きく足を開いて走っていた。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
@@ -731,6 +744,7 @@ wrong: 青い壁は、王宮の壁に掛けた葦のむしろ（ござ）をま�
 あ。……ねえ、あれがあるよ
 # speaker: narrator
 # local_word: eg_cairo_word_taameya
+# term: eg_term_taameya
 {heroine_name}が、こちらの鞄を指さした。鞄には、タクシーの運転手に持たされたターメイヤが入っている。
 * [ターメイヤの包みを、マルワに渡す # option: give_taameya]
     # give: eg_cairo_taameya eg_marwa
@@ -758,6 +772,7 @@ wrong: 青い壁は、王宮の壁に掛けた葦のむしろ（ござ）をま�
 スピーカーにすると、電話の向こうでテレビの音がしている。
 # speaker: eg_youssef
 # unnamed
+# local_word: eg_cairo_word_alo
 アロー？　マルワか。どうした。案内は明日だろう
 # speaker: eg_marwa
 お父さん。今、サッカラにいるの。日本の人が二人、練習のお客さんになってくれてる

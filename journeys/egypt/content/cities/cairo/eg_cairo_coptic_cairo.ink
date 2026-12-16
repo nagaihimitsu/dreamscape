@@ -122,6 +122,7 @@ description: 「吊り下げ教会」という名前は、教会がローマの�
 金箔一枚を、弁償。……そんな人、はじめて
 # speaker: eg_demiana
 # introduce: eg_demiana
+# term: eg_term_icon
 わたしはデミアナ。下の路地にある、聖画の店の娘よ。父が絵を描いて、金はわたしが貼るの
 # speaker: eg_demiana
 じゃあ、こうしましょう。帰るまでその金を指から落とさなかったら、帳消しにしてあげる
@@ -234,6 +235,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # speaker: narrator
 デミアナの声が、少し低くなった。ゆっくりと、節をつけて話している。父親の口まねらしい。
 # speaker: eg_demiana
+# term: eg_term_caliph
 むかし、カリフが総主教さまに言いました。「信仰があれば山も動く、と書いてあるのなら、動かしてみせよ」と
 # speaker: eg_demiana
 総主教さまは、三日のあいだ祈りました。三日目の朝、この教会に聖母さまが現れて、こう言いました
@@ -259,6 +261,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # speaker: eg_demiana
 それでね、総主教さまは、市場で——
 # speaker: narrator
+# term: eg_term_simon
 「シモン」
 # speaker: narrator
 低い声がした。いつの間にか、祈りを終えた黒い服の女性が、すぐ後ろに立っていた。
@@ -292,6 +295,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # speaker: eg_demiana
 シモンに言われたとおり、みんなで山に向かって、三度「主よ、あわれみたまえ」と叫んだ
 # speaker: eg_demiana
+# term: eg_term_moqattam
 すると、町の東にあるモカッタムの山が、持ち上がったの
 # speaker: eg_demiana
 総主教さまがお礼を言おうとして、右を見て、左を見たら……シモンは、もういなかった
@@ -309,10 +313,12 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # speaker: heroine
 ウンム・ミーナさん……。お名前は、ミーナさんっていうんですか？
 # speaker: eg_demiana
+# local_word: eg_cairo_word_umm
 ミーナは、この人の息子さんの名前よ。ウンム・ミーナは「ミーナのお母さん」っていう呼び名なの
 # speaker: eg_demiana
 こっちでは、いちばん上の子どもの名前で、親を呼ぶことがあるの
 # speaker: eg_demiana
+# term: eg_term_cat
 昔の偉い人には、「子猫のお父さん」って呼ばれた人もいるのよ。いつも猫を連れていたから
 # speaker: heroine
 # emotion: happy
@@ -378,6 +384,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # speaker: narrator
 開いた頁には、見慣れない字が並んでいた。ギリシャの字に似ているのに、ところどころに知らない形が混じっている。
 # speaker: eg_demiana
+# term: eg_term_coptic_script
 これが、この人の祈りの言葉。コプト語よ
 # speaker: eg_demiana
 ファラオの時代から続いてきたエジプトの言葉の、いちばん新しい姿なの
@@ -412,6 +419,7 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # speaker: eg_demiana
 それとね、「コプト」っていう言葉は、もとは「エジプト人」っていう意味なの
 # speaker: eg_demiana
+# local_word: eg_cairo_word_kibt
 ギリシャ語の「アイギュプティオス」が、アラビア語で「キブト」になって、それが「コプト」になったの
 # speaker: heroine
 # emotion: surprised
@@ -421,8 +429,10 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # speaker: eg_demiana
 この十字も見て。上が輪になってるでしょう
 # speaker: eg_demiana
+# term: eg_term_ankh
 昔の人は、古代の生命の印アンクを、取っ手つきの十字にして使ったの。服の織物にも、たくさん織りこんだのよ
 # speaker: eg_demiana
+# term: eg_term_alexandria
 アレクサンドリアの大きな神殿が壊されたとき、その石にこの印が彫ってあったんですって
 # speaker: eg_demiana
 古い神さまを信じる人たちは、「これは、これから来る命の印だ」って言ったの
@@ -563,9 +573,11 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
     # speaker: eg_hazem
     北行きのホームで見せた注文帳だよ。サラーハさんにも、売り物にはならないって言われたろ
     # speaker: eg_hazem
+    # term: eg_term_pound
     紙くず屋に持っていけば、三ポンドになる
 - else:
     # speaker: eg_hazem
+    # term: eg_term_pound
     ばあちゃんの注文帳だよ。四十年ぶんある。紙くず屋に持っていけば、三ポンドになる
 }
 # speaker: heroine
@@ -606,6 +618,7 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # speaker: narrator
 名前の横には、いつも同じ言葉が、少し怒った字で書き足してあった。
 # speaker: heroine
+# term: eg_term_haggling
 「値切ろうとした。半分」
 # speaker: eg_hazem
 ……ふはっ
@@ -692,6 +705,7 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 改札の手前の壁に、路線図が貼ってあった。線の上に、駅の丸がずらりと並んでいる。
 # speaker: heroine
 # voice: eg_cairo_trip_metro_009
+# term: eg_term_pound
 切符の値段は、乗る駅の数で変わるんだって。九駅までなら、一人十ポンド。十六駅までなら十二ポンド
 # speaker: heroine
 # emotion: serious

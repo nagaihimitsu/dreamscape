@@ -138,6 +138,7 @@ image: eg_img_cairo_museum_medjed
 -
 # speaker: heroine
 # reaction: heroine,teasing,music
+# term: eg_term_medjed
 答えは、メジェド。目が二つあって、体の下から足だけ出てる神さま
 # speaker: heroine
 # emotion: happy
@@ -160,6 +161,7 @@ image: eg_img_cairo_museum_medjed
 # speaker: narrator
 池の脇の庭には、学者たちの胸像がずらりと並んでいて、その真ん中に墓が一つある。
 # speaker: narrator
+# term: eg_term_scarf
 墓の前では、頭にスカーフを巻いた年配の女性が、小さな録音機を口もとに当てていた。
 # speaker: eg_farida
 # unnamed
@@ -252,6 +254,7 @@ image: eg_img_cairo_museum_medjed
 答えられなかったら、それはわたくしの案内が悪いということでございます。そこは書き直します
 # speaker: heroine
 # reaction: heroine,happy,sparkle
+# term: eg_term_medjed
 やります！　……あ、でも、わたしたち、二階の29室のメジェドを見に来たんです
 # speaker: narrator
 ファリーダの顔から、ガイドらしい笑顔がすっと消えた。
@@ -300,11 +303,13 @@ image: eg_img_cairo_museum_medjed
 ファリーダは、入口の近くにある黒っぽい石の板の前で足を止めて、録音機を構えた。
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_narmer
+# term: eg_term_narmer
 はい、皆さま。一番、ナルメル王のパレットでございます。今から五千年ほど前の物でございます
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_narmer # exhibit_focus: 0.40 0.07 0.115 0.085
 いちばん上の、二つの牛の顔のあいだに、四角い枠がございます
 # speaker: eg_farida
+# term: eg_term_catfish
 その中に、ナマズとノミが描かれております
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -366,6 +371,7 @@ wrong: 二つの絵は、物としてではなく、音として読みます。�
 # speaker: narrator
 男の肌は日焼けしたような濃い色に、女の肌は白く塗られている。二人とも、目がきらりと光って見えた。
 # speaker: eg_farida
+# term: eg_term_rahotep
 はい、皆さま。二番、ラーヘテプとネフェレトでございます
 # speaker: eg_farida
 ラーヘテプは王の息子で、ネフェレトはその奥さまでございます
@@ -414,6 +420,7 @@ wrong: 二つの絵は、物としてではなく、音として読みます。�
 三つ目は、玉座に座った王の像だった。黒っぽい硬い石で、手の指の爪まで彫ってある。
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_khafre
+# term: eg_term_khafre
 はい、皆さま。三番、カフラー王でございます。ギザの二つ目のピラミッドを建てた王さまでございます
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_khafre
@@ -431,6 +438,7 @@ wrong: 二つの絵は、物としてではなく、音として読みます。�
 # speaker: eg_farida
 # term: eg_term_horus
 # exhibit: eg_exhibit_cairo_museum_khafre # exhibit_focus: 0.14 0.04 0.15 0.2
+# term: eg_term_falcon
 ハヤブサの姿をした、ホルス神でございます。王の頭を、後ろから翼で包んでおられるのです
 # speaker: heroine
 # emotion: smile
@@ -446,6 +454,7 @@ wrong: 二つの絵は、物としてではなく、音として読みます。�
 ……ちっちゃい。これも、王さま？
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_khufu
+# term: eg_term_khufu
 はい、皆さま。四番、クフ王でございます。ギザでいちばん大きなピラミッドを建てた王さまでございます
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
@@ -539,9 +548,11 @@ wrong: 頭は、土の中に消えていました。ペトリーたちが3週間
 ファリーダはガラスに顔を寄せ、眼鏡を額に上げて、巻物を右から順に目でたどった。
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_medjed
+# term: eg_term_book_of_dead
 この死者の書の持ち主は、アンクエフエンコンス
 # speaker: eg_farida
 # term: eg_term_amun
+# term: eg_term_ra
 アメン・ラー神に仕えた神官でございますね。三千年ほど前の物です
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_medjed

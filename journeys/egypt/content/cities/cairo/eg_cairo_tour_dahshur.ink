@@ -99,6 +99,7 @@ INCLUDE modules.ink
 # background: default_scene
 # ambience: eg_amb_taxi_traffic
 # speaker: narrator
+# term: eg_term_donkey
 車はナイル川を渡って、南へ向かった。窓の外を、ロバの荷車と新しいビルが、代わる代わる流れていく。
 # speaker: narrator
 三つ目の信号で、{heroine_name}がこちらに目くばせをした。
@@ -132,6 +133,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ターレクの声が、少し低くなった。運転しているときと、お話をするときとでは、声が違うらしい。
 # speaker: eg_tarek
+# term: eg_term_khufu
 むかし、クフ王という王さまがいました。ギザで、いちばん大きなピラミッドを建てた王です
 # speaker: eg_tarek
 ある日、王さまの息子たちが一人ずつ前に進み出て、昔の王さまの時代の、不思議な話をしました
@@ -141,9 +143,11 @@ INCLUDE modules.ink
 ……その話を書いた三千年以上前の巻物が、今も残っています
 # speaker: eg_tarek
 # term: eg_term_westcar_papyrus
+# term: eg_term_papyrus
 ウェストカー・パピルスといいます。今は、ベルリンの博物館にあります
 # speaker: heroine
 # reaction: heroine,surprised,question
+# term: eg_term_ka
 ウェストカー……。「ウェスト」は西で、「カー」は車？
 # speaker: eg_tarek
 その巻物をエジプトから持ち帰った、イギリスの人の名前です
@@ -165,10 +169,13 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 それが、ねらいです
 # speaker: narrator
+# term: eg_term_date_palm
 車は、ナイルの西の岸に沿って南へ走った。椰子の林と、緑の畑が続いている。
 # speaker: eg_tarek
 ナイル川は、南から北へ流れます。ですから、ここでは南へ行くことを「上る」と言います
 # speaker: eg_tarek
+# term: eg_term_upper_egypt
+# term: eg_term_lower_egypt
 南が上エジプトで、北の海の方が下エジプト。わたしたちは今、川を上っているんです
 {
 - cond("done eg_luxor_special_b_train"):
@@ -207,8 +214,10 @@ INCLUDE modules.ink
 # person: eg_tarek
 # background: eg_bg_cairo_memphis
 # speaker: narrator
+# term: eg_term_date_palm
 椰子の林の中にある、ミト・ラヒーナという村で、車が止まった。
 # speaker: narrator
+# term: eg_term_memphis
 昔はここに、エジプトの都メンフィスがあった。今は、庭のような小さな野外博物館がある。
 { cond("tour eg_cairo_tour_dahshur by web"):
     # speaker: eg_tarek
@@ -294,8 +303,10 @@ INCLUDE modules.ink
 名前が、どこにも書いてないんです。ですから、顔を見て当てるしかありません
 # speaker: eg_tarek
 # term: eg_term_thutmose_iv
+# term: eg_term_hatshepsut
 ハトシェプスト女王だという本もあれば、アメンヘテプ2世だという本も、トトメス4世だという本もあります
 # speaker: eg_tarek
+# term: eg_term_amenhotep2
 ……みんな、顔を見て、自分の好きな王さまにしています
 # speaker: narrator
 {heroine_name}は、スフィンクスの顔の正面に回って、しばらく見ていた。
@@ -457,6 +468,7 @@ INCLUDE modules.ink
 # emotion: smile
 あくびの前払いです
 # speaker: eg_tarek
+# term: eg_term_khufu
 では、四つ目の話を。今度は、クフ王の時代にいた、本物の魔術師の話で……
 # speaker: heroine
 ううん。王さまの時代の話じゃなくて
@@ -526,6 +538,7 @@ INCLUDE modules.ink
     # speaker: narrator
     車が揺れるたびに、肩にのった彼女の頭が少しずれて、また元に戻った。
     # speaker: narrator
+    # term: eg_term_date_palm
     窓の外を、椰子の林と畑が、ゆっくり流れていく。
     # speaker: eg_tarek
     ……いい乗せ方です。わたしの車より、乗り心地がよさそうですね

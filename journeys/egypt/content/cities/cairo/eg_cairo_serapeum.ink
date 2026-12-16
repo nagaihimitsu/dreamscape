@@ -183,6 +183,7 @@ image: eg_img_cairo_serapeum_mariette_plate
 # emotion: teasing
 それで、今朝の市場はどうでした？
 # speaker: eg_petra
+# term: eg_term_bread_bicycle
 売っていたのは、ほとんど男の人だったわ。パンを並べた板を頭にのせて、自転車で走っていく人もいた。……それも、男の人
 # speaker: heroine
 # reaction: heroine,happy,music
@@ -216,6 +217,7 @@ image: eg_img_cairo_serapeum_mariette_plate
 ペトラはうれしそうにうなずいた。どうやら、本気でほめているらしい。
 # speaker: eg_petra
 # term: eg_term_ptah
+# term: eg_term_memphis
 そう。アピスは、メンフィスの神プタハが、生きた牛の姿になったもの。神殿で暮らしていた、本物の牛よ
 # speaker: eg_petra
 ……そして、アピスはいつも一頭だけ
@@ -312,6 +314,7 @@ wrong: くじでも、跡継ぎでもありません。神官たちは、決ま�
 次は、三巻の二十七章。この回廊で、いちばん読みたかった所よ
 # speaker: eg_petra
 # term: eg_term_cambyses
+# term: eg_term_persia
 カンビュセスという、ペルシアの王の話。エジプトを攻め取って、エジプトの王にもなった人よ
 # speaker: eg_petra
 ヘロドトスによると、王が遠征でたくさんの兵を失ってメンフィスに戻ってくると、町じゅうがお祭りをしていたの
@@ -348,6 +351,7 @@ wrong: くじでも、跡継ぎでもありません。神官たちは、決ま�
 # speaker: narrator
 通路の途中で、ペトラが足を止めた。
 # speaker: narrator
+# term: eg_term_granite
 そこには、灰色の花崗岩の棺が一つ、昔の入口だった所をふさぐように置かれていた。そのふたに、字の列が刻まれている。
 # speaker: eg_petra
 ここよ。この棺のふたに、その王の名前が刻まれているの
@@ -373,12 +377,14 @@ wrong: 怒りの言葉でも、こっそり葬った記録でもありません�
     ……父のために、大きな棺を作った。そう刻んであるわね
 - else:
     # speaker: eg_petra
+    # term: eg_term_osiris
     王が、父アピス・オシリスのために、大きな棺を作った。……そう刻んであるの
 }
 # speaker: heroine
 # reaction: heroine,surprised,question
 父って……牛が、王さまのお父さんなんですか？
 # speaker: eg_petra
+# term: eg_term_osiris
 エジプトの王は、神の子とされていたの。アピスは死ぬと、オシリスの神と一つになる。だから『父アピス・オシリス』と呼んだのよ
 # speaker: heroine
 この棺が入口をふさいじゃってるのは……？
@@ -407,11 +413,13 @@ wrong: 怒りの言葉でも、こっそり葬った記録でもありません�
 # speaker: eg_petra
 ふたの上の石は、墓を荒らした人たちが、さげすみの印として積んだんだろうって、彼は書いているわ
 # speaker: eg_petra
+# term: eg_term_hieroglyph
 牛の名前を削り取った碑も、たくさん見つかったの。まだヒエログリフを読める人がいた時代に、わざわざ削ってあるのよ
 # speaker: heroine
 # reaction: heroine,worried,sweat
 ……名前まで削ったんだ
 # speaker: eg_petra
+# term: eg_term_darius
 その下に、碑の訳が何十枚もあるわ。ダレイオスの碑もある
 # speaker: eg_petra
 でも、ダレイオスはカンビュセスの次の王だから、関係ないわね
@@ -442,6 +450,7 @@ wrong: 怒りの言葉でも、こっそり葬った記録でもありません�
 # speaker: heroine
 このダレイオスの碑のアピスは、『メスティウラー王の5年』に生まれたって書いてあります
 # speaker: heroine
+# term: eg_term_ra
 それから、このふたには『上下エジプトの王メスティウラー、ラーの息子カンビュセス』って刻んであります
 # speaker: eg_petra
 ……メスティウラー
@@ -498,6 +507,7 @@ wrong: 王が自分で付けたのでも、ヘロドトスが付けたのでも�
     エジプトの人が、異国の王のために名前を作ったのね
 - else:
     # speaker: eg_petra
+    # term: eg_term_udjahorresnet
     名前を作ったのは、エジプトの神官で、お医者さんでもあった人。ウジャホルレスネトという人よ
 }
 # speaker: eg_petra

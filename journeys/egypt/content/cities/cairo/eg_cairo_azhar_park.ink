@@ -70,6 +70,7 @@ description: ごみの丘だった公園で、庭師が門のように直角に�
 # speaker: narrator
 庭師は、はさみの先で、壁の途中の、ひときわ太い塔が並んだ所を指した。
 # speaker: eg_cairo_azhar_gardener
+# term: eg_term_barqiya
 あれが門だ。バルキーヤ門と言われている
 # speaker: eg_cairo_azhar_gardener
 ただ、学者の中には、本当は「新しい門」と呼ばれていた門だろう、と言う人もいる
@@ -160,6 +161,8 @@ description: ごみの丘だった公園で、庭師が門のように直角に�
 # emotion: smile
 庭師さん。ごみの山を公園にするなんて、誰が考えたんですか？
 # speaker: eg_cairo_azhar_gardener
+# term: eg_term_aga_khan
+# term: eg_term_caliph
 お金を出したのは、アーガー・ハーンという人だ。この町を造った、ファーティマ朝のカリフたちの子孫だそうだ
 { cond("done eg_cairo_main_khan_el_khalili_battle"):
     # speaker: heroine

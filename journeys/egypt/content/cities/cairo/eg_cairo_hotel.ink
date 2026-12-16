@@ -25,6 +25,7 @@ INCLUDE modules.ink
 # se: car_horn
 空港から乗ったタクシーは、宿の手前の角を曲がるまで、ずっとクラクションを鳴らしていた。
 # speaker: narrator
+# term: eg_term_downtown
 宿は、ダウンタウンにある古い建物だった。ビルとビルの間の細い空に、夕焼けの桃色が少しだけ残っている。
 # speaker: narrator
 車を降りると、宿の入口の段に、アイロンのきいたシャツを着た青年が座っていた。
@@ -68,6 +69,7 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 今夜の案内は、ただでいいよ。明日からは、払える分だけ払ってくれればいい
 # speaker: eg_hazem
+# term: eg_term_sleeper
 それから、ルクソールの案内もできるよ。カイロから夜の寝台列車に乗れば、ひと晩で着く
 # speaker: eg_hazem
 行ったあと、またカイロに戻ってくることもできる。カイロとルクソールは、行ったり来たりして楽しむのがいちばんだよ
@@ -182,12 +184,14 @@ INCLUDE modules.ink
 お目が高いね。それは、ある工房で手彫りした舟なんだ。その工房の舟の中でも、いちばんの出来だよ。だから、店先に飾ってるのさ
 # speaker: eg_adly
 # local_word: eg_cairo_word_kam
+# term: eg_term_pound
 カーム？　いくらか聞きたいって顔だね。……六百ポンドだよ
 # speaker: narrator
 {heroine_name}は舟を手に取ってから、こちらに小声で話しかけてきた。
 # speaker: heroine
 # emotion: worried
 # voice: eg_cairo_arrival_stall_005
+# term: eg_term_haggling
 ねえ。値切るのって、失礼にならないのかな
 # speaker: eg_hazem
 ここでは、値切らないほうが失礼なんだ。値段は、店の人と話して決めるものだからね
@@ -430,6 +434,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # speaker: eg_hazem
 ナビーラは、ばあちゃんの名前だよ
 # speaker: eg_rashid
+# term: eg_term_pound
 四十年間、あの人はわたしに一ポンドもまけなかった。わたしも、一ポンドも多く払わなかった
 # speaker: eg_rashid
 ……いい取引相手だった
@@ -471,6 +476,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # emotion: serious
 売りません
 # speaker: heroine
+# term: eg_term_haggling
 初めて自分で選んで、自分で値切って買った舟なんです。中に何が入っていても、いなくても
 # speaker: narrator
 ラシードは怒らなかった。むしろ、少し満足そうにうなずいた。
@@ -599,6 +605,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 朝の食堂に、焼きたてのパンの匂いが流れてきた。
 # speaker: narrator
 # photo: eg_album_c027 # photo_caption: 自転車の荷台に積まれたパンの山
+# term: eg_term_bread_bicycle
 戸口で、日焼けした男が自転車の荷台から大きな籠を下ろしている。籠には、平たくて丸いパンが山のように入っていた。
 # speaker: eg_said_baker
 # unnamed
@@ -650,6 +657,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # person: eg_said_baker
 # background: eg_bg_cairo_hotel
 # speaker: narrator
+# term: eg_term_bread_bicycle
 今朝も同じ時間に、あの自転車のベルが鳴った。
 # speaker: narrator
 # photo: eg_album_c030 # photo_caption: 戸口でパンを待つ朝
@@ -680,6 +688,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # speaker: eg_said_baker
 # unnamed
 # local_word: eg_cairo_word_aish
+# term: eg_term_aish
 アエーシ
 # speaker: heroine
 # emotion: smile
@@ -736,6 +745,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 ……木を、削っていた
 # speaker: narrator
 # photo: eg_album_c033 # photo_caption: 舟の舳先をなでる指
+# term: eg_term_bread_bicycle
 自転車が角を曲がって見えなくなってから、{heroine_name}は、自分の舟の舳先を指でそっとなでた。
 -> END
 
@@ -774,6 +784,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # speaker: eg_said_baker
 ある。窯から、人の口までの道だ
 # speaker: narrator
+# term: eg_term_bread_bicycle
 それが冗談だったのかどうか、{heroine_name}には分からなかった。サイードは、もう自転車のベルを鳴らしていた。
 -> END
 
@@ -1390,6 +1401,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # speaker: narrator
 紙の端が、パンの湯気で少しだけ反っている。
 # speaker: narrator
+# term: eg_term_bread_bicycle
 戸口に、自転車の荷台へ籠を戻している男の背中が見えた。
 { cond("seen eg_cairo_bread_2"):
     # speaker: eg_said_baker
@@ -1515,6 +1527,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # speaker: narrator
 サイードが値段を言った。ラシードは、言われたとおりの金を台に置いた。
 # speaker: narrator
+# term: eg_term_pound
 一ポンドもまけさせず、一ポンドも多く払わずに。
 # speaker: eg_rashid
 ……正しい値段だ
@@ -1576,6 +1589,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
     いらないよ。……見習いなのは、本当のことだから
 }
 # speaker: narrator
+# term: eg_term_bread_bicycle
 ハーゼムは籠を一つ抱えて、店の脇の古い自転車にまたがり、サイードの後を追っていった。
 # speaker: narrator
 ラシードは杖をついて、サラーハは帳面を閉じて、それぞれの道へ戻っていった。
@@ -1759,5 +1773,6 @@ description: カイロの宿の屋上で。たとえ話にならない場所を�
 # speaker: narrator
 風が吹いて、敷布がまた帆のようにふくらんだ。
 # speaker: narrator
+# term: eg_term_bread_bicycle
 下の通りを、パンを積んだ自転車が、ベルを鳴らして通っていった。
 -> END

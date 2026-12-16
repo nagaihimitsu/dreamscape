@@ -51,6 +51,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: smile
 # voice: eg_cairo_depart_first_hotel_002
+# term: eg_term_sleeper
 寝台列車の切符の取り方、支配人さんに教わったの。席の種類が、いくつかあるみたい
 # speaker: heroine
 # voice: eg_cairo_depart_first_002
@@ -153,6 +154,7 @@ INCLUDE modules.ink
 # person: eg_rashid
 # background: eg_bg_cairo_station
 # speaker: narrator
+# term: eg_term_upper_egypt
 上エジプト駅に着いて、ホームへ下りる階段の上で切符を確かめていたときだった。
 # speaker: eg_hazem
 # se: footsteps_run
@@ -276,6 +278,7 @@ INCLUDE modules.ink
 宿で、南行きの夜行に乗ると聞いて、歩いてきた
 # speaker: eg_rashid
 # unnamed
+# term: eg_term_pound
 タクシーは四十ポンドだと言った。この距離なら、三十ポンドが正しい値段だ
 # speaker: eg_hazem
 ラシードさん……
@@ -324,6 +327,7 @@ INCLUDE modules.ink
 # emotion: serious
 売りません
 # speaker: heroine
+# term: eg_term_haggling
 初めて自分で選んで、自分で値切って買った舟なんです。中に何が入っていても、いなくても
 # speaker: eg_rashid
 わたしにとって、値段は約束だ。正しい値段より一ポンドでも高ければ、買わない。タクシーにも乗らずに歩く
@@ -486,6 +490,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 # background: eg_bg_cairo_station
 # bgm: eg_unanswered_questions
 # speaker: narrator
+# term: eg_term_upper_egypt
 上エジプト駅の真新しいホームに、南へ向かう長い夜行列車が入ってきた。
 { cond("seen eg_cairo_depart_first_night"):
     # speaker: narrator
@@ -541,6 +546,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 # emotion: surprised
 王さまの足もとで？
 # speaker: eg_mustafa
+# term: eg_term_sleeper
 ええ。広場には、大きな石の王が立っていたのです。南へ行く寝台列車も、毎晩あの駅から出ておりました
 # speaker: eg_mustafa
 発車する前の列車の窓に、夕刊を投げこむのが、わたくしの商売でして
@@ -585,9 +591,11 @@ wrong: 広場は、首相の名前ではなく王の名前をもらって、「�
 # background: eg_bg_cairo_station
 { quiz_correct:
     # speaker: eg_mustafa
+    # local_word: eg_cairo_word_bab_al_hadid
     そのとおり。王が来て、広場は王の名前になりました。それまでは、バーブ・アル＝ハディード。「鉄の門」という意味です
 - else:
     # speaker: eg_mustafa
+    # local_word: eg_cairo_word_bab_al_hadid
     広場は、名前が「ラムセス広場」に変わったのです。それまでは、バーブ・アル＝ハディード。「鉄の門」という意味です
 }
 # speaker: eg_mustafa
@@ -648,9 +656,11 @@ wrong: 像を傷めていたのは、噴水の水でも拡声器の音でもな�
 # background: eg_bg_cairo_station
 { quiz_correct:
     # speaker: eg_mustafa
+    # term: eg_term_metro
     車の煙と、揺れ。……地下鉄なら、わたくしの足の下も毎日通っておりました。新聞の束の紐が、ときどき震えたものです
 - else:
     # speaker: eg_mustafa
+    # term: eg_term_metro
     車の煙と、車や地下鉄の揺れだそうです。……地下鉄なら、わたくしの足の下も毎日通っておりました
 }
 # speaker: eg_mustafa
@@ -780,6 +790,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 === eg_cairo_special_b_ramses_station_press ===
 # background: eg_bg_cairo_station
 # speaker: eg_mustafa
+# term: eg_term_sleeper
 夜行列車だって同じです。寝台列車は、もうラムセス駅からは出ません。切符の窓口だけが、まだあちらに残っている
 # speaker: eg_mustafa
 切符は売るのに、列車は出さない。おかげで、わたくしも夕刊を抱えて、ここまで引っ越しです
@@ -812,6 +823,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # background: eg_bg_cairo_station
 { cond("not done eg_cairo_special_b_ramses_station"):
     # speaker: narrator
+    # term: eg_term_upper_egypt
     上エジプト駅のホームでは、新聞の束を抱えた老人が、列車の窓から窓へ新聞を売り歩いていた。
     # speaker: eg_mustafa
     # unnamed
@@ -857,6 +869,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 # speaker: eg_rashid
 わたしは、眠ることに金は払わない
 # speaker: eg_hazem
+# term: eg_term_haggling
 ばあちゃんも言ってたよ。「あの人は、眠ることまで値切る」って
 # speaker: narrator
 ハーゼムは、持っていた封筒を、{heroine_name}の前に突き出した。
@@ -1022,6 +1035,7 @@ wrong: 同じ名前で呼ばれていたのは、駅前の広場です。1955年
 彼女はページをめくりながら、ときどき指を止めた。列車が揺れるたびに、灯りの輪も揺れる。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# term: eg_term_book_of_gates
 ……あった。ねえ、見て。「門の書」だって
 # speaker: heroine
 # emotion: serious
@@ -1068,6 +1082,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 = reading
 # speaker: heroine
 # emotion: serious
+# term: eg_term_solar_boat
 それでね、この本に、太陽の舟は二隻あるって書いてあるの
 # speaker: heroine
 # emotion: serious
@@ -1177,8 +1192,10 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 # speaker: narrator
 彼女は、閉じかけていた本をもう一度開いた。
 # speaker: heroine
+# term: eg_term_amduat
 この本には、夜の地図がもう一つ載ってるの。「アムドゥアト」っていう、冥界にあるものの書
 # speaker: heroine
+# term: eg_term_apep
 夜の七つ目の時、真夜中ごろに、大蛇のアポピスが出るんだって。太陽の舟を止めようとする蛇なの
 # speaker: heroine
 冥界のナイルの水を音を立てて吸いこんで、川を浅くして、舟を砂の上に乗り上げさせようとするんだって
@@ -1237,9 +1254,11 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 -
 # speaker: heroine
 # emotion: serious
+# term: eg_term_set
 それでね。アポピスを止めるのは、セトっていう神さまなの
 # speaker: heroine
 # emotion: serious
+# term: eg_term_book_of_dead
 「死者の書」だと、セトが槍で大蛇の体を突き刺して、飲みこんだ水を全部吐き出させるの
 # speaker: heroine
 # emotion: serious
@@ -1260,6 +1279,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 - else:
     # speaker: heroine
     # emotion: teasing
+    # term: eg_term_osiris
     セトって、お兄さんのオシリスを殺した、あのセトだよ。エジプトの神話の、いちばんの悪役
     # speaker: heroine
     # emotion: smile
@@ -1527,6 +1547,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 = twin_night
 # background: eg_bg_cairo_station
 # speaker: narrator
+# term: eg_term_upper_egypt
 上エジプト駅に着くと、南へ向かう夜行列車が、もうホームに入っていた。
 { cond("not seen eg_cairo_depart_again"):
     # speaker: narrator
@@ -1663,6 +1684,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 -> END
 = bread
 # speaker: narrator
+# term: eg_term_bread_bicycle
 表で、自転車のベルが鳴った。戸口で、日焼けした男が大きな籠を下ろしている。
 { cond("seen eg_cairo_bread_2"):
     # speaker: heroine

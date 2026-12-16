@@ -209,8 +209,11 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 # emotion: surprised
 開いてるお墓、毎日ちがうんだ。……お墓にも、お休みの日があるんだね
 # speaker: narrator
+# term: eg_term_ramesses6
+# term: eg_term_seti1
 ふつうの券のほかに、ラムセス6世の墓の券と、セティ1世の墓の券を、二枚ずつ買った。
 # speaker: narrator
+# term: eg_term_pound
 セティ1世の墓の券は、一人二千ポンドだった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
@@ -222,8 +225,11 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 # speaker: heroine
 あの山、ピラミッドみたい。……あれも、誰かが作ったのかな
 # speaker: eg_rashid
+# local_word: eg_luxor_word_qurn
 あれは人ではなく、神が作ったほうだな。今の名前はクルン。「角」という意味だ
 # speaker: eg_rashid
+# term: eg_term_cobra
+# term: eg_term_meretseger
 昔は、あの峰に女神が住んでいた。コブラの姿をしたメレトセゲルだ。……名前の意味は、「沈黙を愛する女」
 # speaker: heroine
 # emotion: teasing
@@ -248,6 +254,7 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 -> eg_luxor_valley_of_kings_guide ->
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
+# term: eg_term_ramesses6
 ラムセス6世の墓の入口は、谷の道に向かって大きく開いていた。隠そうという気が、少しもない入口だった。
 # speaker: narrator
 # term: eg_term_scarab
@@ -352,6 +359,7 @@ wrong: 本当に書かれているのは「ヒエログリフが読めない！�
 }
 # speaker: narrator
 # letter: note
+# term: eg_term_hieroglyph
 「ヒエログリフが読めない！」
 # speaker: narrator
 彼女は口を押さえて、声を出さずに肩をふるわせた。ヒエログリフが読めないのは、彼女も二千年前の旅人と同じだった。
@@ -376,11 +384,13 @@ wrong: 本当に書かれているのは「ヒエログリフが読めない！�
 今度は、ラシードもちゃんとささやき声で言った。
 
 # speaker: narrator
+# term: eg_term_cobra
 通路の先の広間には、王が神々の前に立つ絵がいくつもあった。その中に、コブラの姿をした女神もいた。
 # speaker: narrator
 ハサンは女神を指さしてから、真上を指さした。天井のずっと向こうにある、谷の上の峰のほうを。
 # speaker: narrator
 # letter: note
+# term: eg_term_meretseger
 メレトセゲル。この上の峰にいる女神だ。
 # speaker: narrator
 彼女は、さっきラシードから聞いた「沈黙を愛する女」の話を思い出したらしい。壁の女神とハサンの顔を、見比べていた。
@@ -389,6 +399,7 @@ wrong: 本当に書かれているのは「ヒエログリフが読めない！�
 # speaker: narrator
 女神の体の中には、太陽と星と舟が、びっしり描かれている。
 # speaker: narrator
+# term: eg_term_burial_chamber
 さらに通路を下って、いちばん奥の部屋に出た。王の棺を納める部屋、玄室だ。
 # speaker: narrator
 # quiet: line
@@ -401,6 +412,7 @@ wrong: 本当に書かれているのは「ヒエログリフが読めない！�
 二人の体の中を、小さな赤い丸が、点々と並んで進んでいく。
 # speaker: narrator
 # letter: note
+# term: eg_term_nut
 空の女神、ヌト。
 # speaker: narrator
 # letter: note
@@ -515,8 +527,10 @@ wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を�
 # speaker: narrator
 ハサンのあとについて、谷の奥へ続く細い枝道に入った。
 # speaker: eg_hasan
+# term: eg_term_seti1
 次は、セティ1世の墓だ。この谷でいちばん長い墓で、入口から奥まで百三十七メートルある
 # speaker: eg_hasan
+# term: eg_term_belzoni
 見つけたのは、ベルツォーニというイタリアの男だ。一八一七年に、雨が降ると水が集まる窪みを、勘で掘らせたんだ
 # speaker: eg_rashid
 もとは、ロンドンの見世物小屋や大通りで、力自慢の芸をしていた男だ。二メートルを超える大男でな
@@ -657,9 +671,12 @@ wrong: 描かれているのは、神ホルスに導かれてあの世へ向か�
 もう片方の手では、首飾りのような物を王に差し出していた。
 # speaker: narrator
 # letter: note
+# term: eg_term_hathor
+# term: eg_term_menat
 女神ハトホルだ。首飾りはメナトといって、守りのしるし。
 # speaker: narrator
 # letter: note
+# term: eg_term_isis
 ベルツォーニは、この絵に「イシスが英雄を迎える」と題を付けた。
 # speaker: narrator
 彼女は、女神と王がつないだ手を、じっと見ていた。
@@ -672,6 +689,7 @@ wrong: 描かれているのは、神ホルスに導かれてあの世へ向か�
 ハサンが記録簿に書いて、ラシードに見せた。ラシードはそれを読むと、こちらにも見せてくれた。
 # speaker: narrator
 # letter: note
+# term: eg_term_champollion
 シャンポリオン。ヒエログリフの読み方を見つけた男だ。この通路の女神の絵を、壁ごと切り取って持っていった。
 # speaker: narrator
 # letter: note
@@ -686,14 +704,18 @@ wrong: 描かれているのは、神ホルスに導かれてあの世へ向か�
 # speaker: narrator
 通路のいちばん奥に、玄室があった。
 # speaker: narrator
+# term: eg_term_hippo
+# term: eg_term_crocodile
 丸い天井は、黒に近い青だった。そこに、星座の動物たちが描かれている。カバ、ワニ、ハヤブサの頭の人、牛。
 # speaker: narrator
+# term: eg_term_falcon
 その下の床の真ん中に、何も置かれていない場所があった。
 # speaker: narrator
 # term: eg_term_alabaster
 ハサンが、記録簿に書いた。
 # speaker: narrator
 # letter: note
+# term: eg_term_sarcophagus
 王の石棺があった所だ。白いアラバスターの石棺で、光を当てると透けた。
 # speaker: narrator
 # letter: note
@@ -709,6 +731,7 @@ wrong: 描かれているのは、神ホルスに導かれてあの世へ向か�
     ラムセス2世も、ここにいたんですか？
     # speaker: narrator
     # letter: note
+    # term: eg_term_mummy
     いた。墓が荒らされたあと、神官たちが、息子のラムセス2世のミイラを父のこの墓に移した。しばらくは親子で一緒だった。
     # speaker: narrator
     彼女は、文明博物館で聞いた話を、ここで確かめたかったのだろう。天井の星座の動物たちを見上げて、小さくうなずいた。
@@ -719,9 +742,11 @@ wrong: 描かれているのは、神ホルスに導かれてあの世へ向か�
 壁には、大きな牛の絵があった。体に星をちりばめた牛のおなかを、一人の神が両腕を上げて支えている。
 # speaker: narrator
 # letter: note
+# term: eg_term_heavenly_cow
 「天の牝牛の書」。人間が滅ぼされかけた話だ。
 # speaker: narrator
 # letter: note
+# term: eg_term_ra
 太陽の神ラーが年をとると、人間たちが言うことを聞かなくなった。ラーは人間を罰するために、娘の女神を送った。
 # speaker: narrator
 # letter: note
@@ -749,6 +774,7 @@ wrong: ラーは、ビールに赤い土を混ぜて血に見せかけ、夜の�
 }
 # speaker: narrator
 # letter: note
+# term: eg_term_beer
 ビールのおかげで、人間は助かった。
 # speaker: narrator
 ラシードが、ハサンの鉛筆を借りて、その下に書き足した。
@@ -830,9 +856,11 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 # background: eg_bg_luxor_valley_of_kings
 { quiz_correct:
     # speaker: eg_hasan
+    # term: eg_term_scorpion
     「サソリに刺されたから休む」。……三千年前も、今と同じだ
 - else:
     # speaker: eg_hasan
+    # term: eg_term_scorpion
     休んだ理由が書いてあるんだ。目の病気とか、サソリにひどく刺されたとかな。……三千年前も、今と同じだ
 }
 # speaker: eg_rashid

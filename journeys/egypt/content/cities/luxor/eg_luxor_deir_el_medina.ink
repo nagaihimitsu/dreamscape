@@ -78,15 +78,18 @@ description: 職人の村の現場監督パネブを訴えた文書（パピル�
 === eg_luxor_deir_el_medina_guide ===
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
+# term: eg_term_west_bank
 西岸の丘のあいだの細長い谷間に、村の跡があった。
 # speaker: narrator
 一本の細い道の両側に、腰ほどの高さの壁がぎっしり並んでいる。
 # speaker: narrator
+# term: eg_term_mudbrick
 石の土台に日干し煉瓦を積んだ、家の壁の跡だ。屋根は、もうどこにも残っていない。
 # speaker: heroine
 # emotion: surprised
 隣の家と、壁一枚でくっついてる。……ここが、王さまのお墓を掘った人たちの村？
 # speaker: narrator
+# term: eg_term_tomb_pyramid
 谷の西の斜面には、小さなピラミッドがいくつも建っていた。
 # speaker: narrator
 どれも二階建ての家くらいの高さで、とがった屋根の下に、戸口が一つずつ開いている。
@@ -115,6 +118,7 @@ description: 職人の村の現場監督パネブを訴えた文書（パピル�
 斜面の下のほうから、男の人の声が聞こえてきた。
 # speaker: eg_fathy
 # unnamed
+# term: eg_term_cat
 ……で、ここから下りるんだ。下りた先の戸口に、猫がいる。ナイフを持った猫だ。……と、ガイドが言ってた
 # speaker: eg_samiha
 # unnamed
@@ -131,6 +135,7 @@ description: 職人の村の現場監督パネブを訴えた文書（パピル�
 -> eg_luxor_deir_el_medina_guide ->
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
+# term: eg_term_tomb_pyramid
 小さなピラミッドの前の中庭に、年配の夫婦がいた。
 # speaker: narrator
 # term: eg_term_galabeya
@@ -146,6 +151,8 @@ description: 職人の村の現場監督パネブを訴えた文書（パピル�
 答えって……何の答えですか？
 # speaker: eg_fathy
 # introduce: eg_fathy
+# term: eg_term_ferry
+# term: eg_term_west_bank
 ……ファトヒーだ。川で渡し舟をやってる。東岸から、こっちの岸へ客を渡すんだ
 # speaker: narrator
 男の人は、日に焼けた手で、川のほうを指した。
@@ -153,6 +160,7 @@ description: 職人の村の現場監督パネブを訴えた文書（パピル�
 # cutin: name
 妻のサミーハです。この人、もう何十年も、毎朝、観光のお客さんをこっちの岸に渡してるの
 # speaker: eg_fathy
+# term: eg_term_cat
 ガイドたちは、行きの舟の上で、客に問題を出す。「墓の戸口の猫は、誰でしょう」とかな
 # speaker: eg_fathy
 答えは、向こう岸に着いてから言うんだ
@@ -195,6 +203,7 @@ description: 職人の村の現場監督パネブを訴えた文書（パピル�
 # reaction: heroine,surprised_big,exclamation
 ……わあ。全部、色が残ってる
 # speaker: eg_samiha
+# term: eg_term_sennedjem
 ここが、センネジェムさんのお墓。王さまのお墓を掘った職人の一人よ。この部屋は、長いほうでも五メートルくらいしかないの
 # speaker: eg_fathy
 狭いな。……おれの舟と同じくらいだ
@@ -230,9 +239,11 @@ wrong: 答えは、太陽神ラーです。死者の書の17章に付いた古�
 # background: eg_bg_luxor_deir_el_medina
 { quiz_correct:
     # speaker: eg_fathy
+    # term: eg_term_ra
     ラーか。……太陽の神さまが猫になって、蛇の首を切るのか
 - else:
     # speaker: eg_samiha
+    # term: eg_term_ra
     答えは、太陽の神さまのラーですって。ラーが猫になって、蛇の首を切るのね
 }
 # speaker: eg_fathy
@@ -246,6 +257,7 @@ wrong: 答えは、太陽神ラーです。死者の書の17章に付いた古�
 # exhibit: eg_exhibit_luxor_deir_cat # exhibit_focus: 0.03 0.06 0.33 0.89
 猫のうしろには、細い葉の茂った木が一本描かれていた。
 # speaker: narrator
+# term: eg_term_book_of_dead
 死者の書には、夜の戦いのあいだ、猫はこの木のそばにいた、と書かれている。
 # speaker: eg_fathy
 ……やっと、向こう岸の答えを一つ聞けた
@@ -257,6 +269,7 @@ wrong: 答えは、太陽神ラーです。死者の書の17章に付いた古�
 # exhibit: eg_exhibit_luxor_deir_iaru # exhibit_focus: 0.1 0.28 0.24 0.19
 白い服の男の人が、鎌で麦を刈っている。そのうしろで、白い服の女の人が、こぼれた穂を拾っていた。
 # speaker: eg_samiha
+# term: eg_term_field_of_reeds
 センネジェムさんと、奥さんのイイネフェルティさんよ。ここは「葦の原」っていう、あの世の楽園なの
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -286,9 +299,11 @@ wrong: 答えは七キュビト（3メートル半ほど）です。死者の書
 # background: eg_bg_luxor_deir_el_medina
 { quiz_correct:
     # speaker: eg_fathy
+    # term: eg_term_cubit
     七キュビトか。……おれの舟の帆柱くらいだな
 - else:
     # speaker: eg_fathy
+    # term: eg_term_cubit
     七キュビト？　……おれの舟の帆柱くらいあるぞ
 }
 # speaker: eg_samiha
@@ -361,6 +376,7 @@ wrong: 答えは、舟の部品の一つひとつに、名前を言い当てる�
 # speaker: narrator
 サミーハは、眼鏡を押し上げて、ゆっくり読んだ。
 # speaker: eg_samiha
+# term: eg_term_crocodile
 「きみの愛は、向こう岸にある。川が、ふたりのあいだを流れる。水は強く、浅瀬にはワニがいる」
 # speaker: eg_samiha
 「それでも、おれは水に入る。ワニは、ネズミに見える。流れは、地面に変わる。きみの愛が、おれを強くする」
@@ -396,10 +412,12 @@ wrong: 答えは、舟の部品の一つひとつに、名前を言い当てる�
 }
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
+# term: eg_term_love_song
 {heroine_name}は、サミーハの紙の詩と、壺の恋の歌を、声に出して読み比べた。
 # speaker: narrator
 壺の歌では、恋人どうしが、たがいを「妹」「兄」と呼んでいる。
 # speaker: heroine
+# term: eg_term_inundation
 「妹の愛は、向こう岸にある。ふたりのからだのあいだには、川がある。増水した水は強く、浅瀬ではワニが待っている」
 # speaker: heroine
 「わたしは水に入り、波を越えていく。ワニはネズミのように見え、流れは足もとの地面のよう。彼女の愛が、わたしを強くする」
@@ -457,8 +475,11 @@ wrong: 答えは、舟の部品の一つひとつに、名前を言い当てる�
 # speaker: narrator
 斜面を少し上った所に、もう一つ、墓の入口が開いていた。
 # speaker: eg_samiha
+# term: eg_term_inherkhau
+# term: eg_term_ramesses3
 インヘルカウさんのお墓よ。ラムセス3世と4世のころの、職人の組の長。……ここの壁に、歌が書いてあるの
 # speaker: narrator
+# term: eg_term_harper_song
 中に下りると、壁の一面に、竪琴を抱えた男の人が描かれていた。
 # speaker: narrator
 その前には、墓の主の夫婦が並んで座っている。竪琴弾きの前には、字の列が何行も続いていた。
@@ -550,10 +571,12 @@ wrong: 答えは「休みの日を過ごせ。心から愛する人と、生き�
 # speaker: eg_samiha
 それが入ってた巻物には、神さまたちの裁判の話も書いてあるの
 # speaker: eg_samiha
+# term: eg_term_nemty
 その話に、ネムティっていう渡し守の神さまが出てくるのよ
 # speaker: eg_fathy
 ……渡し守の？
 # speaker: eg_samiha
+# term: eg_term_isis
 神さまたちが、川の中の島で会議をすることになったの。ネムティは「イシス女神に似た女は、一人も渡すな」って言いつけられてた
 # speaker: eg_samiha
 そこへ、イシスがおばあさんに化けてやって来るの
@@ -568,6 +591,7 @@ wrong: 答えは「休みの日を過ごせ。心から愛する人と、生き�
 渡し守が、客を渡して罰を受けたのか！
 # speaker: heroine
 # emotion: teasing
+# term: eg_term_falcon
 ネムティは、ハヤブサの姿の神さまなんだって。足の指がないと、舟の上に止まっていられないよね
 # speaker: eg_fathy
 ……ひどい話だ。渡し守の仕事は、渡すことだろう
@@ -652,6 +676,7 @@ wrong: 答えは「休みの日を過ごせ。心から愛する人と、生き�
 # speaker: eg_fathy
 朝の川には、霧が出る。向こう岸が見えたり、見えなかったりするんだ。そこに、こいつが立ってた
 # speaker: eg_fathy
+# term: eg_term_crocodile
 ワニもいた。……いや、いた気がする。とにかく、おれが川の上で考えたんだ
 # speaker: eg_samiha
 ワニなんか、一度も見たことないくせに

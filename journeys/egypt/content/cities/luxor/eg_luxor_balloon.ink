@@ -145,6 +145,8 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
     スカラベだ。カルナックの池のほとりで、スカラベの像のまわりを歩いてる人たちがいたね
 }
 # speaker: eg_manar
+# term: eg_term_apep
+# term: eg_term_solar_boat
 でも、その前に蛇がいる。アペプ。夜のあいだ、太陽の舟を止めようとする大きな蛇
 # speaker: heroine
 # emotion: worried
@@ -169,6 +171,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 # emotion: teasing
 じゃあ、今朝お日さまが出たら、マナールさんのおかげですね
 # speaker: eg_manar
+# term: eg_term_baboon
 半分はね。残りの半分は、ヒヒのおかげ
 # speaker: heroine
 ……ヒヒ？
@@ -263,6 +266,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 -
 { cond("done eg_luxor_main_valley_of_kings_battle"):
     # speaker: heroine
+    # term: eg_term_nut
     王家の谷のお墓の天井に描かれてた女神さま、ヌトだっけ。夕方に太陽を飲みこんで、朝に産むんだって
     # speaker: heroine
     ……今、産まれたんだね
@@ -279,9 +283,11 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 空に上がってからも、マナールはときどき小さな声で数えていた。燃料の目盛り、風の向き、ほかの気球との距離。
 -> eg_luxor_balloon_spotting ->
 # speaker: narrator
+# term: eg_term_west_bank
 気球は、ナイルの西岸の上を、ゆっくり南へ流れていた。畑のあいだに、崩れた柱が並ぶ神殿が見えてくる。
 # speaker: eg_manar
 # term: eg_term_ramesses_ii
+# term: eg_term_ramesseum
 あれがラメセウム。ラムセス2世の神殿
 # speaker: eg_manar
 中庭に、倒れた王さまの像がある。座った姿の像で、昔は高さが十九メートルあった。……今は、ばらばら
@@ -293,6 +299,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 大きな王の像の台に、こう書いてあった、と
 # speaker: narrator
 # letter: card
+# term: eg_term_ozymandias
 王の中の王、オジマンディアスとは、わたしのことだ。
 # speaker: narrator
 # letter: card
@@ -396,6 +403,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
 どうぞ。数えるのは、わたしの仕事。見つけるのは、あなたたちの仕事
 # speaker: narrator
 # minigame: balloon_spotting auto together
+# term: eg_term_west_bank
 かごの縁から身を乗り出すと、朝の光の中に、西岸の畑と崖が広がっていた。
 * [見つけっこ：三つとも、こちらが先に見つけた # option: all_you]
     # speaker: heroine
@@ -417,6 +425,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
     彼女が下の子に手を振ると、子どもは跳びはねて、両手をもっと大きく振った。
 -
 # speaker: eg_manar
+# term: eg_term_baboon
 あの子も、ヒヒ一匹
 # speaker: heroine
 # emotion: teasing

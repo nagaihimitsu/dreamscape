@@ -77,6 +77,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: narrator
 ギザの台地の東の端に来た。観光バスが何台も並んで止まっていて、乾いた風が細かい砂を巻き上げていた。
 # speaker: narrator
+# term: eg_term_khafre
 柵の向こうに、スフィンクスが横たわっている。その後ろに、カフラー王のピラミッドがそびえていた。
 # speaker: heroine
 # emotion: surprised
@@ -188,6 +189,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: eg_rashid
 「声は一つなのに、四本足にも、二本足にも、三本足にもなるものは何か」と問うたのだ
 # speaker: eg_rashid
+# term: eg_term_oedipus
 答えられない者は、食われた。答えたのは、オイディプスという男だ
 # speaker: eg_rashid
 答えは、人。這う赤ん坊が四本足、歩く大人が二本足、杖をつく年寄りが三本足だ
@@ -229,9 +231,12 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: eg_rashid
 すると夢の中で、この方が王子に話しかけた。父親が息子に話すように
 # speaker: eg_rashid
+# term: eg_term_khepri
+# term: eg_term_ra
 「わたしは、おまえの父。ホルエムアケト＝ケプリ＝ラー＝アトゥム」
 # speaker: heroine
 # reaction: heroine,surprised,question
+# term: eg_term_atum
 名前、長い……
 # speaker: eg_rashid
 太陽の名前を、四つ重ねて名乗ったのだ
@@ -239,6 +244,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # term: eg_term_horus
 地平線のホルス。朝の太陽ケプリ。昼の太陽ラー。夕方の太陽アトゥム
 # speaker: eg_rashid
+# term: eg_term_crowns
 「おまえを、地上の王にしよう。白い冠と赤い冠をかぶせ、南と北の二つの国を、おまえのものにしよう」
 # speaker: eg_rashid
 ……その代わりに、神は、ひとつ頼みごとをした
@@ -317,8 +323,10 @@ wrong: 夏至のころの夕日は、クフ王とカフラー王の、二つの�
 # speaker: narrator
 ラシードは、背広の内ポケットから、小さな紙を出した。何度も折りたたまれて、角が丸くなっている。
 # speaker: eg_rashid
+# term: eg_term_haggling
 三つ目だ。……四十年前、わたしはナビーラの工房で、舟を一艘、値切ろうとした
 # speaker: eg_rashid
+# term: eg_term_pound
 あの人は、一ポンドも引かなかった。代わりに、なぞを出した。「解けたら値引きしてあげる」と言ってな
 # speaker: narrator
 ラシードは紙を開いた。ナビーラの手紙の、にじんだ最後の行と同じ形の字が並んでいた。
@@ -395,6 +403,7 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 { quiz_correct:
     # speaker: eg_rashid
     # local_word: eg_cairo_word_aish
+    # term: eg_term_aish
     ……アエーシ
     # speaker: narrator
     ラシードはその言葉を、噛みしめるように、口の中でもう一度くり返した。
@@ -402,6 +411,7 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
     # speaker: heroine
     # emotion: serious
     # local_word: eg_cairo_word_aish
+    # term: eg_term_aish
     ……アエーシ。答えはパンなんだ。名前の意味が、「命」
     # speaker: narrator
     ラシードは、紙から目を上げなかった。
@@ -430,6 +440,7 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 # speaker: narrator
 ハーゼムが、指を鳴らした。
 # speaker: eg_hazem
+# local_word: eg_cairo_word_aish_shamsi
 エジプトの南のほうに、アエーシ・シャムシっていうパンがあるんだ
 # speaker: eg_hazem
 「太陽のパン」って意味だよ。生地を、お日さまに当てて膨らませるんだ
@@ -445,6 +456,7 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 # speaker: narrator
 ラシードはしばらく黙っていた。それから、紙を元の折り目どおりにたたんだ。
 # speaker: eg_rashid
+# local_word: eg_cairo_word_shams
 アエーシとシャムス。パンと太陽か。……わたしは毎年、答えの半分を当てていたのか
 # speaker: eg_rashid
 あの人は、一ポンドも引かなかった。……だが、答えは毎年、半分ずつくれていたのだな
@@ -534,6 +546,7 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 {heroine_name}はバッグからあの小さな舟を出して、舳先の目を指でなぞった。
 # speaker: heroine
 # emotion: smile
+# term: eg_term_papyrus
 行こっか。……台地の下に、パピルスのお店がいっぱいあるんだって
 -> observe ->
 -> END
@@ -553,6 +566,7 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 # person: eg_shaimaa
 # background: default_scene
 # speaker: narrator
+# term: eg_term_papyrus
 台地を下りた通りに、パピルスの店が何軒も並んでいた。
 # speaker: narrator
 どの店先でも、古代エジプトの絵文字を描いたパピルスが、風に揺れている。
@@ -633,11 +647,13 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # reaction: heroine,surprised,question
 握られちゃう？
 # speaker: eg_shaimaa
+# term: eg_term_ra
 太陽の神さま、ラーの話よ。……ラーは年をとって、口からよだれを垂らすようになったの
 # speaker: heroine
 # emotion: exasperated
 神さまなのに……
 # speaker: eg_shaimaa
+# term: eg_term_isis
 女神のイシスは、そのよだれを土と練って、蛇を作った。それを、ラーが毎日通る道に置いたの
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang
@@ -649,6 +665,8 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # speaker: narrator
 シャイマーは、筆の尻で、紙の何も書いていない所をとんとたたいた。
 # speaker: eg_shaimaa
+# term: eg_term_khepri
+# term: eg_term_atum
 ラーは苦しみながら、自分の名前を並べた。朝はケプリ。昼はラー。夕方はアトゥム
 # speaker: eg_shaimaa
 でもイシスは首を振った。「その中に、あなたの本当の名前はない」
@@ -674,6 +692,7 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # speaker: eg_shaimaa
 でも、秘密の名前そのものは、どこにも書いてないの。この話が書かれたパピルスにもね
 # speaker: eg_shaimaa
+# term: eg_term_scorpion
 この話はね、蛇やサソリに噛まれた人を治すおまじないの中に書いてあったの
 # speaker: eg_shaimaa
 噛まれた人を、苦しむラーに見立てて、ラーと同じように治りますように、って
@@ -685,6 +704,7 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # speaker: eg_shaimaa
 王さまの名前を囲む輪も、名前を守るための輪だった、って言われてるの
 # speaker: eg_shaimaa
+# term: eg_term_shen
 あの輪のもとになったのは、シェンっていう、ひもを結んで閉じた輪の形。「いつまでも守る」っていう印なの
 # speaker: eg_shaimaa
 あなたたちも、名前を書いていかない？　一人ずつ、輪の中に
@@ -804,8 +824,10 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # sources: none
 # background: eg_bg_cairo_great_sphinx
 # speaker: narrator
+# term: eg_term_papyrus
 パピルスの店を出て、台地の入口の向かいの町まで戻った。
 # speaker: narrator
+# term: eg_term_camel
 土産物の店やラクダ引きがいて、家の窓には洗濯物が干してある。
 # speaker: narrator
 角の小さな店が、ちょうど鉄の戸を半分下ろしたところだった。戸の上に、色のはげた看板がかかっている。

@@ -117,6 +117,7 @@ description: 白い帆の舟（上り1）の、縫いつけてあった腹の板
 # speaker: narrator
 シャッターをくぐると、奥の窯の前で、サイードが長い木のへらを窯に出し入れしていた。こちらを見ても、手を止めない。
 # speaker: narrator
+# term: eg_term_tea
 窯の手前の丸椅子に、先客がいた。膝に分厚い帳面をのせ、湯気の立つ紅茶のコップを手にしている。
 # speaker: eg_salah
 # introduce: eg_salah
@@ -159,12 +160,14 @@ description: 白い帆の舟（上り1）の、縫いつけてあった腹の板
 # speaker: eg_rashid
 そうだ。砂の下から掘り出された、ピラミッドを造った者たちの町だ
 # speaker: eg_rashid
+# local_word: eg_cairo_word_heit_el_ghurab
 土地の者は、ヘイト・エル＝グラーブと呼ぶ。「鴉の壁」という意味だ
 # speaker: eg_rashid
 町の端に、長さ二百メートル、高さ十メートルの石の壁が残っていてな
 # speaker: eg_rashid
 壁の内側には細長い建物が何本も並んでいて、その東側に、パン焼き場が続いていた
 # speaker: eg_rashid
+# term: eg_term_quern
 小さな台所を何十も横に並べたような焼き場だ。そのまわりから、粉をひく石臼が山ほど出てきた
 # speaker: eg_said_baker
 おれの同業者だ
@@ -340,14 +343,17 @@ wrong: 見張る目でも、夜明けの目でもありません。ウジャト�
 }
 # speaker: eg_rashid
 # term: eg_term_horus
+# term: eg_term_set
 ピラミッドの中に刻まれた古い呪文では、ホルスは目を取られたが、セトのほうも、男の大事なものを二つなくしている
 # speaker: eg_rashid
 ……どちらも、後で元どおりに治った
 # speaker: eg_hazem
 ……朝の四時前に聞く話じゃないだろ
 # speaker: eg_rashid
+# term: eg_term_osiris
 ホルスは、取り戻した目を、死んだ父のオシリスにささげた
 # speaker: eg_rashid
+# term: eg_term_wedjat
 それで、神や死者にささげる物は、みな「ホルスの目」と呼ばれるようになった
 # speaker: eg_rashid
 パンも、そうだ

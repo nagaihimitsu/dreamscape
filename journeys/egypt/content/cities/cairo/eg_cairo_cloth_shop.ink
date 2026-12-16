@@ -98,6 +98,7 @@ terms: eg_term_galabeya
     # speaker: heroine
     # emotion: smile
     # voice: eg_cairo_cloth_shop_intro_004
+    # term: eg_term_scarf
     モスクに入るとき、スカーフは自分で巻いてみたんです。ちょっと曲がってたけど
     # speaker: eg_hanan
     曲がってるくらいが、旅の人らしくていいのよ
@@ -170,6 +171,7 @@ terms: eg_term_galabeya
 # photo: eg_album_c322 # photo_caption: 小さな花の刺繍
 腰のところで絞った形で、すそは足首まである。首回りの刺繍は、近くで見ると小さな花の形だった。
 # speaker: eg_hanan
+# term: eg_term_pound
 千八百ポンドよ
 * [これにします。 # option: emb_buy]
     # outfit: eg_galabeya_embroidered
@@ -210,6 +212,7 @@ terms: eg_term_galabeya
 # voice: eg_cairo_cloth_shop_mirror_004
 ……千二百ポンドで、どうですか
 # speaker: eg_hanan
+# term: eg_term_haggling
 あら。市場で、値切りを覚えてきたのね
 # speaker: narrator
 # photo: eg_album_c323 # photo_caption: 市場で覚えた値切り

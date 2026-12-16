@@ -112,16 +112,21 @@ description: ナイルのファルーカで、船頭アッバースから、金�
 # emotion: surprised
 神さまが、船頭をしてたんですか？
 # speaker: eg_abbas
+# term: eg_term_nemty
+# term: eg_term_falcon
 ネムティという、ハヤブサの神さまだ。舟の上に止まって、人を向こう岸へ渡した
 # speaker: eg_abbas
 # term: eg_term_horus
+# term: eg_term_osiris
 昔、神さまたちが裁判をした。死んだ王オシリスの跡を、息子のホルスが継ぐか、オシリスの弟のセトが継ぐか
 # speaker: eg_abbas
+# term: eg_term_set
 八十年たっても、決まらなかった
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 八十年……
 # speaker: eg_abbas
+# term: eg_term_isis
 セトは、ホルスの母のイシスがこわかった。イシスは魔法を使うからだ
 # speaker: eg_abbas
 それで、裁判を川の中の島で開くことにして、渡し守のネムティに言いつけた。「イシスに似た女は、一人も渡すな」

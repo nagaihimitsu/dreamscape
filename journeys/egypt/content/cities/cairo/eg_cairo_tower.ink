@@ -31,6 +31,7 @@ description: カイロタワーの展望台で、昔翻訳者だったムニー�
 塔の外の壁は、網の目のような格子でできている。下から見上げると、細長い、閉じたつぼみのような形だった。
 # speaker: heroine
 # emotion: smile
+# term: eg_term_lotus
 この形、ハスのつぼみなんだって。……咲く前のところで、ずっと止まってるの
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
@@ -75,10 +76,12 @@ description: カイロタワーの展望台で、昔翻訳者だったムニー�
 # speaker: eg_munir
 この塔が建つ少し前のことだ
 # speaker: eg_munir
+# term: eg_term_nasser
 アメリカの情報機関の男が、当時この国を率いていたナセルに、こっそり大金を渡した
 # speaker: eg_munir
 よその国の独立を手伝うのをやめてくれ、という金だ
 # speaker: eg_munir
+# term: eg_term_kermit_roosevelt
 男の名前は、ルーズベルト。大統領じゃない。大統領の孫だ
 # speaker: eg_munir
 ナセルは怒って、その金をそっくり国のものにして、この塔を建てた
@@ -104,6 +107,7 @@ description: カイロタワーの展望台で、昔翻訳者だったムニー�
 # speaker: narrator
 アラビア語の字は、右から左へ、曲がった線でつながっていく。
 # speaker: eg_munir
+# local_word: eg_cairo_word_waqif
 こっちが「ワクフ」、寄進だ。そしてこっちが「ワーキフ」。根っこが同じ言葉で、「立っている」という意味になる
 # speaker: narrator
 二つの言葉は、ほとんど同じ形だった。違うのは、下の言葉の右から二つ目に、縦の棒が一本すっと立っていることだけだ。
