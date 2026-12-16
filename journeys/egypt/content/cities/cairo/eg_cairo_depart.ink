@@ -1402,6 +1402,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 - else:
     # speaker: heroine
     # emotion: smile
+    # leave: heroine
     隣の部屋が静かすぎたら、壁をたたくからね。……冗談。おやすみなさい
 }
 # speaker: narrator
@@ -1412,6 +1413,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 // 噛み合いの選択ではない（場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。どの結果でも、サミールの一言の後、「しばらくして、壁の向こうから……」へ戻る。おまかせは answered。
 = single_knock
 # speaker: narrator
+# leave: heroine
 自分の個室に入って、扉を閉める。薄い壁の向こうで、{heroine_name}が荷物を置く音がした。
 # speaker: narrator
 # minigame: train_knock auto answered
@@ -1604,6 +1606,7 @@ wrong: 旅人は太陽です。古代エジプトの人は、太陽は夜、舟�
 # background: eg_bg_cairo_night_train
 # ambience: eg_amb_night_train
 # speaker: narrator
+# leave: heroine
 夜が更けたころ、隣の部屋との壁から、軽い音が二つ聞こえた。
 # speaker: heroine
 # phone: received
