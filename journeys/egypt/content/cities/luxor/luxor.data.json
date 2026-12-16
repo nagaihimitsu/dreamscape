@@ -134,7 +134,7 @@
             "url": "https://egymonuments.gov.eg",
             "checkedAt": "2026-11-29",
             "claimType": "hypothesis",
-            "claimJa": "訪問枠は 6:00〜16:00（閉まる1時間前を最後の到着とした）、2人分の入場料は EGP 1,500 とした。ツタンカーメン王墓の別の券は含めない（ゲーム用）。"
+            "claimJa": "訪問枠は 6:00〜16:00（閉まる1時間前を最後の到着とした）、2人分の入場料（ふつうの券）は EGP 1,500 とした。ラムセス6世の墓とセティ1世の墓の別の券は、本筋の観光案内の券売所で選んで払う（2026-12-16）。ツタンカーメン王墓の別の券は含めない（ゲーム用）。"
           }
         ]
       },
@@ -3525,7 +3525,7 @@
         "placeId": "luxor_valley_of_kings",
         "titleJa": "黙って、見とれた",
         "activityMinutes": 180,
-        "admissionCost": 5940
+        "admissionCost": 1500
       },
       {
         "id": "eg_luxor_special_c_hatshepsut",
@@ -5087,32 +5087,6 @@
         "claimJa": "ヌトは毎夜（日の入りに）太陽を飲み込み、朝（夜明けに）産んだ（swallowed the sun every night and gave birth to it in the morning）。"
       }
     ],
-    "eg_luxor_valley_of_kings_well_flood": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Valley of the Kings",
-        "url": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
-        "checkedAt": "2026-12-14",
-        "claimType": "interpretation",
-        "claimJa": "たいていの墓にある「井戸」は、初めは鉄砲水を墓の奥へ入れないための本当の堰だったのかもしれず、後に象徴の穴として魔法の意味を持つようになったらしい。谷では、まれな激しい雷雨で鉄砲水が起きる。"
-      },
-      {
-        "publisher": "Wikipédia（フランス語）",
-        "title": "KV17",
-        "url": "https://fr.wikipedia.org/wiki/KV17",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "1817年、ベルツォーニは、ふだん雨水で満ちる窪みを勘で掘らせた。通路の先は十メートルほどの深さの広い井戸でふさがれ、何百年も前に盗人が残した縄は、さわるとすぐ粉になった。次の日、長い材木を渡して越えた。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "KV17",
-        "url": "https://en.wikipedia.org/wiki/KV17",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "ベルツォーニは、鉄砲水を止めていた瓦礫をどけたので、その後、墓に水が入り、入口の浮き彫りなどが傷んだ。"
-      }
-    ],
     "eg_luxor_valley_of_kings_four_peoples": [
       {
         "publisher": "Wikipedia",
@@ -6545,7 +6519,7 @@
               "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-ramesses-vi-kv9",
               "checkedAt": "2026-12-13",
               "claimType": "documented_fact",
-              "claimJa": "ラムセス6世の墓の券は外国人 EGP 220（ゲームでは二人で 440 を、王家の谷の出来事の入場料に足した。今の値と公開は未確認）。"
+              "claimJa": "ラムセス6世の墓の券は外国人 EGP 220（ゲームでは二人で 440。観光案内の券売所で、この墓を選んだときに払う。今の値と公開は未確認）。"
             },
             {
               "publisher": "観光考古省（egymonuments.gov.eg）",
@@ -6553,7 +6527,7 @@
               "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-sety-i-kv17",
               "checkedAt": "2026-12-13",
               "claimType": "documented_fact",
-              "claimJa": "セティ1世の墓の券は外国人 EGP 2000（ゲームでは二人で 4,000 を、王家の谷の出来事の入場料に足した。今の値と公開は未確認）。「ベルツォーニの墓」とも呼ばれる。"
+              "claimJa": "セティ1世の墓の券は外国人 EGP 2000（ゲームでは二人で 4,000。観光案内の券売所で、この墓を選んだときに払う。今の値と公開は未確認）。「ベルツォーニの墓」とも呼ばれる。"
             },
             {
               "publisher": "河江肖剰（YouTube）",
@@ -6642,6 +6616,30 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "墓は、谷と王妃の谷のあいだの小さな谷にあるデイル・エル＝メディーナの村の職人が造り、テーベの丘を越えて通った。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Valley of the Kings",
+              "url": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "たいていの墓にある「井戸」は、初めは鉄砲水を墓の奥へ入れないための本当の堰だったのかもしれず、後に象徴の穴として魔法の意味を持つようになったらしい。谷では、まれな激しい雷雨で鉄砲水が起きる。（セティ1世の墓の場面の会話。ハサンの「その水を、奥へ入れないための穴だったらしい」）"
+            },
+            {
+              "publisher": "Wikipédia（フランス語）",
+              "title": "KV17",
+              "url": "https://fr.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "1817年、ベルツォーニは、ふだん雨水で満ちる窪みを勘で掘らせた。通路の先は十メートルほどの深さの広い井戸でふさがれ、何百年も前に盗人が残した縄は、さわるとすぐ粉になった。次の日、長い材木を渡して越えた。（セティ1世の墓の場面のハサンの「雨が降ると水が集まる窪みを、勘で掘らせた」）"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "KV17",
+              "url": "https://en.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ベルツォーニは、鉄砲水を止めていた瓦礫をどけたので、その後、墓に水が入り、入口の浮き彫りなどが傷んだ。（セティ1世の墓の場面の会話。ハサンの「ベルツォーニが、水をせき止めてた瓦礫をどけた。そのせいで、あとで墓に水が入った」）"
             }
           ]
         },

@@ -264,7 +264,7 @@ description: 夜明けの気球の上で、日が出た瞬間に、彼女は思�
         貼らない。ヒヒの数に、一匹足しておくだけ
     }
 -
-{ cond("done eg_luxor_main_valley_of_kings_battle"):
+{ cond("done eg_luxor_valley_kv9"):
     # speaker: heroine
     # term: eg_term_nut
     王家の谷のお墓の天井に描かれてた女神さま、ヌトだっけ。夕方に太陽を飲みこんで、朝に産むんだって
