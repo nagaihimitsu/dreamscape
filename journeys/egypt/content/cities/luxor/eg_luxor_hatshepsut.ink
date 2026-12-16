@@ -536,6 +536,8 @@ wrong: 双子でも家来でもなく、生まれてくる女王と、その「�
 # speaker: narrator
 選んだ二つを並べると、ヌールが背伸びをしてのぞきこんだ。
 # speaker: heroine
+# local_word: eg_luxor_word_tje
+# local_word: eg_luxor_word_ek
 クヌムさんがこの子に呼びかける「おまえ」は、ぜんぶ女の人に向けた言い方なんだって
 # speaker: heroine
 訳した人も驚いて、注にびっくりマークを付けてる
@@ -595,6 +597,8 @@ wrong: 「娘」は、カモの字に、小さな半円の字を足して書き�
     答えは、パン。……パンなんだって
 }
 # speaker: eg_nour
+# local_word: eg_luxor_word_sa
+# local_word: eg_luxor_word_sat
 カモだけだと息子で、カモにパンを足すと、娘？
 # speaker: heroine
 # emotion: smile
@@ -635,10 +639,12 @@ wrong: 「娘」は、カモの字に、小さな半円の字を足して書き�
 # speaker: eg_nour
 旗の字。……それから、よく分からない形の字。それから、パン！
 # speaker: eg_wael
+# local_word: eg_luxor_word_netjeret
 旗の字は「神」。パンを付けると「女神」だ。……ここは「善き女神」だね
 # speaker: eg_nour
 こっちは、かごと、パン。それから……
 # speaker: heroine
+# local_word: eg_luxor_word_nebet
 かごにパンで、「女主人」。「二つの国の女主人」って書いてあるんだ
 # speaker: heroine
 # term: eg_term_maat
@@ -660,6 +666,7 @@ wrong: 「娘」は、カモの字に、小さな半円の字を足して書き�
 パン
 # speaker: heroine
 # reaction: heroine,happy,sparkle
+# local_word: eg_luxor_word_ra
 カモと、太陽と、パン。……「ラーの娘」って書いてある！
 # speaker: eg_wael
 王さまは、ふつう「ラーの息子」と名乗るんです。それが、ここでは娘になってる
@@ -709,6 +716,7 @@ wrong: 「娘」は、カモの字に、小さな半円の字を足して書き�
 # speaker: narrator
 ヌールが、首に下げた銀の札を指でつまんだ。小さな輪の中に、ヌールの名前の字が三つ並んでいる。
 # speaker: eg_nour
+# local_word: eg_cairo_word_t
 パパ。これに、帰りに坂の下の銀屋さんで、パンの字を足してもらえる？
 # speaker: eg_wael
 ヌールは、男の人にもある名前だからね。……字だけだと、男の子か女の子か分からないな

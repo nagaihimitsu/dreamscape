@@ -146,3 +146,85 @@ reading: クルン
 meaning: 角
 note: 王家の谷の上にそびえる峰の呼び名。谷の入口から見ると、ピラミッドに近い形をしている。
 :::
+
+::: word eg_luxor_word_ra
+word: 𓇳
+reading: ラー
+meaning: 太陽、太陽の神ラー
+note: 古代エジプトの字（ヒエログリフ）。太陽の丸の形で、この一字で「ラー」と読む。
+mentions:
+:::
+
+::: word eg_luxor_word_mes
+word: 𓄟
+reading: メス
+meaning: 生む
+note: 古代エジプトの字（ヒエログリフ）。三枚の皮を結んだ形。ラムセス（ラー・メス・ス、「ラーが彼を生んだ」）の「メス」も、この字。
+:::
+
+::: word eg_luxor_word_kheper
+word: 𓆣
+reading: ケペル
+meaning: なる・生まれる
+note: 古代エジプトの字（ヒエログリフ）。フンコロガシ（スカラベ）の形。
+:::
+
+::: word eg_luxor_word_tje
+word: 𓍿
+reading: チ
+meaning: おまえ（女の人に言うとき）
+note: 古代エジプトの字（ヒエログリフ）。つないだ綱の形。言葉の後ろに付けて、女の人に「おまえ」「おまえの」と言うときに使う。
+mentions:
+:::
+
+::: word eg_luxor_word_ek
+word: 𓎡
+reading: ク
+meaning: おまえ（男の人に言うとき）
+note: 古代エジプトの字（ヒエログリフ）。取っ手のついたかごの形。言葉の後ろに付けて、男の人に「おまえ」「おまえの」と言うときに使う。
+mentions:
+:::
+
+::: word eg_luxor_word_sa
+word: 𓅭
+reading: サ
+meaning: 息子
+note: 古代エジプトの字（ヒエログリフ）。オナガガモの形。
+mentions:
+:::
+
+::: word eg_luxor_word_sat
+word: 𓅭𓏏
+reading: サト
+meaning: 娘
+note: 古代エジプトの字（ヒエログリフ）。カモの字（息子）に、パンの字（t）を足した形。後ろに、座った女の人の字を添えて書くこともある。
+mentions:
+:::
+
+::: word eg_luxor_word_netjeret
+word: 𓊹𓏏
+reading: ネチェレト
+meaning: 女神
+note: 古代エジプトの字（ヒエログリフ）。旗の字（神）に、パンの字（t）を足した形。辞書には、口の字や座った女の人の字を添えた書き方が載っている。
+:::
+
+::: word eg_luxor_word_nebet
+word: 𓎟𓏏
+reading: ネベト
+meaning: 女主人
+note: 古代エジプトの字（ヒエログリフ）。かごの字（ネブ、主人）に、パンの字（t）を足した形。
+:::
+
+::: word eg_luxor_word_sedjem
+word: 𓄔𓅓
+reading: セジェム
+meaning: 聞く
+note: 古代エジプトの字（ヒエログリフ）。牛の耳の形の字に、フクロウの字（m）を添えて書く。
+:::
+
+::: word eg_luxor_word_belzoni
+word: G BELZOИI
+reading: ジー・ベルツォーニ
+meaning: ジョヴァンニ・ベルツォーニの名前
+note: セティ1世の石棺（今はロンドンのソーン博物館）の縁に、ベルツォーニが自分で彫った。大文字の N が裏返し（И の形）に彫ってあり、なぜかは分かっていない。
+:::

@@ -223,6 +223,8 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムは彼女の手から切符を一枚借りると、その裏にボールペンで小さな舟を二つ描いた。帆のある舟と、帆のない舟だ。
 # speaker: eg_hazem
+# local_word: eg_cairo_word_khenti
+# local_word: eg_cairo_word_khedi
 帆を張った舟の字は「川を上る」で、南へ行くって意味。帆のない舟の字は「川を下る」で、北へ行くって意味
 # speaker: eg_hazem
 ナイルは南から北へ流れて、風はたいてい北から吹く。だから、南へは帆を張って風で、北へは流れに乗って行く

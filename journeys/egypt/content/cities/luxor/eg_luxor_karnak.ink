@@ -589,6 +589,7 @@ wrong: 女王は、金銀を「麦の袋のように」、穀物を量る升（�
 # term: eg_term_cartouche
 ここがすごいんだ。名前の輪の中も、削られた
 # speaker: eg_hazem
+# local_word: eg_cairo_word_amun
 でも、削った人たちも、神さまの名前の「アメン」の字だけは、怖くて削れなかったんだ
 # speaker: eg_hazem
 だから、アメンの字だけが残ってる。……と、ぼくの名刺の裏に書いてある
@@ -613,6 +614,7 @@ wrong: 削られずに残ったのは、太陽の丸（ラーを書く字）で�
 # speaker: narrator
 左の輪のてっぺんに、削られた字の跡が、うっすら残っていた。
 # speaker: narrator
+# local_word: eg_luxor_word_ra
 右の輪のいちばん上には、丸い字が一つあった。そこだけは、削った跡がない。
 # speaker: heroine
 # emotion: surprised
@@ -696,6 +698,7 @@ wrong: 削られずに残ったのは、太陽の丸（ラーを書く字）で�
 池のほとりの台の上に、大きな石のスカラベがのっていた。そのまわりを、何人もの人が同じ向きにゆっくり歩いている。
 # speaker: eg_hazem
 # term: eg_term_hieroglyph
+# local_word: eg_luxor_word_kheper
 名刺の裏も、これが最後の一枚。……スカラベだよ。ヒエログリフでは、この虫の字で「ケペル」と書くんだ
 # speaker: eg_hazem
 意味は、「なる」とか「生まれる」

@@ -180,6 +180,7 @@ description: 職人の村の現場監督パネブを訴えた文書（パピル�
 # speaker: eg_samiha
 この村の職人たちは、自分たちのことを「真理の場で、呼びかけを聞く者」って呼んだの
 # speaker: eg_samiha
+# local_word: eg_luxor_word_sedjem
 「召使い」っていう意味の言葉よ。でも、字で書くと「聞く」と「呼びかけ」になるの。「聞く」の字は、耳の形をしてるのよ
 # speaker: heroine
 # emotion: smile

@@ -411,9 +411,11 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # background: eg_bg_cairo_coptic_cairo
 { quiz_correct:
     # speaker: eg_demiana
+    # local_word: eg_cairo_word_shlel
     そう。ギリシャの字に、ファラオの時代の崩し字を少し足したの。ギリシャの字にない音を書くためにね
 - else:
     # speaker: eg_demiana
+    # local_word: eg_cairo_word_shlel
     答えは、ギリシャの字に、ファラオの時代の崩し字を少し足したもの。ギリシャの字にない音を書くためよ
 }
 # speaker: eg_demiana

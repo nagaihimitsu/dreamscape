@@ -23310,6 +23310,376 @@
               "claimJa": "映画『カイロ駅』（1958）のもとの題 The Iron Gate（باب الحديد Bāb al-Ḥadīd）は、駅の通称でもある。"
             }
           ]
+        },
+        {
+          "id": "eg_cairo_word_m",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "𓅓",
+              "url": "https://en.wiktionary.org/wiki/%F0%93%85%93",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ガーディナーの G17。フクロウの形の字で、一字で m の音を表す（uniliteral phonogram）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "G17（U+13153）は owl（フクロウ）で、音は m。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_r",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "𓂋",
+              "url": "https://en.wiktionary.org/wiki/%F0%93%82%8B",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ガーディナーの D21。人の口の形。r の音を表す字で、その音は「口」r(ꜣ) を書く字としての使い方から来た（判じ物の原理）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "D21（U+1308B）は mouth（口）で、「口・言葉」r[ꜣ] を書く。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_t",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "𓏏",
+              "url": "https://en.wiktionary.org/wiki/%F0%93%8F%8F",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ガーディナーの X1。半球の形のパンを表すとふつう考えられ、t の音は「パン」t を書く字としての使い方から来た。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "X1（U+133CF）は loaf of bread（パン）で、一字で t の音を表す。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_snefru",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Sneferu",
+              "url": "https://en.wikipedia.org/wiki/Sneferu",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "名前 Snfr.w は「わたしは完全にされた／彼がわたしを完全にした」という意味。アビドスの王名表では、名前の輪の中に s・F35・G43 の三字で書き（snfr-wj、「彼がわたしを完全にした」）、ふつうの書き方では間に D21（r）も入る。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "S29（U+132F4）は folded cloth（たたんだ布）。F35（U+13124）は heart and windpipe で、nfr「よい・美しい・完全な」。G43（U+13171）は quail chick（ウズラのひな）で、w。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_khenti",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "P2（U+1329D）は ship under sail（帆を張った船）で、sail upstream（ḫntj、上流へ行く）に使う。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "ḫntj",
+              "url": "https://en.wiktionary.org/wiki/%E1%B8%ABntj",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "動詞 ḫntj：前へ進む、上流へ行く、南へ行く。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_khedi",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "P1（U+1329B）は ship, boat（舟）で、sail, go downstream（ḫdj、下流へ行く）に使う。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "ḫdj",
+              "url": "https://en.wiktionary.org/wiki/%E1%B8%ABdj",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "動詞 ḫdj：下流へ行く、北へ行く。書き方は x:d-P1（終わりに P1 の舟を添える）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_tjau",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "P5（U+132A1）は sail（帆）で、wind, breath（ṯꜣw、風・息）などを書く。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "ṯꜣw",
+              "url": "https://en.wiktionary.org/wiki/%E1%B9%AF%EA%9C%A3w",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "名詞 ṯꜣw：風、息。書き方の一つは TAw（P5）の一字。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_shlel",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "ϣⲗⲏⲗ",
+              "url": "https://en.wiktionary.org/wiki/%CF%A3%E2%B2%97%E2%B2%8F%E2%B2%97",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "コプト語の動詞「祈る」（ボハイラ・サイード・ファイユーム・アクミームの各方言）。発音はサイード方言で /ʃlɛːl/、古いボハイラ方言で /ʃleːl/。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Coptic script",
+              "url": "https://en.wikipedia.org/wiki/Coptic_script",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "コプト文字は、ギリシャ文字に、デモティック（エジプトの崩し字）から取った字を足したもの。デモティックから来た字の表の一つ目が ϣ（š、/ʃ/）で、ヒエログリフから神官文字、デモティックを経て、この形になった。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_netjerikhet",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Djoser",
+              "url": "https://en.wikipedia.org/wiki/Djoser",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ホルス名 Hr-nṯrj.ẖt（ネチェリケト）、「神の体の（ホルス）」。書き方は R8・D21・F32。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "R8（U+132B9）は cloth on pole（棒に付けた布）で、God（nṯr、神）。F32（U+13121）は animal's belly（動物のおなか）で、body（ẖt、体）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_wedjat",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Eye of Horus",
+              "url": "https://en.wikipedia.org/wiki/Eye_of_Horus",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "新王国の時代から、ホルスの目は wḏꜣt（ウジャト）と呼ばれた。「欠けのない」「完全な」「傷のない」目という意味。字はガーディナーの D10（U+13080）。この目の形のお守りは、古王国の終わりからローマの時代まで作られた。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "wḏꜣt",
+              "url": "https://en.wiktionary.org/wiki/w%E1%B8%8F%EA%9C%A3t",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "wḏꜣ（欠けていない、無事である）に女の語尾 -t を足した言葉。ホルスの目、その形のお守り。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_wedjat_pieces",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Eye of Horus",
+              "url": "https://en.wikipedia.org/wiki/Eye_of_Horus",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "1911年、メラー（Georg Möller）は、ホルスの目のかけらの字をヘカトの分数の字のもとと考えた（目頭2分の1、瞳4分の1、眉8分の1、目尻16分の1、巻いた線32分の1、頬の印64分の1）。2002年、リッター（Jim Ritter）がこの説を疑った。目のかけらの字は U+13081〜U+13087。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "D11（U+13081）〜D16（U+13086）は、ヘカトで量る穀物の 1/2・1/4・1/8・1/16・1/32・1/64 の略字とされる。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_aten",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "jtn",
+              "url": "https://en.wiktionary.org/wiki/jtn",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "jtn：空の天体の円盤、とくに太陽の円盤。太陽の神の姿としてのアテン。見出しの書き方は i-t:n-ra（M17・X1・N35・N5）。派生語に twt-ꜥnḫ-jtn（トゥトアンクアテン、アテンの生きた似姿）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "N5（U+131F3）は sun（太陽）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_amun",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "jmn",
+              "url": "https://en.wiktionary.org/wiki/jmn",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "動詞 jmn：隠す、隠れる。固有名詞 jmn：アメン。テーベで神々の王とされた神。どちらも i-mn:n（M17・Y5・N35）の三字で書き、後ろに添える字（動詞は A4、神の名は A40）がちがう。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "M17（U+131CB）は reed（葦）で j。Y5（U+133E0）は senet board（遊びの盤）で mn。N35（U+13216）は ripple of water（水の波）で n。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_medjed",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Medjed",
+              "url": "https://en.wikipedia.org/wiki/Medjed",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "死者の書のいくつかの写しの17章（17b）に出てくるメジェドは、「打つ者（The Smiter）」という意味。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "mḏd",
+              "url": "https://en.wiktionary.org/wiki/m%E1%B8%8Fd",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "固有名詞 mḏd（メジェド）は、動詞 mḏd（打つ、射当てる）の分詞から。死者の書（ヌウのパピルス、17章）などの新王国の書き方は m-a-D:d-Aa24（G17・D36・I10・D46・Aa24）。動詞 mḏd は Aa24 の一字でも略して書く。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_medjedu",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Khufu",
+              "url": "https://en.wikipedia.org/wiki/Khufu",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ホルス名 Mḏd.w（メジェドゥ）、「ホルスのために（敵を）打つ者」。書き方は Aa24・G43。象牙の小像（カイロのエジプト考古学博物館 JE 36143）では、膝の左側にこのホルス名が残っている。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "Aa24 は U+13426、G43（ウズラのひな、w）は U+13171。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_kull_sabah",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "كل",
+              "url": "https://en.wiktionary.org/wiki/%D9%83%D9%84",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "كُلّ（kull）。後ろに不定の名詞が来ると「どの…も、毎…」。エジプト方言の発音は /kull/、子音の前で [kolːe]。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "صباح",
+              "url": "https://en.wiktionary.org/wiki/%D8%B5%D8%A8%D8%A7%D8%AD",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "صَبَاح（ṣabāḥ）。朝（日の出から昼まで）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_shen",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Shen ring",
+              "url": "https://en.wikipedia.org/wiki/Shen_ring",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "シェンは「囲むこと」という意味で、シェンの輪は永遠の守りを表す。カルトゥーシュは、王や神の名前を囲む、長くのばしたシェンの輪。ガーディナーの V9。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "V9（U+13376）は shen ring で、カルトゥーシュ šnw を書くときの添え字にもなる。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_aigyptos",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "Αἴγυπτος",
+              "url": "https://en.wiktionary.org/wiki/%CE%91%E1%BC%B4%CE%B3%CF%85%CF%80%CF%84%CE%BF%CF%82",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "古代ギリシャ語 Αἴγυπτος：エジプト（ナイル川、王アイギュプトスの意味も）。メンフィスのプタハの神殿の名 ḥwt-kꜣ-ptḥ（プタハのカーの神殿）から。"
+            }
+          ]
         }
       ]
     },

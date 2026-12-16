@@ -865,6 +865,7 @@ wrong: 「ジェセル」は、千年以上あとの新王国の時代に、こ�
 # speaker: eg_marwa
 この台にも、王さまの称号と、ネチェリケトの名前が彫ってあるんです
 # speaker: eg_marwa
+# local_word: eg_cairo_word_netjerikhet
 「神」の字は、棒に付けた旗の形。「体」の字は、動物のおなかを下から見た形です。……しっぽも付いてます
 # speaker: heroine
 # reaction: heroine,teasing_big,music

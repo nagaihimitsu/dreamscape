@@ -5609,6 +5609,253 @@
               "claimJa": "القرن、直訳「角」。テーベの山の峰（450m）。王家の谷の入口から見ると、ほぼピラミッドの形に見える。"
             }
           ]
+        },
+        {
+          "id": "eg_luxor_word_ra",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "N5（U+131F3）は sun（太陽）で、Ra, the sun（rꜥ、太陽・ラー）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "rꜥ",
+              "url": "https://en.wiktionary.org/wiki/r%EA%9C%A5",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "rꜥ：太陽。古王国の時代から、N5（ra）の一字でも書く。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_mes",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "F31（U+1311F）は three skins tied together（結んだ三枚の皮）で、create, give birth（msj、生む）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "msj",
+              "url": "https://en.wiktionary.org/wiki/msj",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "msj：生む。古王国のふつうの書き方は ms（F31）の一字。派生語に rꜥ-ms-sw（ラムセス）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Ramesses II",
+              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "誕生名 Rꜥ-ms-sw mrj-Jmn、「ラーが彼を生んだ者、アメンに愛された者」。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_kheper",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "L1（U+131A3）は dung beetle（フンコロガシ）で、scarab, become, emerge, manifest（ḫpr）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "ḫpr",
+              "url": "https://en.wiktionary.org/wiki/%E1%B8%ABpr",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "動詞 ḫpr：生じる、存在しはじめる、なる。書き方は xpr（L1）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_tje",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "V13（U+1337F）は tethering rope（つなぎ綱）で、一字で ṯ の音。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": ".ṯ",
+              "url": "https://en.wiktionary.org/wiki/.%E1%B9%AF",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "二人称・女性・単数の接尾代名詞 .ṯ（あなた、あなたの）。書き方は T（V13）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_ek",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "V31（U+133A1）は basket with handle（取っ手つきのかご）で、一字で k の音。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": ".k",
+              "url": "https://en.wiktionary.org/wiki/.k",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "二人称・男性・単数の接尾代名詞 .k（あなた、あなたの）。書き方は k（V31）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_sa",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "G39（U+1316D）は pintail duck（オナガガモ）で、son（sꜣ/zꜣ、息子）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "zꜣ",
+              "url": "https://en.wiktionary.org/wiki/z%EA%9C%A3",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "zꜣ：息子。ピラミッド・テキストの時代から、zA（G39）の一字でも書く。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_sat",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "zꜣt",
+              "url": "https://en.wiktionary.org/wiki/z%EA%9C%A3t",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "zꜣt：娘。zꜣ（息子）に女の語尾 -t を足した言葉。見出しの書き方は zA-t-B1（G39・X1・座った女の人の B1）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "X1（U+133CF）はパンの形で、一字で t の音。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_netjeret",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "nṯrt",
+              "url": "https://en.wiktionary.org/wiki/n%E1%B9%AFrt",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "nṯrt：女神。nṯr（神）に女の語尾 t を足した言葉。辞書の書き方は nTr-r:*t-B1 など（R8 に r・t、座った女の人の B1 を添える）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "R8（U+132B9）は god（nṯr、神）。X1（U+133CF）は一字で t の音。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Seated Statue of Hatshepsut（29.3.2）",
+              "url": "https://www.metmuseum.org/art/collection/search/544450",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "座像の椅子の脇の字の列を、公開の写真で読んだ（美術館の説明文は開けていない）。左の列は、旗とパン（女神）・善き、かごとパン（女主人）と二つの国、名前の輪（太陽・マアト・カー＝マアトカーラー）。右の列は、カモ・太陽・パン（ラーの娘）と、名前の輪（クネメト・アメン・ハトシェプスト）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_nebet",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "nbt",
+              "url": "https://en.wiktionary.org/wiki/nbt",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "nbt：女主人、（女の）持ち主。nb（主人）に女の語尾 -t を足した言葉。書き方は nb:t（V30・X1）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "V30（U+1339F）は basket（かご）で nb。X1（U+133CF）は一字で t の音。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Seated Statue of Hatshepsut（29.3.2）",
+              "url": "https://www.metmuseum.org/art/collection/search/544450",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "座像の椅子の脇の字の列を、公開の写真で読んだ（美術館の説明文は開けていない）。左の列は、旗とパン（女神）・善き、かごとパン（女主人）と二つの国、名前の輪（太陽・マアト・カー＝マアトカーラー）。右の列は、カモ・太陽・パン（ラーの娘）と、名前の輪（クネメト・アメン・ハトシェプスト）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_sedjem",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "F21（U+13114）は ear of bovine（牛の耳）で、hear, listen（sḏm、聞く）などを書く。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "sḏm",
+              "url": "https://en.wiktionary.org/wiki/s%E1%B8%8Fm",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "動詞 sḏm：聞く、従う。書き方の一つは sDm-m（F21・G17）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_belzoni",
+          "sources": [
+            {
+              "publisher": "Sir John Soane's Museum",
+              "title": "Sarcophagus of Seti I（M470）",
+              "url": "https://collections.soane.org/object-m470",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "銘「G BELZONI」。石棺の西の端の縁に、ベルツォーニが手で彫った（1817年の発見から、1821年にアレクサンドリアで船に積むまでのあいだらしい）。大文字の N は裏返しに彫られていて、理由は知られていない。"
+            }
+          ]
         }
       ]
     },

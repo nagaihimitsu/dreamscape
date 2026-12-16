@@ -646,6 +646,7 @@ wrong: 17章には、メジェドについて「目で射るが、その姿は�
 ……失礼いたしました。ガイドが案内の途中で笑うものではない、と四十年間思ってまいりましたのに
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_medjed
+# local_word: eg_cairo_word_medjed
 紙によりますと、「メジェド」という名前を、「打つ者」などと訳す人がいるそうでございます
 # speaker: heroine
 # exhibit: eg_exhibit_cairo_museum_medjed
@@ -655,6 +656,7 @@ wrong: 17章には、メジェドについて「目で射るが、その姿は�
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 # exhibit: eg_exhibit_cairo_museum_khufu # exhibit_focus: 0.635 0.69 0.06 0.155
+# local_word: eg_cairo_word_medjedu
 ……メジェドゥ！　さっきのちっちゃいクフ王の、膝の横に彫ってあった名前！
 # speaker: narrator
 ファリーダは台本の四番の頁を開いて、一行を指でなぞった。それから、調べてきた紙を裏返した。

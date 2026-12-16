@@ -557,9 +557,13 @@ wrong: 「上流へ行く」には、帆を張った船の絵が使われまし�
 # background: eg_bg_luxor_station
 { quiz_correct:
     # speaker: eg_hazem
+    # local_word: eg_cairo_word_khenti
+    # local_word: eg_cairo_word_khedi
     そう。帆を上げた船は、南へ上る。……ばあちゃんの舟は、字のとおりに作ってあったんだ
 - else:
     # speaker: eg_hazem
+    # local_word: eg_cairo_word_khenti
+    # local_word: eg_cairo_word_khedi
     帆を上げた船が、南へ上る。帆のない舟が、北へ下る。……ばあちゃんの舟は、字のとおりに作ってあったんだ
 }
 # speaker: eg_hazem

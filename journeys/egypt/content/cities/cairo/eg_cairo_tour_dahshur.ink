@@ -325,6 +325,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 プタハは職人の神さまです。石を彫る人や、金属を打つ人、家を建てる人の神さま
 # speaker: eg_tarek
+# local_word: eg_cairo_word_aigyptos
 その神殿の名前が、ギリシアの言葉で「アイギュプトス」と書かれました
 # speaker: eg_tarek
 それが、エジプトという国の名前になったと考えられています

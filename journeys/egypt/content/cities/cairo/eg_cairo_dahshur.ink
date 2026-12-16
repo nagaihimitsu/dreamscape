@@ -390,6 +390,7 @@ wrong: 漕ぎ手は、二つ欲しいとも、王に漕げとも言いません�
 # term: eg_term_memphis
 あっ、真ん中の字！　メンフィスで見た、心臓とのどの字だ……
 # speaker: eg_tarek
+# local_word: eg_cairo_word_snefru
 ネフェルです。ス・ネフェル・ウ。スネフェル王の名前です
 # speaker: eg_tarek
 意味は、「わたしを完全にしてくれた」。……その名前のとおり、完全なピラミッドができるまで、三つも造った王です

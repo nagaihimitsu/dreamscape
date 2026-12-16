@@ -400,9 +400,11 @@ wrong: 巻物に見えたのは、王の腰布（下着）を小さくきちん�
 # speaker: eg_soha
 二人とも、途中で名前を変えたのよ
 # speaker: eg_hamdy
+# local_word: eg_cairo_word_aten
 王の最初の名前は、トゥトアンクアテン。「アテンの生きた似姿」という意味だ
 # speaker: eg_soha
 # term: eg_term_amun
+# local_word: eg_cairo_word_amun
 それが、トゥトアンクアメンになったの。「アメンの生きた似姿」に
 # speaker: eg_hamdy
 # term: eg_term_ankhesenamun

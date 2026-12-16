@@ -291,15 +291,18 @@ wrong: 強い息子でも、長生きの名でもありません。ラムセス�
 { quiz_correct:
     # speaker: heroine
     # term: eg_term_ra
+    # local_word: eg_luxor_word_ra
     「ラーが、彼を生んだ」。……太陽の神さまがお母さん、っていう名前なんだ
     # speaker: eg_captain_mahmoud
     神さまから生まれた、というところが、王さまには大事だったんだろう
 - else:
     # speaker: eg_captain_mahmoud
     # term: eg_term_ra
+    # local_word: eg_luxor_word_ra
     「ラーが、彼を生んだ」だ。太陽の丸がラーで、その横の字が「生む」だ
 }
 # speaker: eg_captain_mahmoud
+# local_word: eg_luxor_word_mes
 しかも、当時はラムセスとは呼んでなかったかもしれない。ヒッタイトの手紙には、「リアメセサ」と書いてある
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
