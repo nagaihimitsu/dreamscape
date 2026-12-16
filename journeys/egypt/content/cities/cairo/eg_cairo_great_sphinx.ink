@@ -368,7 +368,7 @@ wrong: 夏至のころの夕日は、クフ王とカフラー王の、二つの�
 朝の太陽はケプリ。昼はラー。夕方はアトゥム。地平線のホルス
 # speaker: eg_rashid
 古い本も、壁の字も、ずいぶん読んだ。太陽の名前を、四十年かけて集めた
-{ cond("done eg_luxor_main_valley_of_kings_battle"):
+{ cond("done eg_luxor_valley_kv17"):
     # speaker: heroine
     # emotion: surprised
     王家の谷のお墓で、階段の天井に、太陽の別の名前が七十いくつも書いてあった……。わたし、十まで数えてやめちゃった

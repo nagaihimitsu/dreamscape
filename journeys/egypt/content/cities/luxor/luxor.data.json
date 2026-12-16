@@ -134,7 +134,7 @@
             "url": "https://egymonuments.gov.eg",
             "checkedAt": "2026-11-29",
             "claimType": "hypothesis",
-            "claimJa": "訪問枠は 6:00〜16:00（閉まる1時間前を最後の到着とした）、2人分の入場料は EGP 1,500 とした。ツタンカーメン王墓の別の券は含めない（ゲーム用）。"
+            "claimJa": "訪問枠は 6:00〜16:00（閉まる1時間前を最後の到着とした）、2人分の入場料（ふつうの券）は EGP 1,500 とした。ラムセス6世の墓とセティ1世の墓の別の券は、本筋の観光案内の券売所で選んで払う（2026-12-16）。ツタンカーメン王墓の別の券は含めない（ゲーム用）。"
           }
         ]
       },
@@ -3525,7 +3525,7 @@
         "placeId": "luxor_valley_of_kings",
         "titleJa": "黙って、見とれた",
         "activityMinutes": 180,
-        "admissionCost": 5940
+        "admissionCost": 1500
       },
       {
         "id": "eg_luxor_special_c_hatshepsut",
@@ -5017,32 +5017,6 @@
         "claimJa": "ナイルは南から北の地中海へ流れる。南が上流、北が下流。"
       }
     ],
-    "eg_luxor_train_cook_steamers": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Thomas Cook & Son",
-        "url": "https://en.wikipedia.org/wiki/Thomas_Cook_%26_Son",
-        "checkedAt": "2026-12-07",
-        "claimType": "documented_fact",
-        "claimJa": "1884年のゴードン救援で、イギリス軍はトマス・クック社の手でナイルをさかのぼった（The British army was transported up the Nile by Thomas Cook & Son）。"
-      },
-      {
-        "publisher": "Steam Ship Sudan（Steamship Sudan Association）",
-        "title": "The day of the steamers",
-        "url": "https://www.steam-ship-sudan.com/en/journal/the-day-of-the-steamers/",
-        "checkedAt": "2026-12-07",
-        "claimType": "documented_fact",
-        "claimJa": "1880年、太守がトマス・クック社に川の交通の権利をまとめて与えた。船団は1884年に軍に徴用され、傷んで戻った。"
-      },
-      {
-        "publisher": "Smithsonian Magazine",
-        "title": "How an Alcohol-Hating English Preacher Founded Global Tourism",
-        "url": "https://www.smithsonianmag.com/history/how-alcohol-hating-english-preacher-founded-global-tourism-180963016/",
-        "checkedAt": "2026-12-07",
-        "claimType": "documented_fact",
-        "claimJa": "1869年、クック社は太守から借りた蒸気船でナイルの旅を始めた。会社は英軍を上流のスーダンへ運んだ。"
-      }
-    ],
     "eg_luxor_valley_of_kings_kv9_graffiti": [
       {
         "publisher": "Science in Poland（PAP）",
@@ -5085,32 +5059,6 @@
         "checkedAt": "2026-12-13",
         "claimType": "legend",
         "claimJa": "ヌトは毎夜（日の入りに）太陽を飲み込み、朝（夜明けに）産んだ（swallowed the sun every night and gave birth to it in the morning）。"
-      }
-    ],
-    "eg_luxor_valley_of_kings_well_flood": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Valley of the Kings",
-        "url": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
-        "checkedAt": "2026-12-14",
-        "claimType": "interpretation",
-        "claimJa": "たいていの墓にある「井戸」は、初めは鉄砲水を墓の奥へ入れないための本当の堰だったのかもしれず、後に象徴の穴として魔法の意味を持つようになったらしい。谷では、まれな激しい雷雨で鉄砲水が起きる。"
-      },
-      {
-        "publisher": "Wikipédia（フランス語）",
-        "title": "KV17",
-        "url": "https://fr.wikipedia.org/wiki/KV17",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "1817年、ベルツォーニは、ふだん雨水で満ちる窪みを勘で掘らせた。通路の先は十メートルほどの深さの広い井戸でふさがれ、何百年も前に盗人が残した縄は、さわるとすぐ粉になった。次の日、長い材木を渡して越えた。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "KV17",
-        "url": "https://en.wikipedia.org/wiki/KV17",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "ベルツォーニは、鉄砲水を止めていた瓦礫をどけたので、その後、墓に水が入り、入口の浮き彫りなどが傷んだ。"
       }
     ],
     "eg_luxor_valley_of_kings_four_peoples": [
@@ -5175,24 +5123,6 @@
         "claimJa": "第2塔門のホルエムヘブの浮き彫りは、ラムセス1世の短い治世に彫り直され、さらにラムセス2世がもう一度彫り直した。ラムセス2世は、祖先の王たちの像や浮き彫りを多く自分の名前に彫り直した（像は数十、たぶん数百）。"
       }
     ],
-    "eg_luxor_karnak_papyrus_thicket": [
-      {
-        "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
-        "title": "About the Architecture",
-        "url": "https://www.memphis.edu/hypostyle/about-architecture/",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "134本の柱。まん中の通りの12本は高さ約20mで、花の開いたパピルスの柱頭。まわりの122本は約14mで、つぼみの柱頭。高い所の石の格子の窓から光が入った。天井の石はほとんど落ちて、今は日が差しこむが、昔は昼でも薄暗かった。"
-      },
-      {
-        "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
-        "title": "A Model of the Universe",
-        "url": "https://www.memphis.edu/hypostyle/meaning_function/model-universe.php",
-        "checkedAt": "2026-12-14",
-        "claimType": "interpretation",
-        "claimJa": "神殿は世界の始まりの姿を写したもので、奥の至聖所は原初の丘。奥へ進むほど床は高く、天井は低く、暗くなる。列柱室は、原初の丘のふちの沼に茂るパピルスの林を写したもの。"
-      }
-    ],
     "eg_luxor_karnak_gold_flesh": [
       {
         "publisher": "National Gallery of Art",
@@ -5219,24 +5149,6 @@
         "claimJa": "金のアメンの小像。第22王朝、紀元前945〜721年ごろ。高さ17.5cm、重さ0.9kg。"
       }
     ],
-    "eg_luxor_karnak_electrum_heqat": [
-      {
-        "publisher": "J. H. Breasted（Internet Archive）",
-        "title": "Ancient Records of Egypt, Vol. II（1906）§§304–321「The Karnak Obelisks」",
-        "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "カルナックの立っているオベリスクの台座の文（ブレステッドの英訳）。「I gave for them of the finest electrum, which I had measured by the heket like sacks (of grain)」。注に、ヘケトは穀物の升（5リットル足らず）で、家臣トゥティも金銀を升で量った記録を残すとある。ほかに「in order that my name may abide, enduring in this temple forever and ever」「they are of one block of enduring granite without seam or joining」「Their rays flood the Two Lands when the sun rises between them」「beware (lest) ye say, 'I know not, I know not why this was made'」。"
-      },
-      {
-        "publisher": "UC Santa Cruz, Digital Karnak",
-        "title": "Obelisks of Wadjet Hall",
-        "url": "https://digitalkarnak.ucsc.edu/obelisks-of-wadjet-hall/",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "北のオベリスクは高さ30mで、今も立つ。トトメス3世が広間に新しい門を建て、オベリスクの足もとを門の石の柱で包み、見えている部分に新しい文を足した。新しい分析には、女王自身が囲ったかもしれないという仮説がある。"
-      }
-    ],
     "eg_luxor_karnak_sun_disk": [
       {
         "publisher": "Peter J. Brand（UCLA Encyclopedia of Egyptology、2010）",
@@ -5261,42 +5173,6 @@
         "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
         "claimJa": "ハトシェプストの即位名はマアト・カー・ラー（Maatkare）。"
-      }
-    ],
-    "eg_luxor_hatshepsut_donkey_label": [
-      {
-        "publisher": "J. H. Breasted（Internet Archive）",
-        "title": "Ancient Records of Egypt, Vol. II（1906）",
-        "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "§§253–258「The Punt Reliefs」。首長ペレフ（Perehu）が進み出て、そのうしろに「異様に肉付きのよい」妻エティ（Eti）、子ども（息子二人と娘一人）、三人のプントの人が追う「彼の妻を運ぶロバ」（The ass which bears his wife）が続く。息子たちの前には「His son」、娘の前には「His daughter」と書かれる。下の水の線は、海か、エジプトの人が着いた港の近くを示す。注に、この石は壁から盗まれ、古い出版物（Mariette、Dümichen）でしか読めないとある。"
-      },
-      {
-        "publisher": "Egypt Museum（egypt-museum.com）",
-        "title": "Relief of Trading Scenes of Punt",
-        "url": "https://egypt-museum.com/relief-of-trading-scenes-of-punt/",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "プントの首長とその妻を描いた彩色の石灰岩の浮き彫り（デイル・エル＝バハリ出土、ハトシェプストの治世）は、今カイロのエジプト博物館にある（JE 14276）。"
-      }
-    ],
-    "eg_luxor_hatshepsut_divine_fragrance": [
-      {
-        "publisher": "J. H. Breasted（Internet Archive）",
-        "title": "Ancient Records of Egypt, Vol. II（1906）",
-        "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "§§194–197「Birth of Queen Hatshepsut」。トトがアメンを王妃イアフメスのもとへ案内する。§196「He made his form like the majesty of this husband, the King Okheperkere (Thutmose I)… She waked at the fragrance of the god… all his odors were from Punt.」。二人は天の上に座り、寝台に座った二柱の女神が支える（§195）。交わりの所だけ、訳はラテン語（coivit cum ea）で書かれている。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Mortuary temple of Hatshepsut",
-        "url": "https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "中段の柱廊は、南（左）がプントへの遠征、北（右）が女王の神聖な誕生の場面。"
       }
     ],
     "eg_luxor_hatshepsut_khnum_ka": [
@@ -5359,66 +5235,6 @@
         "claimJa": "zꜣ は「息子」。"
       }
     ],
-    "eg_luxor_deir_el_medina_great_cat": [
-      {
-        "publisher": "Peter Le Page Renouf, Édouard Naville（Project Gutenberg）",
-        "title": "The Egyptian Book of the Dead（英訳、1904）",
-        "url": "https://www.gutenberg.org/ebooks/69566",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "17章。死者は「I am the great Cat, who frequenteth the Persea tree in Heliopolis」と言い、注は「Who is that great Cat? It is Râ himself」と答える。ラーは「似姿（Maȧu）」で、そこから猫（Maȧu）の名になった、とも書く。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "TT1",
-        "url": "https://en.wikipedia.org/wiki/TT1",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "センネジェムの墓（TT1）の玄室の戸口のまわりに、猫の姿のラーが刃物で大蛇アペプを殺す場面が描かれる（メトロポリタン美術館のウィルキンソンの模写がある）。"
-      },
-      {
-        "publisher": "The Metropolitan Museum of Art",
-        "title": "Wall painting of a cat killing a serpent（30.4.1）",
-        "url": "https://www.metmuseum.org/art/collection/search/548564",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "チャールズ・K・ウィルキンソンの模写（1920〜21年ごろ、原寸）。センネジェムの墓（TT1）の玄室の、猫が蛇を殺す場面。"
-      }
-    ],
-    "eg_luxor_deir_el_medina_iaru_wheat": [
-      {
-        "publisher": "Peter Le Page Renouf, Édouard Naville（Project Gutenberg）",
-        "title": "The Egyptian Book of the Dead（英訳、1904）",
-        "url": "https://www.gutenberg.org/ebooks/69566",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "149章：葦の原の「height of its wheat is seven cubits, ears two cubits」。そこで刈り取る栄光の者たちは「each of whom is seven cubits」、別の所では「nine cubits in height」。109章の追記にも「The height of the corn is seven cubits, the ears of two cubits」。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Aaru",
-        "url": "https://en.wikipedia.org/wiki/Aaru",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "葦の原（アアル）は、死者が行く楽園で、ナイルの国に似た、畑と水路のある島々として描かれた。"
-      },
-      {
-        "publisher": "Hany Farid, Shervin Farid（KMT、2001）",
-        "title": "Unfolding Sennedjem's Tomb",
-        "url": "https://farid.berkeley.edu/downloads/publications/kmt01.pdf",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "センネジェムの墓の玄室の東の壁に、葦の原で夫婦が耕し、種をまき、刈り取る場面。畑は広く、麦は高く、実りは多く、夫婦は白いひだの服を着る。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Ancient Egyptian units of measurement",
-        "url": "https://en.wikipedia.org/wiki/Ancient_Egyptian_units_of_measurement",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "王のキュビトはおよそ52.5cm（七キュビトは3メートル半ほど）。"
-      }
-    ],
     "eg_luxor_deir_el_medina_ferry_names": [
       {
         "publisher": "Peter Le Page Renouf, Édouard Naville（Project Gutenberg）",
@@ -5455,24 +5271,6 @@
         "claimJa": "竪琴弾きの歌は、墓の壁などに書かれ、生きているうちに楽しめと勧める歌の仲間で、宴の席と結びつけて考えられている。"
       }
     ],
-    "eg_luxor_temple_obelisk_heights": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Luxor Obelisks",
-        "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "二本のオベリスクは高さが少し違い、ルクソールに残る一本のほうが高い。低いほうは高い台に載せ、塔門から遠くに置かれた。歩いてくる人には同じ高さに見えたかもしれず、わざとそうしたのかもしれない。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Luxor Temple",
-        "url": "https://en.wikipedia.org/wiki/Luxor_Temple",
-        "checkedAt": "2026-12-14",
-        "claimType": "interpretation",
-        "claimJa": "塔門の前の二本のオベリスク（西の、低いほうが今パリのコンコルド広場にある）は高さが違うが、置き方で同じ高さに見えるようにしてあった（Badawy の「エジプト建築の錯視」）。"
-      }
-    ],
     "eg_luxor_temple_baboons": [
       {
         "publisher": "Wikipedia",
@@ -5507,24 +5305,6 @@
         "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
         "claimJa": "和平の条約はヒエログリフの版とヒッタイト語（楔形文字）の版が両方残り、ヒッタイトの版は「エジプトが和平を求めてきた」、エジプトの版はその逆を書く。"
-      }
-    ],
-    "eg_luxor_temple_ramesses_name": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Ramesses II",
-        "url": "https://en.wikipedia.org/wiki/Ramesses_II",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "ノメンは Rꜥ-ms-sw mrj-Jmn「ラーが彼を生んだ者、アメンに愛された者」。ハットゥシャで見つかった楔形文字の手紙などから、ラムセスの名は「Riamessesa」と発音されたと分かる。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Egyptian hieroglyphs",
-        "url": "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "ヒエログリフは、楔形文字と違って、ふつう母音を書かない。今の転写では、読みやすくするために子音の間に e を足す。"
       }
     ],
     "eg_luxor_temple_mawlid_boat": [
@@ -6173,6 +5953,46 @@
               "checkedAt": "2026-12-14",
               "claimType": "interpretation",
               "claimJa": "センエンムトが女王の恋人だったと考えるエジプト学者がいる。理由として、神殿の大きな扉の陰に名前と姿を彫ることを許されたこと、神殿の職人の休み所に使われた作りかけの墓に、王の装いの人物と男が交わる落書きがあることが挙げられる。"
+            },
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "§§253–258「The Punt Reliefs」。首長ペレフ（Perehu）が進み出て、そのうしろに妻エティ（Eti）、子ども（息子二人と娘一人）、三人のプントの人が追う「彼の妻を運ぶロバ」（The ass which bears his wife）が続く。息子たちの前には「His son」、娘の前には「His daughter」と書かれる。注に、この石は壁から盗まれ、古い出版物（Mariette、Dümichen）でしか読めないとある。"
+            },
+            {
+              "publisher": "Johannes Dümichen（Internet Archive。ニューヨーク公共図書館の所蔵本）",
+              "title": "Historische Inschriften altägyptischer Denkmäler II（1869）Taf. VIII",
+              "url": "https://archive.org/details/nypl-e9a763c0-c6cc-012f-a406-58d385a7bc34",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ロバの背には鞍がのっているが、誰も乗っていない。"
+            },
+            {
+              "publisher": "Édouard Naville（Internet Archive）",
+              "title": "The Temple of Deir el Bahari, Part III（1898）Pl. LXIX",
+              "url": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-3",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "首長の妻エティは、ロバより前の列で、自分の足で立って歩いている。"
+            },
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "§§194–197「Birth of Queen Hatshepsut」。トトがアメンを王妃イアフメスのもとへ案内する。アメンは王妃の夫トトメス1世の姿になって来た（§196「He made his form like the majesty of this husband, the King Okheperkere (Thutmose I)」）。交わりの所だけ、訳はラテン語（coivit cum ea）で書かれている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mortuary temple of Hatshepsut",
+              "url": "https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "中段の柱廊は、南（左）がプントへの遠征、北（右）が女王の神聖な誕生の場面。"
             }
           ]
         },
@@ -6262,6 +6082,62 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "エジプトの恋の歌の多くは、デイル・エル＝メディーナで見つかった。"
+            },
+            {
+              "publisher": "Peter Le Page Renouf, Édouard Naville（Project Gutenberg）",
+              "title": "The Egyptian Book of the Dead（英訳、1904）",
+              "url": "https://www.gutenberg.org/ebooks/69566",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "17章。死者は「I am the great Cat, who frequenteth the Persea tree in Heliopolis」と言い、注は「Who is that great Cat? It is Râ himself」と答える。ラーは「似姿（Maȧu）」で、そこから猫（Maȧu）の名になった、とも書く。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "TT1",
+              "url": "https://en.wikipedia.org/wiki/TT1",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "センネジェムの墓（TT1）の玄室の戸口のまわりに、猫の姿のラーが刃物で大蛇アペプを殺す場面が描かれる（メトロポリタン美術館のウィルキンソンの模写がある）。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Wall painting of a cat killing a serpent（30.4.1）",
+              "url": "https://www.metmuseum.org/art/collection/search/548564",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "チャールズ・K・ウィルキンソンの模写（1920〜21年ごろ、原寸）。センネジェムの墓（TT1）の玄室の、猫が蛇を殺す場面。"
+            },
+            {
+              "publisher": "Peter Le Page Renouf, Édouard Naville（Project Gutenberg）",
+              "title": "The Egyptian Book of the Dead（英訳、1904）",
+              "url": "https://www.gutenberg.org/ebooks/69566",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "149章：葦の原の「height of its wheat is seven cubits, ears two cubits」。そこで刈り取る栄光の者たちは「each of whom is seven cubits」、別の所では「nine cubits in height」。109章の追記にも「The height of the corn is seven cubits, the ears of two cubits」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Aaru",
+              "url": "https://en.wikipedia.org/wiki/Aaru",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "葦の原（アアル）は、死者が行く楽園で、ナイルの国に似た、畑と水路のある島々として描かれた。"
+            },
+            {
+              "publisher": "Hany Farid, Shervin Farid（KMT、2001）",
+              "title": "Unfolding Sennedjem's Tomb",
+              "url": "https://farid.berkeley.edu/downloads/publications/kmt01.pdf",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "センネジェムの墓の玄室の東の壁に、葦の原で夫婦が耕し、種をまき、刈り取る場面。畑は広く、麦は高く、実りは多く、夫婦は白いひだの服を着る。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ancient Egyptian units of measurement",
+              "url": "https://en.wikipedia.org/wiki/Ancient_Egyptian_units_of_measurement",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "王のキュビトはおよそ52.5cm（七キュビトは3メートル半ほど）。"
             }
           ]
         },
@@ -6545,7 +6421,7 @@
               "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-ramesses-vi-kv9",
               "checkedAt": "2026-12-13",
               "claimType": "documented_fact",
-              "claimJa": "ラムセス6世の墓の券は外国人 EGP 220（ゲームでは二人で 440 を、王家の谷の出来事の入場料に足した。今の値と公開は未確認）。"
+              "claimJa": "ラムセス6世の墓の券は外国人 EGP 220（ゲームでは二人で 440。観光案内の券売所で、この墓を選んだときに払う。今の値と公開は未確認）。"
             },
             {
               "publisher": "観光考古省（egymonuments.gov.eg）",
@@ -6553,7 +6429,7 @@
               "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-sety-i-kv17",
               "checkedAt": "2026-12-13",
               "claimType": "documented_fact",
-              "claimJa": "セティ1世の墓の券は外国人 EGP 2000（ゲームでは二人で 4,000 を、王家の谷の出来事の入場料に足した。今の値と公開は未確認）。「ベルツォーニの墓」とも呼ばれる。"
+              "claimJa": "セティ1世の墓の券は外国人 EGP 2000（ゲームでは二人で 4,000。観光案内の券売所で、この墓を選んだときに払う。今の値と公開は未確認）。「ベルツォーニの墓」とも呼ばれる。"
             },
             {
               "publisher": "河江肖剰（YouTube）",
@@ -6642,6 +6518,30 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "墓は、谷と王妃の谷のあいだの小さな谷にあるデイル・エル＝メディーナの村の職人が造り、テーベの丘を越えて通った。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Valley of the Kings",
+              "url": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "たいていの墓にある「井戸」は、初めは鉄砲水を墓の奥へ入れないための本当の堰だったのかもしれず、後に象徴の穴として魔法の意味を持つようになったらしい。谷では、まれな激しい雷雨で鉄砲水が起きる。（セティ1世の墓の場面の会話。ハサンの「その水を、奥へ入れないための穴だったらしい」）"
+            },
+            {
+              "publisher": "Wikipédia（フランス語）",
+              "title": "KV17",
+              "url": "https://fr.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "1817年、ベルツォーニは、ふだん雨水で満ちる窪みを勘で掘らせた。通路の先は十メートルほどの深さの広い井戸でふさがれ、何百年も前に盗人が残した縄は、さわるとすぐ粉になった。次の日、長い材木を渡して越えた。（セティ1世の墓の場面のハサンの「雨が降ると水が集まる窪みを、勘で掘らせた」）"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "KV17",
+              "url": "https://en.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ベルツォーニは、鉄砲水を止めていた瓦礫をどけたので、その後、墓に水が入り、入口の浮き彫りなどが傷んだ。（セティ1世の墓の場面の会話。ハサンの「ベルツォーニが、水をせき止めてた瓦礫をどけた。そのせいで、あとで墓に水が入った」）"
             }
           ]
         },
@@ -6711,6 +6611,38 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "聖なる池のそばのスカラベの像のまわりを、人々が歩いてまわる（7回まわって願う習わしは新しい）。"
+            },
+            {
+              "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+              "title": "About the Architecture",
+              "url": "https://www.memphis.edu/hypostyle/about-architecture/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "134本の柱。まん中の通りの柱は、花の開いたパピルスの柱頭。まわりの柱は、つぼみの柱頭。高い所の石の格子の窓から光が入った。"
+            },
+            {
+              "publisher": "University of Memphis（Karnak Great Hypostyle Hall Project）",
+              "title": "A Model of the Universe",
+              "url": "https://www.memphis.edu/hypostyle/meaning_function/model-universe.php",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "神殿は世界の始まりの姿を写したもので、奥の至聖所は原初の丘。列柱室は、原初の丘のふちの沼に茂るパピルスの林を写したもの。"
+            },
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）§§304–321「The Karnak Obelisks」",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "カルナックの立っているオベリスクの台座の文（ブレステッドの英訳）。「I gave for them of the finest electrum, which I had measured by the heket like sacks (of grain)」。注に、ヘケトは穀物の升（5リットル足らず）とある。"
+            },
+            {
+              "publisher": "UC Santa Cruz, Digital Karnak",
+              "title": "Obelisks of Wadjet Hall",
+              "url": "https://digitalkarnak.ucsc.edu/obelisks-of-wadjet-hall/",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "北のオベリスクは高さ30mで、今も立つ。トトメス3世が広間に新しい門を建て、オベリスクの足もとを門の石の柱で包み、見えている部分に新しい文を足した。新しい分析には、女王自身が囲ったかもしれないという仮説がある。"
             }
           ]
         },
@@ -6764,6 +6696,30 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "メルエンプタハはラムセス2世の13番目の息子で、兄たちがみな先に亡くなったので王になった。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Luxor Obelisks",
+              "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "二本のオベリスクは高さが少し違い、ルクソールに残る一本のほうが高い。低いほうは高い台に載せ、塔門から遠くに置かれた。歩いてくる人には同じ高さに見えたかもしれず、わざとそうしたのかもしれない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Luxor Temple",
+              "url": "https://en.wikipedia.org/wiki/Luxor_Temple",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "塔門の前の二本のオベリスク（西の、低いほうが今パリのコンコルド広場にある）は高さが違うが、置き方で同じ高さに見えるようにしてあった（Badawy の「エジプト建築の錯視」）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ramesses II",
+              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "ノメンは Rꜥ-ms-sw mrj-Jmn「ラーが彼を生んだ者、アメンに愛された者」。"
             }
           ]
         }
@@ -7041,9 +6997,7 @@
         {
           "id": "eg_clue_luxor_hatshepsut_amun_ahmose",
           "factId": "eg_fact_luxor_hatshepsut_amun_ahmose",
-          "relatedQuestionIds": [
-            "eg_luxor_hatshepsut_divine_fragrance"
-          ],
+          "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
