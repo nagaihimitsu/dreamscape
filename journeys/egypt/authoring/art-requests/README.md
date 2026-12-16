@@ -573,3 +573,33 @@
   - WebP（品質80）にして `journeys/egypt/content/cities/<都市>/photos/sns/<ID>.webp` に置く。ルクソールは組Eの36枚（`eg_sns_captain_`・`wael_`・`nour_`・`beard_seller_`・`rasha_`・`khaled_`・`gamal_`・`hasan_`・`manar_`・`luxor_cloth_` で始まるもの。ファイルの終わりの36項目）、ほかの135枚はカイロ。自作の絵なので、登録も出典も要らない。
   - 投稿を置く（下書きを `cities/<都市>/posts.ink` に、自己紹介を人物の `sns.introJa` に移す）のは別の作業。
   - 点検は手引きの9章（画風・場面・SNS だけ）。この171枚で見る所：手だけの13枚で顔や別の体が写っていないか、年を替えた3枚の年の見え方、字（帳面・名刺・カード・本・切符・新聞・看板）が出ていないか、舟が手のひらほどか、伏せた携帯、昔の写真の色あせ。
+
+### 届いた絵（2026-12-16）
+
+ユーザーが `2026-12-13-sns-people-krea2.txt` の171枚を作り、zip 11個（`egypt_sns_people_animeinreal_inner_01〜11.zip`）で届いた。どれも 1344×896 の PNG で、ファイル名は依頼の ID のとおり。171件と1枚も違わない（機械で確かめた）。
+
+- 171枚とも WebP（品質80）にして、`content/cities/cairo/photos/sns/`（135枚、約14MB）と `content/cities/luxor/photos/sns/`（組Eの36枚、約4.1MB）に置いた。
+- どの投稿もまだ使っていない（投稿は下書きのまま）。`content:build` は通る。使っていない絵は、注意の「unused public file」に数えられる。
+- 同じ日の `2026-12-13-sns-krea2.txt` の18枚は、まだ届いていない。
+
+点検（[手引きの9章](../../../../authoring/KREA2_PHOTO_GUIDE.md#9-届いたら点検すること)。9枚ずつ縮めて並べて見て、気になる絵は拡大してプロンプトと比べた。顔の写る絵は、立ち絵と並べて見た。見立てはこちらの判断）：
+
+- 重いもの（作り直しを勧める）：
+  - 同じ人が2人：`eg_sns_hazem_steps_door`（支配人が、戸口に立つ全身と、右の大きな顔の2人。顔は笑っていて、プロンプトの「眉を寄せ、口を細く結ぶ」でもない）。`eg_sns_salma_braids_own`・`eg_sns_salma_braids_mom`（後ろ姿のサルマと、こちらを向くサルマの2人。鏡は描かれていない。`braids_own` は、左右の三つ編みの太さと長さの違いも出ていない）。
+  - 決め手が出ていない：`eg_sns_salma_beard_band`（ひげの先を結ぶ赤いゴムがない）。`eg_sns_nour_sleeping_papa`（ワーエルは目を開けて窓の外を見ていて、眠っていない。ガイドブックは胸の上でなく膝の上。右手前に子どもの後ろ頭が写り、撮ったヌール本人に見える）。
+  - 「顔は写さない」と下書きに書いた人の顔が、端に半分ほど写る：`eg_sns_amal_grandma_bread`（右上に祖母の横顔）、`eg_sns_fanous_seller_workshop`（左端に職人の目とひげ）、`eg_sns_ahwa_regular_scarf`（右上に女房の横顔と目）。どれも立ち絵のない人。
+  - 別の人の体：`eg_sns_amal_crossing`（下のスニーカーのほかに、左に黒いスカートと白いスニーカーの別の人の脚が立つ）。
+- 小さいもの（このままでもよい）：
+  - 端に別の人：`eg_sns_tarek_by_car`（左手前に後ろ頭と肩）、`eg_sns_abbas_torn_sail`（下の真ん中に、舟の上の別の男の頭）、`eg_sns_hasan_pencils`（右の端に作業靴の足。プロンプトの「作業靴の足跡」から出た）、`eg_sns_munir_birthday`（右上に、請求書を引き寄せる女性の口元とあご）、`eg_sns_shirt_man_wrapping`（右の端に、父親の鼻とひげ）。
+  - 字や字のような線：`eg_sns_khaled_library_key`（扉に落ちる鍵の影が、書いた字のような形）、`eg_sns_musa_rooftop_ball`（衛星アンテナに英字のような字）、`eg_sns_mustafa_floor`（新聞の束の見出し）、`eg_sns_wael_newspaper`（広げた新聞の見出しと行）、`eg_sns_wael_three_plates`・`eg_sns_rasha_library_book`（本の表紙の題）、`eg_sns_demiana_icon_shelf`（聖像の上の字）、`eg_sns_ashraf_clean_taxi`（ナンバーの板）。看板の並ぶ通りの絵（`eg_sns_adly_stain`・`eg_sns_adly_lanterns`・`eg_sns_amal_crossing`）の、ぼけた看板の字。
+  - 伏せた携帯：`eg_sns_tarek_cards_night` は、画面を上にして置いたように見える。
+  - 表情：`eg_sns_edmund_valley`（口を結んだ顔でなく、少し笑う）。
+- 上の「届いたら」で見ると書いた所：
+  - 手だけの13枚：顔が写った絵はない。別の人の体が出たのは `amal_crossing`・`abbas_torn_sail`（上のとおり）。
+  - 年を替えた3枚：十五歳のハーゼム（`adly_young_hazem`）・七つのサルマのおじいさん（`salma_grandpa_sphinx_boy`）・七歳のハーリド（`rasha_sheep`）は、どれもその年ごろに見える。
+  - 舟が手のひらほど：ヤーシーンの模型の舟（`yasin_boat_window`）は、窓の台の上の小さな舟で出た。
+  - 昔の写真の色あせ：`salma_grandpa_sphinx_boy` は、少し黄ばんだ淡い色で出た。
+  - 字：上のとおり。帳面・名刺・カード（`hazem_pens`・`hazem_steps_shoes`・`tarek_cards_night` など）は、白いまま。
+- 顔の写る絵の人物（立ち絵と並べた）：支配人・ハナーン・ターレク・付けひげ売り・ハサン・ヌール・ワーエル・Tシャツの男の娘・サルマのおじいさん・ハーゼム・サルマ・ハーリドは、髪・ひげ・服が立ち絵とそろう。
+
+重いものも、今は置いたまま。作り直すか、そのまま使うかはユーザーが決める。作り直した絵が届いたら、同じ名前のファイルを差し替える。
