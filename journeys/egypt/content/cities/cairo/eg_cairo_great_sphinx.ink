@@ -430,6 +430,7 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 # speaker: narrator
 ハーゼムが、指を鳴らした。
 # speaker: eg_hazem
+# local_word: eg_cairo_word_aish_shamsi
 エジプトの南のほうに、アエーシ・シャムシっていうパンがあるんだ
 # speaker: eg_hazem
 「太陽のパン」って意味だよ。生地を、お日さまに当てて膨らませるんだ
@@ -445,6 +446,7 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 # speaker: narrator
 ラシードはしばらく黙っていた。それから、紙を元の折り目どおりにたたんだ。
 # speaker: eg_rashid
+# local_word: eg_cairo_word_shams
 アエーシとシャムス。パンと太陽か。……わたしは毎年、答えの半分を当てていたのか
 # speaker: eg_rashid
 あの人は、一ポンドも引かなかった。……だが、答えは毎年、半分ずつくれていたのだな

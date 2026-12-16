@@ -23106,6 +23106,181 @@
               "claimJa": "エジプト方言 mabrūk。おめでとう。"
             }
           ]
+        },
+        {
+          "id": "eg_cairo_word_ahlan",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "أهلا",
+              "url": "https://en.wiktionary.org/wiki/%D8%A3%D9%87%D9%84%D8%A7",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ʔahlan。間投詞で「やあ・ようこそ」。もとは「身内として」という意味の副詞で、ʔahlan wa-sahlan（アハラン・ワ・サハラン）のもとの語。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_umm",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "أم",
+              "url": "https://en.wiktionary.org/wiki/%D8%A3%D9%85",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ʔumm。母。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Kunya (Arabic)",
+              "url": "https://en.wikipedia.org/wiki/Kunya_(Arabic)",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "子の名前の前に Abū（父）や Umm（母）を付けて呼ぶ呼び名（クンヤ）。親しいが敬意のある間柄を表す。例：ウンム・クルスーム。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_kibt",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "قبط",
+              "url": "https://en.wiktionary.org/wiki/%D9%82%D8%A8%D8%B7",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "qibṭ。コプト（の人びと）。コイネー・ギリシャ語 Αἰγύπτιος（アイギュプティオス）から、それは Αἴγυπτος（アイギュプトス）から。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_aish_shamsi",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Eish shamsi",
+              "url": "https://en.wikipedia.org/wiki/Eish_shamsi",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "エジプト方言 عيش شمسي。厚いサワードウのパンで、上エジプトでは主食。名は「太陽のパン」と訳され、生地を日に当ててふくらませることから来たと考えられている。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_shams",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "شمس",
+              "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%85%D8%B3",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "šams。太陽。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Eish shamsi",
+              "url": "https://en.wikipedia.org/wiki/Eish_shamsi",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "عيش شمسي の名は「太陽のパン」と訳される。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_bayn_al_qasrayn",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Bayn al-Qasrayn",
+              "url": "https://en.wikipedia.org/wiki/Bayn_al-Qasrayn",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "بين القصرين、直訳「二つの宮殿のあいだ」。ムイッズ通りに沿う一画で、10世紀にファーティマ朝が建てた二つの宮殿のあいだの広場だった所。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Palace Walk",
+              "url": "https://en.wikipedia.org/wiki/Palace_Walk",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "マフフーズの小説（1956年）。アラビア語の題 Bayn al-Quṣrayn、直訳「二つの宮殿のあいだ」。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_heit_el_ghurab",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Heit el-Ghurab",
+              "url": "https://en.wikipedia.org/wiki/Heit_el-Ghurab",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "アラビア語で「カラスの壁」。ギザのピラミッドを造った働き手たちが暮らした町の跡。名は町の北西の端の壁（長さ約200m、高さ約10m）から。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_waqif",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "واقف",
+              "url": "https://en.wiktionary.org/wiki/%D9%88%D8%A7%D9%82%D9%81",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "wāqif。وَقَفَ（waqafa、立つ）の能動分詞で「立っている」。語根 و ق ف（w q f）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_serdab",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "سرداب",
+              "url": "https://en.wiktionary.org/wiki/%D8%B3%D8%B1%D8%AF%D8%A7%D8%A8",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "sirdāb。地下室。ペルシャ語 سرداب（sardâb）から借りた語。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Serdab",
+              "url": "https://en.wikipedia.org/wiki/Serdab",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ペルシャ語 Sardāb（直訳「冷たい水」）がアラビア語に入り「地下室」の意味になった。古代エジプトの墓では、死者の像を入れた閉じた部屋を指す。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_alo",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "ألو",
+              "url": "https://en.wiktionary.org/wiki/%D8%A3%D9%84%D9%88",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "エジプト方言 alō。フランス語 allô から借りた語。電話に出るときだけの「もしもし」。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_word_bab_al_hadid",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Ramses Station",
+              "url": "https://en.wikipedia.org/wiki/Ramses_Station",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "映画『カイロ駅』（1958）のもとの題 The Iron Gate（باب الحديد Bāb al-Ḥadīd）は、駅の通称でもある。"
+            }
+          ]
         }
       ]
     },

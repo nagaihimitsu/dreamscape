@@ -222,6 +222,7 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 # speaker: heroine
 あの山、ピラミッドみたい。……あれも、誰かが作ったのかな
 # speaker: eg_rashid
+# local_word: eg_luxor_word_qurn
 あれは人ではなく、神が作ったほうだな。今の名前はクルン。「角」という意味だ
 # speaker: eg_rashid
 昔は、あの峰に女神が住んでいた。コブラの姿をしたメレトセゲルだ。……名前の意味は、「沈黙を愛する女」

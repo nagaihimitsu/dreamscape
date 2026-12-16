@@ -138,6 +138,7 @@ description: 北の柱廊の壁に彫られた文。アメン神は、王妃イ�
 昔の名前は、ジェセル・ジェセルウ。「聖なるものの中の聖なるもの」って意味なんだって
 # speaker: heroine
 # emotion: teasing
+# local_word: eg_luxor_word_deir_el_bahari
 今は、デイル・エル＝バハリって呼ばれてる。「北の修道院」って意味。ずっとあとの時代に、ここに修道院があったからなんだって
 # speaker: heroine
 # emotion: teasing

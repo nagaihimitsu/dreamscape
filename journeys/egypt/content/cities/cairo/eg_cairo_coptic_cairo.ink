@@ -309,6 +309,7 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # speaker: heroine
 ウンム・ミーナさん……。お名前は、ミーナさんっていうんですか？
 # speaker: eg_demiana
+# local_word: eg_cairo_word_umm
 ミーナは、この人の息子さんの名前よ。ウンム・ミーナは「ミーナのお母さん」っていう呼び名なの
 # speaker: eg_demiana
 こっちでは、いちばん上の子どもの名前で、親を呼ぶことがあるの
@@ -412,6 +413,7 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # speaker: eg_demiana
 それとね、「コプト」っていう言葉は、もとは「エジプト人」っていう意味なの
 # speaker: eg_demiana
+# local_word: eg_cairo_word_kibt
 ギリシャ語の「アイギュプティオス」が、アラビア語で「キブト」になって、それが「コプト」になったの
 # speaker: heroine
 # emotion: surprised

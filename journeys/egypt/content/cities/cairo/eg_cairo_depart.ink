@@ -585,9 +585,11 @@ wrong: 広場は、首相の名前ではなく王の名前をもらって、「�
 # background: eg_bg_cairo_station
 { quiz_correct:
     # speaker: eg_mustafa
+    # local_word: eg_cairo_word_bab_al_hadid
     そのとおり。王が来て、広場は王の名前になりました。それまでは、バーブ・アル＝ハディード。「鉄の門」という意味です
 - else:
     # speaker: eg_mustafa
+    # local_word: eg_cairo_word_bab_al_hadid
     広場は、名前が「ラムセス広場」に変わったのです。それまでは、バーブ・アル＝ハディード。「鉄の門」という意味です
 }
 # speaker: eg_mustafa

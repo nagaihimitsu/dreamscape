@@ -101,6 +101,7 @@ image: eg_img_cairo_nmec_coffin_docket
 # speaker: narrator
 アズィーザは迷わず、一つの箱の前へ行った。札には、ラムセス2世と書いてある。
 # speaker: eg_aziza
+# local_word: eg_cairo_word_ahlan
 アハラン、ラムセス。今月も来たわよ
 # speaker: narrator
 「アハラン」は、アラビア語の「こんにちは」だ。恋人の家を訪ねたときのような声だった。

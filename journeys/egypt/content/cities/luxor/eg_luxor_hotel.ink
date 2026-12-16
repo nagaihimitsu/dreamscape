@@ -278,6 +278,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
 # local_word: eg_cairo_word_aish
+# local_word: eg_cairo_word_aish_shamsi
 「アエーシ・シャムシ」。……太陽のパン、っていう意味だって
 # speaker: heroine
 上エジプト、つまりエジプトの南のほうのパンみたい

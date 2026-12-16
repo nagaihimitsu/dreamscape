@@ -492,6 +492,7 @@ wrong: 王は、石のまわりを走りました。曲がった石はセド祭�
 こちらを向いた面に、小さな穴が二つ並んで開いている。
 # speaker: eg_marwa
 # term: eg_term_serdab
+# local_word: eg_cairo_word_serdab
 セルダブで、ございます。……アラビア語で「地下室」という意味です
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -758,6 +759,7 @@ wrong: 青い壁は、王宮の壁に掛けた葦のむしろ（ござ）をま�
 スピーカーにすると、電話の向こうでテレビの音がしている。
 # speaker: eg_youssef
 # unnamed
+# local_word: eg_cairo_word_alo
 アロー？　マルワか。どうした。案内は明日だろう
 # speaker: eg_marwa
 お父さん。今、サッカラにいるの。日本の人が二人、練習のお客さんになってくれてる

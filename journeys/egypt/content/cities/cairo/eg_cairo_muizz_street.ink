@@ -75,6 +75,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # speaker: eg_hanan
 この通りはね、そういうことが起きる通りなの。小説にまでなってるんだから
 # speaker: eg_hanan
+# local_word: eg_cairo_word_bayn_al_qasrayn
 マフフーズの『バイナル・カスライン』。題は、この辺りの地名よ。「二つの宮殿のあいだ」っていう意味
 # speaker: eg_hanan
 小説に出てくるお父さんは、昼は家族に笑った顔ひとつ見せない堅物なの

@@ -159,6 +159,7 @@ description: 白い帆の舟（上り1）の、縫いつけてあった腹の板
 # speaker: eg_rashid
 そうだ。砂の下から掘り出された、ピラミッドを造った者たちの町だ
 # speaker: eg_rashid
+# local_word: eg_cairo_word_heit_el_ghurab
 土地の者は、ヘイト・エル＝グラーブと呼ぶ。「鴉の壁」という意味だ
 # speaker: eg_rashid
 町の端に、長さ二百メートル、高さ十メートルの石の壁が残っていてな

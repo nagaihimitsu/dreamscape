@@ -59,6 +59,7 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
 # reaction: heroine,surprised,question
 ……今の、けんかしてたんじゃないんですか？
 # speaker: eg_luxor_cloth_seller
+# local_word: eg_cairo_word_umm
 けんか？　あれは隣の通りのウンム・アフマドだよ
 # speaker: eg_luxor_cloth_seller
 三十年、毎週ああやって、わたしから五十ポンドずつ値切っていくんだ
@@ -173,6 +174,7 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
     本物は、小さいほうのため息だったよね。……わたしが目で合図するから、そこで「七百」って言って
     -> eg_luxor_cloth_shop_haggle_play ->
     # speaker: eg_luxor_cloth_seller
+    # local_word: eg_cairo_word_umm
     七百だ。……いい値切りだった！　今日の客の中で、ウンム・アフマドの次にうまかったよ
     # speaker: heroine
     # reaction: heroine,happy,sparkle

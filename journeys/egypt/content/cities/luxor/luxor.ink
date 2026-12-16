@@ -132,3 +132,17 @@ reading: フルン
 meaning: 窯
 note: パンを焼く窯も、焼き物の窯も同じ言葉。
 :::
+
+::: word eg_luxor_word_deir_el_bahari
+word: دير البحري
+reading: デイル・エル＝バハリ
+meaning: 北の修道院
+note: ハトシェプスト女王の葬祭殿がある場所の、今の名前。「バハリ」は、もとは「海の方の」という意味。
+:::
+
+::: word eg_luxor_word_qurn
+word: القرن
+reading: クルン
+meaning: 角
+note: 王家の谷の上にそびえる峰の呼び名。谷の入口から見ると、ピラミッドに近い形をしている。
+:::

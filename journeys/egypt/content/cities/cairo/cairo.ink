@@ -504,3 +504,80 @@ reading: マブルーク
 meaning: おめでとう
 note: 結婚や合格など、うれしいことがあった人に言う。
 :::
+
+::: word eg_cairo_word_ahlan
+word: أهلا
+reading: アハラン
+meaning: こんにちは・ようこそ
+note: 「アハラン・ワ・サハラン（ようこそ）」の初めの言葉で、これだけでも気軽な挨拶になる。もとは「身内として」という意味。
+:::
+
+::: word eg_cairo_word_umm
+word: أم
+reading: ウンム
+meaning: 母
+note: 「ウンム・〇〇」と言うと、「〇〇のお母さん」という呼び名になる。親しみと敬いをこめた呼び方。
+:::
+
+::: word eg_cairo_word_kibt
+word: قبط
+reading: キブト
+meaning: コプト（の人びと）
+note: 古代ギリシャ語の「アイギュプティオス（エジプトの人）」から来た言葉。ギリシャ語で、エジプトは「アイギュプトス」。
+:::
+
+::: word eg_cairo_word_aish_shamsi
+word: عيش شمسي
+reading: アエーシ・シャムシ
+meaning: 太陽のパン
+note: 上エジプト（エジプトの南）でふだん食べる、厚いパン。生地を日に当ててふくらませることから、この名が付いたと言われる。
+:::
+
+::: word eg_cairo_word_shams
+word: شمس
+reading: シャムス
+meaning: 太陽
+note: 「アエーシ・シャムシ（太陽のパン）」の「シャムシ」は、「太陽の」という形。
+:::
+
+::: word eg_cairo_word_bayn_al_qasrayn
+word: بين القصرين
+reading: バイナル・カスライン
+meaning: 二つの宮殿のあいだ
+note: カイロのムイッズ通りの一画の名前。千年ほど前、ここに二つの宮殿が向かい合って建っていた。マフフーズの小説の題にもなった。
+:::
+
+::: word eg_cairo_word_heit_el_ghurab
+word: حيط الغراب
+reading: ヘイト・エル＝グラーブ
+meaning: カラスの壁
+note: ギザで、ピラミッドを造った人たちが暮らした町の跡の呼び名。町の端に残る、長い石の壁の名前から来ている。
+:::
+
+::: word eg_cairo_word_waqif
+word: واقف
+reading: ワーキフ
+meaning: 立っている
+note: 「立つ・止まる」という言葉から来た形。「ワクフ（寄進）」と、根っこが同じ。
+:::
+
+::: word eg_cairo_word_serdab
+word: سرداب
+reading: セルダブ
+meaning: 地下室
+note: ペルシャ語から借りた言葉。もとのペルシャ語は「冷たい水」という意味だという。古代エジプトの墓では、像を入れて閉じた小部屋をこう呼ぶ。
+:::
+
+::: word eg_cairo_word_alo
+word: ألو
+reading: アロー
+meaning: もしもし
+note: フランス語の「アロー（allô）」から借りた言葉。電話に出るときにだけ使う。
+:::
+
+::: word eg_cairo_word_bab_al_hadid
+word: باب الحديد
+reading: バーブ・アル＝ハディード
+meaning: 鉄の門
+note: カイロの中央駅（ラムセス駅）も、町の人にこの名前で呼ばれている。
+:::
