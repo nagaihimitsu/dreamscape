@@ -544,6 +544,7 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # speaker: narrator
 はっきり残っているのは、端に描かれた絵だけだった。
 # speaker: narrator
+# photo: eg_album_c348 # photo_caption: 看板の端の舳先の目
 細い線で描いた舟の舳先に、目が一つ描いてある。
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine
@@ -671,6 +672,7 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
     舟にだけは、ぼくより優しかったよ
 * [看板の目を写真に撮る # option: photo_sign]
     # speaker: narrator
+    # photo: eg_album_c351 # photo_caption: 目が合うと、撮りにくい
     {heroine_name}は携帯を構え、看板の目に合わせて、少しかがんだ。
     # speaker: heroine
     # emotion: teasing

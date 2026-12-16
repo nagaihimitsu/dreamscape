@@ -838,6 +838,7 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # emotion: surprised
 ……あ
 # speaker: narrator
+# photo: eg_album_c062 # photo_caption: 看板の端の目
 看板のいちばん端に、細い線で舟の舳先が描いてある。その先に、目が一つ。
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine

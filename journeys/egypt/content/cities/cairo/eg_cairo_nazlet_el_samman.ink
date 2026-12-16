@@ -102,6 +102,7 @@ description: 白い帆の舟（上り1）の、縫いつけてあった腹の板
 路地の角の店で、鉄のシャッターが半分だけ上がっていた。中から、火のはぜる音と、麦の焼けるいい匂いがする。
 { cond("seen eg_cairo_sphinx_bakery_sign"):
     # speaker: narrator
+    # recall: eg_album_c062
     看板の端に、舟の舳先と目の印が描いてある。スフィンクスの帰りに、{heroine_name}が写真に撮ったパン屋だった。
 - else:
     # speaker: narrator
