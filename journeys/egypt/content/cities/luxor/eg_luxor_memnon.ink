@@ -283,7 +283,7 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 獅子の顔……。こわい女神さま？
 # speaker: eg_gamal
 こわいとも。だから、神さまは女神を酔わせて止めた
-{ cond("done eg_luxor_main_valley_of_kings_battle"):
+{ cond("done eg_luxor_valley_kv17"):
     # speaker: heroine
     # emotion: surprised
     待って。その話、知ってる。王家の谷のお墓の、小部屋の壁に書いてあった
