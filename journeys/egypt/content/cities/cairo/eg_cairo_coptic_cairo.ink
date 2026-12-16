@@ -44,6 +44,28 @@ title: 高い所の教会
 description: 「吊り下げ教会」という名前は、教会がローマの要塞バビロンの門の上に建ち、身廊が通路の上に架かっていることから付いた。
 :::
 
+// ───── 旅の展示室の展示と、旅の図鑑の言葉（2026-12-16）。写真は journey.data.json の assets、展示の出典は cairo.data.json の gallery/exhibits.json。
+// 天井の展示は、クイズ2の答え（ノアの方舟）を言わない（クイズ1の後の行から出す）。囲む所：木の天井 0.28 0 0.44 0.45。
+
+::: exhibit eg_exhibit_cairo_coptic_ceiling
+name: 吊り下げ教会の木の天井
+place: 吊り下げ教会（オールド・カイロ）
+description: 吊り下げ教会の中です。教会は、ローマ時代の要塞バビロンの門の上に建ち、身廊（中央の広い所）が通路の上に架かっています。
+description: 身廊の上には、木で組んだ天井が架かっています。
+description: 教会は10世紀に、教皇アブラハムのもとで大きく建て直されました。
+photo_note: Dan さんが2007年に撮った写真です（Flickr、CC BY-SA 2.0）。奥の仕切りの上に、聖人の絵が並んでいます
+image: eg_img_cairo_coptic_ceiling
+:::
+
+::: term eg_term_crux_ansata
+name: 取っ手つきの十字
+alias: クルクス・アンサタ
+category: design
+line: 上が輪になった十字。エジプトのキリスト教徒が、古代のアンクを十字として使った形。
+image: eg_img_term_crux_ansata
+photo_note: 6世紀のエジプトの壁掛けの一部です（クリーブランド美術館、CC0）。二羽の鳥にはさまれた赤い印です
+:::
+
 // ───── 観光案内。
 // クイズ1の答え（要塞の門の塔の上）を先に言わない。彼女の「上に答えがある気がする」は、クイズの後の
 // デミアナの「上じゃなくて、足の下」で返す。黒い服の女性は、ウンム・ミーナ。
@@ -181,6 +203,7 @@ wrong: 教会が建っているのは、杭や古い教会の上ではなく、�
 # speaker: narrator
 {heroine_name}は言われたとおりに上を見た。そして、見上げたまま、口がぽかんと開いた。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_coptic_ceiling # exhibit_focus: 0.28 0 0.44 0.45
 木の天井が、ゆるい弧を描いて両側へ下りている。板と板の継ぎ目が、肋骨のように並んでいた。
 # speaker: eg_demiana
 この天井、何に似せて造ったと思う？
@@ -200,13 +223,16 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # background: eg_bg_cairo_coptic_cairo
 { quiz_correct:
     # speaker: eg_demiana
+    # exhibit: eg_exhibit_cairo_coptic_ceiling # exhibit_focus: 0.28 0 0.44 0.45
     そう、ノアの方舟よ。わたしたちは今、洪水を渡る舟のおなかの中にいるの
 - else:
     # speaker: eg_demiana
+    # exhibit: eg_exhibit_cairo_coptic_ceiling # exhibit_focus: 0.28 0 0.44 0.45
     ノアの方舟よ。わたしたちは今、洪水を渡る舟のおなかの中にいるの
 }
 # speaker: heroine
 # emotion: happy
+# exhibit: eg_exhibit_cairo_coptic_ceiling
 外は町なのに、ここだけ水の上にいるみたい
 # speaker: narrator
 {heroine_name}は左手で携帯を出した。右の人さし指は、ろうそくのように立てたままだ。
@@ -429,6 +455,7 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # speaker: narrator
 デミアナは、聖画の縁の飾りを、金色の爪の先で指した。上に輪のついた、小さな十字だ。
 # speaker: eg_demiana
+# term: eg_term_crux_ansata
 この十字も見て。上が輪になってるでしょう
 # speaker: eg_demiana
 # term: eg_term_ankh

@@ -110,6 +110,18 @@ photo_note: 挿絵の左の端だけを写した写真です
 image: eg_img_cairo_museum_medjed
 :::
 
+// 旅の図鑑の言葉（2026-12-16）。第4問の答え（星の組の名前）を言うので、答えの後の行だけで出す。
+// 写真は、メジェドの名前が出てくるテーベの棺ではなく、アシュートの役人ナクトの棺（ヒルデスハイムの博物館）の星の表。
+
+::: term eg_term_star_clock
+name: 星の時計
+alias: デカン
+category: thing
+line: 棺のふたの内側などに描かれた星の表。夜の時刻を告げる星の組（デカン）の名前が並ぶ。
+image: eg_img_term_star_clock
+photo_note: Djehouty さんが2018年に撮った写真です（Wikimedia Commons、CC BY-SA 4.0）。ドイツのヒルデスハイムの博物館にある、中王国の時代の役人ナクトの棺の星の表です
+:::
+
 // ───── 観光案内（頭の札のない普通の knot。場面が最初に呼ぶ）。前庭。
 === eg_cairo_egyptian_museum_guide ===
 # background: eg_bg_cairo_egyptian_museum
@@ -703,10 +715,12 @@ wrong: 中王国の時代の棺に描かれた星の表に、デカン（夜の�
 { quiz_correct:
     # speaker: heroine
     # reaction: heroine,surprised_big,exclamation
+    # term: eg_term_star_clock
     星……！　メジェドって、最初は星の名前だったんだ
 - else:
     # speaker: heroine
     # reaction: heroine,surprised,question
+    # term: eg_term_star_clock
     星の名前……？　メジェドが？
 }
 # speaker: eg_farida

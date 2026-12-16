@@ -549,6 +549,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 王さまの足もとで？
 # speaker: eg_mustafa
 # term: eg_term_sleeper
+# exhibit: eg_exhibit_cairo_gem_ramesses_colossus
 ええ。広場には、大きな石の王が立っていたのです。南へ行く寝台列車も、毎晩あの駅から出ておりました
 # speaker: eg_mustafa
 発車する前の列車の窓に、夕刊を投げこむのが、わたくしの商売でして
@@ -559,11 +560,14 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 { cond("done eg_cairo_main_gem_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
+    # exhibit: eg_exhibit_cairo_gem_ramesses_colossus
     その王さまなら、わたし、会いました。大エジプト博物館の入口の大広間で
     # speaker: eg_mustafa
+    # exhibit: eg_exhibit_cairo_gem_ramesses_colossus
     ……向こうで、ちゃんと立っていましたか
     # speaker: heroine
     # emotion: smile
+    # exhibit: eg_exhibit_cairo_gem_ramesses_colossus
     はい。見上げると首が痛くなるくらい、まっすぐに立ってました
     # speaker: eg_mustafa
     そうですか。……まっすぐに、ね

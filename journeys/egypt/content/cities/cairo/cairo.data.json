@@ -27106,6 +27106,390 @@
               "claimJa": "スネフェルの名（snfr-wj）にもネフェルの字が入る。"
             }
           ]
+        },
+        {
+          "id": "eg_exhibit_cairo_giza_gang_marks",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "王の間の天井の上に五つの部屋が重なり、下から「デイヴィソンの間」「ウェリントンの間」「ネルソンの間」「レディ・アーバスノットの間」「キャンベルの間」と呼ばれる（レディ・アーバスノットの間は下から四つ目）。上の四つには通じる道がなく、1837年にハワード・ヴァイスが、最初の部屋の天井の割れ目から、火薬と掘り棒で上へ道を開けた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "上の四つの部屋の壁には、赤いオークル（顔料）の字が多くある。働き手の組の名で「Khufu-excites-love」など。石は積む前に字を書かれたので、ほかの石に一部隠れた字や、横倒し・逆さまの字がある。クフの名は、壁に十回以上（over a dozen times）書かれている。1837年に部屋で見つかったクフの名から、大ピラミッドが第4王朝のものと認められた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Howard Vyse",
+              "url": "https://en.wikipedia.org/wiki/Howard_Vyse",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ハワード・ヴァイス（1784–1853）は、イギリスの軍人で、エジプト学者。"
+            },
+            {
+              "publisher": "Internet Archive",
+              "title": "Howard Vyse『Operations Carried on at the Pyramids of Gizeh in 1837』1巻（1840年）の図版（頁 n377）",
+              "url": "https://archive.org/details/operationscarrie01howa/page/n377/mode/1up",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "図版の題は「Great Pyramid. North and South Sides and West End of Lady Arbuthnot's Chamber, Showing the Hieroglyphic and other Characters found on the Stones. Drawn May 10th 1837.」（レディ・アーバスノットの間の北と南の面と西の端の、石の上の字を示す。1837年5月10日に描く）。"
+            },
+            {
+              "publisher": "Internet Archive",
+              "title": "Howard Vyse『Operations Carried on at the Pyramids of Gizeh in 1837』1巻（1840年）259頁",
+              "url": "https://archive.org/details/operationscarrie01howa",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「Lady Arbuthnot's Chamber was minutely examined, and found to contain a great many quarry-marks」。字はペリングが縮めて測って写した（surveyed by Mr. Perring upon a reduced scale）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Cartouche",
+              "url": "https://en.wikipedia.org/wiki/Cartouche",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "カルトゥーシュは、ヒエログリフの王の名前を囲む楕円の輪（an oval … indicating that the text enclosed is a royal name）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_saqqara_enclosure_wall",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "複合体は高さ10.5m、長さ1.6km以上の壁で囲まれる。壁は厚い石積みの芯を、外側はすべて（内側は一部）トゥーラの石灰岩で包んだ。外の面には4.1mおきに出っ張り（bastion）があり、高さ9mのくぼみ（niche）が全部で1,680彫られている。出っ張りのうち十四は大きく、偽の両開きの扉（false double-doors）がある。十五番目が東の面の南東の角にあり、本当の入口になっている。入口は二つの塔にはさまれ、通路の先に柱の廊下がある（Edwards 1993、Lehner 2008、Verner 2001 を引く）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_saqqara_colonnade",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "入口の柱廊は、周壁から南の中庭へ東西に通じる。はじめは周壁の出っ張りを抜ける幅1.05m・長さ6mの細い通路、その先は、張り出した壁の前に二本ずつ組になった40本の石灰岩の柱が並ぶ廊下。柱は高さ6m近く、葦の束の形で、筋（ribs）は17〜19本。柱の後ろの壁がつくるくぼみ（alcove）は24あり、王の像などが置かれていたという説があるが、像の跡は見つかっていない。くぼみの奥の壁の天井近くに、光を入れる切れ目がある（Verner 2001、Lauer 1999、Edwards 1993 を引く）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_saqqara_cobra_frieze",
+          "sources": [
+            {
+              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+              "title": "The Southern Tomb",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-southern-tomb/",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "南の墓は、ジェセル王の葬祭複合体の南西の角にある。1928年にイギリスの考古学者セシル・マラビー・ファースが見つけて「南の墓」と名付けられた。上の部分は四角い石の建物で、壁には出入り口の形のくぼみが並び、その上を、守りと力を表すコブラの頭の飾り（a frieze of cobra heads that symbolize protection and power）が飾る。下には墓の部屋がある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "南の墓の写真の説明に「South tomb chapel's niched wall with cobra frieze」（南の墓の礼拝堂の、くぼみのある壁とコブラの飾り）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_memphis_shabaka_stone",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Shabaka Stone",
+              "url": "https://en.wikipedia.org/wiki/Shabaka_Stone",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "第25王朝の宗教の文を刻んだ石。紀元前8世紀の終わりに、メンフィスのプタハの大神殿に立てられた。1805年に、海軍大臣だった第2代スペンサー伯爵ジョージ・スペンサーが大英博物館に寄贈し、今も大英博物館にある。幅は約137cm。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Shabaka Stone",
+              "url": "https://en.wikipedia.org/wiki/Shabaka_Stone",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "文は、上下エジプトが一つになった話と、プタハがすべての物（神々も）を作った創造の話（メンフィスの神学）からなる。はじめの所に、シャバカ王が、プタハの大神殿で虫に食われた傷んだ巻物を見つけ、残った内容を写した、とある。ブレステッドらは古王国の文と見たが、ユンゲ以後の多くの学者は、第25王朝に作られたと考える。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Shabaka Stone",
+              "url": "https://en.wikipedia.org/wiki/Shabaka_Stone",
+              "checkedAt": "2026-12-16",
+              "claimType": "interpretation",
+              "claimJa": "のちに石臼として使われたらしく、そのためにヒエログリフが傷んだ。まん中の四角い穴は12×14cmで、そこから長さ25〜38cmの線が十一本、放射状に伸びる。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_saqqara_log_ceiling",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Djoser",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "入口の柱廊のはじめの細い通路（幅1.05m、長さ6m）は、天井の石が木の幹の形（the shape of tree trunks）に彫られている。その先の柱の廊下の柱は、ヤシの幹の形に彫った石灰岩の天井を支えていた（carved again into the form of palm tree trunks）。記事の写真の説明に「Alcove between the colonnade columns with part of the original ceiling」（柱の間のくぼみと、もとの天井の一部）（Verner 2001、Lauer 1999 を引く）。"
+            },
+            {
+              "publisher": "Wikimedia Commons",
+              "title": "File:Djoser8.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Djoser8.jpg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "撮影者の説明は「Hall d'entrée du complexe funéraire de Djoser - Détail du plafond」（ジェセル王の葬祭複合体の入口の広間、天井の細部）。2010年10月22日撮影。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_dahshur_corbel_ceiling",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Bent Pyramid",
+              "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "下の部屋へ通じる入口は北の面にあり、長さ74mの下りの通路の先に、高さ12.60mの前室がある。前室の天井は、上質の石灰岩の持ち送り（corbelled roof）。高さ6.50mの所から現代の木の階段で上がる短い通路の先に、4.96×4.30mの玄室があり、天井は高さ17.20mの持ち送り。葬った跡はない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "大回廊の壁の石は、片側ごとに一段6〜10cmずつ内側へ持ち送りで積まれている（the blocks of stone in the walls are corbelled inwards by 6-10 cm on each side）。"
+            },
+            {
+              "publisher": "Wikimedia Commons",
+              "title": "File:Dahschur - Knickpyramide 2019-11-10p.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Dahschur_-_Knickpyramide_2019-11-10p.jpg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "撮影者 Djehouty が2019年11月10日に屈折ピラミッドの中で撮った写真（カテゴリ「Interior of Bent Pyramid」）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_islamic_portal",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「It was built between 1356 and 1363 CE」「The entrance portal is gigantic by the standards of mosque architecture and is 38 meters high」「It was built at an angle projecting 17 degrees outwards from the rest of the wall」（Behrens-Abouseif『Cairo of the Mamluks』2007 を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-16",
+              "claimType": "interpretation",
+              "claimJa": "「Its shape and the layout of its decoration indicate obvious inspiration from the portals of madrasas」…「particularly the portal of the Gök (Blue) Madrasa in Sivas, Turkey, built in 1271」（Behrens-Abouseif 2007 を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「The original bronze-covered doors of the entrance were forcibly purchased at a modest price」by Sultan Mu'ayyad for his own mosque（Williams 2018 を引く）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_islamic_portal_medallions",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「On the inside of the portal, behind the stone benches and flanking the doorway, are a pair of marble niches」「filled with geometric patterns reminiscent of Qur'an illumination and culminating in shallow muqarnas hoods」（Behrens-Abouseif 2007 を引く）。左のくぼみの足もとの唐草の丸い飾りは、左が彫られ、右は彫られていない（Williams 2018 を引く）。"
+            },
+            {
+              "publisher": "Rijksmuseum（アムステルダム国立美術館）",
+              "title": "Nis in de Hasan-moskee te Cairo（Henri Béchard、RP-F-1995-66）",
+              "url": "https://www.rijksmuseum.nl/en/collection/RP-F-1995-66",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "1875〜90年ごろの写真。扉の右のくぼみの足もとの左右に、しずく形の唐草の飾りが二つ写り、左は模様の線だけ、右は彫り上がっている（写真で確かめた）。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Porte de la Mosque, Sultan Hassan. Partie Inférieure（Wilhelm Hammerschmidt、266127）",
+              "url": "https://www.metmuseum.org/art/collection/search/266127",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "1860年ごろの写真。扉と、その右のくぼみが写る。くぼみの足もとに二つの飾りがあり、左は平らで、右は彫り上がっている（写真で確かめた。ベシャールの写真と同じくぼみ）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_islamic_azhar_minaret",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Mosque",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「The double finial minaret was built in 1509 by Qansuh al-Ghuri」（Rabbat 1996）。上の段は二本に分かれ「Atop each of these two shafts rests a finial atop two identical onion shaped bulbs」、二つ目の段は「decorated with blue faience」（Yeomans 2006）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Mosque",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「work commenced on April 4, 970」「The mosque was completed in 972 and the first Friday prayers were held there on June 22, 972」（Creswell 1952）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_gem_obelisk_bottom",
+          "sources": [
+            {
+              "publisher": "Scientific Reports（Springer Nature、CC BY 4.0）",
+              "title": "The restoration and erection of the world’s first elevated obelisk（Saleh ほか、13巻 2065、2023年）",
+              "url": "https://doi.org/10.1038/s41598-023-29092-z",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "オベリスクは「Tanis」（今の「San Elhagar」、シャルキーヤ県）で見つかった。「about 16 m high」「weighs 87 tons carved from pink granite」「found broken into two pieces and separated from its base」。底にも王の名と称号の二つのカルトゥーシュがあり、側面の銘と同じ（図1 c〜e：誕生名 Ra-ms-sw mry-Imn、即位名 Wsr-mAat-Ra stp-n-Ra）。鉄の枠で台の上に浮かせ、来館者はもとの台を覆うガラスの床に立って底の名を見上げる。題は「the world’s first elevated obelisk」。"
+            },
+            {
+              "publisher": "Scientific Reports（Springer Nature、CC BY 4.0）",
+              "title": "The restoration and erection of the world’s first elevated obelisk（Saleh ほか、13巻 2065、2023年）",
+              "url": "https://doi.org/10.1038/s41598-023-29092-z",
+              "checkedAt": "2026-12-16",
+              "claimType": "interpretation",
+              "claimJa": "「it is believed that it was used by King Ramses II to preserve the origin of his obelisk from future manipulation」（後の王は側面の銘を彫り直せても、台に隠れた底の銘は変えられない）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_gem_ramesses_colossus",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Statue of Ramesses II",
+              "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「made from red granite」「It is 11 m tall」「colossal 3,200-year-old figure of Ramesses II」（National Geographic を引く）。「In 1820, the statue was discovered, broken into six pieces, at Mit Rahina」（Hawass を引く）。2006年8月25日に、立てたまま一つの塊で運ばれ、のちに400m先の大エジプト博物館の入口の大広間へ移された。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Grand Egyptian Museum",
+              "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「the statue of Pharaoh Ramesses II (11 meters, 83 t)」。2006年に大エジプト博物館の場所へ移され、2018年に大広間（アトリウム）に置かれた（Youm7、2025年11月1日を引く）。"
+            },
+            {
+              "publisher": "Dawn（AFP）",
+              "title": "Colossus of ancient Egyptian king Ramses moved to new home",
+              "url": "https://www.dawn.com/news/1385306/colossus-of-ancient-egyptian-king-ramses-moved-to-new-home",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「It was first moved from the quarry where it was made to Mit Rahina before being shifted in 1955 to Ramses Square in Cairo」「an 83-tonne, 3,200-year-old statue of King Ramses II」。2018年に大エジプト博物館の大広間へ移された。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_gem_linen_chest",
+          "sources": [
+            {
+              "publisher": "Internet Archive",
+              "title": "Howard Carter・A. C. Mace『The Tomb of Tut-ankh-Amen』第1巻（1923年）",
+              "url": "https://archive.org/details/tomboftutankhame00cart_1",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "168頁「a large round-topped chest, with ebony frame and panels painted white. This was originally the chest of under-linen. It still contained a number of garments—loin-cloths, etc.—most of them folded and rolled into neat little bundles」。図版 LVIII「The Large Vaulted-Top Box (No. 101)」の説明「It is of painted wood and bears in front the cartouches of Tut.ankh.Amen and that of his Queen, Ankh.es.en.Amen. It contained the king's linen.」。前書き：No. 101 の箱の巻いた物は、初めはパピルスの巻物だと思われたが、電灯の下で見ると亜麻布の巻きだった。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_coptic_ceiling",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Hanging Church",
+              "url": "https://en.wikipedia.org/wiki/Hanging_Church",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "名前は、教会がローマ時代の要塞バビロンの門の上に建ち、「nave is suspended over a passage」であることから（sacred-destinations.com を引く）。「largely rebuilt by the Pope Abraham」（975〜978年。Ahram Online 2011 を引く）。"
+            },
+            {
+              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+              "title": "The Hanging Church",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-hanging-church",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "身廊の木の天井（2026-11-29 の確認。2026-12-16 はサイトが 503 で読めなかった）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_tower_lattice",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Cairo Tower",
+              "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「a free-standing concrete tower」、高さ187m、ゲジーラ島。「Built from 1956 to 1961」、「designed by the Egyptian architect Naoum Shebib」（touregypt.net を引く）。「it was the tallest structure in Egypt for 37 years until 1998」（CTBUH を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Cairo Tower",
+              "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
+              "checkedAt": "2026-12-16",
+              "claimType": "interpretation",
+              "claimJa": "「Its partially open lattice-work design is intended to evoke a pharaonic lotus plant」（Al Jazeera を引く）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_ibn_tulun_crenellations",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque of Ibn Tulun",
+              "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "壁は「topped by decorative crenellations consisting of brick openwork」、その形は「vaguely reminiscent of linked human figures」で、モスクの中の飾りの模様から来たらしい（Williams 2018 p.63、Behrens-Abouseif 1989 p.53 を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque of Ibn Tulun",
+              "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「Built between 876 and 879 by its namesake, Ahmad ibn Tulun」「It is built primarily out of brick, except for the minaret, which is built of stone」（Behrens-Abouseif 1989 を引く）。"
+            }
+          ]
         }
       ]
     }

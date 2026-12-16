@@ -45,6 +45,16 @@ title: 壁の向こうのドーム
 description: 真ん中の大きなドームは、重さを支える石が傷んだため、1935年2月に取り壊しが始まり、建て直された。
 :::
 
+// 旅の図鑑の言葉（2026-12-16）。ラシードが払う硬貨。
+
+::: term eg_term_coin_50_piastres
+name: 五十ピアストル硬貨
+category: thing
+line: 1ポンドの半分にあたる、金色の硬貨。片面に、アラビア数字の「٥٠」と、英語の「50 PIASTRES」が刻まれている。
+image: eg_img_term_coin_50_piastres
+photo_note: Sara Adel Sayed さんが2019年に撮った写真です（Wikimedia Commons、CC BY-SA 4.0）。並べて撮った何枚かの硬貨のうちの1枚です
+:::
+
 // 観光案内。
 === eg_cairo_citadel_guide ===
 # background: eg_bg_cairo_citadel
@@ -241,6 +251,7 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
     # emotion: teasing
     「馬鹿を」までは言いました
     # speaker: narrator
+    # term: eg_term_coin_50_piastres
     ラシードは財布をのぞいて、五十ピアストルの硬貨を一枚つまみ出した。一ポンドの、ちょうど半分だ。
     # speaker: eg_rashid
     半分しか言っていない。だから、半分だ

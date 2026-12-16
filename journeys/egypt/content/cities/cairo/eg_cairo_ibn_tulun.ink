@@ -63,6 +63,18 @@ title: クレタの女の家
 description: モスクの隣の家は、1545年と1631年に建った二つの家をつないだもの。クレタ島出身の女性が持ち主だったことから、「クレタの女の家」と呼ばれた。1935年からは、イギリス人の収集家ガイヤー・アンダーソンが住んだ。
 :::
 
+// 旅の展示室の展示（2026-12-16）。写真は journey.data.json の assets、解説の出典は cairo.data.json の gallery/exhibits.json。
+// 塔の外の階段のわけ（クイズ1の答え）は書かない。囲む所：壁の上の飾りの列 0 0.7 1 0.28。
+
+::: exhibit eg_exhibit_cairo_ibn_tulun_crenellations
+name: 壁の上の透かし飾り
+place: イブン・トゥールーン・モスク
+description: モスクの壁のてっぺんに並ぶ、れんがを透かし彫りにした飾りです。その形は、人が手をつないで並ぶ姿を、どこか思わせます。モスクの中の飾りの模様から形を取ったのだろう、と考えられています。
+description: モスクは876年から879年にかけて、アフマド・イブン・トゥールーンが建てました。ミナレットのほかは、ほとんどがれんがでできています。
+photo_note: Mark Muehlhaeusler さんが2013年に撮った写真です（Flickr、CC BY 2.0）。奥に見えるのが、らせん階段の塔です
+image: eg_img_cairo_ibn_tulun_crenellations
+:::
+
 
 // ───── 観光案内。
 // クイズ1の答え（羊皮紙を指に巻いた言い伝え）を先に言わない。彼女の問い「どうして外に」で止める。
@@ -83,12 +95,15 @@ description: モスクの隣の家は、1545年と1631年に建った二つの�
 # speaker: narrator
 {heroine_name}は回廊の柱の間から中庭を見渡してから、ずっと上の方を見上げた。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_ibn_tulun_crenellations # exhibit_focus: 0 0.7 1 0.28
 壁のてっぺんには、れんがで作った透かし模様の飾りが、端から端まで並んでいる。
 # speaker: heroine
 # reaction: heroine,smile,music
+# exhibit: eg_exhibit_cairo_ibn_tulun_crenellations # exhibit_focus: 0 0.7 1 0.28
 見て、壁の上の飾り。人が手をつないで、ずらっと並んでるみたい
 # speaker: heroine
 # emotion: teasing
+# exhibit: eg_exhibit_cairo_ibn_tulun_crenellations # exhibit_focus: 0 0.7 1 0.28
 千年以上も、ずっと手をつないだままなんだね。……腕、疲れないのかな
 # speaker: narrator
 中庭の真ん中に、丸い屋根の小さな建物が一つ建っている。

@@ -9,8 +9,10 @@ INCLUDE modules.ink
 // 主題は「書き足し」。ピラミッドは平たい墓から二度広げて六段になり、下に前の王たちの器を4万個しまった。王の名「ジェセル」は、千年あとに訪れた人たちの呼び名。
 //   父の手帳にも、娘の字と、最初の客の字が足される。
 // クイズ：1 南の中庭の境の石（セド祭）／2 セルダブの二つの穴／3 青い壁がまねた物（葦のむしろ）／4 「ジェセル」は誰が呼んだ名か（父が電話で出す）。
-// 展示は2つ。ジェセル王の座像の古い絵葉書（トリノ・エジプト博物館の写真アーカイブ）／ピラミッドの地下の青い板の壁（メトロポリタン美術館）。
-// 囲む所（# exhibit_focus:）：座像＝顔 0.41 0.09 0.18 0.11、台の前の面の字 0.26 0.87 0.48 0.11／青い板＝板の並び 0.4 0.45 0.2 0.12。
+// 展示は6つ。ジェセル王の座像の古い絵葉書（トリノ・エジプト博物館の写真アーカイブ）／ピラミッドの地下の青い板の壁（メトロポリタン美術館）／
+//   周りの壁と入口・葦の束の柱の廊下（Jorge Láscar）／南の墓のコブラの飾り（Nate Loper）／丸太の形の天井（Kurohito。柱の廊下に残る天井）。
+// 囲む所（# exhibit_focus:）：座像＝顔 0.41 0.09 0.18 0.11、台の前の面の字 0.26 0.87 0.48 0.11／青い板＝板の並び 0.4 0.45 0.2 0.12／
+//   周りの壁＝壁の出っ張り 0.6 0.24 0.28 0.41、入口 0.46 0.43 0.09 0.23／柱の廊下＝右の柱 0.55 0.02 0.22 0.96／天井＝丸太の形の石 0.39 0.28 0.19 0.38。
 // アシュラフにもらったターメイヤ（品物 eg_cairo_taameya）を持っていれば、南の墓から上がった後にマルワへ渡せる（その品物のただ一つの使い道）。
 // 終えると、手がかり eg_clue_cairo_saqqara_vessels（ピラミッドの下の4万の器）を記録する。
 // 事実の元：クイズ・展示・手がかり・場面の出典（cairo.data.json）。調べの資料は authoring/research/egypt-myth-20261213/sites/cairo_giza_saqqara_dahshur.md の SQ1〜SQ8。
@@ -141,6 +143,44 @@ photo_note: メトロポリタン美術館が公開している写真です（48
 image: eg_img_cairo_saqqara_blue_tiles
 :::
 
+::: exhibit eg_exhibit_cairo_saqqara_enclosure_wall
+name: 周りの壁と、ただ一つの入口
+place: サッカラ（ジェセル王の階段ピラミッドを囲む壁の、東の面の南の端）
+description: ジェセル王のピラミッドのまわりは、高さ10.5メートル、長さ1.6キロより長い壁で囲まれています。中は石を積んだ芯で、外側は、トゥーラの白っぽい石灰岩で、すっかり包んでありました。
+description: 壁の外の面には、4.1メートルおきに出っ張りがあり、縦に長いくぼみが彫られています。そのくぼみは、全部で1680。出っ張りのうち十四は大きく、閉じた両開きの扉が彫ってあります。
+description: 十五番目の出っ張りが、東の面の南の端にあり、そこにだけ本当の入口があります。写真のまん中の暗い口が、その入口です。両わきの塔のような出っ張りの間を抜けると、細い通路から、柱の並ぶ廊下へ続きます。
+photo_note: Jorge Láscar さんが2012年に撮った写真です（Flickr、CC BY 2.0）
+image: eg_img_cairo_saqqara_enclosure_wall
+:::
+
+::: exhibit eg_exhibit_cairo_saqqara_colonnade
+name: 葦の束の形の柱の廊下
+place: サッカラ（ジェセル王の階段ピラミッドの、入口の廊下）
+description: 入口の細い通路を抜けると、東西に長い廊下になります。両側の壁から突き出した柱が二本ずつ組になって並び、柱は全部で四十本。高さは6メートル近くあります。
+description: 柱は、葦の束をまとめた形に彫られています。表面の縦の筋は、一本の柱に十七から十九本。柱の後ろの壁は、小さな部屋のようなくぼみを作っていて、くぼみの奥の壁の天井近くには、光を入れる細い切れ目があります。
+description: くぼみは二十四あり、王の像が置かれていたという説もありますが、像の跡は見つかっていません。
+photo_note: Jorge Láscar さんが2012年に撮った写真です（Flickr、CC BY 2.0）
+image: eg_img_cairo_saqqara_colonnade
+:::
+
+::: exhibit eg_exhibit_cairo_saqqara_cobra_frieze
+name: 南の墓の、コブラの飾り
+place: サッカラ（ジェセル王の階段ピラミッドを囲む壁の南の端、南の墓）
+description: 南の墓は、地上に四角い石の建物があり、地下に墓の部屋があります。1928年に、イギリスの考古学者セシル・ファースが見つけて、「南の墓」と呼ばれるようになりました。
+description: 地上の建物の壁には、出入り口のような形のくぼみが並び、その上の縁を、コブラの頭の列が飾っています。鎌首をもたげたコブラは、守りと力のしるしです。
+photo_note: Nate Loper さんが2023年に撮った写真です（Flickr、CC BY 4.0）。奥に、階段ピラミッドが見えます
+image: eg_img_cairo_saqqara_cobra_frieze
+:::
+
+::: exhibit eg_exhibit_cairo_saqqara_log_ceiling
+name: 丸太の形の、石の天井
+place: サッカラ（ジェセル王の階段ピラミッドの、入口の廊下）
+description: 入口の細い通路の天井の石は、木の幹の形に彫られています。その先の柱の廊下でも、天井の石は、ヤシの幹を並べた形に彫ってありました。
+description: 写真は、柱の廊下で、二本の柱の間を下から見上げたところです。柱の奥のくぼみの上に、もとの天井の一部が残っていて、丸く彫った石が横に並んでいます。
+photo_note: Kurohito さんが2010年に撮った写真です（Wikimedia Commons、CC BY-SA 3.0）。細い通路の天井ではなく、その先の柱の廊下に残る天井です
+image: eg_img_cairo_saqqara_log_ceiling
+:::
+
 ::: observation cairo_saqqara
 name: サッカラ
 description: 階段ピラミッドの南の中庭で、誰もいないのに日本語で観光案内をしている女の人に出会う。手に持った手帳は、父親の字でいっぱいだ。
@@ -181,22 +221,29 @@ description: 階段ピラミッドの地下、東側の回廊から、石の器�
 === eg_cairo_saqqara_guide ===
 # background: eg_bg_cairo_saqqara
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_enclosure_wall
 台地の上には、砂と石の色しかなかった。その中を、白っぽい石の壁がどこまでも続いている。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_enclosure_wall # exhibit_focus: 0.6 0.24 0.28 0.41
 壁の表面は平らではなかった。出っ張りと引っこみが縦の溝になって、波のように繰り返している。
 # speaker: narrator
 # term: eg_term_false_door
+# exhibit: eg_exhibit_cairo_saqqara_enclosure_wall
 壁のところどころに、閉じた扉の形が彫ってあった。
 # speaker: heroine
 # emotion: surprised
+# exhibit: eg_exhibit_cairo_saqqara_enclosure_wall
 また扉だ。……さっきから、どれも閉まってる
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_enclosure_wall # exhibit_focus: 0.46 0.43 0.09 0.23
 彫られた扉は、全部で十四ある。本当に通れる入口は、東の壁の端にある一つだけだ。
 # speaker: heroine
 # emotion: teasing
+# exhibit: eg_exhibit_cairo_saqqara_enclosure_wall
 十四回ノックして、十五回目でやっと開くんだ。……王さまって、意地悪
 * [彼女より先に、本物の入口を見つける # option: saqqara_guide_find_door]
     # speaker: narrator
+    # exhibit: eg_exhibit_cairo_saqqara_enclosure_wall # exhibit_focus: 0.46 0.43 0.09 0.23
     壁の端の一か所だけ、影が深く落ちていた。そこを指さすと、{heroine_name}が振り向いた。
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -217,26 +264,35 @@ description: 階段ピラミッドの地下、東側の回廊から、石の器�
 # speaker: narrator
 本物の入口をくぐると、すぐに、人がやっとすれちがえるほどの細い通路になった。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_log_ceiling # exhibit_focus: 0.39 0.28 0.19 0.38
 見上げると、天井の石が、丸太を並べたような形に彫ってあった。
 # speaker: heroine
 # reaction: heroine,surprised,question
+# exhibit: eg_exhibit_cairo_saqqara_log_ceiling # exhibit_focus: 0.39 0.28 0.19 0.38
 天井が丸太みたい。……でも、これ、石だよね
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_colonnade
 通路の先は、柱の並ぶ薄暗い廊下だった。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_colonnade
 壁から突き出した柱が二本ずつ組になって、奥へ奥へと続いている。柱は全部で四十本ある。
 # speaker: narrator
 # term: eg_term_reed
+# exhibit: eg_exhibit_cairo_saqqara_colonnade # exhibit_focus: 0.55 0.02 0.22 0.96
 柱は、葦の束をまとめて縛ったような形をしていた。表面には、縦の筋が細かく刻んである。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_colonnade # exhibit_focus: 0.55 0.02 0.22 0.96
 {heroine_name}は、柱の一本に手のひらを当てた。
 # speaker: heroine
 # emotion: serious
+# exhibit: eg_exhibit_cairo_saqqara_colonnade
 ……冷たい。草の束にしか見えないのに
 # speaker: heroine
 # emotion: serious
+# exhibit: eg_exhibit_cairo_saqqara_colonnade
 石だけで建物を建てるのは、ここが初めてだったんだよね。だから、見慣れた草や木の形を、そのまま石で作ったのかな
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_saqqara_colonnade
 壁の高い所にある細い切れ目から、光が糸のように細く差しこんでいる。
 # speaker: narrator
 廊下を抜けると、急に目の前が開けて、空が広がった。
@@ -588,8 +644,10 @@ wrong: 穴は、像に宿った王が、外で行われる「口開け」の儀�
 ピラミッドを囲む壁の南の端に、もう一つ墓があった。
 # speaker: narrator
 # term: eg_term_cobra
+# exhibit: eg_exhibit_cairo_saqqara_cobra_frieze
 墓の石の壁の上の縁に、鎌首をもたげたコブラの頭が、ずらりと並んで彫られている。
 # speaker: eg_marwa
+# exhibit: eg_exhibit_cairo_saqqara_cobra_frieze
 南の墓で、ございます。ここは……
 # speaker: narrator
 マルワは手帳を読み上げかけて、口を閉じた。

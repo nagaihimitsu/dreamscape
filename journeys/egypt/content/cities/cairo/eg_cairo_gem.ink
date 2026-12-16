@@ -88,6 +88,41 @@ photo_note: 1920年代の写真です（宝物庫の入口。布を掛けたア�
 image: eg_img_cairo_gem_anubis_treasury
 :::
 
+// （2026-12-16）浮かせたオベリスクの底、ラムセス2世の巨像、王の下着の箱。囲む所：底の二つの名前の輪 0.21 0.17 0.46 0.58。
+// 巨像の展示は出発の場面（eg_cairo_depart.ink、ラムセス駅）でも出す。駅のクイズの答え（広場の名前・像を傷めたもの・鉄の門）と、引っ越しの理由は書かない。
+// 下着の箱の展示は、第2問の答え（王の腰布）を言うので、答えの後の行だけで出す。
+
+::: exhibit eg_exhibit_cairo_gem_obelisk_bottom
+name: 浮かせたオベリスクの底
+place: 大エジプト博物館（正門の前）
+description: ラムセス2世のオベリスクです。ナイル川の三角州の東、サーン・エル＝ハガル（古代のタニス）で、二つに折れ、台から離れた姿で見つかりました。赤みがかった花崗岩でできていて、高さは約16メートル、重さは約87トンあります。
+description: 底の面には、ラムセス2世の二つの名前が、楕円の輪に囲まれて彫られています。生まれたときの名前と、王になってからの名前で、側面に彫られた名前と同じものです。
+description: 底の名前は、本当なら台との間に隠れて、誰にも見えません。後の時代の王が側面の名前を自分の名前に彫り直しても、底の名前までは変えられないように彫ったのだろう、と考えられています。
+description: この名前を見せるために、オベリスクは鉄の枠で台の上に浮かせて立てられました。修復した人たちの論文は、「世界で初めて、浮かせて立てたオベリスク」と書いています。
+photo_note: 修復の論文（2023年、CC BY 4.0）に載った、修復の前の底の面の写真です。青と赤の点線は、論文の著者が二つの名前を囲んだ印です
+image: eg_img_cairo_gem_obelisk_bottom
+:::
+
+::: exhibit eg_exhibit_cairo_gem_ramesses_colossus
+name: ラムセス2世の巨像
+place: 大エジプト博物館（入口の大広間）
+description: ラムセス2世の立ち姿の像です。赤い花崗岩でできていて、高さは約11メートル、重さは約83トンあります。およそ3200年前に造られました。
+description: 1820年に、古都メンフィスの跡に近いミト・ラヒーナで、六つに割れた姿で見つかりました。
+description: 1955年から、カイロの中央駅の前に立っていました。2006年にギザの台地の仮の置き場へ運ばれ、2018年に、この大広間に据えられました。
+photo_note: Richard Mortel さんが2025年に撮った写真です（Flickr、CC BY 2.0）。後ろの右に、上の階へ続く大階段が見えます
+image: eg_img_cairo_gem_ramesses_colossus
+:::
+
+::: exhibit eg_exhibit_cairo_gem_linen_chest
+name: 王の下着の箱
+place: 大エジプト博物館
+description: 黒檀の枠に、白く塗った板をはめた箱です。ふたは丸く盛り上がっています。前の面には、ツタンカーメン王と王妃アンケセナーメンの名前が書かれています。
+description: 墓の前室で見つかり、カーターは101番の番号を付けました。もとは王の下着を入れる箱で、中には、腰布などの衣が、小さくきちんと巻いて入っていました。
+description: カーターは報告書の前書きに、ろうそくの明かりでのぞいたときは、この巻いた布をパピルスの巻物だと思った、と書いています。
+photo_note: 1923年の発掘報告書の図版です
+image: eg_img_cairo_gem_linen_chest
+:::
+
 // ───── 観光案内（頭の札のない普通の knot。場面が最初に呼ぶ）。外の広場の、浮かせたオベリスク。
 === eg_cairo_gem_guide ===
 # background: eg_bg_cairo_gem
@@ -108,13 +143,16 @@ image: eg_img_cairo_gem_anubis_treasury
 {heroine_name}は台の脇にしゃがみこんで、首をかしげながら、オベリスクの下をのぞいた。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# exhibit: eg_exhibit_cairo_gem_obelisk_bottom # exhibit_focus: 0.21 0.17 0.46 0.58
 見て、底にも何か彫ってある。楕円の輪っかの中に、字が並んでるよ
 # speaker: heroine
 # emotion: happy
 # term: eg_term_ramesses_ii
+# exhibit: eg_exhibit_cairo_gem_obelisk_bottom # exhibit_focus: 0.21 0.17 0.46 0.58
 これ、ラムセス2世の名前なんだって。底の名前が下から見えるように、わざと浮かせてあるの。ガイドブックに書いてあった
 # speaker: heroine
 # emotion: teasing
+# exhibit: eg_exhibit_cairo_gem_obelisk_bottom
 この底って、三千年も地面についてて、誰にも見えなかったんだよね。今は、みんなにのぞかれてる
 ->->
 
@@ -133,11 +171,14 @@ image: eg_img_cairo_gem_anubis_treasury
 入口をくぐると、ガラスの屋根から光が差しこむ大広間に出た。
 # speaker: narrator
 # term: eg_term_ramesses_ii
+# exhibit: eg_exhibit_cairo_gem_ramesses_colossus
 真ん中に、大きな石の王の像が立っている。さっきの名前の持ち主、ラムセス2世の像だ。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_gem_ramesses_colossus
 見上げていると、首の後ろが痛くなるほど高い。
 # speaker: heroine
 # emotion: smile
+# exhibit: eg_exhibit_cairo_gem_ramesses_colossus # exhibit_focus: 0.45 0.14 0.17 0.2
 さっきは名前で、今度は本人の顔だね。思ってたより、やさしい顔をしてる
 # speaker: narrator
 # term: eg_term_tutankhamun
@@ -325,13 +366,16 @@ wrong: 巻物に見えたのは、王の腰布（下着）を小さくきちん�
     下着……！？　王さまのパンツってこと？
 }
 # speaker: eg_hamdy
+# exhibit: eg_exhibit_cairo_gem_linen_chest
 腰布を、小さくきちんと巻いてあった
 # speaker: eg_soha
+# exhibit: eg_exhibit_cairo_gem_linen_chest
 見つけた人たちは、がっかりしたそうです。王の記録が出てくると思っていたのに
 # speaker: eg_hamdy
 この墓からは、王が何をしたかを書いた巻物は、一つも出ていない
 # speaker: heroine
 # emotion: smile
+# exhibit: eg_exhibit_cairo_gem_linen_chest
 でも、きちんと巻いてあったんだね。誰かが王さまの下着を、一枚ずつ丁寧に巻いたんだ
 # speaker: heroine
 # emotion: teasing

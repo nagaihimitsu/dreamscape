@@ -86,8 +86,7 @@ name: 夢の碑文
 reading: ゆめのひぶん
 category: thing
 line: トトメス4世が王になった年に、大スフィンクスの前脚の間に立てた、花崗岩の石碑。
-image: eg_img_cairo_great_sphinx
-photo_note: 画像は大スフィンクス。石碑は前脚の間に立っている
+image: eg_img_term_dream_stele
 :::
 
 ::: term eg_term_false_beard
@@ -209,8 +208,8 @@ name: ウェストカー・パピルス
 reading: うぇすとかーぱぴるす
 category: thing
 line: 古代エジプトの物語を書いた巻物。クフ王の息子たちが、父の王に不思議な話を語る。
-image: eg_img_cairo_dahshur
-photo_note: 画像は、三つ目の話に出てくるスネフェル王の、屈折ピラミッド
+image: eg_img_term_westcar_papyrus
+photo_note: 画像は、ベルリンのエジプト博物館が公開している、ウェストカー・パピルスの巻物の一部
 mentions: ウェストカー・パピルス
 :::
 
