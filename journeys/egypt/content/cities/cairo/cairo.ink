@@ -540,6 +540,13 @@ meaning: 太陽
 note: 「アエーシ・シャムシ（太陽のパン）」の「シャムシ」は、「太陽の」という形。
 :::
 
+::: word eg_cairo_word_akhet
+word: 𓈌
+reading: アケト
+meaning: 地平線（日が昇る所、沈む所）
+note: 古代エジプトの字（ヒエログリフ）。二つの山のあいだに、太陽がのぞいている形。今のエジプトの言葉のアラビア語では、地平線を「ウフク」（أفق）と言う。
+:::
+
 ::: word eg_cairo_word_bayn_al_qasrayn
 word: بين القصرين
 reading: バイナル・カスライン

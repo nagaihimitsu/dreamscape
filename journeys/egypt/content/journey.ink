@@ -131,12 +131,14 @@ image: eg_img_cairo_great_sphinx
 photo_note: 画像は大スフィンクス
 :::
 
-::: term eg_term_akhet
-name: アケト
-category: design
-line: 地平線を表すヒエログリフ。二つの山のあいだに、太陽が一つのぞいている形。
-image: eg_img_cairo_giza_pyramids
-photo_note: 画像はギザのピラミッド
+::: term eg_term_ikeda_mission
+name: 池田使節団
+reading: いけだしせつだん
+category: person
+line: 幕府がフランスへ送った使節。1864年、行く途中のエジプトで、この写真に写った。
+image: eg_img_term_ikeda_mission
+mentions: 池田使節団
+mentions: 侍の写真
 :::
 
 ::: term eg_term_cartouche
