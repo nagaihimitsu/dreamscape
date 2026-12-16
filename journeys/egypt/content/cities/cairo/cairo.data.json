@@ -13568,6 +13568,12 @@
         "activityMinutes": 75
       },
       {
+        "id": "eg_cairo_khan_ahwa",
+        "placeId": "cairo_khan_el_khalili",
+        "titleJa": "先に着いていた話",
+        "activityMinutes": 45
+      },
+      {
         "id": "eg_cairo_main_coptic_cairo_battle",
         "placeId": "cairo_coptic_cairo",
         "titleJa": "指先の金",
@@ -21612,40 +21618,6 @@
     }
   ],
   "sources": {
-    "eg_cairo_finale_merer_diary": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Diary of Merer",
-        "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "2013年にワディ・アル・ジャルフで見つかった、文字のある最古のパピルス。トゥーラからギザへ石灰岩を船で運んだ記録。大ピラミッドの元の名「Akhet-Khufu」。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Diary of Merer",
-        "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "メレルの下で、およそ40人の舟乗りが働いた。十日ほどに二、三度の往復で、トゥーラからギザへ石を運んだ。トゥーラ南を発ってシェ・クフに泊まり、アケト・クフへ着く、四日ほどの往復の記録が引かれる。ヘリオポリスへ、食べ物を取りに舟を出した日の記録もある（Tallet 2017 を引く）。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Diary of Merer",
-        "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
-        "checkedAt": "2026-12-14",
-        "claimType": "interpretation",
-        "claimJa": "日誌は、石をどこに何のために使うかを書いていない。タレは、大ピラミッドの外側を覆う石だったと考えている。"
-      },
-      {
-        "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
-        "title": "The Great Pyramid",
-        "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "外側はかつて上質の石灰岩で覆われ、その化粧石は Turah から船で運ばれた。"
-      }
-    ],
     "eg_cairo_finale_builders_tombs": [
       {
         "publisher": "Associated Press（HeraldNet の転載）",
@@ -21770,26 +21742,6 @@
         "checkedAt": "2026-11-29",
         "claimType": "documented_fact",
         "claimJa": "バルクークの最初の治世（1382–1389）に、厩舎長ジャハルカス・アル＝ハリーリがファーティマ朝の霊廟（Turbat az-Za'faraan）を壊して隊商宿を建てた。"
-      }
-    ],
-    "eg_cairo_khan_closed_city": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Khan el-Khalili",
-        "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "ファーティマ朝のカイロは「a palace-city which was closed to the common people」。サラディンの時代に町が全ての人に開かれ、宮殿の跡が再開発された。"
-      }
-    ],
-    "eg_cairo_khan_fishawy_guests": [
-      {
-        "publisher": "Wikipedia",
-        "title": "El-Fishawy Café",
-        "url": "https://en.wikipedia.org/wiki/El-Fishawy_Caf%C3%A9",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "1797年開店。初代の名。少なくとも七代同じ一家。マフフーズとズウェイルら作家・知識人が集った。24時間・毎日営業。"
       }
     ],
     "eg_cairo_saqqara_heb_sed": [
@@ -22028,40 +21980,6 @@
         "claimJa": "二つの家（1545年と1631年）からなり、クレタ出身の女性の持ち物になって「Bayt al-Kritlyya」と呼ばれた。ガイヤー・アンダーソンは1935年から住み、収集品はエジプトのものとなった。"
       }
     ],
-    "eg_cairo_finale_casing_stones": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Great Pyramid of Giza",
-        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
-        "checkedAt": "2026-11-29",
-        "claimType": "legend",
-        "claimJa": "地震の後に化粧石が剥がされ、「said to have been carted away by Bahri Sultan An-Nasir Nasir-ad-Din al-Hasan in 1356 for use in nearby Cairo」（Petrie 1883 を引く。原典は開いていない）。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Mosque-Madrasa of Sultan Hasan",
-        "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "1356年から1363年に、スルタン・アン＝ナースィル・ハサンが建てた（このモスクにピラミッドの石が使われたとまで書く資料は見ていない）。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Pyramid of Khafre",
-        "url": "https://en.wikipedia.org/wiki/Pyramid_of_Khafre",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "三つのうち、頂上に化粧石が残るのはカフラー王のピラミッドだけ。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Great Pyramid of Giza",
-        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "今も、いちばん下の段の化粧石が、どの面にも少し残る。いちばんよく残るのは北の面の入口の下で、1837年にヴァイスが掘り出した。"
-      }
-    ],
     "eg_cairo_finale_gold_tunnel": [
       {
         "publisher": "Wikipedia",
@@ -22089,6 +22007,14 @@
       }
     ],
     "eg_cairo_bakery_sand_teeth": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Ancient Egyptian cuisine",
+        "url": "https://en.wikipedia.org/wiki/Ancient_Egyptian_cuisine",
+        "checkedAt": "2026-12-14",
+        "claimType": "documented_fact",
+        "claimJa": "古王国の時代には、重い土の型に生地を詰め、燠火の中に置いて焼いた。中王国の時代には四角い炉の上で背の高い円錐の型を使い、新王国の時代に、筒の形の大きな土の窯が現れ、生地をその内側の壁に貼りつけて焼いた（タンドールのように）。"
+      },
       {
         "publisher": "University of Memphis, Institute of Egyptian Art and Archaeology",
         "title": "Triangular Loaf of Bread (Inv. no. 1981.1.14)",
@@ -22608,24 +22534,6 @@
         "checkedAt": "2026-12-14",
         "claimType": "documented_fact",
         "claimJa": "ハワード・ヴァイス（1784–1853）は、イギリスの軍人で、エジプト学者。"
-      }
-    ],
-    "eg_cairo_bakery_pot_bread": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Ancient Egyptian cuisine",
-        "url": "https://en.wikipedia.org/wiki/Ancient_Egyptian_cuisine",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "古王国の時代には、重い土の型に生地を詰め、燠火の中に置いて焼いた。中王国の時代には四角い炉の上で背の高い円錐の型を使い、新王国の時代に、筒の形の大きな土の窯が現れ、生地をその内側の壁に貼りつけて焼いた（タンドールのように）。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Heit el-Ghurab",
-        "url": "https://en.wikipedia.org/wiki/Heit_el-Ghurab",
-        "checkedAt": "2026-12-14",
-        "claimType": "documented_fact",
-        "claimJa": "ピラミッドを造った人たちの町の跡。細長い建物（ギャラリー）の東に、家の台所ほどの焼き場を何十も並べたパン焼き場が続き、その中とまわり、東の町から、粉をひく石臼がたくさん見つかっている。"
       }
     ],
     "eg_cairo_bakery_wedjat": [
@@ -24533,6 +24441,46 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "今の観光客は「盗掘者のトンネル」から入る。トンネルは、化粧石の6・7段目の高さ（地面から約7 m）に開いている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Diary of Merer",
+              "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "2013年にワディ・アル・ジャルフで見つかった、文字のある最古のパピルス。トゥーラからギザへ石灰岩を船で運んだ記録。大ピラミッドの元の名「Akhet-Khufu」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Diary of Merer",
+              "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "メレルの下で、およそ40人の舟乗りが働いた。十日ほどに二、三度の往復で、トゥーラからギザへ石を運んだ。トゥーラ南を発ってシェ・クフに泊まり、アケト・クフへ着く、四日ほどの往復の記録が引かれる。ヘリオポリスへ、食べ物を取りに舟を出した日の記録もある（Tallet 2017 を引く）。"
+            },
+            {
+              "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+              "title": "The Great Pyramid",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "外側はかつて上質の石灰岩で覆われ、その化粧石は Turah から船で運ばれた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-11-29",
+              "claimType": "legend",
+              "claimJa": "地震の後に化粧石が剥がされ、「said to have been carted away by Bahri Sultan An-Nasir Nasir-ad-Din al-Hasan in 1356 for use in nearby Cairo」（Petrie 1883 を引く。原典は開いていない）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Pyramid of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "今も、いちばん下の段の化粧石が、どの面にも少し残る。いちばんよく残るのは北の面の入口の下で、1837年にヴァイスが掘り出した。"
             }
           ]
         },
@@ -24638,6 +24586,14 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "細長い建物（ギャラリー）の東に、家の台所ほどの焼き場を何十も並べたパン焼き場が続き、まわりから粉をひく石臼がたくさん見つかっている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Ancient Egyptian cuisine",
+              "url": "https://en.wikipedia.org/wiki/Ancient_Egyptian_cuisine",
+              "checkedAt": "2026-12-14",
+              "claimType": "documented_fact",
+              "claimJa": "古王国の時代には、重い土の型に生地を詰め、燠火の中に置いて焼いた。中王国の時代には四角い炉の上で背の高い円錐の型を使い、新王国の時代に、筒の形の大きな土の窯が現れ、生地をその内側の壁に貼りつけて焼いた（タンドールのように）。"
             },
             {
               "publisher": "Wikipedia",
@@ -24827,7 +24783,25 @@
             "correctClueIds": [
               "eg_clue_cairo_adly_ledger"
             ]
-          }
+          },
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Khan el-Khalili",
+              "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ファーティマ朝のカイロは「a palace-city which was closed to the common people」。サラディンの時代に町が全ての人に開かれ、宮殿の跡が再開発された。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "El-Fishawy Café",
+              "url": "https://en.wikipedia.org/wiki/El-Fishawy_Caf%C3%A9",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "1797年開店。初代の名。少なくとも七代同じ一家。マフフーズとズウェイルら作家・知識人が集った。24時間・毎日営業。"
+            }
+          ]
         },
         {
           "id": "eg_cairo_date_azhar_park",
