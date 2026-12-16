@@ -27444,6 +27444,85 @@
               "claimJa": "「Built between 876 and 879 by its namesake, Ahmad ibn Tulun」「It is built primarily out of brick, except for the minaret, which is built of stone」（Behrens-Abouseif 1989 を引く）。"
             }
           ]
+        },
+        {
+          "id": "eg_exhibit_cairo_train_book_of_gates",
+          "sources": [
+            {
+              "publisher": "Internet Archive（E. A. Wallis Budge、Open Court）",
+              "title": "The Egyptian Heaven and Hell, Vol. II（1905年。この写しはシカゴの1906年の刷り）279〜297頁「The Gate of Am-netu-f. The Eleventh Division of the Tuat」",
+              "url": "https://archive.org/details/egyptianheavenhe0002budg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "太陽の舟は門 Shetat-besu を通って11番目の区画（Eleventh Division）に入る。外の囲いの所に、白い冠をのせた二本の笏。通り道を二匹のウラエウスの火が払う。尾で立つ大蛇 Am-netu-f が戸を守る。「This gate closeth after the great god hath passed through it, and the gods who are on the battlements wail when they hear it closing upon them」。区画のまん中で四人の神が舟を引き、舟は Sa と Heka が操る。舟の前を、大きな刃物を持つ九人の神（the slaughterers of Apep）が行く。上の段に円盤と星を持つ神々、下の段に白い冠・赤い冠をかぶった神々。"
+            },
+            {
+              "publisher": "Internet Archive（E. A. Wallis Budge、Open Court）",
+              "title": "The Egyptian Heaven and Hell, Vol. II、87〜88頁「The Gate of Saa-Set」",
+              "url": "https://archive.org/details/egyptianheavenhe0002budg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "門の書の舟の神は「a ram-headed man, who holds the sceptre in his right hand, and has the solar disk above his horns. He stands within a shrine which is enveloped in the voluminous folds of the serpent Mehen」。"
+            },
+            {
+              "publisher": "Internet Archive（E. A. Wallis Budge、Open Court）",
+              "title": "The Egyptian Heaven and Hell, Vol. III（1906年の刷り）前書き xii〜xiii 頁",
+              "url": "https://archive.org/details/egyptianheavenhe0003budg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "門の書の絵は「traced from Bonomi's Sarcophagus of Oimenepthah I., London, 1864」で、いくつかの場面は、サー・ジョン・ソーンズ博物館の石棺そのものと見比べた。"
+            },
+            {
+              "publisher": "Internet Archive（Samuel Sharpe・Joseph Bonomi、Longman）",
+              "title": "The Alabaster Sarcophagus of Oimeneptah I., King of Egypt, now in Sir John Soane's Museum（1864年）2〜3頁・14〜15頁・27〜28頁と図版 10",
+              "url": "https://archive.org/details/alabastersarcoph64shar",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "石棺は王家の谷の墓の、丸天井の広間にあった。ベルツォーニが石棺とふたのかけらを運び出してイギリスへ持ち帰り、のちにサー・ジョン・ソーンズが買い取って、博物館の品々と一緒に国に贈った。石は白く、光が透ける。彫った線と姿には、もとは銅から作った青い色が詰めてあった。図版 9〜15 は石棺の内側の絵。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_train_amduat_boat",
+          "sources": [
+            {
+              "publisher": "Internet Archive（E. A. Wallis Budge、Kegan Paul）",
+              "title": "The Egyptian Heaven and Hell, Vol. I: The Book Am-Tuat（1905年）139〜141頁「The Seventh Division of the Tuat」",
+              "url": "https://archive.org/details/theegyptianheave01budgiala",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "夜の7番目の時間（Seventh Hour）の中の段：舟の神は「stands under a canopy formed by the body of the serpent Mehen; the god is ram-headed and wears a disk on his head」。神の前に Heka-ser と Sa と、イシス。イシスは「has both arms stretched out before her, and is reciting the words of power which shall make the boat to advance」。神の後ろに Heru-heken、Ka-Shu、Nehes、Hu と「舟の守り手」。"
+            },
+            {
+              "publisher": "Internet Archive（E. A. Wallis Budge、Open Court）",
+              "title": "The Egyptian Heaven and Hell, Vol. III（1906年の刷り）前書き xii〜xiii 頁と80〜82頁",
+              "url": "https://archive.org/details/egyptianheavenhe0003budg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "Am-Tuat は「Book of what is in the Tuat」。その絵は「specially traced from the plates of the excellent edition of the tomb of Seti I.」（Lefébure ら、Mémoires de la Mission Archéologique Française au Caire 第2巻、1886年）。セティ1世の墓には12の区画のうち11がある。第18・第19王朝の王は、これを墓の壁に写させた。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_cairo_train_amduat_apep",
+          "sources": [
+            {
+              "publisher": "Internet Archive（E. A. Wallis Budge、Kegan Paul）",
+              "title": "The Egyptian Heaven and Hell, Vol. I: The Book Am-Tuat（1905年）140〜143頁「The Seventh Division of the Tuat」",
+              "url": "https://archive.org/details/theegyptianheave01budgiala",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「The serpent Neha-hra, which is transfixed to the ground by means of six knives. The goddess Serqet stands with a band round his neck in the act of strangling him, and the god Her-tesu-f stands by his tail, round which he is tying a fetter」。文に「He who is in this picture is Apep」。イシスの呪文が唱えられれば「Apep shall be turned back and shall be shut up in Ament, in the hidden place of the Tuat」。"
+            },
+            {
+              "publisher": "National Gallery of Art（Erik Hornung、Betsy M. Bryan 編）",
+              "title": "The Quest for Immortality: Treasures of Ancient Egypt（2002年、展覧会図録）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "アムドゥアトの7番目の時間：真夜中、アポピスは冥界のナイルの水を吸いこんで砂州を作り、太陽の舟を座礁させようとする。イシスとセトが呪文をかけ、サソリの女神セルケトが縛る。「in the Book of the Dead (Chapter 108) Seth thrusts his spear into the snake's body and forces him to regurgitate all he has swallowed」（神話の調べ myths.md の M03 に記録）。"
+            }
+          ]
         }
       ]
     }
