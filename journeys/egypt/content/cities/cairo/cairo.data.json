@@ -21974,24 +21974,6 @@
         "claimJa": "2006年8月25日、像は一つの塊のまま、立てた姿勢で2台の平台の車に載せて、10時間かけて運ばれた。2018年、400m先の大エジプト博物館の入口の大広間へ移された。"
       }
     ],
-    "eg_cairo_ramses_station_iron_gate": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Cairo Station",
-        "url": "https://en.wikipedia.org/wiki/Cairo_Station",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "『カイロ駅』（アラビア語の題 باب الحديد Bāb al-Ḥadīd、英語で The Iron Gate）は、ユーセフ・シャヒーン監督の1958年のエジプト映画。カイロの駅で新聞を売る青年キナーウィの話で、最後は駅の操車場で取り押さえられる。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Statue of Ramesses II",
-        "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
-        "checkedAt": "2026-11-30",
-        "claimType": "documented_fact",
-        "claimJa": "像は1955年に、カイロの中央駅（ラムセス駅）の前のバーブ・アル＝ハディード広場へ移され、広場は「ラムセス広場」と改名された。像の体の中には、支えの鉄の棒が入っている。"
-      }
-    ],
     "eg_cairo_ibn_tulun_parchment": [
       {
         "publisher": "Wikipedia",
@@ -26503,9 +26485,7 @@
         {
           "id": "eg_clue_cairo_cairo_station_film",
           "factId": "eg_fact_cairo_cairo_station_film",
-          "relatedQuestionIds": [
-            "eg_cairo_ramses_station_iron_gate"
-          ],
+          "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
