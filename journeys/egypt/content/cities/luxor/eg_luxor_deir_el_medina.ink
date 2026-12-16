@@ -15,6 +15,7 @@ INCLUDE modules.ink
 //   中庭で詩と推理 → インヘルカウの墓（竪琴弾きの歌）→ 大きな穴（水の出なかった井戸、恋の歌のかけら、渡し守の神ネムティ）→ 二人の選択。
 // クイズ：1 戸口の大いなる猫／2 葦の原の麦の高さ／3 あの世の舟に名前を言う／4 竪琴弾きの歌。
 // 展示は2つ（メトロポリタン美術館の模写。ウィルキンソン、1920〜22年）。大蛇を斬る猫／葦の原の夫婦の畑。
+//   2026-12-16 に、恋の歌の壺のかけら（ダレシーの1901年の目録の図版。CG 25218 の、取っ手の残ったかけら）を足した。推理の後の読み比べに出す。
 // 囲む所（# exhibit_focus:）：猫＝猫 0.33 0.3 0.27 0.63、刃物と蛇の頭 0.55 0.45 0.2 0.47、木 0.03 0.06 0.33 0.89／
 //   畑＝刈る夫婦 0.1 0.28 0.24 0.19、麦 0.33 0.28 0.45 0.19、耕す夫と種をまく妻 0.4 0.46 0.27 0.17、まわりの水 0.02 0.03 0.96 0.94、上の段の小舟 0.53 0.1 0.15 0.15。
 // 事実の元：クイズ・展示・手がかりの出典（luxor.data.json）。調べの資料は authoring/research/egypt-myth-20261213/sites/luxor.md の5節。
@@ -37,6 +38,16 @@ description: 畑の下にはナツメヤシとドームヤシの林があり、�
 description: いちばん上の段では、夫婦が神々を拝んでいます。その横で、息子のラーホテプが小舟に乗り、もう一人の息子のコンスが、父のミイラに「口開けの儀式」をしています。
 photo_note: メトロポリタン美術館が公開している写真です。1922年に、チャールズ・K・ウィルキンソンが、本物の半分の大きさで写した模写です
 image: eg_img_luxor_deir_iaru
+:::
+
+::: exhibit eg_exhibit_luxor_deir_love_song_jar
+name: 恋の歌の壺のかけら
+place: カイロのエジプト博物館
+description: 素焼きの壺の、取っ手の残ったかけらです。表に、神官文字（ヒエログリフをくずして速く書く字）で、歌が何行も書かれています。
+description: この壺には、二度、字が書かれました。行と行のあいだに、初めに書いて消しきれなかった字が、うっすら残っています。その上から書かれたのが、恋の歌です。男の人が、川のほとりで、恋人の「妹」に思いを打ち明けます。
+description: 壺は割れて、三十一のかけらが残っています。二十八はデイル・エル＝メディーナの「大きな穴」から掘り出され、三つはルクソールで買い取られました。これは、その三つのうちの一つです。
+photo_note: 1901年に出た、カイロのエジプト博物館の目録の図版です
+image: eg_img_luxor_deir_love_song_jar
 :::
 
 ::: observation luxor_deir_el_medina
@@ -414,17 +425,22 @@ wrong: 答えは、舟の部品の一つひとつに、名前を言い当てる�
 # background: eg_bg_luxor_deir_el_medina
 # speaker: narrator
 # term: eg_term_love_song
+# exhibit: eg_exhibit_luxor_deir_love_song_jar
 {heroine_name}は、サミーハの紙の詩と、壺の恋の歌を、声に出して読み比べた。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_deir_love_song_jar
 壺の歌では、恋人どうしが、たがいを「妹」「兄」と呼んでいる。
 # speaker: heroine
 # term: eg_term_inundation
+# exhibit: eg_exhibit_luxor_deir_love_song_jar
 「妹の愛は、向こう岸にある。ふたりのからだのあいだには、川がある。増水した水は強く、浅瀬ではワニが待っている」
 # speaker: heroine
+# exhibit: eg_exhibit_luxor_deir_love_song_jar
 「わたしは水に入り、波を越えていく。ワニはネズミのように見え、流れは足もとの地面のよう。彼女の愛が、わたしを強くする」
 # speaker: narrator
 {heroine_name}が読んでいるあいだ、サミーハの唇も、同じ言葉をなぞるように動いていた。
 # speaker: heroine
+# exhibit: eg_exhibit_luxor_deir_love_song_jar
 三千年くらい前の、恋の歌です。この村の「大きな穴」から出た壺に書かれていたんです
 # speaker: eg_fathy
 # reaction: enemy,surprised

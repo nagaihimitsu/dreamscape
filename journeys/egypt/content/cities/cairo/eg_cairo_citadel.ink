@@ -50,7 +50,7 @@ description: 真ん中の大きなドームは、重さを支える石が傷ん�
 ::: term eg_term_coin_50_piastres
 name: 五十ピアストル硬貨
 category: thing
-line: 1ポンドの半分にあたる、金色の硬貨。片面に、アラビア数字の「٥٠」と、英語の「50 PIASTRES」が刻まれている。
+line: 1ポンドの半分にあたる金色の硬貨。アラビア数字で「٥٠」と刻まれている。
 image: eg_img_term_coin_50_piastres
 photo_note: Sara Adel Sayed さんが2019年に撮った写真です（Wikimedia Commons、CC BY-SA 4.0）。並べて撮った何枚かの硬貨のうちの1枚です
 :::

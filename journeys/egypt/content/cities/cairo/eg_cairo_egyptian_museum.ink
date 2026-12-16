@@ -117,7 +117,7 @@ image: eg_img_cairo_museum_medjed
 name: 星の時計
 alias: デカン
 category: thing
-line: 棺のふたの内側などに描かれた星の表。夜の時刻を告げる星の組（デカン）の名前が並ぶ。
+line: 棺のふたの内側に描かれた星の表。夜の時刻を告げる星の組（デカン）の名前が並ぶ。
 image: eg_img_term_star_clock
 photo_note: Djehouty さんが2018年に撮った写真です（Wikimedia Commons、CC BY-SA 4.0）。ドイツのヒルデスハイムの博物館にある、中王国の時代の役人ナクトの棺の星の表です
 :::

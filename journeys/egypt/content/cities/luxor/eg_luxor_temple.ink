@@ -16,6 +16,27 @@ INCLUDE modules.ink
 // モスクは今も使われている。礼拝の場面は書かない。
 // フィナーレの後（+1）：二艘の竜骨の彫りを鉛筆でこすって写し、重ねると「フルン」（窯）の字になる（keel_match）。
 // 下りの舟は、買う（EGP 300）・譲られる・二艘そろえて船長に残す、の3つ。どれでも竜骨の写しは手に入る。
+// 展示：台座のヒヒ（ルーヴル）。クイズの前は「朝日を拝むヒヒ」、答えの後は「広場に出せなかったヒヒ」（同じ写真。答えは後のほうにだけ書いた）。
+
+::: exhibit eg_exhibit_luxor_temple_baboons
+name: 朝日を拝むヒヒ
+place: ルーヴル美術館（パリ）
+description: ルクソール神殿のオベリスクの台座に彫られていた、四匹のヒヒです。赤みがかった花崗岩でできていて、重さは6トンあります。
+description: ヒヒたちは、昇る朝日に向かって、両手を上げています。ルーヴル美術館は、この四匹を「太陽を拝む四匹」と呼んでいます。
+description: 1836年に、オベリスクと一緒にフランスへ運ばれ、ルーヴル美術館に入りました。長いあいだ、北フランスのルーヴル＝ランス（ルーヴルの分館）に置かれたあと、2024年に、パリのルーヴルの神殿の部屋の入口に戻りました。
+photo_note: 2018年、ルーヴル＝ランスで撮られた写真です
+image: eg_img_luxor_temple_baboons
+:::
+
+::: exhibit eg_exhibit_luxor_temple_baboons_naked
+name: 広場に出せなかったヒヒ
+place: ルーヴル美術館（パリ）
+description: 台座のヒヒたちは、男の印をはっきり見せて彫られています。オベリスクと並べて飾るつもりでしたが、人前に出すにはみだらだとされ、ルーヴル美術館に送られました。
+description: ルーヴル美術館の記事は、国王が、裸のヒヒをパリの通りや広場で見せたくなかったのだ、と書いています。
+description: パリのコンコルド広場のオベリスクは、今は、のちに作られた別の台の上に立っています。
+photo_note: 2018年、ルーヴル＝ランスで撮られた写真です。腰から下は写っていません
+image: eg_img_luxor_temple_baboons
+:::
 
 // 【フィナーレの前】夕方、神殿の前の岸の、船長のファルーカ。
 // 彼女が先に気づく二つ（一本だけのオベリスク・神殿の上のモスク）が、フィナーレの第1問と第5問の入口になる。
@@ -169,6 +190,7 @@ wrong: 帽子を足したのでも、埋めたのでもありません。背の�
 連れ？
 # speaker: eg_captain_mahmoud
 # term: eg_term_baboon
+# exhibit: eg_exhibit_luxor_temple_baboons
 もとの台座には、ヒヒが彫ってあった。朝日に向かって、両手を上げてるヒヒだ
 { cond("done eg_luxor_date_balloon"):
     # speaker: heroine
@@ -197,6 +219,7 @@ wrong: 帽子を足したのでも、埋めたのでもありません。背の�
     ちょっとだけ？
 -
 # speaker: eg_captain_mahmoud
+# exhibit: eg_exhibit_luxor_temple_baboons
 そのヒヒの台座も、オベリスクと一緒にパリまで運ばれた。……なのに、広場には出してもらえなかった。なんでだと思う？
 
 ::: quiz eg_luxor_temple_baboons
@@ -215,11 +238,14 @@ wrong: 重さでも、返してほしいと頼まれたからでもありませ�
 { quiz_correct:
     # speaker: heroine
     # reaction: heroine,shy,blush
+    # exhibit: eg_exhibit_luxor_temple_baboons_naked
     ……はしたない、だなんて。三千年も、朝日を拝んできたのに
     # speaker: eg_captain_mahmoud
+    # exhibit: eg_exhibit_luxor_temple_baboons_naked
     パリの人は、ヒヒが拝んでる朝日より、自分たちの目に入るもののほうを気にしたのさ
 - else:
     # speaker: eg_captain_mahmoud
+    # exhibit: eg_exhibit_luxor_temple_baboons_naked
     はしたない、とさ。ヒヒは服を着ないからな。……三千年も朝日を拝んできたのに、パリでは博物館の奥にしまわれた
 }
 # speaker: eg_rashid

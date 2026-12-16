@@ -23,6 +23,7 @@ INCLUDE modules.ink
 // 囲む所（# exhibit_focus:）：プントの人々＝エティの一団 0.02 0.12 0.31 0.25、魚の帯 0 0.74 1 0.12／プントの家＝柱の上の家 0.04 0.01 0.52 0.5／
 //   アメンと王妃＝向かい合う二人 0.03 0.23 0.58 0.29、寝台の女神たち 0 0.52 0.66 0.36／クヌム＝二人の子 0.39 0.46 0.15 0.24、ヘケト 0.64 0.57 0.25 0.32、上の字の列 0.25 0.01 0.72 0.45／
 //   座像＝左の列 0.31 0.49 0.1 0.12、右の列のカモと太陽とパン 0.71 0.49 0.11 0.05。
+//   ロバ（デュミヒェンの図版。クイズの前と後で展示を分けた）＝ロバと字 0.55 0.25 0.36 0.62、ロバの上の字 0.59 0.25 0.31 0.14。
 
 ::: exhibit eg_exhibit_luxor_hatshepsut_punt_people
 name: プントの首長の一家
@@ -71,6 +72,26 @@ description: メトロポリタン美術館が1926〜28年に行った発掘で�
 description: 椅子の脇の字の列には、「善き女神」「二つの国の女主人」という言葉と、王としての名前を囲んだ輪が彫られています。反対側の列には、カモと太陽とパンの字で「ラーの娘」と彫られています。
 photo_note: メトロポリタン美術館が公開している写真です
 image: eg_img_luxor_hatshepsut_seated_statue
+:::
+
+::: exhibit eg_exhibit_luxor_hatshepsut_punt_donkey
+name: プントの人たちと、ロバ
+place: ハトシェプスト女王葬祭殿（中段の南の柱廊）
+description: プントへの船旅を描いた壁の、いちばん下の段の一部を写した図です。三人のプントの男の人が、一頭のロバを追って歩いています。ロバの頭の上には、短い字の列が添えてあります。
+description: いちばん下の横の帯は水を表していて、魚が泳いでいます。
+description: この辺りの石は、のちに壁から盗まれました。そこに彫られていた字は、それより前に出た古い本でしか読めません。この図も、その一つです。
+photo_note: 1869年に出た、ヨハネス・デュミヒェンの本の図版です
+image: eg_img_luxor_hatshepsut_punt_donkey
+:::
+
+::: exhibit eg_exhibit_luxor_hatshepsut_donkey_label
+name: 「彼の妻を運ぶロバ」
+place: ハトシェプスト女王葬祭殿（中段の南の柱廊）
+description: ロバの頭の上の字は、「彼の妻を運ぶロバ」と読めます。ロバの名前ではなく、何をするロバなのかを書いた字です。
+description: この壁では、プントの人たちの一人一人に、短い字が添えてあります。先頭は「プントの首長ペレフ」、次が「彼の妻エティ」。そのうしろに息子二人と娘一人が続き、最後に、三人のプントの人が、このロバを追って歩いています。
+description: ロバの背中の鞍には、誰も乗っていません。首長の妻エティは、このロバより前を、自分の足で歩いています。
+photo_note: 1869年に出た、ヨハネス・デュミヒェンの本の図版です
+image: eg_img_luxor_hatshepsut_punt_donkey
 :::
 
 ::: observation luxor_hatshepsut
@@ -222,8 +243,10 @@ description: 北の柱廊の壁に彫られた文。アメン神は、王妃イ�
 # exhibit: eg_exhibit_luxor_hatshepsut_punt_people # exhibit_focus: 0.02 0.12 0.31 0.25
 図の左上に、あごひげの男の人と、大きな体の女の人が並んでいた。そのうしろに、器を頭の上に掲げた人が続いている。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_hatshepsut_punt_donkey # exhibit_focus: 0.55 0.25 0.36 0.62
 その下の小さな図では、ロバが一頭、首を下げて歩いていた。ロバの頭の上に、字がいくつか並んでいる。
 # speaker: eg_nour
+# exhibit: eg_exhibit_luxor_hatshepsut_punt_donkey # exhibit_focus: 0.59 0.25 0.31 0.14
 ね、名前でしょ？
 # speaker: eg_wael
 では、改めて。問題です
@@ -245,17 +268,20 @@ wrong: 名前でも値段でもなく、「彼の妻を運ぶロバ」と書い�
 # background: eg_bg_luxor_hatshepsut
 { quiz_correct:
     # speaker: eg_wael
+    # exhibit: eg_exhibit_luxor_hatshepsut_donkey_label # exhibit_focus: 0.59 0.25 0.31 0.14
     正解です。「彼の妻を運ぶロバ」
     # speaker: eg_nour
     ……名前じゃなかった
 - else:
     # speaker: eg_wael
+    # exhibit: eg_exhibit_luxor_hatshepsut_donkey_label # exhibit_focus: 0.59 0.25 0.31 0.14
     答えは「彼の妻を運ぶロバ」。名前じゃなくて、ロバの係が書いてあったんだ
     # speaker: eg_nour
     ……係？
 }
 # speaker: heroine
 # emotion: teasing
+# exhibit: eg_exhibit_luxor_hatshepsut_donkey_label # exhibit_focus: 0.55 0.25 0.36 0.62
 奥さんを運ぶ係のロバかあ。それって、すごく大事な係だよね
 # speaker: eg_nour
 名前がないなら、わたしがつけてあげる

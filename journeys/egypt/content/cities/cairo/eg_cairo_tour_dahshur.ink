@@ -289,7 +289,6 @@ image: eg_img_cairo_memphis_shabaka_stone
 # speaker: narrator
 建物を出て、庭の奥へ歩いた。
 # speaker: narrator
-# term: eg_term_memphis
 木陰の向こうに、白っぽい石のスフィンクスが、前足をそろえて座っている。
 # speaker: heroine
 # reaction: heroine,smile,sparkle
