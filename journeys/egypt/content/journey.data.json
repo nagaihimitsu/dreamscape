@@ -2387,6 +2387,45 @@
           "checkedAt": "2026-12-14"
         },
         {
+          "id": "eg_img_cairo_train_book_of_gates",
+          "path": "assets/tourism/egypt/cairo_train_book_of_gates.webp",
+          "width": 1600,
+          "height": 1285,
+          "altJa": "古い本の図版。黄ばんだ紙に、緑がかった黒の線画。左に、縦長の門。とげの並んだ壁が折れ曲がって続き、壁の上で二匹のコブラが首をもたげる。門のいちばん右の縦の列には、尾で立った大蛇が、上から下まで体を伸ばしている。門の右の中ほどの段に舟があり、羊の頭の神が、波のような線に囲まれた祠の中に立つ。舟の前には、綱を引く四人の神と、刃物を振り上げた三人の神。上の段には円盤や星を手にした神々、下の段には冠をかぶった神々が並ぶ。まわりに古代エジプトの字がびっしり書かれている。",
+          "sourceUrl": "https://archive.org/details/alabastersarcoph64shar/page/n74/mode/1up",
+          "licenseName": "Public domain（1864年刊。シャープは1881年没、ボノミは1878年没）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "creditJa": "図版：Samuel Sharpe・Joseph Bonomi『The Alabaster Sarcophagus of Oimeneptah I., King of Egypt, now in Sir John Soane's Museum』（1864年。Oimeneptah I はセティ1世のこと）図版 10／Internet Archive（Wellesley College Library のスキャン）／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の頁の画像（3590×2327px、図版 10 の見開き）から、門と、その右の11番目の時間の場面だけを2548×2046pxで切り抜き（左の10番目の時間の場面、上の「PLATE 10」の字、上下の枠の線、下の番号、右の段の印の字は外した）、1600×1285pxに縮小し、WebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。紙の黄ばみと線の色は、スキャンのまま。",
+          "checkedAt": "2026-12-16"
+        },
+        {
+          "id": "eg_img_cairo_train_amduat_boat",
+          "path": "assets/tourism/egypt/cairo_train_amduat_boat.webp",
+          "width": 1422,
+          "height": 640,
+          "altJa": "古い本の白黒の線画。横に長い舟に、神々が一列に並んで立つ。まん中に、頭に円盤をのせた羊の頭の神がいて、そのまわりを、アーチの形の蛇の体が囲み、右で蛇が首をもたげている。舟の右の端（舳先）で、女神が両腕をまっすぐ前に伸ばしている。左の端（艫）には、大きな櫂を持つ小さな神。上の段に古代エジプトの字。",
+          "sourceUrl": "https://archive.org/details/theegyptianheave01budgiala/page/n151/mode/1up",
+          "licenseName": "Public domain（1905年刊。バッジは1934年没）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "creditJa": "図：E. A. Wallis Budge『The Egyptian Heaven and Hell』第1巻（1905年）140頁「The Boat of Af, the dead Sun-god, in the Seventh Hour」／Internet Archive（University of California Libraries のスキャン）／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の頁の画像（1565×2704px、140頁）から、図の部分だけを1422×640pxで切り抜き（本文と図の下の題は外した）、同じ寸法のままWebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "checkedAt": "2026-12-16"
+        },
+        {
+          "id": "eg_img_cairo_train_amduat_apep",
+          "path": "assets/tourism/egypt/cairo_train_amduat_apep.webp",
+          "width": 1420,
+          "height": 536,
+          "altJa": "古い本の白黒の線画。地面に、まだら模様の長い大蛇が横たわり、その体に、大きな刃物が六本、斜めに突き刺さっている。左の蛇の頭の所では、女神が首に帯をかけて引き、右の尾の所では、男の神が尾をしばっている。上に古代エジプトの字。",
+          "sourceUrl": "https://archive.org/details/theegyptianheave01budgiala/page/n153/mode/1up",
+          "licenseName": "Public domain（1905年刊。バッジは1934年没）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "creditJa": "図：E. A. Wallis Budge『The Egyptian Heaven and Hell』第1巻（1905年）142頁「The serpent Nehà-hrà being fettered by Serqet and Her-tesu-f」／Internet Archive（University of California Libraries のスキャン）／パブリックドメイン",
+          "modificationJa": "Internet Archive 配信の頁の画像（1565×2704px、142頁）から、図の部分だけを1420×536pxで切り抜き（本文と図の下の題は外した）、同じ寸法のままWebP形式（品質80）に変換。描き足し・AI生成・色の変更なし。",
+          "checkedAt": "2026-12-16"
+        },
+        {
           "id": "eg_img_term_set",
           "path": "assets/tourism/egypt/term_set.webp",
           "width": 1600,
