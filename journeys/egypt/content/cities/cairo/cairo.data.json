@@ -23189,6 +23189,35 @@
           ]
         },
         {
+          "id": "eg_cairo_word_akhet",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Akhet (hieroglyph)",
+              "url": "https://en.wikipedia.org/wiki/Akhet_(hieroglyph)",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "アケト（Ꜣḫt、ガーディナーの字の表で N27）は、山から昇る太陽を表すエジプトのヒエログリフで、「地平線」「空の、日の昇る所」と訳される。「山」の字は 𓈋（二つの峰）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "𓈌",
+              "url": "https://en.wiktionary.org/wiki/%F0%93%88%8C",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ガーディナーの N27 の字。二つの山のあいだに昇る、または沈む太陽を表す。ꜣḫt（日の昇る所・沈む所）を書く字。Unicode では U+1320C（EGYPTIAN HIEROGLYPH N027）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "أفق",
+              "url": "https://en.wiktionary.org/wiki/%D8%A3%D9%81%D9%82",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "アラビア語 أُفُق（ʔufuq）。地平線。エジプトでの発音の記載はない。"
+            }
+          ]
+        },
+        {
           "id": "eg_cairo_word_bayn_al_qasrayn",
           "sources": [
             {

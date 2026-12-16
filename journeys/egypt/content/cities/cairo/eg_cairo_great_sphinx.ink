@@ -70,6 +70,8 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 // 事実：1864年、フランスへ向かう日本の使節（池田長発の一行）は、スエズから陸路でカイロへ向かう途中、ギザのピラミッドとスフィンクスを見た。
 //   スフィンクスの前の一行の写真が残る（日本語版 Wikipedia「横浜鎖港談判使節団」、英語版「Great Sphinx of Giza」の写真の説明）。
 //   写真の中身は、着物の男たちが並ぶ、までにした（撮った人は書かない）。
+//   写真そのものは、旅の図鑑の札（eg_term_ikeda_mission）で見せる（2026-12-16のユーザー判断「なんとしても写真を見たい」）。
+//   アケトの字は、旅のことば（eg_cairo_word_akhet）で字そのものを見せる（同じ日のユーザー判断「旅のことばで文字を見たい」）。
 // 「なぞを出して食べる」はハーゼムの盛り。ラシードが「それは、ギリシアの話だ」で入ってきて、本筋へ。
 === eg_cairo_great_sphinx_guide ===
 # background: eg_bg_cairo_great_sphinx
@@ -91,6 +93,7 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: eg_hazem
 日本のお客さんには、まずこれを見せることにしてるんだ
 # speaker: narrator
+# term: eg_term_ikeda_mission
 携帯の画面には、古い白黒の写真が映っていた。
 # speaker: narrator
 スフィンクスの前に着物の男たちが並んで、こちらを見ている。
@@ -282,7 +285,7 @@ wrong: 鼻でも神殿でもなく、砂でした。碑文の神は「手足の�
 # speaker: narrator
 ラシードは、足もとの砂に靴の先で字を描いた。なだらかな山が二つ並び、そのあいだに小さな丸が一つある。
 # speaker: eg_rashid
-# term: eg_term_akhet
+# local_word: eg_cairo_word_akhet
 これが、アケトという字だ。山が二つあって、そのあいだに太陽がある
 # speaker: heroine
 # emotion: smile
