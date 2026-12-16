@@ -577,9 +577,12 @@ wrong: 答えはアエーシ、エジプトのパンです。毎朝焼かれ、�
 一軒の奥で、若い女性が作業台に身をかがめていた。開いた古い本と、描きかけの紙を見比べながら、細い筆を動かしている。
 # speaker: eg_shaimaa
 # unnamed
+# local_word: eg_cairo_word_m
+# local_word: eg_cairo_word_r
 フクロウの字は、m。口の字は、r。……この丸いのはパンの字で、t
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# local_word: eg_cairo_word_t
 パン！
 # speaker: narrator
 女性が顔を上げた。こちらを見て、それから、自分の筆の先を見た。
@@ -708,6 +711,7 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 王さまの名前を囲む輪も、名前を守るための輪だった、って言われてるの
 # speaker: eg_shaimaa
 # term: eg_term_shen
+# local_word: eg_cairo_word_shen
 あの輪のもとになったのは、シェンっていう、ひもを結んで閉じた輪の形。「いつまでも守る」っていう印なの
 # speaker: eg_shaimaa
 あなたたちも、名前を書いていかない？　一人ずつ、輪の中に
@@ -838,6 +842,7 @@ wrong: 顔の向いている側から読みます。字の顔は、行の始ま�
 # emotion: surprised
 ……あ
 # speaker: narrator
+# photo: eg_album_c062 # photo_caption: 看板の端の目
 看板のいちばん端に、細い線で舟の舳先が描いてある。その先に、目が一つ。
 { cond("seen eg_cairo_bread_1"):
     # speaker: heroine

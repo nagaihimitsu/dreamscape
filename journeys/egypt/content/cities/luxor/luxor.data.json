@@ -5609,6 +5609,253 @@
               "claimJa": "القرن、直訳「角」。テーベの山の峰（450m）。王家の谷の入口から見ると、ほぼピラミッドの形に見える。"
             }
           ]
+        },
+        {
+          "id": "eg_luxor_word_ra",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "N5（U+131F3）は sun（太陽）で、Ra, the sun（rꜥ、太陽・ラー）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "rꜥ",
+              "url": "https://en.wiktionary.org/wiki/r%EA%9C%A5",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "rꜥ：太陽。古王国の時代から、N5（ra）の一字でも書く。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_mes",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "F31（U+1311F）は three skins tied together（結んだ三枚の皮）で、create, give birth（msj、生む）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "msj",
+              "url": "https://en.wiktionary.org/wiki/msj",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "msj：生む。古王国のふつうの書き方は ms（F31）の一字。派生語に rꜥ-ms-sw（ラムセス）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "Ramesses II",
+              "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "誕生名 Rꜥ-ms-sw mrj-Jmn、「ラーが彼を生んだ者、アメンに愛された者」。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_kheper",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "L1（U+131A3）は dung beetle（フンコロガシ）で、scarab, become, emerge, manifest（ḫpr）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "ḫpr",
+              "url": "https://en.wiktionary.org/wiki/%E1%B8%ABpr",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "動詞 ḫpr：生じる、存在しはじめる、なる。書き方は xpr（L1）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_tje",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "V13（U+1337F）は tethering rope（つなぎ綱）で、一字で ṯ の音。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": ".ṯ",
+              "url": "https://en.wiktionary.org/wiki/.%E1%B9%AF",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "二人称・女性・単数の接尾代名詞 .ṯ（あなた、あなたの）。書き方は T（V13）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_ek",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "V31（U+133A1）は basket with handle（取っ手つきのかご）で、一字で k の音。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": ".k",
+              "url": "https://en.wiktionary.org/wiki/.k",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "二人称・男性・単数の接尾代名詞 .k（あなた、あなたの）。書き方は k（V31）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_sa",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "G39（U+1316D）は pintail duck（オナガガモ）で、son（sꜣ/zꜣ、息子）。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "zꜣ",
+              "url": "https://en.wiktionary.org/wiki/z%EA%9C%A3",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "zꜣ：息子。ピラミッド・テキストの時代から、zA（G39）の一字でも書く。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_sat",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "zꜣt",
+              "url": "https://en.wiktionary.org/wiki/z%EA%9C%A3t",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "zꜣt：娘。zꜣ（息子）に女の語尾 -t を足した言葉。見出しの書き方は zA-t-B1（G39・X1・座った女の人の B1）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "X1（U+133CF）はパンの形で、一字で t の音。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_netjeret",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "nṯrt",
+              "url": "https://en.wiktionary.org/wiki/n%E1%B9%AFrt",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "nṯrt：女神。nṯr（神）に女の語尾 t を足した言葉。辞書の書き方は nTr-r:*t-B1 など（R8 に r・t、座った女の人の B1 を添える）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "R8（U+132B9）は god（nṯr、神）。X1（U+133CF）は一字で t の音。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Seated Statue of Hatshepsut（29.3.2）",
+              "url": "https://www.metmuseum.org/art/collection/search/544450",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "座像の椅子の脇の字の列を、公開の写真で読んだ（美術館の説明文は開けていない）。左の列は、旗とパン（女神）・善き、かごとパン（女主人）と二つの国、名前の輪（太陽・マアト・カー＝マアトカーラー）。右の列は、カモ・太陽・パン（ラーの娘）と、名前の輪（クネメト・アメン・ハトシェプスト）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_nebet",
+          "sources": [
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "nbt",
+              "url": "https://en.wiktionary.org/wiki/nbt",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "nbt：女主人、（女の）持ち主。nb（主人）に女の語尾 -t を足した言葉。書き方は nb:t（V30・X1）。"
+            },
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "V30（U+1339F）は basket（かご）で nb。X1（U+133CF）は一字で t の音。"
+            },
+            {
+              "publisher": "The Metropolitan Museum of Art",
+              "title": "Seated Statue of Hatshepsut（29.3.2）",
+              "url": "https://www.metmuseum.org/art/collection/search/544450",
+              "checkedAt": "2026-12-14",
+              "claimType": "interpretation",
+              "claimJa": "座像の椅子の脇の字の列を、公開の写真で読んだ（美術館の説明文は開けていない）。左の列は、旗とパン（女神）・善き、かごとパン（女主人）と二つの国、名前の輪（太陽・マアト・カー＝マアトカーラー）。右の列は、カモ・太陽・パン（ラーの娘）と、名前の輪（クネメト・アメン・ハトシェプスト）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_sedjem",
+          "sources": [
+            {
+              "publisher": "Wikipedia（英語版）",
+              "title": "List of Egyptian hieroglyphs",
+              "url": "https://en.wikipedia.org/wiki/List_of_Egyptian_hieroglyphs",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "F21（U+13114）は ear of bovine（牛の耳）で、hear, listen（sḏm、聞く）などを書く。"
+            },
+            {
+              "publisher": "Wiktionary（英語版）",
+              "title": "sḏm",
+              "url": "https://en.wiktionary.org/wiki/s%E1%B8%8Fm",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "動詞 sḏm：聞く、従う。書き方の一つは sDm-m（F21・G17）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_luxor_word_belzoni",
+          "sources": [
+            {
+              "publisher": "Sir John Soane's Museum",
+              "title": "Sarcophagus of Seti I（M470）",
+              "url": "https://collections.soane.org/object-m470",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "銘「G BELZONI」。石棺の西の端の縁に、ベルツォーニが手で彫った（1817年の発見から、1821年にアレクサンドリアで船に積むまでのあいだらしい）。大文字の N は裏返しに彫られていて、理由は知られていない。"
+            }
+          ]
         }
       ]
     },
@@ -7268,6 +7515,368 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "東の壁の上の段：夫婦がラー・オシリス・プタハなどを拝み、息子ラーホテプがパピルスの小舟に乗り、息子コンスが口開けの儀式をする。下に、葦の原で働く夫婦。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_hatshepsut_punt_donkey",
+          "sources": [
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）§254",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "プントの浮き彫りで、首長ペレフと妻エティ、子どもたちのうしろに、三人のプントの人が「彼の妻を運ぶロバ」を追う。この石は壁から盗まれたので、古い本（Dümichen, Historische Inschriften II, 8 and 10）でしか見られない。"
+            },
+            {
+              "publisher": "Johannes Dümichen（Internet Archive。ニューヨーク公共図書館の所蔵本）",
+              "title": "Historische Inschriften altägyptischer Denkmäler II（1869）Taf. VIII",
+              "url": "https://archive.org/details/nypl-e9a763c0-c6cc-012f-a406-58d385a7bc34",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "図版に、三人の男の人が一頭のロバを追って歩く段と、ロバの頭の上の短い字の列、下の水の帯と魚が描かれている。"
+            },
+            {
+              "publisher": "Édouard Naville（Internet Archive）",
+              "title": "The Temple of Deir el Bahari, Part III（1898）Pl. LXIX",
+              "url": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-3",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "中段の柱廊の南の壁のプントの浮き彫り。ロバの断片は、いちばん下の段にある。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_hatshepsut_donkey_label",
+          "sources": [
+            {
+              "publisher": "J. H. Breasted（Internet Archive）",
+              "title": "Ancient Records of Egypt, Vol. II（1906）§§253–258",
+              "url": "https://archive.org/details/ancient-records-of-egypt-vol-2_202011",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "人物ごとに短い字が添えてある。「Chief of Punt, Perehu」、「His wife, Eti」、息子二人と娘一人、最後に三人のプントの人が追う「The ass which bears his wife」。"
+            },
+            {
+              "publisher": "Johannes Dümichen（Internet Archive。ニューヨーク公共図書館の所蔵本）",
+              "title": "Historische Inschriften altägyptischer Denkmäler II（1869）Taf. VIII",
+              "url": "https://archive.org/details/nypl-e9a763c0-c6cc-012f-a406-58d385a7bc34",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ロバの背には鞍がのっているが、誰も乗っていない。"
+            },
+            {
+              "publisher": "Édouard Naville（Internet Archive）",
+              "title": "The Temple of Deir el Bahari, Part III（1898）Pl. LXIX",
+              "url": "https://archive.org/details/the-temple-of-deir-el-bahari-pt.-3",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "首長の妻エティは、ロバより前の列で、自分の足で立って歩いている。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_kv17_litany_disc",
+          "sources": [
+            {
+              "publisher": "Wikipédia（フランス語版）",
+              "title": "KV17",
+              "url": "https://fr.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "セティ1世の墓の入口の通路（B）に、ラーの連祷の図が王の墓で初めて描かれた。続く階段の通路（C）には、太陽神の75の姿が並ぶ。"
+            },
+            {
+              "publisher": "Carole Raddato（Flickr: Following Hadrian）",
+              "title": "KV17, Tomb of Seti I, Corridor B, solar disk",
+              "url": "https://www.flickr.com/photos/41523983@N08/49849611772/",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "入口の通路の円盤の中のフンコロガシと羊の頭の神は、太陽神ラーの朝の姿と夜の姿で、ラーの連祷の初めの場面。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_kv17_star_ceiling",
+          "sources": [
+            {
+              "publisher": "Wikipédia（フランス語版）",
+              "title": "KV17",
+              "url": "https://fr.wikipedia.org/wiki/KV17",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "玄室（J）の丸い天井には、星座が描かれている（カバ、ワニ、ハヤブサの頭の人、牛など）。"
+            },
+            {
+              "publisher": "Jean-Pierre Dalbéra（Flickr: dalbera）",
+              "title": "Plafond astronomique (détail) de la tombe de Sethi 1er (Egypte)",
+              "url": "https://www.flickr.com/photos/dalbera/49856171908/",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "セティ1世の墓（KV17）の玄室の、天文の天井の一部。動物は、古代エジプトの星座を表す。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_valley_attendance",
+          "sources": [
+            {
+              "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
+              "title": "Manuscript of the Month: Stung by a scorpion",
+              "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "大英博物館 EA 5634。石灰岩、38.5×33cm、両面に神官文字。ラムセス2世の治世39〜40年（前1250年ごろ）。40人の職人の名前のあとに日付が並ぶ。たぶんデイル・エル＝メディーナから出たもので、1823年に大英博物館が買った。"
+            },
+            {
+              "publisher": "Samuel Birch（Internet Archive）",
+              "title": "Inscriptions in the Hieratic and Demotic Character, from the Collections of the British Museum（1868）Pl. XX–XXI",
+              "url": "https://archive.org/details/inscriptionsinhi00brit",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "No. 5634。大きな石灰岩のかけらで、両面に赤と黒のインクで書かれている。名前の表と日付があり、赤い行に出勤についての書き込みがある。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_valley_attendance_reasons",
+          "sources": [
+            {
+              "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
+              "title": "Manuscript of the Month: Stung by a scorpion",
+              "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "日付の上に、休んだ理由が赤で書かれている。いちばん多いのは病気。目の病が2人、サソリにひどく刺されたのが1人（セバ）。妻や娘の月のものが10人の記録に出る。葬式や祭りの日もある。休みのない人は40人のうち2人だけ。"
+            },
+            {
+              "publisher": "Samuel Birch（Internet Archive）",
+              "title": "Inscriptions in the Hieratic and Demotic Character, from the Collections of the British Museum（1868）Pl. XXI",
+              "url": "https://archive.org/details/inscriptionsinhi00brit",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "図版 XXI は、同じかけらのもう片方の面。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_temple_baboons",
+          "sources": [
+            {
+              "publisher": "Musée du Louvre",
+              "title": "Antiquités égyptiennes : le Louvre retrouve d'anciens pensionnaires（2024-11-20）",
+              "url": "https://www.louvre.fr/decouvrir/vie-du-musee/antiquites-egyptiennes-le-louvre-retrouve-d-anciens-pensionnaires",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ルクソールのオベリスクの台座の、太陽を拝む四匹のヒヒ（花崗岩、6トン）は、1836年にルーヴルに入った。ルーヴル＝ランスに長く置かれたあと、神殿の部屋の入口に戻った。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Luxor Obelisks",
+              "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "元の台座には、太陽に両手を上げるヒヒたちが彫られていた。台座のかけらはオベリスクと一緒にパリへ運ばれた。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_temple_baboons_naked",
+          "sources": [
+            {
+              "publisher": "Musée du Louvre",
+              "title": "Antiquités égyptiennes : le Louvre retrouve d'anciens pensionnaires（2024-11-20）",
+              "url": "https://www.louvre.fr/decouvrir/vie-du-musee/antiquites-egyptiennes-le-louvre-retrouve-d-anciens-pensionnaires",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "王は、裸のヒヒをパリの通りや広場で見せたくなかった（« le roi ne souhaitait pas que des babouins nus soient exhibés dans les rues ou sur les places publiques de Paris »）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Luxor Obelisks",
+              "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ヒヒは男の印をはっきり見せていて、人前に出すにはみだらだとされ、ルーヴル美術館へ送られた。パリのオベリスクは、今は後の時代の台の上に立つ。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_karnak_taharqa_column",
+          "sources": [
+            {
+              "publisher": "UC Santa Cruz, Digital Karnak",
+              "title": "Taharqo Kiosk",
+              "url": "https://digitalkarnak.ucsc.edu/taharqo-kiosk",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "第1の中庭のタハルカの建物は、開いたパピルスの形の柱が五本ずつ二列並んでいた。柱は直径2.99m、高さ21m。完全な形で立つのは一本だけ。タハルカの治世は前690〜664年。何のための建物かは分かっていない。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_karnak_colossus",
+          "sources": [
+            {
+              "publisher": "UC Santa Cruz, Digital Karnak",
+              "title": "Colossal Statue of Ramesses II and Daughter",
+              "url": "https://digitalkarnak.ucsc.edu/colossal-statue-of-ramesses-ii-and-daughter/",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "第2塔門の前の、ラムセス2世と娘ベントアナトの巨像。王は腕を組み、杖と殻竿を持つ。娘が小さいのは、背丈ではなく王と王女の身分の差を表す。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_karnak_pinedjem_colossus",
+          "sources": [
+            {
+              "publisher": "UC Santa Cruz, Digital Karnak",
+              "title": "Colossal Statue of Ramesses II and Daughter",
+              "url": "https://digitalkarnak.ucsc.edu/colossal-statue-of-ramesses-ii-and-daughter/",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "像は、第21王朝の大神官パネジェムと、ラムセス6世に、名前を彫りこまれた。"
+            },
+            {
+              "publisher": "Peter J. Brand（UCLA Encyclopedia of Egyptology、2010）",
+              "title": "Usurpation of Monuments",
+              "url": "https://journalpub.escholarship.org/nelc_uee/article/3996/galley/2572/download",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "第2塔門のホルエムヘブの浮き彫りは、ラムセス1世の治世に彫り直され、さらにラムセス2世がもう一度彫り直した。ラムセス2世は、前の王たちの像や浮き彫りを多く自分の名前に彫り直した。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_deir_love_song_jar",
+          "sources": [
+            {
+              "publisher": "Georges Daressy（Internet Archive）",
+              "title": "Catalogue général des antiquités égyptiennes du Musée du Caire: Ostraca（1901）No. 25218、Pl. XLIII–XLV",
+              "url": "https://archive.org/details/DaressyOstraca1901",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "No. 25218。素焼き、ルクソールで買い取り。取っ手の残った壺のかけら。二度使われ、初めの字は消しきれずに行のあいだに見える。あとの字は恋の歌の集まりで、男が川のほとりで「妹（sœur）」に思いを打ち明ける。図版 XLIII〜XLV に、かけら a・b・c。"
+            },
+            {
+              "publisher": "Center for Hellenic Studies（Classics@ 16）",
+              "title": "Justin S. Miller, A Comparison of Themes in Sappho and Egyptian Love Lyric",
+              "url": "https://classics-at.chs.harvard.edu/classics16-miller",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "恋の歌の壺（O. DM 1266 ＋ O. CGC 25218）は31のかけらで残る。3つはルクソールで買われ、28はデイル・エル＝メディーナの「大きな穴」から出た（Posener 1972）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_karnak_obelisk",
+          "sources": [
+            {
+              "publisher": "UC Santa Cruz, Digital Karnak",
+              "title": "Obelisks of Wadjet Hall",
+              "url": "https://digitalkarnak.ucsc.edu/obelisks-of-wadjet-hall/",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ワジェトの広間（第4塔門と第5塔門のあいだ）のハトシェプストの二本のオベリスクのうち、北の一本は高さ30mで、今も立つ。のちにトトメス3世が広間に新しい門を建て、オベリスクの足もとを石で包んだ。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_kv9_entrance",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "KV9",
+              "url": "https://en.wikipedia.org/wiki/KV9",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "入口は、スカラベと羊の頭のラーを入れた円盤と、ひざまずくイシスとネフティスで飾られている。"
+            },
+            {
+              "publisher": "Wikimedia Commons（ニューヨーク公共図書館の所蔵本の写し）",
+              "title": "Lepsius, Denkmaeler, Abth. III, Bl. 223 a: Theben, Bab el Meluk, Grab IX",
+              "url": "https://commons.wikimedia.org/wiki/File:Neues_Reich._Dynastie_XX._a._Theben_(Thebes)._Bab_el_Meluk_(B%C3%AEb%C3%A2n_el-Mul%C3%BBk),_Grab_9;_b._West_Silsilis_(Gebel_el-Silsila),_Felsenstele;_c._Hamam%C3%A2t_(Wadi_Hammamat),_Felsenstele_(NYPL_b14291191-38398).jpg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "レプシウスの図版 III 223 a は、王家の谷の9番の墓（ラムセス6世の墓）の入口を写したもの。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_kv9_graffiti",
+          "sources": [
+            {
+              "publisher": "Wikimedia Commons（ニューヨーク公共図書館の所蔵本の写し）",
+              "title": "Lepsius, Denkmaeler, Abth. VI, Bl. 76: Griechische und Lateinische Inschriften Gr. 27–64",
+              "url": "https://commons.wikimedia.org/wiki/File:Griechische_und_Lateinische_Inschriften._Gr._27-29-_Dendera;_30-64-_Westl._Theben._(30-33)_Bab_el_Meluk_(B%C3%AEb%C3%A2n_el-Mul%C3%BBk),_Grab_1,_(34-37)_Grab_2,_(38-58)_Grab_9,_(59)_Grab_von_Abd_el_Qurna,_(60-64)_(NYPL_b14291191-44305).jpg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "図版の題に「30〜64 西テーベ。30〜33 王家の谷1番の墓、34〜37 2番の墓、38〜58 9番の墓、59 アブド・エル＝クルナの墓、60〜64 メムノンの巨像」とある。"
+            },
+            {
+              "publisher": "Wikimedia Commons",
+              "title": "Denkmaeler aus Aegypten und Aethiopien（NYPL の記録）",
+              "url": "https://commons.wikimedia.org/wiki/File:Griechische_und_Lateinische_Inschriften._Gr._27-29-_Dendera;_30-64-_Westl._Theben._(30-33)_Bab_el_Meluk_(B%C3%AEb%C3%A2n_el-Mul%C3%BBk),_Grab_1,_(34-37)_Grab_2,_(38-58)_Grab_9,_(59)_Grab_von_Abd_el_Qurna,_(60-64)_(NYPL_b14291191-44305).jpg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "この本は、プロイセン王の命で1842〜1845年にエジプトとエチオピアを調べた学術調査隊の図をもとにしている。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_kv9_dadouchios",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "KV9",
+              "url": "https://en.wikipedia.org/wiki/KV9",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「Δᾳδούχιος σχολαστικὸς ἰατ(ρὸς) ἦλθον κ(αὶ) ἐθαύμασα καὶ ἄεπος ἦλθα δᾳδοῦχος」＝学者で医者のダドゥキオスが、来て、見とれ、黙って松明を持って来た。名前を「松明を持つ人（δᾳδοῦχος）」にかけたしゃれ。"
+            },
+            {
+              "publisher": "Wikimedia Commons（ニューヨーク公共図書館の所蔵本の写し）",
+              "title": "Lepsius, Denkmaeler, Abth. VI, Bl. 76",
+              "url": "https://commons.wikimedia.org/wiki/File:Griechische_und_Lateinische_Inschriften._Gr._27-29-_Dendera;_30-64-_Westl._Theben._(30-33)_Bab_el_Meluk_(B%C3%AEb%C3%A2n_el-Mul%C3%BBk),_Grab_1,_(34-37)_Grab_2,_(38-58)_Grab_9,_(59)_Grab_von_Abd_el_Qurna,_(60-64)_(NYPL_b14291191-44305).jpg",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "53番の写しは「ΔΑΔΟΥΧΟΣ / ΣΧΟΛΑΣΤΙΚΟΣ / ΙΑΤ(ΡΟΣ) ΗΛΘΟΝ / Κ(ΑΙ) ΕΘΑΥΜΑΣΑ」と読める（図版を見て確かめた）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_kv9_nut_ceiling",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "KV9",
+              "url": "https://en.wikipedia.org/wiki/KV9",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "玄室の丸い天井には、昼の書と夜の書が描かれ、それを二人並んだ細長いヌトが囲む。"
+            }
+          ]
+        },
+        {
+          "id": "eg_exhibit_luxor_kv9_nut_sun",
+          "sources": [
+            {
+              "publisher": "British Museum（学校向けのヒエログリフの手引き）",
+              "title": "Hieroglyphs guide",
+              "url": "https://eportfolios.capilanou.ca/judysnaydon/wp-content/uploads/sites/7204/2019/09/E-Handout-British-Museum-Hieroglyphs-Guide.pdf",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "ヌトは毎夜、太陽を飲み込み、朝に産んだ（swallowed the sun every night and gave birth to it in the morning）。"
+            },
+            {
+              "publisher": "観光考古省（egymonuments.gov.eg）",
+              "title": "Tomb of Ramesses VI (KV9)",
+              "url": "https://egymonuments.gov.eg/en/monuments/tomb-of-ramesses-vi-kv9",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "天井は天文の図。王は太陽神のように夜明けに生まれ変わる。"
             }
           ]
         }

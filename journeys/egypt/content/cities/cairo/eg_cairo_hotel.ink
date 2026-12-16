@@ -370,8 +370,10 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # speaker: narrator
 片方の舟には帆があり、もう片方には帆がない。
 # speaker: eg_hazem
+# local_word: eg_cairo_word_khenti
 帆を張った舟の字は「川を上る」。南へ行くって意味だ
 # speaker: eg_hazem
+# local_word: eg_cairo_word_khedi
 帆のない舟の字は「川を下る」。こっちは、北へ行くって意味
 # speaker: eg_hazem
 ナイル川は南から北へ流れてる。それに、風はたいてい北から吹くんだ
@@ -386,6 +388,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
     ファルーカの見習いの子も言ってたね。帆を上げてるのが、川を上る舟だって。字まで同じなんだ
 }
 # speaker: eg_hazem
+# local_word: eg_cairo_word_tjau
 帆だけを描いた字もあるよ。そっちは「息」とか「風」って意味
 # speaker: heroine
 # emotion: smile
@@ -975,6 +978,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 便せんのにじみの中にも、同じ形の字があった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# local_word: eg_cairo_word_kull_sabah
 ……毎朝
 # speaker: narrator
 一つわかると、ほかの字もするすると読めた。ただの染みに見えていた所が、急に言葉として読めるようになった。

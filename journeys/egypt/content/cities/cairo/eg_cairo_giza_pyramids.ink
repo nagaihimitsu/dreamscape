@@ -17,6 +17,18 @@ INCLUDE modules.ink
 // サラーハは台地に来ない（携帯の返事だけ）。
 // 事実の出典：クイズは cairo.data.json の sources、会話の小話（ピラミッドの町のパン焼き場・山形の大石・メレルの一隊）は scenes/catalog.json。
 // 台地の茶屋・茶屋へのパンの届け・四十分・サイードの結び目の教え方は、場面のための【仮定】。時刻は言わない。
+// 展示は1つ。王の間の上の部屋の赤い字（ヴァイスの本の石版画）。クイズ3の答えを言うので、答えの後の行から出す。
+// 囲む所（# exhibit_focus:）：下の段の王の名前の輪 0.53 0.7 0.15 0.11。
+
+::: exhibit eg_exhibit_cairo_giza_gang_marks
+name: 王の間の上の部屋の、組の名前（1837年の写し）
+place: ギザの大ピラミッドの中（王の間の上の、レディ・アーバスノットの間）
+description: 大ピラミッドの王の間の天井の上には、低い部屋が五つ重なっています。上の四つには通じる道がなく、1837年に、イギリスの軍人ハワード・ヴァイスたちが、火薬と掘り棒で道を開けて入りました。この絵は、下から四つ目の「レディ・アーバスノットの間」の、北と南の壁と西の端の石を、1837年5月10日に写したものです。
+description: 壁の字は、もとは赤い顔料で書かれています。石を運んだ働き手の組の名前で、「クフは愛を呼び起こす」組のように、組の名前に王の名前が入っています。細長い輪で囲んである字が、王の名前です。クフの名前は、これらの部屋の壁に、十回以上書かれています。
+description: 字は、石を積む前に書かれました。そのため、隣の石に隠れた字や、横倒し・逆さまの字があります。ここで見つかった王の名前から、大ピラミッドがクフ王の時代のものだと確かめられました。
+photo_note: 写真ではなく、ヴァイスの本『Operations Carried on at the Pyramids of Gizeh in 1837』1巻（1840年）の石版画です（インターネット・アーカイブ）。赤い字を、黒い線で写しています
+image: eg_img_cairo_giza_gang_marks
+:::
 
 // ───── フィナーレ。5問。
 === eg_cairo_finale_battle ===
@@ -244,22 +256,29 @@ wrong: 呪いでも、たたえる言葉でもありません。赤い字は、�
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
     # speaker: eg_said_baker
+    # exhibit: eg_exhibit_cairo_giza_gang_marks
     石を運んだ者たちの、組の名前だ
 - else:
     # speaker: eg_said_baker
+    # exhibit: eg_exhibit_cairo_giza_gang_marks
     呪いでも、たたえる言葉でもない。石を運んだ組の名前だ
 }
 # speaker: eg_said_baker
+# exhibit: eg_exhibit_cairo_giza_gang_marks
 石を積む前に書く。積んでしまえば、誰にも見えない
 # speaker: heroine
 # emotion: surprised
+# exhibit: eg_exhibit_cairo_giza_gang_marks
 じゃあ、誰のために書いたの？
 # speaker: eg_said_baker
+# exhibit: eg_exhibit_cairo_giza_gang_marks
 自分たちのためだ。どの石をどの組が運んだか、分かるようにな
 # speaker: eg_rashid
+# exhibit: eg_exhibit_cairo_giza_gang_marks
 勘定のためか。……それなら、わたしにもよく分かる
 # speaker: eg_hazem
 # term: eg_term_khufu
+# exhibit: eg_exhibit_cairo_giza_gang_marks # exhibit_focus: 0.53 0.7 0.15 0.11
 王さまの名前を、自分たちの組の名前に借りて……「クフは愛を呼び起こす」組か。ぼくの「カイロ一」より、ずっと大きく出たな
 # speaker: heroine
 # emotion: teasing
@@ -498,6 +517,7 @@ wrong: 王の税や宮殿の値段ではありません。マスウーディー�
     ……大エジプト博物館で見た箱は、巻物だと思ったら王さまの下着だったよね。……こっちは、ちゃんと手紙だった
 }
 # speaker: heroine
+# exhibit: eg_exhibit_cairo_giza_gang_marks
 ピラミッドの赤い字と同じだね。縫ってしまう前に、誰にも見えない所に書いたんだ
 # speaker: narrator
 崖の下の町で、どこかの煙突から、細い煙が上っていた。

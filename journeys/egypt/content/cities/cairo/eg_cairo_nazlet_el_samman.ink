@@ -102,6 +102,7 @@ description: 白い帆の舟（上り1）の、縫いつけてあった腹の板
 路地の角の店で、鉄のシャッターが半分だけ上がっていた。中から、火のはぜる音と、麦の焼けるいい匂いがする。
 { cond("seen eg_cairo_sphinx_bakery_sign"):
     # speaker: narrator
+    # recall: eg_album_c062
     看板の端に、舟の舳先と目の印が描いてある。スフィンクスの帰りに、{heroine_name}が写真に撮ったパン屋だった。
 - else:
     # speaker: narrator
@@ -336,9 +337,11 @@ wrong: 見張る目でも、夜明けの目でもありません。ウジャト�
 # background: eg_bg_cairo_giza_pyramids
 { quiz_correct:
     # speaker: eg_said_baker
+    # local_word: eg_cairo_word_wedjat
     欠けのない目だ
 - else:
     # speaker: eg_said_baker
+    # local_word: eg_cairo_word_wedjat
     欠けのない目、だ。……一度欠けて、元に戻った目だ
 }
 # speaker: eg_rashid
@@ -367,6 +370,7 @@ wrong: 見張る目でも、夜明けの目でもありません。ウジャト�
 # speaker: eg_rashid
 もう一つある。わたしの持っているガーディナーの文法書には、この目のかけらは分数を表す、と書いてある
 # speaker: eg_rashid
+# local_word: eg_cairo_word_wedjat_pieces
 目頭が二分の一。瞳が四分の一。眉が八分の一。目尻が十六分の一。巻いた線が三十二分の一。頬の線が六十四分の一
 # speaker: eg_rashid
 穀物やパンを量る、ヘカトという升の分け方だそうだ

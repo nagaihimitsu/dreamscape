@@ -21,7 +21,10 @@ INCLUDE modules.ink
 // ミニゲーム karnak_seven（七回を数える）は、この版では使わない。フラグ eg_luxor_scarab_eight も消した（北行きの窓口のラシードの一言と、気球の一言を直した）。
 // 声とアルバムの写真の札は付けない。
 // 展示は4つ（1851〜52年のトゥナールの写真2枚、メトロポリタン美術館の金のアメン像と、神の舟の羊の頭）。
+//   2026-12-16 に4つ足した：タハルカの柱、第2塔門の前の巨像（クイズの前は「ラムセス2世と娘の巨像」、答えの後は「パネジェムの巨像」。同じ写真）、
+//   女王のオベリスク（台座の文の写真は見つからず、根もとを石の壁に囲まれたオベリスクの写真。升の話は書いていない）。
 // 囲む所（# exhibit_focus:）：柱の頭＝まん中の開いた花 0.22 0.12 0.66 0.43、左の開いた花 0.06 0.33 0.33 0.21／窓＝格子の窓 0.62 0.18 0.17 0.13、名前の輪の列 0.02 0.37 0.3 0.12、つぼみの柱の頭 0.02 0 0.33 0.25。
+//   巨像＝像の全体 0.16 0.07 0.24 0.88、娘 0.21 0.47 0.09 0.38、うしろの第2塔門 0.71 0 0.29 0.52／オベリスク＝根もとの石の壁 0 0.62 1 0.38。
 
 ::: exhibit eg_exhibit_luxor_karnak_capitals
 name: 開いた花の柱の頭
@@ -58,6 +61,41 @@ description: 神の舟の前と後ろの端（舳先と艫）に取りつける�
 description: 羊は、アメン神の聖なる動物です。羊の頭がついた舟は、アメンの舟の印でした。
 photo_note: メトロポリタン美術館が公開している写真です
 image: eg_img_luxor_karnak_ram_head
+:::
+
+::: exhibit eg_exhibit_luxor_karnak_taharqa_column
+name: タハルカの柱
+place: カルナック神殿（第1の中庭）
+description: 第1の中庭に、一本だけ立っている大きな柱です。てっぺんは、パピルスの花が開いた形をしています。高さは21メートル、太さ（直径）は3メートル近くあります。
+description: もとは、この形の大きな柱が五本ずつ二列、合わせて十本並び、低い壁でつながっていました。建てたのは、紀元前690〜664年に王だったタハルカです。今も完全な形で立っているのは、この一本だけです。
+description: 何のための建物だったのかは、よく分かっていません。
+image: eg_img_luxor_karnak_taharqa_column
+:::
+
+::: exhibit eg_exhibit_luxor_karnak_colossus
+name: ラムセス2世と娘の巨像
+place: カルナック神殿（第2塔門の前）
+description: 第2塔門の前に立つ、王の大きな立像です。腕を胸の前で交差させて、王のしるしの杖とむちを握っています。
+description: 王の足のあいだに立つ小さな像は、娘のベントアナトです。娘が小さいのは、本当の背丈ではなく、王と王女の身分のちがいを表しているからです。
+description: 右に写っている崩れかけた壁が、第2塔門です。
+image: eg_img_luxor_karnak_colossus
+:::
+
+::: exhibit eg_exhibit_luxor_karnak_pinedjem_colossus
+name: パネジェムの巨像
+place: カルナック神殿（第2塔門の前）
+description: この像には、のちの第21王朝の大神官パネジェムが、自分の名前を彫りこみました。ラムセス6世の名前も入れられています。それで今は「パネジェムの巨像」とも呼ばれます。
+description: ラムセス2世も、前の時代の王たちの像や浮き彫りを、たくさん自分の名前に彫り直した王でした。うしろの第2塔門の浮き彫りも、もとはホルエムヘブ王の物で、ラムセス1世が自分の名前に彫り直し、そのあと孫のラムセス2世が、もう一度彫り直しました。
+image: eg_img_luxor_karnak_colossus
+:::
+
+::: exhibit eg_exhibit_luxor_karnak_obelisk
+name: ハトシェプスト女王のオベリスク
+place: カルナック神殿（第4塔門と第5塔門のあいだの広間）
+description: ハトシェプスト女王が建てた二本のオベリスクのうち、今も立っている北の一本です。高さはおよそ30メートルあります。
+description: 根もとのまわりに残っている石の壁は、のちの時代に、オベリスクのまわりに積まれたものです。
+photo_note: 2025年に撮られた写真です
+image: eg_img_luxor_karnak_obelisk
 :::
 
 ::: observation luxor_karnak
@@ -124,12 +162,14 @@ description: アメン大神殿の建物は、東西にのびる一本の軸に�
 # speaker: eg_hazem
 見せない
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_karnak_taharqa_column
 門をくぐると、広い中庭に出た。まん中に太い柱が一本だけ、ぽつんと立っている。てっぺんは、開いた花の形をしていた。
 # speaker: narrator
 ハーゼムが、また名刺を一枚裏返した。
 # speaker: eg_hazem
 # term: eg_term_nubia
 # term: eg_term_taharqa
+# exhibit: eg_exhibit_luxor_karnak_taharqa_column
 もとは十本あって、これはそのうちの一本。ヌビアから来た王さま、タハルカが建てた柱だよ。残りの九本は倒れたんだ
 # speaker: heroine
 残ったのは、一本だけなんだ……
@@ -203,16 +243,20 @@ description: アメン大神殿の建物は、東西にのびる一本の軸に�
 -> observe ->
 # background: eg_bg_luxor_karnak
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_karnak_colossus
 中庭の奥に、二つ目の門があった。その前に、見上げるほど大きな王の立像が、一体だけ立っている。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_karnak_colossus # exhibit_focus: 0.16 0.07 0.24 0.88
 腕を胸の前で交差させて、王のしるしの杖とむちを握っている。その足もとに、ずっと小さな女の人の像が寄りそっていた。
 # speaker: narrator
 ハーゼムが、名刺を裏返した。
 # speaker: eg_hazem
 # term: eg_term_ramesses_ii
 # term: eg_term_bentanat
+# exhibit: eg_exhibit_luxor_karnak_colossus # exhibit_focus: 0.21 0.47 0.09 0.38
 これはラムセス2世の像。足もとにいるのは、娘のベントアナトだよ
 # speaker: heroine
+# exhibit: eg_exhibit_luxor_karnak_colossus # exhibit_focus: 0.21 0.47 0.09 0.38
 娘さん、ずいぶん小さいね
 # speaker: eg_hazem
 本当の背丈じゃないよ。王のほうが偉いから大きく彫って、娘は小さく彫るんだ
@@ -240,14 +284,17 @@ wrong: この像には、のちの大神官パネジェムの名前が彫りこ�
 { quiz_correct:
     # speaker: heroine
     # term: eg_term_pinedjem
+    # exhibit: eg_exhibit_luxor_karnak_pinedjem_colossus
     パネジェムさんでしょ。……あとの時代の人が、自分の名前を彫ったんだよね
     # speaker: eg_hazem
     # reaction: enemy,surprised
+    # exhibit: eg_exhibit_luxor_karnak_pinedjem_colossus
     知ってたの？　ぼくは、ゆうべ列車の中で知ったのに
 - else:
     # speaker: eg_hazem
     # term: eg_term_amun
     # term: eg_term_pinedjem
+    # exhibit: eg_exhibit_luxor_karnak_pinedjem_colossus
     パネジェムだよ。ずっとあとの時代の、アメンの大神官。ラムセス2世の像に、自分の名前を彫ったんだ
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
@@ -256,12 +303,15 @@ wrong: この像には、のちの大神官パネジェムの名前が彫りこ�
     勝手にね。……でも、ラムセス2世も、人のことは言えないんだ
 }
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_karnak_pinedjem_colossus # exhibit_focus: 0.71 0 0.29 0.52
 ハーゼムは、像のうしろの門を指さした。崩れかけた壁に、人と神々の浮き彫りが残っている。
 # speaker: eg_hazem
 # term: eg_term_horemheb
 # term: eg_term_ramesses1
+# exhibit: eg_exhibit_luxor_karnak_pinedjem_colossus # exhibit_focus: 0.71 0 0.29 0.52
 あの門の壁を見て。最初はホルエムヘブ王の浮き彫りだったのを、次の王のラムセス1世が、自分の名前に彫り直した
 # speaker: eg_hazem
+# exhibit: eg_exhibit_luxor_karnak_pinedjem_colossus # exhibit_focus: 0.71 0 0.29 0.52
 そのあと、孫のラムセス2世が、もう一回、自分の名前に彫り直したんだ
 # speaker: heroine
 # emotion: surprised
@@ -507,9 +557,11 @@ wrong: 金は「神々の肉」とも呼ばれ、神の体は金でできてい�
 広間を抜けて、門をいくつかくぐると、また空が広く見えるようになった。
 # speaker: narrator
 # term: eg_term_obelisk
+# exhibit: eg_exhibit_luxor_karnak_obelisk
 先のとがった石の柱が一本、空を刺すように立っていた。その根もとのまわりには、あとから積まれた石の壁が残っている。
 # speaker: eg_hazem
 # term: eg_term_hatshepsut
+# exhibit: eg_exhibit_luxor_karnak_obelisk
 ハトシェプスト女王のオベリスクだよ。高さはおよそ三十メートル。これ全部で、一つの石なんだ
 # speaker: eg_hazem
 台座に、女王の言葉が彫ってあるんだ。……ここが、ぼくのいちばん好きな所。列車の中で、三回も写した
@@ -552,10 +604,13 @@ wrong: 女王は、金銀を「麦の袋のように」、穀物を量る升（�
 # speaker: narrator
 ハーゼムの手が、また鞄の紐へのびかけて、途中で止まった。
 # speaker: heroine
+# exhibit: eg_exhibit_luxor_karnak_obelisk # exhibit_focus: 0 0.62 1 0.38
 でも、「いつまでも残るように」って書いたのに、オベリスクの根もとは石の壁で囲まれちゃったんだね
 # speaker: eg_hazem
+# exhibit: eg_exhibit_luxor_karnak_obelisk # exhibit_focus: 0 0.62 1 0.38
 あとの王がここに門を建てたとき、オベリスクを倒さずに、根もとを門の石で包んだんだ
 # speaker: eg_hazem
+# exhibit: eg_exhibit_luxor_karnak_obelisk
 そして、外から見えてる上のほうに、自分の言葉を書き足した
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -589,6 +644,7 @@ wrong: 女王は、金銀を「麦の袋のように」、穀物を量る升（�
 # term: eg_term_cartouche
 ここがすごいんだ。名前の輪の中も、削られた
 # speaker: eg_hazem
+# local_word: eg_cairo_word_amun
 でも、削った人たちも、神さまの名前の「アメン」の字だけは、怖くて削れなかったんだ
 # speaker: eg_hazem
 だから、アメンの字だけが残ってる。……と、ぼくの名刺の裏に書いてある
@@ -613,6 +669,7 @@ wrong: 削られずに残ったのは、太陽の丸（ラーを書く字）で�
 # speaker: narrator
 左の輪のてっぺんに、削られた字の跡が、うっすら残っていた。
 # speaker: narrator
+# local_word: eg_luxor_word_ra
 右の輪のいちばん上には、丸い字が一つあった。そこだけは、削った跡がない。
 # speaker: heroine
 # emotion: surprised
@@ -696,6 +753,7 @@ wrong: 削られずに残ったのは、太陽の丸（ラーを書く字）で�
 池のほとりの台の上に、大きな石のスカラベがのっていた。そのまわりを、何人もの人が同じ向きにゆっくり歩いている。
 # speaker: eg_hazem
 # term: eg_term_hieroglyph
+# local_word: eg_luxor_word_kheper
 名刺の裏も、これが最後の一枚。……スカラベだよ。ヒエログリフでは、この虫の字で「ケペル」と書くんだ
 # speaker: eg_hazem
 意味は、「なる」とか「生まれる」

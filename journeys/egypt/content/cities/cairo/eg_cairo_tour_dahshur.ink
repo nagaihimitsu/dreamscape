@@ -25,6 +25,17 @@ INCLUDE modules.ink
 //   ブラフトン大学の写真の頁（巨像の名前の輪）、メトロポリタン美術館（ネフェルのお守り 26.7.1095）。
 // 架空【仮定】：ターレクとその父、数取器、父のあくびの数、ターレクの車、支配人の見送り。
 // 文の中に時刻と金額は書かない。土地の事実を言う場面は scenes/catalog.json に出典を書く（out_leg・memphis・to_leg・back_car・back_hotel）。ほかは # sources: none。
+// 展示：シャバカ石（大英博物館。メンフィスの場面で、ターレクが「そう書いてある石」と言う所から）。ネフェルのお守りの展示の定めは eg_cairo_dahshur.ink にある。
+
+::: exhibit eg_exhibit_cairo_memphis_shabaka_stone
+name: シャバカ石
+place: ロンドンの大英博物館（もとはメンフィスの、プタハの大神殿）
+description: 紀元前8世紀の終わりごろ、シャバカ王が、メンフィスのプタハの大神殿に立てた石の板です。幅は約137センチ。表面には、上下エジプトが一つになった話と、プタハがすべての物を作った話が刻まれています。
+description: はじめの所で、王は、神殿で虫に食われた古い巻物を見つけて、残っていた所を写した、と述べています。ただ、今の学者の多くは、この文はシャバカの時代に書かれたものだと考えています。
+description: まん中の四角い穴と、そこから広がる溝は、のちにこの石が石臼として使われたときの跡です。そのとき、字の多くがすり減ってしまいました。1805年に、スペンサー伯爵が大英博物館に寄贈しました。
+photo_note: Gary Todd さんが2017年に大英博物館で撮った写真です（Flickr、CC0）
+image: eg_img_cairo_memphis_shabaka_stone
+:::
 
 // 【ツアー】out の前（-2）：宿の前の白い車と、数取器
 === eg_cairo_tour_dahshur_morning ===
@@ -325,6 +336,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 プタハは職人の神さまです。石を彫る人や、金属を打つ人、家を建てる人の神さま
 # speaker: eg_tarek
+# local_word: eg_cairo_word_aigyptos
 その神殿の名前が、ギリシアの言葉で「アイギュプトス」と書かれました
 # speaker: eg_tarek
 それが、エジプトという国の名前になったと考えられています
@@ -340,15 +352,20 @@ INCLUDE modules.ink
 # speaker: heroine
 考えて、言っただけで？
 # speaker: eg_tarek
+# exhibit: eg_exhibit_cairo_memphis_shabaka_stone
 そう書いてある石が、残っているんです
 # speaker: eg_tarek
+# exhibit: eg_exhibit_cairo_memphis_shabaka_stone
 その石には、「虫に食われた古い巻物を見つけて、写しました」とも書いてあります
 # speaker: eg_tarek
+# exhibit: eg_exhibit_cairo_memphis_shabaka_stone
 でも、今の学者の多くは、古く見せるために、あとの時代に書いた文だろう、と言っています
 # speaker: heroine
 # reaction: heroine,happy,music
+# exhibit: eg_exhibit_cairo_memphis_shabaka_stone
 ふふっ。虫食いの巻物ってことにして、箔をつけたんだ
 # speaker: eg_tarek
+# exhibit: eg_exhibit_cairo_memphis_shabaka_stone
 語り手なら、みんな少しはやることです
 # speaker: narrator
 ターレクは携帯電話を出して、写真を一枚こちらに見せた。

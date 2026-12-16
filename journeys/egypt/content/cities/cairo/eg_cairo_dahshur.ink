@@ -69,6 +69,16 @@ photo_note: メトロポリタン美術館が公開している写真です（26
 image: eg_img_cairo_dahshur_nefer_amulet
 :::
 
+::: exhibit eg_exhibit_cairo_dahshur_corbel_ceiling
+name: 屈折ピラミッドの中の、持ち送りの天井
+place: ダハシュール（屈折ピラミッドの中の部屋）
+description: 北の入口から長い下りの通路を降りた先の部屋は、天井がとても高く、「持ち送り」という積み方で閉じてあります。壁の石を、上へいくほど一段ずつ内側へずらして積み、いちばん上で天井を閉じる積み方です。
+description: 最初の部屋の高さは12.6メートル。その奥の、王を葬るための部屋の天井は、高さが17.2メートルあります。写真は、部屋の中から天井を見上げたところで、石の段が上へいくほど内側へせり出して、四角い枠がだんだん小さくなっていくのが見えます。
+description: ギザの大ピラミッドの大回廊の壁も、石を一段ごとに6〜10センチずつ内側へずらして積んでいます。
+photo_note: Djehouty さんが2019年に撮った写真です（Wikimedia Commons、CC BY-SA 4.0）
+image: eg_img_cairo_dahshur_corbel_ceiling
+:::
+
 // 【観光案内】頭の札のない普通の knot。場面が最初に呼ぶ。
 // クイズの答え（二つ目の入口・梁の木・漕ぎ手の返事）は言わない。
 === eg_cairo_dahshur_guide ===
@@ -193,13 +203,17 @@ wrong: 二つ目の入口は、西の面の、地面から33メートルほど�
 # speaker: narrator
 空気がだんだんひんやりしてきた。最後の段を降りると、急に頭の上が高く開けた。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_dahshur_corbel_ceiling
 石の壁は、上へいくほど一段ずつ内側へせり出している。見上げても暗くて、天井がどこまで高いのか分からない。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
+# exhibit: eg_exhibit_cairo_dahshur_corbel_ceiling
 天井が……階段を逆さにしたみたい
 # speaker: eg_tarek
+# exhibit: eg_exhibit_cairo_dahshur_corbel_ceiling
 石を少しずつ内側へずらして積んで、天井を閉じています
 # speaker: eg_tarek
+# exhibit: eg_exhibit_cairo_dahshur_corbel_ceiling
 ギザのいちばん大きなピラミッドの中にある、大回廊と同じ作り方です
 # speaker: narrator
 奥の部屋には、黒っぽい木の梁が、壁から壁へ何本も渡してあった。石ばかりの部屋の中で、そこだけが木の色をしている。
@@ -390,6 +404,7 @@ wrong: 漕ぎ手は、二つ欲しいとも、王に漕げとも言いません�
 # term: eg_term_memphis
 あっ、真ん中の字！　メンフィスで見た、心臓とのどの字だ……
 # speaker: eg_tarek
+# local_word: eg_cairo_word_snefru
 ネフェルです。ス・ネフェル・ウ。スネフェル王の名前です
 # speaker: eg_tarek
 意味は、「わたしを完全にしてくれた」。……その名前のとおり、完全なピラミッドができるまで、三つも造った王です

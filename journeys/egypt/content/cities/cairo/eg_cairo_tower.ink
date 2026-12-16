@@ -6,6 +6,19 @@ title: 縦の棒一本
 description: カイロタワーの展望台で、昔翻訳者だったムニールさんに、塔の古いあだ名を教わった夜。アラビア語で「寄進」と「立っている」の違いは、アリフという縦の棒一本だけだった。
 :::
 
+// 旅の展示室の展示（2026-12-16）。写真は journey.data.json の assets、解説の出典は cairo.data.json の gallery/exhibits.json。
+// ムニールが話す、塔の古いあだ名と、建てたお金の言い伝えは、展示には書かない。
+
+::: exhibit eg_exhibit_cairo_tower_lattice
+name: カイロタワー
+place: カイロタワー（ゲジーラ島）
+description: ナイル川の中州、ゲジーラ島に立つ、高さ187メートルのコンクリートの塔です。エジプトの建築家ナウーム・シェビーブが設計し、1956年から1961年にかけて建てられました。
+description: 外の壁は、すきまの開いた格子でできています。この格子は、古代エジプトの印だったハスの花を思わせるように考えられたものです。
+description: 1998年までの37年のあいだ、エジプトでいちばん高い建物でした。
+photo_note: Mark Muehlhaeusler さんが2013年に撮った写真です（Flickr、CC BY 2.0）。昼に、塔の下から見上げています
+image: eg_img_cairo_tower_below
+:::
+
 // カイロタワーのデート（2026-12-14 に一から書き直した。前の稿の「回る食堂で知らない人の向かいに座る」「小銭の塔」はやめた）。夜だけ。
 // 芯：塔の古いあだ名。アメリカの情報機関の男ルーズベルト（大統領の孫）がナセルに渡した金で建った、という言い伝えから、街の人は「ワクフ・ルーズベルト（ルーズベルトの寄進）」と呼んだ。
 //   それを、ワシントンのエジプト大使館の誰かが「ワーキフ・ルーズベルト（ルーズベルトの、立っている……）」と取り違えた（Wikipedia が Cairo Times の記事から伝える。側近が初めからそう呼んだ、という別の伝えもある）。
@@ -28,10 +41,12 @@ description: カイロタワーの展望台で、昔翻訳者だったムニー�
 # speaker: narrator
 ナイル川の中州から、細い塔が一本、夜空へ伸びていた。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_tower_lattice
 塔の外の壁は、網の目のような格子でできている。下から見上げると、細長い、閉じたつぼみのような形だった。
 # speaker: heroine
 # emotion: smile
 # term: eg_term_lotus
+# exhibit: eg_exhibit_cairo_tower_lattice
 この形、ハスのつぼみなんだって。……咲く前のところで、ずっと止まってるの
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
@@ -50,6 +65,7 @@ description: カイロタワーの展望台で、昔翻訳者だったムニー�
 # reaction: heroine,surprised_big,sparkle
 わ……。街の灯りが、足もとまで広がってる。川のところだけ、黒い帯が一本通ってるみたい
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_tower_lattice
 {heroine_name}は、手すりの案内板に描かれたハスのつぼみの絵と、頭の上の格子を見比べた。
 # speaker: narrator
 少し先の手すりのそばで、分厚い眼鏡をかけた老紳士が、魔法瓶のふたにお茶をついでいた。

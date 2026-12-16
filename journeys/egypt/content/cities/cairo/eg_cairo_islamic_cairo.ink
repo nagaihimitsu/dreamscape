@@ -110,6 +110,43 @@ title: 屋上の縁
 description: モスクは城塞のすぐ下にある。争いが起きるたびに、反乱を起こした者たちがモスクの屋上に上がり、城塞に向かって撃ちかけた。1391年には、入口の階段が壊され、扉がふさがれた。
 :::
 
+// ───── 旅の展示室の展示（2026-12-16）。写真は journey.data.json の assets、解説の出典は cairo.data.json の gallery/exhibits.json。
+// 門の二つの展示は、クイズの答え（門は城塞のほうを向く・線は親方の下絵）を言わない。
+// 囲む所（# exhibit_focus:）：二つの飾り 0.2 0.76 0.66 0.18、左の飾り 0.23 0.79 0.11 0.13、右の飾り 0.72 0.79 0.11 0.13。
+// 頭が二つある塔 0.61 0.08 0.08 0.5。
+// 写真（ベシャール、1875〜90年ごろ）は扉の右のくぼみで、線だけの飾りは左、彫り上がった飾りは右に写っている（メトロポリタン美術館のハマーシュミットの写真で、扉の右のくぼみだと確かめた）。
+// 台詞とクイズは、もとは左のくぼみ（英語版Wikipediaの「左のくぼみでは左を彫り、右は彫らなかった」）の話で左右を書いていた。写真を見せるため、2026-12-16に、写真と同じ扉の右のくぼみの話にし、左右を写真に合わせた。
+
+::: exhibit eg_exhibit_cairo_islamic_portal
+name: スルタン・ハサン・モスクの門
+place: スルタン・ハサン・モスク
+description: スルタン・ハサン・モスクの入口の門です。高さは38メートルあり、モスクの門としては並外れて大きなものです。モスクは、1356年から1363年にかけて建てられました。
+description: 門は、建物の壁の線から17度ほど外へ向けて、斜めに突き出すように造られています。
+description: 門の形や飾りの並べ方は、アナトリア（今のトルコ）の学校の門、とくに1271年に建ったシヴァスの「青い学校」の門にならったものだと考えられています。
+description: 入口には、もとは青銅で覆った扉がありました。のちにスルタン・ムアイヤドが、それを安い値で無理に買い取り、自分のモスクに付けてしまいました。
+photo_note: Sailko さんが2015年に撮った写真です（Wikimedia Commons、CC BY 3.0）。左に続くのが建物の壁で、門はそこから斜めに突き出しています
+image: eg_img_cairo_islamic_portal
+:::
+
+::: exhibit eg_exhibit_cairo_islamic_portal_medallions
+name: 門のくぼみの、二つの飾り
+place: スルタン・ハサン・モスク（入口の門）
+description: 門の奥の扉の両脇には、石のベンチの後ろに、大理石のくぼみが一つずつあります。くぼみの中は、コーランの写本の飾りを思わせる幾何学模様で埋められ、上は浅い鍾乳石のような飾りで終わっています。
+description: くぼみの足もとの左右には、しずくの形をした唐草模様の飾りが一つずつあります。見比べると、片方は彫り上がっていて、もう片方は、模様の線が石に細く引いてあるだけです。
+photo_note: 1875〜90年ごろに、アンリ・ベシャールが撮った写真です（アムステルダム国立美術館）。扉の右のくぼみで、足もとの左右に二つの飾りが見えます
+image: eg_img_cairo_islamic_portal_medallions
+:::
+
+::: exhibit eg_exhibit_cairo_islamic_azhar_minaret
+name: 頭が二つある塔
+place: アズハル・モスク
+description: アズハル・モスクの正面には、建てられた時代の違うミナレットが並んでいます。てっぺんが二つに分かれた塔は、1509年に、スルタン・ガウリーが建てたものです。
+description: 塔の上の段は二本に分かれ、それぞれのてっぺんに、玉ねぎのような形のふくらみを二つ重ねた飾りが載っています。塔の中ほどの段は、青い焼き物のタイルで飾られています。
+description: アズハル・モスクそのものは970年に建て始められ、972年に最初の金曜の礼拝が行われました。
+photo_note: Jorge Láscar さんが2012年に撮った写真です（Flickr、CC BY 2.0）。モスクの正面の通りから見ています。右寄りの、頭が二つある塔が、ガウリーの塔です
+image: eg_img_cairo_islamic_azhar_minarets
+:::
+
 // 観光案内（スルタン・ハサン・モスクの中）。門の向きと、門の描きかけの飾りは本筋のクイズで問うので、ここでは言わない。
 // 中では彼女が自分から少し距離をあける（# stand: apart）。
 === eg_cairo_islamic_cairo_guide ===
@@ -218,8 +255,10 @@ description: モスクは城塞のすぐ下にある。争いが起きるたび�
 # speaker: narrator
 言われたとおり、三人で石段を下りて、少し離れたところから門を見た。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_islamic_portal
 門の正面は、両側の壁と一直線に並んでいなかった。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_islamic_portal
 壁の線から少しはみ出して、斜めにぐいと顔を突き出している。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
@@ -265,21 +304,25 @@ wrong: 祈る方角や、船着き場のほうではありません。門は壁�
 # speaker: eg_amal_grandmother
 もう聞こえたよ。いい言い方だね。父さんより、うまいよ
 # speaker: narrator
-門の下へ戻ると、左の壁に深いくぼみがあった。
+# exhibit: eg_exhibit_cairo_islamic_portal_medallions
+門の下へ戻ると、扉の右の壁に深いくぼみがあった。
 # speaker: narrator
 # term: eg_term_arabesque
+# exhibit: eg_exhibit_cairo_islamic_portal_medallions # exhibit_focus: 0.2 0.76 0.66 0.18
 その下の石の面に、丸い唐草模様の飾りが二つ並んでいる。
 # speaker: narrator
 {heroine_name}が、左右の飾りを見比べて、首をかしげた。
 # speaker: heroine
 # reaction: heroine,surprised,question
-……ねえ、これ見て。左の飾りはちゃんと彫ってあるのに、右のは線が引いてあるだけ
+# exhibit: eg_exhibit_cairo_islamic_portal_medallions # exhibit_focus: 0.2 0.76 0.66 0.18
+……ねえ、これ見て。右の飾りはちゃんと彫ってあるのに、左のは線が引いてあるだけ
 # speaker: eg_amal
 え？
 # speaker: narrator
 アマルが顔を近づけた。
 # speaker: narrator
-右の丸い飾りは、模様の線が石の表面に細く引いてあるだけで、彫られてはいなかった。
+# exhibit: eg_exhibit_cairo_islamic_portal_medallions # exhibit_focus: 0.23 0.79 0.11 0.13
+左の丸い飾りは、模様の線が石の表面に細く引いてあるだけで、彫られてはいなかった。
 # speaker: eg_amal_grandmother
 何だい。何を見つけたんだい
 # speaker: eg_amal
@@ -287,13 +330,13 @@ wrong: 祈る方角や、船着き場のほうではありません。門は壁�
 
 ::: quiz eg_cairo_islamic_unfinished_portal
 difficulty: medium
-question: 門のくぼみには、丸い唐草模様の飾りが二つ並んでいます。左の飾りは彫り上がっているのに、右の飾りは、石の表面に細い線が引いてあるだけです。この線は、何だと考えられているでしょう？
+question: 門のくぼみには、丸い唐草模様の飾りが二つ並んでいます。右の飾りは彫り上がっているのに、左の飾りは、石の表面に細い線が引いてあるだけです。この線は、何だと考えられているでしょう？
 answer: 親方が石に描いた下絵の線。弟子が後から彫り出すはずだった。
 answer: のちの時代に、誰かが彫りの形をまねて描いた落書き。
 answer: 雨と風で、彫りがすり減って消えかけた跡。
 correct: 1
 hint: 大きな工事では、模様を描く人と、石を彫る人は、別の人だった。
-right: 門の飾りは、仕上がらないまま残りました。まず親方が石に模様の線を描き、後で弟子がそれを彫り出します。右の飾りは、その二つ目の作業が行われないまま残ったものだと考えられています。石彫りの手順が目で見られる、珍しい例です。描きかけの模様の中には、同じ時代の工芸品には見られても、マムルーク朝の建物ではほかに例のない、中国風の花の模様もあります。
+right: 門の飾りは、仕上がらないまま残りました。まず親方が石に模様の線を描き、後で弟子がそれを彫り出します。左の飾りは、その二つ目の作業が行われないまま残ったものだと考えられています。石彫りの手順が目で見られる、珍しい例です。描きかけの模様の中には、同じ時代の工芸品には見られても、マムルーク朝の建物ではほかに例のない、中国風の花の模様もあります。
 wrong: 落書きや、すり減った跡ではありません。親方が石に描いた下絵の線で、後で弟子が彫り出すはずだったと考えられています。門の飾りは仕上がらないまま残り、石彫りの手順を今に伝えています。
 :::
 
@@ -317,6 +360,7 @@ wrong: 落書きや、すり減った跡ではありません。親方が石に�
 # emotion: smile
 ずっと「明日」のまま……。そう聞くと、なんだか楽しくなるね
 # speaker: heroine
+# exhibit: eg_exhibit_cairo_islamic_portal_medallions # exhibit_focus: 0.2 0.76 0.66 0.18
 彫られなかったから、親方が描いた線が、そのまま見られるんだ。親方の手書きの字みたいなものかな
 # speaker: eg_amal
 親方の手書き……。それも、祖母に伝えていいですか
@@ -401,11 +445,14 @@ wrong: 落書きや、すり減った跡ではありません。親方が石に�
 ……すみません。アズハルまでは、歩いて二十分ちょっとです。よろしければ、ご一緒に
 # speaker: narrator
 # term: eg_term_minaret
+# exhibit: eg_exhibit_cairo_islamic_azhar_minaret
 旧市街の細い道を抜けると、アズハル・モスクの正面に出た。門の上に、形の違うミナレットが何本か突き出している。
 # speaker: narrator
+# exhibit: eg_exhibit_cairo_islamic_azhar_minaret # exhibit_focus: 0.61 0.08 0.08 0.5
 いちばん目立つ一本は、てっぺんが二つに分かれて、玉ねぎのような頭が二つ並んでいた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
+# exhibit: eg_exhibit_cairo_islamic_azhar_minaret # exhibit_focus: 0.61 0.08 0.08 0.5
 あの塔、頭が二つある
 # speaker: eg_amal
 # term: eg_term_ghuri

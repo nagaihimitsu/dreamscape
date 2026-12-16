@@ -223,6 +223,8 @@ INCLUDE modules.ink
 # speaker: narrator
 ハーゼムは彼女の手から切符を一枚借りると、その裏にボールペンで小さな舟を二つ描いた。帆のある舟と、帆のない舟だ。
 # speaker: eg_hazem
+# local_word: eg_cairo_word_khenti
+# local_word: eg_cairo_word_khedi
 帆を張った舟の字は「川を上る」で、南へ行くって意味。帆のない舟の字は「川を下る」で、北へ行くって意味
 # speaker: eg_hazem
 ナイルは南から北へ流れて、風はたいてい北から吹く。だから、南へは帆を張って風で、北へは流れに乗って行く
@@ -547,6 +549,7 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 王さまの足もとで？
 # speaker: eg_mustafa
 # term: eg_term_sleeper
+# exhibit: eg_exhibit_cairo_gem_ramesses_colossus
 ええ。広場には、大きな石の王が立っていたのです。南へ行く寝台列車も、毎晩あの駅から出ておりました
 # speaker: eg_mustafa
 発車する前の列車の窓に、夕刊を投げこむのが、わたくしの商売でして
@@ -557,11 +560,14 @@ description: 1958年、ユーセフ・シャヒーン監督のエジプト映画
 { cond("done eg_cairo_main_gem_battle"):
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
+    # exhibit: eg_exhibit_cairo_gem_ramesses_colossus
     その王さまなら、わたし、会いました。大エジプト博物館の入口の大広間で
     # speaker: eg_mustafa
+    # exhibit: eg_exhibit_cairo_gem_ramesses_colossus
     ……向こうで、ちゃんと立っていましたか
     # speaker: heroine
     # emotion: smile
+    # exhibit: eg_exhibit_cairo_gem_ramesses_colossus
     はい。見上げると首が痛くなるくらい、まっすぐに立ってました
     # speaker: eg_mustafa
     そうですか。……まっすぐに、ね

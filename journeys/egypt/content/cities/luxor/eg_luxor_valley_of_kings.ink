@@ -11,7 +11,12 @@ INCLUDE modules.ink
 //   外：職人の出勤簿（サソリ）。KV9 を掘った職人の小屋が、ツタンカーメンの墓の入口を三千年隠していた。
 // 噛み合いの選択は1回：KV9 の玄室で、彼女がこちらの手のひらに指で字を書く。何と書いたかは、終わりに関係の段階で少しだけ明かす。
 // 展示は2つ（ベルツォーニの図版。1820年）。門の書の世界の人々／ハトホルとセティ1世。
+//   2026-12-16 に6つ足した：KV9 の天井の二人のヌト（クイズの前は「二人のヌト」、答えの後は「太陽を飲み、太陽を産む女神」。同じ写真）、
+//   KV17 の入口の通路の太陽の円盤（ラーの連祷）、KV17 の玄室の星座の天井、職人の出勤簿（バーチの1868年の図版。表の面と、答えの後の「赤い字」の裏の面）。
+//   さらに3つ：KV9 の入口の上の円盤（レプシウスの図版 III 223 a）、旅人の落書きの写し（レプシウスの図版 VI 76。クイズの前は字を訳さない）と、答えの後のダドゥキオス（同じ図版の53番）。
 // 囲む所（# exhibit_focus:）：人々＝ヌビアの人たち 0.01 0.24 0.55 0.72、リビアの人たち 0.56 0.27 0.43 0.72、上の字の帯 0 0 1 0.3／ハトホル＝冠 0.12 0.03 0.36 0.23、首飾り 0.3 0.3 0.22 0.13、つないだ手 0.38 0.56 0.14 0.13。
+//   ヌト＝体の中の赤い丸の列 0.33 0.38 0.67 0.18、左の端の二人の顔 0.12 0.05 0.17 0.68、上のヌトの口の前の太陽 0.22 0.13 0.08 0.1／円盤＝円盤の中 0.28 0.16 0.48 0.68／
+//   KV9 の入口＝円盤 0.34 0.04 0.32 0.92／落書き＝53番（ダドゥキオス）0.435 0.585 0.07 0.09。
 
 ::: exhibit eg_exhibit_luxor_kv17_peoples
 name: 門の書の、世界の人々
@@ -31,6 +36,89 @@ description: ベルツォーニはこの絵に「イシスが英雄を迎える�
 description: この墓の、玄室へ下りる通路には、ハトホルが王にメナトを差し出す場面がいくつもありました。その壁の多くは、1828〜29年に、シャンポリオン（ヒエログリフの読み方を見つけた人）と、仲間のロッセリーニが切り取りました。今は、パリとフィレンツェの博物館にあります。
 photo_note: ベルツォーニが1820年に出した図版です（壁の絵を写した、色刷りの版画）
 image: eg_img_luxor_kv17_hathor
+:::
+
+::: exhibit eg_exhibit_luxor_kv9_nut_ceiling
+name: 玄室の天井の、二人のヌト
+place: 王家の谷（ラムセス6世の墓、玄室）
+description: ラムセス6世の墓の、玄室の丸い天井です。空の女神ヌトが二人並んで、細長く体を伸ばし、天井いっぱいに横たわっています。写真の左の端に、二人の顔が見えます。
+description: 二人のヌトが囲んでいるのは、太陽の昼と夜の旅を描いた「昼の書」と「夜の書」です。舟に乗った神々や、星や、行列が、何段にも並んでいます。
+photo_note: 1992年に撮られた写真です
+image: eg_img_luxor_kv9_nut_ceiling
+:::
+
+::: exhibit eg_exhibit_luxor_kv9_nut_sun
+name: 太陽を飲み、太陽を産む女神
+place: 王家の谷（ラムセス6世の墓、玄室）
+description: 空の女神ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を通らせて、朝に産むと考えられていました。日の入りはヌトに飲み込まれること、日の出はヌトから生まれることです。
+description: この天井でも、ヌトの体に沿って、太陽の丸が点々と並んでいます。上のヌトの口の前にも、太陽の丸があります。
+description: 王も、太陽と同じように、夜明けに生まれ変わることを願いました。
+photo_note: 1992年に撮られた写真です
+image: eg_img_luxor_kv9_nut_ceiling
+:::
+
+::: exhibit eg_exhibit_luxor_kv17_litany_disc
+name: 円盤の中の、太陽の二つの姿
+place: 王家の谷（セティ1世の墓、入口の通路）
+description: セティ1世の墓の、入口の通路の壁に彫られた、大きな太陽の円盤です。円盤の中には、フンコロガシと、羊の頭をした神がいます。どちらも太陽の神ラーの姿で、フンコロガシは朝の太陽、羊の頭の神は夜の太陽を表します。
+description: 太陽の神をたくさんの名前で呼んでたたえる「ラーの連祷」の、初めの場面です。ラーの連祷の絵が王の墓に描かれたのは、この墓が初めてです。続く階段の通路には、太陽の神の75の姿が並んでいます。
+description: 石の表面には、のちの旅行者たちが刻んだ名前が、いくつも残っています。左には「1836」という年も読めます。
+image: eg_img_luxor_kv17_litany_disc
+:::
+
+::: exhibit eg_exhibit_luxor_kv17_star_ceiling
+name: 星座の天井
+place: 王家の谷（セティ1世の墓、玄室）
+description: セティ1世の墓の、玄室の丸い天井の一部です。黒に近い青の地に、夜空の星座が、動物や人の姿で描かれています。
+description: 右の大きな姿は、背中にワニを乗せて立つカバです。まん中の上には牛がいて、その左下には、ライオンとワニが並んでいます。
+image: eg_img_luxor_kv17_star_ceiling
+:::
+
+::: exhibit eg_exhibit_luxor_valley_attendance
+name: 職人たちの出勤簿
+place: 大英博物館（ロンドン）
+description: 王の墓を掘った職人たちの、出勤簿です。石灰岩のかけらの両面に、黒と赤のインクで、神官文字（ヒエログリフをくずして速く書く字）が書かれています。大きさは、38.5センチ×33センチです。
+description: ラムセス2世の治世の39〜40年目、紀元前1250年ごろの物です。40人の職人の名前が並び、名前のあとに日付が書き込まれています。
+description: 大英博物館が1823年に買い入れました。王の墓を掘った職人たちの村、デイル・エル＝メディーナから出たと考えられています。
+photo_note: 1868年に大英博物館が出した本の図版です（石に書かれた字を、色もそのまま写した版画）
+image: eg_img_luxor_valley_attendance_1
+:::
+
+::: exhibit eg_exhibit_luxor_valley_attendance_reasons
+name: 出勤簿の、赤い字
+place: 大英博物館（ロンドン）
+description: 出勤簿の黒い字は、職人の名前と、来なかった日の日付です。その日付の上に、休んだわけが、赤い字で書き添えてあります。
+description: いちばん多いのは、ただ「病気」と書いた休みです。「目の病気」が2人。「サソリにひどく刺された」が1人で、セバという職人です。妻や娘の月のものを理由にした休みは、10人の記録に出てきます。葬式や祭りで休んだ日もあります。
+description: 40人のうち、休みの記録がないのは、2人だけです。
+photo_note: 1868年に大英博物館が出した本の図版です（石に書かれた字を、色もそのまま写した版画）。かけらの、もう片方の面です
+image: eg_img_luxor_valley_attendance_2
+:::
+
+::: exhibit eg_exhibit_luxor_kv9_entrance
+name: 入口の上の、太陽の円盤
+place: 王家の谷（ラムセス6世の墓、入口）
+description: ラムセス6世の墓の、入口の上の壁です。大きな円盤の中に、フンコロガシと、羊の頭をした神がいます。どちらも、太陽の神ラーの姿です。
+description: 円盤の左では女神イシスが、右では女神ネフティスが、ひざまずいて両手を上げ、太陽をたたえています。二人の女神は、頭の上の印で見分けられます。円盤のすぐ両側の縦の枠には、王の名前が書かれています。
+photo_note: 1840年代にエジプトを調べたプロイセンの調査隊の本（レプシウス『エジプトとエチオピアの記念物』）の図版です
+image: eg_img_luxor_kv9_entrance_lintel
+:::
+
+::: exhibit eg_exhibit_luxor_kv9_graffiti
+name: 旅人の落書きの写し
+place: 王家の谷（ラムセス6世の墓）
+description: 1840年代にエジプトを調べたプロイセンの調査隊が、壁に書かれたギリシャ語の落書きを、字の形のまま写し取った図です。
+description: この図には、ほかの墓や、メムノンの巨像に書かれた落書きも並んでいます。番号の38番から58番までが、ラムセス6世の墓の落書きです。
+photo_note: プロイセンの調査隊の本（レプシウス『エジプトとエチオピアの記念物』）の図版です
+image: eg_img_luxor_kv9_graffiti_lepsius
+:::
+
+::: exhibit eg_exhibit_luxor_kv9_dadouchios
+name: 医者ダドゥキオスの落書き
+place: 王家の谷（ラムセス6世の墓）
+description: 53番の写しには、ダドゥキオスの名前と、「学者」「医者」、そして「来て、見とれた」という言葉が読めます。この写しには、その先の言葉は写されていません。
+description: ダドゥキオスという名前は、「松明を持つ人」という意味の言葉とかけてあります。そのころの旅人は、松明の明かりで、暗い通路の壁を見ました。
+photo_note: プロイセンの調査隊の本（レプシウス『エジプトとエチオピアの記念物』）の図版です
+image: eg_img_luxor_kv9_graffiti_lepsius
 :::
 
 // ───── 本筋の前の寄り道。
@@ -258,8 +346,10 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 ラムセス6世の墓の入口は、谷の道に向かって大きく開いていた。隠そうという気が、少しもない入口だった。
 # speaker: narrator
 # term: eg_term_scarab
+# exhibit: eg_exhibit_luxor_kv9_entrance # exhibit_focus: 0.34 0.04 0.32 0.92
 入口の上には、大きな太陽の円盤があった。円盤の中には、フンコロガシと、羊の頭をした太陽神がいる。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_kv9_entrance
 円盤の両側では、二人の女神がひざまずいていた。
 # speaker: narrator
 入口から少し離れた日よけの下に、ハサンがいた。こちらを見て、小さくうなずいた。
@@ -301,6 +391,7 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 # speaker: narrator
 {heroine_name}は声を出さずに、口の動きだけで「うそ」と言った。
 # speaker: narrator
+# term: eg_term_book_of_gates
 片側の壁には、門の前で蛇がとぐろを巻いている絵が、何度も出てくる。
 # speaker: narrator
 ハサンはその一つを鉛筆で指してから、記録簿に書いた。
@@ -317,6 +408,7 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 # speaker: narrator
 ハサンは、口の端を少しだけ上げた。それから鉛筆で、壁のずっと上のほうを指した。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_kv9_graffiti
 絵の上に、黒いインクで細い字がいくつも走り書きしてあった。墓に描かれた字とは、形がまるでちがう。
 # speaker: narrator
 # letter: note
@@ -364,6 +456,7 @@ wrong: 本当に書かれているのは「ヒエログリフが読めない！�
 # speaker: narrator
 彼女は口を押さえて、声を出さずに肩をふるわせた。ヒエログリフが読めないのは、彼女も二千年前の旅人と同じだった。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_kv9_dadouchios # exhibit_focus: 0.435 0.585 0.07 0.09
 ハサンは、少し奥の壁にある、もう一つの落書きを指した。それから、ゆっくりと長めに書いた。
 # speaker: narrator
 # letter: note
@@ -375,6 +468,7 @@ wrong: 本当に書かれているのは「ヒエログリフが読めない！�
 # letter: note
 俺がいちばん好きな落書きだ。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_kv9_dadouchios # exhibit_focus: 0.435 0.585 0.07 0.09
 彼女は、その一行をしばらく見上げていた。
 # speaker: narrator
 二千年前、その医者は松明を持って、ここで黙って立っていたのだ。たぶん、今三人が立っているのと同じ場所で。
@@ -405,17 +499,22 @@ wrong: 本当に書かれているのは「ヒエログリフが読めない！�
 # quiet: line
 天井は丸く、高かった。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_kv9_nut_ceiling
 見上げると、天井いっぱいに、さっきと同じ女神が二人並んで、弓なりに体を伸ばしていた。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_kv9_nut_ceiling
 手の先と足の先が、天井の両端に届いている。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_kv9_nut_ceiling # exhibit_focus: 0.33 0.38 0.67 0.18
 二人の体の中を、小さな赤い丸が、点々と並んで進んでいく。
 # speaker: narrator
 # letter: note
 # term: eg_term_nut
+# exhibit: eg_exhibit_luxor_kv9_nut_ceiling # exhibit_focus: 0.12 0.05 0.17 0.68
 空の女神、ヌト。
 # speaker: narrator
 # letter: note
+# exhibit: eg_exhibit_luxor_kv9_nut_ceiling # exhibit_focus: 0.22 0.13 0.08 0.1
 女神の口のところと、足のところを見ろ。
 
 ::: quiz eg_luxor_valley_of_kings_nut_ceiling
@@ -433,15 +532,19 @@ wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を�
 # background: eg_bg_luxor_valley_of_kings
 { quiz_correct:
     # speaker: narrator
+    # exhibit: eg_exhibit_luxor_kv9_nut_sun
     ハサンは、また記録簿に小さな丸を描いた。
 - else:
     # speaker: narrator
+    # exhibit: eg_exhibit_luxor_kv9_nut_sun # exhibit_focus: 0.22 0.13 0.08 0.1
     ハサンは鉛筆で、女神の口から体の中の赤い丸をたどって、足の先までなぞってみせた。
 }
 # speaker: narrator
 # letter: note
+# exhibit: eg_exhibit_luxor_kv9_nut_sun
 夕方に太陽を飲んで、朝に産む。毎日だ。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_kv9_nut_sun # exhibit_focus: 0.22 0.13 0.08 0.1
 彼女は天井の女神を、口のあたりから足の先まで、ゆっくり目でたどった。
 # speaker: narrator
 それから、両手を口の前で開いて、ぱくっと閉じてみせた。夕日を飲みこむまねだ。しかも、真顔で。
@@ -560,9 +663,11 @@ wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を�
 # speaker: narrator
 壁の絵は、色を塗った浮き彫りだった。王の顔の線も、神々の指の一本一本も、石から浮き上がって見える。
 # speaker: narrator
+# exhibit: eg_exhibit_luxor_kv17_litany_disc
 階段の天井には、名前が添えられた神々の姿が、ずらりと並んでいた。
 # speaker: narrator
 # letter: note
+# exhibit: eg_exhibit_luxor_kv17_litany_disc # exhibit_focus: 0.28 0.16 0.48 0.68
 どれも太陽の神だ。太陽の別の名前が、七十いくつ書いてある。
 # speaker: narrator
 彼女は指を折って数えはじめ、十を過ぎたところで、あきらめた。
@@ -706,6 +811,7 @@ wrong: 描かれているのは、神ホルスに導かれてあの世へ向か�
 # speaker: narrator
 # term: eg_term_hippo
 # term: eg_term_crocodile
+# exhibit: eg_exhibit_luxor_kv17_star_ceiling
 丸い天井は、黒に近い青だった。そこに、星座の動物たちが描かれている。カバ、ワニ、ハヤブサの頭の人、牛。
 # speaker: narrator
 # term: eg_term_falcon
@@ -719,6 +825,7 @@ wrong: 描かれているのは、神ホルスに導かれてあの世へ向か�
 王の石棺があった所だ。白いアラバスターの石棺で、光を当てると透けた。
 # speaker: narrator
 # letter: note
+# local_word: eg_luxor_word_belzoni
 今はロンドンにある。ベルツォーニが運び出して、縁に自分の名前を彫った。そのNの字が、裏返しだ。
 # speaker: narrator
 彼女は思わず吹き出しかけて、両手で口を押さえた。ハサンは、記録簿の「静かに」のページを、そっと開いてみせた。
@@ -734,6 +841,7 @@ wrong: 描かれているのは、神ホルスに導かれてあの世へ向か�
     # term: eg_term_mummy
     いた。墓が荒らされたあと、神官たちが、息子のラムセス2世のミイラを父のこの墓に移した。しばらくは親子で一緒だった。
     # speaker: narrator
+    # exhibit: eg_exhibit_luxor_kv17_star_ceiling
     彼女は、文明博物館で聞いた話を、ここで確かめたかったのだろう。天井の星座の動物たちを見上げて、小さくうなずいた。
 }
 # speaker: narrator
@@ -839,6 +947,7 @@ wrong: ラーは、ビールに赤い土を混ぜて血に見せかけ、夜の�
 # speaker: eg_hasan
 職人たちは峰を越えて、この谷に通ってた。仕事が終われば、また峰を越えて村に帰る
 # speaker: eg_hasan
+# exhibit: eg_exhibit_luxor_valley_attendance
 そいつらの出勤簿が残ってる。石のかけらに、インクで書いたやつだ
 
 ::: quiz eg_luxor_valley_of_kings_scorpion_sting
@@ -857,17 +966,22 @@ wrong: 出勤簿には、休んだ日の理由が書かれています。サソ�
 { quiz_correct:
     # speaker: eg_hasan
     # term: eg_term_scorpion
+    # exhibit: eg_exhibit_luxor_valley_attendance_reasons
     「サソリに刺されたから休む」。……三千年前も、今と同じだ
 - else:
     # speaker: eg_hasan
     # term: eg_term_scorpion
+    # exhibit: eg_exhibit_luxor_valley_attendance_reasons
     休んだ理由が書いてあるんだ。目の病気とか、サソリにひどく刺されたとかな。……三千年前も、今と同じだ
 }
 # speaker: eg_rashid
+# exhibit: eg_exhibit_luxor_valley_attendance_reasons
 サソリに刺されて休む日があっても、墓はちゃんと仕上がったわけだ
 # speaker: eg_rashid
+# exhibit: eg_exhibit_luxor_valley_attendance_reasons
 そのサソリに刺された男の名前は、残っているのかね
 # speaker: eg_hasan
+# exhibit: eg_exhibit_luxor_valley_attendance_reasons
 出勤簿には残ってる。墓の壁には、どこにもない
 # speaker: eg_rashid
 ……そういうものだ

@@ -588,3 +588,134 @@ reading: バーブ・アル＝ハディード
 meaning: 鉄の門
 note: カイロの中央駅（ラムセス駅）も、町の人にこの名前で呼ばれている。
 :::
+
+::: word eg_cairo_word_m
+word: 𓅓
+reading: ム
+meaning: m の音を表す字
+note: 古代エジプトの字（ヒエログリフ）。フクロウの形で、一字で m の音を表す。
+mentions: フクロウの字
+:::
+
+::: word eg_cairo_word_r
+word: 𓂋
+reading: ル
+meaning: r の音を表す字
+note: 古代エジプトの字（ヒエログリフ）。人の口の形。もとは「口」という言葉を書く字で、そこから r の音を表すようになった。
+mentions: 口の字
+:::
+
+::: word eg_cairo_word_t
+word: 𓏏
+reading: ト
+meaning: t の音を表す字
+note: 古代エジプトの字（ヒエログリフ）。丸いパンの形とされる。もとは「パン」という言葉を書く字で、そこから t の音を表すようになった。
+mentions: パンの字
+:::
+
+::: word eg_cairo_word_snefru
+word: 𓋴𓄤𓅱
+reading: スネフェル
+meaning: わたしを完全にしてくれた（スネフェル王の名前）
+note: 古代エジプトの字（ヒエログリフ）。たたんだ布の字（s）、心臓とのどの形のネフェルの字（「よい・完全な」）、ウズラのひなの字（w）の三つ。アビドスの王名表では、名前の輪の中に、この三つの字で書いてある。
+:::
+
+::: word eg_cairo_word_khenti
+word: 𓊝
+reading: ケンティ
+meaning: 川を上る・南へ行く
+note: 古代エジプトの字（ヒエログリフ）。帆を張った舟の形で、「川を上る」という言葉に添えて書く。
+:::
+
+::: word eg_cairo_word_khedi
+word: 𓊛
+reading: ケディ
+meaning: 川を下る・北へ行く
+note: 古代エジプトの字（ヒエログリフ）。帆のない舟の形で、「川を下る」という言葉に添えて書く。
+:::
+
+::: word eg_cairo_word_tjau
+word: 𓊡
+reading: チャウ
+meaning: 風・息
+note: 古代エジプトの字（ヒエログリフ）。帆の形で、この一字で「風」「息」という言葉を書ける。
+:::
+
+::: word eg_cairo_word_shlel
+word: ϣⲗⲏⲗ
+reading: シュレール
+meaning: 祈る
+note: コプト語。ギリシャの字に、古代エジプトの崩し字（デモティック）から取った字を足して書く。はじめの ϣ（「シュ」の音）が、崩し字から来た字。
+:::
+
+::: word eg_cairo_word_netjerikhet
+word: 𓊹𓂋𓄡
+reading: ネチェリケト
+meaning: 神の体
+note: ジェセル王のホルス名（王の名の一つ）。古代エジプトの字（ヒエログリフ）で、棒に付けた旗の形が「神」、動物のおなかの形が「体」。あいだに、口の形の字（r）をはさんで書く。
+:::
+
+::: word eg_cairo_word_wedjat
+word: 𓂀
+reading: ウジャト
+meaning: 欠けのない目（ホルスの目）
+note: 古代エジプトの字（ヒエログリフ）。名前は「欠けていない」「無事な」という意味。この目の形のお守りも、たくさん作られた。
+mentions:
+:::
+
+::: word eg_cairo_word_wedjat_pieces
+word: 𓂁 𓂂 𓂃 𓂄 𓂅 𓂆
+reading: ウジャトのかけら
+meaning: 升（ヘカト）で量る穀物の、2分の1から64分の1
+note: 古代エジプトの字（ヒエログリフ）。左から2分の1、4分の1、8分の1、16分の1、32分の1、64分の1を表す、と1911年に唱えられた。2002年に、この説を疑う研究が出ている。
+:::
+
+::: word eg_cairo_word_aten
+word: 𓇋𓏏𓈖𓇳
+reading: アテン
+meaning: 日の円盤（太陽の神アテン）
+note: 古代エジプトの字（ヒエログリフ）。終わりの丸は、太陽を表す字。
+:::
+
+::: word eg_cairo_word_amun
+word: 𓇋𓏠𓈖
+reading: アメン
+meaning: 神の名（テーベで、神々の王とされた）
+note: 古代エジプトの字（ヒエログリフ）。「隠す」「隠れている」という言葉と、同じ三つの字で書く。
+:::
+
+::: word eg_cairo_word_medjed
+word: 𓅓𓂝𓆓𓂧𓐦
+reading: メジェド
+meaning: 打つ者（神の名）
+note: 古代エジプトの字（ヒエログリフ）。死者の書での書き方。終わりの字（𓐦）だけでも、「打つ」という言葉を書ける。
+mentions:
+:::
+
+::: word eg_cairo_word_medjedu
+word: 𓐦𓅱
+reading: メジェドゥ
+meaning: （ホルスのために敵を）打つ者
+note: クフ王のホルス名（王の名の一つ）。古代エジプトの字（ヒエログリフ）。初めの字（𓐦）は、メジェドの名前の終わりの字と同じ。
+:::
+
+::: word eg_cairo_word_kull_sabah
+word: كل صباح
+reading: クッル・サバーフ
+meaning: 毎朝
+note: 「クッル」は「どの…も」、「サバーフ」は「朝」という意味。エジプトの話し言葉では、「クッル」は「コッレ」に近く聞こえる。
+:::
+
+::: word eg_cairo_word_shen
+word: 𓍶
+reading: シェン
+meaning: 囲むこと（ひもを結んで閉じた輪）
+note: 古代エジプトの字（ヒエログリフ）。いつまでも守る、という印。王の名前を囲む輪（カルトゥーシュ）は、この輪を長くのばした形。
+:::
+
+::: word eg_cairo_word_aigyptos
+word: Αἴγυπτος
+reading: アイギュプトス
+meaning: エジプト
+note: 古代ギリシャ語。メンフィスにあったプタハの神殿の名前（「プタハのカー（魂）の神殿」）から来た言葉だとされる。
+:::
