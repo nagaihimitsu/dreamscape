@@ -12,6 +12,7 @@ INCLUDE modules.ink
 -> DONE
 
 // ───── 地図から行く場面。何度でも行ける（# repeat: always）。行くたびに数 smp_mihon_square_walks が1つ増える。
+// 続く場面 smp_mihon_square_bell は一度きりなので、その選択肢は、まだ始めていないときだけ出す（cond("not started …")。2026-12-16、探索テストで2回目に始まったのを直した）。
 === smp_mihon_square_walk ===
 # scene
 # title: 広場のひと回り
@@ -29,7 +30,7 @@ INCLUDE modules.ink
     # speaker: heroine
     鳩が、時計塔の影の中だけを歩いてる。日なたは暑いのかな
 }
-* [「鐘が鳴るまで、待ってみよう」 # option: wait_bell]
+* {cond("not started smp_mihon_square_bell")} [「鐘が鳴るまで、待ってみよう」 # option: wait_bell]
     # then: smp_mihon_square_bell
     # speaker: heroine
     うん。あのベンチ、ちょうど空いてるよ
