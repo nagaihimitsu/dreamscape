@@ -4,11 +4,11 @@ import { metPeople } from "./met-people";
 
 describe("a quiz's partner in the people met", () => {
   // Egypt's ハーゼム is declared in Cairo and partners a Luxor quiz (he follows the story south): no ハーゼム in Luxor, one in
-  // the journey, so the Luxor quiz lists him as the Cairo person (2026-12-07); the night train's quiz scene names him in its
+  // the journey, so the Luxor quiz lists him as the Cairo person (2026-12-07); the scene of the boats' bottoms names him in its
   // # person: (docs/17 stage 2c-1). Once, either way.
   it("is the one person of that name in the journey's cities when none of the quiz's city has it", () => {
     const state = { ...createGame("p", "h", { journeyId: "egypt" }), currentCityId: "luxor",
-      seenSceneIds: ["eg_luxor_main_karnak_battle", "eg_luxor_special_b_train"] };
+      seenSceneIds: ["eg_luxor_main_karnak_battle", "eg_luxor_finale_keel"] };
     const hazem = metPeople(state).filter((entry) => entry.nameJa === "ハーゼム");
     expect(hazem).toEqual([expect.objectContaining({ id: "eg_hazem", cityId: "cairo" })]);
   });

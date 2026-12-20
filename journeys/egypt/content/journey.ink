@@ -64,15 +64,6 @@ image: eg_img_cairo_saqqara
 photo_note: 画像はジェセル王の階段ピラミッド。セルダブは、ピラミッドの北側にある
 :::
 
-::: term eg_term_casing_stone
-name: 化粧石
-reading: けしょういし
-category: building
-line: ピラミッドの表面を、なめらかに覆っていた石。後の時代に、その多くが剥がされた。
-image: eg_img_cairo_dahshur
-photo_note: 画像は、化粧石が多く残るダハシュールの屈折ピラミッド
-:::
-
 ::: term eg_term_ram_sphinx
 name: 羊の頭のスフィンクス
 reading: ひつじのあたまのすふぃんくす
@@ -114,14 +105,6 @@ line: 三角形の大きな帆で走る、木の舟。同じ名前の舟は、�
 image: eg_img_cairo_nile_felucca
 :::
 
-::: term eg_term_punt
-name: プント
-category: place
-line: 女王ハトシェプストが船を送った、香料の国。今のエリトリアのあたりとされる。
-image: eg_img_luxor_hatshepsut
-photo_note: 画像は、プントへの船旅が壁に描かれたハトシェプスト女王葬祭殿
-:::
-
 ::: term eg_term_horus
 name: ホルス
 category: legend
@@ -149,22 +132,6 @@ image: eg_img_cairo_memphis
 photo_note: 画像は、肩と胸に名前の輪が彫られた、メンフィスのラムセス2世の像
 :::
 
-::: term eg_term_ptah
-name: プタハ
-category: legend
-line: 古代エジプトの神（神話の存在）。都メンフィスの神で、聖なる牛アピスはその化身。
-image: eg_img_cairo_memphis
-photo_note: 画像は、プタハの大神殿があった都メンフィスに残る王の巨像
-:::
-
-::: term eg_term_apis
-name: アピス
-category: legend
-line: 古代エジプトの聖なる牛（神話の存在）。プタハの生きた姿とされ、いつも一頭だけ。
-image: eg_img_cairo_serapeum_apis_bronze
-photo_note: 画像は、アピスの青銅の小像（メトロポリタン美術館）
-:::
-
 ::: term eg_term_amun
 name: アメン
 category: legend
@@ -173,44 +140,12 @@ image: eg_img_luxor_karnak
 photo_note: 画像は、アメンの大神殿のあるカルナック神殿
 :::
 
-::: term eg_term_djoser
-name: ジェセル王
-reading: じぇせるおう
-category: person
-line: 古王国の王。サッカラに階段ピラミッドを造らせた。碑文での名前はネチェリケト。
-image: eg_img_cairo_saqqara
-photo_note: 画像は、彼の階段ピラミッド
-mentions: ジェセル王
-mentions: ジェセル
-:::
-
 ::: term eg_term_imhotep
 name: イムホテプ
 category: person
 line: ジェセル王に仕えた大臣。死後に神としてまつられ、医術の神とも見なされた。
 image: eg_img_cairo_saqqara
 photo_note: 画像は、サッカラの階段ピラミッド
-:::
-
-::: term eg_term_sneferu
-name: スネフェル王
-reading: すねふぇるおう
-category: person
-line: 古王国の王。クフ王の父で、大きなピラミッドを三つ造った。
-image: eg_img_cairo_dahshur
-photo_note: 画像は、彼がダハシュールに造った屈折ピラミッド
-mentions: スネフェル王
-mentions: スネフェル
-:::
-
-::: term eg_term_westcar_papyrus
-name: ウェストカー・パピルス
-reading: うぇすとかーぱぴるす
-category: thing
-line: 古代エジプトの物語を書いた巻物。クフ王の息子たちが、父の王に不思議な話を語る。
-image: eg_img_term_westcar_papyrus
-photo_note: 画像は、ベルリンのエジプト博物館が公開している、ウェストカー・パピルスの巻物の一部
-mentions: ウェストカー・パピルス
 :::
 
 ::: term eg_term_thutmose_iv
@@ -259,43 +194,6 @@ category: person
 line: 若くして王になり、9年ほどで亡くなった王。小さな墓から約5,000点の品が出た。
 image: eg_img_luxor_valley_of_kings
 photo_note: 画像は、彼の墓のある王家の谷
-:::
-
-::: term eg_term_howard_carter
-name: ハワード・カーター
-category: person
-line: イギリスの考古学者。1922年、王家の谷でツタンカーメン王の墓を見つけた。
-image: eg_img_luxor_valley_of_kings
-photo_note: 画像は王家の谷
-mentions:
-:::
-
-::: term eg_term_mariette
-name: マリエット
-alias: オーギュスト・マリエット
-category: person
-line: フランスの考古学者。サッカラで、砂から突き出たスフィンクスの頭を見つけた。
-image: eg_img_cairo_egyptian_museum
-photo_note: 画像は、前庭に彼の墓があるタハリールのエジプト考古学博物館
-:::
-
-::: term eg_term_herodotus
-name: ヘロドトス
-category: person
-line: 古代ギリシアの歴史家。紀元前5世紀にエジプトを旅して、『歴史』という本を書いた。
-image: eg_img_cairo_serapeum_apis_bronze
-photo_note: 画像は、聖なる牛アピスの小像（メトロポリタン美術館）
-:::
-
-::: term eg_term_cambyses
-name: カンビュセス2世
-reading: かんびゅせすにせい
-category: person
-line: ペルシアの王。紀元前525年にエジプトを征服して、エジプトの王にもなった。
-image: eg_img_cairo_serapeum_mariette_plate
-photo_note: 画像は、聖なる牛アピスの墓の部屋（1856年の本の挿し絵）
-mentions: カンビュセス2世
-mentions: カンビュセス
 :::
 
 ::: term eg_term_muhammad_ali
@@ -374,22 +272,6 @@ image: eg_img_term_ra
 photo_note: 画像は、ラーとホルスが合わさった神「ラー・ホルアクティ」の青い小像
 :::
 
-::: term eg_term_khepri
-name: ケプリ
-category: legend
-line: 古代エジプトの神（神話の存在）。名は「生まれ出る」の意味で、スカラベの姿をとる。
-image: eg_img_term_khepri
-photo_note: 画像は、スカラベの姿のケプリ（中央の甲虫）を、ヒヒたちが拝む石のレリーフ
-:::
-
-::: term eg_term_atum
-name: アトゥム
-category: legend
-line: 古代エジプトの神（神話の存在）。世界で最初の神で、自分で自分を作った、とされた。
-image: eg_img_term_atum
-photo_note: 画像は、アトゥムと太陽神を合わせた神（座る姿）を拝む人を描いた、木の石板
-:::
-
 ::: term eg_term_nut
 name: ヌト
 category: legend
@@ -402,51 +284,6 @@ name: トト
 category: legend
 line: 古代エジプトの神（神話の存在）。知恵と文字の神。トキの頭や、ヒヒの姿で描かれた。
 image: eg_img_term_thoth
-:::
-
-::: term eg_term_hathor
-name: ハトホル
-category: legend
-line: 古代エジプトの女神（神話の存在）。牛の角と太陽の冠。音楽と踊りの女主人でもある。
-image: eg_img_term_hathor
-photo_note: 画像は、ハトホルの顔と角の冠をかたどった、青銅のシストラム（楽器）の頭の部分
-:::
-
-::: term eg_term_sekhmet
-name: セクメト
-category: legend
-line: 古代エジプトの女神（神話の存在）。雌ライオンの頭で、病を起こし、治すともされた。
-image: eg_img_term_sekhmet
-:::
-
-::: term eg_term_meretseger
-name: メレトセゲル
-category: legend
-line: 古代エジプトの女神（神話の存在）。王家の谷の墓を作った職人たちの村の守り神。
-image: eg_img_term_meretseger
-photo_note: 画像は、メレトセゲルとアメンの雄羊を描いた、石のかけらの下絵
-:::
-
-::: term eg_term_khnum
-name: クヌム
-category: legend
-line: 古代エジプトの神（神話の存在）。羊の頭の神。ろくろで人の体を作る、とされた。
-image: eg_img_term_khnum
-:::
-
-::: term eg_term_mut
-name: ムト
-category: legend
-line: 古代エジプトの女神（神話の存在）。名は「母」の意味。ハゲワシの翼の姿で描かれた。
-image: eg_img_term_mut
-photo_note: 画像は、ムトの小像（ハゲワシの女神ネクベトとも考えられている）
-:::
-
-::: term eg_term_khonsu
-name: コンス
-category: legend
-line: 古代エジプトの神（神話の存在）。月の神。名は「旅する者」。月の旅を表すとされる。
-image: eg_img_term_khonsu
 :::
 
 ::: term eg_term_cobra
@@ -471,21 +308,6 @@ name: ワニ
 category: creature
 line: ナイルワニ。セベク神の聖獣で、ワニのミイラも作られた。
 image: eg_img_term_crocodile
-:::
-
-::: term eg_term_ibis
-name: トキ
-category: creature
-line: アフリカクロトキ。トト神の鳥で、今のエジプトでは見られない。
-image: eg_img_term_ibis
-:::
-
-::: term eg_term_cat
-name: 猫
-reading: ねこ
-category: creature
-line: 女神バステトの聖獣。猫のミイラを葬る墓地が、各地に作られた。
-image: eg_img_term_cat
 :::
 
 ::: term eg_term_falcon
@@ -532,26 +354,6 @@ mentions: 渡し舟
 mentions: 渡し船
 :::
 
-::: term eg_term_caleche
-name: 観光馬車
-reading: かんこうばしゃ
-alias: カレッシュ
-category: transport
-line: ルクソールの東岸に多い馬車。夜の町を走るのがとくに楽しい、と言われる。
-image: eg_img_term_caleche
-mentions: 馬車
-:::
-
-::: term eg_term_metro
-name: カイロの地下鉄
-reading: かいろのちかてつ
-category: transport
-line: 1987年に開業した、アフリカ初の本格的な地下鉄。女性専用の車両がある。
-image: eg_img_term_metro
-photo_note: 画像は、地上を走る区間の地下鉄2号線（2006年）
-mentions: 地下鉄
-:::
-
 ::: term eg_term_scarf
 name: スカーフ
 category: clothing
@@ -568,13 +370,6 @@ line: 毎年、夏から秋にナイルがあふれた。1970年にダムで止�
 image: eg_img_term_inundation
 photo_note: 画像は、1900年の増水。ギザのピラミッドの前まで水が来ている
 mentions: 増水
-:::
-
-::: term eg_term_aten
-name: アテン
-category: legend
-line: 古代エジプトの神（神話の存在）。光の先が手になった、太陽の円盤。
-image: eg_img_term_aten
 :::
 
 ::: term eg_term_apep
@@ -601,53 +396,12 @@ image: eg_img_cairo_museum_medjed
 photo_note: 画像は、アンクエフエンコンスの死者の書の挿絵です（メジェド本人の絵）
 :::
 
-::: term eg_term_ka
-name: カー
-category: legend
-line: 人の生きる力。体から離れると死ぬと考えられ、両腕を上げた形の字で書いた。
-image: eg_img_term_ka
-photo_note: 画像は、王ホルのカーの像です。頭の上の両腕が、カーを表す字の形です
-:::
-
-::: term eg_term_maat
-name: マアト
-category: legend
-line: 古代エジプトの女神（神話の存在）。その羽根が、死者の心臓をはかる基準だった。
-image: eg_img_term_maat
-:::
-
-::: term eg_term_field_of_reeds
-name: 葦の原
-reading: あしのはら
-category: legend
-line: 死者の楽園（神話の世界）。太陽がのぼる東にあると考えられた。
-image: eg_img_luxor_deir_iaru
-photo_note: 画像は、デイル・エル＝メディーナのセンネジェムの墓の壁画の模写です（葦の原で働く夫婦）
-:::
-
 ::: term eg_term_solar_boat
 name: 太陽の舟
 reading: たいようのふね
 category: legend
 line: 太陽神が乗る舟（神話）。大ピラミッドの横の穴から、実物大の舟が見つかった。
 image: eg_img_term_solar_boat
-:::
-
-::: term eg_term_book_of_gates
-name: 門の書
-reading: もんのしょ
-category: thing
-line: 王の墓の壁に書かれた書。ホレムヘブ王の墓に、いちばん古い一部がある。
-image: eg_img_term_book_of_gates
-photo_note: 画像は、ラムセス6世の墓の壁の、門の書の部分です
-:::
-
-::: term eg_term_amduat
-name: アムドゥアト
-category: thing
-line: 王の墓の壁の書。最初の全文は、古い巻物に見せたトトメス3世の墓の壁にある。
-image: eg_img_term_amduat
-photo_note: 画像は、アムドゥアトを書いたパピルスの巻物です（ヘネッタウィ所有）
 :::
 
 ::: term eg_term_heavenly_cow
@@ -657,32 +411,6 @@ category: thing
 line: 人間が太陽神に背く神話の書。最古の写しは、ツタンカーメンの厨子にある。
 image: eg_img_term_heavenly_cow
 mentions: 天の牝牛
-:::
-
-::: term eg_term_wedjat
-name: ウジャト
-alias: ホルスの目
-category: design
-line: ホルスの目の印。古王国からローマ時代まで、ずっと作られた人気のお守り。
-image: eg_img_term_wedjat
-:::
-
-::: term eg_term_ozymandias
-name: オジマンディアス
-category: thing
-line: ラムセス2世のギリシア語の呼び名。シェリーは同じ題で友人と詩を競った。
-image: eg_img_term_ozymandias
-photo_note: 画像は、ヤンガー・メムノンと呼ばれる、ラムセス2世の巨像の胸像です（大英博物館）
-:::
-
-::: term eg_term_simon
-name: 皮なめしのシモン
-reading: かわなめしのシモン
-category: legend
-line: 言い伝えの人物。祈りでモカッタムの山を動かしたという、コプトの聖人。
-image: eg_img_term_simon
-photo_note: 画像は、カイロのモカッタムの丘にある、聖シモン修道院の洞窟教会
-mentions: シモン
 :::
 
 ::: term eg_term_oedipus
@@ -708,31 +436,6 @@ line: 「命」を表す字。同じ形の字は、「鏡」や「花束」を�
 image: eg_img_term_ankh
 :::
 
-::: term eg_term_naos
-name: 厨子
-reading: ずし
-alias: ナオス
-category: thing
-line: 神の像を納める小さな祠。奥の聖域に置かれ、入れるのは神官だけだった。
-image: eg_img_term_naos
-photo_note: 画像は、ルーヴル美術館のデカンの祠（上の部分）です
-:::
-
-::: term eg_term_cubit
-name: キュビト
-category: thing
-line: ひじから中指の先までの長さ。物差しは、手のひらと指の幅で目盛りを付けた。
-image: eg_img_term_cubit
-:::
-
-::: term eg_term_sarcophagus
-name: 石棺
-reading: せきかん
-category: thing
-line: 石の棺。名はギリシア語で「肉を食べる石」。遺体を早く朽ちさせるとされた石から。
-image: eg_img_term_sarcophagus
-:::
-
 ::: term eg_term_mummy
 name: ミイラ
 category: thing
@@ -748,23 +451,6 @@ category: thing
 line: 鞍の形の石臼。エジプトの粉ひきは、石を回さず前後に動かした。
 image: eg_img_term_quern
 photo_note: 画像は、石臼で粉をひく女性の木の模型（墓に納めた物）
-:::
-
-::: term eg_term_turquoise
-name: トルコ石
-reading: トルコいし
-category: thing
-line: 青緑の石。エジプト人はシナイ半島で掘り、その地はハトホル女神と結びついた。
-image: eg_img_term_turquoise
-photo_note: 画像は、トルコ石と金で作った魚の飾りです
-:::
-
-::: term eg_term_shen
-name: シェン
-category: design
-line: ひもの輪の字。守りと永遠の印で、王の名を囲む輪の元の形。
-image: eg_img_term_shen
-photo_note: 画像は、シェンの形のお守りです（赤い石は紅玉髄）
 :::
 
 ::: term eg_term_false_door
@@ -797,45 +483,11 @@ mentions: 白い冠
 mentions: 赤い冠
 :::
 
-::: term eg_term_menat
-name: メナト
-category: clothing
-line: ハトホルの首飾り。手に持って振り、楽器のように鳴らした。
-image: eg_img_term_menat
-photo_note: 画像は、メナトの背中側の重り（カウンターポイズ）です
-:::
-
 ::: term eg_term_hatshepsut
 name: ハトシェプスト
 category: person
 line: 新王国の女の王。20年あまり治め、プントへ船団を送った。
 image: eg_img_term_hatshepsut
-:::
-
-::: term eg_term_senenmut
-name: センエンムト
-category: person
-line: ハトシェプストに仕えた役人。王女ネフェルウレの世話役でもあった。
-image: eg_img_term_senenmut
-:::
-
-::: term eg_term_ahmose_queen
-name: イアフメス王妃
-reading: いあふめすおうひ
-category: person
-line: トトメス1世の王妃で、ハトシェプストの母。名は「月から生まれた」の意味。
-image: eg_img_luxor_hatshepsut_amun_ahmose
-photo_note: 画像は、ハトシェプスト神殿の壁の浮き彫りの図。座る神アメンが、イアフメス王妃に命の印を差し出している
-mentions: イアフメス
-:::
-
-::: term eg_term_thutmose1
-name: トトメス1世
-reading: ととめすいっせい
-category: person
-line: 新王国の王。ハトシェプストの父で、王家の谷に墓を造った最初の王とされる。
-image: eg_img_term_thutmose1
-photo_note: 画像は、ハトシェプスト神殿の壁画を写した絵（1925年の模写）。トトメス1世を描いた場面
 :::
 
 ::: term eg_term_thutmose2
@@ -845,23 +497,6 @@ category: person
 line: 新王国の王。ハトシェプストの夫で、異母きょうだいでもあった。
 image: eg_img_term_thutmose2
 photo_note: 画像は、カルナック神殿の石のブロックの浮き彫り。トトメス2世を描いたもの（のちにグランド・エジプト博物館へ）
-:::
-
-::: term eg_term_thutmose3
-name: トトメス3世
-reading: ととめすさんせい
-category: person
-line: 新王国の王。何度も遠征し、国をいちばん大きく広げた。
-image: eg_img_term_thutmose3
-:::
-
-::: term eg_term_mentuhotep2
-name: メンチュヘテプ2世
-reading: めんちゅへてぷにせい
-category: person
-line: 中王国の王。分かれていた国を再び一つにした。
-image: eg_img_term_mentuhotep2
-mentions: メンチュヘテプ
 :::
 
 ::: term eg_term_seti1
@@ -881,15 +516,6 @@ category: person
 line: 第20王朝の王。墓を掘ったときの小屋が、ツタンカーメンの墓の入口を隠した。
 image: eg_img_term_ramesses6
 photo_note: 画像は、青い焼き物の小さな人形（シャブティ）。ラムセス6世のために作られた
-:::
-
-::: term eg_term_ramesses3
-name: ラムセス3世
-reading: らむせすさんせい
-category: person
-line: 第20王朝の王。治世に、記録に残る最古のストライキが起きた。
-image: eg_img_term_ramesses3
-photo_note: 画像は、王家の谷の墓の壁画を写した絵（1933年の模写）。ラムセス3世と王子が女神ハトホルの前に立つ場面
 :::
 
 ::: term eg_term_ramesses1
@@ -919,30 +545,6 @@ image: eg_img_term_bentanat
 photo_note: 画像は、ルクソール神殿のラムセス2世の巨像の脚に彫られた、ベントアナト（ビンタナト）の浮き彫り
 :::
 
-::: term eg_term_taharqa
-name: タハルカ
-category: person
-line: 第25王朝の王。南のクシュ（ヌビア）から来て、エジプトを治めた。
-image: eg_img_term_taharqa
-photo_note: 画像は、小さな首飾りのおもり（メニット）。ライオンの頭の女神バステトが、タハルカ王に乳を飲ませる図が刻まれている
-:::
-
-::: term eg_term_sennedjem
-name: センネジェム
-category: person
-line: 職人の村の人。墓は1886年に、荒らされないまま見つかった。
-image: eg_img_term_sennedjem
-photo_note: 画像は、センネジェム本人のために作られた、死者の身代わりの人形（シャブティ）
-:::
-
-::: term eg_term_inherkhau
-name: インヘルカウ
-category: person
-line: 王墓を掘る職人たちの頭。ラムセス3世と4世のころの人。
-image: eg_img_term_inherkhau
-photo_note: 画像は、インヘルカウの墓の壁画。竪琴弾きが、墓の主の夫婦の前で歌っている
-:::
-
 ::: term eg_term_khufu
 name: クフ王
 reading: くふおう
@@ -963,72 +565,6 @@ image: eg_img_cairo_museum_khafre
 mentions: カフラー
 :::
 
-::: term eg_term_narmer
-name: ナルメル王
-reading: なるめるおう
-category: person
-line: 初期の王。国を一つにした最初の王とされ、伝説のメネス王と同じ人とする説が多い。
-image: eg_img_cairo_museum_narmer_palette
-mentions: ナルメル
-:::
-
-::: term eg_term_rahotep
-name: ラーヘテプとネフェレト
-category: person
-line: 古王国の王子とその妻。像の目には水晶がはめてあり、生きているように見える。
-image: eg_img_term_rahotep
-mentions: ラーヘテプ
-:::
-
-::: term eg_term_akhenaten
-name: アクエンアテン
-category: person
-line: 新王国の王。太陽の円盤アテンだけを神とし、新しい都アマルナを造った。
-image: eg_img_term_akhenaten
-photo_note: 画像は、アクエンアテンの像の胴体の部分。胸に、アテンの名の輪が刻まれている
-:::
-
-::: term eg_term_ankhesenamun
-name: アンケセナーメン
-category: person
-line: ツタンカーメンの王妃。夫の死後、ヒッタイトの王に手紙を送ったとされる。
-image: eg_img_term_ankhesenamun
-photo_note: 画像は、ツタンカーメンの黄金の厨子の場面を写した線画。座る王が、王妃の手に香油を注いでいる
-:::
-
-::: term eg_term_darius
-name: ダレイオス1世
-reading: だれいおすいっせい
-category: person
-line: ペルシアの王。エジプトの王も兼ね、ナイルと紅海を結ぶ運河を掘らせた。
-image: eg_img_term_darius
-photo_note: 画像は、スーサで見つかった、エジプトの石で作られたダレイオス1世の像（頭のない像）。テヘランの国立博物館
-mentions: ダレイオス
-:::
-
-::: term eg_term_udjahorresnet
-name: ウジャホルレスネト
-category: person
-line: ペルシア支配の時代のエジプトの高官。像には自分の経歴が長く刻まれている。
-image: eg_img_term_udjahorresnet
-:::
-
-::: term eg_term_amenhotep2
-name: アメンヘテプ2世
-reading: あめんへてぷにせい
-category: person
-line: 新王国の王。自分は馬にも弓にもすぐれていたと記した。
-image: eg_img_term_amenhotep2
-:::
-
-::: term eg_term_hieroglyph
-name: ヒエログリフ
-category: design
-line: 古代エジプトの文字。名は「聖なる刻み文字」の意味のギリシア語。
-image: eg_img_term_hieroglyph
-photo_note: 画像は、ヒエログリフを刻んだ石碑。中王国のもの
-:::
-
 ::: term eg_term_coptic_script
 name: コプト語
 reading: こぷとご
@@ -1036,21 +572,6 @@ category: design
 line: 古代エジプト語のいちばん新しい形。今も教会の祈りで使われる。
 image: eg_img_cairo_coptic_cairo
 photo_note: 画像は、オールド・カイロのコプト教会の一つ、吊り下げ教会
-:::
-
-::: term eg_term_champollion
-name: シャンポリオン
-category: person
-line: フランスの学者。ヒエログリフを読み解き、旅で体を壊して41歳で亡くなった。
-image: eg_img_term_champollion
-:::
-
-::: term eg_term_belzoni
-name: ベルツォーニ
-category: person
-line: イタリア生まれの探検家。もとは身長2メートルほどの、怪力の芸人だった。
-image: eg_img_term_belzoni
-photo_note: 画像は、力持ちの芸人としてのベルツォーニを描いた版画（1817年）
 :::
 
 ::: term eg_term_balbilla
@@ -1067,14 +588,6 @@ category: person
 line: ローマ皇帝。130年のナイルの旅で愛した青年を失い、その名の町を建てた。
 image: eg_img_term_hadrian
 photo_note: 画像は、ローマのカピトリーノ美術館にあるハドリアヌスの胸像
-:::
-
-::: term eg_term_lajin
-name: ラージーン
-category: person
-line: マムルーク朝のスルタン。買われた兵士の出で、ギリシャ系とする説が多い。
-image: eg_img_term_lajin
-photo_note: 画像は、ラージーンの名で造られた金貨
 :::
 
 ::: term eg_term_ghuri
@@ -1110,38 +623,6 @@ photo_note: 画像は、1990年代のマフフーズ（アレクサンドリア�
 mentions: マフフーズ
 :::
 
-::: term eg_term_umm_kulthum
-name: ウンム・クルスーム
-category: person
-line: アラブ世界の国民的な歌手。ふつう一晩に二、三曲を、三、四時間かけて歌った。
-image: eg_img_term_umm_kulthum
-photo_note: 画像は、カイロのウンム・クルスーム博物館の展示（蓄音機とレコード）
-:::
-
-::: term eg_term_aga_khan
-name: アーガー・ハーン
-category: person
-line: イスマーイール派の指導者の称号。4世は2025年に亡くなり、アスワンに葬られた。
-image: eg_img_term_aga_khan
-photo_note: 画像は、アスワンにある、アーガー・ハーン3世の霊廟
-:::
-
-::: term eg_term_saladin
-name: サラディン
-category: person
-line: アイユーブ朝を開いた王。本名はユースフ。「サラディン」は「信仰の正しさ」の意味。
-image: eg_img_term_saladin
-photo_note: 画像は、サラディンの名で造られた銅貨（王座にすわる姿）
-:::
-
-::: term eg_term_jumel
-name: ジュメル
-category: person
-line: フランス人。1817年にエジプトへ招かれて渡り、綿の品種に名を残した。
-image: eg_img_term_jumel
-photo_note: 画像は、エジプト綿と同じ種類の綿の木（ハワイで撮影）
-:::
-
 ::: term eg_term_caliph
 name: カリフ
 category: person
@@ -1156,14 +637,6 @@ category: person
 line: 「力・権威」を意味するアラビア語から来た称号。マムルーク朝の君主も名乗った。
 image: eg_img_term_sultan
 photo_note: 画像は、スルタン・カーイトバーイの名がある真ちゅうの水盤（15世紀）
-:::
-
-::: term eg_term_mamluk
-name: マムルーク
-category: person
-line: 「所有された者」の意味。買われた少年が兵士になり、1250年に王になった。
-image: eg_img_term_mamluk
-photo_note: 画像は、19世紀前半にフランスの画家が描いた、馬に乗るマムルーク
 :::
 
 ::: term eg_term_mashrabiya
@@ -1186,15 +659,6 @@ image: eg_img_term_arabesque
 mentions: 唐草
 :::
 
-::: term eg_term_ablaq
-name: アブラク
-alias: 縞積み
-category: design
-line: 色の違う石を交互に積む技。アラビア語で「まだら」を意味する。
-image: eg_img_term_ablaq
-mentions: 縞模様に積んだ
-:::
-
 ::: term eg_term_mosque_lamp
 name: モスクのランプ
 category: thing
@@ -1202,15 +666,6 @@ line: 油を入れて灯す、ガラスの吊りランプ。コーランの「�
 image: eg_img_term_mosque_lamp
 photo_note: 画像は、マムルーク朝のスルタン、ナーシルの名を書いたモスクのランプ（1340年ごろ）
 mentions: ガラスのランプ
-:::
-
-::: term eg_term_kursi
-name: 書見台
-reading: しょけんだい
-category: thing
-line: 大きなコーランを載せる台。折りたためる台は、モスクの古く貴重な備品の一つ。
-image: eg_img_term_kursi
-photo_note: 画像は、コーランを載せる折りたたみの台（1360年）
 :::
 
 ::: term eg_term_clock_tower
@@ -1222,68 +677,12 @@ image: eg_img_term_clock_tower
 mentions: 時計塔
 :::
 
-::: term eg_term_barqiya
-name: バルキーヤ門
-reading: ばるきーやもん
-category: building
-line: アイユーブ朝の城壁の東の門。門の外の野は、マムルークの馬の競技場だった。
-image: eg_img_term_barqiya
-:::
-
-::: term eg_term_beshtak
-name: ベシュタク宮殿
-reading: べしゅたくきゅうでん
-category: building
-line: マムルーク朝の貴族の館の跡。もとは5階建てで、全部の階に水道があった。
-image: eg_img_term_beshtak
-mentions: ベシュタク
-:::
-
-::: term eg_term_gayer_anderson
-name: クレタの女の家
-reading: くれたのおんなのいえ
-alias: ゲイヤー＝アンダーソン博物館
-category: building
-line: 二軒の古い家をつないだ博物館。映画『007 私を愛したスパイ』の撮影地。
-image: eg_img_term_gayer_anderson
-photo_note: 画像は、博物館の中の古い木の扉
-mentions: クレタの女の家
-:::
-
 ::: term eg_term_azhar
 name: アズハル・モスク
 category: building
 line: 新しい都カイロで最初に建ったモスク。名は、預言者の娘の呼び名から来たとされる。
 image: eg_img_term_azhar
 mentions: アズハル
-:::
-
-::: term eg_term_mudbrick
-name: 日干し煉瓦
-reading: ひぼしれんが
-category: thing
-line: 泥とわらを日に干した煉瓦。古代の建物の多くはこれで、肥料にされた遺跡もある。
-image: eg_img_term_mudbrick
-photo_note: 画像は、アメンヘテプ2世の名を押した日干し煉瓦
-:::
-
-::: term eg_term_cedar
-name: レバノン杉
-reading: ればのんすぎ
-category: creature
-line: 杉の油は、ミイラ作りに使われたと、ギリシャの歴史家ヘロドトスが書いている。
-image: eg_img_term_cedar
-photo_note: 画像は、トルコの山に生えるレバノン杉
-mentions: レバノン杉
-mentions: 杉
-:::
-
-::: term eg_term_papyrus
-name: パピルス
-category: creature
-line: 茎の芯から紙を作った草。英語の「ペーパー」は、この名から来た。
-image: eg_img_term_papyrus
-photo_note: 画像は、パピルスを彫ったタイル（ラムセス2世の宮殿の物）
 :::
 
 ::: term eg_term_gold_mask
@@ -1315,15 +714,6 @@ mentions: 聖画
 mentions: イコン
 :::
 
-::: term eg_term_granite
-name: 花崗岩
-reading: かこうがん
-category: thing
-line: アスワン産の堅い石。オベリスクの切り出しでは、石の玉でたたいて溝を掘った。
-image: eg_img_term_granite
-photo_note: 画像は、アスワンの石切り場。花崗岩の上に、たたくのに使った石の玉がある
-:::
-
 ::: term eg_term_lotus
 name: スイレン
 alias: ハス
@@ -1336,36 +726,11 @@ mentions: 睡蓮
 mentions: 蓮
 :::
 
-::: term eg_term_catfish
-name: ナマズ
-category: creature
-line: ナイルには電気を出すナマズがいる。古代エジプトの人は知っていて、墓にも描いた。
-image: eg_img_term_catfish
-photo_note: 画像は、サッカラのティの墓の浮き彫り。舟の下の水に、電気ナマズを含む魚が描かれている
-:::
-
-::: term eg_term_donkey
-name: ロバ
-category: creature
-line: 五千年以上前のエジプトの遺跡から、飼われていたロバの骨が見つかっている。
-image: eg_img_term_donkey
-:::
-
 ::: term eg_term_camel
 name: ラクダ
 category: creature
 line: こぶが一つのラクダ。こぶの中身は水ではなく脂肪で、食べ物がない時の力になる。
 image: eg_img_term_camel
-:::
-
-::: term eg_term_date_palm
-name: ナツメヤシ
-category: creature
-line: 実はデーツ。古代エジプトでは酒にもされ、今もラマダンの断食明けに最初に食べる。
-image: eg_img_term_date_palm
-mentions: ナツメヤシ
-mentions: 椰子
-mentions: ヤシ
 :::
 
 ::: term eg_term_reed
@@ -1393,23 +758,6 @@ line: 神殿の入口の、台形の塔が二つ並んだ門。昔の絵では�
 image: eg_img_term_pylon
 :::
 
-::: term eg_term_sacred_lake
-name: 聖なる池
-reading: せいなるいけ
-category: building
-line: 神殿の中の池。神官は、神に仕える前に、ここで水浴びをして身を清めた。
-image: eg_img_term_sacred_lake
-:::
-
-::: term eg_term_tomb_pyramid
-name: 職人の墓の小さなピラミッド
-reading: しょくにんのはかのちいさなぴらみっど
-category: building
-line: デイル・エル＝メディナの職人は、自分の墓の上に小さなピラミッドを載せた。
-image: eg_img_term_tomb_pyramid
-mentions: 小さなピラミッド
-:::
-
 ::: term eg_term_burial_chamber
 name: 玄室
 reading: げんしつ
@@ -1426,30 +774,6 @@ line: 王の死後の祭りの神殿。新王国では「百万年の家」と�
 image: eg_img_term_mortuary_temple
 :::
 
-::: term eg_term_red_pyramid
-name: 赤いピラミッド
-reading: あかいぴらみっど
-category: building
-line: スネフェル王の三つ目のピラミッド。地元では「コウモリのピラミッド」とも呼ばれる。
-image: eg_img_term_red_pyramid
-:::
-
-::: term eg_term_ramesseum
-name: ラメセウム
-category: building
-line: ラムセス2世の葬祭殿。「ラメセウム」の名は、シャンポリオンが1829年に付けた。
-image: eg_img_term_ramesseum
-:::
-
-::: term eg_term_khufu_boat
-name: クフ王の船
-reading: くふおうのふね
-category: transport
-line: ピラミッドのそばの穴に、千二百あまりの部品に分けて埋められていた、王の船。
-image: eg_img_term_khufu_boat
-photo_note: 画像は、船が埋められていた穴の跡（奥はピラミッド）
-:::
-
 ::: term eg_term_upper_egypt
 name: 上エジプト
 reading: かみえじぷと
@@ -1457,15 +781,6 @@ category: place
 line: ナイルの南の地方。ルクソールやアスワンがあり、古代には白い冠がその印だった。
 image: eg_img_term_upper_egypt
 photo_note: 画像は、上エジプトの白い冠をつけた王（アメンヘテプ3世）の頭の像
-:::
-
-::: term eg_term_lower_egypt
-name: 下エジプト
-reading: しもえじぷと
-category: place
-line: 地中海に近い、三角州の地方。古代には赤い冠がその印だった。
-image: eg_img_term_lower_egypt
-photo_note: 画像は、宇宙から見たナイルの三角州
 :::
 
 ::: term eg_term_west_bank
@@ -1495,68 +810,11 @@ image: eg_img_term_hittite
 photo_note: 画像は、ヒッタイトの王国のもの：エジプトとの平和条約を刻んだ粘土板（カデシュ条約）の一部です
 :::
 
-::: term eg_term_nubia
-name: ヌビア
-category: place
-line: アスワンより南の地方。弓の名手が多く、古代エジプトでは「弓の国」と呼ばれた。
-image: eg_img_term_nubia
-photo_note: 画像は、ヌビア人の村（アスワンのエレファンティネ島）の写真です
-:::
-
-::: term eg_term_memphis
-name: メンフィス
-category: place
-line: 古王国の都。「エジプト」という国の名は、この町の神殿の名に由来するとされる。
-image: eg_img_term_memphis
-photo_note: 画像は、メンフィス遺跡にある、アラバスターのスフィンクスの写真です
-:::
-
-::: term eg_term_samarra
-name: サーマッラー
-category: place
-line: イラクの町。9世紀にカリフが都を置き、らせん形の高い塔が今も立つ。
-image: eg_img_term_samarra
-photo_note: 画像は、サーマッラーに残る、らせん形の塔（マルウィーヤのミナレット）の写真です
-:::
-
 ::: term eg_term_fustat
 name: フスタート
 category: place
 line: 641年にアラブ軍が築いた町。将軍の天幕に鳩が卵を産んだ所が選ばれた、と伝わる。
 image: eg_img_term_fustat
-:::
-
-::: term eg_term_moqattam
-name: モカッタム
-category: place
-line: カイロの東の岩山。名は「切り離された」の意味で、丘が三つに分かれるからとされる。
-image: eg_img_term_moqattam
-:::
-
-::: term eg_term_tura
-name: トゥーラ
-category: place
-line: カイロ南の石切り場。エジプトで最上の白い石灰岩を、地下のトンネルで切り出した。
-image: eg_img_term_tura
-photo_note: 画像は、トゥーラの石切り場を描いた、19世紀の石版画です（写真ではありません）
-:::
-
-::: term eg_term_alexandria
-name: アレクサンドリア
-category: place
-line: 前331年、アレクサンドロス大王が築いた港町。世界の七不思議の灯台が立っていた。
-image: eg_img_term_alexandria
-photo_note: 画像は、アレクサンドリアの港に建つ、カイトベイの要塞です。昔の灯台の跡地に建ちました
-:::
-
-::: term eg_term_persia
-name: ペルシア
-category: place
-line: 今のイランにあった大帝国。前525年から百二十年ほど、エジプトを治めた。
-image: eg_img_term_persia
-photo_note: 画像は、ペルシア帝国の都ペルセポリス（今のイラン）の、階段の浮き彫りです
-mentions: ペルシア
-mentions: ペルシャ
 :::
 
 ::: term eg_term_ottoman
@@ -1623,18 +881,6 @@ mentions: ポンド
 mentions: ピアストル
 :::
 
-::: term eg_term_sed
-name: セド祭
-reading: セドさい
-alias: ヘブ・セド
-category: custom
-line: 王の力を新しくする祭り。ラムセス2世は、十回以上も開いた。
-image: eg_img_term_sed
-photo_note: 画像は、ラムセス2世の「記念祭の浮き彫り」と題された石の断片です（祭りの場面そのものとは限りません）
-mentions: セド祭
-mentions: しっぽの祭り
-:::
-
 ::: term eg_term_bread_bicycle
 name: 自転車のパン配達
 reading: じてんしゃのパンはいたつ
@@ -1651,27 +897,6 @@ category: music
 line: エジプトのタンバリン。ウードなどと並ぶ、古典音楽の楽団「タクト」の楽器。
 image: eg_img_term_riq
 mentions: タンバリン
-:::
-
-::: term eg_term_harper_song
-name: 竪琴弾きの歌
-reading: たてごとひきのうた
-category: music
-line: 墓の壁やパピルスに残る歌の仲間。竪琴を弾く人の絵が添えられ、その名がついた。
-image: eg_img_term_harper_song
-photo_note: 画像は、歌に添えて描かれる楽器、新王国時代の竪琴の写真です
-mentions: 竪琴弾き
-mentions: 竪琴
-:::
-
-::: term eg_term_love_song
-name: 古代の恋の歌
-reading: こだいのこいのうた
-category: music
-line: 3000年以上前のパピルスに残る恋の歌。恋人を「兄さん」「姉さん」と呼ぶ。
-image: eg_img_term_love_song
-photo_note: 画像は、ラムセス朝の恋の歌「木立の歌」を書いたパピルスの写真です
-mentions: 恋の歌
 :::
 
 ::: term eg_term_aish
@@ -1693,26 +918,6 @@ name: ターメイヤ
 category: food
 line: そら豆の揚げ団子。ひよこ豆で作るファラフェルは、これが元になったとされる。
 image: eg_img_term_taameya
-:::
-
-::: term eg_term_sugarcane
-name: サトウキビジュース
-category: food
-line: サトウキビを搾った甘いジュース。エジプトでは「アサブ」。ミニヤ産が最上とされる。
-image: eg_img_term_sugarcane
-mentions: サトウキビ
-mentions: さとうきび
-:::
-
-::: term eg_term_shisha
-name: 水たばこ
-reading: みずたばこ
-alias: シーシャ
-category: thing
-line: 水をくぐらせた煙を吸う、たばこ。「シーシャ」は、ペルシア語の「ガラスの器」が元。
-image: eg_img_term_shisha
-mentions: 水たばこ
-mentions: シーシャ
 :::
 
 ::: term eg_term_tea
@@ -1772,28 +977,8 @@ note: 王家の谷の券売所で、ラムセス6世の墓の券を買った（�
 note: 王家の谷の券売所で、セティ1世の墓の券を買った（この墓だけか、両方）。本筋の観察から、セティ1世の墓の場面 eg_luxor_valley_kv17 が流れる。本筋の外の話の分かれ道（ラシードの膝と、扉の柱の字）も読む
 :::
 
-::: flag eg_cairo_train_class_elite
-note: カイロの出発で、南行きの寝台列車の新しく直した車両（Elite）の二人で一部屋を選んで払った（行き来するたびに立つ。北行きの列車の場面・SNS が読む）
-:::
-
-::: flag eg_cairo_train_class_standard
-note: カイロの出発で、南行きの寝台列車の車両（standard）の二人で一部屋を選んで払った
-:::
-
-::: flag eg_cairo_train_class_single
-note: カイロの出発で、南行きの寝台列車の一人ずつ一部屋を選んで払った
-:::
-
 ::: flag eg_cairo_train_class_seat
 note: カイロの出発で、南行きの夜行の座席の列車を選んだ（払った席か、宿の支配人が押さえておいた席）
-:::
-
-::: flag eg_cairo_met_samir
-note: カイロの1回目の出発で寝台を選び、乗務員サミールに会った（2回目からの出発の二人で一部屋の夜で、顔見知りとして迎えるかを分ける）
-:::
-
-::: flag eg_cairo_manager_seats
-note: カイロの出発で、どの運賃も払えず、宿の支配人が宿の名前で押さえておいた夜行の座席に払わずに乗った
 :::
 
 ::: flag eg_letter_read_1
@@ -1802,10 +987,6 @@ note: ナビーラの手紙の一度目の読み（「金は／舟の腹／十�
 
 ::: flag eg_letter_read_3
 note: カイロに戻った後の宿で、手紙の三度目の読み（「舟の腹から出た金は／毎朝／窯の腹から」）を見た（宿の夜の場面で立つ。次の朝のすり替え、ギザのフィナーレの地図の条件、ルクソールへもう一度来たときの船長の一言が読む）
-:::
-
-::: flag eg_cairo_suggested_sale
-note: カイロの宿の最初の夜、ラシードの十倍の値に「売ってもいいんじゃない？」と言った（彼女は「決めるのは、わたしにさせて」と返す。ギザのフィナーレの後、舟を開ける時に彼女が一言返す）
 :::
 
 ::: flag eg_cairo_swap_her_call
@@ -1824,6 +1005,3 @@ note: すり替えの朝、主人公が「ハーゼム、返せ」と声を上�
 note: ナイルのファルーカの告白のデートで「少しだけ、待ってて」と言われた後、カイロの宿で一度眠った朝（彼女の返事のデート eg_cairo_date_answer が読む）
 :::
 
-::: flag eg_cairo_tarek_upper_egypt
-note: ダハシュールのツアーの行きの車で、ターレクに「南が上（上エジプト）」を教わった（行きの車の場面 eg_cairo_tour_dahshur_out_leg の終わりで立つ。北行きのホームの推理クイズBの、彼女の一言が読む）
-:::

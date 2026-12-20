@@ -1,11 +1,8 @@
 INCLUDE modules.ink
 -> DONE
 
-// カイロの布の店（話して買う店。2026-11-29）。ムイッズ通りの脇道の、ハナーンの店。ガラベーヤを二着売る。
-// ガラベーヤの形（女性のものは柄や明るい色、腰で絞る型とゆったりした型、地方で違う：文化 S51）、首回りの手刺繍（S58）、
-// モスクの服装（女性は手首から足首まで：S59）は、ここで一度だけ言う（モスクの場面ではくり返さない。設計 7章）。
-// 値段（【仮定】）：刺繍の型 1,800・ゆったりした型 1,500。到着の夜の露店で彼女が自分で舟を値切った（eg_cairo_haggled）後だけ、
-// 彼女が値段を言う選択肢が出る（1,500・1,250）。
+// カイロの布の店（話して買う店）。ムイッズ通りの脇道の、ハナーンの店。ガラベーヤを二着売る（刺繍の型 1,800・ゆったりした型 1,500。【仮定】）。
+// 芯：「選ぶときは、鏡を見て。わたしの顔は見ないで」。露店で舟を値切った後（eg_cairo_haggled）だけ、彼女が値段を言う選択肢が出る。
 
 ::: shop eg_cairo_cloth_shop
 name: 布の店
@@ -43,47 +40,16 @@ terms: eg_term_galabeya
 # speaker: narrator
 # photo: eg_album_c318 # photo_caption: 店先いっぱいに吊るされた長い服
 ムイッズ通りから一本入った脇道に、布の店があった。店先いっぱいに、色とりどりの長い服が吊るしてある。
-{ cond("done eg_cairo_date_muizz_street"):
-    # speaker: eg_hanan
-    いらっしゃい。……あら、うちの父の後をつけてくれた、探偵さんたちじゃない
-    # speaker: eg_hanan
-    今日は、誰の後もつけなくていいのよ
-    # speaker: eg_hanan
-    ……それにしても、あなた、肩に力が入ってるわね。旅の人は、みんなそう
-- else:
-    # speaker: eg_hanan
-    # unnamed
-    いらっしゃい。……あなた、肩に力が入ってるわね。旅の人は、みんなそう
-}
-# speaker: heroine
-# emotion: surprised
-# voice: eg_cairo_cloth_shop_intro_001
-え、そうですか？
-{ cond("done eg_cairo_date_muizz_street"):
-    # speaker: eg_hanan
-    # cutin: name
-    # term: eg_term_galabeya
-    # local_word: eg_cairo_word_galabeya
-    改めて、ハナーンよ。ここで、ガラベーヤを売ってるの
-- else:
-    # speaker: eg_hanan
-    # cutin: name
-    # term: eg_term_galabeya
-    # local_word: eg_cairo_word_galabeya
-    ハナーンよ。ここで、ガラベーヤを売ってるの
-}
-# speaker: heroine
-# voice: eg_cairo_cloth_shop_intro_002
-ガラベーヤ？
 # speaker: eg_hanan
-エジプトの、ゆったりした長い服よ。男の人のは無地か縞模様で、女の人のは色も柄も明るいの
+# cutin: name
+# term: eg_term_galabeya
+# local_word: eg_cairo_word_galabeya
+いらっしゃい。ハナーンよ。ここでは、ガラベーヤを売ってるの。エジプトの、ゆったりした長い服よ
 # speaker: eg_hanan
-同じガラベーヤでも、土地によって形が違うの。南は腰で絞る型。北の三角州のほうは、肩からすとんと落ちる型
-# speaker: narrator
-ハナーンは壁から二着を外して、台に並べた。
+同じガラベーヤでも、土地によって形が違うの。南は腰で絞る型。北のほうは、肩からすとんと落ちる型
 # speaker: narrator
 # photo: eg_album_c319 # photo_caption: 台に並べた二着
-一着は、首回りと袖に、細かい刺繍がある。もう一着は刺繍が少なく、肩から下がゆったりしている。
+ハナーンは壁から二着を外して、台に並べた。一着は首回りと袖に細かい刺繍があり、もう一着は刺繍が少なく、肩から下がゆったりしている。
 # speaker: eg_hanan
 この刺繍は、機械で刺したんじゃないわよ。針目を見れば分かるでしょう
 # speaker: heroine
@@ -91,18 +57,7 @@ terms: eg_term_galabeya
 # voice: eg_cairo_cloth_shop_intro_003
 ほんとだ……一針ずつ、数えられそう
 # speaker: eg_hanan
-それから、教えておくわね。モスクに入るとき、女の人は手首から足首まで隠すのが礼儀なの
-# speaker: eg_hanan
-この服なら、どっちを着てもちゃんと隠れるわ
-{ cond("flag eg_cairo_scarf_self"):
-    # speaker: heroine
-    # emotion: smile
-    # voice: eg_cairo_cloth_shop_intro_004
-    # term: eg_term_scarf
-    モスクに入るとき、スカーフは自分で巻いてみたんです。ちょっと曲がってたけど
-    # speaker: eg_hanan
-    曲がってるくらいが、旅の人らしくていいのよ
-}
+それから、モスクに入るとき、女の人は手首から足首まで隠すのが礼儀なの。この服なら、どっちを着ても大丈夫
 # speaker: eg_hanan
 着てみる？　鏡はあっちよ。……選ぶときは、鏡を見てね。わたしの顔は見ないで
 # speaker: heroine
@@ -149,12 +104,8 @@ terms: eg_term_galabeya
     # emotion: worried
     # voice: eg_cairo_cloth_shop_mirror_002
     えー、迷う。どっちも、少しずつ好きなんだもん
-    # speaker: narrator
-    彼女がこちらを振り向くと、ハナーンが鏡のほうを指さした。
     # speaker: eg_hanan
     鏡を見て。わたしの顔も、その人の顔も見ないで
-    # speaker: narrator
-    彼女はもう一度、刺繍のほうを体に当てて、鏡の中の自分をしばらく見た。
     # speaker: heroine
     # emotion: smile
     # voice: eg_cairo_cloth_shop_mirror_003
@@ -214,9 +165,6 @@ terms: eg_term_galabeya
 # speaker: eg_hanan
 # term: eg_term_haggling
 あら。市場で、値切りを覚えてきたのね
-# speaker: narrator
-# photo: eg_album_c323 # photo_caption: 市場で覚えた値切り
-ハナーンは笑って、首を横に振った。
 # speaker: heroine
 # voice: eg_cairo_cloth_shop_mirror_005
 じゃあ、千三百
@@ -231,8 +179,6 @@ terms: eg_term_galabeya
 ……千ポンドで、どうですか
 # speaker: eg_hanan
 あら。市場で、値切りを覚えてきたのね
-# speaker: narrator
-ハナーンは笑って、首を横に振った。
 # speaker: heroine
 # voice: eg_cairo_cloth_shop_mirror_007
 じゃあ、千百
@@ -261,9 +207,7 @@ terms: eg_term_galabeya
 
 = second_embroidered
 # speaker: narrator
-ハナーンは、残りの刺繍の一着を台に広げた。
-# speaker: narrator
-彼女はそれを体に当てて、鏡の前に立った。
+ハナーンは、残りの刺繍の一着を台に広げた。彼女はそれを体に当てて、鏡の前に立った。
 # speaker: eg_hanan
 ふだんの日の服の次は、お祝いの日の服でしょう
 * [これもください。 # option: second_emb_buy]

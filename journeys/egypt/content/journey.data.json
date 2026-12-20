@@ -828,7 +828,6 @@
           "cairo_great_sphinx": "eg_amb_desert_wind",
           "cairo_gem": "amb_crowd_outdoor",
           "cairo_saqqara": "eg_amb_desert_wind",
-          "cairo_serapeum": "eg_amb_desert_wind",
           "cairo_citadel": "amb_wind",
           "cairo_islamic_cairo": "eg_amb_old_street",
           "cairo_khan_el_khalili": "eg_amb_old_street",
@@ -841,15 +840,12 @@
           "cairo_sound_and_light": "eg_amb_desert_wind",
           "cairo_ibn_tulun": "amb_wind",
           "cairo_egyptian_museum": "eg_amb_tahrir_square",
-          "cairo_dahshur": "eg_amb_desert_wind",
-          "cairo_memphis": "amb_birds_park",
           "luxor_karnak": "amb_crowd_outdoor",
           "luxor_valley_of_kings": "eg_amb_desert_wind",
           "luxor_temple": "amb_crowd_outdoor",
           "luxor_hatshepsut": "eg_amb_desert_wind",
           "luxor_memnon": "amb_wind",
-          "luxor_balloon": "amb_wind",
-          "luxor_deir_el_medina": "eg_amb_desert_wind"
+          "luxor_balloon": "amb_wind"
         }
       }
     },
@@ -1118,7 +1114,6 @@
           "cairo_great_sphinx": "eg_tabuk",
           "cairo_gem": "eg_temple_of_the_mystics",
           "cairo_saqqara": "eg_temple_of_the_manes",
-          "cairo_serapeum": "eg_ossuary_rest",
           "cairo_citadel": "eg_teller_of_the_tales",
           "cairo_islamic_cairo": "eg_old_road",
           "cairo_khan_el_khalili": "eg_old_road",
@@ -1132,16 +1127,13 @@
           "cairo_sound_and_light": "eg_egyptian_meditation",
           "cairo_ibn_tulun": "eg_teller_of_the_tales",
           "cairo_egyptian_museum": "eg_ibn_al_noor",
-          "cairo_dahshur": "eg_tabuk",
-          "cairo_memphis": "eg_temple_of_the_manes",
           "luxor_hotel": "late_night_radio",
           "luxor_karnak": "eg_temple_of_the_manes",
           "luxor_valley_of_kings": "eg_drums_of_the_deep",
           "luxor_temple": "eg_desert_city",
           "luxor_hatshepsut": "eg_temple_of_the_mystics",
           "luxor_memnon": "eg_egyptian_meditation",
-          "luxor_balloon": "eg_desert_city",
-          "luxor_deir_el_medina": "eg_ancient_ruins"
+          "luxor_balloon": "eg_desert_city"
         }
       }
     },

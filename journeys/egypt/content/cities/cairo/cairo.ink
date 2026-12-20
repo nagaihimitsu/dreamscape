@@ -12,28 +12,9 @@ description: ハーゼムの祖母ナビーラが、孫のハーゼムにあて�
 carry: journey
 :::
 
-::: item eg_cairo_riddle_notes
-name: なぞなぞのメモ
-description: この旅で出会ったなぞなぞを、彼女が手帳のいちばんうしろの頁に書きとめたもの。解けたら、答えも書き足していく。
-carry: journey
-:::
-
 ::: item eg_cairo_fanous
 name: 小さなファヌース
 description: ハーン・ハリーリの屋台で買った、電池で灯る小さなランタン。灯すと、色ガラスの模様が壁に広がる。
-:::
-
-::: item eg_cairo_cartouche
-name: 名前のカルトゥーシュ
-description: ギザの台地の下の町の、パピルスの店で、シャイマーが二人の名前を一つずつ、絵の字（ヒエログリフ）で描いてくれたもの。名前を囲む輪は、二人がたがいの名前に描き合った。輪は、王の名前を守る印だったという。
-:::
-
-::: item eg_cairo_ticket_stub
-name: 窓に飛びこんだ夕刊
-description: 南へ発つ夜、上エジプト駅で、新聞売りのムスタファが列車の窓へ投げこんでくれた夕刊。アラビア語なので、一字も読めない。ムスタファが売り声で叫んでいた王の記事は、どこにも載っていない。
-lines: 夕刊。
-lines: 王さまの見出しは、ムスタファの売り声の中にしかない。
-carry: journey
 :::
 
 ::: item eg_cairo_taameya
@@ -65,23 +46,6 @@ character: eg_said_baker
 call: パン売りの男
 title: ギザのふもとのパン屋
 description: 毎朝、自転車で、ダウンタウンの宿にパンを届けに来る。口数は少ない。パンに押す焼き印は、舟の舳先に描かれているのと同じ目の形。
-:::
-
-::: person eg_salah
-name: サラーハ
-character: eg_salah
-call: 帳面の男
-title: 取り立て屋
-description: ハーゼムに金を貸している。分厚い帳面を手放さない、几帳面な人。乱暴はしないが、礼儀正しく、どこまでも追ってくる。
-quote: 「借りたものは返す。それだけのことです」
-:::
-
-::: person eg_musa
-name: ムーサ
-character: eg_musa
-call: 足の速い若い男
-title: サラーハの甥
-description: 叔父のサラーハの手伝いで、ハーゼムの居場所を探して歩き回る。足が速い。
 :::
 
 ::: person eg_adly
@@ -124,23 +88,6 @@ description: 今夜シドニーへ発つ幼なじみのモナに、先週「行�
 quote: 「雨のせいじゃないわよ」
 :::
 
-::: person eg_yahya
-name: ヤヒヤ
-character: eg_yahya
-title: 手の絵を描く修復家
-description: 大エジプト博物館で、古い物の修理をしている。手帳には、人の手ばかり描いている。像の耳の裏に残っていた鉛筆の字も、それを書いた人の手のあととして写した。
-quote: 「動かした人の手も、像の一部です」
-:::
-
-::: person eg_edmund
-name: エドマンド
-character: eg_edmund
-title: イギリスの作家
-description: 『ツタンカーメンの呪い』という本を、三十年書き続けてきた作家。王の宝が新しい博物館へ移ってからは、タハリールの博物館の中には入らず、前庭のマリエットの墓の縁に座って、新しい版の最終章を書いている。書いた行より、線で消した行のほうが多い。
-call: 白髪まじりの男
-quote: 「脅かさないでくれたまえ」
-:::
-
 ::: person eg_hamdy
 name: ハムディ
 call: 左の番の男
@@ -173,20 +120,6 @@ description: 四十年、日本からの団体を案内してきた。引退し�
 quote: 「はい、皆さま。一番でございます」
 :::
 
-::: person eg_samir
-name: サミール
-character: eg_samir
-title: 寝台車の乗務員
-description: カイロとルクソールを行き来する寝台車の乗務員。部屋の戸をノックするのは、いつも二回。三回のときは、急ぎの用があるとき。
-:::
-
-::: person eg_cairo_citadel_guard
-name: 警備の老人
-character: eg_cairo_citadel_guard
-title: 見晴らしの台の警備員
-description: シタデルの城壁の上で、お茶とラジオを置いて座っている。心づけ（チップ）がもらえそうな話ほど、身ぶりが大きくなる。
-:::
-
 ::: person eg_amal
 name: アマル
 character: eg_amal
@@ -199,19 +132,6 @@ description: アズハル大学で学ぶ、地方の村から出てきた学生�
 name: アマルの祖母
 title: 電話の向こうの声
 description: アマルが毎晩電話で話している、村の祖母。ゆっくりした声で話す。祖母の父は、若いころアズハルで学んだという。
-:::
-
-::: person eg_karim
-name: カリーム
-character: eg_karim
-call: 給仕
-title: 路地のアフワの給仕
-description: ハーン・ハリーリの路地にある、小さなアフワの給仕。客の話を全部覚えていて、短くまとめて言い返してくる。
-:::
-
-::: person eg_cairo_ahwa_regular
-name: 隣の卓の客
-character: eg_cairo_ahwa_regular
 :::
 
 ::: person eg_hanan
@@ -244,51 +164,6 @@ name: ランタン屋
 character: eg_cairo_fanous_seller
 :::
 
-::: person eg_shaimaa
-name: シャイマー
-character: eg_shaimaa
-call: 店の女性
-title: パピルスの店の職人
-description: ギザの台地の下の町にある、パピルスの店の職人。紙を作り、絵の字（ヒエログリフ）を描く。紙を売るより、字を読むほうが好き。店主に言えと言われている「古代と同じ紙です」は、一回だけ、早口で言う。
-quote: 「字は、読む人のほうを向いてる」
-:::
-
-::: person eg_cairo_papyrus_owner
-name: 店主
-:::
-
-::: person eg_mustafa
-name: ムスタファ
-character: eg_mustafa
-call: 新聞売りの老人
-title: 駅の新聞売り
-description: 子どものころから、ラムセス駅前の広場に立っていた王の大きな石像の足もとで、新聞を売ってきた。売り声の見出しは、毎晩、自分で考えて付ける。夜行列車が新しい駅から出るようになると、新聞の束を抱えて、そのホームへ移ってきた。
-quote: 「夕刊！　王、駅を見捨てる！」
-:::
-
-::: person eg_hatem
-name: ハーテム
-character: eg_hatem
-call: 青年
-title: 碑文を写す大学院生
-description: サッカラの周壁の前に寝そべって、壁に彫られた扉を写していた大学院生。団体の客の質問に、壁の陰から答えをささやいて、彼女に代わりに伝えてもらった。
-quote: 「来ないで！　……影が」
-:::
-
-::: person eg_cairo_saqqara_shirt_man
-name: Tシャツの男
-character: eg_cairo_saqqara_shirt_man
-title: サッカラの団体の客
-description: 包帯を巻いたミイラの絵のTシャツを着て、映画に出てくる悪役の墓を探しに来た。ここへ来たのは映画のせいだ、と笑った。
-:::
-
-::: person eg_cairo_saqqara_girl
-name: 女の子
-character: eg_cairo_saqqara_girl
-title: Tシャツの男の娘
-description: サッカラで、イムホテプはいい人なのか、開かない扉はなぜ開かないのか、と質問した。
-:::
-
 ::: person eg_marwa
 name: マルワ
 call: 手帳の女の人
@@ -313,14 +188,6 @@ title: タクシーの運転手
 description: サッカラまで乗せてくれたタクシーの運転手。運転手になって二十年。昼ごはんのターメイヤを分けてくれる。
 :::
 
-::: person eg_tarek
-name: ターレク
-character: eg_tarek
-title: 運転手
-description: メンフィスとダハシュールへの日帰りツアーの運転手。父から譲られた数取器で、客のあくびを数える。客のあくびが一回出たら、話を一つする。
-quote: 「あくび一回で、話を一つ」
-:::
-
 ::: person eg_abbas
 name: アッバース
 character: eg_abbas
@@ -330,37 +197,12 @@ description: 父の代から乗っているファルーカを操る、ナイル�
 quote: 「船頭は、金を見たら、自分の足を見る」
 :::
 
-::: person eg_petra
-name: ペトラ
-character: eg_petra
-call: 付箋の本の人
-title: 元図書館の司書
-description: ドイツから来た、元図書館の司書。二千四百年前にヘロドトスが書いた『歴史』を案内書にして、本に書いてある場所を確かめて回っている。本の話が間違っていたら黄色、当たっていたら緑の付箋を貼る。
-quote: 「その話、どこに書いてあるの？」
-:::
-
-::: person eg_cairo_museum_gardener
-name: イドリース
-character: eg_cairo_museum_gardener
-call: ほうきの男
-title: 博物館の掃除係
-description: タハリールの博物館で、館の中も前庭も掃除している。床のほこりの積もり方で、人が立ち止まらない所が分かる。ガイドたちの話を、掃きながら長年聞いてきた。
-:::
-
 ::: person eg_munir
 name: ムニール
 character: eg_munir
 call: 老紳士
 title: 名前の話が大好きな、元翻訳者
 description: 四十年、アラビア語と英語の翻訳をしてきた。夜のカイロタワーの展望台で、魔法瓶のお茶を飲みながら、塔の古いあだ名を教えてくれた。
-:::
-
-::: person eg_hadeel
-name: ハディール
-character: eg_hadeel
-call: 若い修復家
-title: 古い糊を外したい修復家
-description: 大エジプト博物館の若い修復家。像の耳についた古い糊を外したいと言って、三週間、ヤヒヤと言い合っている。
 :::
 
 ::: person eg_salma
@@ -376,14 +218,6 @@ name: サルマのおじいさん
 character: eg_salma_grandfather
 title: サルマのおじいさん
 description: 畑仕事をしている。今もコプトの暦で、種をまく日を数えている。孫の誕生日が来るたびに、月と賭けをして五日を勝ち取った神さまの話をする。孫には「ショーが始まると寝る」と言われているが、本当は寝ていない。
-:::
-
-::: person eg_raafat
-name: ラアファト
-character: eg_raafat
-call: 部屋の番の人
-title: 王のミイラの部屋の番
-description: 国立エジプト文明博物館の、王のミイラの部屋の番。来館者に静かにしてもらうのが仕事。「王のパスポート」のことを聞かれた回数を、毎日数えている。
 :::
 
 ::: word eg_cairo_word_ahlan_wa_sahlan
@@ -498,13 +332,6 @@ meaning: ゆったりした長い服
 note: 辞書の書き方は jallābiyya（ジャッラービーヤ）。エジプトでは j を g に近く読むので、ガラベーヤと書かれることが多い。ただし、辞書の発音では確かめていない。
 :::
 
-::: word eg_cairo_word_mabrouk
-word: مبروك
-reading: マブルーク
-meaning: おめでとう
-note: 結婚や合格など、うれしいことがあった人に言う。
-:::
-
 ::: word eg_cairo_word_ahlan
 word: أهلا
 reading: アハラン
@@ -519,25 +346,11 @@ meaning: 母
 note: 「ウンム・〇〇」と言うと、「〇〇のお母さん」という呼び名になる。親しみと敬いをこめた呼び方。
 :::
 
-::: word eg_cairo_word_kibt
-word: قبط
-reading: キブト
-meaning: コプト（の人びと）
-note: 古代ギリシャ語の「アイギュプティオス（エジプトの人）」から来た言葉。ギリシャ語で、エジプトは「アイギュプトス」。
-:::
-
 ::: word eg_cairo_word_aish_shamsi
 word: عيش شمسي
 reading: アエーシ・シャムシ
 meaning: 太陽のパン
 note: 上エジプト（エジプトの南）でふだん食べる、厚いパン。生地を日に当ててふくらませることから、この名が付いたと言われる。
-:::
-
-::: word eg_cairo_word_shams
-word: شمس
-reading: シャムス
-meaning: 太陽
-note: 「アエーシ・シャムシ（太陽のパン）」の「シャムシ」は、「太陽の」という形。
 :::
 
 ::: word eg_cairo_word_akhet
@@ -554,13 +367,6 @@ meaning: 二つの宮殿のあいだ
 note: カイロのムイッズ通りの一画の名前。千年ほど前、ここに二つの宮殿が向かい合って建っていた。マフフーズの小説の題にもなった。
 :::
 
-::: word eg_cairo_word_heit_el_ghurab
-word: حيط الغراب
-reading: ヘイト・エル＝グラーブ
-meaning: カラスの壁
-note: ギザで、ピラミッドを造った人たちが暮らした町の跡の呼び名。町の端に残る、長い石の壁の名前から来ている。
-:::
-
 ::: word eg_cairo_word_waqif
 word: واقف
 reading: ワーキフ
@@ -573,51 +379,6 @@ word: سرداب
 reading: セルダブ
 meaning: 地下室
 note: ペルシャ語から借りた言葉。もとのペルシャ語は「冷たい水」という意味だという。古代エジプトの墓では、像を入れて閉じた小部屋をこう呼ぶ。
-:::
-
-::: word eg_cairo_word_alo
-word: ألو
-reading: アロー
-meaning: もしもし
-note: フランス語の「アロー（allô）」から借りた言葉。電話に出るときにだけ使う。
-:::
-
-::: word eg_cairo_word_bab_al_hadid
-word: باب الحديد
-reading: バーブ・アル＝ハディード
-meaning: 鉄の門
-note: カイロの中央駅（ラムセス駅）も、町の人にこの名前で呼ばれている。
-:::
-
-::: word eg_cairo_word_m
-word: 𓅓
-reading: ム
-meaning: m の音を表す字
-note: 古代エジプトの字（ヒエログリフ）。フクロウの形で、一字で m の音を表す。
-mentions: フクロウの字
-:::
-
-::: word eg_cairo_word_r
-word: 𓂋
-reading: ル
-meaning: r の音を表す字
-note: 古代エジプトの字（ヒエログリフ）。人の口の形。もとは「口」という言葉を書く字で、そこから r の音を表すようになった。
-mentions: 口の字
-:::
-
-::: word eg_cairo_word_t
-word: 𓏏
-reading: ト
-meaning: t の音を表す字
-note: 古代エジプトの字（ヒエログリフ）。丸いパンの形とされる。もとは「パン」という言葉を書く字で、そこから t の音を表すようになった。
-mentions: パンの字
-:::
-
-::: word eg_cairo_word_snefru
-word: 𓋴𓄤𓅱
-reading: スネフェル
-meaning: わたしを完全にしてくれた（スネフェル王の名前）
-note: 古代エジプトの字（ヒエログリフ）。たたんだ布の字（s）、心臓とのどの形のネフェルの字（「よい・完全な」）、ウズラのひなの字（w）の三つ。アビドスの王名表では、名前の輪の中に、この三つの字で書いてある。
 :::
 
 ::: word eg_cairo_word_khenti
@@ -634,47 +395,11 @@ meaning: 川を下る・北へ行く
 note: 古代エジプトの字（ヒエログリフ）。帆のない舟の形で、「川を下る」という言葉に添えて書く。
 :::
 
-::: word eg_cairo_word_tjau
-word: 𓊡
-reading: チャウ
-meaning: 風・息
-note: 古代エジプトの字（ヒエログリフ）。帆の形で、この一字で「風」「息」という言葉を書ける。
-:::
-
 ::: word eg_cairo_word_shlel
 word: ϣⲗⲏⲗ
 reading: シュレール
 meaning: 祈る
 note: コプト語。ギリシャの字に、古代エジプトの崩し字（デモティック）から取った字を足して書く。はじめの ϣ（「シュ」の音）が、崩し字から来た字。
-:::
-
-::: word eg_cairo_word_netjerikhet
-word: 𓊹𓂋𓄡
-reading: ネチェリケト
-meaning: 神の体
-note: ジェセル王のホルス名（王の名の一つ）。古代エジプトの字（ヒエログリフ）で、棒に付けた旗の形が「神」、動物のおなかの形が「体」。あいだに、口の形の字（r）をはさんで書く。
-:::
-
-::: word eg_cairo_word_wedjat
-word: 𓂀
-reading: ウジャト
-meaning: 欠けのない目（ホルスの目）
-note: 古代エジプトの字（ヒエログリフ）。名前は「欠けていない」「無事な」という意味。この目の形のお守りも、たくさん作られた。
-mentions:
-:::
-
-::: word eg_cairo_word_wedjat_pieces
-word: 𓂁 𓂂 𓂃 𓂄 𓂅 𓂆
-reading: ウジャトのかけら
-meaning: 升（ヘカト）で量る穀物の、2分の1から64分の1
-note: 古代エジプトの字（ヒエログリフ）。左から2分の1、4分の1、8分の1、16分の1、32分の1、64分の1を表す、と1911年に唱えられた。2002年に、この説を疑う研究が出ている。
-:::
-
-::: word eg_cairo_word_aten
-word: 𓇋𓏏𓈖𓇳
-reading: アテン
-meaning: 日の円盤（太陽の神アテン）
-note: 古代エジプトの字（ヒエログリフ）。終わりの丸は、太陽を表す字。
 :::
 
 ::: word eg_cairo_word_amun
@@ -684,14 +409,6 @@ meaning: 神の名（テーベで、神々の王とされた）
 note: 古代エジプトの字（ヒエログリフ）。「隠す」「隠れている」という言葉と、同じ三つの字で書く。
 :::
 
-::: word eg_cairo_word_medjed
-word: 𓅓𓂝𓆓𓂧𓐦
-reading: メジェド
-meaning: 打つ者（神の名）
-note: 古代エジプトの字（ヒエログリフ）。死者の書での書き方。終わりの字（𓐦）だけでも、「打つ」という言葉を書ける。
-mentions:
-:::
-
 ::: word eg_cairo_word_medjedu
 word: 𓐦𓅱
 reading: メジェドゥ
@@ -699,40 +416,8 @@ meaning: （ホルスのために敵を）打つ者
 note: クフ王のホルス名（王の名の一つ）。古代エジプトの字（ヒエログリフ）。初めの字（𓐦）は、メジェドの名前の終わりの字と同じ。
 :::
 
-::: word eg_cairo_word_kull_sabah
-word: كل صباح
-reading: クッル・サバーフ
-meaning: 毎朝
-note: 「クッル」は「どの…も」、「サバーフ」は「朝」という意味。エジプトの話し言葉では、「クッル」は「コッレ」に近く聞こえる。
-:::
-
-::: word eg_cairo_word_shen
-word: 𓍶
-reading: シェン
-meaning: 囲むこと（ひもを結んで閉じた輪）
-note: 古代エジプトの字（ヒエログリフ）。いつまでも守る、という印。王の名前を囲む輪（カルトゥーシュ）は、この輪を長くのばした形。
-:::
-
-::: word eg_cairo_word_aigyptos
-word: Αἴγυπτος
-reading: アイギュプトス
-meaning: エジプト
-note: 古代ギリシャ語。メンフィスにあったプタハの神殿の名前（「プタハのカー（魂）の神殿」）から来た言葉だとされる。
-:::
-
 // 南行きの夜行列車で、彼女が読む「王家の谷のお墓の案内の本」の絵（旅の展示室。行の札は eg_cairo_depart.ink に書く）。
 // 取り込みの記録：authoring/research/egypt-myth-20261213/image-imports.md の「南行きの夜行列車」。
-
-::: exhibit eg_exhibit_cairo_train_book_of_gates
-name: 門の書の、門と太陽の舟
-place: ロンドンのサー・ジョン・ソーンズ博物館
-description: 古代エジプトの人は、太陽は夕方に西へ沈んだあと、舟に乗って地下の冥界を旅し、朝にまた東から昇ると考えました。その夜の旅を描いたのが「門の書」です。夜は12の時間に分かれていて、時間と時間の境目には、大きな門があります。
-description: 絵の左の縦に長い所が、夜の11番目の時間に入る門です。いちばん右の縦の列で、尾で立って上から下まで体を伸ばしているのが、門を見張る大蛇です。その左の、とげの並んだ壁の上では、二匹のコブラが、門の通り道に火を吐いています。太陽が通り抜けると門は閉まり、門の上にいる神々は、閉まる音を聞いて嘆く、と書かれています。
-description: 門の右にあるのが、門をくぐったばかりの太陽の舟です。羊の頭をした太陽の神が祠の中に立ち、そのまわりを、波のような線で描かれた大蛇メヘンが囲んで守っています。舟の前では四人の神が綱で舟を引き、その先を、大きな刃物を持った神々が歩いていきます。この先で待つ大蛇アポピスを切る神々です。上の段には太陽の円盤や星を運ぶ神々、下の段には冠をかぶった神々が並んでいます。
-description: この絵は、王家の谷のセティ1世の墓で見つかった石棺の、内側に彫られた絵を写したものです。石棺は、光が透けるほど白いアラバスターという石でできていて、彫った線には、もとは青い色が詰めてありました。ベルツォーニが墓から運び出してイギリスへ持ち帰り、のちにサー・ジョン・ソーンズが買い取りました。
-photo_note: 1864年の本の図版です（石棺に彫られた絵を写した線画）
-image: eg_img_cairo_train_book_of_gates
-:::
 
 ::: exhibit eg_exhibit_cairo_train_amduat_boat
 name: アムドゥアトの、真夜中の太陽の舟
