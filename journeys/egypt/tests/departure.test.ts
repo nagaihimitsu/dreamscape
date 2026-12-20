@@ -8,14 +8,14 @@ import { cityStart, sceneCallStep } from "../../../src/dev/scenario-builders";
 import { loadGame, saveGame, type StorageLike } from "../../../src/persistence";
 import { journeyStorage } from "../../../src/persistence/journey-storage";
 
-// エジプト編's quiz scene 「駅を見捨てた王」 (eg_cairo_depart.ink, 2026-11-30; a scene since docs/17 stage 2c-1): a reasoning quiz at
-// Cairo's departure, which a round trip (行き来できる都市) reaches before Cairo's finale (the finale waits for Luxor's clear). On the
-// first departure south it runs after the hotel's ticket scene and the letter's first reading at the station (when the player
-// leaves before resting: the remake's step 1, 2026-12-07), and before the night on the train; it saves and resumes at every step,
-// goes on to the night when it ends, its evening paper is given once, and later departures pass it.
+// エジプト編's first departure south from Cairo (eg_cairo_depart.ink; the 2026-12-20 rewrite took the station's reasoning quiz
+// away): when the player leaves before resting, the letter's first reading runs at the departure (-6), then the hotel's ticket
+// scene (-4) and the night on the train (-1), which gives the letter. It saves and resumes at every step, and later departures
+// run the short scene.
 
-const QUIZ = "eg_cairo_special_b_ramses_station";
-const TICKET = "eg_cairo_ticket_stub";
+const LETTER = "eg_cairo_letter";
+/** The night seats for two, one way (the cheapest fare of both departures). */
+const NIGHT_SEATS = 8080;
 const MAP = ["travel", "wait", "rest", "rent", "depart", "read_epilogue", "book_tour", "cancel_tour", "buy_outfit", "enter_shop", "wear_outfit"];
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
 
@@ -58,47 +58,37 @@ const depart = (state: GameState) => restore(openOccasion(state, { kind: "depart
 /** In the city's free time: its arrival and moments over. */
 const settledIn = (cityId: string) => (state: GameState) =>
   state.currentCityId === cityId && !state.occasion && !state.activeScene;
-const played = (state: GameState) => state.doneSceneIds.includes(QUIZ);
 
-describe("エジプト編 the quiz scene at Cairo's first departure south (before Cairo's finale)", () => {
-  it("runs after the ticket scene, resumes from saves, gives its paper once, and goes on to the night on the train", () => {
+describe("エジプト編 the first departure south from Cairo", () => {
+  it("reads the letter, buys the night seats, rides the train with the letter, and later departures run the short scene", () => {
     const cairo = cityStart("cairo");
     expect(cairo.completedCityIds).not.toContain("cairo");
     const departing = depart(cairo);
     const budget = departing.travelBudget;
-    // The hotel's ticket scene (-4) first: the night seats; the letter's first reading at the station (-3); the riddle notes
-    // (-2, written before the quiz in the same file: the item eg_cairo_riddle_notes, 2026-12-15); then the quiz (-2).
-    const platform = playUntil(departing, (state) => state.activeScene?.sceneId === QUIZ, ["night_seat"]);
-    expect(platform.travelBudget).toBe(budget - 8080);
-    expect(platform.currentCityId).toBe("cairo");
-    expect(platform.occasion).toMatchObject({ kind: "depart", cityId: "cairo", at: QUIZ,
-      started: ["eg_cairo_depart_first_hotel", "eg_cairo_depart_first_night", "eg_cairo_riddle_notes_start", QUIZ] });
-    expect(platform.inventory[TICKET]).toBeUndefined();
-    expect(platform.inventory.eg_cairo_riddle_notes).toBe("held");
-    // Played through saves (each step saved and loaded) on to the night on the train (-1).
-    const night = playUntil(reload(platform), (state) => state.activeScene?.sceneId === "eg_cairo_depart_first", [], reload);
-    expect(night.inventory[TICKET]).toBe("held");
-    expect(night.travelBudget).toBe(budget - 8080);
-    expect(night.occasion).toMatchObject({ kind: "depart", at: "eg_cairo_depart_first" });
-    expect(played(night)).toBe(true);
-    // On to Luxor, the paper kept (carried through the journey) and the quiz played once.
-    const luxor = playUntil(reload(night), settledIn("luxor"));
-    expect(luxor.inventory[TICKET]).toBe("held");
-    expect(luxor.travelBudget).toBe(budget - 8080);
+    const train = playUntil(departing, (state) => state.activeScene?.sceneId === "eg_cairo_depart_first", ["night_seat"], reload);
+    expect(train.travelBudget).toBe(budget - NIGHT_SEATS);
+    expect(train.currentCityId).toBe("cairo");
+    expect(train.occasion).toMatchObject({ kind: "depart", cityId: "cairo", at: "eg_cairo_depart_first",
+      started: ["eg_cairo_hotel_first_night", "eg_cairo_depart_first_hotel", "eg_cairo_depart_first"] });
+    expect(train.inventory[LETTER]).toBeUndefined();
+    // On to Luxor through saves, the letter given once (carried through the journey).
+    const luxor = playUntil(reload(train), settledIn("luxor"), [], reload);
+    expect(luxor.inventory[LETTER]).toBe("held");
+    expect(luxor.travelBudget).toBe(budget - NIGHT_SEATS);
 
-    // Back in Cairo, the next departure south passes the quiz and the first departure's scenes: the second one's scene runs.
-    const back = playUntil(depart(luxor), settledIn("cairo"), ["night_seat"]);
+    // Back in Cairo, the next departure south passes the first departure's scenes: the second one's scene runs.
+    const back = playUntil(depart(luxor), settledIn("cairo"), ["seat"]);
+    expect(back.travelBudget).toBe(budget - 2 * NIGHT_SEATS);
     const again = playUntil(depart(back), (state) => !!state.activeScene, ["night_seat"]);
     expect(again.activeScene?.sceneId).toBe("eg_cairo_depart_again");
     const south = playUntil(again, settledIn("luxor"), ["night_seat"]);
     expect(south.occasion).toBeNull();
-    expect(played(south)).toBe(true);
+    expect(south.inventory[LETTER]).toBe("held");
   });
 
-  it("is played on the way when a Luxor start is built (cityStart: the round trip from Cairo's start)", () => {
+  it("is ridden on the way when a Luxor start is built (cityStart: the round trip from Cairo's start)", () => {
     const luxor = cityStart("luxor");
     expect(luxor.currentCityId).toBe("luxor");
-    expect(played(luxor)).toBe(true);
-    expect(luxor.inventory[TICKET]).toBe("held");
+    expect(luxor.inventory[LETTER]).toBe("held");
   });
 });

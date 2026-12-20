@@ -5,7 +5,7 @@ import { requiredCitySpend } from "../../../scripts/progression-check";
 import { runtimeProgressionContent } from "../../../tests/fixtures/progression-content";
 
 // エジプト編's budget (a game value of the city data, 2026-11-29; the balance pass may change it) covers what both cities' finales
-// require at the least (each required main part at its cheapest fares and admission, the tour's Dahshur at its cheapest offer when it is among them), and the
+// require at the least (each required main part at its cheapest fares and admission), and the
 // sleeper train both ways at its cheapest paid fare (the night seats, chosen in the departure scenes; a free seat comes only
 // when no fare can be paid). Cairo's finale waits for Luxor's clear, so both cities are required.
 
