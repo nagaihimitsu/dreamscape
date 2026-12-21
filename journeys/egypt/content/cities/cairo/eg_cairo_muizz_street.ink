@@ -1,13 +1,14 @@
 INCLUDE modules.ink
 -> DONE
 
-// ムイッズ通りの夜のデート。布の店のハナーンが、毎晩「アフワへ行く」と出かける父（仕立て屋）の尾行を二人に頼む。
-// 父は、ズワイラ門近くの広場で年寄りの楽団に混ざり、向かいの格子窓の女の人が笑うように、わざと半拍おくれてタンバリンを叩いていた。
-// 噛み合いは、尾行中に父が振り返ったときの隠れ方と、ハナーンに何と言うか。最後に、窓の人も毎朝ハナーンの店に来ていたと分かる。
+// ムイッズ通りの夜のデート（2026-12-21 に書き直した）。
+// ここが何か：ファーティマ朝のカイロの、二つの宮殿の間を通っていた大通り。コツ：通りを歩くのはただ。古い建物に入るには共通の券がいる。
+// 見どころ：①格子の窓（マシュラビーヤ。中から見られずに外をのぞく窓）と、窓の下で半拍おくれてタンバリンを叩く仕立て屋 ②ズワイラ門の二本の塔（牢の中の誓い）。
+// 途中の屋台でコシャリを食べる（噛み合い1回目）。仕立て屋の「わざと外す」に、二人で何を言うか（噛み合い2回目）。
 
 ::: memory eg_cairo_date_muizz_street_memory
 title: 半拍おくれのタンバリン
-description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立て屋のお父さんの後をつけた。お父さんは毎晩、格子窓の下で、半拍おくれのタンバリンを叩いていた。
+description: 夜のムイッズ通りで、屋台のコシャリを食べた。格子窓の下では、仕立て屋のおじいさんが、窓の人を笑わせるために、わざと半拍おくれてタンバリンを叩いていた。
 :::
 
 === eg_cairo_date_muizz_street ===
@@ -16,7 +17,7 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # when: count cairo_stories >= 1
 # when: time night
 # hint: カイロの観光を一つ終えたあとの、夜に
-# person: eg_hanan
+# person: eg_cairo_tailor
 # on_done: count dates
 # background: eg_bg_cairo_muizz_street
 { cond("stage >= 3"):
@@ -28,99 +29,96 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
     夜なのに、昼より人が多いみたい
 }
 # speaker: narrator
-# term: eg_term_mashrabiya
-古い通りの両側に、灯りに照らされた石の建物が続いている。上の階には、木の格子をはめた窓が並んでいる。
-# speaker: narrator
-脇道の入口で、店の明かりを背にした女の人が、声をひそめてこちらを手招きした。
-# speaker: eg_hanan
-# unnamed
-ちょっと、そこのお二人。今夜、ひまでしょう？
-# speaker: eg_hanan
-# cutin: name
-ハナーンよ。この脇道で服の店をやってるの。……頼みがあるの。父の後を、こっそりつけてほしいの
+古い通りの両側に、灯りに照らされた石の建物が続いている。丸い屋根と細い塔が、夜空に白く浮かんでいた。
 # speaker: heroine
-# reaction: heroine,surprised,question
-……え？　尾行ですか？
-# speaker: eg_hanan
-# local_word: eg_cairo_word_ahwa
-父は毎晩この時間に、ひげを剃って、シャツにアイロンをかけて、「アフワへ行く」って出かけるの。近所の喫茶店よ
-# speaker: eg_hanan
-なのに、そのアフワの主人は、もう何か月も父の顔を見てないって言うのよ
-# speaker: eg_hanan
+# reaction: heroine,surprised_big,sparkle
+わ……。石の壁が、灯りで金色に見える
+# speaker: heroine
 # local_word: eg_cairo_word_bayn_al_qasrayn
-# term: eg_term_mahfouz
-# term: eg_term_riq
-この通りを舞台にした有名な小説があってね。昼は堅物のお父さんが、夜はこっそり歌い手の家でタンバリンを叩いてるの
-# speaker: eg_hanan
-母が死んで五年。父に好きな人がいたって、わたしは怒らない。ただ、知らないままなのが嫌なの
-# speaker: eg_hanan
-……でも、わたしがつけたら三歩で気づかれる。四十年、わたしの足音を聞いてきた人だから
+ここがムイッズ通り。千年くらい前、この町を都にした王朝の、二つの宮殿の間を通っていた大通りなんだって
 # speaker: heroine
 # emotion: teasing
-……やります。やらせてください。ね？
+通りを歩くのは、ただ。古いモスクや病院の中に入るには、通りの共通の券がいるの。今夜は、外から眺めるだけにしよう
 # speaker: narrator
-角の店から、白いシャツの老人が出てきた。髪をきちんとなでつけ、布でくるんだ平たい包みを脇に抱えている。
-# speaker: narrator
-# leave: eg_hanan
-十歩ほど離れて、二人で後をつけた。{heroine_name}は前を向いたまま、口もとだけで笑っている。
+通り沿いに、ひときわ大きな建物があった。高い塔の下に、丸い屋根が見える。
 # speaker: heroine
-# emotion: teasing
-包みの中身、何だろう。……平たいね。お皿くらいの大きさかな
+カラーウーンっていうスルタンが建てた、病院とお墓。病気で寝こんだとき、「治ったら、こんな病院を建てる」って誓ったって言われてるの
+# speaker: heroine
+# emotion: smile
+誓いをちゃんと守ると、こんなに大きな物が建っちゃうんだね
 # speaker: narrator
-老人が、ふと古い屋敷の前で足を止めた。上の階の格子窓を見上げ、それから、くるりとこちらを振り返った。
-* [近くの銅の店で、鍋を真剣に選ぶふりをする # option: pick_pot]
+通りの途中に、湯気の立つ屋台があった。大きな鍋がいくつも並び、人が皿を持って立ったまま食べている。
+# speaker: heroine
+# reaction: heroine,surprised_big,sparkle
+コシャリだ！　ガイドブックの「食べたい物」の、いちばん上に書いてあったの
+# speaker: narrator
+屋台の男が、皿にパスタと米と細い麺とレンズ豆を盛り、ひよこ豆をのせて、にんにくの効いたトマトのソースをかけた。てっぺんに、揚げた玉ねぎをひとつかみ。
+# speaker: heroine
+# emotion: happy
+パスタとお米と豆が、全部いっしょ……。お皿の中が、にぎやか
+# speaker: heroine
+# emotion: smile
+お肉は入ってないの。エジプトの人が、毎日みたいに食べる屋台のごはんなんだって。お酢をかけて食べるんだよ
+# speaker: narrator
+皿は一枚だけ来た。スプーンは二本、皿のふちに刺さっている。
+* [お酢を、たっぷりかけてみせる # option: vinegar]
     # profile: playful
     # memory: eg_cairo_date_muizz_street_memory
     { romance_result == "negative":
-        # speaker: narrator
-        鍋を一つ持ち上げたとたん、店の主人が身を乗り出して、鍋の自慢を始めた。
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
-        ……この鍋、あとでちゃんと断ってね。わたし、もう二回もうなずいちゃった
+        ……かけすぎ。ひと口目から、むせちゃった。わたしの分まで、すっぱくしないで
     - else:
-        # speaker: narrator
-        二人で一つの鍋をのぞきこんだ。彼女は鍋のふちを、こん、と叩いて、耳を寄せた。
         # speaker: heroine
         # reaction: heroine,teasing,music
-        ……いい音。これは、いい鍋です。たぶん
+        ……すっぱい。でも、おいしい。ねえ、もうちょっとだけ、かけて
     }
-* [彼女の袖を引いて、柱の陰に入る # option: pillar]
+* [「先にどうぞ」と、彼女の側に皿を回す # option: her_first]
     # profile: bold
     # memory: eg_cairo_date_muizz_street_memory
     { romance_result == "negative":
         # speaker: heroine
         # emotion: teasing
-        ……肘。肘が、まる見えだよ。柱一本に二人で隠れるのは、無理だって
+        じゃあ、遠慮なく。……あ、玉ねぎ、わたしのほうに全部寄せちゃった。ごめんね
     - else:
         # speaker: narrator
-        太い石の柱の陰に、二人で身を寄せた。二人で隠れるには、柱は少し細かった。
+        彼女はひと口食べて、もう一本のスプーンで同じだけすくい、こちらの口もとへ差し出した。
         # speaker: heroine
         # reaction: heroine,shy,blush
-        ……近い。……見つかりそうなことより、こっちのほうがどきどきする
+        ……おいしいものは、半分こ。早く。人が見てるから
     }
-* [「こんばんは」と、ふつうに挨拶する # option: greet]
+* [「おいしい」と、素直に言う # option: tasty]
     # profile: honest
     # memory: eg_cairo_date_muizz_street_memory
-    # speaker: narrator
-    老人は少し目を丸くして、「こんばんは」と丁寧に返し、また前を向いて歩きだした。
     { romance_result == "negative":
         # speaker: heroine
-        # reaction: heroine,exasperated,question
-        ……尾行って、相手に挨拶してよかったんだっけ
+        # emotion: teasing
+        それだけ？　……もっとあるでしょ。豆がほくほくとか、玉ねぎがかりかりとか
     - else:
         # speaker: heroine
-        # reaction: heroine,teasing_big,music
-        堂々としすぎ……！　でも、たしかに、いちばん怪しくない
+        # reaction: heroine,happy,music
+        でしょ。……今、すごくいい顔で食べてた。わたしまで、もっとおいしくなっちゃった
     }
 -
 # speaker: narrator
-# term: eg_term_bab_zuwayla
-老人は、二本の塔がそびえる大きな門の手前で、細い路地へ折れた。その先の小さな広場で、裸電球の下に、年寄りが三人、楽器を抱えて座っていた。
+皿は、あっという間に空になった。
+# speaker: heroine
+# emotion: smile
+おなか、いっぱい。……少し歩こう。食べたぶん
 # speaker: narrator
-老人は空いた椅子に座り、包みをほどいた。中から出てきたのは、縁に小さなシンバルが付いた、丸いタンバリンだった。
+# term: eg_term_mashrabiya
+屋台を離れて歩くと、古い屋敷の上の階に、木の格子をはめた張り出し窓が並んでいた。
+# speaker: heroine
+あの格子の窓はね、家の中の人が、外から見られずに外をのぞくための窓なの
+# speaker: heroine
+# term: eg_term_mahfouz
+# term: eg_term_riq
+この辺りが舞台の、有名な小説があってね。昼は堅物のお父さんが、夜はこっそり、宴でタンバリンを叩いてるの
+# speaker: narrator
+脇道の小さな広場で、裸電球の下に、年寄りが四人、楽器を抱えて座っていた。そのうちの一人、白いシャツの老人の膝に、縁に小さなシンバルの付いたタンバリンがある。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
-タンバリン……！　小説のお父さんと、同じ……！
+タンバリン……！　小説のお父さんと、同じ
 # speaker: narrator
 弦楽器と笛が、古い恋の歌を奏でだした。そこへ、老人のタンバリンが、しゃらん、と入った。……ほんの少し、おくれていた。
 # speaker: heroine
@@ -134,85 +132,76 @@ description: 夜のムイッズ通りで、ハナーンに頼まれて、仕立�
 # reaction: heroine,shy,music
 ……あ
 # speaker: narrator
-歌が終わった。老人はタンバリンを膝に置き、まっすぐこちらを見た。
+歌が終わった。老人はタンバリンを膝に置き、こちらに気づいて、小さく会釈した。
 # speaker: eg_cairo_tailor
-ハナーンに頼まれた探偵だな。さっき振り返ったときから、ばれているよ
-# speaker: eg_cairo_tailor
-ああいう格子の窓はな、昔、女たちが、自分の姿は見られずに外をのぞくための窓だった
-# speaker: eg_cairo_tailor
-あの窓の人は、若いころ、わたしが嫁にもらいそこねた人だ。今は、向こうもわたしも、つれあいに先立たれた身でね
+旅の人かね。……下手だろう。あの窓の人が笑うのは、わたしが拍子を外したときだけだ。だから、外す
 # speaker: heroine
 # emotion: surprised
-それで、毎晩、窓の下で……。でも、あの、タンバリンは……
-# speaker: eg_cairo_tailor
-下手だろう。あの人が笑うのは、わたしが拍子を外したときだけだ。だから、外す
+え……。じゃあ、今のは
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 ……わざと？
 # speaker: eg_cairo_tailor
 半分は、わざとだ。……残りの半分は、聞かないでくれ
-# speaker: heroine
-# reaction: heroine,teasing_big,music
-ふふっ……！
 # speaker: eg_cairo_tailor
-……それで、探偵どの。ハナーンには、何と言うつもりかね
-* [「見たとおり、全部話そう」 # option: tell_all]
+若いころ、嫁にもらいそこねた人でね。娘には、「アフワへ行く」と言って出てきている
+# speaker: heroine
+# emotion: smile
+見られずに見るための窓なのに……あの人、ちゃんと見てほしくて、明かりをつけてるみたい
+# speaker: narrator
+格子の奥の影が、こちらへ小さく手を振ったように見えた。老人はあわてて、タンバリンを膝の上で持ち直した。
+* [「わざと外せるのは、上手な人だけだね」 # option: skilled]
     # profile: honest
     { romance_result == "negative":
         # speaker: heroine
         # emotion: teasing
-        全部？　……話すのは行き先だけ。詳しいことは、お父さんから。探偵にも、守秘義務があるんです
-        # speaker: eg_cairo_tailor
-        ……ハナーンの探偵にしては、話が分かる
-    - else:
-        # speaker: heroine
-        # emotion: smile
-        うん。知らないのが嫌だって言ってたもんね。……全部話そう。タンバリンが半拍おくれてることも
-        # speaker: eg_cairo_tailor
-        半拍のことは、言わなくていい
-    }
-* [「お父さんが自分で言うまで、黙っていよう」 # option: keep_secret]
-    # profile: attentive
-    { romance_result == "negative":
-        # speaker: heroine
-        # emotion: teasing
-        黙ってるの？　わたし、たぶん顔に出るよ。ハナーンさんの前で黙ってる自信、ないもん
+        ほめすぎ。……おじいさん、照れて、次の曲で本当に外しちゃうよ
     - else:
         # speaker: eg_cairo_tailor
-        ……助かる。来週あたり、自分で言う。たぶんな
+        ……そう言ってくれたのは、あんたが二人目だ
         # speaker: heroine
-        # emotion: teasing
-        たぶん、なんだ
+        # reaction: heroine,teasing,question
+        一人目は、あの窓の人？
     }
-* [「タンバリンのことだけ、言おう」 # option: only_tambourine]
+* [「僕も今度、わざと何か外してみる」 # option: try_it]
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sigh
-        それだけ？　……ハナーンさん、かえって心配するよ。小説のお父さんと同じなんだから
+        あなたのは、わざとじゃなくて、いつも外れてるでしょ
     - else:
         # speaker: heroine
         # reaction: heroine,teasing_big,music
-        それ、いいね。うそじゃないし。……「タンバリンが、すごく下手でした」って
+        ……じゃあ、外したら、ちゃんと笑ってあげる。窓の人みたいに
+    }
+* [「窓の人も、きっと、わざとだって分かってる」 # option: she_knows]
+    # profile: attentive
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: teasing
+        それ、言っちゃだめ。分かってないふりをするのが、窓の人のやさしさなんだから
+    - else:
         # speaker: eg_cairo_tailor
-        ……ひどい探偵どもだ
+        ……そうだろうか
+        # speaker: heroine
+        # emotion: smile
+        そうですよ。分かってて、毎晩、明かりをつけてるんです
     }
 -
 # speaker: narrator
 # leave: eg_cairo_tailor
-脇道の店に戻ると、ハナーンが立ち上がった。彼女が口を開く前に、ハナーンはその顔をじっと見て、肩の力を抜いた。
-# speaker: eg_hanan
-……女の人ね。それも、悪い話じゃないって顔をしてる。ズワイラ門の近くの、格子の窓の、白い髪の人？
+# term: eg_term_bab_zuwayla
+広場を出ると、通りの南の端に、大きな門が見えた。門の上に、細い塔が二本、並んで立っている。
 # speaker: heroine
-# reaction: heroine,surprised_big,exclamation
-……知ってたんですか！？
-# speaker: eg_hanan
-やっぱり、ファーティマおばさんね。あの人、三年前から毎朝、うちの店で、いちばん安いハンカチを一枚だけ買っていくの
-# speaker: eg_hanan
-そのたびに、「お父さんは元気？」って聞くのよ。……七十にもなって、二人とも格子ごしなんだから
+ズワイラ門。昔、門の横の牢屋に入れられた人が、「王さまになれたら、この牢を祈りの場所にする」って誓ったんだって
 # speaker: heroine
-# emotion: smile
-見られずに見るための窓なのに……あの二人、本当はお互いに見てほしかったくせにね
+# emotion: surprised
+その人、本当に王さまになって、牢を壊してモスクを建てたの。あの二本の塔は、そのモスクの塔なんだよ
+# speaker: heroine
+# emotion: teasing
+病院も、モスクも、誓いから。窓の下のタンバリンも、毎晩の約束みたいなものだよね
+# speaker: narrator
+二本の塔のてっぺんに、月が引っかかっていた。
 { cond("stage >= 3"):
     # speaker: narrator
     帰り道、彼女はこちらの手の甲を指先で、とん、とん、と叩いた。三つ目だけ、少しおくれた。

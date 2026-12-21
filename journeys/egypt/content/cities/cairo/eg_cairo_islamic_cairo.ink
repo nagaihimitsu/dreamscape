@@ -1,11 +1,14 @@
 INCLUDE modules.ink
 -> DONE
 
-// イスラーム地区（スルタン・ハサン・モスク、アズハル・モスク）の場所のファイル。2026-12-20 に短く書き直した（差しこみ「ピラミッドの白い石」を消した）。
-// 流れ：スカーフ → 観光案内（スルタン・ハサン・モスクの中）→ 本筋（門の前で学生アマルと、電話の向こうの祖母。門の向き・描きかけの飾り → 歩いてアズハルの床屋の門）→ 観察。
-// 調べは research/egypt-myth-20261213/sites/cairo_citadel_islamic.md の2章と3章。
+// イスラーム地区（スルタン・ハサン・モスク、アズハル・モスク）の場所のファイル。
+// ここは何か：スルタン・ハサンが14世紀に城塞の下に建てた、モスクと学生の住む学校。それから、10世紀に建ったカイロで最初のモスクで、千年続く学びの場のアズハル・モスク。
+// 見どころ（歩く順）：スルタン・ハサンの高い門（クイズ1：門の向き）→ 門のくぼみの彫りかけの飾り（クイズ2）→ 四つの広間の中庭と、ランプの鎖・学生の部屋 →
+//   歩いてアズハルへ：頭が二つある塔 → 床屋の門（クイズ3）→ 寄せ集めの柱。
+// コツ：服装（腕や脚が隠れる服。スカーフは入口で借りられる）。スカーフの場面と、アマルの巻き方の一言。
+// 案内役は、アズハルで学ぶアマル。調べは research/egypt-myth-20261213/sites/cairo_citadel_islamic.md の2章と3章、research/egypt-cairo-20261129/main.md の6章。
 
-// 本筋の前。スルタン・ハサン・モスクの入口で、スカーフを借りるか、自分のを巻くか。自分のを巻くと eg_cairo_scarf_self（ギザで読む）。
+// 本筋の前。スルタン・ハサン・モスクの入口で、服装のコツと、スカーフを借りるか、自分のを巻くか。自分のを巻くと eg_cairo_scarf_self（ギザで読む）。
 === eg_cairo_islamic_scarf ===
 # scene
 # at: scene eg_cairo_main_islamic_cairo_battle
@@ -14,12 +17,14 @@ INCLUDE modules.ink
 # speaker: narrator
 # photo: eg_album_c263 # photo_caption: 畳んだ灰色の布を抱えた係の人
 # term: eg_term_sultan_hasan
-# term: eg_term_shoes
-スルタン・ハサン・モスクの門の前で、靴を脱いで預けた。脇では係の人が、髪を覆うための灰色の布を何枚も抱えている。
+スルタン・ハサン・モスクの門の前で、係の人が、髪を覆うための灰色の布を何枚も抱えていた。入っていく女の人に貸している。
+# speaker: heroine
+# emotion: smile
+モスクには、腕や脚が隠れる服で来るといいんだって。今日は長袖と長いスカートにして、正解だったね
 # speaker: heroine
 # emotion: worried
 # term: eg_term_scarf
-わたしも、スカーフを鞄の底に入れてきたんだ。でも、巻き方がよく分からなくて。借りたほうが、ちゃんとして見えるのかな
+スカーフも、鞄の底に入れてきたんだ。でも、巻き方がよく分からなくて。借りたほうが、ちゃんとして見えるのかな
 * [「借りれば、迷わなくてすむよ」 # option: borrow]
     # speaker: heroine
     # emotion: smile
@@ -54,7 +59,7 @@ INCLUDE modules.ink
 
 ::: observation cairo_islamic_cairo
 name: イスラーム地区
-description: 城塞のすぐ下に建つスルタン・ハサン・モスクと、千年続く学びの場、アズハル・モスク。斜めを向いた門の前で、学生が電話の向こうの祖母に、門の話をしている。
+description: 城塞のすぐ下に建つスルタン・ハサン・モスクと、千年続く学びの場、アズハル・モスク。斜めを向いた門の前で、アズハルの学生が、門の写真を撮っている。
 image_asset: eg_img_cairo_islamic_cairo
 clues: eg_obs_cairo_islamic_cairo_minaret eg_obs_cairo_islamic_cairo_dome eg_obs_cairo_islamic_cairo_roofline
 :::
@@ -118,8 +123,7 @@ image: eg_img_cairo_islamic_azhar_minarets
 :::
 
 
-// 観光案内（スルタン・ハサン・モスクの中）。門の向きと、門の描きかけの飾りは本筋のクイズで問うので、ここでは言わない。
-// 中では彼女が自分から少し距離をあける（# stand: apart）。
+// 観光案内（スルタン・ハサン・モスクの門の下）。ここは何か、と今日見る物。門の向きと、門の描きかけの飾りは本筋のクイズで問うので、ここでは言わない。
 === eg_cairo_islamic_cairo_guide ===
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
@@ -127,30 +131,17 @@ image: eg_img_cairo_islamic_azhar_minarets
 # speaker: heroine
 # emotion: surprised
 門だけで、ビルみたいな高さ……
-# speaker: narrator
-暗い通路を曲がって進むと、急に、四角い中庭の上に空が開けた。中庭の四方に一つずつ、大きなアーチの口を開けた広間がある。
 # speaker: heroine
-# stand: apart
-中では、少し離れて歩くね。……そのほうが、一人でちゃんと見られる気がするの
-# speaker: narrator
-# term: eg_term_mosque_lamp
-正面の広間の高い天井から、長い鎖が何十本も下がっていた。昔は鎖の一本一本に、絵付けをしたガラスのランプが吊られていたという。
+# term: eg_term_sultan_hasan
+ここはスルタン・ハサン・モスク。スルタン・ハサンが建てた、お祈りの場所で、学生が住みこんで学ぶ学校でもあったの
 # speaker: heroine
-# emotion: surprised
-全部のランプに灯りがともってたら、星空みたいだったのかな
-# speaker: narrator
-中庭の四隅の小さな扉をのぞくと、奥にまた小さな中庭があって、何階分もの小部屋の窓が並んでいた。学生たちが住んでいた部屋だ。
-# speaker: heroine
-モスクの中に、もう一つ町があるみたい
-# speaker: narrator
-外へ出ると、すぐ上の丘に、城塞の壁と、鉛筆のように細い二本の塔が見えた。目と鼻の先だ。
-# speaker: heroine
-# stand: near
-お城、すぐそこだね。……あっちからも、こっちが丸見えなんだろうな
+# emotion: teasing
+今日見たいのは、この門と、中の広い中庭。それから、歩いてアズハル・モスクまで行くよ
 ->->
 
-// ───── 本筋。門の前の石段で、アズハル大学の学生アマルと、電話の向こうの村の祖母。祖母は「門の話を一日一つ」の約束を、門がいくつ出ても一つだと言い張る。
-// 門の向き（第1問）→ 彼女が見つける描きかけの飾り（第2問）→ 歩いてアズハルへ、床屋の門（第3問）→ 柱の話は「明日の分」。
+// ───── 本筋。門の前の石段で、アズハル大学の学生アマルが案内役になる（毎晩、村の祖母にカイロの話を一つ電話で聞かせている）。
+// 門の向き（第1問）→ 彼女が見つける描きかけの飾り（第2問）→ 主人公の選択（噛み合い）→ 中庭・ランプの鎖・学生の部屋 →
+// 歩いてアズハルへ（ここは何か）→ 頭が二つある塔 → 床屋の門（第3問）→ 寄せ集めの柱。
 === eg_cairo_main_islamic_cairo_battle ===
 # scene
 # title: 門の話は、一日一つ
@@ -160,39 +151,32 @@ image: eg_img_cairo_islamic_azhar_minarets
 -> eg_cairo_islamic_cairo_guide ->
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
-門の前の石段の端で、リュックを抱えた若い女性が、携帯を耳に当てて門を見上げていた。
-# speaker: eg_amal
-# unnamed
-……うん、おばあちゃん。今、門の前。……大きいよ。大きいとしか言えないくらい
-# speaker: eg_amal
-# unnamed
-え？　向き？　……向きって、何の向き？
-# speaker: narrator
-女性はこちらに気づくと、背筋をぴんと伸ばした。
+門の前の石段の端で、リュックを抱えた若い女性が、門を見上げて携帯で写真を撮っていた。
 # speaker: eg_amal
 # introduce: eg_amal
 # term: eg_term_azhar
-失礼しました。アズハル大学で学んでいる、アマルといいます
+こんにちは。アズハル大学で学んでいる、アマルといいます
 # speaker: eg_amal
-毎晩、村の祖母に、カイロの話を一日一つ電話で聞かせているんです。今日は門の話。……ところが、祖母のほうが詳しくて
+毎晩、村の祖母に、カイロの話を一つ電話で聞かせているんです。今日は門の話。よかったら、ご一緒にどうぞ
+# speaker: heroine
+# emotion: happy
+毎晩一つずつ？　すてき。じゃあ、今日はわたしたちも聞き役だね
 # speaker: eg_amal
 # term: eg_term_scarf
 あ、布の端をこちらへ回すと、落ちにくくなりますよ
 # speaker: heroine
 # emotion: smile
 ほんとだ。……ありがとうございます
-# speaker: narrator
-アマルが画面を押すと、スピーカーから、年を取った女の人のゆっくりした声がした。
-# speaker: eg_amal_grandmother
-聞こえるかい、外国の人。……門は、両側の壁とまっすぐ並んでいるかい
+# speaker: eg_amal
+少し離れて、門を見てください。門は、両側の壁とまっすぐ並んでいますか？
 # speaker: narrator
 # exhibit: eg_exhibit_cairo_islamic_portal
-少し離れて見ると、門は壁の線からはみ出して、斜めにぐいと顔を突き出していた。
+石段を下りて振り返ると、門は壁の線からはみ出して、斜めにぐいと顔を突き出していた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
 ほんとだ。門だけ、よそ見してるみたい
-# speaker: eg_amal_grandmother
-そうだろう。わたしの父さんも、そう言ってたよ。……どっちを見てるか、分かるかい
+# speaker: eg_amal
+よそ見……。じゃあ、どっちを見ていると思いますか？
 
 ::: quiz eg_cairo_islamic_portal_angle
 difficulty: easy
@@ -216,15 +200,11 @@ wrong: 祈る方角や船着き場ではなく、すぐ上の城塞のほうで�
     # term: eg_term_sultan
     正解は、お城のほうなんです。スルタンが上の宮殿から見下ろしたときに、見栄えがするように
 }
-# speaker: eg_amal_grandmother
-ほらね。王さまっていうのは、自分の建てた物を、自分の窓から眺めたいのさ
 # speaker: heroine
 # emotion: teasing
 門が、お城に向かって「どうですか」って胸を張ってるみたい
 # speaker: eg_amal
-……祖母に、今の言い方、そのまま伝えてもいいですか
-# speaker: eg_amal_grandmother
-もう聞こえたよ。いい言い方だね。父さんより、うまいよ
+……今の言い方、祖母に伝えてもいいですか。きっと喜びます
 # speaker: narrator
 # term: eg_term_arabesque
 # exhibit: eg_exhibit_cairo_islamic_portal_medallions # exhibit_focus: 0.2 0.76 0.66 0.18
@@ -236,10 +216,8 @@ wrong: 祈る方角や船着き場ではなく、すぐ上の城塞のほうで�
 # speaker: narrator
 # exhibit: eg_exhibit_cairo_islamic_portal_medallions # exhibit_focus: 0.23 0.79 0.11 0.13
 アマルが顔を近づけた。左の飾りは、模様の線が石に細く引いてあるだけで、彫られていない。
-# speaker: eg_amal_grandmother
-何だい。何を見つけたんだい
 # speaker: eg_amal
-おばあちゃん、門に、線を描いただけの飾りがあるの。……これは、わたしも知らなかった
+これは、わたしも知りませんでした。……何の線だと思います？
 
 ::: quiz eg_cairo_islamic_unfinished_portal
 difficulty: medium
@@ -263,16 +241,12 @@ wrong: 落書きや、すり減った跡ではありません。親方が石に�
 }
 # speaker: eg_amal
 スルタンは、このモスクができ上がる前に亡くなって、工事もやがて止まったと習いました
-# speaker: eg_amal_grandmother
-じゃあ、その弟子は、明日彫るつもりで、のみを置いて帰ったんだね。……それから六百年あまり、ずっと「明日」のままなんだよ
 # speaker: heroine
 # emotion: smile
 # exhibit: eg_exhibit_cairo_islamic_portal_medallions # exhibit_focus: 0.2 0.76 0.66 0.18
 彫られなかったから、親方が描いた線が、そのまま見られるんだ。親方の手書きの字みたい
 # speaker: eg_amal
-親方の手書き……。それも、祖母に伝えていいですか
-# speaker: eg_amal_grandmother
-もう聞こえてるよ。……そっちの、黙っている人。あなたは、門の前で何を見てたんだい
+親方の手書き……。それも、祖母に伝えます。……そちらの方は、門の前で何を見ていましたか？
 * [「よそ見してる門を」 # option: watched_gate]
     # profile: playful
     { romance_result == "negative":
@@ -304,36 +278,68 @@ wrong: 落書きや、すり減った跡ではありません。親方が石に�
     - else:
         # speaker: heroine
         # reaction: heroine,shy,blush
-        ……おばあさま、今のは、聞かなかったことにしてください
-        # speaker: eg_amal_grandmother
-        もう聞こえたよ
+        ……アマルさん、今のは、おばあさまに伝えないでください
+        # speaker: eg_amal
+        ……ちょっと、迷います
     }
 -
-# speaker: eg_amal_grandmother
-ふふ。……さあ、次はアズハルだよ。父さんが通った門を、まだ見せてもらってないからね
+# speaker: narrator
+# term: eg_term_shoes
+門の中で靴を脱いで、入口の番の人に預けた。
+# speaker: narrator
+暗い通路を曲がって進むと、急に、四角い中庭の上に空が開けた。中庭の四方に一つずつ、大きなアーチの口を開けた広間がある。
+# speaker: heroine
+# stand: apart
+中では、少し離れて歩くね。……そのほうが、一人でちゃんと見られる気がするの
+# speaker: narrator
+# term: eg_term_mosque_lamp
+正面の広間の高い天井から、長い鎖が何十本も下がっていた。昔は鎖の一本一本に、絵付けをしたガラスのランプが吊られていたという。
+# speaker: heroine
+# emotion: surprised
+全部のランプに灯りがともってたら、星空みたいだったのかな
+# speaker: narrator
+中庭の四隅の小さな扉をのぞくと、奥にまた小さな中庭があって、何階分もの小部屋の窓が並んでいた。
 # speaker: eg_amal
-今日の話は一つだけ、って約束でしょう
-# speaker: eg_amal_grandmother
-約束は「門の話」を一つだよ。門がいくつ出てきても、門の話は門の話だろう
+学生たちの部屋です。四つの学派に分かれて、それぞれ先生が一人と、学生が百人ずつ住んでいたそうです
 # speaker: eg_amal
-……すみません。アズハルまでは、歩いて二十分ちょっとです。よろしければ、ご一緒に
+部屋の窓は、大きな中庭には向いていません。中庭は町の人がお祈りする場所なので、学生が静かに勉強できるように、と考えられています
+# speaker: heroine
+モスクの中に、もう一つ町があるみたい
+# speaker: narrator
+正面の広間の奥の扉をくぐると、大きな丸屋根の下の部屋に出た。真ん中に、木の柵で囲まれた棺が置いてある。
+# speaker: eg_amal
+ここはお墓の部屋です。でも、スルタン・ハサンは、ここに眠っていないんです
+# speaker: eg_amal
+モスクができる前に、自分の家来に殺されて、亡きがらは見つからなかった。ここに眠っているのは、幼い二人の息子です
+# speaker: heroine
+# emotion: serious
+自分のために建てたお墓に、本人がいないんだ……
+# speaker: narrator
+外へ出ると、すぐ上の丘に、城塞の壁と、鉛筆のように細い二本の塔が見えた。目と鼻の先だ。
+# speaker: heroine
+# stand: near
+お城、すぐそこだね。……あっちからも、こっちが丸見えなんだろうな
+# speaker: eg_amal
+アズハルまでは、歩いて二十分ちょっとです。旧市街の道を通って行きましょう
 # speaker: narrator
 # term: eg_term_minaret
 # exhibit: eg_exhibit_cairo_islamic_azhar_minaret # exhibit_focus: 0.61 0.08 0.08 0.5
-旧市街の細い道を抜けると、アズハル・モスクの正面に出た。門の上に突き出した塔の一本は、てっぺんが二つに分かれている。
+細い道を抜けると、アズハル・モスクの正面に出た。形の違う塔が何本か並び、その一本は、てっぺんが二つに分かれている。
+# speaker: eg_amal
+ここがアズハル・モスク。千年以上前に建った、カイロで最初のモスクです。それからずっと、学生が学んできました。わたしも、その一人です
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-あの塔、頭が二つある
+見て、あの塔。頭が二つある
 # speaker: eg_amal
 # term: eg_term_ghuri
-五百年ほど前に建った塔です。さっきのスルタン・ハサン・モスクにも、昔は頭が二つある塔があったそうです。倒れて建て直したので、今はふつうの形ですけど
+五百年ほど前に、スルタン・ガウリーが建てた塔です。塔は一本ずつ、建てた人が違うんです。昔のスルタンたちは、名高いアズハルに自分の塔を立てたかったんですね
+# speaker: eg_amal
+さっきのスルタン・ハサン・モスクにも、昔は頭が二つある塔があったそうです。倒れて建て直したので、今はふつうの形ですけど
 # speaker: heroine
 # emotion: surprised
 向こうでなくなった形が、こっちの塔に引っ越してきたみたい
-# speaker: eg_amal_grandmother
-それで、床屋の門はどこだい
 # speaker: eg_amal
-……今から話すから、待って、おばあちゃん
+入口のこの門には、変わった名前があるんです。「床屋の門」っていうんですけど、なぜだと思います？
 
 ::: quiz eg_cairo_islamic_barbers_gate
 difficulty: easy
@@ -355,39 +361,27 @@ wrong: 建てた人の仕事や、礼拝の決まりから来た名前ではあ�
     # speaker: eg_amal
     学生たちが、この門の外で頭を剃ってもらったから、床屋の門なんです
 }
+# speaker: eg_amal
+学生に米のスープを配った「スープの門」もあるんですよ
 # speaker: heroine
 # emotion: happy
-床屋さんの門かあ。学校の門なのに、急に生活の匂いがしてきたね
-# speaker: eg_amal_grandmother
-父さんも、ここで頭を剃ってもらったんだよ。それから、スープの門で、学生に配る米のスープの列に並んだって
-# speaker: eg_amal
-……おばあちゃん、そのスープの話、初めて聞いたよ
-# speaker: eg_amal_grandmother
-聞かれなかったからね
+床屋さんの門に、スープの門かあ。学校の門なのに、急に生活の匂いがしてきたね
+# speaker: narrator
+床屋の門をくぐると、白い大理石の床の中庭が広がっていた。まわりを、先の少しとがったアーチが囲んでいる。
 # speaker: heroine
-あの……そのスープ、おいしかったって言ってましたか
-# speaker: eg_amal_grandmother
-まずかった、ってさ。でも、毎朝並んだそうだよ。……列に、同じ村から来た顔なじみがいたからだって
+# emotion: surprised
+まぶしい……。床が、日の光を全部はね返してるみたい
+# speaker: narrator
+中庭を抜けて祈りの間をのぞくと、大理石の柱がずらりと並んでいた。よく見ると、太さも色も、一本一本違う。
+# speaker: eg_amal
+ファラオやローマ、コプトの時代の建物から、運んできて使った柱なんです。高さがそろわない分は、柱の台の厚さで合わせています
 # speaker: heroine
 # emotion: smile
-まずいのに、毎朝並んだんですね。……その気持ち、分かる気がします
-# speaker: eg_amal
-中の柱は、一本一本、太さも色も違うんです。ファラオやローマの時代の建物から運んできた柱で——
-# speaker: eg_amal_grandmother
-その話、今聞きたいね
-# speaker: eg_amal
-だめ。それは明日の分
-# speaker: eg_amal_grandmother
-柱一本分だけ。前借りでいいから
-# speaker: eg_amal
-前借りはなし。……一日一つって言ったのは、おばあちゃんでしょう
-# speaker: heroine
-# reaction: heroine,smile,music
-ふふっ……
+生まれた時代の違う柱が、並んで同じ屋根を支えてるんだね
 {
 - quiz_score == 3:
     # speaker: eg_amal
-    祖母には、外国の方が全問正解だったと伝えます。……少し、悔しいです
+    全問正解ですね。祖母には、外国の方に負けたと伝えます。……少し、悔しいです
 - quiz_score == 2:
     # speaker: eg_amal
     二問も正解ですね。祖母には、三問と伝えておきます。……冗談です
@@ -395,15 +389,13 @@ wrong: 建てた人の仕事や、礼拝の決まりから来た名前ではあ�
     # speaker: eg_amal
     大丈夫です。わたしも、入学したころは、門の名前ひとつ知りませんでした
 }
-# speaker: eg_amal_grandmother
-じゃあ、また明日。……早めに電話しておいで。柱の話が待ってるからね
 # speaker: eg_amal
-……たぶん明日は、わたしがかけるより先に、祖母のほうからかかってきます
+今夜の祖母への話は、門の話にします。柱の話は、明日の分です
 # speaker: narrator
 # leave: enemy
-アマルは深く頭を下げて、門の中へ入っていった。リュックが、背中で小さく揺れた。
+アマルは深く頭を下げて、祈りの間の奥へ入っていった。リュックが、背中で小さく揺れた。
 # speaker: heroine
 # emotion: teasing
-アマルさん、今日のうちに柱を下見しておくんだね。……明日の話は、おばあさまより先に知っておかないと
+アマルさん、明日の話の下見に行ったんだね。……わたしたちも、もう少し柱を見ていこうか
 -> observe ->
 -> END

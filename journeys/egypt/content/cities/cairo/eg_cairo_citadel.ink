@@ -2,15 +2,14 @@ INCLUDE modules.ink
 -> DONE
 
 // シタデルとムハンマド・アリー・モスクの場所のファイル。
-// 観光案内 → 本筋「時計のお返し」（収集家ラシード）→ 観察 → 本筋の後の寄り道（坂の下のカルカデ売り）。
-// 芯：止まった時計が一日に二度だけ正しくなる瞬間を見に来たラシード。値段は約束の人で、言いすぎた分・うまいことを言われた分は硬貨で払う。
-//   彼女は終わりに、もらった硬貨を「おしゃべりなので」と返し、ラシードは「ナビーラと同じことを言う」。
-// クイズは2問：時計と引き換えのオベリスク／主君と戦いながら主君の都の形で建てたモスク。
-// 調べは research/egypt-myth-20261213/sites/cairo_citadel_islamic.md の1章（MA1・MA2・MA4・MA5・MA7）。
+// ここは何か：サラディンが築いた丘の上の城塞と、その中に19世紀にムハンマド・アリーが建てた、イスタンブール風のモスク。
+// 見どころ（歩く順）：中庭の清めの泉と時計塔（クイズ1：オベリスクとの交換）→ 祈りの間のアラバスターの壁 → 丸屋根（クイズ2：主君と戦いながら主君の都の形で）→ 柵の奥の墓。
+// コツ：券と時間（外国の大人は550ポンド、最後の入場は16時。値段は約束の人、ラシードが言う）。モスクでは靴を脱ぐ。
+// 調べは research/egypt-myth-20261213/sites/cairo_citadel_islamic.md の1章、research/egypt-cairo-20261129/main.md の5章。
 
 ::: observation cairo_citadel
 name: シタデルとムハンマド・アリー・モスク
-description: 丘の上の城塞と、オスマン朝の形のモスク。中庭の時計塔は止まっていて、その下で収集家のラシードが、自分の腕時計と時計塔の文字盤を見比べている。
+description: 丘の上の城塞と、オスマン朝の形のモスク。中庭の時計塔の下で、収集家のラシードが、足場の奥の文字盤を見上げている。
 image_asset: eg_img_cairo_citadel
 clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets eg_obs_cairo_citadel_dome
 :::
@@ -46,44 +45,39 @@ image: eg_img_term_coin_50_piastres
 photo_note: Sara Adel Sayed さんが2019年に撮った写真です（Wikimedia Commons、CC BY-SA 4.0）。並べて撮った何枚かの硬貨のうちの1枚です
 :::
 
-// 観光案内（本筋の場面が最初に呼ぶ）。鉛筆の形の塔、アラバスターの壁、寄りかかる丸屋根、止まった時計塔。
+// 観光案内（本筋の場面が最初に呼ぶ）。ここは何か（サラディンの城塞と、ムハンマド・アリーのモスク）→ 見たい三つ → 靴を脱いで中庭 → 清めの泉 → 時計塔。
 === eg_cairo_citadel_guide ===
 # background: eg_bg_cairo_citadel
 # speaker: narrator
-長い坂を上りきると、丘のてっぺんに、丸屋根を重ねたモスクが立っていた。両わきに、細くとがった塔が二本そびえている。
+長い坂を上りきると、丘のてっぺんに、丸屋根を重ねた大きなモスクが立っていた。両わきに、鉛筆のように細くとがった塔が二本そびえている。
 # speaker: heroine
-# emotion: surprised
-あの塔、鉛筆みたい。来る途中に見たモスクの塔と、形が違うね
+# term: eg_term_muhammad_ali
+ここがシタデル。サラディンが築いた、丘の上のお城だよ。あのモスクは、お城の中に、十九世紀にムハンマド・アリーが建てたの
+# speaker: heroine
+# emotion: teasing
+今日見たいのは三つ。中庭の時計塔と、白い石の壁と、大きな丸屋根
 # speaker: narrator
 # term: eg_term_shoes
-# term: eg_term_alabaster
-靴を脱いで中へ入ると、壁も太い柱も、乳白色の石で覆われていた。アラバスターという石だ。
+モスクの入口で靴を脱いで、手に持って中庭へ入った。回廊に囲まれた広い中庭の真ん中に、木の屋根をかぶった泉がある。
 # speaker: heroine
-# emotion: happy
-石なのに、ろうそくみたいな色。触ったら温かそう
-# speaker: narrator
-見上げると、真ん中の大きな丸屋根に、半分に切ったような丸屋根が四つ寄りかかっていた。内側は一面、金の模様だ。
-# speaker: heroine
-# reaction: heroine,smile,music
-大きい丸屋根に、小さい丸屋根がみんなで寄りかかってる。家族写真みたい
-# speaker: narrator
-# term: eg_term_muhammad_ali
-祈りの間の隅の、青銅の柵の奥に、このモスクを建てたムハンマド・アリーが眠っている。
+お祈りの前に、体を清めるための泉だよ。屋根の裏にも、絵が描いてあるね
 # speaker: narrator
 # term: eg_term_clock_tower
-外の中庭へ出ると、壁の上に、工事の足場に囲まれた時計塔が立っていた。
+中庭の奥の壁の上に、工事の足場に囲まれた時計塔が立っていた。
 # speaker: heroine
 # emotion: surprised
 モスクに時計塔？　あれだけ、ヨーロッパの駅みたい
-# speaker: narrator
-足場のすき間から、大きな文字盤が見えた。針は、さっきからずっと同じ所を指したままだ。
+# speaker: heroine
+# emotion: teasing
+いちばん上の階は、お茶を飲む部屋になってるんだって。時計の中でお茶なんて、ちょっとうらやましい
 ->->
 
-// 本筋。止まった時計の前のラシード。時計と引き換えのオベリスク（二本で一組）→ 彼女の舟と「馬鹿を——」の半分の硬貨 →
-// 塔の形とムハンマド・アリー → 硬貨を返す。主人公の選択は置かない（問いを立てるのは彼女）。
+// 本筋。時計塔の下のラシード（値段は約束の人）が案内役になる。
+// 時計塔（クイズ1：オベリスクとの交換）→ 券と時間のコツ → 祈りの間のアラバスター → 丸屋根とイスタンブールの形（クイズ2）→ 柵の奥の墓 →
+// 硬貨を返す → 主人公の選択（いちばんよかった所）。
 === eg_cairo_main_citadel_battle ===
 # scene
-# title: 時計のお返し
+# title: 高くついた時計
 # when: flag eg_letter_read_1
 # on_done: count cairo_stories
 # person: eg_rashid
@@ -92,44 +86,27 @@ photo_note: Sara Adel Sayed さんが2019年に撮った写真です（Wikimedia
 # background: eg_bg_cairo_citadel
 # speaker: narrator
 # term: eg_term_clock_tower
-時計塔の下のベンチに、白い口ひげの老人が座っていた。左の手首の腕時計と、足場の奥の文字盤を、かわるがわる見比べている。
+時計塔の下のベンチに、白い口ひげの老人が座っていた。足場の奥の文字盤を、じっと見上げている。
 # speaker: heroine
 # emotion: surprised
 ……ラシードさん？
 # speaker: eg_rashid
 # introduce: eg_rashid
-静かに。あと十秒だ
-# speaker: narrator
-{heroine_name}も、つられて息を止めた。
-# speaker: eg_rashid
-……今だ。あの時計の針と、わたしの腕時計の針が、ぴたりと重なった
-# speaker: heroine
-# reaction: heroine,surprised,exclamation
-合ってる！
-# speaker: eg_rashid
-止まった時計でも、一日に二度は正しい時刻を指す。わたしは年に一度、その瞬間を見に来るのだ
+やあ。わたしは坂の下から歩いてきた。車には乗らん
 # speaker: heroine
 # emotion: teasing
-それ、わざわざ坂を上って見に来るほどのことですか？
+ラシードさんも、時計を見に来たんですか？
 # speaker: eg_rashid
-馬鹿を言いなさい。あれは、この国でいちばん高くついた時計なのだ
-# speaker: narrator
-# term: eg_term_pound
-言ってから、ラシードはむっと口を結んだ。それから財布を出して、一ポンドの硬貨を一枚、{heroine_name}の手のひらに置いた。
+年に一度、ここへ来る。あの時計の値段を、思い出しにな
 # speaker: heroine
 # reaction: heroine,surprised,question
-……これは？
+時計の、値段？
 # speaker: eg_rashid
-「馬鹿」と言った分だ。言いすぎた分は、払うことにしている
-# speaker: heroine
-# reaction: heroine,smile,music
-……まいど、ありがとうございます
-# speaker: eg_rashid
-あの時計は、フランスの王からの贈り物だ。だが、ただではない。エジプトは、この時計と引き換えに何を渡したと思うかね
+そうだ。あれは、この国でいちばん高くついた時計なのだ。フランスの王からの贈り物だが、ただではない。エジプトは、引き換えに何を渡したと思うかね
 
 ::: quiz eg_cairo_citadel_clock_exchange
 difficulty: easy
-question: 中庭の時計塔の時計は、フランスの王からの贈り物でした。ラシードは「この国でいちばん高くついた時計」だと言います。エジプトは、引き換えに何を渡したと言われているでしょう？
+question: 中庭の時計塔の時計は、フランスの王からの贈り物でした。エジプトは、引き換えに何を渡したでしょう？
 answer: フランス軍のための、200頭のアラブ馬。
 answer: 城塞の金の玉座。いまはパリの博物館にある。
 answer: ルクソール神殿のオベリスク。いまはパリに立っている。
@@ -156,69 +133,57 @@ wrong: 馬でも玉座でもなく、ルクソール神殿のオベリスクで�
 じゃあ、ラシードさんなら、オベリスクにいくらつけます？
 # speaker: eg_rashid
 つけられん。値段のつけられない物を、取引に出してはいけない
+# speaker: heroine
+ここの券は、ちゃんと値段がついてましたね。けっこう高かったです
 # speaker: eg_rashid
-しかも、あの柱は、神殿の門の前に二本で一組で立っていたのだ。片方だけが海を渡って、もう片方は、今もルクソールにある
+# term: eg_term_pound
+外国の大人は一人五百五十ポンド。最後に入れるのは、午後四時だ
+# speaker: eg_rashid
+高いと思うなら、早く来て、四時までたっぷり見ることだ。値段は約束だ。払った分は、見て取り返しなさい
+# speaker: narrator
+ラシードは立ち上がって、祈りの間の入口へ歩きだした。
+# speaker: narrator
+# term: eg_term_alabaster
+中へ入ると、壁も四本の太い柱も、見上げるほど高い所まで、乳白色の石で覆われていた。
+# speaker: eg_rashid
+アラバスターだ。それまでは、壺のような小さな物に使われていた、柔らかい石だよ
+# speaker: eg_rashid
+ムハンマド・アリーは、すたれかけた国の石細工を立て直そうと、わざわざこの石を使わせた
+# speaker: eg_rashid
+わたしは、人の手で作った物を集めている。この壁は、持って帰れない中では、いちばんいい手仕事だ
+# speaker: heroine
+# emotion: teasing
+持って帰れたら、買うんですか？
+# speaker: eg_rashid
+言い値が正しければな。わたしは、一ポンドもまけさせないし、一ポンドも多く払わない
+# speaker: heroine
+# emotion: happy
+石なのに、ろうそくみたいな色。触ったら温かそう
+# speaker: narrator
+見上げると、真ん中の大きな丸屋根に、半分に切ったような丸屋根が四つ寄りかかっていた。内側は一面、金の模様だ。天井からは、大きな輪の形の灯りがいくつも下がっている。
+# speaker: heroine
+# reaction: heroine,smile,music
+大きい丸屋根に、小さい丸屋根がみんなで寄りかかってる。家族写真みたい
 # speaker: heroine
 # emotion: surprised
-二本で、一組……
-# speaker: narrator
-{heroine_name}は、バッグの上から、中の舟にそっと触れた。ハーゼムのおじいさんが彫った舟も、帆を上げた上り舟と、帆を下ろした下り舟の、二艘で一組だ。
+灯りが全部ついたら、星空みたいなんだろうな
 # speaker: eg_rashid
-あんたの舟だな。……わたしが十倍出すと言っても、売らなかった舟だ
-# speaker: heroine
-# emotion: smile
-初めて自分で値切って買った舟ですから。ハーゼムさんは、すぐ開けたがるけど
-# speaker: heroine
-# emotion: teasing
-手紙がちゃんと読めるまでは、開けません。……ラシードさんなら、割って中を確かめます？
-# speaker: eg_rashid
-馬鹿を——
-# speaker: narrator
-ラシードはそこで口を閉じた。{heroine_name}は、もう手のひらを上に向けて差し出している。
-# speaker: heroine
-# emotion: teasing
-「馬鹿を」までは言いました
-# speaker: narrator
-# term: eg_term_coin_50_piastres
-ラシードは財布をのぞいて、五十ピアストルの硬貨をつまみ出した。一ポンドの、ちょうど半分だ。
-# speaker: eg_rashid
-半分しか言っていない。だから、半分だ
-# speaker: eg_rashid
-あの舟は、舟大工の腕そのものだ。人の腕を割って、中を確かめる者がいるかね
-# speaker: heroine
-# reaction: heroine,teasing,music
-今の、ハーゼムさんに聞かせたいな
-# speaker: eg_rashid
-あの男は、聞いても割る
-# speaker: heroine
-# reaction: heroine,exasperated,sweat
-……それは、否定できないです
-# speaker: narrator
-ラシードはベンチから立ち上がって、中庭の回廊のほうへ歩きだした。
-# speaker: eg_rashid
-あの塔の形には、気づいたかね
-# speaker: heroine
-はい。鉛筆みたいだなって。町で見た塔と、ぜんぜん違いますね
+# term: eg_term_ottoman
+あの丸屋根の重ね方も、外の鉛筆の形の塔も、イスタンブールの大モスクの形だ。カイロの昔からのモスクとは、まるで違う
 # speaker: eg_rashid
 # term: eg_term_sultan
-あの鉛筆の形も、丸屋根の重ね方も、イスタンブールにあるスルタンの大モスクの形だ
-# speaker: eg_rashid
-# term: eg_term_muhammad_ali
-# term: eg_term_ottoman
-ムハンマド・アリーは、形の上ではオスマン帝国のスルタンの家来だ。エジプトを任された総督にすぎん
-# speaker: eg_rashid
-最初の設計図は、カイロの昔ながらの形だった。彼はそれをやめさせて、主君の都の形で建て直させた。……さて、そのころ、家来と主君はどういう間柄だったと思うかね
+ムハンマド・アリーは、形の上ではオスマン帝国のスルタンの家来だった。……さて、工事をこの形でやり直させたころ、家来と主君はどういう間柄だったと思うかね
 
 ::: quiz eg_cairo_citadel_ottoman_form
 difficulty: medium
-question: ムハンマド・アリーは、形の上ではオスマン帝国のスルタンに仕えるエジプト総督でした。1832年、彼はモスクの工事を、主君の都イスタンブールの大モスクの形でやり直させます。そのころ、彼と主君は、どんな間柄だったでしょう？
+question: ムハンマド・アリーは、形の上ではオスマン帝国のスルタンに仕えるエジプトの総督でした。1832年、彼はモスクの工事を、主君の都イスタンブールの大モスクの形でやり直させます。そのころ、彼と主君は、どんな間柄だったでしょう？
 answer: シリアをめぐって、戦争をしていた。
 answer: スルタンが、彼の娘を妃に迎えたばかりだった。
 answer: スルタンが、モスクの工事の費用を出していた。
 correct: 1
 hint: 彼は、スルタンを助けて戦ったお礼に、ある土地をほしがっていました。
-right: ムハンマド・アリーは、スルタンを助けて戦った見返りにシリアを求め、1831年から1833年まで主君と戦いました。モスクの工事がイスタンブールの形でやり直されたのは、そのさなかの1832年です。
-wrong: 婚礼でも、費用の援助でもありません。ムハンマド・アリーはシリアを求めて、1831年から1833年まで主君と戦っていました。工事がイスタンブールの形でやり直されたのは、そのさなかの1832年です。
+right: ムハンマド・アリーは、スルタンを助けて戦った見返りにシリアを求め、1831年から1833年まで主君と戦いました。工事がイスタンブールの形でやり直されたのは、そのさなかの1832年です。
+wrong: 婚礼でも、費用の援助でもありません。ムハンマド・アリーはシリアを求めて、主君と戦っていました。工事がイスタンブールの形でやり直されたのは、その戦争のさなかです。
 :::
 
 # background: eg_bg_cairo_citadel
@@ -229,20 +194,17 @@ wrong: 婚礼でも、費用の援助でもありません。ムハンマド・�
     # speaker: eg_rashid
     戦争だ。主君と戦いながら、その主君の都の形でモスクを建てさせたのだ
 }
-# speaker: eg_rashid
-戦を手伝った代金に、シリアをくれと言った。くれなかったから、自分で取りに行った。商人としては、気持ちが分からんでもない
 # speaker: heroine
 # emotion: teasing
 けんかの相手の服を着て、けんかしに行ったみたいですね
 # speaker: narrator
-ラシードの眉が、ぴくりと上がった。そして、また財布を出した。
+# term: eg_term_coin_50_piastres
+ラシードの眉が、ぴくりと上がった。それから財布を出して、五十ピアストルの硬貨を一枚、{heroine_name}の手のひらに置いた。
 # speaker: eg_rashid
-うまいことを言う。……一ポンドだ
+うまいことを言う。いい言葉には、値段がある
 # speaker: heroine
 # reaction: heroine,surprised,question
 え、ほめても払うんですか
-# speaker: eg_rashid
-いい言葉には、値段がある。値段のある物には、金を払う
 {
 - quiz_score == 2:
     # speaker: eg_rashid
@@ -254,42 +216,74 @@ wrong: 婚礼でも、費用の援助でもありません。ムハンマド・�
     # speaker: eg_rashid
     二問とも外したな。だが、問いから逃げなかった。それも値段のうちに入れておこう
 }
+# speaker: eg_rashid
+あの丸屋根は、一度ひびが入って傷んだ。壊す前に色と模様を写しておいて、元と同じ形で建て直したものだ
 # speaker: narrator
-別れぎわ、{heroine_name}は手のひらを開いた。今日ラシードからもらった硬貨が、日に光っている。
+正面の、祈る方角を示すくぼみの両わきに、説教のための高い壇が二つあった。大きいのは緑と金の木の壇、小さいのは白い石の壇だ。
+# speaker: eg_rashid
+木のほうが、建てたときの物だ。白いほうは、建て直したあとに、ファルーク王が贈った
+# speaker: eg_rashid
+古い壇は、くぼみから遠すぎる。王はそう言って、もう一つ作らせた。……自分の名前も、ちゃんと扉に入れてな
+# speaker: heroine
+# emotion: teasing
+贈り物に名前を入れるの、ラシードさんなら値段を下げそう
+# speaker: eg_rashid
+下げん。名前の分だけ、値打ちが上がることもある
+# speaker: narrator
+# term: eg_term_muhammad_ali
+祈りの間の隅に、青銅の透かし彫りの柵がある。その奥に、このモスクを建てたムハンマド・アリーが眠っている。
+# speaker: heroine
+# emotion: serious
+自分で建てたモスクの中で、眠ってるんだね
+# speaker: eg_rashid
+柵と、背の高い大理石の墓石は、孫が足したものだ。孫の代まで、注文が続いたわけだ
+# speaker: narrator
+外へ出る前に、{heroine_name}は手のひらの硬貨を、ラシードに差し出した。
 # speaker: heroine
 # emotion: smile
 これ、お返しします。今日のは取引じゃなくて、おしゃべりなので
 # speaker: eg_rashid
-一度受け取った物は、返さなくていい
-# speaker: heroine
-おしゃべりに値段をつけたら、続けにくくなっちゃいそうだから
-# speaker: narrator
-ラシードは、差し出された硬貨を、しばらく黙って見ていた。
-# speaker: eg_rashid
-……ナビーラと同じことを言うのだな
-# speaker: heroine
-# reaction: heroine,surprised,question
-ナビーラさんも？
-# speaker: eg_rashid
-あの人は四十年、舟の値段を一ポンドもまけなかった。わたしも、一ポンドも多く払わなかった
-# speaker: eg_rashid
-だが、工房で長々としゃべった分の代金は、一度も請求されなかった。話には、値段のある話と、値段のない話がある
-# speaker: eg_rashid
-あの人は、その区別のつく人だった
-# speaker: narrator
-ラシードは硬貨を一枚ずつ受け取って、財布にしまった。口ひげの下で、口もとが少しだけ笑っていた。
-# speaker: eg_rashid
-では、これで。あの時計が次に正しい時刻を指すのは、十二時間後だ。それまでは待たん
+……ナビーラと同じことを言うのだな。あの人も、工房で長話をした分の代金は、一度も取らなかった
 # speaker: narrator
 # leave: enemy
-ラシードは坂のほうへ、歩いて下りていった。途中で一度だけ振り返り、腕時計と時計塔を見比べて、小さく首を振った。
+ラシードは硬貨を財布にしまうと、坂のほうへ歩いて下りていった。口ひげの下で、口もとが少しだけ笑っていた。
+# speaker: narrator
+二人は、モスクのわきの見晴らし台へ出た。丘の下に町の屋根がどこまでも続き、すぐ下に、大きな石の箱のようなモスクが見える。
 # speaker: heroine
-# reaction: heroine,teasing,music
-もう、針がずれちゃってるね。年に一度って言ってたけど、あの人、明日も見比べに来そう
+# term: eg_term_sultan_hasan
+あれが、スルタン・ハサン・モスク。上から見ると、こんなに近いんだね
+# speaker: heroine
+# emotion: teasing
+坂を下りたら、すぐそこだよ。次は、あそこにも行ってみよう
+# speaker: heroine
+ねえ、今日の三つのうち、どれがいちばんよかった？
+* [「時計塔」 # option: clock]
+    # speaker: heroine
+    # emotion: teasing
+    いちばん高くついた時計だもんね。……わたしなら、オベリスクは渡さないけど
+    # speaker: heroine
+    # emotion: smile
+    次に来るときは、上の部屋でお茶を飲もうね
+* [「アラバスターの壁」 # option: alabaster]
+    # speaker: heroine
+    # emotion: happy
+    わたしも。……こっそり触ったら、ほんとにちょっと温かかったよ
+    # speaker: heroine
+    # emotion: smile
+    ラシードさんの言うとおりだね。持って帰れないから、よく見ておかないと
+* [「丸屋根を見上げてる君」 # option: her]
+    # speaker: heroine
+    # reaction: heroine,shy,blush
+    ……それ、三つに入ってないよ。……でも、ありがと
+    # speaker: heroine
+    # emotion: teasing
+    ちゃんと見なかった分は、券の値段を取り返せてないからね。もう一回、中を見てこよう
+-
 -> observe ->
 -> END
 
-// 本筋の後の寄り道（城塞の坂の下のカルカデ売り）。どの選択でも、結婚のお祝いの乾杯の話を聞く（告白のデートが seen で読む）。
+// 本筋の後の寄り道（城塞の坂の下のカルカデ売り）。飲み物の案内：ハイビスカスの花の飲み物で、冷たいのも温かいのもある。結婚のお祝いの乾杯にも使う。
+// どの選択でも、結婚のお祝いの乾杯の話を聞く（告白のデートが seen で読む）。
 // 出典は scenes/catalog.json（この knot の ID）。写真は、透明なコップ（eg_album_c262）と紙コップ（eg_album_c262b）で分ける。
 === eg_cairo_citadel_karkade ===
 # scene
@@ -307,7 +301,6 @@ wrong: 婚礼でも、費用の援助でもありません。ムハンマド・�
 カルカデ！　冷たいのも、温かいのもあるよ
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_citadel_karkade_001
 すごい色……。赤いジュースかな？
 * [二つください。 # option: two]
     # money: -40
@@ -316,7 +309,6 @@ wrong: 婚礼でも、費用の援助でもありません。ムハンマド・�
     ハイビスカスの花から作るんだ。結婚のお祝いのときは、これで乾杯するんだよ
     # speaker: heroine
     # emotion: happy
-    # voice: eg_cairo_citadel_karkade_002
     甘い。それに、少し酸っぱい。坂を下りてきたあとに、ちょうどいいね
 * [何でできているんですか。 # option: made_of]
     # set: eg_cairo_karkade_paper_cup

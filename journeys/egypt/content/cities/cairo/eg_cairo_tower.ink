@@ -19,7 +19,9 @@ photo_note: Mark Muehlhaeusler さんが2013年に撮った写真です（Flickr
 image: eg_img_cairo_tower_below
 :::
 
-// カイロタワーのデート。夜だけ。
+// カイロタワーのデート。夜だけ。2026-12-21 に、ここが何か・見どころ・コツを足した。
+// ここが何か：ナイルの中州に1961年にできた塔。三十七年、エジプトでいちばん高かった。見どころ：①ハスのつぼみの形の格子の壁 ②てっぺんの展望台からの夜景。
+// コツ：上に、回る食堂もある（座ったまま夜景が一周する）。
 // 芯：塔の古いあだ名。翻訳者だったムニール（架空）が、言い伝え（アメリカの男がナセルに渡した金で建った）と、
 //   「ワクフ（寄進）」に縦の棒アリフが一本入ると「ワーキフ（立っている）」になる取り違えを、入場券の裏に書いて見せる。最後の一語は主人公に訳させる（噛み合い）。
 // 照れた彼女が話を変えようと、ミニゲーム「夜の灯り探し」を言い出す。負けたほうが、あだ名をアラビア語で言う。
@@ -40,6 +42,8 @@ image: eg_img_cairo_tower_below
 # term: eg_term_lotus
 # exhibit: eg_exhibit_cairo_tower_lattice
 この形、ハスのつぼみなんだって。……咲く前のところで、ずっと止まってるの
+# speaker: heroine
+カイロタワー。六十年くらい前にできて、それから三十七年も、エジプトでいちばん高い建物だったんだって
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
@@ -54,6 +58,9 @@ image: eg_img_cairo_tower_below
 # speaker: heroine
 # reaction: heroine,surprised_big,sparkle
 わ……。街の灯りが、足もとまで広がってる。川のところだけ、黒い帯が一本通ってるみたい
+# speaker: heroine
+# emotion: teasing
+上には、ゆっくり回る食堂もあるんだって。座ったままで、夜景が一周するの。……足が疲れたら、そっちね
 # speaker: narrator
 手すりのそばで、分厚い眼鏡の老紳士が、魔法瓶のふたにお茶をついでいた。こちらに気づくと、ゆっくりした英語で話しかけてくる。
 # speaker: eg_munir

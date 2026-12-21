@@ -1,9 +1,9 @@
 INCLUDE modules.ink
 -> DONE
 
-// タハリールのエジプト考古学博物館（「足だけの神さま」）。行っても行かなくてもよい寄り道。
-// 芯：彼女がメジェドを見に来る。日本語の音声ガイドを吹き込むファリーダ（台本の29室の頁だけ白い）に、試しの聞き手を頼まれる。
-//   クフ王の象牙の小像（第1問・ホルス名「メジェドゥ」）→ 29室のメジェド（第2問「その姿は見えない」・第3問 星の名）→ 同じ字と気づく → 彼女の声で29室を吹き込む。
+// タハリールのエジプト考古学博物館（「足だけの神さま」）。行っても行かなくてもよい寄り道。2026-12-21 に、観光の案内を芯に書き直した。
+// 歩く順：前庭（マリエットの墓）→ 一階の広間 → クフ王の象牙の小像（第1問・ホルス名「メジェドゥ」）→ 二階29室の死者の書のメジェド（第2問「その姿は見えない」・第3問 星の名）。
+// コツ：券の窓口は午後四時まで。彼女との一場面：ファリーダの台本の白い「29」の頁を、彼女の声で吹き込む。
 // ファリーダと音声ガイドの吹き込みは、ゲームの架空【仮定】。事実の元はクイズの出典（cairo.data.json の sources）と展示の出典。
 
 ::: observation cairo_egyptian_museum
@@ -79,39 +79,26 @@ image: eg_img_term_star_clock
 photo_note: Djehouty さんが2018年に撮った写真です（Wikimedia Commons、CC BY-SA 4.0）。ドイツのヒルデスハイムの博物館にある、中王国の時代の役人ナクトの棺の星の表です
 :::
 
-// ───── 観光案内（場面が最初に呼ぶ）。前庭。彼女がメジェドを見に来たと明かし、録音中のファリーダに出会う。
+// ───── 観光案内（場面が最初に呼ぶ）。
+// ここが何か：タハリール広場に1902年に開いた、国の古い博物館。前庭に、博物館を作ったマリエットの墓。
+// 見どころ（歩く順）：一階のクフ王の象牙の小像 → 二階29室の死者の書のメジェド。
 === eg_cairo_egyptian_museum_guide ===
 # background: eg_bg_cairo_egyptian_museum
 # speaker: narrator
 タハリール広場の車の音を背にして歩いていくと、赤い壁の大きな建物の前に出た。
 # speaker: heroine
 # emotion: happy
-着いた……！　ねえ、この中にいるんだよ。日本でいちばん有名な、エジプトの神さまが
-* [「ツタンカーメン？」と聞く # option: museum_guess_tut]
-    # speaker: heroine
-    # emotion: teasing
-    # term: eg_term_tutankhamun
-    ざんねん。ツタンカーメンは王さまで、神さまじゃないよ
-* [「ホルス？」と聞く # option: museum_guess_horus]
-    # speaker: heroine
-    # emotion: teasing
-    # term: eg_term_horus
-    ホルスもここにいるけど、ちがうの。もっと、こう……白くて、まるいの
-* [黙って、続きを待つ # option: museum_wait]
-    # speaker: heroine
-    # emotion: teasing
-    ……当てる気、ないでしょ
--
+ここがエジプト考古学博物館。1902年に開いた、国の博物館だよ
+# speaker: heroine
+# emotion: smile
+前庭のお墓は、この博物館のもとを作ったマリエットさん。集めた品のそばで眠りたい、って願ったんだって
+# speaker: heroine
+# emotion: teasing
+今日見たいのは二つ。一階の、手のひらにのる大ピラミッドの王さま。それと二階の29室にいる、わたしの推し
 # speaker: heroine
 # reaction: heroine,teasing,music
 # term: eg_term_medjed
-答えは、メジェド。白くてまるい体から、目と足だけ出てる神さま
-# speaker: heroine
-# emotion: happy
-2012年に日本で開かれたエジプト展で人気になって、今はぬいぐるみにもゲームにもいるの
-# speaker: heroine
-# emotion: smile
-色のついたメジェドの絵は、世界に四つしかないんだって。そのうち三つが、この博物館にあるの
+メジェド。白くてまるい体から、目と足だけ出てる神さま。日本では、ぬいぐるみにもゲームにもなってるの
 # speaker: narrator
 # term: eg_term_scarf
 前庭の池の脇で、頭にスカーフを巻いた年配の女性が、小さな録音機を口もとに当てていた。
@@ -119,24 +106,18 @@ photo_note: Djehouty さんが2018年に撮った写真です（Wikimedia Common
 # unnamed
 はい、皆さま。こちらが、エジプト考古学博物館でございます。正面の赤い——
 # speaker: narrator
-広場のほうで、トラックが長々とクラクションを鳴らした。
-# speaker: eg_farida
-# unnamed
-……もう一度、最初から。はい、皆さま。こちらが——
-# speaker: narrator
-今度は、バスが二台、競うように鳴らした。女性は録音機を下ろして、空を見上げた。
+広場のほうで、トラックが長々とクラクションを鳴らした。女性は録音機を下ろして、空を見上げた。
 # speaker: heroine
 # reaction: heroine,surprised,question
 ……今の、日本語だったよね？
 # speaker: eg_farida
 # unnamed
-あら、日本の方。お見苦しいところを。ここは、カイロでいちばん車がよく怒る場所でございます
-# speaker: eg_farida
-# unnamed
-この博物館の日本語の音声ガイドを、わたくしが書いて、自分で吹き込んでおります
+あら、日本の方。この博物館の日本語の音声ガイドを、わたくしが書いて、自分で吹き込んでおります
 ->->
 
-// ───── 場面。ファリーダの音声ガイドを試しに聞く。クイズは3つ（ファリーダが、自分の台本が伝わるかを確かめる）。
+// ───── 場面。ファリーダの案内で、一階のクフ王の小像（第1問）→ 二階29室のメジェド（第2問・第3問）。
+// 死者の書が何のための巻物かを、パピルスの前で一言。コツ：券の窓口は午後四時まで（中は五時まで）。
+// 彼女との一場面：ファリーダの台本の白い「29」の頁を、彼女の声で吹き込む。ファリーダと音声ガイドは、ゲームの架空【仮定】。
 === eg_cairo_special_b_egyptian_museum ===
 # scene
 # title: 足だけの神さま
@@ -149,37 +130,39 @@ photo_note: Djehouty さんが2018年に撮った写真です（Wikimedia Common
 # introduce: eg_farida
 申し遅れました。ファリーダと申します。四十年間、日本の団体さまをご案内してまいりました
 # speaker: eg_farida
-お二人に、お願いがございます。わたくしの音声ガイドを、試しに聞いていただけませんか
-# speaker: eg_farida
-ところどころで、問題をお出しします。答えられなかったら、わたくしの案内が悪いということ。そこは書き直します
+券はもうお持ちで？　券の窓口は、午後の四時で閉まります。中は五時まで。遅く来ると、見る時間がなくなりますよ
 # speaker: heroine
-# reaction: heroine,happy,sparkle
-# term: eg_term_medjed
-やります！　……あ、でも、わたしたち、二階の29室のメジェドを見に来たんです
-# speaker: narrator
-ファリーダの顔から、ガイドらしい笑顔がすっと消えた。
-# speaker: eg_farida
-# term: eg_term_tutankhamun
-……メジェド。日本のお客さまの三人に一人が、真っ先にそうおっしゃいました。そのたびに、ツタンカーメンさまのほうへお連れしておりました
+# emotion: smile
+大丈夫、さっき買いました。わたしたち、クフ王の小さな像と、二階のメジェドを見に来たんです
 # speaker: narrator
 ファリーダが台本の束をめくって見せた。どの頁にも案内の文があるのに、「29」の頁だけが白い。
 # speaker: eg_farida
-あの方について話せることが、一つもないのでございます。わたくしは、好きな物の話しかできませんので
-# speaker: heroine
-# emotion: smile
-じゃあ、29室に着いたら、わたしが話します。メジェドのことなら、たぶんファリーダさんより詳しいです
+# term: eg_term_tutankhamun
+メジェド……。29室の案内は、まだ一言も書けておりません。団体さまは、いつもツタンカーメンさまの品で時間が終わってしまいましたので
 # speaker: eg_farida
-まあ。……では、メジェドは順路の最後にいたしましょう
-// ── 一番：クフ王の象牙の小像（第1問。ホルス名「メジェドゥ」を聞かせておく）
+よろしければ、ご案内いたします。ところどころで問題をお出ししますので、答えられなかったら、わたくしの台本が悪いということ
+# speaker: heroine
+# reaction: heroine,happy,sparkle
+やります！
+// ── 一階：クフ王の象牙の小像（第1問）
 # speaker: narrator
 # exhibit: eg_exhibit_cairo_museum_central_hall
 館の中はひんやりしていて、天井の高い広間に、石の像と棺がぎっしり並んでいた。
+# speaker: eg_farida
+# exhibit: eg_exhibit_cairo_museum_central_hall
+この館の物を全部じっくり見るなら、何日もかかります。ですから今日は、お二人の見たい物を順に
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_museum_central_hall
+広間の奥の階段の上では、二人並んで座った大きな像が、広間を見下ろしていた。
+# speaker: heroine
+# emotion: happy
+あの二人に見下ろされながら歩くんだね。……今日は、見る物を決めてきてよかった
 # speaker: narrator
 ファリーダは、小さなガラスの箱の前で腰をかがめた。中には、親指ほどの、象牙でできた座像がある。
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_khufu
 # term: eg_term_khufu
-はい、皆さま。一番、クフ王でございます。ギザでいちばん大きなピラミッドを建てた王さまです
+はい、皆さま。クフ王でございます。ギザでいちばん大きなピラミッドを建てた王さまです
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 # exhibit: eg_exhibit_cairo_museum_khufu
@@ -187,6 +170,9 @@ photo_note: Djehouty さんが2018年に撮った写真です（Wikimedia Common
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_khufu
 高さは7センチほど。クフ王の像で、ほとんど全部が残っているのは、これ一つだけでございます
+# speaker: eg_farida
+# exhibit: eg_exhibit_cairo_museum_khufu
+多くの学者はクフ王の時代の物と考えておりますが、ずっと後の時代の写しだと言う学者もおります
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_khufu # exhibit_focus: 0.635 0.69 0.06 0.155
 膝の横の小さな枠には、王のもう一つの名前、「メジェドゥ」が彫ってございます
@@ -224,7 +210,6 @@ wrong: 頭は土の中に消えていました。発掘した学者ペトリー�
 三週間かあ……。わたしなら、三日であきらめてるかも
 # speaker: eg_farida
 わたくしは、三分でございます
-// ── 二階、29室：メジェド（第2問・第3問）
 # speaker: narrator
 二階へ上がる階段で、ファリーダの足が少しずつ遅くなった。
 # speaker: eg_farida
@@ -232,11 +217,10 @@ wrong: 頭は土の中に消えていました。発掘した学者ペトリー�
 # speaker: heroine
 # reaction: heroine,surprised,question
 四十年もガイドをしてて？
-# speaker: eg_farida
-団体さまの見学は九十分。一階の王さまたちと、二階のツタンカーメンさまで、ちょうど終わってしまうのでございます
+// ── 二階、29室：死者の書のメジェド（第2問・第3問）
 # speaker: narrator
 # exhibit: eg_exhibit_cairo_museum_medjed
-29の札の部屋は静かだった。茶色くなった巻物が並ぶ中、{heroine_name}は、いちばん奥のケースの前でぴたりと止まった。
+二階の29の札の部屋は静かだった。茶色くなった巻物が並ぶ中、{heroine_name}は、奥のケースの前でぴたりと止まった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 # exhibit: eg_exhibit_cairo_museum_medjed # exhibit_focus: 0.11 0.19 0.29 0.73
@@ -248,10 +232,22 @@ wrong: 頭は土の中に消えていました。発掘した学者ペトリー�
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_medjed
 # term: eg_term_book_of_dead
-三千年ほど前の、神官の「死者の書」でございますね。あの世への道案内の巻物です
+これは、三千年ほど前の神官の「死者の書」でございます。亡くなった人と一緒にお墓に入れた巻物で、あの世を無事に通り抜けるための呪文が、章ごとに書いてございます
+# speaker: eg_farida
+# term: eg_term_osiris
+いちばん有名なのは、亡くなった人の心臓を、羽根と秤にかける裁きの場面。釣り合えば、オシリスの治めるあの世へ入れるのでございます
+# speaker: heroine
+# reaction: heroine,surprised,question
+心臓と羽根……。嘘をついてたら、心臓が重くなっちゃうのかな
+# speaker: heroine
+# emotion: serious
+あの世への道案内なんだ。……じゃあ、ここに描いてあるのは、あの世で会う相手？
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_medjed
-ナイフを持った悪霊が並んで……そのいちばん後ろにいるのが
+さようでございます。ナイフを持った悪霊が並んで……そのいちばん後ろにいるのが
+# speaker: narrator
+# exhibit: eg_exhibit_cairo_museum_medjed
+列には、頭が二つあるハヤブサや、トビの頭をした悪霊が並んでいた。そのいちばん後ろに、丸い体に目と足だけの姿がいる。
 # speaker: heroine
 # reaction: heroine,teasing,music
 # exhibit: eg_exhibit_cairo_museum_medjed # exhibit_focus: 0.11 0.19 0.29 0.73
@@ -265,22 +261,11 @@ wrong: 頭は土の中に消えていました。発掘した学者ペトリー�
 悪霊でございますよ
 # speaker: heroine
 # emotion: teasing
-悪霊でも、かわいいものはかわいいんです
-# speaker: eg_farida
-……では、この方は、何をなさる神さまなのでございますか
-# speaker: heroine
-# reaction: heroine,shy,sweat
-それは……日本でも、みんなよく分かってないんです
+悪霊でも、かわいいものはかわいいんです。……でも、何をする神さまなのかは、日本でもみんなよく分かってないの
 # speaker: narrator
 ファリーダは手提げの奥から、四つに折った紙を出した。表にも裏にも、細かい字がびっしり書いてある。
 # speaker: eg_farida
-……昨夜、少し調べてまいりました
-# speaker: heroine
-# reaction: heroine,teasing_big,music
-少し？　裏までびっしりなのに！
-# speaker: eg_farida
-# exhibit: eg_exhibit_cairo_museum_medjed
-白い頁が気になっただけでございます。……では、問題を。死者の書の17章に、この方のことが書いてございます
+……昨夜、少し調べてまいりました。死者の書の17章に、この方のことが書いてございます
 
 ::: quiz eg_cairo_egyptian_museum_medjed_unseen
 difficulty: medium
@@ -310,7 +295,7 @@ wrong: 17章には「目で射るが、その姿は見えない」とありま�
 見えないって書いてあるのに、こんなにはっきり描かれちゃってる……！
 # speaker: heroine
 # emotion: happy
-それが三千年たって、海の向こうの日本で、いちばんよく見られるエジプトの神さまになっちゃった。見えないはずなのにね
+色のついたメジェドの絵は、世界に四本の巻物にしかなくて、そのうち三本がこの博物館にあるんだって。見えない神さまなのに、ここでは三回も会えるんだね
 # speaker: narrator
 ファリーダが口もとを押さえて、肩を震わせた。笑っているのだと分かるまで、少しかかった。
 # speaker: eg_farida
@@ -354,14 +339,11 @@ wrong: 答えは星の組です。中王国の時代の棺に描かれた星の�
 # speaker: eg_farida
 # exhibit: eg_exhibit_cairo_museum_khufu # exhibit_focus: 0.635 0.69 0.06 0.155
 ……同じ字で書いてございます。四十年、毎日のように「メジェドゥ」と申してまいりましたのに
-# speaker: heroine
-# reaction: heroine,happy,sparkle
-じゃあ、大ピラミッドの王さまと足だけの神さまは、同じ名前なんだ！
 # speaker: eg_farida
-言えるのは、同じ字で書く、というところまで。昔の人が二つを結びつけていたかは、分かりません
+ただ、昔の人が二つを結びつけていたかは、分かりません
 # speaker: eg_farida
-その先は、聞いた方が一階と二階を行ったり来たりして、ご自分で決めればよいのでございます
-// ── 29番の頁を、彼女の声で吹き込む
+その先は、一階と二階を行ったり来たりして、ご自分で決めればよいのでございます
+// ── 彼女との一場面：29番の頁を、彼女の声で吹き込む
 # speaker: narrator
 ファリーダは「29」の白い頁を開いて、録音機と一緒に{heroine_name}へ差し出した。
 # speaker: eg_farida
@@ -391,15 +373,13 @@ wrong: 答えは星の組です。中王国の時代の棺に描かれた星の�
 # speaker: heroine
 # reaction: heroine,shy,sweat
 ……ごめんなさい。「足だけ」って声に出したら、笑っちゃって
-# speaker: eg_farida
-わたくしなど、前庭のクラクションで、百回は録り直しております
 # speaker: narrator
 部屋が静かになるのを待って、{heroine_name}はもう一度ボタンを押した。
 # speaker: narrator
 # letter: note
-29番、メジェド。悪霊たちの列のいちばん後ろについてくる、手ぶらで足だけの神さまです。
+29番、メジェド。死者の書の、悪霊たちの列のいちばん後ろについてくる、手ぶらで足だけの神さまです。
 # letter: note
-死者の書には「目で射るが、その姿は見えない」と書いてあります。その神さまが三千年たって、日本でいちばんよく見られるエジプトの神さまになりました。
+死者の書には「目で射るが、その姿は見えない」と書いてあります。その神さまが三千年たって、日本でいちばんよく知られたエジプトの神さまになりました。
 # letter: note
 メジェドという名前は、一階のクフ王の小さな像に彫られた名前「メジェドゥ」と、同じ字で書きます。
 # letter: note

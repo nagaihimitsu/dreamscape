@@ -1,7 +1,10 @@
 INCLUDE modules.ink
 -> DONE
 
-// オールド・カイロのコプト地区（吊り下げ教会）の場所のファイル。観光案内・本筋（相手デミアナ）・地下鉄に初めて乗るときの会話。
+// オールド・カイロのコプト地区（吊り下げ教会）の場所のファイル。観光案内・本筋（案内役デミアナ）・地下鉄に初めて乗るときの会話。
+// ここは何か：エジプトのキリスト教徒（コプト）の古い教会が、ローマの要塞バビロンの跡に集まる地区。
+// 見どころ（歩く順）：二つの鐘楼の正面と29段の階段（クイズ1：何の上に建つか）→ 方舟の天井（クイズ2）→ 奥の仕切りの聖人の絵 → 祈りの本のコプト語（クイズ3）。
+// コツ：地下鉄のマール・ギルギス駅から歩いて行ける。地下鉄の場面では、切符は乗る駅の数で値段が変わる。
 // 小話の出典は cairo.data.json（クイズは sources、会話は scenes/catalog.json の eg_cairo_main_coptic_cairo_battle）。
 
 ::: observation cairo_coptic_cairo
@@ -54,13 +57,19 @@ image: eg_img_term_crux_ansata
 photo_note: 6世紀のエジプトの壁掛けの一部です（クリーブランド美術館、CC0）。二羽の鳥にはさまれた赤い印です
 :::
 
-// ───── 観光案内。
+// ───── 観光案内。ここは何か（エジプトのキリスト教＝コプトの古い教会が集まる地区）→ コツ（地下鉄のマール・ギルギス駅から歩ける）→
+// 二つの鐘楼の正面 → 今日見る三つ → 入口へ上る階段。
 // クイズ1の答え（要塞の門の塔の上）を先に言わない。彼女の「上に答えがある気がする」は、クイズの後の
 // デミアナの「上じゃなくて、足の下」で返す。黒い服の女性は、ウンム・ミーナ。
 === eg_cairo_coptic_cairo_guide ===
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator
 とがった石のアーチの下で、鉄の門が半分だけ開いていた。
+# speaker: heroine
+ここがオールド・カイロのコプト地区。コプトは、エジプトのキリスト教徒のこと。ローマ時代の要塞の跡に、古い教会がいくつも集まってるの
+# speaker: heroine
+# emotion: teasing
+地下鉄のマール・ギルギス駅から、歩いて十分くらいなんだって。帰りも地下鉄にしようね
 # speaker: narrator
 門をくぐると、狭い中庭に出た。その先に、二つの鐘楼が並ぶ白い正面が見える。
 # speaker: heroine
@@ -70,71 +79,49 @@ photo_note: 6世紀のエジプトの壁掛けの一部です（クリーブラ�
 # speaker: heroine
 # emotion: surprised
 あれ？　どこも吊り下がってないよ。ちゃんと地面に建ってる
-# speaker: narrator
-教会の入口へは、細い階段が上へ続いている。
+# speaker: heroine
+見たいのは三つ。入口へ上る階段と、中の木の天井と、聖人の絵
 # speaker: narrator
 階段の上り口で、黒い服を着た年配の女性が胸の前で十字を切り、細いろうそくを一本持って、一段ずつ上っていった。
 # speaker: heroine
 # emotion: serious
 お祈りに来る人が上る階段なんだね。静かに行こう
-# speaker: narrator
-女性が上りきるのを待ってから、二人も一段目に足をかけた。
 # speaker: heroine
 # emotion: teasing
 段を数えながら上ってもいい？　「吊り下げ」っていう名前の謎、上に答えがある気がするの
 ->->
 
-
-// ───── 本筋「指先の金」。彼女の息でデミアナの金箔が一枚飛び、人さし指に貼りつく。「帰るまで落とさなかったら帳消し」で、彼女は指をかばって歩く。
-// クイズは、門の塔の上に建つ教会・方舟の天井・コプト語の字。祈るウンム・ミーナを撮らずに携帯を下ろし、「二人は夫婦？」に主人公が答える（噛み合い）。
-// 終わりに「まだ光ってる」で帳消し。
+// ───── 本筋。階段の上で、聖画に金を貼るデミアナ（下の路地の聖画の店の娘）が案内役になる。
+// 階段と名前の謎（クイズ1：ローマの要塞の門の塔の上）→ 方舟の天井（クイズ2）→ 奥の仕切りの聖人の絵 →
+// 祈りに来たウンム・ミーナの「二人は夫婦？」に主人公が答える（噛み合い）→ 祈りの本のコプト語の字（クイズ3）→ 取っ手つきの十字。
 === eg_cairo_main_coptic_cairo_battle ===
 # scene
-# title: 指先の金
+# title: 階段の上の教会
 # on_done: count cairo_stories
 # person: eg_demiana
 # observe: cairo_coptic_cairo
 -> eg_cairo_coptic_cairo_guide ->
 # background: eg_bg_cairo_coptic_cairo
+# speaker: heroine
+いち、に、さん……にじゅうはち、にじゅうく。……二十九段！
 # speaker: narrator
-階段は二十九段あった。上りきった入口の脇で、若い女性が低い腰掛けに座り、膝にのせた板に身をかがめていた。
+上りきった入口の脇で、若い女性が低い腰掛けに座り、膝にのせた板に身をかがめていた。
 # speaker: narrator
-板には聖人が描かれていて、その後ろが、半分だけ金色に光っている。
+板には聖人が描かれていて、その後ろが、半分だけ金色に光っている。女性は、薄い金の箔を、一枚ずつ貼っていた。
 # speaker: heroine
 # emotion: surprised
-わあ……
-# speaker: narrator
-その声といっしょに出た息で、金箔が一枚、ふわりと浮いた。日の光の中を、ひらひらと階段の下へ舞っていく。
-# speaker: heroine
-# reaction: heroine,surprised_big,exclamation
-あっ、待って……！
-# speaker: narrator
-# se: footsteps_run
-{heroine_name}は三段駆け下りて、やっと指先で追いついた。金箔は、人さし指の腹にぺたりと貼りついた。
-# speaker: eg_demiana
-# unnamed
-動かないで。一度指に付いた金箔は、もう貼れないの
-# speaker: heroine
-# reaction: heroine,worried,sweat
-ご、ごめんなさい。弁償します、あの、おいくらで……
-# speaker: narrator
-女性は、金色になった指先と、真っ赤になった顔を順番に見た。それから、ぷっと吹きだした。
+わあ……。金を、手で貼ってるんですね
 # speaker: eg_demiana
 # introduce: eg_demiana
 # term: eg_term_icon
-金箔一枚を弁償なんて、はじめて言われた。わたしはデミアナ。下の路地にある、聖画の店の娘よ。父が絵を描いて、金はわたしが貼るの
-# speaker: eg_demiana
-じゃあ、こうしましょう。帰るまでその金を落とさなかったら、帳消し。落としたら、父に頼んで、聖人さまの横にあなたを小さく描いてもらうわ。「金箔を飛ばした人」って
-# speaker: heroine
-# reaction: heroine,surprised,sweat
-それは、困る……！
-# speaker: narrator
-{heroine_name}は人さし指を立てたまま、こくこくとうなずいた。
+ええ。わたしはデミアナ。下の路地にある、聖画の店の娘よ。父が聖人の絵を描いて、金はわたしが貼るの
 # speaker: eg_demiana
 上ってきた人は、みんな最後の段で首をかしげるの。「吊り下がってないじゃない」って
 # speaker: heroine
 # emotion: shy
 ……それ、さっき下で言いました
+# speaker: eg_demiana
+ふふ。じゃあ、答え合わせ。この教会、何の上に建ってると思う？
 
 ::: quiz eg_cairo_coptic_hanging_on
 difficulty: easy
@@ -159,10 +146,18 @@ wrong: 杭や古い教会の上ではありません。ローマ時代の要塞�
 # speaker: eg_demiana
 昔より、まわりの地面がずっと高くなったの。だから今は、吊り下がっているようには見えないのよ
 # speaker: heroine
+# reaction: heroine,surprised,question
+エジプトなのに、「バビロン」っていう名前の要塞なんだ
+# speaker: eg_demiana
+ずっと昔、ペルシアの人たちがここに築いた砦が、そう呼ばれていたの。名前だけ、残ったのね
+# speaker: heroine
+# emotion: smile
+砦はなくなっても、名前は残るんだね。教会の下で、まだ門の塔ががんばってるみたいに
+# speaker: heroine
 # emotion: smile
 上に答えがあると思って、一生懸命上ってきちゃった
 # speaker: eg_demiana
-中も見るなら、一緒に行きましょう。入ったら上を見てね。……その指は、どこにもさわらないで
+中も見るなら、一緒に行きましょう。入ったら、上を見てね
 # speaker: narrator
 扉をくぐると、中は薄暗く、燭台の火があちこちで揺れていた。{heroine_name}は上を見て、口がぽかんと開いた。
 # speaker: narrator
@@ -198,31 +193,28 @@ wrong: 天井は夜空でも、テントの内側でもありません。観光�
 # exhibit: eg_exhibit_cairo_coptic_ceiling
 外は町なのに、ここだけ水の上にいるみたい
 # speaker: narrator
-{heroine_name}は左手で携帯を出した。右の人さし指は、ろうそくのように立てたままだ。
-# speaker: narrator
-天井に向けて構えると、画面の下の端に、黒い服の背中が入った。さっき階段を上っていった女性が、奥の聖画の前でひざまずいている。
-# speaker: narrator
-{heroine_name}はしばらく画面を見て、携帯をそっと下ろした。
+# exhibit: eg_exhibit_cairo_coptic_ceiling
+奥の仕切りの上には、聖人の絵がずらりと並んでいた。どの絵も、人物の後ろが金色に光っている。
+# speaker: eg_demiana
+あれも、わたしたちの聖画。イコンって呼ぶの。父が描くのも、ああいう絵よ
 # speaker: heroine
-# emotion: serious
-天井は、あとで撮ろう。今撮ったら、あの人も写っちゃう
-# speaker: narrator
-デミアナは横目でそれを見て、口の端を少しだけ上げた。
+# emotion: smile
+さっきの金も、いつかあそこに並ぶんだね
 # speaker: eg_demiana
-その指、ろうそくみたいね
+この教会には、言い伝えがあるの。千年くらい前、ここで祈っていた総主教さまの前に、聖母マリアが現れたんですって
+# speaker: eg_demiana
+「水がめを担いだ、片目の男を探しなさい」。その男は靴職人で、彼と一緒に祈ったら、町はずれの山が持ち上がった、っていうお話
 # speaker: heroine
-# emotion: teasing
-火が消えないように、守ってるの
+# emotion: surprised
+山が！　……その靴職人の絵も、どこかにあるの？
+# speaker: eg_demiana
+あるわよ。片目で、水の袋を担いだ姿で描くの。毎朝、病気の人やお年寄りに水を運んだ人だから
 # speaker: narrator
-祈りを終えた女性が、こちらへ来た。デミアナと早口のアラビア語で話し、{heroine_name}の光る指を見て、顔をしわくちゃにして笑う。
-# speaker: eg_demiana
-この人はウンム・ミーナ。毎朝、ろうそくを持ってお祈りに来るの
-# speaker: eg_demiana
-聖人さまに貼るはずの金が、あなたの指に付いたのなら、それはあなたの分ですって
+さっき階段を上っていった黒い服の女性が、絵の前のろうそくに火をともして、ひざまずいた。
 # speaker: narrator
-ウンム・ミーナは、{heroine_name}と、隣に立つこちらの顔をかわるがわる見て、デミアナに短く何か聞いた。
+祈りを終えた女性が、こちらへ来た。デミアナと早口のアラビア語で話し、{heroine_name}と、隣に立つこちらの顔をかわるがわる見て、短く何か聞いた。
 # speaker: eg_demiana
-……「二人は夫婦なの？」って
+この人はウンム・ミーナ。毎朝、ろうそくを持ってお祈りに来るの。……「二人は夫婦なの？」って
 # speaker: heroine
 # reaction: heroine,shy,blush
 えっ
@@ -296,16 +288,16 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
     答えは、ギリシャの字に、ファラオの時代の崩し字を少し足したもの。ギリシャの字にない音を書くためよ
 }
 # speaker: narrator
-デミアナは、聖画の縁の飾りを、金色の爪の先で指した。上が輪になった、小さな十字だ。
+デミアナは、本の縁の飾りを指さした。上が輪になった、小さな十字だ。
 # speaker: eg_demiana
 # term: eg_term_crux_ansata
 # term: eg_term_ankh
 古代の生命の印アンクを、昔の人は、こうして取っ手つきの十字にして使ったの
 # speaker: heroine
 # emotion: smile
-ファラオの時代の印が、ここでは十字になってるんだ
+ファラオの時代の印が、ここでは十字になってるんだ。言葉も印も、ずっと続いてるんだね
 # speaker: narrator
-ウンム・ミーナは新しいろうそくに火を移して燭台に差し、二人に小さく手を上げて、扉の外へ出ていった。
+ウンム・ミーナは二人に小さく手を上げて、扉の外へ出ていった。
 {
 - quiz_score == 3:
     # speaker: eg_demiana
@@ -320,22 +312,15 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # speaker: narrator
 外の踊り場に出ると、日の光がまぶしかった。デミアナは腰掛けに戻って、板を膝にのせた。
 # speaker: eg_demiana
-それで……指は？
-# speaker: narrator
-{heroine_name}は、右手をゆっくり日にかざした。人さし指の腹で、金がまだ光っていた。
-# speaker: heroine
-# reaction: heroine,smile,exclamation
-まだ、光ってるよ
-# speaker: eg_demiana
-じゃあ、帳消しね。惜しいなあ。父に、新しい聖人さまを一人描いてもらうつもりだったのに
+下の路地にも、古い教会がまだあるわ。迷ったら、聖画の店で聞いて。わたしの店よ
 # speaker: heroine
 # emotion: teasing
-描いてもらってもいいけど……。「金箔を飛ばした人」じゃない題にしてね
+ちゃっかり、お店の宣伝だ
 # speaker: eg_demiana
-じゃあ、「指で光を運んだ人」
+金の貼り方も、見せてあげる。……息は止めてね。箔が飛ぶから
 # speaker: heroine
 # emotion: smile
-洗うの、もったいないな。今日は、このままごはんを食べようっと
+うん。……階段、下りるときも数えていこうか。二十九段、ちゃんとあるか確かめたいの
 -> observe ->
 -> END
 
@@ -350,7 +335,6 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 # speaker: narrator
 改札の手前の壁に、路線図が貼ってあった。線の上に、駅の丸がずらりと並んでいる。
 # speaker: heroine
-# voice: eg_cairo_trip_metro_009
 # term: eg_term_pound
 切符の値段は、乗る駅の数で変わるんだって。九駅までなら、一人十ポンド。十六駅までなら十二ポンド
 # speaker: narrator
@@ -364,12 +348,10 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
 待って。今いる駅も数に入るのかな。入れたら十で、十二ポンドのほうになっちゃう
 * [「今いる駅は、数えないんじゃないかな」]
     # speaker: heroine
-    # voice: eg_cairo_trip_metro_014
     だよね。まだ乗ってないもん。じゃあ、九駅だ
 * [「窓口で、行き先を言えば分かるよ」]
     # speaker: heroine
     # reaction: heroine,surprised,sweat
-    # voice: eg_cairo_trip_metro_016
     あ……そっか。それがいちばん早いね
     # speaker: heroine
     # emotion: teasing
@@ -380,7 +362,6 @@ wrong: アラビア文字でも、ヒエログリフを簡単にしたもので�
     今度は二人で、両側から数えた。彼女は今いる駅から、こちらは行き先から。真ん中あたりの丸の上で、指先がぶつかった。
     # speaker: heroine
     # emotion: happy
-    # voice: eg_cairo_trip_metro_018
     ぶつかった。ここで会ったってことは……どっちから数えても、同じ数なんだね。たぶん
 -
 # speaker: narrator

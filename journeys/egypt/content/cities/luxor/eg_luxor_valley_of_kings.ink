@@ -1,8 +1,8 @@
 INCLUDE modules.ink
 -> DONE
 
-// 王家の谷（2026-12-20 に短くした）。本筋「黙って、見とれた」：券売所で墓を選ぶ → 墓の番ハサン（墓の前では黙って書いて話す）とダドゥキオスの落書き
-// → 観察の「進む」で選んだ墓（ラムセス6世の墓＝ヌトの天井／セティ1世の墓＝天の牝牛の書）→ 外で職人の出勤簿。クイズは各1問。
+// 王家の谷（2026-12-21 に観光案内の形に直した）。着いてすぐ、ここが何か（王たちが墓を谷の地下に隠した）と、コツ（ふつうの券で入れる墓は3つ。6世とセティの墓は別の券）。
+// 券売所で墓を選ぶ → 墓の番ハサン（墓の前と中では書いて話す）→ 選んだ墓の絵の前で、何が描いてあるか（ヌトの天井／天の牝牛の書）→ 外で職人の出勤簿。クイズは各1問。
 
 ::: exhibit eg_exhibit_luxor_kv9_nut_ceiling
 name: 玄室の天井の、二人のヌト
@@ -104,17 +104,31 @@ title: 松明を持った医者の落書き
 description: ラムセス6世の墓の壁の、高い所に残るギリシャ語の落書き。「学者で医者のわたし、ダドゥキオスは、ここに来て、松明を持って、黙って見とれた」とある。ダドゥキオスという名前は、「松明を持つ人」という意味の言葉とかけてある。
 :::
 
-// 観光案内：券売所でラシードに会い、入る墓を選ぶ（ラムセス6世の墓だけ・セティ1世の墓だけ・両方）。払えないときは、ラシードが6世の墓の券を買う。
+// 観光案内：着いてすぐ「ここが何か」（王たちが、盗まれないように、人のいない谷の地下に墓を隠した。谷の上には、ピラミッドの形の峰）。
+// コツ：ふつうの券で入れる墓は3つまで。ラムセス6世の墓とセティ1世の墓は別の券なので、券売所で決める（ラシードが掲示を読んでいる）。
+// 入る墓を選ぶ（ラムセス6世の墓だけ・セティ1世の墓だけ・両方）。払えないときは、ラシードが6世の墓の券を買う。
 === eg_luxor_valley_of_kings_guide ===
 # background: eg_bg_luxor_valley_of_kings
 # speaker: narrator
+白っぽい岩山に囲まれた、草一本ない谷だった。谷の上に、ピラミッドの形をした峰が一つ、そびえている。
+# speaker: heroine
+ここが王家の谷。三千年以上前の王さまたちが、岩を掘って、地下にお墓を作ったところだよ
+# speaker: heroine
+ピラミッドは目立つから、昔の王さまのお墓は、どれも中の物を盗まれちゃった。だから、人の来ない谷に隠したんだって
+# speaker: heroine
+# emotion: teasing
+でも、あの峰、ピラミッドの形してるでしょ。ピラミッドはやめても、自然のピラミッドの下には眠りたかったのかも
+# speaker: narrator
 谷の入口の券売所の前で、白い口ひげの老人が、掲示をにらんでいた。ラシードだ。
 # speaker: eg_rashid
-君たちも来たか。わたしは、この谷の墓を掘った職人たちの仕事を見に来たのだ
+君たちも来たか。……入る前に、この掲示をよく読むことだ
+# speaker: narrator
+掲示には、その日に入れる墓の番号と名前が並んでいた。
+# speaker: eg_rashid
+ふつうの券で入れる墓は、この中から三つまで。いちばん見事な墓には、別の券が要る
 # speaker: narrator
 # term: eg_term_ramesses6
 # term: eg_term_seti1
-# term: eg_term_pound
 掲示のいちばん下に、別の券が要る墓が二つあった。ラムセス6世の墓は一人二百二十ポンド。セティ1世の墓は、一人二千ポンド。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
@@ -164,8 +178,9 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
     ……この借りは、旅のどこかで、ちゃんと返しますね
     ->->
 
-// 本筋（題「黙って、見とれた」）。墓の口の前で黙っている番ハサンに会い、名を聞く。ハサンが好きな落書き（ダドゥキオス）を見せる。
-// 観察の「進む」で選んだ墓の場面が流れ、戻ったら外で、職人の出勤簿のクイズ。終わりに、手のひらの字のヒント（関係の段階）。
+// ───── 本筋の観光地「王家の谷」（題「黙って、見とれた」）。券売所（案内）→ 墓の番ハサン（墓の壁を守るため、墓の前と中では声を出さず、紙に書いて話す）
+// → 二千年前の旅人ダドゥキオスの落書き → 観察の「進む」で選んだ墓（ラムセス6世の墓＝天井のヌト／セティ1世の墓＝天の牝牛の書）
+// → 外で、墓を掘った職人の出勤簿（クイズ）。
 === eg_luxor_main_valley_of_kings_battle ===
 # scene
 # title: 黙って、見とれた
@@ -180,14 +195,12 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 # speaker: narrator
 ある墓の入口の横で、作業着の男がしゃがみこみ、壁の小さな計器の数字をノートに写していた。
 # speaker: eg_rashid
-失礼。この谷の墓を掘った職人たちのことを、聞きたいのだが
+失礼。この谷の墓のことを、聞きたいのだが
 # speaker: narrator
 男は返事をしなかった。そのかわりに、ノートをくるりと回して、こちらに向けた。
 # speaker: narrator
 # letter: note
 静かに。
-# speaker: eg_rashid
-……ここはまだ、外だろう
 # speaker: narrator
 男は墓の入口を指さし、次に自分の口を指さした。それから入口を二十歩ほど離れて、初めて口を開いた。
 # speaker: eg_hasan
@@ -196,9 +209,6 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 # speaker: heroine
 # emotion: serious
 だから、お墓の前ではしゃべらないんですか
-# speaker: eg_hasan
-# unnamed
-俺一人が黙っても、たいして変わらん。……でも、少しは変わる
 # speaker: eg_hasan
 # introduce: eg_hasan
 俺はハサン。墓の番だ。中では、俺は書いて話す。声は墓の奥まで届くからな
@@ -213,14 +223,16 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
     # speaker: eg_hasan
     6世の墓か。あそこは、色がいい
 }
+# speaker: eg_hasan
+墓の中の絵は、死んだ王さまが夜の世界を旅して、朝の太陽と一緒に生まれ変わるための絵だ。入ったら、まず天井を見上げろ
 # speaker: narrator
 # exhibit: eg_exhibit_luxor_kv9_graffiti
 ハサンはノートのいちばん後ろのページを開いた。古い本から写した、細いギリシャの字の落書きが、何十も並んでいる。
 # speaker: eg_hasan
-二千年前の旅人が、6世の墓の壁に書いた落書きだ。いちばん多いのは、自分の名前だな
+二千年前の旅人が、墓の壁に書いた落書きだ。俺がいちばん好きなのは、これだ
 # speaker: eg_hasan
 # exhibit: eg_exhibit_luxor_kv9_dadouchios # exhibit_focus: 0.435 0.585 0.07 0.09
-俺がいちばん好きなのは、これだ。「学者で医者のわたし、ダドゥキオスは、ここに来て、松明を持って、黙って見とれた」
+「学者で医者のわたし、ダドゥキオスは、ここに来て、松明を持って、黙って見とれた」
 # speaker: heroine
 # emotion: teasing
 わざわざ壁に書いたのに、「黙って見とれた」なんだ。……ちょっと格好つけてるね
@@ -235,7 +247,7 @@ description: ラムセス6世の墓の壁の、高い所に残るギリシャ語
 # emotion: teasing
 一ポンドもまけないラシードさんが、膝には払うんですか
 # speaker: eg_rashid
-膝とは、値段の約束をしておらんのでな。……さて、ここは外だ。墓を掘った職人たちは、どこの誰だったのかね
+膝とは、値段の約束をしておらんのでな。……さて、ここは外だ。あの墓を掘った職人たちは、どこの誰だったのかね
 # speaker: eg_hasan
 峰の向こうの村から、毎日、峰を越えて通ってきた職人たちだ
 # speaker: eg_hasan
@@ -268,16 +280,9 @@ wrong: 休んだ日の理由が書かれています。サソリにひどく刺�
 }
 # speaker: eg_rashid
 # exhibit: eg_exhibit_luxor_valley_attendance_reasons
-そのサソリに刺された男の名前は、残っているのかね
+王の名前は壁じゅうにあるが、壁を掘った者の名前は、出勤簿にしか残っておらんのか
 # speaker: eg_hasan
-出勤簿にはな。墓の壁には、どこにもない
-# speaker: narrator
-{heroine_name}は、胸のバッグの上から、中の舟をそっと押さえた。
-# speaker: heroine
-# emotion: serious
-わたしの舟は、ハーゼムさんのおじいさんが彫ったって、ちゃんと分かってる。……それって、すごく幸せな舟なのかも
-# speaker: eg_rashid
-そうだな。作った手の名前が分かる物は、思ったより少ない
+そうだ。だから、俺はこの出勤簿が好きなんだ
 # speaker: narrator
 ハサンはノートを脇にはさんで、次の墓のほうへ歩いていった。また何時間も、黙って数字を写すのだろう。
 { cond("stage >= 3"):
@@ -291,8 +296,9 @@ wrong: 休んだ日の理由が書かれています。サソリにひどく刺�
 }
 -> END
 
-// ラムセス6世の墓（KV9）。券売所でこの墓を選んだとき。三千年前の色、壁のダドゥキオスの落書き、玄室の天井のヌト（太陽を飲んで朝に産む）。
-// 太陽が夜に舟で女神の体を渡る絵で、彼女が胸の舟を押さえる。玄室で手のひら（eg_luxor_valley_palm）。外に出た所で終わる。
+// ラムセス6世の墓（KV9）。券売所でこの墓を選んだとき。
+// 見どころ：塗り直していない三千年前の色 → 通路の壁の「門の書」（太陽の舟が、蛇の守る夜の門を一つずつ抜ける）→ 玄室の天井の二人のヌト（クイズ：夕方に太陽を飲み、朝に産む）。
+// 玄室で手のひら（eg_luxor_valley_palm）。外に出た所で終わる。
 === eg_luxor_valley_kv9 ===
 # scene
 # at: observe luxor_valley_of_kings
@@ -314,10 +320,16 @@ wrong: 休んだ日の理由が書かれています。サソリにひどく刺�
 # speaker: narrator
 {heroine_name}は声を出さずに、口の動きだけで「うそ」と言った。
 # speaker: narrator
+# term: eg_term_solar_boat
+通路の壁には、舟に乗った神さまの列が続いていた。ところどころに門があって、門の前には大きな蛇が立ちはだかっている。
+# speaker: narrator
+# letter: note
+太陽の、夜の旅だ。太陽は舟で、夜の世界の門を一つずつ抜けていく。門にも、門番の蛇にも、名前がある。
+# speaker: narrator
+彼女は、蛇の一匹一匹に、小さく頭を下げながら通った。
+# speaker: narrator
 # exhibit: eg_exhibit_luxor_kv9_dadouchios # exhibit_focus: 0.435 0.585 0.07 0.09
 ハサンが鉛筆で、壁の高い所を指した。黒いインクの細い字。さっきノートで見た、ダドゥキオスの落書きだ。
-# speaker: narrator
-二千年前、その医者は松明を持って、ここで黙って見とれていた。今、三人が立っているのと同じ場所で。
 # speaker: eg_rashid
 ……二千年前の医者にまで、黙れと言われた気分だ
 # speaker: narrator
@@ -330,17 +342,17 @@ wrong: 休んだ日の理由が書かれています。サソリにひどく刺�
 # exhibit: eg_exhibit_luxor_kv9_nut_ceiling
 丸い天井いっぱいに、二人の女神が並んで、弓なりに体を伸ばしていた。
 # speaker: narrator
+# letter: note
+# term: eg_term_nut
+# exhibit: eg_exhibit_luxor_kv9_nut_ceiling # exhibit_focus: 0.12 0.05 0.17 0.68
+空の女神、ヌト。片方は昼の空、片方は夜の空だ。
+# speaker: narrator
 # exhibit: eg_exhibit_luxor_kv9_nut_ceiling # exhibit_focus: 0.33 0.38 0.67 0.18
 二人の体の中を、小さな赤い丸が、点々と並んで進んでいく。
 # speaker: narrator
 # letter: note
-# term: eg_term_nut
-# exhibit: eg_exhibit_luxor_kv9_nut_ceiling # exhibit_focus: 0.12 0.05 0.17 0.68
-空の女神、ヌト。赤い丸は、太陽だ。
-# speaker: narrator
-# letter: note
 # exhibit: eg_exhibit_luxor_kv9_nut_ceiling # exhibit_focus: 0.22 0.13 0.08 0.1
-女神の口のところと、足のところを見ろ。
+赤い丸は、太陽だ。女神の口のところと、足のところを見ろ。
 
 ::: quiz eg_luxor_valley_of_kings_nut_ceiling
 difficulty: medium
@@ -367,18 +379,10 @@ wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を�
 # speaker: narrator
 # letter: note
 # exhibit: eg_exhibit_luxor_kv9_nut_sun
-夕方に太陽を飲んで、朝に産む。毎日だ。
+夕方に太陽を飲んで、朝に産む。毎日だ。王も、この太陽と一緒に、朝に生まれ変わりたかった。
 # speaker: narrator
 # exhibit: eg_exhibit_luxor_kv9_nut_sun
 彼女は真顔で、両手を口の前で開いて、ぱくっと閉じてみせた。夕日を飲みこむまねだ。ラシードが、あわてて口を押さえた。
-# speaker: narrator
-# exhibit: eg_exhibit_luxor_kv9_nut_ceiling
-よく見ると、女神の体の中には、小さな舟がいくつも描かれていた。
-# speaker: narrator
-# letter: note
-太陽は、夜のあいだ舟に乗って、女神の体の中を渡る。
-# speaker: narrator
-{heroine_name}は、胸のバッグの上から、中の舟をそっと押さえた。
 # speaker: narrator
 玄室を出る前に、彼女がこちらの袖を引いた。
 -> eg_luxor_valley_palm ->
@@ -397,7 +401,9 @@ wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を�
 さっき手のひらに書いた字、読めなかったでしょ。いいの。ヒエログリフと同じ。読めなくても、ちゃんと書いてあるんだから
 -> END
 
-// セティ1世の墓（KV17）。券売所でこの墓を選んだとき（両方なら6世の墓の後）。彫ってから色を塗った壁、星座の天井、天の牝牛の書（赤いビール）。
+// セティ1世の墓（KV17）。券売所でこの墓を選んだとき（両方なら6世の墓の後）。
+// 見どころ：谷でいちばん長い墓 → 石を彫ってから色を塗った壁 → 玄室の星座の天井 → 小部屋の「天の牝牛の書」（クイズ：赤いビール）。
+// 牛は空の女神の姿で、腹を支えるのは大気の神シュー。話の終わりに、太陽の神ラーは牛に乗って天へ去る。
 // 6世の墓に入っていない道では、ここで手のひら（eg_luxor_valley_palm）と、外での彼女のひと言。
 === eg_luxor_valley_kv17 ===
 # scene
@@ -413,8 +419,6 @@ wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を�
 セティ1世の墓は、この谷でいちばん長い。入口から奥まで、百三十七メートルある
 # speaker: eg_rashid
 そして、いちばん美しい。払った値段のぶん、しっかり見ることだ
-# speaker: narrator
-入口まで来ると、ハサンはもう何も言わなくなった。
 # speaker: narrator
 # quiet: line
 階段を下りると、空気がひやりとした。
@@ -433,15 +437,19 @@ wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を�
 # exhibit: eg_exhibit_luxor_kv17_star_ceiling
 玄室の丸い天井は、黒に近い青だった。カバやワニや牛の姿をした星座が、夜空いっぱいに描かれている。
 # speaker: narrator
-玄室の脇の小部屋に、大きな牛の絵があった。星をちりばめた牛のおなかを、一人の神が両腕を上げて支えている。
+# letter: note
+# exhibit: eg_exhibit_luxor_kv17_star_ceiling
+夜空の地図だ。右の大きいのは、背中にワニを乗せたカバ。
+# speaker: narrator
+# term: eg_term_heavenly_cow
+玄室の脇の小部屋に、大きな牛の絵があった。おなかに星をちりばめた牛を、一人の神が両腕を上げて下から支えている。牛のおなかの下を、小さな舟が渡っていく。
 # speaker: narrator
 # letter: note
-# term: eg_term_heavenly_cow
-「天の牝牛の書」。人間が滅ぼされかけた話だ。
+「天の牝牛の書」。牛は、空の女神。支えているのは、大気の神シューだ。
 # speaker: narrator
 # letter: note
 # term: eg_term_ra
-年をとった太陽の神ラーに、人間たちが逆らった。ラーは罰するために、娘の女神を送った。
+これは、人間が滅ぼされかけた話。年をとった太陽の神ラーに、人間たちが逆らった。ラーは罰するために、娘の女神を送った。
 # speaker: narrator
 # letter: note
 ところが女神は、人を襲うのをやめなかった。
@@ -469,7 +477,10 @@ wrong: ラーは、ビールに赤い土を混ぜて血に見せかけ、夜の�
 # speaker: narrator
 # letter: note
 # term: eg_term_beer
-ビールのおかげで、人間は助かった。
+ビールのおかげで、人間は助かった。そのあと、ラーはこの牛の背に乗って、天へ帰った。
+# speaker: narrator
+# letter: note
+だから神さまは空にいて、人間は地上にいる。この絵は、その別れの場面だ。
 # speaker: narrator
 ラシードが、ハサンの鉛筆を借りて、その下に書き足した。
 # speaker: narrator
