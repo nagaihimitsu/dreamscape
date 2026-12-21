@@ -1,7 +1,7 @@
 INCLUDE modules.ink
 -> DONE
 
-// 大エジプト博物館の場所のファイル（本筋「向かい合う番人」）。2026-12-20 に短く書き直した（クイズ4→3、差しこみ「クフ王の船の縫い目」を消した）。
+// 大エジプト博物館の場所のファイル（「向かい合う番人」）。2026-12-21 に、観光の案内（ここが何か・見どころを歩く順・コツ一つ）を芯に書き直した。
 // 事実の元：クイズの出典（cairo.data.json の sources）、展示の出典（gallery/exhibits.json）、カーターの報告書、調べ authoring/research/egypt-myth-20261213/。
 
 
@@ -104,42 +104,43 @@ photo_note: 1923年の発掘報告書の図版です
 image: eg_img_cairo_gem_linen_chest
 :::
 
-// ───── 観光案内（頭の札のない普通の knot。場面が最初に呼ぶ）。外の広場の、浮かせたオベリスク。
+// ───── 観光案内（頭の札のない普通の knot。場面が最初に呼ぶ）。
+// ここが何か：2025年に全面開館した博物館。ツタンカーメン王の墓の品がまとめて見られる。外の広場の、浮かせたオベリスク。
+// コツ：最終入場は閉まる一時間前。土曜と水曜は夜九時まで開く。
 === eg_cairo_gem_guide ===
 # background: eg_bg_cairo_gem
 # speaker: narrator
-ギザのピラミッドから2キロほど離れた砂色の土地に、巨大な建物が斜めに横たわっていた。
-# speaker: narrator
-大エジプト博物館だ。正面の壁には一面に、細かい三角の模様が並んでいる。
+ギザのピラミッドから2キロほど離れた砂色の土地に、三角の形をした巨大な建物が横たわっていた。
 # speaker: heroine
-# emotion: surprised
-わ……。ピラミッドの隣に、大きい建物をもう一つ建てちゃったんだね
+# emotion: happy
+ここが大エジプト博物館。2025年に、やっと全部の部屋が開いたばかりの博物館だよ
+# speaker: heroine
+# term: eg_term_tutankhamun
+ツタンカーメン王のお墓から出た宝が、ここにまとめて並んでるの
+# speaker: heroine
+# emotion: teasing
+広いから、今日見る物は決めてきたよ。入口の大きな王さまの像。二階のツタンカーメンの部屋。いちばん奥の、山犬の神さままで
 # speaker: narrator
 # term: eg_term_obelisk
 正門の前には、オベリスクが一本立っていた。よく見ると、台の上に少しだけ浮かせて置いてある。
 # speaker: heroine
-# reaction: heroine,surprised,question
-えっ、浮いてる？
-# speaker: narrator
-{heroine_name}は台の脇にしゃがみこんで、首をかしげながら、オベリスクの下をのぞいた。
-# speaker: heroine
 # reaction: heroine,surprised_big,exclamation
-# exhibit: eg_exhibit_cairo_gem_obelisk_bottom # exhibit_focus: 0.21 0.17 0.46 0.58
-見て、底にも何か彫ってある。楕円の輪っかの中に、字が並んでるよ
-# speaker: heroine
-# emotion: happy
 # term: eg_term_ramesses_ii
 # exhibit: eg_exhibit_cairo_gem_obelisk_bottom # exhibit_focus: 0.21 0.17 0.46 0.58
-これ、ラムセス2世の名前なんだって。底の名前が下から見えるように、わざと浮かせてあるの。ガイドブックに書いてあった
+見て、底にも字が彫ってある。ラムセス2世の名前だよ。下からのぞけるように、わざと浮かせてあるんだって
 # speaker: heroine
 # emotion: teasing
 # exhibit: eg_exhibit_cairo_gem_obelisk_bottom
-この底って、三千年も地面についてて、誰にも見えなかったんだよね。今は、みんなにのぞかれてる
+三千年も地面について、誰にも見えなかった底なのに。今は、みんなにのぞかれてる
+# speaker: heroine
+# emotion: smile
+入れるのは、閉まる一時間前まで。土曜と水曜は夜の九時まで開いてるから、夜の博物館もできるんだって
 ->->
 
-// ───── 本筋の場面。ツタンカーメンの宝の部屋で、前を向いたまま「独り言」で答える番の二人（ハムディとソーハ）。
-// 彼女が真ん中を歩いて、独り言で仲人をしようとするが、二人は二十六年の夫婦だった。クイズは3つ（像の黒・下着の箱・アヌビスの花輪）。
-// ハムディとソーハは、名札を読むまで呼び名（# unnamed）。二人と持ち場のきまりは、ゲームの架空【仮定】。
+// ───── 場面。歩く順：大広間のラムセス2世の像 → 大階段（窓からピラミッド）→ ツタンカーメンの部屋
+//   （黒い番人の像＝第1問 → 下着の箱＝第2問 → 黄金の玉座＝彼女との一場面 → アヌビス＝オシリスの神話の筋と第3問）。
+// エジプト編でオシリスの神話の大まかな筋（オシリス・弟セト・妻イシス・息子ホルス）をまとめて話すのは、ここだけ。
+// 番の二人ハムディとソーハは、名札を読むまで呼び名（# unnamed）。持ち場では「独り言」で案内する。二人と持ち場のきまりは、ゲームの架空【仮定】。
 === eg_cairo_main_gem_battle ===
 # scene
 # title: 向かい合う番人
@@ -149,31 +150,41 @@ image: eg_img_cairo_gem_linen_chest
 -> eg_cairo_gem_guide ->
 -> observe ->
 # background: eg_bg_cairo_gem
+// ── 大広間のラムセス2世の像
 # speaker: narrator
 # term: eg_term_ramesses_ii
 # exhibit: eg_exhibit_cairo_gem_ramesses_colossus
-入口をくぐると、ガラスの屋根の大広間に、さっきの名前の持ち主、ラムセス2世の大きな石の像が立っていた。
+入口をくぐると、ガラスの屋根の大広間に、ラムセス2世の石の像が立っていた。見上げると、首が痛くなるほど高い。
+# speaker: heroine
+# reaction: heroine,surprised,sparkle
+# exhibit: eg_exhibit_cairo_gem_ramesses_colossus
+高さ十一メートル。さっきのオベリスクの名前の持ち主だよ。入ってすぐ、王さまがお出迎えなんだね
+# speaker: narrator
+像の後ろの大階段を上っていくと、大きな窓の向こうに、ギザのピラミッドが小さく見えた。
+# speaker: heroine
+# emotion: happy
+階段の上から、ピラミッドが見えるんだ……。ここに並んでる王さまたちも、ここから見てるみたい
 # speaker: narrator
 # term: eg_term_tutankhamun
 # term: eg_term_gold_mask
-像の後ろの大階段を上りきると、ツタンカーメン王の宝の部屋だ。人だかりの向こうに、黄金のマスクの青い縞がちらりと見えた。
+階段を上りきると、ツタンカーメン王の宝の部屋だ。人だかりの向こうに、黄金のマスクの青い縞がちらりと見えた。
 # speaker: heroine
 # reaction: heroine,happy,sparkle
-これ全部、たった一人の王さまのお墓から出てきたんだよね
+これ全部、たった一人の王さまのお墓から出てきたんだよね。マスクは人が多いから、帰りにゆっくり見よう
+// ── 黒い番人の像（第1問）
 # speaker: narrator
 # exhibit: eg_exhibit_cairo_gem_guardians
 # term: eg_term_nemes
-奥の広い部屋の入口の両脇に、黒い王の像が二体、向かい合って立っていた。人と同じくらいの背丈で、金の頭巾と金の腰布を着けている。
-# speaker: narrator
-像の隣には、制服の番の人が一人ずつ。左は口ひげの男の人、右は髪を布で包んだ女の人だ。二人とも、まっすぐ前を見ている。
+奥の部屋の入口に、黒い王の像が二体、向かい合って立っていた。人と同じくらいの背丈で、金の頭巾と金の腰布を着けている。
 # speaker: heroine
 # exhibit: eg_exhibit_cairo_gem_guardians # exhibit_focus: 0.06 0.18 0.19 0.67
-ねえ、この像、どうして肌が黒いんだろう
+# term: eg_term_burial_chamber
+この二体は、王さまが眠る部屋の扉の両側に立ってた番人なんだって。……でも、どうして肌が黒いんだろう
+# speaker: narrator
+像の隣には、制服の番の人が一人ずつ立っていた。左は口ひげの男の人、右は髪を布で包んだ女の人。二人とも、まっすぐ前を見ている。
 # speaker: eg_hamdy
 # unnamed
 ……なぜ黒いのか
-# speaker: narrator
-低い声がした。振り向いても、左の番の男は前を見たままだ。口だけが、かすかに動いている。
 # speaker: eg_soha
 # unnamed
 当ててごらんなさい
@@ -182,10 +193,10 @@ image: eg_img_cairo_gem_linen_chest
 今の、わたしに言ったの？
 # speaker: eg_hamdy
 # unnamed
-独り言です
+独り言です。番の者は、持ち場でお客さまとおしゃべりをしませんので
 # speaker: eg_soha
 # unnamed
-独り言です
+ですから、独り言です
 
 ::: quiz eg_cairo_gem_black_guardians
 difficulty: easy
@@ -216,25 +227,20 @@ wrong: 黒は、ナイル川の増水が残す肥えた泥の色です。エジ�
     # speaker: eg_soha
     # unnamed
     # term: eg_term_inundation
-    毎年、川の増水が置いていく泥の色よ。麦が育つ土の色
+    毎年、川の増水が置いていく泥の色よ。麦が育つ土の色。王さまが、また芽を出すように
 }
 # speaker: eg_hamdy
 # introduce: eg_hamdy
 名札のとおり、ハムディです。この部屋の番をする者です
 # speaker: eg_soha
 # introduce: eg_soha
-ソーハです。番の者は、持ち場ではお客さまとおしゃべりをいたしません
-# speaker: eg_hamdy
-ですから、これは独り言です
-# speaker: narrator
-二人は左右の壁ぞいに分かれて、同じ速さで、ゆっくり奥へ歩きだした。
+ソーハです。奥の物のことも、独り言でよろしければ
 # speaker: heroine
 # emotion: teasing
-ねえ、気づいた？　あの二人、一回もお互いの顔を見ないの。なのに、片方が言いかけたことを、もう片方がちゃんと続けるんだよ
-# speaker: heroine
-# reaction: heroine,teasing_big,music
-好き同士なのに、持ち場では言えないんだよ、きっと。……決めた。わたし、二人の真ん中を歩く。わたしが独り言を言えば、二人で話してるのと同じでしょ
-// ── 白い箱（第2問）
+じゃあ、わたしも独り言で聞くね。二人の真ん中を歩くから
+# speaker: narrator
+二人は左右の壁ぞいに分かれて、同じ速さで、ゆっくり奥へ歩きだした。
+// ── 下着の箱（第2問）
 # speaker: narrator
 部屋の中ほどに、黒い木の枠に白い板をはめた箱があった。{heroine_name}は、ちょうど二人の真ん中で立ち止まった。
 # speaker: heroine
@@ -272,16 +278,20 @@ wrong: 巻物に見えたのは、王の腰布（下着）を小さく巻いた�
 # speaker: heroine
 # emotion: smile
 # exhibit: eg_exhibit_cairo_gem_linen_chest
-でも、誰かが王さまの下着を、一枚ずつ丁寧に巻いたんだね。日記より、そっちのほうが王さまのことが分かる気がする
+でも、誰かが王さまの下着を、一枚ずつ丁寧に巻いたんだね。日記より、王さまのことが分かる気がする
 # speaker: narrator
 ハムディの口ひげが、ほんの少し動いた。右の壁ぞいでは、ソーハも同じところで口もとを押さえている。
 # speaker: heroine
 # emotion: teasing
-ほらね。笑うところまで一緒
-// ── 黄金の玉座（クイズなし。片方ずつのサンダル）
+ねえ、気づいた？　あの二人、一回も顔を見合わせないのに、笑うところまで一緒
+// ── 黄金の玉座（彼女との一場面）
 # speaker: narrator
 # exhibit: eg_exhibit_cairo_gem_throne # exhibit_focus: 0.17 0.19 0.56 0.64
 次のケースには、金の椅子があった。背もたれに、椅子でくつろぐ若い王と、その肩に香油を塗る王妃が描いてある。
+# speaker: heroine
+# emotion: smile
+# exhibit: eg_exhibit_cairo_gem_throne # exhibit_focus: 0.40 0.07 0.2 0.33
+上の丸いのは太陽の神さま。光の筋の先が、ほら、人の手になってる。二人を、上からなでてるみたい
 # speaker: eg_soha
 # exhibit: eg_exhibit_cairo_gem_throne # exhibit_focus: 0.17 0.19 0.56 0.64
 足もとを見てごらんなさい。二人とも、サンダルを片方ずつしか履いていないの
@@ -304,29 +314,50 @@ wrong: 巻物に見えたのは、王の腰布（下着）を小さく巻いた�
     # reaction: heroine,teasing_big,music
     脱がなくていいから！　ふふ、今ちょっと本気で考えたでしょ
 -
-// ── アヌビス（第3問）
+// ── アヌビス：オシリスの神話の大まかな筋と、アヌビスの生まれ（第3問）
 # speaker: narrator
 # exhibit: eg_exhibit_cairo_gem_anubis
-部屋のいちばん奥で、黒い山犬の像が、金の台の上に耳をぴんと立てて伏せていた。
+部屋のいちばん奥で、黒い山犬の像が、金の箱の上に耳をぴんと立てて伏せていた。
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 # exhibit: eg_exhibit_cairo_gem_anubis # exhibit_focus: 0.50 0.42 0.27 0.58
 # term: eg_term_anubis
-アヌビスだ。お墓の神さまだよね。……この神さま、誰の子どもなのかなあ。独り言だけど
+アヌビスだ。お墓と、ミイラ作りの神さまだよね
+# speaker: eg_hamdy
+# exhibit: eg_exhibit_cairo_gem_anubis
+この方は、宝の部屋の入口で、外を向いて番をしていた。わたしたちの先輩だ
+# speaker: heroine
+アヌビスって、オシリスの神話に出てくるんだよね。どんな話だっけ……独り言だけど
 # speaker: eg_soha
 # term: eg_term_osiris
 # term: eg_term_isis
-# term: eg_term_nephthys
-それは長い話よ。オシリスという神さまの妻がイシス。イシスには、ネフティスという妹がいたの
-# speaker: eg_soha
-ある夜、オシリスは、妹のネフティスを妻だと思いこんで……一夜を共にしたの
+昔、エジプトを治めていた神さまの王が、オシリス。お妃は、イシス
 # speaker: eg_soha
 # term: eg_term_set
-生まれたのが、この方。ネフティスは、自分の夫のセトという神さまがこわくて、その子を捨ててしまったの
+ところが、弟のセトが王の座をねらって、オシリスを殺して、体をばらばらにしてしまったの
+# speaker: heroine
+# reaction: heroine,surprised,sweat
+弟が、お兄さんを……
+# speaker: eg_soha
+# exhibit: eg_exhibit_cairo_gem_anubis
+イシスは、散らばった夫の体を探し回って、見つけ出した。この方も一緒に探して、体をミイラにして元に戻したの
+# speaker: eg_soha
+オシリスは生き返って、あの世の王さまになった。だから、亡くなった人をミイラにするの。オシリスのように、よみがえれるように
+# speaker: eg_hamdy
+# term: eg_term_horus
+息子のホルスは、大きくなって、セトと王の座を争った。神々の裁判で、最後はホルスが王と認められた
+# speaker: eg_soha
+だから、生きている王さまは、ホルスと同じだと考えられていたのよ
+# speaker: heroine
+# emotion: serious
+じゃあ、ここにある宝も、ツタンカーメンがオシリスみたいによみがえるための物なんだね
+# speaker: eg_soha
+# term: eg_term_nephthys
+この方の生まれにも、話があるの。イシスには、ネフティスという妹がいた。ある夜、オシリスはネフティスを妻だと思いこんで……一夜を共にしたの
+# speaker: eg_soha
+生まれたのが、この方。ネフティスは、夫のセトがこわくて、その子を捨ててしまったの
 # speaker: eg_hamdy
 ……ごほん。それはギリシアの人が書いた話だ。エジプトの文書には、セトとネフティスの子だと書いたものもある
-# speaker: eg_soha
-でも、浮気の話のほうが、皆さまよく聞いてくださるのよ
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 三千年前の昼ドラだね……
@@ -367,48 +398,7 @@ wrong: 手がかりは、オシリスが置いていった香りのある草（�
 悪くない読み方ね
 # speaker: eg_hamdy
 ……ごほん
-// ── 真ん中の独り言
-# speaker: narrator
-部屋の出口の手前で、二人は左右の壁ぞいで同時に足を止めた。{heroine_name}は真ん中に立ち、こちらに小さく親指を立ててから、息を吸った。
-# speaker: heroine
-# emotion: teasing
-ハムディさんは、ソーハさんのことをどう思ってるのかなあ。……独り言だけど
-# speaker: eg_hamdy
-その質問なら、毎朝されている
-# speaker: eg_soha
-そして毎朝、同じ答えが返ってくるの
-# speaker: narrator
-ソーハが初めて顔を横に向けて、まっすぐハムディを見た。
-# speaker: eg_soha
-この人は、わたしの夫です。結婚して二十六年になります
-# speaker: heroine
-# reaction: heroine,surprised_big,exclamation
-ええええ！？
-# speaker: eg_soha
-前の博物館にいたころ、持ち場で夫婦げんかをしたら、団体のお客さまに拍手をされまして
-# speaker: eg_hamdy
-それからは、持ち場では他人どうしです。独り言だけは、許すことにした
-# speaker: heroine
-# reaction: heroine,shy,sweat
-わたし、てっきり……好きって言えない二人なんだと思ってた……
-# speaker: eg_soha
-好き同士ですよ。持ち場だから言わないだけ
-# speaker: eg_hamdy
-でも、あなたが真ん中を歩いてくれたので、久しぶりに持ち場で話せました
-# speaker: eg_soha
-それで、そちらのお二人は？　……独り言ですけど
-* [「旅の仲間です」と答える # option: gem_travel_mates]
-    # speaker: eg_soha
-    旅の仲間。いい言葉ね。わたしたちも、最初はそうでした
-* [「まだ、片方ずつ分け合う仲じゃないです」と答える # option: gem_not_yet]
-    # speaker: heroine
-    # reaction: heroine,shy,blush
-    ……今、「まだ」って言った？
-* [彼女のほうを見る # option: gem_look_at_her]
-    # speaker: heroine
-    # reaction: heroine,shy,sweat
-    なんでこっちを見るの。答えるのは、そっちでしょ
--
+// ── 終わり
 {
 - quiz_score == 3:
     # speaker: eg_hamdy
@@ -420,15 +410,16 @@ wrong: 手がかりは、オシリスが置いていった香りのある草（�
     # speaker: eg_soha
     独り言は聞き取りにくいものよ。とくに主人は、声が低いから
 }
-// ── 終わり：一階のカフェ
-# speaker: narrator
-# term: eg_term_tea
-帰りに寄ったカフェで、休憩中の二人を見かけた。向かい合って座り、紅茶のグラスを置くなり、ものすごい早口のアラビア語で話しはじめる。
 # speaker: heroine
-# reaction: heroine,teasing_big,music
-朝から独り言で我慢してた分を、まとめて話してるんだね
+# reaction: heroine,surprised_big,exclamation
+……主人？
+# speaker: eg_soha
+ええ。この人は、わたしの夫です。持ち場では、他人どうしですけど
+# speaker: heroine
+# reaction: heroine,shy,sweat
+ええええ！？　……だから、笑うところまで一緒だったんだ
 # speaker: narrator
-{heroine_name}は窓のほうを向いた。そして、番の二人のように、前を見たまま口だけを動かした。
+二人はまた前を向いた。{heroine_name}は出口のほうを向いて、番の二人のように、前を見たまま口だけを動かした。
 # speaker: heroine
 # emotion: teasing
 今日、一緒に来てよかったな

@@ -6,8 +6,10 @@ title: もう一度来るように
 description: メムノンの巨像の前で、茶売りのガマールさんのノートに、彼女が書いた。「聞こえなかった。メムノンは、黙ってわたしたちを迎えた。もう一度、ここへ来るように」
 :::
 
-// メムノンの巨像のデート。芯：ローマ時代、北の巨像は朝に「鳴いた」。皇后の一行が来た日に黙っていた像に、詩人バルビッラが言い訳の詩を刻んだ。
-// {heroine_name}はスプーンでグラスを鳴らして、ストラボンの書いた「まわりにいた誰か」になる。最後に、言い訳を借りてガマールのノートに一行書く。
+// メムノンの巨像のデート。ここが何か：西岸の道ばたに座る、アメンヘテプ3世の二体の像。もとは王の葬祭殿の入口を守っていた。
+// 見どころ（歩く順）：上半分がつぎはぎの北の像（ローマ時代、夜明けに「鳴いた」と言われた）→ 像の足の、昔の旅人の書きこみ（詩人バルビッラの言い訳の詩）。
+// コツ：すぐそばのマルサムというホテルで、木陰で食事と休憩ができる（茶売りのガマールが教える）。
+// 芯：{heroine_name}がスプーンでグラスを鳴らして、ストラボンの書いた「まわりにいた誰か」になる。最後に、言い訳を借りてガマールのノートに一行書く。
 // 噛み合い1回目：スプーンの「カン」に乗る／見抜く／鳴らし返す。2回目：ノートに何と書くか（どの道でも彼女が書く）。
 === eg_luxor_date_memnon ===
 # scene
@@ -18,47 +20,31 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 # on_done: count dates
 # background: eg_bg_luxor_memnon
 # speaker: narrator
+畑の中を抜ける道のわきに、石の巨人が二人、並んで座っていた。荷物を山のように積んだトラックがすぐそばを通ったが、巨人の膝にも届かない。
+# speaker: heroine
 # term: eg_term_amenhotep_iii
-畑の中を抜ける道のわきに、石の巨人が二人、並んで座っていた。どちらも、三千年以上前の王、アメンヘテプ3世の像だという。
-# speaker: narrator
-荷物を山のように積んだトラックが、すぐそばを通り過ぎた。その高さは、巨人の膝にも届かない。
+# reaction: heroine,surprised,exclamation
+これがメムノンの巨像。三千年以上前の王さま、アメンヘテプ3世の像だよ
+# speaker: heroine
+# term: eg_term_mortuary_temple
+もとは、王さまの葬祭殿の入口を守ってた二人なんだって。後ろの神殿はもう残ってなくて、二人だけが、畑の中に座ってるの
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
     # emotion: surprised
-    大きい……。座ってるだけなのに、見下ろされてるみたいです
+    座ってるだけなのに、見下ろされてるみたいです
 - else:
     # speaker: heroine
-    # emotion: surprised
-    大きい……。この人たち、ずっとここで、通る車を見送ってるんだね
+    # emotion: smile
+    ずっとここで、通る車を見送ってるんだね
 }
 # speaker: narrator
-片方の像は、腰から上だけ、色の違う石が何段にも積み重ねてあった。
+北側の像は、腰から上だけ、色の違う石が何段にも積み重ねてあった。
 # speaker: eg_gamal
 # unnamed
 そう、つぎはぎだ。ローマの人が積み直した
 # speaker: narrator
 道の向かいの木の下で、日に焼けた老人が、小さな火にやかんをかけていた。椅子の脇に、分厚いノートが一冊置いてある。
-# speaker: eg_gamal
-# unnamed
-お茶にするか。それとも、赤いのか
-# speaker: eg_gamal
-# unnamed
-# local_word: eg_cairo_word_karkade
-# term: eg_term_karkade
-カルカデ。花のお茶だ。……エジプトでは、結婚式の乾杯もこれでする
-# speaker: narrator
-老人は二人の顔を順に見て、グラスを二つ、ぴたりと並べた。
-{
-- relationship_tone == "reserved" || relationship_tone == "strained":
-    # speaker: heroine
-    # reaction: heroine,shy,sweat
-    あ、あの、わたしたちは、その……結婚式の乾杯とかじゃ……
-- else:
-    # speaker: heroine
-    # emotion: teasing
-    ……今の、わざと言いましたよね
-}
 # speaker: eg_gamal
 # cutin: name
 ガマールだ。ここで茶を売っている。……二千年前なら、北側のあの人の声を聞きに来た客に売っていたところだ
@@ -66,18 +52,16 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 # reaction: heroine,surprised,question
 声……？
 # speaker: eg_gamal
-地震で上半分が崩れてから、あの人は、朝日が当たると鳴くようになったんだ
-# speaker: eg_gamal
-# term: eg_term_strabo
-ストラボンという学者が聞きに来て、何かを打つような音だった、と書いている
-# speaker: eg_gamal
-ただし、こうも書いた。像から出た音か、まわりにいた誰かがわざと鳴らしたのか、分からない、と
-# speaker: heroine
-# reaction: heroine,teasing,music
-ふふっ。正直な学者さん
+地震で上半分が崩れてから、あの人は、朝日が当たると鳴くようになった。……そう言われているんだ
 # speaker: eg_gamal
 # term: eg_term_memnon
 ギリシアの人は、あの像を、暁の女神の息子メムノンだと思った。息子が毎朝、母親にあいさつする声だ、とな
+# speaker: eg_gamal
+# term: eg_term_strabo
+ストラボンという学者も聞きに来て、何かを打つような音だった、と書いた。ただし、まわりにいた誰かがわざと鳴らしたのかもしれない、とも
+# speaker: heroine
+# reaction: heroine,teasing,music
+ふふっ。正直な学者さん
 # speaker: eg_gamal
 像の足を見てくるといい。昔の客は、聞こえたか、聞こえなかったかを、像の足に書いた
 # speaker: heroine
@@ -88,9 +72,7 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 # speaker: eg_gamal
 # term: eg_term_hadrian
 # term: eg_term_balbilla
-ローマの皇帝ハドリアヌスの一行が来たときの詩だ。皇后サビナのお供に、バルビッラという詩人がいた
-# speaker: eg_gamal
-一行が来た一日目、像は黙っていた。それで、詩人は像の足に、こう刻んだ
+ローマの皇帝ハドリアヌスの一行が来たときの詩だ。お供のバルビッラという詩人が刻んだ。一日目、像は黙っていた
 # speaker: narrator
 # letter: card
 昨日、メムノンは、黙って皇后を迎えた。
@@ -100,7 +82,12 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 # reaction: heroine,teasing_big,music
 言い訳がうまい……！
 # speaker: eg_gamal
-宮廷の詩人だ。言い訳も仕事のうちだ。……次の朝、像はちゃんと鳴いて、皇后は喜んだそうだ
+次の朝、像はちゃんと鳴いて、皇后は喜んだそうだ
+# speaker: eg_gamal
+腹がへったら、すぐそこのマルサムというホテルで食べられる。遺跡を調べる学者たちが使う宿で、木陰が気持ちいい。……だが、茶ならここだ
+# speaker: narrator
+# term: eg_term_karkade
+ガマールは赤いカルカデをグラスに注ぎ、スプーンを添えて、二人の前に並べた。
 # speaker: eg_gamal
 声を聞いてみるか。決まりは一つ。黙って、目を閉じることだ
 # speaker: narrator

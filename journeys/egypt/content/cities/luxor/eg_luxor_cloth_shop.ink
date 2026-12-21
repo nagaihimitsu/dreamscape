@@ -49,7 +49,6 @@ bought_line: 白は、汚したら目立つよね。……だから、ちゃん�
 ……今の、けんかしてたんじゃないんですか？
 # speaker: eg_luxor_cloth_seller
 # local_word: eg_cairo_word_umm
-# term: eg_term_pound
 # term: eg_term_haggling
 けんか？　あれは隣の通りのウンム・アフマドだよ。三十年、毎週ああやって、わたしから五十ポンドずつ値切っていく。いい客さ
 # speaker: heroine

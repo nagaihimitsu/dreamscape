@@ -12147,7 +12147,7 @@
       {
         "id": "eg_cairo_main_citadel_battle",
         "placeId": "cairo_citadel",
-        "titleJa": "時計のお返し",
+        "titleJa": "高くついた時計",
         "activityMinutes": 90,
         "admissionCost": 1100
       },
@@ -12161,19 +12161,19 @@
       {
         "id": "eg_cairo_main_khan_el_khalili_battle",
         "placeId": "cairo_khan_el_khalili",
-        "titleJa": "全部売れる店",
+        "titleJa": "墓の上の市場",
         "activityMinutes": 75
       },
       {
         "id": "eg_cairo_main_coptic_cairo_battle",
         "placeId": "cairo_coptic_cairo",
-        "titleJa": "指先の金",
+        "titleJa": "階段の上の教会",
         "activityMinutes": 90
       },
       {
         "id": "eg_cairo_special_c_ibn_tulun",
         "placeId": "cairo_ibn_tulun",
-        "titleJa": "三回目は罰",
+        "titleJa": "水が出ていった井戸",
         "activityMinutes": 90
       },
       {
@@ -19798,7 +19798,7 @@
         "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
         "checkedAt": "2026-12-14",
         "claimType": "interpretation",
-        "claimJa": "「The construction of monumental buildings on this location was likely meant in part to create a pleasing sight for the Sultan to look down on from his palace in the Citadel」。"
+        "claimJa": "この場所に大きな建物を建てたのは、城塞の宮殿から見下ろすスルタンの目に、見栄えのする眺めを作るためでもあったらしい。"
       },
       {
         "publisher": "MIT 4.614",
@@ -19806,7 +19806,7 @@
         "url": "https://web.mit.edu/4.614/www/mosquehasan.html",
         "checkedAt": "2026-12-13",
         "claimType": "interpretation",
-        "claimJa": "「The huge portal is oriented to impress the viewer coming from the Citadel」。"
+        "claimJa": "大きな門は、城塞のほうから来る人の目を引くように向けてある。"
       }
     ],
     "eg_cairo_islamic_unfinished_portal": [
@@ -19824,7 +19824,7 @@
         "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
         "checkedAt": "2026-12-14",
         "claimType": "interpretation",
-        "claimJa": "「it is likely that a master craftsman drew the outlines of the pattern into the stone and that apprentices were later responsible for carving it out; in this case, the second step was not completed」「there are floral chinoiserie motifs here which appear in other Mamluk crafts of the time but do not appear anywhere else in Mamluk architecture」。"
+        "claimJa": "親方が石に模様の輪郭を描き、後で弟子たちが彫り出すことになっていたらしい。ここでは、その二つ目の作業が終わらなかった。ここには中国風の花の模様があり、当時のマムルーク朝のほかの工芸には出てくるが、マムルーク朝の建築ではほかのどこにもない。"
       },
       {
         "publisher": "Wikipedia",
@@ -20659,6 +20659,22 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "2011年の革命のあいだに、エジプトを訪れる人は37%以上減り、2010年の1400万人から2011年末の900万人になった。（マルワ、ユースフ、手帳と、その中の字は架空。）"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "ゲームの中を歩きながらの案内（A6j9R6f3f58、1:03:48〜1:06:42）",
+              "url": "https://www.youtube.com/watch?v=A6j9R6f3f58",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "入口の通路は、すべて石なのに、葦の束の形の柱など木や草の建物の形をまねている。それまで柱や天井は木で作っていた。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "ゲームの中を歩きながらの案内（A6j9R6f3f58、1:21:22〜1:21:59）",
+              "url": "https://www.youtube.com/watch?v=A6j9R6f3f58",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "階段ピラミッドの中は近年公開され、今は入れる。"
             }
           ]
         },
@@ -20736,6 +20752,22 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "アエーシ・シャムシ（عيش شمسي）は、エジプトの小麦の厚いパン。上エジプトではアエーシ・バラディに代わる土地の主食。名は「太陽のパン」の意味で、生地を日なたで膨らませる習わしから来たと考えられている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Great Sphinx of Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ナポレオンの砲撃で鼻が落ちたという話は俗説。1737年のノルデンの絵で、もう鼻がない。顔には、棒かのみを打ち込んだ跡が2か所ある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Dream Stele",
+              "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "夢の碑文の石板は、高さ3.6m の花崗岩。"
             }
           ]
         },
@@ -20813,6 +20845,38 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "今も、いちばん下の段の化粧石が、どの面にも少し残る。いちばんよく残るのは北の面の入口の下で、1837年にヴァイスが掘り出した。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Pyramid of Khafre",
+              "url": "https://en.wikipedia.org/wiki/Pyramid_of_Khafre",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "三つのうち頂上に化粧石が残るのはカフラー王のピラミッドだけ。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "ギザの案内〈カフラー〉（VGeMW0vw2zY、27:40〜28:05）",
+              "url": "https://www.youtube.com/watch?v=VGeMW0vw2zY",
+              "checkedAt": "2026-12-13",
+              "claimType": "interpretation",
+              "claimJa": "4500年前、ピラミッドは真っ白な石に覆われていたと想像できる。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "ギザの案内〈大ピラミッド〉（Wceh2HRE6Os、02:26〜02:49、07:47〜08:39）",
+              "url": "https://www.youtube.com/watch?v=Wceh2HRE6Os",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "大ピラミッドの北の面に本来の入口があり、その上に大きな石を斜めに組み合わせた山形（切妻）の石組みがある。今の観光客の入口は、その下の盗掘の穴。"
+            },
+            {
+              "publisher": "河江肖剰（YouTube）",
+              "title": "ギザの案内〈大ピラミッド〉（Wceh2HRE6Os、36:41〜38:06）",
+              "url": "https://www.youtube.com/watch?v=Wceh2HRE6Os",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "王の間は花崗岩で造った部屋で、王家の谷の墓のような文字や色がなく、何も書かれていない。"
             }
           ]
         },
@@ -20998,6 +21062,30 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "家は1540年と1630年代の二つの家をつないだもので、クレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた。ガイヤー・アンダーソンは1935年から1942年まで住み、家の伝説を集めた。"
+            },
+            {
+              "publisher": "Rough Guides",
+              "title": "Egypt: culture and etiquette",
+              "url": "https://www.roughguides.com/destinations/africa/egypt/culture-etiquette",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "心づけ（バクシーシ）は「小さな手伝いへの小さなお礼」で、モスクで靴を見てもらったときなどに渡す（金額は古いので使わない）。"
+            },
+            {
+              "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+              "title": "Gayer Anderson Museum",
+              "url": "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "モスクの隣の二つの家（1545年と1631年）は、クレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた。ガイヤー・アンダーソンが1935年から住み、今は博物館。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque of Ibn Tulun",
+              "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+              "checkedAt": "2026-12-16",
+              "claimType": "documented_fact",
+              "claimJa": "「It is built primarily out of brick, except for the minaret, which is built of stone」（Behrens-Abouseif 1989 を引く）。"
             }
           ]
         },
@@ -21019,6 +21107,22 @@
               "checkedAt": "2026-11-29",
               "claimType": "documented_fact",
               "claimJa": "1797年開店。初代の名。少なくとも七代同じ一家。マフフーズとズウェイルら作家・知識人が集った。24時間・毎日営業。"
+            },
+            {
+              "publisher": "Visit Egypt（visitegypt.com）、筆者 Mayar Tarek",
+              "title": "Khan el-Khalili Bazaar: What to Buy",
+              "url": "https://visitegypt.com/khan-el-khalili-bazaar-what-to-buy",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ハーン・ハリーリには香りの油の小瓶がどこにでもあり、店の人が頼まなくても手首に付けてくる。"
+            },
+            {
+              "publisher": "Visit Egypt（visitegypt.com）、筆者 Mayar Tarek",
+              "title": "Khan el-Khalili Bazaar: What to Buy",
+              "url": "https://visitegypt.com/khan-el-khalili-bazaar-what-to-buy",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ハーン・ハリーリでは値切るのが当たり前で、感じ悪くならないようにする。記事の書き手は言い値の約4割から始め、間で決めた。"
             }
           ]
         },
@@ -21072,6 +21176,22 @@
               "checkedAt": "2026-12-14",
               "claimType": "legend",
               "claimJa": "ジャハルカス・アル＝ハリーリはファーティマ朝のカリフたちの霊廟を壊して隊商宿を建て、王家の骨を町の東のごみの丘に投げ捨てたと伝えられる（reportedly）。"
+            },
+            {
+              "publisher": "Rough Guides",
+              "title": "Egypt: culture and etiquette",
+              "url": "https://www.roughguides.com/destinations/africa/egypt/culture-etiquette",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "エジプトでは、公共の場での親密なふるまいはよく思われず、手をつなぐのさえよく思われない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Park",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Park",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "公園の西はアイユーブ朝の城壁、南は城塞に接する。"
             }
           ]
         },
@@ -21109,6 +21229,30 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "1334〜1339年に、スルタンの娘と結婚し、スルタンの衣装係を務めたアミール・バシュタクが、ムイッズ通りのバイナル・カスラインに建てた屋敷。上の階の格子窓（マシュラビーヤ）は、女性や家の者が見られずに下の広間の宴を見るためのもの。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Koshary",
+              "url": "https://en.wikipedia.org/wiki/Koshary",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "コシャリは、パスタ・米・細い麺・レンズ豆に、ひよこ豆・にんにくの効いたトマトのソース・酢・揚げた玉ねぎをのせる、エジプトの国民食で屋台の料理。肉を使わない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Bab Zuwayla",
+              "url": "https://en.wikipedia.org/wiki/Bab_Zuwayla",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ムアイヤドは門の横の牢に入れられていたとき、王になれば牢を宗教と学びの施設にすると誓い、即位後に牢を壊してモスクを建てた（1415〜1422年）。門の上の二つの塔はそのミナレット。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Qalawun complex",
+              "url": "https://en.wikipedia.org/wiki/Qalawun_complex",
+              "checkedAt": "2026-11-29",
+              "claimType": "legend",
+              "claimJa": "マクリーズィーによれば、カラーウーンはダマスカスの病院で病に伏したとき、治ったら同じような病院を建てると誓い、ムイッズ通りに病院・学院・霊廟を建てた。"
             }
           ]
         },
@@ -21332,6 +21476,14 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "バックギャモンは東地中海の多くの国で国民的な遊びとされ、エジプトではタウラと呼ばれる。"
+            },
+            {
+              "publisher": "Misr Company for Sound, Light and Tourism Development",
+              "title": "Pyramids Sound and Light Show",
+              "url": "https://www.soundandlight.show/en/show/pyramids-show",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "スフィンクスが語り手になり、クフ王・カフラー王・メンカウラー王の歴史を語り直す。"
             }
           ]
         },
@@ -21470,6 +21622,30 @@
               "checkedAt": "2026-12-14",
               "claimType": "hypothesis",
               "claimJa": "聖金曜日に歌う賛歌「ゴルゴタ」は、古代エジプトの神官が王の葬送の儀式で使った旋律から来たのかもしれない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Coptic Cairo",
+              "url": "https://en.wikipedia.org/wiki/Coptic_Cairo",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "前6世紀にペルシア人がナイルに砦を築き、その集落が「Babylon」と呼ばれた。ローマが後に要塞を移して築いた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "List of Cairo Metro stations",
+              "url": "https://en.wikipedia.org/wiki/List_of_Cairo_Metro_stations",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "1号線にマール・ギルギス（Mar Girgis、英語名 Saint George）駅がある（要約で読んだ）。"
+            },
+            {
+              "publisher": "FOSSGIS",
+              "title": "OSRM routed-foot（徒歩の経路の計算）",
+              "url": "https://routing.openstreetmap.de/routed-foot/route/v1/driving/",
+              "checkedAt": "2026-11-29",
+              "claimType": "hypothesis",
+              "claimJa": "マール・ギルギス駅から吊り下げ教会まで、歩いて約0.67km・9分（計算した値で、実際に歩いた時間ではない）。"
             }
           ]
         },
@@ -21547,6 +21723,70 @@
               "checkedAt": "2026-12-13",
               "claimType": "legend",
               "claimJa": "旅行案内の言い方：オスマンの決まりでは、スルタンでなければ2本以上のミナレットのモスクを建てられなかったが、このモスクには2本ある。19世紀にそういう決まりがあったことを示す資料は、調べでは見つけていない（台本では、ラシードが「証文のない話」として買わない。調べ cairo_citadel_islamic.md の MA2）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Muhammad Ali Mosque",
+              "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "中庭の時計塔は、いちばん上の階に喫茶室を組みこんだ造り（Behrens-Abouseif & Vernoit 2006 を引く）。"
+            },
+            {
+              "publisher": "Museum With No Frontiers, Discover Islamic Art (Tarek Torky)",
+              "title": "Mosque of Muhammad Ali Pasha",
+              "url": "https://islamicart.museumwnf.org/database_item.php?id=monument;ISL;eg;Mon01;21;en",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "中庭の真ん中に、木の屋根をかぶった大理石の八角形の清めの泉があり、内側の木の丸屋根にバロック風の風景の絵がある。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Muhammad Ali Mosque",
+              "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "丸屋根の重さで支えの石が崩れ、ひびが入った。中央と半円の丸屋根を取り壊して建て直し、元の形と寸法を守り、壊す前に色の見本と図と写真を取って同じ飾りを描き直した（Hassan Abdel Wahab 1946 を引く）。"
+            },
+            {
+              "publisher": "Museum With No Frontiers, Discover Islamic Art (Tarek Torky)",
+              "title": "Mosque of Muhammad Ali Pasha",
+              "url": "https://islamicart.museumwnf.org/database_item.php?id=monument;ISL;eg;Mon01;21;en",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "1931年に主な丸屋根に大きな傷みが見つかり、元の形で建て直して、1939年に開き直した。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Muhammad Ali Mosque",
+              "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "ミフラーブの両わきに2つのミンバル。大きい緑と金の木のミンバルが建てたときの物、小さいアラバスターのミンバルは1939年のファルーク王の贈り物。王は古いミンバルがミフラーブから遠すぎると見て作らせ、真鍮の扉に王の名がある（Williams 2018、Kamal El-Din Samih を引く）。"
+            },
+            {
+              "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+              "title": "Muhammad Ali Mosque",
+              "url": "https://egymonuments.gov.eg/en/monuments/muhammad-ali-mosque/",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "ミンバルは2つあり、元のものは木、もう一つは後の大理石のもの。"
+            },
+            {
+              "publisher": "Museum With No Frontiers, Discover Islamic Art (Tarek Torky)",
+              "title": "Mosque of Muhammad Ali Pasha",
+              "url": "https://islamicart.museumwnf.org/database_item.php?id=monument;ISL;eg;Mon01;21;en",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "ムハンマド・アリーの墓に、孫のアッバース1世が大理石の構えと銅のマクスーラ（透かしの柵）を足した。"
+            },
+            {
+              "publisher": "Rijksmuseum",
+              "title": "Cairo View from the Mosk of Mohammed Ali showing the Mosk of Sultan Hassan (RP-F-2001-7-408-2)",
+              "url": "https://hdl.handle.net/10934/RM0001.COLLECT.638682",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "ムハンマド・アリー・モスクから見下ろした町と、すぐ下のスルタン・ハサン・モスクの古い写真（1861〜1866年ごろ）。"
             }
           ]
         },
@@ -21640,6 +21880,112 @@
               "checkedAt": "2026-12-14",
               "claimType": "documented_fact",
               "claimJa": "スープの門（Bab al-Shurba）は、学生に米のスープを配った門（祖母の父がスープに並んだ話は、物語の中の作り話）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque-Madrasa of Sultan Hasan",
+              "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "ハサンは完成前に司令官ヤルブガー・アル＝ウマリーに殺され、遺体は見つからず、ここに葬られていない。霊廟に眠るのは幼い二人の息子。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Mosque",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "970年に建て始め、972年に使い始めた。付属の大学は、続いて運営されている大学として世界で2番目に古いとされる。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Mosque",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+              "checkedAt": "2026-12-13",
+              "claimType": "interpretation",
+              "claimJa": "マムルーク朝のスルタンにとって、ミナレットを建てることは力のしるしで、名高いアズハルと結びついて見られたかった（Rabbat 1996 を引く）。3本のミナレットは、アクブガー、カーイトバーイ、ガウリーがそれぞれ建てた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Al-Azhar Mosque",
+              "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "中庭は白い大理石の床で、まわりの回廊は竜骨の形（先の少しとがった）アーチ（Rabbat 1996 を引く）。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_main_gem_battle",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Grand Egyptian Museum",
+              "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "大広間の大階段の上の窓から、ギザのピラミッドが見える（offering another view of the Giza Pyramids）。"
+            },
+            {
+              "publisher": "LacusCurtius（シカゴ大学のサイト、Bill Thayer）",
+              "title": "Plutarch, Moralia: On Isis and Osiris, Part 1 of 5",
+              "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/Isis_and_Osiris*/A.html",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "プルタルコスの書いた話で、セト（テュポン）は兄オシリスを殺し、のちに体を切り分けて撒いた。イシスは体を探して回った。"
+            },
+            {
+              "publisher": "UCLA Encyclopedia of Egyptology",
+              "title": "Mark Smith, \"Osiris and the Deceased\"（2008）",
+              "url": "https://escholarship.org/uc/item/29r70244",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "エジプトの資料では、オシリスは弟セトに殺され、イシスが遺体を探し出してミイラにし、体を元に戻した。オシリスは冥界の王になった。エジプト人は、死者も同じようによみがえれると考えた。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality\"（2002）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "アヌビスの一番の役目はミイラ作り。アヌビスは、セトに切り分けられたオシリスの体をイシスと探し、よみがえらせるのを助けた（神話の筋）。王はホルスと見なされた。"
+            },
+            {
+              "publisher": "Trabajos de Egiptología 4（ラ・ラグーナ大学の文庫）",
+              "title": "Marcelo Campagno, \"Two observations on the tales of The Contendings of Horus and Seth and Truth and Falsehood\"（2005）",
+              "url": "https://riull.ull.es/xmlui/bitstream/handle/915/22027/TdE_4_%282005%29_02.pdf?sequence=1",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "「ホルスとセトの争い」で、オシリスの息子ホルスとオシリスの弟セトが王位を争い、神々の裁判で最後はホルスが認められる。"
+            }
+          ]
+        },
+        {
+          "id": "eg_cairo_special_b_egyptian_museum",
+          "sources": [
+            {
+              "publisher": "YouTube（河江肖剰の古代エジプト）",
+              "title": "現地の博物館の秘宝（動画 en3DtTDqZnA。調べ egypt-myth-20261213/sites/cairo_museums_and_reading.md の「初めて行く人へ」5）",
+              "url": "https://www.youtube.com/watch?v=en3DtTDqZnA",
+              "checkedAt": "2026-12-13",
+              "claimType": "interpretation",
+              "claimJa": "エジプト考古学博物館をじっくり見るなら数日かかる（河江さんの言葉、字幕の要約）。"
+            },
+            {
+              "publisher": "National Gallery of Art",
+              "title": "Hornung, Bryan 編 \"The Quest for Immortality\"（2002）",
+              "url": "https://www.nga.gov/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+              "checkedAt": "2026-12-13",
+              "claimType": "documented_fact",
+              "claimJa": "死者の書は章ごとの呪文からなり（例：30章「冥界で心臓が持ち主に逆らわないようにする呪文」）、125章では死者の心臓がオシリスの前の裁きで量られる。"
+            },
+            {
+              "publisher": "Queensland Museum Kurilpa",
+              "title": "Discovering Ancient Egypt: 13 Pectoral",
+              "url": "https://www.museum.qld.gov.au/kurilpa/discovering-ancient-egypt-self-guided-tours/auslan-tour/13-pectoral",
+              "checkedAt": "2026-12-13",
+              "claimType": "legend",
+              "claimJa": "死者の心臓はマアト（真理）の羽根と量られ、釣り合えば「声の正しい者」としてオシリスの国へ入れる。"
             }
           ]
         }

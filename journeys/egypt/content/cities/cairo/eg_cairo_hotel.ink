@@ -49,7 +49,6 @@ INCLUDE modules.ink
 その上に、ボールペンの手書きで「カイロ一の」と書き足してあった。
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_arrival_006
 「カイロ一」のところだけ、手書きなんですね
 # speaker: eg_hazem
 今日の名刺はね。名刺はしょっちゅう作り直してるんだ。次のは、まだ印刷してない
@@ -65,6 +64,13 @@ INCLUDE modules.ink
 # speaker: narrator
 支配人は二人の荷物を受け取ると、ハーゼムとは目を合わせずに、中へ運んでいった。こういうことには慣れているようだった。
 # speaker: eg_hazem
+カイロは、ナイル川をはさんだ町だよ。川の西の砂漠の入口に、ギザのピラミッド。東には、千年前のモスクが残る古い町と、市場
+# speaker: eg_hazem
+この宿があるダウンタウンは、その間。近い所へは歩いて、遠い所へはタクシーか地下鉄で行ける
+# speaker: heroine
+# emotion: smile
+西がピラミッドで、東が古い町。……覚えやすいね
+# speaker: eg_hazem
 今夜は、ハーン・ハリーリに行こう。夜中まで灯りがついている市場なんだ。カイロの最初の夜は、あそこに行くって決まってる
 # speaker: eg_hazem
 今夜の案内は、ただでいいよ。明日からは、払える分だけ払ってくれればいい
@@ -78,30 +84,24 @@ INCLUDE modules.ink
 * [「この人、怪しくない？」と小声で聞く # option: suspicious]
     # speaker: heroine
     # emotion: teasing
-    # voice: eg_cairo_arrival_007
     わたしも、ちょっと思った。「カイロ一」が手書きだし
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_arrival_008
     でも、夜の市場は見てみたいな。人の多い所だけなら、大丈夫だと思う。疲れたら、すぐに帰ろうって言うね
     -> go
 * [「行ってみようか」 # option: lets_go]
     # speaker: heroine
     # reaction: heroine,happy,music
-    # voice: eg_cairo_arrival_009
     うん、行こう。ふふ、着いたばっかりなのにね
     # speaker: heroine
-    # voice: eg_cairo_arrival_010
     でも、疲れたらすぐに帰ろうって言うね。わたし、言うときはちゃんと言うから
     -> go
 * [黙って、彼女の答えを待つ # option: her_call]
     # speaker: heroine
     # emotion: shy
-    # voice: eg_cairo_arrival_011
     わたしが決めていいの？　……じゃあ、行きたい
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_arrival_012
     夜の市場って、写真でしか見たことがないの。ずっと行ってみたかったんだ
     -> go
 = go
@@ -131,13 +131,11 @@ INCLUDE modules.ink
 ハーゼムは歩きながら、ずっと何か説明していた。話の半分くらいは、たぶん本当だろう。
 # speaker: heroine
 # emotion: happy
-# voice: eg_cairo_arrival_stall_001
 ねえ、見て。足もとに落ちたランタンの影が、全部ちがう模様になってる
 # speaker: eg_hazem
 それ、ぼくが今から説明しようとしてたんだよ
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_arrival_stall_002
 ふふ。じゃあ、わたしが先に言っちゃったね
 # speaker: narrator
 # term: eg_term_scarab
@@ -164,7 +162,6 @@ INCLUDE modules.ink
 # voice: eg_cairo_arrival_002
 あ……
 # speaker: heroine
-# voice: eg_cairo_arrival_stall_003
 見て。この舟だけ、帆を張る綱に本物の縄が使ってある
 # speaker: narrator
 言われてみると、ほかのお土産の舟は、綱が帆に絵で描いてあるだけだった。
@@ -172,7 +169,6 @@ INCLUDE modules.ink
 # photo: eg_album_c007 # photo_caption: 本物の縄の綱と、舳先に描かれた目
 この舟だけは、髪の毛ほどの細い縄が、帆柱から舳先までしっかり張ってある。結び目も、ちゃんと小さく作ってあった。
 # speaker: heroine
-# voice: eg_cairo_arrival_stall_004
 それに、舳先に目が描いてある。なんだか、こっちを見てるみたい
 # speaker: eg_adly
 お目が高いね。それは、ある工房で手彫りした舟なんだ。その工房の舟の中でも、いちばんの出来だよ。だから、店先に飾ってるのさ
@@ -184,7 +180,6 @@ INCLUDE modules.ink
 {heroine_name}は舟を手に取ってから、こちらに小声で話しかけてきた。
 # speaker: heroine
 # emotion: worried
-# voice: eg_cairo_arrival_stall_005
 # term: eg_term_haggling
 ねえ。値切るのって、失礼にならないのかな
 # speaker: eg_hazem
@@ -198,7 +193,6 @@ INCLUDE modules.ink
 # voice: eg_cairo_arrival_stall_006
 ……やってみたい
 # speaker: heroine
-# voice: eg_cairo_arrival_stall_007
 ちょっと怖いけどね。わたし、値切ったことが一回もないの。……隣で、アドリーさんの顔を見ててくれる？
 # speaker: narrator
 # minigame: boat_haggle auto rope_deal
@@ -233,7 +227,6 @@ INCLUDE modules.ink
 アドリーが舟を古い新聞で包もうとすると、{heroine_name}は首を振って、包まないまま両手で受け取った。
 # speaker: heroine
 # reaction: heroine,happy,sparkle
-# voice: eg_cairo_arrival_stall_008
 # photo: eg_album_c010 # photo_caption: 包まずに、両手で受け取った舟
 ……買えた。わたし、自分で値切って買えたよ
 # speaker: eg_adly
@@ -246,7 +239,6 @@ INCLUDE modules.ink
 {heroine_name}は舟をランタンの下にかざして、携帯で写真を一枚撮った。そのまま、もう何か文字を打っている。
 # speaker: heroine
 # emotion: shy
-# voice: eg_cairo_arrival_stall_009
 SNSに載せちゃった。「初めて値切って買った舟」って。……記念だから
 # speaker: narrator
 宿へ戻る道で、ハーゼムは珍しく黙っていた。宿の入口の段まで来て、ようやくこちらを振り返った。
@@ -306,6 +298,7 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # emotion: teasing
 本当に、寝ころんで読んでたんですか？
 # speaker: eg_hazem
+# term: eg_term_tea
 お茶を飲みながらね。言われたとおり跳ね起きたよ。そしたら、お茶がこぼれた
 # speaker: narrator
 便せんの半分以上が、こぼれたお茶で薄い茶色ににじんでいた。
@@ -502,18 +495,15 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 # photo: eg_album_c028 # photo_caption: 朝のパンに押された、舟の目の印
 細い線で描いた舟の舳先に、目が一つ付いている印だった。
 # speaker: heroine
-# voice: eg_cairo_bread_1_003
 舟に目がある。……わたしの舟にも、舳先に目が描いてあるよね
 # speaker: narrator
 振り返ると、男はもう自転車にまたがっていた。籠のパンは、まだ半分以上残っている。次の宿へ届けに行くのだろう。
 # speaker: heroine
 # emotion: happy
-# voice: eg_cairo_bread_1_004
 # photo: eg_album_c029 # photo_caption: 外はぱりっと、中は空っぽのパン
 ……おいしい。外はぱりっとしてて、中は空っぽなんだ
 # speaker: heroine
 # emotion: teasing
-# voice: eg_cairo_bread_1_005
 中が空っぽなのがおいしいって、変かな
 -> END
 
@@ -535,26 +525,22 @@ SNSに載せちゃった。「初めて値切って買った舟」って。…�
 今朝の{heroine_name}は、戸口でパン売りの男を待っていた。
 # speaker: heroine
 # emotion: smile
-# voice: eg_cairo_bread_2_001
 おはようございます。あの、このパンって、どこで焼いてるんですか？
 # speaker: eg_said_baker
 # unnamed
 ギザだ
 # speaker: heroine
 # emotion: surprised
-# voice: eg_cairo_bread_2_002
 ギザって……ピラミッドのある、あのギザですか？
 # speaker: eg_said_baker
 # unnamed
 ピラミッドのふもとの町だ。毎朝焼いて、自転車に積んで、ここまで来る
 # speaker: heroine
-# voice: eg_cairo_bread_2_003
 自転車で？　遠くないですか？
 # speaker: eg_said_baker
 # unnamed
 遠い。だから、早く起きる
 # speaker: heroine
-# voice: eg_cairo_bread_2_004
 このパン、なんていう名前ですか？
 # speaker: eg_said_baker
 # unnamed

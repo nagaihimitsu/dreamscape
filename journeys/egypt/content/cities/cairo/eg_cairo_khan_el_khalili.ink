@@ -2,8 +2,8 @@ INCLUDE modules.ink
 -> DONE
 
 // ハーン・ハリーリの場所のファイル。2026-12-20 に短くした。
-// 観光案内 → 本筋（露店の主アドリーの、娘の宿題のクイズ1問と、「金の舟」の噂）→ 観察 → 観察の後のランタンの屋台（eg_cairo_khan_fanous）。
-// 帳面の推理クイズと、路地のアフワ（屋根の追いかけっこ）の話はやめた。
+// 2026-12-21 に、市場の案内に作り替えた：入口の案内（ここが何か・ガウリー門・香りの油の店・エル・フィシャウィ）→ 露店のアドリー（娘の宿題のクイズ1問。礼に船長の名前と居場所。値切りのコツ）→ 観察 → ランタンの屋台（eg_cairo_khan_fanous）。
+// 「金の舟」の噂で品物が売り切れる話はやめた。
 // 本筋は手紙を初めて読んだ夜の後（場面の頭の # when: flag eg_letter_read_1）。前の晩の値切りは、到着の差しこみ（eg_cairo_hotel.ink の eg_cairo_arrival_stall）。
 // 実在のエル・フィシャウィ・カフェの店員・家族は作らない。アドリーと娘は架空。
 
@@ -35,52 +35,73 @@ title: 路地の奥
 description: 市場の名は、1380年代にここに隊商宿を建てた、マムルーク朝の厩舎長ジャハルカス・アル＝ハリーリの名から来ている。彼は、ファーティマ朝のカリフたちの墓所を壊して、その跡に隊商宿を建てた。
 :::
 
-// 観光案内。年配の旅行者の「聞いて、歩き去る」値切りを、彼女はここで見る（着いた晩に自分も値切ったので、比べて笑う）。
+// 市場の入口の案内（本編の場面から呼ぶ）。ここが何か（六百年以上前から続く市場）→ ①ガウリー門 → ②香りの油の店（頼まなくても手首に付けてくる）→ ③エル・フィシャウィ（二百年以上続く、一日じゅう開いているアフワ）。
+// 案内はハーゼム（半分くらい本当）。間違えたら、彼女がその場で正す。値切りのコツは、本編の露店でアドリーが言う。
+// 実在のエル・フィシャウィの店員・家族は作らない。
 === eg_cairo_khan_el_khalili_guide ===
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
-石の門をくぐると、路地の上に屋根がかかっていた。着いた晩はランタンの灯りばかり見ていて、屋根があることに気づかなかった。
-# speaker: narrator
-# term: eg_term_sultan
-# term: eg_term_ghuri
-この門を建てたのは、五百年ほど前のスルタン、ガウリーだ。その名を取って、ガウリー門と呼ばれている。
-# speaker: narrator
-屋根の下には、店がすき間なく続いていた。真鍮の皿、色ガラスのランタン、刺繍の布、首の細いガラスの瓶が並んでいる。
-# speaker: heroine
-# emotion: surprised
-あの晩は、ランタンしか見てなかったな。……どのお店の人も、こっちを見てる
-# speaker: narrator
-奥の店では、男が小さな槌で真鍮の皿を叩いていた。この辺りには、売り物を自分の手で作る職人の工房が多い。
-# speaker: narrator
-# local_word: eg_cairo_word_kam
-前を歩いていた年配の旅行者が、ランタンを指さして「カーム？」と値段を聞いた。
-# speaker: narrator
-店の人が答えた値段に首を振って、旅行者はすたすたと歩き出す。
-# speaker: narrator
-三歩、五歩と歩くうちに、店の人が、さっきより安い値段を叫びながら追いかけてくる。
-# speaker: narrator
-七歩目で、旅行者はくるりと振り返った。
-# speaker: heroine
-# reaction: heroine,surprised,exclamation
-今の、見た？　歩いて離れただけで、値段が下がった
+石の門をくぐると、路地の上に屋根がかかっていた。屋根の下に、店がすき間なく続いている。
+# speaker: eg_hazem
+ようこそ、ハーン・ハリーリへ。六百年以上前から続く市場だよ
+# speaker: eg_hazem
+名前は、ここに旅の商人の宿を建てた、ハリーリって人から。ぼくの案内は、だいたい本当だよ
 # speaker: heroine
 # emotion: teasing
-あの晩のわたし、ずっとお店の前に立ったまま粘ってた。……歩いて離れればよかったんだ。次は歩くね。七歩
+だいたい、なんだ
+# speaker: eg_hazem
+# term: eg_term_sultan
+今くぐった門は、千年前のスルタンが建てたんだ
+# speaker: heroine
+# emotion: teasing
+# term: eg_term_ghuri
+……ガイドブックだと、五百年くらい前。ガウリーっていうスルタンが建てたから、ガウリー門
+# speaker: eg_hazem
+……五百年も千年も、ぼくから見たら、どっちも大昔だよ
+# speaker: narrator
+真鍮の皿、色ガラスのランタン、刺繍の布。奥の店では、男が小さな槌で真鍮の皿を叩いていた。この辺りには、売り物を自分の手で作る職人の工房が多い。
+# speaker: heroine
+# emotion: surprised
+あのお皿の模様、ああやって叩いて作ってるんだ……
+# speaker: narrator
+次の路地は、甘い匂いがした。棚という棚に、首の細いガラスの小瓶が並んでいる。香りの油を売る店だ。
+# speaker: narrator
+店の人がにこにこしながら小瓶のふたを開けて、{heroine_name}の手首に、すっと一滴つけた。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+あっ……。頼んでないのに、もうついてる
+# speaker: eg_hazem
+この市場の香りの店は、みんなこうするんだ。つけたら、次は「どれにする？」って来るよ
+# speaker: heroine
+# emotion: smile
+いい香りですね。でも、今はいいです。……帰りに、また寄るかもしれません
+# speaker: narrator
+店の人は気を悪くしたふうもなく、次の客の手首に向き直った。
+# speaker: heroine
+# emotion: teasing
+断るときも、にっこりすればいいんだね。……手首は、しばらくいい匂い
 # speaker: narrator
 # term: eg_term_ahwa
 # local_word: eg_cairo_word_ahwa
-どこかのアフワから、ラジオの歌が流れてくる。ミントの匂いと、水たばこの甘い煙が漂ってきた。
+路地の角に、人でいっぱいのアフワがあった。ミントの匂いと、水たばこの甘い煙が流れてくる。
+# speaker: eg_hazem
+エル・フィシャウィ。二百年以上、同じ一家がやってるアフワだ。昼も夜も、一日じゅう開いてる
+# speaker: eg_hazem
+昔から、作家や学者が集まる店でね。ノーベル賞の作家も、ここの客だった
+# speaker: heroine
+# emotion: happy
+一日じゅう？　じゃあ、夜中に迷っても、ここに来ればいいんだ
+# speaker: heroine
+# emotion: smile
+その作家さんも、どれかの椅子に座ってたのかな
 ->->
 
-// ───── 本筋。1本の流れ（クイズは1問。娘の問題集の、アドリーが解けない最後の一問）。場面の中の順は 案内 → クイズ → 観察。
-// 2026-12-20 に短くした：帳面の推理クイズと、娘の舟の包みはやめた（舟は二艘だけ。もう一艘はルクソールの船長が買った）。
-// 意図：①宿題の礼に、アドリーが船長の名前と居場所（マフムード。ルクソール神殿の前の岸）を教える（ルクソールの到着は、これを知らなくても通る）
-//       ②ハーゼムが「舟の腹に金が」と大声で口走り、路地じゅうに「金の舟」の噂が広がる
-//       ③アドリーは噂に乗って、棚のピラミッドを売り切る（題「全部売れる店」）。
+// ───── 本編。案内 → 露店のアドリー（娘の宿題のクイズ1問）→ 礼に、もう一艘の舟を買った船長の名前と居場所 → 値切りのコツ → 主人公の選択 → 観察。
+// 本筋の出来事は、船長の名前と居場所（マフムード。ルクソール神殿の前の岸）を聞くことだけ。ルクソールの到着は、これを知らなくても通る。
 // 主人公の3択はどれも正解にしない。
 === eg_cairo_main_khan_el_khalili_battle ===
 # scene
-# title: 全部売れる店
+# title: 墓の上の市場
 # when: flag eg_letter_read_1
 # on_done: count cairo_stories
 # person: eg_adly
@@ -89,24 +110,21 @@ description: 市場の名は、1380年代にここに隊商宿を建てた、マ
 -> eg_cairo_khan_el_khalili_guide ->
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
-着いた晩に舟を買った露店は、改めて見ると、ずいぶん小さかった。あの舟が置いてあった場所には、今は樹脂のピラミッドが三つ並んでいる。
-# speaker: narrator
-露店の前では、ハーゼムが先に来て待っていた。
+着いた晩に舟を買った露店は、明るい所で見ると、ずいぶん小さかった。
 # speaker: eg_hazem
-ルクソールの船長って言っても、ルクソールに船長は山ほどいるだろ。アドリーに、名前を聞いておこうと思ってさ
-# speaker: heroine
-# emotion: teasing
-……案内人らしいことも、するんですね
-# speaker: eg_hazem
-カイロ一の案内人だからね
+ルクソールに船長は山ほどいる。もう一艘をだれが買ったか、アドリーに聞いてみよう
 # speaker: narrator
 奥の椅子で、アドリーが顔を上げた。膝の上に、表紙のよれた薄い本を広げている。
 # speaker: eg_adly
 # term: eg_term_haggling
-おう、あの晩の値切り上手か。あの舟、まさか、もう割っちゃいないだろうな
+おう、ハーゼム。今日はちゃんと案内か
+# speaker: eg_hazem
+ちゃんと仕事中なんだよ、アドリー
+# speaker: eg_adly
+……そっちは、あの晩の値切り上手か。あの舟、大事にしてるか
 # speaker: heroine
 # emotion: smile
-割ってません。……あの、もう一艘の舟を買った船長さんの名前を、教えてもらえませんか
+してます。……あの、もう一艘の舟を買った船長さんの名前を、教えてもらえませんか
 # speaker: eg_adly
 客の名前は、売り物じゃない
 # speaker: narrator
@@ -115,7 +133,7 @@ description: 市場の名は、1380年代にここに隊商宿を建てた、マ
 # introduce: eg_adly
 ……と言いたいところだが、取引しよう。おれはアドリー。品物が全部売れる店の主だ
 # speaker: eg_adly
-娘の宿題だ。最後の一問だけ、どうしても分からない。今夜までに答えを埋めておかないと、娘がおれを見る目が変わっちまう
+娘の宿題だ。最後の一問だけ、どうしても分からない。今夜までに埋めないと、娘がおれを見る目が変わっちまう
 # speaker: heroine
 # emotion: teasing
 今は、どんな目なんですか
@@ -132,8 +150,8 @@ answer: 昔、川の渡り場を守るために築かれた、ローマの砦。
 answer: スルタンたちが王の船を置いていた、大きな湖。
 correct: 1
 hint: 市場の名前のもとになったハリーリは、隊商宿を建てるために、そこにあった物を壊した。壊されたのは、誰のための物だったか。
-right: 1380年代、マムルーク朝の厩舎長ジャハルカス・アル＝ハリーリが、ファーティマ朝のカリフたちの霊廟を壊して、その跡に隊商宿を建てました。市場の名前は、この人の名から来ています。いま人々が値切り合っている路地の下は、王たちの墓の跡なのです。
-wrong: ここにあったのは砦や湖ではなく、ファーティマ朝のカリフたちの墓所でした。厩舎長のハリーリがそれを壊して隊商宿を建て、その名前が市場の名になりました。
+right: 1380年代、厩舎長のハリーリが、ファーティマ朝のカリフたちの墓を壊して、その跡に隊商宿を建てました。値切り合う路地の下は、王たちの墓の跡です。
+wrong: ここにあったのは、ファーティマ朝のカリフたちの墓でした。厩舎長のハリーリがそれを壊して隊商宿を建て、その名が市場の名になりました。
 :::
 
 # background: eg_bg_cairo_khan_el_khalili
@@ -148,7 +166,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     カリフの墓だそうだ。……おれの店の下が、王さまの墓だったとはな
 }
 # speaker: eg_adly
-毎晩、王さまの墓の上で値切ってたわけだ。……王さまのほうは、一度も値切ったことなんかないんだろうな
+毎晩、王さまの墓の上で値切ってたわけだ
 # speaker: heroine
 # emotion: teasing
 王さまは、言われた値段のまま買いそう
@@ -160,88 +178,56 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 宿題の礼だ。船長の名は、マフムード。ルクソール神殿の前の岸に、帆舟をつないでる。「北へ帰る舟は縁起がいい」と言って、帆を下ろしたほうを買っていった
 # speaker: narrator
 {heroine_name}は手帳に、名前と場所を書きとめた。
-# speaker: eg_adly
-で、なんでそんなに、あの舟の行き先を知りたいんだ
 # speaker: eg_hazem
-# reaction: heroine,surprised_big,sweat
-ばあちゃんの金が、舟の腹に入ってるかもしれないんだよ！
-# speaker: narrator
-その声は、大きすぎた。路地じゅうの槌の音が、一度に止まった。
-# speaker: heroine
-# reaction: heroine,surprised_big,exclamation
-ハーゼムさん……！
-# speaker: narrator
-{heroine_name}が両手でハーゼムの口をふさいだが、もう遅かった。向かいの屋台でランタンを磨いていた売り子が、ゆっくり振り返った。
-# speaker: eg_cairo_fanous_seller
-……金の舟だってさ
-# speaker: narrator
-その言葉は、隣の店へ、そのまた隣の店へと伝わって、路地の奥まで広がっていった。
-# speaker: eg_adly
-# reaction: enemy,sigh
-……おまえは昔から、声のでかさだけは一流だな、ハーゼム
-# speaker: narrator
-路地の奥から、人が集まってきた。真鍮の皿を持ったままの職人。買い物かごを下げたおばさん。どこかの子ども。みんなが、露店の棚をのぞきこんでいる。
-# speaker: narrator
-「金の舟は、どれだい」と、だれかが聞いた。
-# speaker: eg_adly
-舟は売り切れだ。……だが、同じ棚に並んでたピラミッドなら、まだある
-# speaker: heroine
-# reaction: heroine,exasperated,sweat
-アドリーさん……
-# speaker: eg_adly
-金が入ってるとは、おれは言ってない。入ってないとも、言ってない
-# speaker: narrator
-樹脂のピラミッドは、三つとも、あっという間に売れた。アドリーは、空になった棚を満足そうに眺めた。
-# speaker: eg_adly
-ほらな。うちは、品物が全部売れる店だ
-# speaker: narrator
-人だかりの目が、今度は{heroine_name}の胸のバッグに集まった。バッグの口から、白い帆の先がのぞいている。
-# speaker: heroine
-# emotion: worried
-……みんな、こっちを見てる
-* [彼女の前に立って、人だかりからバッグを隠す # option: stand_front]
-    # rel: trust +1
-    # speaker: heroine
-    # emotion: shy
-    ……ありがと。背中、借りるね
-* [「金なんて入ってませんよ」と、みんなに言う # option: deny]
-    # speaker: narrator
-    「入ってないってさ」という声が、また隣の店へ、そのまた隣の店へと伝わっていった。
-    # speaker: heroine
-    # reaction: heroine,teasing,music
-    ……今度は「金の入ってない舟」の噂になっちゃった
-* [「走ろう」と、彼女の手を取る # option: run]
-    # rel: spark +1
-    # speaker: narrator
-    # se: footsteps_run
-    二人で角を二つ曲がって、布の店の陰に入った。少しして、二人でそっと露店へ戻ると、人だかりはもう散っていた。
-    # speaker: heroine
-    # emotion: happy
-    ……市場で走ったの、初めて。ちょっと楽しかった
--
-# speaker: narrator
-ハーゼムは、アドリーの問題集を借りて、その陰に顔を隠していた。
+マフムード、ルクソール神殿の前の岸……。よし、覚えた
 # speaker: heroine
 # emotion: teasing
-ハーゼムさん。問題集、逆さまだよ
-# speaker: eg_hazem
-……読んでるふりをするだけなら、向きは関係ないんだ
+わたしが書いたから、大丈夫。ハーゼムさんの「覚えた」は、だいたい、でしょ
+# speaker: eg_adly
+おまけも付けよう。この市場で値切るなら、言い値の四割くらいから始めな。そこから少しずつ上げて、間で決める
+# speaker: eg_adly
+怒った顔はだめだ。笑って、話して、決める。値切りは、店と客のおしゃべりなんだ
 # speaker: heroine
-# emotion: serious
-次に大きな声を出すときは、舟の話じゃなくて、案内の話にしてくださいね
+# emotion: surprised
+四割から……。あの晩のわたし、そんなの知らないで、ずっと粘ってた
+# speaker: eg_adly
+知らないで、あそこまで下げたんだ。だから値切り上手だと言ってる
 # speaker: eg_hazem
-……はい
+ぼくも、ちょうど今、それを教えようと思ってたんだよ
+# speaker: heroine
+# emotion: teasing
+さっき、門の年を五百年まちがえた人が？
 # speaker: narrator
-路地の奥から、まだ「金の舟」という声が、ときどき聞こえてくる。
+路地の奥の、どの店先からも、値段を話す声が聞こえてくる。{heroine_name}は手首の香りをかいで、こちらを見た。
+* [「次は、二人で値切ってみよう」 # option: haggle_together]
+    # rel: trust +1
+    # speaker: heroine
+    # emotion: smile
+    うん。四割から、笑顔でね。……あなたは、横で「高いなあ」って顔をする係
+* [「あの晩の値切り、すごかったんだね」 # option: praise_first_night]
+    # speaker: heroine
+    # emotion: shy
+    ……今聞くと、ちょっと恥ずかしい。何も知らなかったんだもん
+    # speaker: heroine
+    # emotion: smile
+    でも、あの舟を選んだのは、ちゃんとわたしだよ
+* [「ランタンの路地を見に行こう」と先に歩き出す # option: lead_on]
+    # rel: spark +1
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    あ、待って。……ふふ。今日の案内人は、あなたなんだ
+-
+# speaker: narrator
+路地の向こうに、色ガラスのランタンを鈴なりに吊るした屋台が見えた。
 # speaker: heroine
-# reaction: heroine,exasperated,sweat
-……「金の舟」って、わたしの舟のことだよね。たぶん
+# emotion: happy
+あのランタン、灯ったところを見てみたいな
 -> observe ->
 -> END
 
 // ───── ランタンの屋台（観察の後。本筋の後に来る）。ラマダンの灯りのファヌースを、一年中の飾りとして売っている（文化 A1 の注意）。
 // 電池式の小さな物（安全。設計 6章）。カリフを迎えたランタンの話は「言われている」伝説（S47）、語はギリシア語から（W17）。
-// 売り子は、アドリーの露店の向かいの屋台の人。本筋で「金の舟」の噂を路地に転がした人（本筋を見ていれば、最初にひと言。観察は本筋の場面の
+// 売り子は、アドリーの露店の向かいの屋台の人（本筋の場面を始めていれば、宿題の噂を最初にひと言。観察は本筋の場面の
 // 終わりで開くので、条件は started <本筋の場面>）。
 === eg_cairo_khan_fanous ===
 # scene
@@ -255,17 +241,15 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 路地の角の屋台に、ランタンが鈴なりに吊るしてあった。金属の枠に、赤や青の色ガラスがはめてある。
 # speaker: heroine
 # emotion: happy
-# voice: eg_cairo_khan_fanous_001
 これが全部灯ったら、すごそう……
 { cond("started eg_cairo_main_khan_el_khalili_battle"):
     # speaker: eg_cairo_fanous_seller
-    おっ、金の舟の人だ
+    アドリーの娘の宿題を解いたの、あんたたちだろ。路地じゅうの噂だよ
     # speaker: heroine
-    # reaction: heroine,exasperated,sweat
-    # voice: eg_cairo_khan_fanous_007
-    違います……。金なんて、入ってません
+    # reaction: heroine,surprised,sweat
+    もう噂に……。さっきのことなのに
     # speaker: eg_cairo_fanous_seller
-    うちのランタンにも、金なんか入ってないよ。入ってるのは電池だけ。安心して買っていきな
+    ここは市場だからね。品物より先に、話が売れるんだ
 }
 # speaker: eg_cairo_fanous_seller
 # term: eg_term_fanous
@@ -309,7 +293,6 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     赤と青の模様が屋台の板壁に映って、彼女の頬にまで広がった。
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_khan_fanous_003
     大きいのと同じ色だ。……小さいのに、ちゃんと全部の色が入ってる
 * [見ているだけです。 # option: just_looking]
     # speaker: eg_cairo_fanous_seller
@@ -320,7 +303,6 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     売り子は、手近なランタンのスイッチを一つ入れた。色ガラスの模様が、路地の壁に映って揺れた。
     # speaker: heroine
     # emotion: happy
-    # voice: eg_cairo_khan_fanous_004
     壁が模様でいっぱい……。ありがとうございます
     -> END
 -
@@ -329,7 +311,6 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 売り子は、ランタンを薄い紙で包んで渡してくれた。
 # speaker: heroine
 # emotion: happy
-# voice: eg_cairo_khan_fanous_005
 夜に部屋で灯したら、壁じゅうが模様になりそう
 -> END
 
@@ -337,7 +318,7 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 // 売り子が灯した色ガラスの窓の模様が、路地の板壁に映る。彼女が自分から「あの星の模様、どれから出てるの？」と聞き、
 // 壁の模様を映しているランタンを、彼女より先に探す（1つ目は八つ角の星、2つ目は向きのある三日月。売り子がランタンを順に揺らし、壁の模様は同じランタンと一緒に揺れる）。
 // 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
-// どの結果でも、売り子の「その模様が好きなら」へ合流し、英語の3択へ戻る。おまかせは found。
+// どの結果でも、売り子の「その模様が好きなら」へ合流し、買い物の3択へ戻る。おまかせは found。
 === eg_cairo_khan_fanous_glow ===
 # speaker: eg_cairo_fanous_seller
 話すより、灯して見せたほうが早い。見ていきな
@@ -347,7 +328,6 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
 売り子は、手近なランタンのスイッチを次々に入れた。路地の板壁に、白い模様がいくつも浮かぶ。
 # speaker: heroine
 # emotion: happy
-# voice: eg_cairo_khan_fanous_glow_001
 あ、星……。ねえ、あの星の模様、どのランタンから出てるの？
 # speaker: eg_cairo_fanous_seller
 当ててみな。わたしは、ランタンを揺らしてやるだけだ
@@ -361,7 +341,6 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     ランタンが揺れるたびに、壁の白い形も同じ向きに動く。
     # speaker: heroine
     # emotion: surprised
-    # voice: eg_cairo_khan_fanous_glow_002
     角の数も向きも、ちゃんと見てたんだ。……わたし、まだ星の角を指で数えてたのに
 * [模様探し：迷いながら二つとも見つけた # option: found_slow]
     # speaker: narrator
@@ -370,7 +349,6 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     手を伸ばしては引っこめ、揺れる壁の模様と見比べて、ようやく二つとも当てた。
     # speaker: heroine
     # emotion: smile
-    # voice: eg_cairo_khan_fanous_glow_003
     星の角が六つか八つか、間違えるよね。三日月も、向きが逆なだけで別の模様だし
     # speaker: heroine
     # emotion: smile
@@ -380,7 +358,6 @@ wrong: ここにあったのは砦や湖ではなく、ファーティマ朝の�
     {heroine_name}が先に、一つのランタンを指さした。そのランタンは、壁の模様と同じように揺れていた。
     # speaker: heroine
     # emotion: teasing
-    # voice: eg_cairo_khan_fanous_glow_004
     ほら、揺れ方を見てれば分かるよ。……当てずっぽうじゃないよ。ちゃんと見てただけ
 -
 # speaker: eg_cairo_fanous_seller
