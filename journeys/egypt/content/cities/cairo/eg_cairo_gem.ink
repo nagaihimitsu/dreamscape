@@ -134,7 +134,7 @@ image: eg_img_cairo_gem_linen_chest
 三千年も地面について、誰にも見えなかった底なのに。今は、みんなにのぞかれてる
 # speaker: heroine
 # emotion: smile
-入れるのは、閉まる一時間前まで。土曜と水曜は夜の九時まで開いてるから、夜の博物館もできるんだって
+ふだんは夕方の六時まで開いてて、入れるのは五時まで。土曜と水曜は夜の九時まで開いてるから、夜の博物館もできるんだって
 ->->
 
 // ───── 場面。歩く順：大広間のラムセス2世の像 → 大階段（窓からピラミッド）→ ツタンカーメンの部屋
@@ -170,7 +170,7 @@ image: eg_img_cairo_gem_linen_chest
 階段を上りきると、ツタンカーメン王の宝の部屋だ。人だかりの向こうに、黄金のマスクの青い縞がちらりと見えた。
 # speaker: heroine
 # reaction: heroine,happy,sparkle
-これ全部、たった一人の王さまのお墓から出てきたんだよね。マスクは人が多いから、帰りにゆっくり見よう
+これ全部、たった一人の王さまのお墓から出てきたんだよね。マスクの前は、すごい人。先に、奥から見よう
 // ── 黒い番人の像（第1問）
 # speaker: narrator
 # exhibit: eg_exhibit_cairo_gem_guardians
@@ -190,7 +190,7 @@ image: eg_img_cairo_gem_linen_chest
 当ててごらんなさい
 # speaker: heroine
 # reaction: heroine,surprised,question
-今の、わたしに言ったの？
+今の……わたしに、ですか？
 # speaker: eg_hamdy
 # unnamed
 独り言です。番の者は、持ち場でお客さまとおしゃべりをしませんので
@@ -231,7 +231,7 @@ wrong: 黒は、ナイル川の増水が残す肥えた泥の色です。エジ�
 }
 # speaker: eg_hamdy
 # introduce: eg_hamdy
-名札のとおり、ハムディです。この部屋の番をする者です
+ハムディです。この部屋の番をする者です
 # speaker: eg_soha
 # introduce: eg_soha
 ソーハです。奥の物のことも、独り言でよろしければ
@@ -272,9 +272,6 @@ wrong: 巻物に見えたのは、王の腰布（下着）を小さく巻いた�
     # reaction: heroine,surprised_big,exclamation
     下着……！？　王さまのパンツってこと？
 }
-# speaker: eg_hamdy
-# exhibit: eg_exhibit_cairo_gem_linen_chest
-腰布を、小さくきちんと巻いてあった。見つけた人たちは、がっかりしたそうだ
 # speaker: heroine
 # emotion: smile
 # exhibit: eg_exhibit_cairo_gem_linen_chest
@@ -345,7 +342,7 @@ wrong: 巻物に見えたのは、王の腰布（下着）を小さく巻いた�
 オシリスは生き返って、あの世の王さまになった。だから、亡くなった人をミイラにするの。オシリスのように、よみがえれるように
 # speaker: eg_hamdy
 # term: eg_term_horus
-息子のホルスは、大きくなって、セトと王の座を争った。神々の裁判で、最後はホルスが王と認められた
+オシリスとイシスの息子のホルスは、大きくなって、セトと王の座を争った。神々の裁判で、最後はホルスが王と認められた
 # speaker: eg_soha
 だから、生きている王さまは、ホルスと同じだと考えられていたのよ
 # speaker: heroine
@@ -408,8 +405,10 @@ wrong: 手がかりは、オシリスが置いていった香りのある草（�
     二つ正解。独り言を聞き取るのが、お上手ね
 - else:
     # speaker: eg_soha
-    独り言は聞き取りにくいものよ。とくに主人は、声が低いから
+    独り言は聞き取りにくいものよ。とくにこの人のは、声が低いから
 }
+# speaker: eg_soha
+主人が持ち場でこんなにしゃべったのは、ひさしぶりよ
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 ……主人？

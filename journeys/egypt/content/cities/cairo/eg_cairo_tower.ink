@@ -75,8 +75,10 @@ image: eg_img_cairo_tower_below
 // 言い伝え【伝説】。ムニールが「と、言われている」と言い分ける。
 # speaker: eg_munir
 # term: eg_term_nasser
+昔、アメリカの情報機関の男が、この国を率いていたナセルに、こっそり大金を渡した
+# speaker: eg_munir
 # term: eg_term_kermit_roosevelt
-昔、アメリカの情報機関のルーズベルトという男が、この国を率いていたナセルに、こっそり大金を渡した。大統領じゃない、大統領の孫だ
+男の名は、ルーズベルト。大統領じゃない。大統領の孫だ
 # speaker: eg_munir
 ナセルは怒って、その金でこの塔を建てた。川向こうのアメリカ大使館から、いやでも見える場所にな。……と、言われている
 # speaker: heroine
@@ -96,7 +98,7 @@ image: eg_img_cairo_tower_below
 # speaker: narrator
 二つの言葉は、ほとんど同じ形だった。違うのは、下の言葉に縦の棒が一本、すっと立っていることだけだ。
 # speaker: eg_munir
-この棒は、アリフという字だ。ワシントンのエジプト大使館で、誰かがこの棒を一本、足してしまった
+この棒は、アリフという字だ。このあだ名がワシントンのエジプト大使館に伝わったとき、だれかが、この棒を一本足して読んでしまった。……と、言われている
 # speaker: heroine
 # reaction: heroine,surprised,question
 棒を一本足すと……「ルーズベルトの、立っているもの」？　立っているものって、何ですか？
@@ -115,7 +117,7 @@ image: eg_img_cairo_tower_below
         彼女は三つ数えるくらいの間、こちらの顔を見ていた。それから目をそらした。耳が、みるみる赤くなっていく。
         # speaker: heroine
         # reaction: heroine,shy,anger
-        ……分かった。分かったから、そんなにはっきり訳さないで。ムニールさんのほうが、まだ品があったよ
+        ……分かった。分かったから、それ以上言わないで。ムニールさんのほうが、まだ品があったよ
     - else:
         # speaker: heroine
         # reaction: heroine,shy,blush
@@ -170,7 +172,7 @@ image: eg_img_cairo_tower_below
 # speaker: eg_munir
 審判は、わたしがしよう。発音も見てあげるよ
 # speaker: heroine
-探すのは、川の上を動いてる船の灯り。丘の上の、塔が二本ある建物の明かり。それから、車が流れていく橋。……この順番ね
+探すのは、川の上を動いてる船の灯り。丘の上の、塔が二本あるモスクの明かり。それから、車が流れていく橋。……この順番ね
 # speaker: narrator
 # minigame: tower_lights auto together
 彼女は手すりから身を乗り出して、目を細めた。

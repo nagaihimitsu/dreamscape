@@ -62,9 +62,9 @@ image: eg_img_luxor_temple_baboons
 遅かったな
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
-ラシードさん……！　どうして、ここにいるんですか
+ラシードさん……！　先に来てたんですか
 # speaker: eg_rashid
-二艘がそろう所を、この目で見たい。買えなくても、見るのに金はかからん
+言っただろう。二艘がそろう所を、この目で見に来た。見るだけの客は、早く来て、いい席を取るものだ
 # speaker: eg_hazem
 # se: footsteps_run
 待って！　ぼくも混ぜて！
@@ -312,7 +312,7 @@ wrong: 牛でもスカラベでもなく、舟です。オペト祭の神さま�
 # emotion: serious
 手紙には、「二つそろえて」「並べて」「底を見なさい」。……裏返しますね
 # speaker: narrator
-二艘を並べて、そっと裏返した。どちらの底にも、細い線がいくつも彫ってある。字を半分だけ彫ったように見えた。
+二艘を並べて、そっと裏返した。どちらの底にも、細い線がいくつも彫ってある。アラビア語の字を、半分だけ彫ったように見えた。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
 ……あった。二艘とも、底に何か彫ってある

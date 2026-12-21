@@ -20,6 +20,8 @@ description: 夜のムイッズ通りで、屋台のコシャリを食べた。�
 # person: eg_cairo_tailor
 # on_done: count dates
 # background: eg_bg_cairo_muizz_street
+# speaker: narrator
+古い通りの両側に、灯りに照らされた石の建物が続いている。丸い屋根と細い塔が、夜空に白く浮かんでいた。
 { cond("stage >= 3"):
     # speaker: heroine
     # emotion: smile
@@ -28,8 +30,6 @@ description: 夜のムイッズ通りで、屋台のコシャリを食べた。�
     # speaker: heroine
     夜なのに、昼より人が多いみたい
 }
-# speaker: narrator
-古い通りの両側に、灯りに照らされた石の建物が続いている。丸い屋根と細い塔が、夜空に白く浮かんでいた。
 # speaker: heroine
 # reaction: heroine,surprised_big,sparkle
 わ……。石の壁が、灯りで金色に見える
@@ -134,7 +134,7 @@ description: 夜のムイッズ通りで、屋台のコシャリを食べた。�
 # speaker: narrator
 歌が終わった。老人はタンバリンを膝に置き、こちらに気づいて、小さく会釈した。
 # speaker: eg_cairo_tailor
-旅の人かね。……下手だろう。あの窓の人が笑うのは、わたしが拍子を外したときだけだ。だから、外す
+旅の人かね。昼は仕立て屋、夜はこのとおり、下手なタンバリン打ちだ。あの窓の人が笑うのは、わたしが拍子を外したときだけでね。だから、外す
 # speaker: heroine
 # emotion: surprised
 え……。じゃあ、今のは
@@ -144,7 +144,8 @@ description: 夜のムイッズ通りで、屋台のコシャリを食べた。�
 # speaker: eg_cairo_tailor
 半分は、わざとだ。……残りの半分は、聞かないでくれ
 # speaker: eg_cairo_tailor
-若いころ、嫁にもらいそこねた人でね。娘には、「アフワへ行く」と言って出てきている
+# local_word: eg_cairo_word_ahwa
+若いころ、嫁にもらいそこねた人でね。うちの娘には、「アフワで茶を飲んでくる」と言って出てきている
 # speaker: heroine
 # emotion: smile
 見られずに見るための窓なのに……あの人、ちゃんと見てほしくて、明かりをつけてるみたい

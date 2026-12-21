@@ -24,7 +24,7 @@ description: ごみの丘だった公園で、庭師が門のように直角に�
 丘の上の公園に来ると、町の音が少し遠くなった。芝生と噴水の向こうに、古い町の丸屋根と、細いミナレットがいくつも並んでいる。
 # speaker: heroine
 # reaction: heroine,surprised_big,sparkle
-緑がいっぱい……。カイロに来てから、こんなにたくさんの緑を見たの、初めてかも
+ここがアズハル公園。緑がいっぱい……。カイロに来てから、こんなにたくさんの緑を見たの、初めてかも
 # speaker: eg_cairo_azhar_gardener
 緑になったのは、ついこの間だ
 # speaker: narrator
@@ -74,7 +74,7 @@ description: ごみの丘だった公園で、庭師が門のように直角に�
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,surprised,question
-        あ……そこ、さっき水をまいてたところだよ
+        あ……そこ、水をまいたばかりの芝生だよ
         # speaker: narrator
         背中が、じわりと冷たくなった。彼女は口をおさえて、肩を震わせて笑っている。
         # speaker: heroine

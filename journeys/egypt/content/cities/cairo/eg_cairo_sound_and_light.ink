@@ -28,11 +28,11 @@ description: ピラミッドの音と光のショーの客席で、隣の席の�
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
-    昼間に見上げた、あのスフィンクスですよね。夜に見ると、知らない人みたいです
+    昼間に見上げたときと、ちがいますね。夜に見ると、知らない人みたいです
 - else:
     # speaker: heroine
     # emotion: teasing
-    昼間に会いに行ったばかりなのに。夜に見ると、ちょっと偉そうな顔してる
+    昼間に会ったときと、顔がちがうね。夜に見ると、ちょっと偉そうな顔してる
 }
 # speaker: heroine
 # emotion: smile
@@ -46,6 +46,7 @@ description: ピラミッドの音と光のショーの客席で、隣の席の�
 # unnamed
 六と五！　また、わたしの勝ち
 # speaker: eg_salma_grandfather
+# unnamed
 ……孫に勝てなくなったら、じいさんもおしまいだ。わしは、月にだって勝ったことがあるんだがな
 # speaker: eg_salma
 # cutin: name
@@ -119,7 +120,7 @@ description: ピラミッドの音と光のショーの客席で、隣の席の�
 # emotion: shy
 ……昼間に見たのと、同じ石なのにね。光が当たると、ほんとにしゃべってるみたい
 # speaker: narrator
-サルマのおじいさんは腕を組んで、目を閉じていた。寝ないと言っていたのに。
+サルマのおじいさんは腕を組んで、目を閉じていた。サルマの言ったとおりだ。
 # speaker: eg_salma
 スフィンクスって、いつ生まれたの？
 # speaker: heroine

@@ -98,8 +98,6 @@ description: アメン大神殿の建物は、東西にのびる一本の軸に�
 みんな、お行儀よく前足をそろえてるね
 # speaker: eg_hazem
 羊は、アメンの聖なる動物なんだ。だから、アメンの家の前には羊が並んでる
-# speaker: eg_hazem
-この羊の列は、もとはナイルの船着き場から奥の門まで続いてた。今の大きな門を建てたときに、脇へ寄せられたんだ
 # speaker: narrator
 道の先に、大きな門が空をふさぐように立っていた。左右の塔の上のほうは、石の面がでこぼこのままだ。
 # speaker: eg_hazem
@@ -122,9 +120,9 @@ description: アメン大神殿の建物は、東西にのびる一本の軸に�
 # observe: luxor_karnak
 # background: eg_bg_luxor_karnak
 # speaker: narrator
-朝の六時を少し過ぎたころ、カルナック神殿の券売所に着いた。日ざしは、もう強くなりはじめている。
+カルナック神殿の券売所に着いた。日ざしは、もう強くなりはじめている。
 # speaker: heroine
-ここ、朝の六時から開いてるの。昼になると石が焼けて暑くなるから、涼しいうちに回ろう
+ここ、朝の六時から開いてるの。昼は石が焼けて暑くなるから、朝早く来るのがいいんだって
 # speaker: narrator
 券売所の横で、見覚えのある青年が手を振っていた。ハーゼムだ。
 # speaker: eg_hazem
@@ -136,7 +134,7 @@ description: アメン大神殿の建物は、東西にのびる一本の軸に�
 # emotion: teasing
 書き換えてある。……ハーゼムさん、カルナックは何回目？
 # speaker: eg_hazem
-今日が初めて。でも、ゆうべ夜行の座席でガイドブックを読んで、昨日までの名刺の裏に写してきた。準備は完ぺきだよ
+今日が初めて。でも、夜行の座席でガイドブックを読んで、古い名刺の裏に写してきた。準備は完ぺきだよ
 -> eg_luxor_karnak_guide ->
 -> observe ->
 # background: eg_bg_luxor_karnak
@@ -174,21 +172,13 @@ wrong: この像には、のちの大神官パネジェムの名前が彫りこ�
     パネジェムさんでしょ。あとの時代の人が、自分の名前を彫ったんだよね
     # speaker: eg_hazem
     # reaction: enemy,surprised
-    知ってたの？　ぼくは、ゆうべ列車の中で知ったのに
+    知ってたの？　ぼくは、夜行の中で知ったのに
 - else:
     # speaker: eg_hazem
     # term: eg_term_pinedjem
     # exhibit: eg_exhibit_luxor_karnak_pinedjem_colossus
     パネジェムだよ。ずっとあとの時代の、アメンの大神官。王さまの像に、自分の名前を彫ったんだ
 }
-# speaker: eg_hazem
-# term: eg_term_horemheb
-# term: eg_term_ramesses1
-# exhibit: eg_exhibit_luxor_karnak_pinedjem_colossus # exhibit_focus: 0.71 0 0.29 0.52
-うしろの門の浮き彫りも見て。もとはホルエムヘブ王の物を、次のラムセス1世が自分の名前に彫り直して、孫のラムセス2世が、もう一回彫り直したんだ
-# speaker: heroine
-# emotion: surprised
-書き換えたのを、また書き換えたんだ。ここでは、前の人の名前を自分の名前にするのが、当たり前だったんだね
 # speaker: narrator
 二つ目の門をくぐると、空が急にせまくなった。何人も手をつながないと囲めないほど太い石の柱が、林のように立っている。
 # speaker: eg_hazem
@@ -278,17 +268,13 @@ wrong: 金は「神々の肉」とも呼ばれ、神の体は金でできてい�
 # background: eg_bg_luxor_karnak
 { quiz_correct:
     # speaker: heroine
+    # exhibit: eg_exhibit_luxor_karnak_gold_amun
     神さまの体は、金でできてる。……だから、像も金なんだね
 - else:
     # speaker: eg_hazem
+    # exhibit: eg_exhibit_luxor_karnak_gold_amun
     金は「神々の肉」なんだ。神さまの体は金でできてるって、昔の人は考えたんだよ
 }
-# speaker: narrator
-# exhibit: eg_exhibit_luxor_karnak_gold_amun
-ハーゼムが、携帯の写真を見せてくれた。ニューヨークの美術館にある、片手で持てるほどの金のアメンの像だ。
-# speaker: heroine
-# emotion: surprised
-こんなに小さいんだ。……金の神さまの像は、ほとんど残ってないんだって
 # speaker: narrator
 # term: eg_term_obelisk
 奥へ進むと、柱の向こうに、先のとがった細い石の柱がそびえていた。根もとのまわりは、あとから積まれた石の壁に囲まれている。
