@@ -69,6 +69,8 @@ image: eg_img_cairo_ibn_tulun_crenellations
 // 塔の外の階段のわけ（第1問の答え）は先に言わない。彼女の問い「どうして外に」で止める。
 === eg_cairo_ibn_tulun_guide ===
 # background: eg_bg_cairo_ibn_tulun
+# speaker: heroine
+ここがイブン・トゥールーン・モスク。九世紀に、イブン・トゥールーンっていう人が建てたの。建てたころの形をよく残すモスクでは、エジプトでいちばん古いんだって
 # speaker: narrator
 # term: eg_term_shoes
 入口で靴を脱ぐと、番のおじいさんが預かってくれた。{heroine_name}は、小さなお札を一枚、そっと手渡した。
@@ -82,8 +84,6 @@ image: eg_img_cairo_ibn_tulun_crenellations
 # speaker: heroine
 # emotion: surprised
 れんがなんだ……。それで千年以上もってるって、すごいね
-# speaker: heroine
-ここがイブン・トゥールーン・モスク。九世紀に、イブン・トゥールーンっていう人が建てたの。建てたころの形をよく残すモスクでは、エジプトでいちばん古いんだって
 # speaker: heroine
 # emotion: teasing
 見たいのは三つ。壁の上の飾りと、らせんの塔。それから、隣の古いおうちの井戸
@@ -216,37 +216,10 @@ wrong: 言い伝えでは、うっかり羊皮紙を指に巻きつけていた�
 {heroine_name}が手帳に二つの言い伝えを並べて書くと、ラナがそれをのぞきこんだ。
 # speaker: eg_rana
 方舟は、この丘に着いた。……それで、洪水の最後の水は、この井戸から……
-
-::: quiz eg_cairo_ibn_tulun_well_legend
-difficulty: hard
-question: 「井戸の底には、今も大洪水の水がたまってるの」とラナは言っていました。二つの言い伝えを合わせると、この井戸は、言い伝えの中でどんな役目をした所でしょう？
-answer: 方舟が流れ着いた丘で、洪水の最後の水が抜けていった所。
-answer: 引かなかった洪水の水を、外へ出さないようにためておいた所。
-answer: 方舟を造る前に、ノアが水を汲んだ所。
-correct: 1
-hint: 方舟が丘に着いても、まわりが水のままでは、誰も外へ出られない。洪水の最後の水は、どこへ行ったのだろう？
-right: この丘には「方舟が流れ着いたのはこの丘だ」という言い伝えがあり、隣の家には「洪水の最後の水は中庭の井戸から引いていった」という言い伝えがあります。井戸は、水をためた所ではなく、水が出ていった口なのです。
-wrong: 言い伝えの中で、この井戸は水をためておいた所ではありません。方舟が流れ着いた丘で、洪水の最後の水が抜けていった所として語られています。
-:::
-
-# background: eg_bg_cairo_ibn_tulun
-{ quiz_correct:
-    # speaker: eg_rana
-    ……ためてなかった。水は、この井戸から出ていったのね
-- else:
-    # speaker: eg_rana
-    ……違った。ためてなんかいない。洪水の最後の水は、この井戸から出ていったの
-}
-{
-- quiz_score == 2:
-    # speaker: eg_rana
-    二問とも正解ね。……わたしより、ここに詳しいんじゃない？
-- else:
-    # speaker: eg_rana
-    ……ほとんど、わたしがしゃべっちゃったわね。案内料、取ろうかしら
-}
 # speaker: eg_rana
-水が引いて、やっとみんな方舟から出ていけた。……この井戸は、水を出ていかせた井戸なのね
+……ためてなかった。水は、この井戸から出ていったのね
+# speaker: eg_rana
+水が引いたから、やっとみんな、方舟から出ていけたんだ
 # speaker: eg_rana
 百回も聞いたのに。自分に都合のいいように覚えてたのね
 # speaker: heroine

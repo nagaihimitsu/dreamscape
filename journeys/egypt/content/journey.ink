@@ -373,8 +373,8 @@ mentions: 増水
 :::
 
 ::: term eg_term_apep
-name: アペプ
-alias: アポピス
+name: アポピス
+alias: アペプ
 category: legend
 line: 古代エジプトの大蛇（神話の存在）。神官は蛇の像や絵を燃やして退治した。
 image: eg_img_term_apep
@@ -516,15 +516,6 @@ category: person
 line: 第20王朝の王。墓を掘ったときの小屋が、ツタンカーメンの墓の入口を隠した。
 image: eg_img_term_ramesses6
 photo_note: 画像は、青い焼き物の小さな人形（シャブティ）。ラムセス6世のために作られた
-:::
-
-::: term eg_term_ramesses1
-name: ラムセス1世
-reading: らむせすいっせい
-category: person
-line: 新王国の王。ホルエムヘブの後を継ぎ、治世は二年足らず。孫がラムセス2世。
-image: eg_img_term_ramesses1
-photo_note: 画像は、第19王朝の初め、ラムセス1世の礼拝堂の壁の浮き彫り
 :::
 
 ::: term eg_term_pinedjem

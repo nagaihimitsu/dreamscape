@@ -168,9 +168,8 @@ description: 階段ピラミッドの地下、東側の回廊から、石の器�
 # exhibit: eg_exhibit_cairo_saqqara_enclosure_wall
 ここがサッカラ。この壁の中が、ジェセル王のお墓なの。エジプトでいちばん古い、石で造った大きな建物なんだって
 # speaker: heroine
-# term: eg_term_imhotep
 # exhibit: eg_exhibit_cairo_saqqara_enclosure_wall
-設計したのは、王さまの大臣のイムホテプ。……それまでのお墓は、日干しれんがで造ってたんだって
+それまでのお墓は、日干しれんがで造ってたんだって
 # speaker: heroine
 # emotion: teasing
 # exhibit: eg_exhibit_cairo_saqqara_enclosure_wall # exhibit_focus: 0.46 0.43 0.09 0.23
@@ -217,6 +216,7 @@ description: 階段ピラミッドの地下、東側の回廊から、石の器�
 声の主は、スカーフを巻いた若い女の人だった。角のすり切れた手帳を開いている。でも、前には誰もいない。ラクダを連れた男が、退屈そうに眺めているだけだ。
 # speaker: eg_marwa
 # unnamed
+# term: eg_term_imhotep
 # term: eg_term_mummy
 このピラミッドを設計したのは、大臣のイムホテプ。映画に出てくるミイラとは、別の人で、ございます
 # speaker: eg_marwa

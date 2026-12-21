@@ -86,7 +86,7 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_station
 # speaker: narrator
 # term: eg_term_upper_egypt
-上エジプト駅のホームに、南へ向かう夜行列車が入っていた。
+カイロの上エジプト駅のホームに、南へ向かう夜行列車が入っていた。
 # speaker: narrator
 列車の扉の前で、ハーゼムが封筒を両手で持って立っていた。その後ろで、ラシードが発車時刻の表示を、値札でも見るような目で眺めている。
 # speaker: heroine
@@ -95,7 +95,9 @@ INCLUDE modules.ink
 # speaker: eg_hazem
 まさか。この列車は、ぼくの一週間の稼ぎより高いんだよ。ぼくらは、このあとに出る、いちばん安い夜行で追いかける
 # speaker: heroine
-ラシードさんも、ですか？
+ラシードさんも、ルクソールへ？
+# speaker: eg_rashid
+二艘がそろう所を、この目で見ておきたい。見るだけなら、金はかからん
 # speaker: eg_rashid
 寝台の料金は、運んでもらう値段ではない。眠るための値段だ。わたしは、眠ることに金は払わない
 # speaker: eg_hazem

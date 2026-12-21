@@ -40,6 +40,9 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 }
 # speaker: narrator
 北側の像は、腰から上だけ、色の違う石が何段にも積み重ねてあった。
+# speaker: heroine
+# emotion: surprised
+あっちの像だけ、上半分がつぎはぎだ
 # speaker: eg_gamal
 # unnamed
 そう、つぎはぎだ。ローマの人が積み直した
@@ -72,7 +75,7 @@ description: メムノンの巨像の前で、茶売りのガマールさんの�
 # speaker: eg_gamal
 # term: eg_term_hadrian
 # term: eg_term_balbilla
-ローマの皇帝ハドリアヌスの一行が来たときの詩だ。お供のバルビッラという詩人が刻んだ。一日目、像は黙っていた
+ローマの皇帝ハドリアヌスと、皇后のサビナが来たときの詩だ。お供のバルビッラという詩人が刻んだ。一日目、像は黙っていた
 # speaker: narrator
 # letter: card
 昨日、メムノンは、黙って皇后を迎えた。

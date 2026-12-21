@@ -20,9 +20,15 @@ INCLUDE modules.ink
 ルクソール駅を出ると、昇ったばかりの朝日の、乾いた光がまっすぐ顔に当たった。
 # speaker: narrator
 {heroine_name}は胸のバッグに手を当てて、舟と手紙が両方あるのを確かめた。それから、大きく息を吸った。
-# speaker: heroine
-# emotion: smile
-「並べて、底を見なさい」。……まずは、もう一艘を持ってる船長さんを探さなきゃね
+{ cond("done eg_cairo_main_khan_el_khalili_battle"):
+    # speaker: heroine
+    # emotion: smile
+    「並べて、底を見なさい」。……まずは、もう一艘を買った船長のマフムードさんだね。アドリーさんは、神殿の前の岸にいるって言ってた
+- else:
+    # speaker: heroine
+    # emotion: smile
+    「並べて、底を見なさい」。……まずは、もう一艘を持ってる船長さんを探さなきゃね
+}
 # speaker: heroine
 宿は川沿いなんだって。歩いて行ってみない？　船長さんなら、川にいるはずだから
 # background: eg_bg_luxor_hotel
@@ -65,6 +71,11 @@ INCLUDE modules.ink
 # speaker: eg_captain_mahmoud
 # cutin: name
 わたしはマフムード。この船の船長だ。……あれは先週、カイロのハーン・ハリーリの露店で買った。北へ帰る舟だよ
+{ cond("done eg_cairo_main_khan_el_khalili_battle"):
+    # speaker: heroine
+    # reaction: heroine,surprised,exclamation
+    マフムードさん……！　アドリーさんに聞いた、船長さんだ
+}
 # speaker: eg_captain_mahmoud
 この川は、南から北へ流れてる。南へ行くときは、北風を帆に受けて上る。北へ帰るときは、帆を畳んで、流れに乗って下る
 # speaker: eg_captain_mahmoud

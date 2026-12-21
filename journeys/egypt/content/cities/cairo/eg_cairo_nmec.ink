@@ -47,7 +47,7 @@ image: eg_img_cairo_nmec_coffin_docket
 # speaker: heroine
 # emotion: smile
 # term: eg_term_mummy
-ここには、王さまや女王さまのミイラが並ぶ部屋があるの。2021年に、タハリールの博物館から、二十二人が金色の車の行列で引っ越してきたんだって
+ここには、王さまや女王さまのミイラが並ぶ部屋があるの。2021年に、タハリール広場の考古学博物館から、二十二人が金色の車の行列で引っ越してきたんだって
 # speaker: heroine
 # emotion: smile
 # term: eg_term_ramesses_ii
@@ -187,9 +187,7 @@ wrong: 書いてあるのは、いつ王のミイラをどこへ移し、葬り�
 三千年前の引っ越しの伝票……！
 # speaker: eg_aziza
 # exhibit: eg_exhibit_cairo_nmec_docket
-お墓が荒らされたから、神官たちが王さまたちを墓から出して、包帯を巻き直したの。それから、移した先と日付を、棺に書いたのよ
-# speaker: eg_aziza
-引っ越しは一回じゃないの。崖の隠し場所に詰めこまれて、見つかって、博物館から博物館へ。最後は、さっきあなたが言った金色の車の行列で、ここへ
+引っ越しは一回じゃないの。崖の隠し場所に詰めこまれて、見つかって、博物館から博物館へ。最後は、金色の車の行列で、ここへ
 # speaker: heroine
 # emotion: serious
 ……三千年ずっと、誰かが運んでくれてたんだね

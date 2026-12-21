@@ -117,6 +117,8 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 # speaker: heroine
 # reaction: heroine,surprised,question
 ……食べちゃうの？
+# speaker: narrator
+後ろから、低い声がした。
 # speaker: eg_rashid
 それは、ギリシアの話だ
 ->->
@@ -148,6 +150,10 @@ description: あごの下には、もとはひげが付いていた。前脚の�
 橋の上から、歩いてきたんですか……。台地の入場は夕方の四時までなのに、よく間に合いましたね
 # speaker: eg_rashid
 四時に閉まるなら、三時に着けばいい。途中で値段を変える車に、乗る理由はない
+{ cond("seen eg_luxor_depart_rashid"):
+    # speaker: eg_rashid
+    足のことなら、心配いらん。あれとは、ルクソールで話がついた
+}
 # speaker: eg_rashid
 # term: eg_term_oedipus
 旅人になぞなぞを出して食ったのは、ギリシアの話のスフィンクスだ。ギザのこの方は、なぞなぞなど出さない。黙っておられる

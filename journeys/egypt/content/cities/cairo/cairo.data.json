@@ -19214,7 +19214,7 @@
         "url": "https://egymonuments.gov.eg/en/monuments/the-hanging-church",
         "checkedAt": "2026-11-29",
         "claimType": "documented_fact",
-        "claimJa": "「The church's ceiling was made to look like Noah's Ark.」木の半円の天井。"
+        "claimJa": "天井は、ノアの方舟に見えるように造られた（原文「The church's ceiling was made to look like Noah's Ark.」）。木の半円の天井。"
       }
     ],
     "eg_cairo_great_sphinx_aish": [
@@ -19391,32 +19391,6 @@
         "checkedAt": "2026-12-14",
         "claimType": "legend",
         "claimJa": "「he absentmindedly wound a piece of parchment around his finger ... he responded, embarrassed, that he was designing his minaret」（Behrens-Abouseif 1989 を引用。原典は開いていない）。"
-      }
-    ],
-    "eg_cairo_ibn_tulun_well_legend": [
-      {
-        "publisher": "Wikipedia",
-        "title": "Mosque of Ibn Tulun",
-        "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
-        "checkedAt": "2026-12-14",
-        "claimType": "legend",
-        "claimJa": "ゲベル・ヤシュクル「The Hill of Thanksgiving」。ノアの方舟がアララトでなくここに着いたという土地の言い伝え。"
-      },
-      {
-        "publisher": "Wikipedia",
-        "title": "Gayer-Anderson Museum",
-        "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
-        "checkedAt": "2026-12-14",
-        "claimType": "legend",
-        "claimJa": "家の伝説（ガイヤー・アンダーソンが集め『Legends of the House of the Cretan Woman』として出た）：家は方舟が着いたというゲベル・ヤシュクルの名残の上に建ち、最後の洪水の水は中庭の井戸を通って引いていった（「the last of the floodwater was drained through the well in the courtyard of the house」）。水が井戸にたまったという話は、この節にない（この節に要出典の印。本は開いていない）。"
-      },
-      {
-        "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
-        "title": "Gayer Anderson Museum",
-        "url": "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum",
-        "checkedAt": "2026-11-29",
-        "claimType": "documented_fact",
-        "claimJa": "二つの家（1545年と1631年）からなり、クレタ出身の女性の持ち物になって「Bayt al-Kritlyya」と呼ばれた。ガイヤー・アンダーソンは1935年から住み、収集品はエジプトのものとなった。"
       }
     ],
     "eg_cairo_finale_gold_tunnel": [
@@ -21085,7 +21059,31 @@
               "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
               "checkedAt": "2026-12-16",
               "claimType": "documented_fact",
-              "claimJa": "「It is built primarily out of brick, except for the minaret, which is built of stone」（Behrens-Abouseif 1989 を引く）。"
+              "claimJa": "建物はおもにれんが造りで、ミナレットだけが石造り（原文「It is built primarily out of brick, except for the minaret, which is built of stone」。Behrens-Abouseif 1989 を引く）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mosque of Ibn Tulun",
+              "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "ゲベル・ヤシュクル「The Hill of Thanksgiving」。ノアの方舟がアララトでなくここに着いたという土地の言い伝え。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Gayer-Anderson Museum",
+              "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
+              "checkedAt": "2026-12-14",
+              "claimType": "legend",
+              "claimJa": "家の伝説（ガイヤー・アンダーソンが集め『Legends of the House of the Cretan Woman』として出た）：家は方舟が着いたというゲベル・ヤシュクルの名残の上に建ち、最後の洪水の水は中庭の井戸を通って引いていった（「the last of the floodwater was drained through the well in the courtyard of the house」）。水が井戸にたまったという話は、この節にない（この節に要出典の印。本は開いていない）。"
+            },
+            {
+              "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+              "title": "Gayer Anderson Museum",
+              "url": "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum",
+              "checkedAt": "2026-11-29",
+              "claimType": "documented_fact",
+              "claimJa": "二つの家（1545年と1631年）からなり、クレタ出身の女性の持ち物になって「Bayt al-Kritlyya」と呼ばれた。ガイヤー・アンダーソンは1935年から住み、収集品はエジプトのものとなった。"
             }
           ]
         },
@@ -22517,9 +22515,7 @@
         {
           "id": "eg_clue_cairo_ibn_tulun_ark_hill",
           "factId": "eg_fact_cairo_ibn_tulun_ark_hill",
-          "relatedQuestionIds": [
-            "eg_cairo_ibn_tulun_well_legend"
-          ],
+          "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {
@@ -22535,9 +22531,7 @@
         {
           "id": "eg_clue_cairo_ibn_tulun_flood_well",
           "factId": "eg_fact_cairo_ibn_tulun_flood_well",
-          "relatedQuestionIds": [
-            "eg_cairo_ibn_tulun_well_legend"
-          ],
+          "relatedQuestionIds": [],
           "region": null,
           "sources": [
             {

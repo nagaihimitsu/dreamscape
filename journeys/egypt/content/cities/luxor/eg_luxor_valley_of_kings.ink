@@ -285,6 +285,8 @@ wrong: 休んだ日の理由が書かれています。サソリにひどく刺�
 そうだ。だから、俺はこの出勤簿が好きなんだ
 # speaker: narrator
 ハサンはノートを脇にはさんで、次の墓のほうへ歩いていった。また何時間も、黙って数字を写すのだろう。
+# speaker: narrator
+帰り道、さっきの手のひらの字のことを聞いてみた。
 { cond("stage >= 3"):
     # speaker: heroine
     # emotion: shy
@@ -396,9 +398,6 @@ wrong: ヌトは、夕方に太陽を飲み込み、夜のあいだ体の中を�
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 すごかった。天井の女神さま、毎日夕日を飲みこんで、毎朝産んでるんだって。……一日もお休みなしだね
-# speaker: heroine
-# emotion: teasing
-さっき手のひらに書いた字、読めなかったでしょ。いいの。ヒエログリフと同じ。読めなくても、ちゃんと書いてあるんだから
 -> END
 
 // セティ1世の墓（KV17）。券売所でこの墓を選んだとき（両方なら6世の墓の後）。
@@ -507,9 +506,6 @@ wrong: ラーは、ビールに赤い土を混ぜて血に見せかけ、夜の�
     # speaker: heroine
     # reaction: heroine,happy,sparkle
     すごかった。石から浮き上がって見える壁も、星の天井も。……ビールで人間が助かる話まであるなんて
-    # speaker: heroine
-    # emotion: teasing
-    さっき手のひらに書いた字、読めなかったでしょ。いいの。ヒエログリフと同じ。読めなくても、ちゃんと書いてあるんだから
 }
 -> END
 
